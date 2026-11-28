@@ -174,23 +174,22 @@
  var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
  var INFO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>';
 
+ var PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+ /* option A: three tiles side by side - picture, name, a line about it, the price and a "Přidat" button that turns into
+    "Přidáno" (the tile gets our blue edge); the picture and the name open the product */
  function rowHtml(it,i){
-  return '<div class="okla-xsell__item" data-i="'+i+'" role="button" tabindex="0" aria-pressed="false">'+
-   '<span class="okla-xsell__check" aria-hidden="true">'+CHECK+'</span>'+
-   '<a class="okla-xsell__thumb" href="'+it.href+'" tabindex="-1"><img src="'+it.img+'" alt="" loading="lazy" onerror="this.parentNode.style.visibility=\'hidden\'"></a>'+
-   '<span class="okla-xsell__info">'+
-     '<span class="okla-xsell__name">'+it.name+'</span>'+
-     '<span class="okla-xsell__note">'+it.note+'</span>'+
-     '<span class="okla-xsell__state">Přidáno do košíku</span>'+
-   '</span>'+
-   '<a class="okla-xsell__detail" href="'+it.href+'" aria-label="Zobrazit produkt '+it.name+'" tabindex="-1">'+INFO+'</a>'+
+  return '<div class="okla-xsell__item okla-xsell__tile" data-i="'+i+'">'+
+   '<a class="okla-xsell__thumb" href="'+it.href+'" tabindex="-1" aria-hidden="true"><img src="'+it.img+'" alt="" loading="lazy" onerror="this.parentNode.style.visibility=\'hidden\'"></a>'+
+   '<a class="okla-xsell__name" href="'+it.href+'">'+it.name+'</a>'+
+   '<span class="okla-xsell__note">'+it.note+'</span>'+
    '<span class="okla-xsell__price">'+fmt(it.price)+'</span>'+
+   '<button type="button" class="okla-xsell__add" aria-pressed="false" aria-label="Přidat k nákupu: '+it.name+'"><span class="okla-xsell__add-ic">'+PLUS+'</span><span class="okla-xsell__add-ok">'+CHECK+'</span><span class="okla-xsell__add-t">Přidat</span></button>'+
   '</div>';
  }
 
  function build(list){
   var sec=document.createElement('section');
-  sec.className='okla-xsell';
+  sec.className='okla-xsell okla-xsell--tiles';
   sec.setAttribute('aria-label','Doporučujeme přidat k nákupu');
   sec.innerHTML=
    '<div class="okla-xsell__head"><h2 class="okla-xsell__title">Doporučujeme přidat k nákupu</h2>'+
@@ -217,13 +216,12 @@
    row.classList.add('is-busy');
    var done=function(ok){
     row.classList.remove('is-busy');
-    if(ok){row.classList.toggle('is-added',adding);row.setAttribute('aria-pressed',String(adding));updateTotal(sec,list);refreshCart();}
+    if(ok){row.classList.toggle('is-added',adding);var b=row.querySelector('.okla-xsell__add');if(b){b.setAttribute('aria-pressed',String(adding));var t=b.querySelector('.okla-xsell__add-t');if(t)t.textContent=adding?'Přidáno':'Přidat';try{b.blur()}catch(x){}}updateTotal(sec,list);refreshCart();}
    };
    (adding?addToCart(it):removeFromCart(it)).then(function(){done(true)}).catch(function(){done(false);});
   }
-  Array.prototype.forEach.call(sec.querySelectorAll('.okla-xsell__item'),function(row){
-   row.addEventListener('click',function(e){if(e.target.closest('a'))return;toggle(row);});
-   row.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();toggle(row);}});
+  Array.prototype.forEach.call(sec.querySelectorAll('.okla-xsell__add'),function(b){
+   b.addEventListener('click',function(e){e.preventDefault();toggle(b.closest('.okla-xsell__item'));});
   });
   updateTotal(sec,list);
  }
