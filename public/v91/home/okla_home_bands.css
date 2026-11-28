@@ -104,7 +104,7 @@ html body.type-index #content .olg-band.olg-at-end:not(#olg-a#olg-b#olg-c) .olg-
 #okla-lilygo{--olg-bg:#000}
 #okla-tech{--olg-bg:#05162b}
 /* the workshop photo is bright: a little darker, so the white text on it reads */
-html body.type-index #content #okla-tech.olg-band:not(#olg-a#olg-b#olg-c) .olg-photo{filter:brightness(.5) saturate(1.05)!important}
+html body.type-index #content #okla-tech.olg-band:not(#olg-a#olg-b#olg-c) .olg-photo{filter:brightness(.64) saturate(1.05)!important}
 /* ...and its left part (under the text) darker still - every step eased, the panel's right edge melting into the band
    (that fade is the top layer, so nothing darker sits over it and no edge shows) */
 html body.type-index #content #okla-tech.olg-band:not(#olg-a#olg-b#olg-c#olg-d) .olg-hero::after{

@@ -118,7 +118,9 @@
    function clear(k){var s=slides[k];if(!s)return;['transition','transform','opacity','visibility'].forEach(function(p){s.style.removeProperty(p)})}
    function end(){hero.classList.remove('is-swiping');busy=false;paused=false;restart()}
    hero.addEventListener('touchstart',function(e){
-    if(busy||!isPhone()||e.touches.length!==1)return;
+    /* phones: one slide only, no swiping */
+    if(isPhone())return;
+    if(busy||e.touches.length!==1)return;
     x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0;lock='';dir=0;other=-1;moved=false;
     w=hero.offsetWidth||1;paused=true;
    },{passive:true});

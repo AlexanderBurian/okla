@@ -92,3 +92,9 @@ html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button svg{s
 @media(max-width:991px){
   html body.type-index #content #okla-news-v55:not(#okn-p#okn-q#okn-r#okn-s#okn-t#okn-u#okn-v#okn-w#okn-x#okn-y#okn-z#okn-za#okn-zb) .okn-grid>.okn-card:nth-child(n+6){display:none!important}
 }
+
+/* the article row's arrows on the island's own edges (the island's side padding is 24 px) */
+@media(min-width:992px){
+  html body.type-index #content #okla-news-v55 .okn-slider>.okla-slider-controls>.okla-slider-prev:not(#okn-a#okn-b#okn-c#okn-d#okn-e#okn-f#okn-g#okn-h#okn-i#okn-j#okn-k#okn-l#okn-m#okn-n#okn-o#okn-p#okn-q#okn-r#okn-s#okn-t#okn-u){left:var(--okn-edge,-24px)!important}
+  html body.type-index #content #okla-news-v55 .okn-slider>.okla-slider-controls>.okla-slider-next:not(#okn-a#okn-b#okn-c#okn-d#okn-e#okn-f#okn-g#okn-h#okn-i#okn-j#okn-k#okn-l#okn-m#okn-n#okn-o#okn-p#okn-q#okn-r#okn-s#okn-t#okn-u){right:var(--okn-edge,-24px)!important}
+}
