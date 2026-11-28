@@ -76,6 +76,11 @@ html body.type-category .category-filter-trigger{
 }
 html body.type-category a.unveil-button:hover,
 html body.type-category .unveil-button.btn:hover{background:#053a8c!important;border-color:#053a8c!important;color:#fff!important}
+/* Shoptet renders the filter trigger in the sidebar. JS moves that original node
+   (not a clone) into the main listing hook, so its native filtering handlers remain intact. */
+html body.type-category #filters-wrapper{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:44px!important;margin:14px 0 22px!important;clear:both!important}
+html body.type-category #filters-wrapper>.filters-unveil-button-wrapper{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0!important;padding:0!important}
+html body.type-category #filters-wrapper .unveil-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:156px!important;min-height:42px!important;margin:0!important;padding:0 20px!important;white-space:nowrap!important}
 
 /* ---------- Category & search cards: the Okla product card ----------
    One definition that reproduces the homepage card 1:1 on the category and search
@@ -84,9 +89,9 @@ html body.type-category .unveil-button.btn:hover{background:#053a8c!important;bo
    NOVINKA price box, and the outlined "Do košíku" button with the cart glyph. */
 html body.type-category #products:not(.okla-cards).products-block,
 html body.type-search #products:not(.okla-cards).products-block{align-items:stretch!important}
-/* 4 per row on desktop like the homepage; 3 on narrow desktop, 2 on phones */
+/* 5 per row on desktop like the homepage; 3 on narrow desktop, 2 on phones */
 html body.type-category #products:not(.okla-cards).products-block > .product,
-html body.type-search #products:not(.okla-cards).products-block > .product{box-sizing:border-box!important;flex:0 0 25%!important;max-width:25%!important;width:25%!important;padding:0 12px 24px!important;background:transparent!important;text-align:center!important;border:0!important;box-shadow:none!important;position:relative!important;isolation:isolate!important}
+html body.type-search #products:not(.okla-cards).products-block > .product{box-sizing:border-box!important;flex:0 0 20%!important;max-width:20%!important;width:20%!important;padding:0 10px 24px!important;background:transparent!important;text-align:center!important;border:0!important;box-shadow:none!important;position:relative!important;isolation:isolate!important}
 @media(max-width:1100px){html body.type-category #products:not(.okla-cards).products-block > .product,html body.type-search #products:not(.okla-cards).products-block > .product{flex:0 0 33.333%!important;max-width:33.333%!important;width:33.333%!important}}
 @media(max-width:760px){html body.type-category #products:not(.okla-cards).products-block > .product,html body.type-search #products:not(.okla-cards).products-block > .product{flex:0 0 50%!important;max-width:50%!important;width:50%!important;padding:0 7px 16px!important}}
 /* card = the homepage card 1:1: borderless white at rest with a hover frame,
@@ -231,7 +236,7 @@ html body.type-search #products:not(.okla-cards) .product .p-code{display:none!i
 html body.in-vyhledavani #products:not(.okla-cards).products-block,
 html body.type-search #products:not(.okla-cards).products-block{display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;}
 html body.in-vyhledavani #products:not(.okla-cards).products-block > .product,
-html body.type-search #products:not(.okla-cards).products-block > .product{flex:0 0 25%!important;max-width:25%!important}
+html body.type-search #products:not(.okla-cards).products-block > .product{flex:0 0 20%!important;max-width:20%!important}
 @media(max-width:1100px){
   html body.in-vyhledavani #products:not(.okla-cards).products-block > .product,
   html body.type-search #products:not(.okla-cards).products-block > .product{flex:0 0 33.333%!important;max-width:33.333%!important}

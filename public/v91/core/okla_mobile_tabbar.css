@@ -10,41 +10,7 @@
    bottom bar (its notch shows the panel, never the page), their content ends above it. While a panel or the search is
    open the page underneath is pinned (okla_mobile_tabbar.js), so it cannot move or peek out, also on iPhones. */
 @media(max-width:767px){
-  /* ---- bottom bar ---- */
-  html.okla-tb-on #okla-v61-bottom .okla-tb-bg{
-    position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;display:block!important;filter:none!important;
-  }
-  html.okla-tb-on #okla-v61-bottom .okla-tb-bg>i{
-    position:absolute;inset:0;display:block;background:#dce3eb;
-    -webkit-mask:linear-gradient(#000,#000) left top/calc(50% - 54px) 100% no-repeat,linear-gradient(#000,#000) right top/calc(50% - 54px) 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 44'%3E%3Cpath d='M0 0H18.05A6 6 0 0 1 24.04 5.68A31 31 0 0 0 85.96 5.68A6 6 0 0 1 91.95 0H110V44H0Z'/%3E%3C/svg%3E") center top/110px 44px no-repeat,linear-gradient(#000,#000) center 43px/110px calc(100% - 43px) no-repeat;mask:linear-gradient(#000,#000) left top/calc(50% - 54px) 100% no-repeat,linear-gradient(#000,#000) right top/calc(50% - 54px) 100% no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 44'%3E%3Cpath d='M0 0H18.05A6 6 0 0 1 24.04 5.68A31 31 0 0 0 85.96 5.68A6 6 0 0 1 91.95 0H110V44H0Z'/%3E%3C/svg%3E") center top/110px 44px no-repeat,linear-gradient(#000,#000) center 43px/110px calc(100% - 43px) no-repeat;
-  }
-  html.okla-tb-on #okla-v61-bottom .okla-tb-bg::after{
-    content:"";position:absolute;inset:0;display:block;background:#fff;
-    -webkit-mask:linear-gradient(#000,#000) left 1px/calc(50% - 54px) calc(100% - 1px) no-repeat,linear-gradient(#000,#000) right 1px/calc(50% - 54px) calc(100% - 1px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 44'%3E%3Cpath d='M0 1H18.05A5 5 0 0 1 23.04 5.73A32 32 0 0 0 86.96 5.73A5 5 0 0 1 91.95 1H110V44H0Z'/%3E%3C/svg%3E") center top/110px 44px no-repeat,linear-gradient(#000,#000) center 43px/110px calc(100% - 43px) no-repeat;mask:linear-gradient(#000,#000) left 1px/calc(50% - 54px) calc(100% - 1px) no-repeat,linear-gradient(#000,#000) right 1px/calc(50% - 54px) calc(100% - 1px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 44'%3E%3Cpath d='M0 1H18.05A5 5 0 0 1 23.04 5.73A32 32 0 0 0 86.96 5.73A5 5 0 0 1 91.95 1H110V44H0Z'/%3E%3C/svg%3E") center top/110px 44px no-repeat,linear-gradient(#000,#000) center 43px/110px calc(100% - 43px) no-repeat;
-  }
-  /* the items: icons a little higher, labels low enough to stay clear of the notch's line */
-  /* the cart: a 50px round button low in the notch (its centre 4px under the bar's edge, 6px of air around it), the label in line with the others */
-  html.okla-tb-on body #okla-v61-bottom .okm61-bottom-action.okla-tb-cart::before{
-    content:""!important;position:absolute!important;left:50%!important;top:-21px!important;z-index:-1!important;display:block!important;
-    box-sizing:border-box!important;width:50px!important;height:50px!important;margin-left:-25px!important;border-radius:50%!important;
-    border:1px solid #dce3eb!important;background:#fff!important;box-shadow:none!important;transition:transform .15s ease!important;
-  }
-  html.okla-tb-on body #okla-v61-bottom:not(#okla-tb-a#okla-tb-b) .okm61-bottom-action.okla-tb-cart svg{
-    position:relative!important;z-index:1!important;width:26px!important;height:26px!important;flex:0 0 26px!important;margin:-1px 0!important;
-    transform:translateY(-17px)!important;color:#0b2540!important;stroke-width:1.95!important;
-  }
-  html.okla-tb-on body #okla-v61-bottom .okm61-bottom-action.okla-tb-cart.is-active svg{color:#0646ab!important}
-  /* the number of items, top right on the round button (the PC badge's blue) */
-
-  html.okla-tb-on body #okla-v61-bottom .okm61-bottom-action.okla-tb-cart:active::before{transform:scale(.95)!important}
-  html.okla-tb-on body #okla-v61-bottom .okm61-bottom-action.okla-tb-cart:focus-visible{outline:0!important}
-  html.okla-tb-on body #okla-v61-bottom .okm61-bottom-action.okla-tb-cart:focus-visible::before{border-color:#0857d3!important}
-  /* the item whose panel is open is the highlighted one (the page's own item steps back meanwhile) */
-  html.okla-tb-on body #okla-v61-bottom .okm61-bottom-action.is-panel{color:#0646ab!important;font-weight:800!important}
-  html.okla-tb-on body #okla-v61-bottom:has(.is-panel) .okm61-bottom-action.is-active:not(.is-panel){color:#636b75!important;font-weight:inherit!important}
-  html.okla-tb-on body #okla-v61-bottom:has(.is-panel) .okm61-bottom-action.is-active:not(.is-panel) svg{stroke-width:1.9!important}
-  /* one label colour for links and buttons (the link labels are darkened by the text-contrast pass) */
-  html.okla-tb-on body #okla-v61-bottom button.okm61-bottom-action:not(.is-panel):not(.is-active) span{color:#1a1a1a!important}
+  /* Bottom-bar geometry lives only in okla_mobile_bottombar.css. This file owns drawers and checkout offsets. */
   /* The product page's buy bar sits at the top of the window (it slides down once the page's own buy button has
      scrolled away), its content on the 14px page rail, clear of the status bar. */
   html.okla-tb-on body:not(#okla-tb-a#okla-tb-b) .okla-m-buybar{top:0!important;bottom:auto!important;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px!important;border-top:0!important}
@@ -61,7 +27,7 @@
   }
   html.okla-tb-on body.in-kosik:not(#okla-tb-a#okla-tb-b) #content .cart-inner>.okla-step-nav.is-stuck::after{
     content:""!important;position:absolute!important;left:0!important;right:0!important;top:100%!important;
-    height:calc(50px + env(safe-area-inset-bottom,0px))!important;background:#fff!important;pointer-events:none!important;
+    height:calc(58px + env(safe-area-inset-bottom,0px))!important;background:#fff!important;pointer-events:none!important;
   }
 
   /* ---- Katalog / Menu panels ---- */

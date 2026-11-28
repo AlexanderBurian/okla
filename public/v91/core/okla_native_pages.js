@@ -154,8 +154,15 @@
   }
   function resync(){document.querySelectorAll('#content .okla-cards > .product').forEach(syncCard)}
   [PHONE,DESKTOP].forEach(function(mq){if(mq.addEventListener)mq.addEventListener('change',resync);else if(mq.addListener)mq.addListener(resync)});
+  function placeFilterTrigger(){
+    if(!document.body||!document.body.classList.contains('type-category'))return;
+    var target=document.querySelector('#filters-wrapper');
+    var trigger=document.querySelector('.filters-unveil-button-wrapper');
+    if(target&&trigger&&trigger.parentElement!==target)target.appendChild(trigger);
+  }
   function decorate(){
     if(isHome())return;
+    placeFilterTrigger();
     grids().forEach(function(g){
       g.classList.add('okla-cards');
       g.querySelectorAll(':scope > .product').forEach(function(card){if(card.dataset.oklaCardsDone!=='1')decorateCard(card)});
@@ -167,7 +174,10 @@
     if(isHome()||!window.MutationObserver||!document.body)return;
     /* at once (before the page is painted): a listing Shoptet redraws (sorting, filter) never shows in its own layout */
     new MutationObserver(function(recs){
-      for(var i=0;i<recs.length;i++){var added=recs[i].addedNodes;for(var j=0;j<added.length;j++){if(hasCard(added[j])){decorate();return}}}
+      for(var i=0;i<recs.length;i++){var added=recs[i].addedNodes;for(var j=0;j<added.length;j++){
+        var n=added[j];
+        if(hasCard(n)||(n.nodeType===1&&((n.matches&&n.matches('.filters-unveil-button-wrapper,#filters-wrapper'))||(n.querySelector&&n.querySelector('.filters-unveil-button-wrapper,#filters-wrapper'))))){decorate();return}
+      }}
     }).observe(document.body,{childList:true,subtree:true});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();

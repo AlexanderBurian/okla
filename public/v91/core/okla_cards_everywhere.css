@@ -270,11 +270,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-f
 
 /* ===== from v91/okla_home.css ===== */
 @media(min-width:992px){
-  html body:not(.okla-cards-none) #content .okla-cards.okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b){--okla-card-width:calc((100% - 72px)/4)!important}
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product{position:relative!important;background:#fff!important;border:0!important;box-shadow:none!important;text-align:center!important}
-}
-@media(min-width:768px) and (max-width:991px){
-  html body:not(.okla-cards-none) #content .okla-cards.okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b){--okla-card-width:calc((100% - 48px)/3)!important}
 }
 @media(min-width:992px){
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b){--ok89-ink:#0642A1;--ok89-hover:#EAF3FF}

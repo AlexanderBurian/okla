@@ -11,19 +11,16 @@
 /* ---------- Header: search icon on the right, no search field in the bar ---------- */
 html body #header #okla-v61-header .okm61-search{display:none!important}
 html body #header #okla-v61-header .okm61-top{justify-content:space-between!important}
-html body #header #okla-v61-header .okla-m-search-open{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-height:40px!important;margin:0 -6px 0 auto!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#0646AB!important;box-shadow:none!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+html body #header #okla-v61-header .okla-m-search-open{display:inline-flex!important;align-items:flex-start!important;justify-content:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-height:32px!important;margin:0 -4px 0 auto!important;padding:1px 0 0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#0646AB!important;box-shadow:none!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 html body #header #okla-v61-header .okla-m-search-open:active{background:rgba(6,70,171,.1)!important}
-html body #header #okla-v61-header .okla-m-search-open svg{display:block!important;width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body #header #okla-v61-header .okla-m-search-open svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 
 /* ---------- Sticky header: slides in when the page scrolls up, out when it scrolls down ---------- */
 html body .okla-m-header-spacer{display:block!important}
 html body #okla-v69-floating{display:none!important}
 html body #header #okla-v61-header{transition:transform .24s ease,box-shadow .24s ease!important}
 html.okla-m-instant body #header #okla-v61-header{transition:none!important}
-html.okla-m-stuck body #header #okla-v61-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:520!important;padding:6px 15px!important;background:#fff!important;box-shadow:0 2px 10px rgba(18,41,68,.12)!important}
-html.okla-m-stuck body #header #okla-v61-header .okm61-top{height:34px!important;min-height:34px!important;margin:0!important}
-html.okla-m-stuck body #header #okla-v61-header .okm61-logo img{max-height:30px!important}
-html.okla-m-stuck body #header #okla-v61-header .okla-m-search-open{height:34px!important;min-height:34px!important;flex-basis:34px!important;width:34px!important}
+html.okla-m-stuck body #header #okla-v61-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:520!important;background:#fff!important}
 html.okla-m-stuck.okla-m-hidden body #header #okla-v61-header{transform:translateY(-105%)!important;transition:none!important}
 /* Hiding is instant (no white bar sliding away over the page-top gradient); only showing on scroll-up slides in. */
 /* Product pages never use the floating mobile header. This is also a CSS
@@ -84,29 +81,7 @@ html body .okla-m-buybar__icon{display:block!important;flex:0 0 20px!important;w
    even on a slow phone) soon after the header comes, with a soft shadow at its top edge, and goes with it. */
 html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
 @media(max-width:767px){
-  html.okla-m-stuck body #header #okla-v61-header{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .2s ease!important}
-  html.okla-m-stuck.okla-m-hidden body #header #okla-v61-header{transition:transform .24s cubic-bezier(.4,0,.6,1),box-shadow .2s ease!important}
   html.okla-m-instant body #header #okla-v61-header{transition:none!important}
-  html.okla-m-stuck:not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-wrap{
-    display:block!important;position:absolute!important;left:0!important;right:0!important;top:100%!important;height:64px!important;margin:0!important;padding:0!important;
-    overflow:hidden!important;pointer-events:none!important;background:transparent!important
-  }
-  html body #header #okla-v61-header .okla-m-sbar-band{
-    display:block;padding:8px 15px 12px;background:#fff;box-shadow:inset 0 8px 8px -8px rgba(18,41,68,.2),0 6px 12px -6px rgba(18,41,68,.16);
-    transform:translate3d(0,-101%,0);transition:transform .34s cubic-bezier(.22,1,.36,1);will-change:transform;box-sizing:border-box
-  }
-  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden):not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-band{transform:translate3d(0,0,0);pointer-events:auto}
-  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden):not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-wrap{pointer-events:auto!important}
-  html body #header #okla-v61-header .okla-m-sbar{
-    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;width:100%!important;height:44px!important;min-height:0!important;margin:0!important;padding:0 14px 0 16px!important;
-    border:1px solid #dfe5ee!important;border-radius:12px!important;background:#f3f5f8!important;box-shadow:none!important;color:#7b8796!important;-webkit-text-fill-color:#7b8796!important;
-    font:400 16px/1 "Open Sans",Arial,sans-serif!important;text-align:left!important;text-transform:none!important;cursor:text!important;box-sizing:border-box!important;
-    -webkit-tap-highlight-color:transparent!important;touch-action:manipulation!important;user-select:none!important;-webkit-user-select:none!important
-  }
-  html body #header #okla-v61-header .okla-m-sbar:active{background:#e9edf3!important}
-  html body #header #okla-v61-header .okla-m-sbar__text{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:inherit;-webkit-text-fill-color:inherit;font:inherit}
-  html body #header #okla-v61-header .okla-m-sbar__icon{flex:none;display:block;width:22px;height:22px;fill:none;stroke:#0b2540;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  @media(prefers-reduced-motion:reduce){html body #header #okla-v61-header,html body #header #okla-v61-header .okla-m-sbar-band{transition:none!important}}
 
   /* the support headset in the logo row (where the magnifier was) and its panel */
   html body #header #okla-v61-header .okla-m-support svg{fill:currentColor!important;stroke:none!important}
@@ -135,63 +110,16 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   html body .okla-m-search__all{height:44px!important;margin:12px 0 0!important}
 }
 @media(max-width:767px){
-  /* the band slides out slowly and smoothly (0.6 s, a long soft ease-out, fading in as it comes) and goes a little quicker */
-  html body #header #okla-v61-header .okla-m-sbar-band{opacity:0;transition:transform .32s cubic-bezier(.4,0,.2,1),opacity .24s ease!important;will-change:transform,opacity}
-  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden):not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-band{opacity:1;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .45s ease!important}
-  html body #header #okla-v61-header .okla-m-sbar-band{padding:8px 15px 10px}
-  /* the band's field as the homepage's top search: a magnifier, "Co hledáte?" and a blue "Hledat" */
-  html body #header #okla-v61-header .okla-m-sbar{height:48px!important;padding:0 5px 0 14px!important;border:1px solid #e1e8f1!important;border-radius:12px!important;background:#fff!important;box-shadow:0 4px 14px rgba(11,37,64,.08)!important;color:#8a97a8!important;-webkit-text-fill-color:#8a97a8!important;justify-content:flex-start!important}
-  html body #header #okla-v61-header .okla-m-sbar__icon{width:20px!important;height:20px!important;stroke:#0b2540!important;order:0}
-  html body #header #okla-v61-header .okla-m-sbar__go{flex:none;display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:9px;background:#0859d8;color:#fff;-webkit-text-fill-color:#fff;font:700 13px/1 "Open Sans",Arial,sans-serif}
-  /* the language flag in the logo row and its sheet */
-  html body #header #okla-v61-header .okla-m-lang{display:inline-flex!important;align-items:center!important;justify-content:center!important;background:transparent!important}
-  html body #header #okla-v61-header .okla-m-lang svg,html body #header #okla-v61-header .okla-m-lang img{display:block!important;width:26px!important;height:26px!important;border-radius:50%!important;fill:revert!important;stroke:revert!important;box-shadow:0 0 0 1px rgba(11,37,64,.1)}
-  html body .okla-m-lang-sheet{position:fixed;right:10px;top:56px;z-index:1200;display:flex;flex-direction:column;min-width:190px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 14px 34px rgba(6,14,28,.2);opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s linear .22s}
+  /* Language selector and full-screen search are independent overlays; header sizing is owned by the single block below. */
+  html body .okla-m-lang-sheet{position:fixed;right:10px;top:42px;z-index:1200;display:flex;flex-direction:column;min-width:190px;padding:6px;border-radius:12px;background:#fff;box-shadow:0 14px 34px rgba(6,14,28,.2);opacity:0;visibility:hidden;transform:translate3d(0,-6px,0);transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s linear .22s}
   html body .okla-m-lang-sheet.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s}
   html body .okla-m-lang-sheet__opt{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:11px 12px;border:0;border-radius:8px;background:none;color:#0b2540;font:500 15px/1.2 "Open Sans",Arial,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
   html body .okla-m-lang-sheet__opt svg,html body .okla-m-lang-sheet__opt img{width:22px;height:22px;border-radius:50%;flex:none}
   html body .okla-m-lang-sheet__opt.is-current{color:#0859d8;font-weight:700;background:#f2f6fd}
-}
-@media(max-width:767px){
-  /* the logo and the flag a touch further from the screen's edges in the floating header (21 px instead of 15) */
-  html.okla-m-stuck body #header #okla-v61-header:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h) .okm61-top{padding-left:6px!important;padding-right:6px!important;box-sizing:border-box!important}
-  html.okla-m-stuck body #header #okla-v61-header:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h) .okla-m-lang{margin-right:0!important}
-}
-@media(max-width:767px){
-  /* the band: slower and softer still (0.85 s, a long ease-out), fading in over most of it */
-  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden):not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-band{transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .6s ease!important}
-  /* the band white and clearly set apart from the page under it: a line and a soft shadow along its bottom; the field
-     with a strong outline in our blue */
-  html body #header #okla-v61-header .okla-m-sbar-band{background:#fff!important;border-bottom:1px solid #d5dde8!important;box-shadow:inset 0 8px 8px -8px rgba(18,41,68,.18),0 10px 18px -10px rgba(11,37,64,.28)!important}
-  html body #header #okla-v61-header .okla-m-sbar:not(#okms-a#okms-b){border:2px solid #0859d8!important;background:#fff!important;box-shadow:none!important}
-
-  /* the search covers the page at once and completely: everything else on the page is hidden while it is open (on an
-     iPhone the keyboard shrinks the visible area and the page showed between the results and the keyboard), and the
-     search is white over the whole tall screen */
   html.okla-m-lock body > *:not(.okla-m-search){visibility:hidden!important}
   html.okla-m-lock,html.okla-m-lock body{background:#fff!important}
   html body .okla-m-search:not(#okms-a#okms-b){top:0!important;bottom:0!important;height:auto!important;min-height:100lvh!important}
   html body .okla-m-search.is-open:not(#okms-a#okms-b){opacity:1!important;transition:none!important}
-}
-@media(max-width:767px){
-  /* room in the clipping strip for the band's bottom line and shadow */
-  html.okla-m-stuck:not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-wrap:not(#okms-a){height:96px!important}
-}
-@media(max-width:767px){
-  /* motion with weight: everything moves, nothing fades or snaps - the header and the band glide in on a long soft
-     ease-out and glide away on a soft ease-in-out; the band is always fully opaque, it only slides */
-  html.okla-m-stuck body #header #okla-v61-header:not(#okms-a){transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .3s ease!important}
-  html.okla-m-stuck.okla-m-hidden body #header #okla-v61-header:not(#okms-a){transition:transform .5s cubic-bezier(.45,0,.25,1),box-shadow .3s ease!important}
-  html body #header #okla-v61-header .okla-m-sbar-band:not(#okms-a){opacity:1!important;transition:transform .5s cubic-bezier(.45,0,.25,1)!important}
-  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden):not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-band:not(#okms-a){opacity:1!important;transition:transform .8s cubic-bezier(.22,1,.36,1)!important}
-
-  /* the field: a grey outline, a little stronger than a hairline; a real input */
-  html body #header #okla-v61-header .okla-m-sbar:not(#okms-a#okms-b#okms-c){border:1.5px solid #aab5c3!important;background:#fff!important;box-shadow:none!important;cursor:auto!important;user-select:auto!important;-webkit-user-select:auto!important}
-  html body #header #okla-v61-header .okla-m-sbar:focus-within:not(#okms-a#okms-b#okms-c){border-color:#7d8a9b!important}
-  html body #header #okla-v61-header .okla-m-sbar__input{flex:1 1 auto!important;min-width:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0 8px!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:400 16px/1.2 "Open Sans",Arial,sans-serif!important;-webkit-appearance:none!important;appearance:none!important}
-  html body #header #okla-v61-header .okla-m-sbar__input::placeholder{color:#8a97a8!important;-webkit-text-fill-color:#8a97a8!important;opacity:1}
-  html body #header #okla-v61-header .okla-m-sbar__input::-webkit-search-cancel-button{-webkit-appearance:none}
-  html body #header #okla-v61-header button.okla-m-sbar__go{flex:none;display:inline-flex;align-items:center;justify-content:center;height:38px;margin:0;padding:0 14px;border:0;border-radius:9px;background:#0859d8;color:#fff;-webkit-text-fill-color:#fff;font:700 13px/1 "Open Sans",Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 
   /* the suggestions drop down under the field (as on the PC): they unroll from the top - a reveal, no fading - over the
      page dimmed behind them */
@@ -231,10 +159,6 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   html.okla-m-sdrop-on body #header #okla-v61-header button.okla-m-sbar__close{display:inline-flex}
 }
 @media(max-width:767px){
-  /* right at the top of a page the pinned header sits in the page: no shadow (it comes softly once the page moves) */
-  html.okla-m-stuck.okla-m-attop body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f) #header #okla-v61-header{box-shadow:none!important}
-}
-@media(max-width:767px){
   /* while the search suggestions are open: no AI chat bubble and no bottom bar, and the white reaches below the
      screen's bottom (the phone's own bar can slide away and must not show the page there) */
   html.okla-m-sdrop-on okla-ai-chat,html.okla-m-sdrop-on body #okla-v61-bottom{visibility:hidden!important;pointer-events:none!important}
@@ -245,21 +169,6 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   html.okla-m-sdrop-on:not(#okms-a),html.okla-m-sdrop-on body:not(#okms-a){background:#fff!important;background-color:#fff!important}
 }
 @media(max-width:767px){
-  /* right at the top of a page the pinned header looks exactly like the page's own header did (60 px, the logo 32 px
-     by the edge, the flag 40 px, no background, no shadow); the compact floating look comes once the page moves */
-  html.okla-m-stuck.okla-m-attop body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h) #header #okla-v61-header{padding:4px 10px 11px!important;background:#fff!important;box-shadow:none!important}
-  html.okla-m-stuck.okla-m-attop body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h) #header #okla-v61-header .okm61-top{height:37px!important;min-height:37px!important;padding:0!important}
-  html.okla-m-stuck.okla-m-attop body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h) #header #okla-v61-header .okm61-logo img{max-height:32px!important}
-  html.okla-m-stuck.okla-m-attop body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h) #header #okla-v61-header .okla-m-lang{width:40px!important;height:40px!important;flex-basis:40px!important;min-height:40px!important;margin-right:-8px!important}
-}
-@media(max-width:767px){
-  /* the band's shadow only while it is out (tucked away under the header it showed as a shadow under the header) */
-  html body #header #okla-v61-header .okla-m-sbar-band:not(#okms-a#okms-b){box-shadow:none!important;border-bottom-color:transparent!important}
-  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden) body #header #okla-v61-header .okla-m-sbar-band:not(#okms-a#okms-b){box-shadow:inset 0 8px 8px -8px rgba(18,41,68,.18),0 10px 18px -10px rgba(11,37,64,.28)!important;border-bottom-color:#d5dde8!important}
-}
-@media(max-width:767px){
-  /* the floating header is always solid white (the page never shows through it) */
-  html.okla-m-stuck body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h) #header #okla-v61-header{background-color:#fff!important}
   /* while the search suggestions are open, the cross to leave the search sits where the flag is; the flag comes back
      when the search closes */
   html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close{display:none;flex:none;align-items:center;justify-content:center;width:40px;height:40px;margin:0 -2px 0 auto;padding:0;border:0;border-radius:50%;background:transparent;color:#0b2540;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -283,46 +192,25 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   html.okla-m-sdrop-on body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i) .okla-m-sdrop{box-shadow:none!important}
   html.okla-m-sdrop-on body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i) .okla-m-sdim{background:#fff!important}
 }
-/* the search band a little lower: the field 44 px (was 48), less white above and below it */
+/* One authoritative mobile header/search geometry. Normal and sticky states intentionally share every dimension. */
 @media(max-width:767px){
-  html body #header #okla-v61-header .okla-m-sbar-band:not(#okms-a#okms-b#okms-c){padding:6px 15px 7px!important}
-  html body #header #okla-v61-header .okla-m-sbar:not(#okms-a#okms-b#okms-c#okms-d){height:44px!important}
-  html body #header #okla-v61-header button.okla-m-sbar__go:not(#okms-a#okms-b){height:34px!important}
-}
-
-@media(max-width:767px){
-  /* the header row always pinned at the top (okla_mobile_shell.js): exactly the size and place it has in the page, so
-     nothing moves when it pins; white with a soft shadow under it, which the search band takes over when it shows */
-  html.okla-m-stuck body #header #okla-v61-header:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){padding:4px 10px 11px!important;background:#fff!important;box-shadow:0 2px 10px rgba(16,24,40,.07)!important;transition:box-shadow .6s ease!important;transform:none!important}
-  html.okla-m-stuck body #header #okla-v61-header:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j) .okm61-top{height:37px!important;min-height:37px!important;margin:0 0 8px!important;padding-left:0!important;padding-right:0!important}
-  html.okla-m-stuck body #header #okla-v61-header:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j) .okm61-logo img{max-height:32px!important}
-  html.okla-m-stuck.okla-m-sbar-on body #header #okla-v61-header:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){box-shadow:none!important}
-  /* the search band, the kratas.cz way: white, as wide as the screen with a 16 px margin, a light grey rounded field with
-     a hairline edge, the magnifier on the right, no button; a soft shadow under the band. It glides in slowly on the
-     way up and glides away on the way down - nothing quick */
-  html body #header #okla-v61-header .okla-m-sbar-band:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){padding:0 16px 12px!important;background:#fff!important;border:0!important;box-shadow:0 10px 16px -12px rgba(16,24,40,.22)!important;transition:transform .7s cubic-bezier(.45,0,.25,1)!important}
-  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden) body #header #okla-v61-header .okla-m-sbar-band:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){transition:transform .9s cubic-bezier(.22,1,.36,1)!important}
-  html body #header #okla-v61-header .okla-m-sbar:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){height:46px!important;padding:0 14px 0 6px!important;border:1px solid #e2e7ee!important;border-radius:12px!important;background:#f3f5f8!important;box-shadow:none!important;transition:border-color .4s ease,background-color .4s ease!important}
-  html body #header #okla-v61-header .okla-m-sbar:focus-within:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){border-color:#c9d2de!important;background:#fff!important}
-  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__icon:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){order:2!important;width:21px!important;height:21px!important;stroke:#5b6676!important}
-  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__go:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){display:none!important}
-  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__input:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){font:400 16px/1 'Open Sans',Arial,sans-serif!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important}
-  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__input::placeholder{color:#8d97a5!important;-webkit-text-fill-color:#8d97a5!important}
-}
-
-/* Final compact phone header: both the permanent logo row and the optional search row use substantially less
-   vertical space. The logo and language flag sit at the very top without sacrificing their tap targets. */
-@media(max-width:767px){
-  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){padding:0 10px 3px!important}
-  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okm61-top{height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;align-items:flex-start!important}
-  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okm61-logo{height:30px!important;display:flex!important;align-items:flex-start!important}
-  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okm61-logo img{max-height:28px!important;width:auto!important;margin-top:0!important}
-  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okla-m-lang{width:32px!important;height:32px!important;min-height:32px!important;flex-basis:32px!important;margin:0 -4px 0 auto!important;align-self:flex-start!important}
-  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okla-m-lang svg,
-  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okla-m-lang img{width:23px!important;height:23px!important}
-  html.okla-m-stuck:not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-wrap:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){height:48px!important}
-  html body #header #okla-v61-header .okla-m-sbar-band:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){padding:3px 12px 6px!important}
-  html body #header #okla-v61-header .okla-m-sbar:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){height:36px!important;border-radius:10px!important;padding:0 11px 0 5px!important}
-  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__icon:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){width:18px!important;height:18px!important}
-  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__input:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){font-size:14px!important}
+  html body #header #okla-v61-header{padding:0 10px 3px!important;background:#fff!important;box-shadow:0 2px 9px rgba(16,24,40,.065)!important;transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .28s ease!important}
+  html.okla-m-attop body #header #okla-v61-header{box-shadow:none!important}
+  html.okla-m-stuck.okla-m-sbar-on body #header #okla-v61-header{box-shadow:none!important}
+  html body #header #okla-v61-header .okm61-top{height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;align-items:flex-start!important;box-sizing:border-box!important}
+  html body #header #okla-v61-header .okm61-logo{display:flex!important;align-items:flex-start!important;height:30px!important}
+  html body #header #okla-v61-header .okm61-logo img{width:auto!important;max-height:28px!important;margin:0!important}
+  html body #header #okla-v61-header .okla-m-lang{display:inline-flex!important;align-items:flex-start!important;justify-content:center!important;align-self:flex-start!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-height:32px!important;margin:0 -4px 0 auto!important;padding:0!important;background:transparent!important}
+  html body #header #okla-v61-header .okla-m-lang svg,html body #header #okla-v61-header .okla-m-lang img{display:block!important;width:23px!important;height:23px!important;margin:0!important;border-radius:50%!important;fill:revert!important;stroke:revert!important;box-shadow:0 0 0 1px rgba(11,37,64,.1)}
+  html.okla-m-stuck:not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-wrap{display:block!important;position:absolute!important;left:0!important;right:0!important;top:100%!important;height:53px!important;margin:0!important;padding:0!important;overflow:hidden!important;pointer-events:none!important;background:transparent!important}
+  html body #header #okla-v61-header .okla-m-sbar-band{display:block!important;padding:4px 12px 7px!important;background:#fff!important;border:0!important;box-shadow:none!important;box-sizing:border-box!important;opacity:1!important;transform:translate3d(0,-101%,0);transition:transform .62s cubic-bezier(.45,0,.25,1)!important;will-change:transform}
+  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden):not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-band{transform:translate3d(0,0,0);pointer-events:auto;box-shadow:0 9px 14px -12px rgba(16,24,40,.24)!important;transition:transform .82s cubic-bezier(.22,1,.36,1)!important}
+  html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden):not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-wrap{pointer-events:auto!important}
+  html body #header #okla-v61-header .okla-m-sbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%!important;height:40px!important;min-height:40px!important;margin:0!important;padding:0 12px!important;border:1px solid #e2e7ee!important;border-radius:10px!important;background:#f3f5f8!important;box-shadow:none!important;color:#8a97a8!important;box-sizing:border-box!important;cursor:auto!important;user-select:auto!important;-webkit-user-select:auto!important}
+  html body #header #okla-v61-header .okla-m-sbar:focus-within{border-color:#c9d2de!important;background:#fff!important}
+  html body #header #okla-v61-header .okla-m-sbar__input{order:1!important;flex:1 1 auto!important;min-width:0!important;width:100%!important;height:38px!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:400 14px/1.2 "Open Sans",Arial,sans-serif!important;-webkit-appearance:none!important;appearance:none!important}
+  html body #header #okla-v61-header .okla-m-sbar__input::placeholder{color:#8d97a5!important;-webkit-text-fill-color:#8d97a5!important;opacity:1}
+  html body #header #okla-v61-header .okla-m-sbar__input::-webkit-search-cancel-button{-webkit-appearance:none}
+  html body #header #okla-v61-header .okla-m-sbar__icon{order:2!important;flex:none!important;display:block!important;width:19px!important;height:19px!important;fill:none!important;stroke:#5b6676!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  html body #header #okla-v61-header .okla-m-sbar__go{display:none!important}
 }
