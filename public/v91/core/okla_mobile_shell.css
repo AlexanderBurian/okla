@@ -222,3 +222,11 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okm61-logo{flex:0 1 auto!important;width:auto!important;align-items:center!important}
   html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okla-m-lang{align-self:center!important;align-items:center!important;margin:0 -4px 0 auto!important}
 }
+
+/* the flag a few px further from the screen's right edge; the search band without a shadow, in kratas.cz's colours:
+   a white band, the field #f4f6f8 with a #e4e6e8 hairline */
+@media(max-width:767px){
+  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l#okmf-m) .okla-m-lang{margin:0 2px 0 auto!important}
+  html body #header #okla-v61-header .okla-m-sbar-band:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l#okmf-m){background:#fff!important;box-shadow:none!important}
+  html body #header #okla-v61-header .okla-m-sbar:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l#okmf-m){background:#f4f6f8!important;border-color:#e4e6e8!important}
+}
