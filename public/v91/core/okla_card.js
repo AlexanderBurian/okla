@@ -63,6 +63,8 @@
   var b=el('button','btn btn-cart okc-add');b.type='button';b.append(cartIcon(),el('span','','Do košíku'));
   b.addEventListener('click',function(e){
    e.preventDefault();e.stopPropagation();
+   /* no lasting highlight once pressed (a pressed button kept its hover look) */
+   try{b.blur()}catch(x){}
    var cart=window.shoptet&&window.shoptet.cartShared;
    if(!code||!cart||typeof cart.addToCart!=='function'){if(href)location.href=href;return}
    b.disabled=true;b.classList.add('is-busy');
@@ -84,7 +86,7 @@
   var name=el('a','okc-name',d.name);name.href=d.url;
   var foot=el('div','okc-foot');
   if(d.form){var fb=d.form.querySelector('button');if(fb){fb.classList.add('okc-add');if(!fb.querySelector('svg'))fb.prepend(cartIcon());if(!fb.querySelector('span'))fb.appendChild(el('span','','Do košíku'))}foot.appendChild(d.form)}
-  else{var b=addButton(d.code||codeFor(d.url),d.url);if(d.onAdd){b=b.cloneNode(true);b.addEventListener('click',function(e){e.preventDefault();d.onAdd(b)})}foot.appendChild(b)}
+  else{var b=addButton(d.code||codeFor(d.url),d.url);if(d.onAdd){b=b.cloneNode(true);b.addEventListener('click',function(e){e.preventDefault();try{b.blur()}catch(x){}d.onAdd(b)})}foot.appendChild(b)}
   card.append(pic,rating(d.rating||0,d.count||0),name,el('div','okc-pricebox'),el('div','okc-stock'),foot);
   window.oklaCardUpdate(card,d);
   return card;

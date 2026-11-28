@@ -37,7 +37,7 @@ SRC = r'''/* Okla – THE product card, one look for every product on the site: 
   --okc-badge-bg:#0859d8;--okc-badge-fg:#fff;--okc-badge-size:12px;
   /* the shop's own "Do košíku" button, exactly as it was */
   --okc-btn-h:35px;--okc-btn-bg:#fff;--okc-btn-line:#d9e4f9;--okc-btn-fg:#164194;--okc-btn-size:14px;--okc-btn-radius:6px;
-  --okc-btn-hover-bg:#f1f7ff;--okc-btn-hover-line:#5796f9;--okc-btn-hover-fg:#0642a2;
+  --okc-btn-hover-bg:#dbe5f6;--okc-btn-hover-line:#b5cae8;--okc-btn-hover-fg:#053d96;--okc-btn-card-hover:#dbe5f6;
   --okc-font:'Open Sans',system-ui,sans-serif;
   /* the few heavier places (the build caps plain weights at 600, not these): prices and big promo headings, the menu */
   --okla-bold:700;--okla-semi:650;--okla-price-bold:800;
@@ -81,6 +81,12 @@ html body .okc-sale--new@G{min-width:8em!important}
 html body .okc-disc@G{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;z-index:3!important;display:grid!important;place-items:center!important;width:var(--okc-disc)!important;height:var(--okc-disc)!important;border-radius:50%!important;background:var(--okc-disc-bg)!important;color:var(--okc-disc-fg)!important;-webkit-text-fill-color:currentColor!important;font:600 13px/1 var(--okc-font)!important;letter-spacing:-.02em!important;box-shadow:none!important;border:0!important}
 html body .okc-add@G{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:auto!important;min-width:0!important;max-width:100%!important;height:var(--okc-btn-h)!important;min-height:0!important;margin:0!important;padding:0 14px!important;border:1px solid var(--okc-btn-line)!important;border-radius:var(--okc-btn-radius)!important;background:var(--okc-btn-bg)!important;background-image:none!important;color:var(--okc-btn-fg)!important;-webkit-text-fill-color:currentColor!important;font:600 var(--okc-btn-size)/14px var(--okc-font)!important;letter-spacing:normal!important;text-transform:none!important;box-shadow:none!important;transform:none!important;filter:none!important;cursor:pointer!important;overflow:visible!important;transition:background-color .15s,border-color .15s!important}
 html body .okc-add@G:hover,html body .okc-add@G:focus-visible{background:var(--okc-btn-hover-bg)!important;border-color:var(--okc-btn-hover-line)!important;color:var(--okc-btn-hover-fg)!important;box-shadow:none!important;transform:none!important}
+/* "Do košíku" behaves the same everywhere as on the homepage rows: hovering the card tints the button #dbe5f6 (its edge
+   too); hovering the button itself tints it with a #b5cae8 edge and darker text - our own cards and the shop's cards in
+   every listing, the cart dialog and its suggestions included */
+html body :is(.okc-card,#content .products .product,#content .okla-cards>.product):hover .okc-add@G:not(#okc17#okc18),
+html body :is(#content .products .product,#content .okla-cards>.product):hover .p-tools .btn-cart@G:not(#okc17#okc18){background:var(--okc-btn-card-hover)!important;border-color:var(--okc-btn-card-hover)!important;color:var(--okc-btn-hover-fg)!important}
+html body .okc-add@G:not(#okc17#okc18#okc19):hover,html body :is(#content .products .product,#content .okla-cards>.product) .p-tools .btn-cart@G:not(#okc17#okc18#okc19):hover{background:var(--okc-btn-hover-bg)!important;border-color:var(--okc-btn-hover-line)!important;color:var(--okc-btn-hover-fg)!important}
 html body .okc-add@G>span{display:block!important;font:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
 html body .okc-add@G svg{display:block!important;flex:none!important;width:20px!important;height:20px!important;margin:0!important;fill:currentColor!important;color:inherit!important}
 html body .okc-add@G::before,html body .okc-add@G::after{display:none!important}
