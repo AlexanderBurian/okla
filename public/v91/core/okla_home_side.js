@@ -225,6 +225,8 @@
   {img:'tembed',href:'/lilygo-t-embed-cc1101-multifunkcni-esp32-s3/',alt:'LILYGO T-Embed CC1101',price:2590}
  ];
  function buildShowcase(){
+  document.documentElement.classList.add('okla-showcase-page');
+  document.documentElement.style.setProperty('--okla-showcase-blue','#bbe0f9');
   var t=shuffled(SHOWCASE.slice());
   showcaseBlock('okla-side-left','left',t[0]);showcaseBlock('okla-side-right','right',t[1]);
   if(typeof layout==='function')layout();
@@ -398,9 +400,9 @@
   left.classList.add('is-on');
   right.classList.add('is-on');
   /* The showcase is a page-margin skin, not a narrow banner. Each side starts
-     at the viewport edge and continues one hidden third under the main island;
-     the island's z-index masks that third, leaving two thirds visible. Its
-     white-to-black stage then continues as pure black to the page bottom. */
+     at the viewport edge and continues one hidden third under the main island.
+     The island's z-index masks that third, so the platform is cleanly cut by
+     the content edge while its product stays centred in the visible two thirds. */
   if(left.classList.contains('okla-side-art--showcase')){
    var docH=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)/z;
    var showTop=c.top+sy;
