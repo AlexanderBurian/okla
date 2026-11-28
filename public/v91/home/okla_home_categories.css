@@ -72,7 +72,5 @@ html body.type-index .overall-wrapper>.content-wrapper.latest-contribution-box:n
 @media(min-width:992px){
   html body.type-index #content #okla-cat-circles:not(#okcc-a#okcc-b#okcc-c#okcc-d) .okcc-circle{max-width:128px!important}
 }
-/* phones: the hero is one slide only - no dots */
-@media(max-width:767px){
-  html body.type-index #content :is(.okla-hero__dots,#okla-v61-dots):not(#okcc-a#okcc-b#okcc-c#okcc-d#okcc-e){display:none!important}
-}
+/* the hero is one slide only, on phones and PC - no dots */
+html body.type-index #content :is(.okla-hero__dots,#okla-v61-dots):not(#okcc-a#okcc-b#okcc-c#okcc-d#okcc-e){display:none!important}
