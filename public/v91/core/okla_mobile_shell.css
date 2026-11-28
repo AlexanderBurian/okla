@@ -309,3 +309,20 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__input:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i#okms-j){font:400 16px/1 'Open Sans',Arial,sans-serif!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important}
   html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__input::placeholder{color:#8d97a5!important;-webkit-text-fill-color:#8d97a5!important}
 }
+
+/* Final compact phone header: both the permanent logo row and the optional search row use substantially less
+   vertical space. The logo and language flag sit at the very top without sacrificing their tap targets. */
+@media(max-width:767px){
+  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){padding:0 10px 3px!important}
+  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okm61-top{height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;align-items:flex-start!important}
+  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okm61-logo{height:30px!important;display:flex!important;align-items:flex-start!important}
+  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okm61-logo img{max-height:28px!important;width:auto!important;margin-top:0!important}
+  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okla-m-lang{width:32px!important;height:32px!important;min-height:32px!important;flex-basis:32px!important;margin:0 -4px 0 auto!important;align-self:flex-start!important}
+  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okla-m-lang svg,
+  html.okla-m-stuck body #header #okla-v61-header:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k) .okla-m-lang img{width:23px!important;height:23px!important}
+  html.okla-m-stuck:not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-wrap:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){height:48px!important}
+  html body #header #okla-v61-header .okla-m-sbar-band:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){padding:3px 12px 6px!important}
+  html body #header #okla-v61-header .okla-m-sbar:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){height:36px!important;border-radius:10px!important;padding:0 11px 0 5px!important}
+  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__icon:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){width:18px!important;height:18px!important}
+  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__input:not(#okmc-a#okmc-b#okmc-c#okmc-d#okmc-e#okmc-f#okmc-g#okmc-h#okmc-i#okmc-j#okmc-k){font-size:14px!important}
+}

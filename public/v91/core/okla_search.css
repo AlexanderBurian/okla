@@ -1,16 +1,16 @@
 /* Okla desktop search: the page behind is blurred, the search field stays sharp above it, and the suggestion panel
    hangs right under the field, as on Alza. */
-.okla-search-overlay{position:fixed;inset:0;z-index:9990;background:rgba(6,14,28,.32);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .62s cubic-bezier(.45,0,.25,1),-webkit-backdrop-filter .62s cubic-bezier(.45,0,.25,1),backdrop-filter .62s cubic-bezier(.45,0,.25,1),visibility 0s linear .62s}
+.okla-search-overlay{position:fixed;inset:0;z-index:9990;background:rgba(6,14,28,.24);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .62s cubic-bezier(.45,0,.25,1),-webkit-backdrop-filter .62s cubic-bezier(.45,0,.25,1),backdrop-filter .62s cubic-bezier(.45,0,.25,1),visibility 0s linear .62s}
 /* Only the open layer takes clicks, so a click right after closing reaches the page while the blur fades out. */
-html.okla-search-open .okla-search-overlay{opacity:1;visibility:visible;pointer-events:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .62s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter .62s cubic-bezier(.22,1,.36,1),backdrop-filter .62s cubic-bezier(.22,1,.36,1),visibility 0s}
+html.okla-search-open .okla-search-overlay{opacity:1;visibility:visible;pointer-events:auto;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:opacity .62s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter .62s cubic-bezier(.22,1,.36,1),backdrop-filter .62s cubic-bezier(.22,1,.36,1),visibility 0s}
 html.okla-search-open body #header .header-top .search{position:relative!important;z-index:9991!important}
 /* The header is a layer of its own (z-index 800), so the field inside it could not rise above the page's blur and was
    blurred too. While the search is open the header comes above the blur and blurs itself with the same veil drawn
    over its own content (logo, icons, category bar); the field and its suggestions sit above that veil, sharp. */
 @media(min-width:992px){
   html.okla-search-open body #header#header{z-index:9993!important}
-  body #header#header::after{content:""!important;position:absolute!important;inset:0!important;z-index:9990!important;display:block!important;background:rgba(6,14,28,.32)!important;-webkit-backdrop-filter:blur(0)!important;backdrop-filter:blur(0)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .62s cubic-bezier(.45,0,.25,1),-webkit-backdrop-filter .62s cubic-bezier(.45,0,.25,1),backdrop-filter .62s cubic-bezier(.45,0,.25,1),visibility 0s linear .62s!important}
-  html.okla-search-open body #header#header::after{opacity:1!important;visibility:visible!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important;transition:opacity .62s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter .62s cubic-bezier(.22,1,.36,1),backdrop-filter .62s cubic-bezier(.22,1,.36,1),visibility 0s!important}
+  body #header#header::after{content:""!important;position:absolute!important;inset:0!important;z-index:9990!important;display:block!important;background:rgba(6,14,28,.24)!important;-webkit-backdrop-filter:blur(0)!important;backdrop-filter:blur(0)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .62s cubic-bezier(.45,0,.25,1),-webkit-backdrop-filter .62s cubic-bezier(.45,0,.25,1),backdrop-filter .62s cubic-bezier(.45,0,.25,1),visibility 0s linear .62s!important}
+  html.okla-search-open body #header#header::after{opacity:1!important;visibility:visible!important;-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important;transition:opacity .62s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter .62s cubic-bezier(.22,1,.36,1),backdrop-filter .62s cubic-bezier(.22,1,.36,1),visibility 0s!important}
   html.okla-search-open body #header#header .search{position:relative!important;z-index:9992!important}
 }
 html.okla-search-open body #header .search-whisperer{display:none!important}
@@ -45,8 +45,8 @@ html.okla-search-open .okla-search-panel{display:block}
    same colour, so the header and the page beneath it are dimmed exactly the same); only the field and its suggestions
    stay bright above it. While searching, the category menu does not open and its panel / its own veil are hidden. */
 @media(min-width:992px){
-  html.okla-search-open .okla-search-overlay:not(#osr-a#osr-b){background:rgba(6,14,28,.32)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
-  html.okla-search-open body #header#header:not(#osr-a#osr-b)::after{background:rgba(6,14,28,.32)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
+  html.okla-search-open .okla-search-overlay:not(#osr-a#osr-b){background:rgba(6,14,28,.24)!important;-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important}
+  html.okla-search-open body #header#header:not(#osr-a#osr-b)::after{background:rgba(6,14,28,.24)!important;-webkit-backdrop-filter:blur(4px)!important;backdrop-filter:blur(4px)!important}
   html.okla-search-open body #header #okla-catbar:not(#osr-a#osr-b) .okcb-list{pointer-events:none!important}
   html.okla-search-open body #header #okla-catbar:not(#osr-a#osr-b) .okcb-panel{display:none!important}
   html.okla-search-open body .okcb-dim:not(#osr-a#osr-b){display:none!important}
@@ -57,6 +57,8 @@ html.okla-search-open .okla-search-panel{display:block}
    grey, whose corners showed bright outside the field's rounded corners on the veil */
 @media(min-width:992px){
   html body #header .search .search-form:not(#osr-a#osr-b){border-radius:8px!important;background-clip:padding-box!important}
+  html.okla-search-open body #header .search:not(#osr-a#osr-b){isolation:isolate!important;transform:translateZ(0)!important}
+  html.okla-search-open body #header .search .search-form:not(#osr-a#osr-b){overflow:hidden!important;box-shadow:0 0 0 1px rgba(8,89,216,.12)!important}
 }
 
 /* Opening and closing use the same calm blur transition; keeping the hidden veil alive until the fade completes
