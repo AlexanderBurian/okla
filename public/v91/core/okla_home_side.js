@@ -149,7 +149,9 @@
   if(measurePage()){buildPod();return}
   /* every page without its own stage, every other load: both margins a promo panel instead of the hand and the product */
   var pick=shuffled(RIGHT.slice());
-  if(Math.random()<0.5||location.hash==='#okla-promo'){buildPromo();return}
+  var r=Math.random();
+  if(location.hash==='#okla-spot'||(location.hash!=='#okla-promo'&&r<0.34)){buildSpot();return}
+  if(r<0.67||location.hash==='#okla-promo'){buildPromo();return}
   block('okla-side-left','left',
    '<a class="okla-side-art__link" href="/obchodni-podminky/">'+
    '<div class="okla-side-art__img okla-side-art__img--phone" role="img" aria-label="Ruka s telefonem Okla"></div>'+
@@ -158,6 +160,34 @@
   renderRight(pick);
  }
  function isHome(){return location.pathname==='/'||location.pathname===''}
+ /* The spotlight banner (as the big shops' tall product banners): white at the top turning into our blue towards the
+    bottom, a three-line heading, three plain facts about the product (true ones, no prices or promises), the product's
+    best picture at the bottom and "Více zde »". Only the products with the finest pictures; each margin a different one. */
+ var SPOTS=[
+  {img:'flipperzero',href:'/flipper-zero-kapesni-multitool-pro-elektroniku/',alt:'Flipper Zero',head:['Flipper Zero','do kapsy','každého kutila'],
+   facts:[['Sub-GHz rádio','ovladače a čidla'],['NFC a RFID','čtení i emulace'],['Infra port','jeden ovladač na vše']]},
+  {img:'wmt10',href:'/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/',alt:'FNIRSI WMT-10 vlhkoměr',head:['Vlhkost','dřeva a zdiva','bez vpichů'],
+   facts:[['Bezkontaktní','přiložit a změřit'],['Dřevo i zdivo','jeden přístroj'],['Barevný displej','hodnota na první pohled']]},
+  {img:'lcrp1',href:'/fnirsi-lcr-p1-tester-soucastek/',alt:'FNIRSI LCR-P1 tester součástek',head:['Změřte','každou','součástku'],
+   facts:[['R, L, C','odpor, indukčnost, kapacita'],['Diody a tranzistory','pozná je sám'],['Barevný displej','výsledek hned']]}
+ ];
+ function buildSpot(){
+  var t=shuffled(SPOTS.slice());
+  spotBlock('okla-side-left','left',t[0]);spotBlock('okla-side-right','right',t[1]);
+  if(typeof layout==='function')layout();
+ }
+ function spotBlock(id,side,t){
+  var base=window.__oklaAssetBase||'';
+  var d=block(id,side,
+   '<a class="okla-spot" href="'+t.href+'" aria-label="'+t.alt+'">'+
+   '<strong class="okla-spot__head">'+t.head.join('<br>')+'</strong>'+
+   '<span class="okla-spot__facts">'+t.facts.map(function(f){return '<span class="okla-spot__fact"><b>'+f[0]+'</b><span>'+f[1]+'</span></span>'}).join('')+'</span>'+
+   '<img class="okla-spot__img" src="'+base+'v91/img/side/promo/'+t.img+'.webp" alt="" decoding="async">'+
+   '<span class="okla-spot__btn">Více zde »</span>'+
+   '</a>');
+  d.classList.add('okla-side-art--promo','okla-side-art--spot');
+  return d;
+ }
  /* The promo (homepage, both margins), laid out one to one like the big shops' side banners: an upright rectangle -
     a yellow head ("výběr okla" and the category in two big lines), under it two narrower products side by side (the
     right one lower) and a wide one across the whole width, never over each other, each with its price in a yellow
@@ -318,9 +348,10 @@
   if(left.classList.contains('okla-side-art--promo')){
    var isl=document.querySelector('#content .banners-row'),circ=document.getElementById('okla-cat-circles');
    var ir=(isl||card).getBoundingClientRect(),ib=(circ||isl||card).getBoundingClientRect();
-   var ph=Math.round(Math.max(420,(ib.bottom-ir.top)/z)*0.9),GAP=24,pw=Math.min(190,Math.round(ph*0.31),Math.floor(space-2*GAP));
+   var spot=left.classList.contains('okla-side-art--spot');
+   var ph=Math.round(Math.max(420,(ib.bottom-ir.top)/z)*0.9),GAP=24,pw=Math.min(spot?220:190,Math.round(ph*(spot?0.36:0.31)),Math.floor(space-2*GAP));
    /* a fixed upright rectangle (as the big shops' side banners: about 1 : 3) */
-   left.style.width=right.style.width=pw+'px';left.style.height=right.style.height=Math.round(pw*3)+'px';left.style.maxHeight=right.style.maxHeight='';
+   left.style.width=right.style.width=pw+'px';left.style.height=right.style.height=Math.round(pw*(spot?3.1:3))+'px';left.style.maxHeight=right.style.maxHeight='';
    left.style.top=right.style.top=(ir.top/z+sy)+'px';
    left.style.left=(c.left+sx-pw-GAP)+'px';right.style.left=(c.right+sx+GAP)+'px';
    card.style.minHeight='';

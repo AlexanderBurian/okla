@@ -8,7 +8,9 @@
 (function(){
  'use strict';
  if(window.__oklaArticleProductsV1)return;window.__oklaArticleProductsV1=true;
- var COUNT=3;
+ /* PC: the column runs down the whole article (as many cards as fit beside its text, 3 at least); elsewhere 3 */
+ var PC=window.matchMedia('(min-width:992px)');
+ var COUNT=PC.matches?14:3;
 
  function path(href){try{return new URL(href,location.href).pathname.replace(/\/?$/,'/')}catch(e){return ''}}
  function cardHref(card){var a=card.querySelector('a.name[href],a.image[href],a[href]');return a?path(a.getAttribute('href')):''}
@@ -50,6 +52,16 @@
   var lay=aside.closest('.okla-clanek__layout');
   if(lay){lay.style.removeProperty('display');lay.style.removeProperty('grid-template-columns')}
   document.documentElement.classList.add('okla-art-products-on');
+  /* as many as fit beside the article's text: all shown, then the last ones hidden while the column runs past it */
+  function fit(){
+   var cards=[].slice.call(box.children),main=lay&&[].slice.call(lay.children).filter(function(c){return c!==aside&&!aside.contains(c)})[0];
+   cards.forEach(function(c){c.style.removeProperty('display')});
+   if(!PC.matches||!main)return;
+   var limit=main.getBoundingClientRect().bottom;
+   for(var i=cards.length-1;i>=3&&cards[i].getBoundingClientRect().bottom>limit;i--)cards[i].style.setProperty('display','none','important');
+  }
+  fit();addEventListener('load',fit,{once:true});[600,1500,3500].forEach(function(t){setTimeout(fit,t)});
+  var ft=0;addEventListener('resize',function(){clearTimeout(ft);ft=setTimeout(fit,150)},{passive:true});
   return true;
  }
 
