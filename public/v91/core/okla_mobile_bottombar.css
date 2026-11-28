@@ -5,8 +5,8 @@
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h){
     position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;z-index:1000!important;
     display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:stretch!important;gap:0!important;
-    width:100%!important;height:calc(52px + env(safe-area-inset-bottom,0px))!important;min-height:0!important;max-height:none!important;
-    margin:0!important;padding:0 4px env(safe-area-inset-bottom,0px)!important;box-sizing:border-box!important;
+    width:100%!important;height:calc(52px + max(0px, env(safe-area-inset-bottom,0px) - 12px))!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0 4px max(0px, env(safe-area-inset-bottom,0px) - 12px)!important;box-sizing:border-box!important;
     border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;outline:none!important;overflow:visible!important
   }
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h)>.okla-tb-bg{display:none!important}
@@ -44,7 +44,7 @@
 /* The cart's and step 3's button panel sits right on the bar (it waited 62 px above the edge - the old bar's height -
    leaving a 4 px gap); a white fill under it closes any gap for a moment while the phone's own bars move. */
 @media(max-width:767px){
-  html.okla-tb-on body:is(.in-kosik,.in-krok-2):not(#obn-a#obn-b#obn-c#obn-d#obn-e#obn-f#obn-g#obn-h) #content .okla-step-nav{bottom:calc(52px + env(safe-area-inset-bottom,0px))!important}
+  html.okla-tb-on body:is(.in-kosik,.in-krok-2):not(#obn-a#obn-b#obn-c#obn-d#obn-e#obn-f#obn-g#obn-h) #content .okla-step-nav{bottom:calc(52px + max(0px, env(safe-area-inset-bottom,0px) - 12px))!important}
   html.okla-tb-on body:is(.in-kosik,.in-krok-2):not(#obn-a#obn-b#obn-c#obn-d#obn-e#obn-f#obn-g#obn-h) #content .okla-step-nav.is-stuck{box-shadow:0 -6px 18px rgba(11,37,64,.08),0 24px 0 0 #fff!important}
   /* the cart (step 1): the price to pay on the left (its label over the amount, in its own blue and size), "Pokračovat" on the right */
   html body.in-kosik:not(#obn-a#obn-b#obn-c#obn-d#obn-e#obn-f#obn-g#obn-h) #content .okla-step-nav .next-step>.next-step-back{display:none!important}
@@ -64,7 +64,8 @@
   html.okla-tb-on body:is(.in-kosik,.in-krok-2):not(#obn-a#obn-b#obn-c#obn-d#obn-e#obn-f#obn-g#obn-h#obn-i) #content .okla-step-nav.is-stuck{box-shadow:0 -6px 18px rgba(11,37,64,.08),0 90px 0 0 #fff!important}
 }
 
-/* Compact five-tab bar: 52 px (the top trimmed), a hairline on top; the pictograms (okla_mobile_downbar.js)
+/* Compact five-tab bar: 52 px (the top trimmed), sitting 12 px lower into the iPhone's bottom safe area (never below
+   the screen's edge: none where there is no such area), a hairline on top; the pictograms (okla_mobile_downbar.js)
    about 20 px in a 22 px box, #505050, 11 px under the bar's top edge, nothing behind them; the names 12 px, a shade
    darker, 7 px under the pictogram; the current item (and the one pressed or pointed at) turns Okla blue, its name bold */
 @media(max-width:767px){

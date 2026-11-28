@@ -232,15 +232,14 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
 }
 
 /* ===== the phone's search band, final: =====
-   - a touch greyer than the white header, as on kratas.cz: the header's soft shadow falls on its top and the band
-     itself is a pale grey; the field #f4f6f8 with its hairline;
+   - white like the header; the field #f4f6f8 with its hairline;
    - it tucks 1 px under the header, so no line of the page can ever show between them;
    - it comes down and goes up slowly and smoothly (1.1 s in, 0.95 s out, long soft curves);
    - tapping into it changes nothing about the band: it stays exactly where and as it is (16 px text, so the iPhone
      does not zoom the page in - that was the jerk), and the suggestions drop down from under it quickly (0.3 s) */
 @media(max-width:767px){
   html.okla-m-stuck body #header #okla-v61-header:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n) .okla-m-sbar-wrap{top:calc(100% - 1px)!important}
-  html body #header #okla-v61-header .okla-m-sbar-band:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){background:linear-gradient(to bottom,rgba(16,24,40,.055),rgba(16,24,40,0) 14px),#f8f9fa!important;box-shadow:none!important;padding-top:5px!important;transition:transform .95s cubic-bezier(.45,0,.2,1)!important}
+  html body #header #okla-v61-header .okla-m-sbar-band:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){background:#fff!important;box-shadow:none!important;padding-top:5px!important;transition:transform .95s cubic-bezier(.45,0,.2,1)!important}
   html.okla-m-stuck.okla-m-sbar-on:not(.okla-m-hidden):not(.okla-m-detail-no-sticky) body #header #okla-v61-header .okla-m-sbar-band:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){transition:transform 1.1s cubic-bezier(.16,1,.3,1)!important;box-shadow:none!important}
   html body #header #okla-v61-header .okla-m-sbar:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){background:#f4f6f8!important;border-color:#e4e6e8!important}
   html body #header #okla-v61-header .okla-m-sbar:focus-within:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){background:#fff!important;border-color:#d4d9df!important}
@@ -248,9 +247,19 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   /* while typing: the band and the header stay as they were */
   html.okla-m-sdrop-on body #header #okla-v61-header:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){box-shadow:none!important}
   html.okla-m-sdrop-on body #header #okla-v61-header:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n) .okla-m-sbar-wrap{overflow:hidden!important;z-index:auto!important}
-  html.okla-m-sdrop-on body #header #okla-v61-header:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n) .okla-m-sbar-band{transform:translate3d(0,0,0)!important;background:linear-gradient(to bottom,rgba(16,24,40,.055),rgba(16,24,40,0) 14px),#f8f9fa!important;box-shadow:none!important;transition:none!important}
+  html.okla-m-sdrop-on body #header #okla-v61-header:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n) .okla-m-sbar-band{transform:translate3d(0,0,0)!important;background:#fff!important;box-shadow:none!important;transition:none!important}
   /* the suggestions: down from under the band, quick and soft */
   html body .okla-m-sdrop:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){transition:clip-path .22s cubic-bezier(.4,0,1,1),visibility 0s linear .22s!important}
   html.okla-m-sdrop-on body .okla-m-sdrop:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){transition:clip-path .3s cubic-bezier(.2,.8,.2,1),visibility 0s!important}
   html body .okla-m-sdim:not(#okmg-a#okmg-b#okmg-c#okmg-d#okmg-e#okmg-f#okmg-g#okmg-h#okmg-i#okmg-j#okmg-k#okmg-l#okmg-m#okmg-n){transition:background-color .25s ease!important}
+}
+
+/* the search band white again (as the header), and a little taller: the field 46 px (was 40), the white around it
+   8 px above and 10 px under (was 5 and 7) */
+@media(max-width:767px){
+  html body #header #okla-v61-header .okla-m-sbar-band:not(#okmh-a#okmh-b#okmh-c#okmh-d#okmh-e#okmh-f#okmh-g#okmh-h#okmh-i#okmh-j#okmh-k#okmh-l#okmh-m#okmh-n#okmh-o){background:#fff!important;padding:8px 12px 10px!important}
+  html.okla-m-sdrop-on body #header #okla-v61-header .okla-m-sbar-band:not(#okmh-a#okmh-b#okmh-c#okmh-d#okmh-e#okmh-f#okmh-g#okmh-h#okmh-i#okmh-j#okmh-k#okmh-l#okmh-m#okmh-n#okmh-o){background:#fff!important}
+  html.okla-m-stuck body #header #okla-v61-header .okla-m-sbar-wrap:not(#okmh-a#okmh-b#okmh-c#okmh-d#okmh-e#okmh-f#okmh-g#okmh-h#okmh-i#okmh-j#okmh-k#okmh-l#okmh-m#okmh-n#okmh-o){height:66px!important}
+  html body #header #okla-v61-header .okla-m-sbar:not(#okmh-a#okmh-b#okmh-c#okmh-d#okmh-e#okmh-f#okmh-g#okmh-h#okmh-i#okmh-j#okmh-k#okmh-l#okmh-m#okmh-n#okmh-o){height:46px!important;min-height:46px!important}
+  html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__input:not(#okmh-a#okmh-b#okmh-c#okmh-d#okmh-e#okmh-f#okmh-g#okmh-h#okmh-i#okmh-j#okmh-k#okmh-l#okmh-m#okmh-n#okmh-o){height:44px!important}
 }
