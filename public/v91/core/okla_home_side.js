@@ -397,6 +397,22 @@
   right.style.top=top+'px';
   left.classList.add('is-on');
   right.classList.add('is-on');
+  /* The showcase is a page-margin skin, not a narrow banner. Each side starts
+     at the viewport edge and continues one hidden third under the main island;
+     the island's z-index masks that third, leaving two thirds visible. Its
+     white-to-black stage then continues as pure black to the page bottom. */
+  if(left.classList.contains('okla-side-art--showcase')){
+   var docH=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)/z;
+   var lw=Math.ceil(leftSpace*1.5),rw=Math.ceil(rightSpace*1.5);
+   left.style.width=lw+'px';right.style.width=rw+'px';
+   left.style.height=right.style.height=Math.ceil(docH)+'px';
+   left.style.maxHeight=right.style.maxHeight='none';
+   left.style.top=right.style.top='0px';
+   left.style.left=sx+'px';
+   right.style.left=(c.right+sx-rightSpace*.5)+'px';
+   card.style.minHeight='';
+   return;
+  }
   /* the promo: 24 px from the content, about a third as wide as it is high, as high as nine tenths of the homepage's first island (the banners and
      the category circles), level with its top */
   if(left.classList.contains('okla-side-art--promo')){
