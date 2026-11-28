@@ -246,6 +246,8 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
   html body.type-index #content#content>.homepage-group-title+*:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l#okis-m#okis-n#okis-o){margin-top:0!important}
   html body.type-index #content #okla-promo-deals .okla-campaign__card--lilygo:not(#okis-a#okis-b#okis-c#okis-d#okis-e),
   html body.type-index #content #okla-signin-strip:not(#okis-a#okis-b#okis-c#okis-d#okis-e){border:1px solid #dfe3e8!important}
+  /* the brands island: the same line as the sign-in strip (its shadow alone was too faint) */
+  html body.type-index #content #okla-brands-v1:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){border:1px solid #dfe3e8!important;box-sizing:border-box!important}
 }
 
 /* phones: the warranty strip is the manul and the button only - on a short grey strip the manul (a little smaller)

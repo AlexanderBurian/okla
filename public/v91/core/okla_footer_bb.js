@@ -1,6 +1,6 @@
 /* Okla – the footer in the Best Buy manner (okla_footer_bb.css), built over the footer okla_footer.js makes; white,
    no grey grounds, no outlines:
-   - the four icons on top go; in their place the newsletter strip, a line under it: the shop's own Shoptet newsletter
+   - the four icons on top go; the newsletter strip (no line) under the link columns, above the partners: the shop's own Shoptet newsletter
      form when it is switched on in the administration; until then the e-mail goes to the shop's registration (Shoptet
      subscribes registered customers to its newsletter unless they tick it off), filled in there for them;
    - beside the four link columns "Výdejní místa" (no link text, the map itself is the link): the Czech Republic with its 14 regions (the real borders - ČÚZK
@@ -72,7 +72,7 @@
   var row=el('div','okla-footer-news');row.id='okla-footer-news';
   var nt=el('p','okla-footer-news__head','Odebírejte novinky');
   var em=nf.querySelector('input[type=email],input[name=email]');if(em&&!em.getAttribute('placeholder'))em.setAttribute('placeholder','Váš e-mail');
-  row.append(nt,nf);content.insertBefore(row,content.firstChild);
+  row.append(nt,nf);links.appendChild(row);
   /* the copyright line: the sign, the year, the shop's name and the rights */
   var cr=shell.querySelector('.footer-bottom .copyright'),ct='© '+new Date().getFullYear()+' Okla.cz. Všechna práva vyhrazena.';if(cr&&cr.textContent!==ct)cr.textContent=ct;
   /* the payment logos with the carriers: out of the copyright line, a row of their own under the columns */

@@ -29,7 +29,11 @@
   brands.forEach(function(entry){
    var brand=entry[0],file=entry[1];
    var link=document.createElement('a');link.className='okla-brands__item';link.href='/vyhledavani/?string='+encodeURIComponent(brand);link.setAttribute('data-brand',brand);link.setAttribute('aria-label','Produkty značky '+brand);
-   var logo=document.createElement('img');logo.className='okla-brands__logo';logo.loading='lazy';logo.src=base+'v91/img/brands/'+file;logo.alt=brand;logo.decoding='async';logo.draggable=false;link.appendChild(logo);track.appendChild(link);
+   /* every logo fetched at once (quietly, after the page's own pictures): lazy ones in a sideways row only started when
+      swiped to and popped in late; each fades in once it has loaded */
+   var logo=document.createElement('img');logo.className='okla-brands__logo';logo.loading='eager';logo.setAttribute('fetchpriority','low');logo.decoding='async';logo.draggable=false;logo.alt=brand;
+   (function(img){function shown(){img.classList.add('is-loaded')}img.addEventListener('load',shown,{once:true});img.addEventListener('error',shown,{once:true});img.src=base+'v91/img/brands/'+file;if(img.complete)shown()})(logo);
+   link.appendChild(logo);track.appendChild(link);
   });
   var controls=document.createElement('span');controls.className='okla-slider-controls';
   var left=document.createElement('button'),right=document.createElement('button');left.type=right.type='button';

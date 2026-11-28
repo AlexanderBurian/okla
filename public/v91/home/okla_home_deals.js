@@ -64,10 +64,10 @@
   var main=el('div','oks-main');
   main.appendChild(el('h2','oks-title','Přihlaste se pro více výhod'));
   /* PC: the benefits as one plain line (no ticks) */
-  main.appendChild(el('p','oks-sub','Rychlejší nákup, přehled objednávek, sledování zásilky a snadná reklamace.'));
+  main.appendChild(el('p','oks-sub','Doživotní sleva 5 % na všechny nákupy, přehled objednávek, sledování zásilky a snadná reklamace.'));
   /* Mobile: the same benefits as a ticked list */
   var ul=el('ul','oks-list');
-  ['Rychlejší nákup','Přehled objednávek','Sledování zásilky','Snadná reklamace'].forEach(function(t){
+  ['Doživotní sleva 5 %','Přehled objednávek','Sledování zásilky','Snadná reklamace'].forEach(function(t){
    var li=el('li','oks-item');
    var ic=document.createElementNS('http://www.w3.org/2000/svg','svg');ic.setAttribute('viewBox','0 0 24 24');ic.setAttribute('aria-hidden','true');ic.setAttribute('class','oks-tick');ic.innerHTML='<path d="m5 12.5 4.2 4.2L19 7"/>';
    li.append(ic,document.createTextNode(t));ul.appendChild(li);

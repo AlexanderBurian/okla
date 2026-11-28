@@ -18,7 +18,6 @@
   ['.okla-slider-shell>.okla-slider-viewport','.okla-slider-track'],
   ['#okla-deals .okd-track',''],
   ['.olg-band .olg-track',''],
-  ['#okla-news-v55 .okn-grid',''],
   ['#okla-cat-circles .okcc-row',''],
   ['#okla-cart-recs .ocr-grid',''],
   ['.okla-art-aside .okla-art-products','']

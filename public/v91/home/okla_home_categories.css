@@ -68,3 +68,7 @@ html body.type-index .overall-wrapper>.content-wrapper.latest-contribution-box:n
   /* a product slider ends with ~42px of its own room under the cards: the next block needs less on top */
   html body.type-index #content#content>.okla-slider-shell+*:not(#okgap-a#okgap-b#okgap-c){margin-top:16px!important}
 }
+/* PC: the circles a little smaller (128 px, was 150) - the product picture inside fills the circle, so it shrinks with it */
+@media(min-width:992px){
+  html body.type-index #content #okla-cat-circles:not(#okcc-a#okcc-b#okcc-c#okcc-d) .okcc-circle{max-width:128px!important}
+}

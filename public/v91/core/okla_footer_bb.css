@@ -55,3 +55,23 @@ html body #signature:not(#ofb-a#ofb-b#ofb-c){width:0!important;height:0!importan
   html body #okla-footer-shell[data-okla-bb] a.okla-footer-map .okla-footer-map__svg:not(#ofb-a#ofb-b#ofb-c){max-width:360px!important;margin:4px auto 8px!important}
   html body #okla-footer-shell[data-okla-bb] #okla-footer-links:not(#ofb-a#ofb-b#ofb-c){margin-bottom:28px!important}
 }
+
+/* the newsletter smaller, under the link columns and above the partners (no line above or under it); the copyright
+   line with less air above and under it */
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){order:0!important;justify-content:flex-start!important;align-self:start!important;gap:20px!important;margin:6px 0 0!important;padding:0!important;border:0!important}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news .okla-footer-news__head:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){font-size:15px!important}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news form:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){flex:0 1 480px!important;flex-wrap:nowrap!important;max-width:480px!important}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){flex:1 1 auto!important;min-width:0!important;height:40px!important;font-size:14px!important}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(button,input[type=submit]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){height:40px!important;padding:0 16px!important;font-size:13.5px!important;white-space:nowrap!important}
+html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){padding-top:18px!important;padding-bottom:18px!important}
+@media(min-width:992px){
+  html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){grid-column:1/5!important;grid-row:2!important}
+  html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){margin-bottom:24px!important}
+}
+/* phones and tablets: one compact block - the short heading, then the field and the button side by side */
+@media(max-width:991px){
+  html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){grid-column:1/-1!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;margin:4px 0 0!important;text-align:left!important}
+  html body #okla-footer-shell[data-okla-bb] #okla-footer-news .okla-footer-news__head:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){font-size:15px!important}
+  html body #okla-footer-shell[data-okla-bb] #okla-footer-news form:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){flex:0 0 auto!important;max-width:none!important;width:100%!important}
+  html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){padding-top:12px!important;padding-bottom:12px!important;gap:8px!important}
+}

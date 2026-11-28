@@ -47,3 +47,7 @@ html body #content #okla-brands-v1 .okla-brands__item{display:flex!important;fle
 @media(hover:hover) and (pointer:fine){html body #content #okla-brands-v1 .okla-brands__viewport{cursor:grab}}
 html body #content #okla-brands-v1 .okla-brands__viewport.is-dragging:not(#okb-a#okb-b#okb-c#okb-d#okb-e#okb-f){cursor:grabbing!important;scroll-snap-type:none!important;user-select:none!important;-webkit-user-select:none!important}
 html body #content #okla-brands-v1 .okla-brands__viewport.is-dragging a{pointer-events:none}
+
+/* each logo fades in softly once loaded (okla_home_brands.js; copies made for the endless row are loaded already) */
+#okla-brands-v1 .okla-brands__logo{opacity:0;transition:opacity .45s ease}
+#okla-brands-v1 .okla-brands__logo.is-loaded,#okla-brands-v1 [data-okla-loop] .okla-brands__logo{opacity:1}
