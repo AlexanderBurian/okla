@@ -163,15 +163,38 @@
  /* The spotlight banner (as the big shops' tall product banners): white at the top turning into our blue towards the
     bottom, a three-line heading, three plain facts about the product (true ones, no prices or promises), the product's
     best picture at the bottom and "Více zde »". Only the products with the finest pictures; each margin a different one. */
+ /* pictograms in front of the facts (plain line drawings in the heading's navy) */
+ var ICON={
+  radio:'<circle cx="12" cy="12" r="1.6"/><path d="M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.6 18.4a9 9 0 0 1 0-12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+  nfc:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9 9.5a4 4 0 0 1 0 5M12 8a6.5 6.5 0 0 1 0 8M15 6.8a8.5 8.5 0 0 1 0 10.4"/>',
+  ir:'<rect x="7" y="2.5" width="10" height="19" rx="3"/><circle cx="12" cy="7" r="1.6"/><path d="M10 12h4M10 15.5h4"/>',
+  touchless:'<path d="M5 12h4M15 12h4M12 5v4M12 15v4"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="12" r="9"/>',
+  brick:'<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 9.7v4.6M9 14.3V19"/>',
+  screen:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>',
+  rlc:'<path d="M2 12h4l1.5-4 3 8 3-8 3 8 1.5-4h4"/>',
+  diode:'<path d="M3 12h6M15 12h6M9 7l6 5-6 5zM15 7v10"/>'
+ };
+ /* only products with tall pictures (the Flipper Zero, wide by nature, is stood up on its end) */
  var SPOTS=[
-  {img:'flipperzero',href:'/flipper-zero-kapesni-multitool-pro-elektroniku/',alt:'Flipper Zero',head:['Flipper Zero','do kapsy','každého kutila'],
-   facts:[['Sub-GHz rádio','ovladače a čidla'],['NFC a RFID','čtení i emulace'],['Infra port','jeden ovladač na vše']]},
+  {img:'flipperzero',turn:true,href:'/flipper-zero-kapesni-multitool-pro-elektroniku/',alt:'Flipper Zero',head:['Flipper Zero','do kapsy','každého kutila'],
+   facts:[['radio','Sub-GHz rádio','ovladače a čidla'],['nfc','NFC a RFID','čtení i emulace'],['ir','Infra port','jeden ovladač na vše']]},
   {img:'wmt10',href:'/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/',alt:'FNIRSI WMT-10 vlhkoměr',head:['Vlhkost','dřeva a zdiva','bez vpichů'],
-   facts:[['Bezkontaktní','přiložit a změřit'],['Dřevo i zdivo','jeden přístroj'],['Barevný displej','hodnota na první pohled']]},
+   facts:[['touchless','Bezkontaktní','přiložit a změřit'],['brick','Dřevo i zdivo','jeden přístroj'],['screen','Barevný displej','hodnota na první pohled']]},
   {img:'lcrp1',href:'/fnirsi-lcr-p1-tester-soucastek/',alt:'FNIRSI LCR-P1 tester součástek',head:['Změřte','každou','součástku'],
-   facts:[['R, L, C','odpor, indukčnost, kapacita'],['Diody a tranzistory','pozná je sám'],['Barevný displej','výsledek hned']]}
+   facts:[['rlc','R, L, C','odpor, indukčnost, kapacita'],['diode','Diody a tranzistory','pozná je sám'],['screen','Barevný displej','výsledek hned']]}
  ];
+ /* the page's own backdrop under the banners: the header's white turning, softly, into a light blue that then runs on
+    down the whole page (the banners have no box: they are part of it) */
+ var SPOT_BLUE='#bbe0f9';
+ function spotBackground(){
+  var z=window.__oklaDZ||1,sy=window.pageYOffset,hd=document.getElementById('header'),hb=hd?(hd.getBoundingClientRect().bottom+sy)/z:0;
+  var bg=document.getElementById('okla-pod-backdrop');
+  if(!bg){bg=document.createElement('div');bg.id='okla-pod-backdrop';bg.setAttribute('aria-hidden','true');document.body.insertBefore(bg,document.body.firstChild)}
+  bg.style.top=hb+'px';bg.style.height='520px';
+  bg.style.backgroundImage='linear-gradient(180deg,#ffffff 0px,#ffffff 30px,#f3f9fe 110px,#e3f1fd 190px,#cfe7fb 280px,#c2e3fa 370px,'+SPOT_BLUE+' 460px,'+SPOT_BLUE+' 520px)';
+ }
  function buildSpot(){
+  document.documentElement.classList.add('okla-spot-page');document.documentElement.style.setProperty('--okla-spot-blue',SPOT_BLUE);
   var t=shuffled(SPOTS.slice());
   spotBlock('okla-side-left','left',t[0]);spotBlock('okla-side-right','right',t[1]);
   if(typeof layout==='function')layout();
@@ -181,8 +204,8 @@
   var d=block(id,side,
    '<a class="okla-spot" href="'+t.href+'" aria-label="'+t.alt+'">'+
    '<strong class="okla-spot__head">'+t.head.join('<br>')+'</strong>'+
-   '<span class="okla-spot__facts">'+t.facts.map(function(f){return '<span class="okla-spot__fact"><b>'+f[0]+'</b><span>'+f[1]+'</span></span>'}).join('')+'</span>'+
-   '<img class="okla-spot__img" src="'+base+'v91/img/side/promo/'+t.img+'.webp" alt="" decoding="async">'+
+   '<span class="okla-spot__facts">'+t.facts.map(function(f){return '<span class="okla-spot__fact"><svg class="okla-spot__ic" viewBox="0 0 24 24" aria-hidden="true">'+ICON[f[0]]+'</svg><b>'+f[1]+'</b><span>'+f[2]+'</span></span>'}).join('')+'</span>'+
+   '<span class="okla-spot__pic'+(t.turn?' okla-spot__pic--turn':'')+'"><img class="okla-spot__img" src="'+base+'v91/img/side/promo/'+t.img+'.webp" alt="" decoding="async"></span>'+
    '<span class="okla-spot__btn">Více zde »</span>'+
    '</a>');
   d.classList.add('okla-side-art--promo','okla-side-art--spot');
@@ -355,6 +378,7 @@
    left.style.top=right.style.top=(ir.top/z+sy)+'px';
    left.style.left=(c.left+sx-pw-GAP)+'px';right.style.left=(c.right+sx+GAP)+'px';
    card.style.minHeight='';
+   if(spot)spotBackground();
    return;
   }
   /* the podium stage: level with the content's top, its cut side under the content's edge, its own height */
