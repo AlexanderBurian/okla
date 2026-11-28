@@ -75,3 +75,13 @@ html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c
   html body #okla-footer-shell[data-okla-bb] #okla-footer-news form:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){flex:0 0 auto!important;max-width:none!important;width:100%!important}
   html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){padding-top:12px!important;padding-bottom:12px!important;gap:8px!important}
 }
+
+/* the newsletter ends before the language column (PC); its field in our field style - no browser ring: a calm grey
+   edge, a darker one on hover, our blue one while typing */
+@media(min-width:992px){
+  html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){grid-column:1/4!important}
+  html body #okla-footer-shell[data-okla-bb] #okla-footer-news form:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){flex:1 1 auto!important;max-width:none!important}
+}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){outline:0!important;box-shadow:none!important;border:1px solid #c3cbd5!important;border-radius:6px!important;transition:border-color .2s ease,box-shadow .2s ease!important}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):hover:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){border-color:#8d99a8!important}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):focus:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){border-color:#0859d8!important;box-shadow:0 0 0 3px rgba(8,89,216,.12)!important;outline:0!important}
