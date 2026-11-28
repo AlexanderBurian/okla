@@ -63,7 +63,8 @@
   '/f62-prekladove-chytre-bryle-cerne/':[SLUCHATKA,DIKTAFON]
  };
  function here(){var p=location.pathname;if(p.charAt(p.length-1)!=='/')p+='/';return p}
- function items(){return MAP[here()]||null}
+ /* every product page gets three: its hand-picked companions first (where there are some), then filled up */
+ function items(){return MAP[here()]||[]}
  function pathOf(u){try{return new URL(u,location.origin).pathname}catch(e){return ''}}
  /* The companions are checked against the shop's current products (okla_live_catalog.js): a product the shop no longer
     has is left out, the others take the current price, picture and cart ids, and the panel is filled up to three with
@@ -85,6 +86,15 @@
      var p=byPath[u];if(out.length>=3||seen[u]||!usable(p)||p.defaultCategory!==me.defaultCategory)return;seen[u]=1;
      var note=String(p.shortDescription||'').replace(/\s+/g,' ').trim();if(note.length>60)note=note.slice(0,57).replace(/\s+\S*$/,'')+'…';
      out.push({pid:p.pid,prc:p.prc,name:p.name,note:note||p.defaultCategory,price:p.price,href:u,img:p.image});
+    });
+   }
+   /* still fewer than three (a small category, or a product with no category of its own): the cheaper products in stock
+      from the other categories - small things worth adding - the cheapest first */
+   if(out.length<3){
+    Object.keys(byPath).filter(function(u){return !seen[u]&&usable(byPath[u])}).sort(function(a,b){return byPath[a].price-byPath[b].price}).forEach(function(u){
+     var p=byPath[u];if(out.length>=3||seen[u])return;seen[u]=1;
+     var note=String(p.shortDescription||'').replace(/\s+/g,' ').trim();if(note.length>60)note=note.slice(0,57).replace(/\s+\S*$/,'')+'…';
+     out.push({pid:p.pid,prc:p.prc,name:p.name,note:note||p.defaultCategory||'',price:p.price,href:u,img:p.image});
     });
    }
    return out.length?out:null;

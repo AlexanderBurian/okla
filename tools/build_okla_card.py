@@ -85,11 +85,11 @@ html body .okc-add@G:hover,html body .okc-add@G:focus-visible{background:var(--o
    never a line icon added on top */
 html body .okc-add@G:not(#okc17#okc18#okc19#okc20) svg{display:none!important}
 html body .okc-add@G:not(#okc17#okc18#okc19#okc20)::before{content:""!important;display:block!important;flex:none!important;width:var(--okla-card-btn-icon,20px)!important;height:var(--okla-card-btn-icon,20px)!important;margin:0!important;background:currentColor!important;-webkit-mask:var(--okla-card-btn-cart) center/contain no-repeat!important;mask:var(--okla-card-btn-cart) center/contain no-repeat!important}
-/* "Do košíku" behaves the same everywhere as on the homepage rows: hovering the card tints the button #dbe5f6 (its edge
-   too); hovering the button itself the same tint (its edge too) with darker text - our own cards and the shop's cards in
+/* "Do košíku" behaves the same everywhere: hovering the button itself the same tint (its edge too) with darker text - our own cards and the shop's cards in
    every listing, the cart dialog and its suggestions included */
-html body :is(.okc-card,#content .products .product,#content .okla-cards>.product):hover .okc-add@G:not(#okc17#okc18),
-html body :is(#content .products .product,#content .okla-cards>.product):hover .p-tools .btn-cart@G:not(#okc17#okc18){background:var(--okc-btn-card-hover)!important;border-color:var(--okc-btn-card-hover)!important;color:var(--okc-btn-hover-fg)!important}
+/* hovering the card leaves the button as it is - only the button itself reacts (the homepage rows' old card-hover tint
+   undone too) */
+html body :is(.okc-card,#content .products .product,#content .okla-cards>.product,#content .okla-slider-track>.product):hover :is(.okc-add,.p-tools .btn-cart)@G:not(#okc17#okc18#okc19):not(:hover){background:var(--okc-btn-bg)!important;border-color:var(--okc-btn-line)!important;color:var(--okc-btn-fg)!important}
 html body .okc-add@G:not(#okc17#okc18#okc19):hover,html body :is(#content .products .product,#content .okla-cards>.product) .p-tools .btn-cart@G:not(#okc17#okc18#okc19):hover{background:var(--okc-btn-hover-bg)!important;border-color:var(--okc-btn-hover-line)!important;color:var(--okc-btn-hover-fg)!important}
 html body .okc-add@G>span{display:block!important;font:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
 html body .okc-add@G svg{display:block!important;flex:none!important;width:20px!important;height:20px!important;margin:0!important;fill:currentColor!important;color:inherit!important}
