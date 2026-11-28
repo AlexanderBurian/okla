@@ -147,13 +147,11 @@
  function build(){
   if(document.getElementById('okla-side-left'))return;
   if(measurePage()){buildPod();return}
-  /* Every page without its own category stage rotates four equal treatments. */
+  /* Every page without its own category stage rotates the remaining side-art treatments. */
   var pick=shuffled(RIGHT.slice());
   var r=Math.random();
-  if(location.hash==='#okla-showcase'){buildShowcase();return}
   if(location.hash==='#okla-spot'||(location.hash!=='#okla-promo'&&r<0.25)){buildSpot();return}
   if(r<0.5||location.hash==='#okla-promo'){buildPromo();return}
-  if(r<0.75){buildShowcase();return}
   block('okla-side-left','left',
    '<a class="okla-side-art__link" href="/obchodni-podminky/">'+
    '<div class="okla-side-art__img okla-side-art__img--phone" role="img" aria-label="Ruka s telefonem Okla"></div>'+
@@ -211,37 +209,6 @@
    '<span class="okla-spot__btn">Více zde »</span>'+
    '</a>');
   d.classList.add('okla-side-art--promo','okla-side-art--spot');
-  return d;
- }
- /* The fourth treatment uses the supplied black stage: one product only, its
-    live price and no copy. The tall crop exposes roughly two thirds of the
-    podium while keeping the white-to-black background untouched. */
- var SHOWCASE=[
-  {img:'flipperzero',href:'/flipper-zero-kapesni-multitool-pro-elektroniku/',alt:'Flipper Zero',price:5690},
-  {img:'cardputer',href:'/m5stack-cardputer-adv-programovatelny-mini-pocitac/',alt:'M5Stack Cardputer ADV',price:990},
-  {img:'wmt10',href:'/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/',alt:'FNIRSI WMT-10 bezkontaktní vlhkoměr',price:1189},
-  {img:'lcrp1',href:'/fnirsi-lcr-p1-tester-soucastek/',alt:'FNIRSI LCR-P1 tester součástek',price:1289},
-  {img:'th104',href:'/aneng-th104-bezkontaktni-infracerveny-teplomer-s-barevnym-displejem-50-az-550-c/',alt:'ANENG TH104 bezkontaktní teploměr',price:489},
-  {img:'tembed',href:'/lilygo-t-embed-cc1101-multifunkcni-esp32-s3/',alt:'LILYGO T-Embed CC1101',price:2590}
- ];
- function buildShowcase(){
-  document.documentElement.classList.add('okla-showcase-page');
-  document.documentElement.style.setProperty('--okla-showcase-blue','#bbe0f9');
-  var t=shuffled(SHOWCASE.slice());
-  showcaseBlock('okla-side-left','left',t[0]);showcaseBlock('okla-side-right','right',t[1]);
-  if(typeof layout==='function')layout();
- }
- function showcaseBlock(id,side,t){
-  var base=window.__oklaAssetBase||'';
-  var d=block(id,side,
-   '<a class="okla-showcase" href="'+t.href+'" aria-label="'+t.alt+'">'+
-   '<img class="okla-showcase__stage" src="'+base+'v91/img/side/showcase-stage.png" alt="" width="942" height="1675" decoding="async">'+
-   '<span class="okla-showcase__contact" aria-hidden="true"></span>'+
-   '<span class="okla-showcase__product"><img src="'+base+'v91/img/side/promo/'+t.img+'.webp" alt="" decoding="async"></span>'+
-   '<span class="okla-showcase__price" aria-hidden="true"><span class="okla-side-price__value">'+price(t.price)+'</span></span>'+
-   '</a>');
-  d.classList.add('okla-side-art--promo','okla-side-art--showcase');
-  refreshPrice(d,t);
   return d;
  }
  /* The promo (homepage, both margins), laid out one to one like the big shops' side banners: an upright rectangle -
@@ -399,23 +366,6 @@
   right.style.top=top+'px';
   left.classList.add('is-on');
   right.classList.add('is-on');
-  /* The showcase is a page-margin skin, not a narrow banner. Each side starts
-     at the viewport edge and continues one hidden third under the main island.
-     The island's z-index masks that third, so the platform is cleanly cut by
-     the content edge while its product stays centred in the visible two thirds. */
-  if(left.classList.contains('okla-side-art--showcase')){
-   var docH=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)/z;
-   var showTop=c.top+sy;
-   var lw=Math.ceil(leftSpace*1.5),rw=Math.ceil(rightSpace*1.5);
-   left.style.width=lw+'px';right.style.width=rw+'px';
-   left.style.height=right.style.height=Math.ceil(Math.max(0,docH-showTop))+'px';
-   left.style.maxHeight=right.style.maxHeight='none';
-   left.style.top=right.style.top=showTop+'px';
-   left.style.left=sx+'px';
-   right.style.left=(c.right+sx-rightSpace*.5)+'px';
-   card.style.minHeight='';
-   return;
-  }
   /* the promo: 24 px from the content, about a third as wide as it is high, as high as nine tenths of the homepage's first island (the banners and
      the category circles), level with its top */
   if(left.classList.contains('okla-side-art--promo')){

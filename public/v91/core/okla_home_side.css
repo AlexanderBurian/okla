@@ -162,30 +162,6 @@ html body .okla-side-art--pod .okla-side-pod__pic:not(#osp-a#osp-b){position:rel
 html body .okla-side-art--pod .okla-side-pod__hot:not(#osp-a#osp-b){position:absolute;z-index:2;display:block;pointer-events:auto;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
 html body .okla-side-art--pod .okla-side-pod__hot:focus-visible{outline:2px solid #0859d8;outline-offset:2px}
 
-/* One-product showcase. The page itself carries the quiet reference blue, so
-   gaps between white content islands never expose the old grey. JS makes each
-   side 1.5x the visible margin and the main island masks its inner third: only
-   two thirds of the platform remain visible, with the product centred on them. */
-html.okla-showcase-page:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:var(--okla-showcase-blue,#bbe0f9)!important;background-image:none!important}
-html.okla-showcase-page body:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f),html.okla-showcase-page body .overall-wrapper:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:transparent!important;background-image:none!important}
-@media(min-width:992px){
-  html body .okla-side-art.okla-side-art--showcase:not(#oksa-x#oksa-y#oksa-z){overflow:hidden!important;border-radius:0!important;background:var(--okla-showcase-blue,#bbe0f9)!important;box-shadow:none!important;transform:none!important;clip-path:none!important}
-  .okla-side-art--showcase .okla-showcase{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:var(--okla-showcase-blue,#bbe0f9);color:#fff;text-decoration:none;pointer-events:auto;isolation:isolate}
-  .okla-side-art--showcase .okla-showcase__stage{position:absolute;left:0;right:0;top:0;width:100%;height:135cqw;object-fit:fill;object-position:center top;opacity:.58;filter:saturate(.58) brightness(1.06);pointer-events:none;user-select:none;-webkit-user-select:none}
-  .okla-side-art--showcase .okla-showcase__contact{position:absolute;left:21%;right:21%;top:98.5cqw;height:5.5cqw;z-index:1;border-radius:50%;background:rgba(0,58,125,.4);filter:blur(10px);transform:scaleY(.38);pointer-events:none}
-  .okla-side-art--showcase .okla-showcase__product{position:absolute;left:17%;right:17%;top:54cqw;height:45cqw;z-index:2;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
-  .okla-side-art--showcase .okla-showcase__product img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 2px 1px rgba(255,255,255,.16)) drop-shadow(0 10px 9px rgba(0,0,0,.48)) drop-shadow(0 22px 22px rgba(0,0,0,.34));transform:translateZ(0)}
-  .okla-side-art--showcase .okla-showcase__price{position:absolute;left:50%;top:111cqw;z-index:3;display:inline-flex;align-items:center;justify-content:center;min-width:18%;height:5cqw;padding:0 2.5cqw;border:1px solid rgba(255,255,255,.42);border-radius:999px;background:rgba(255,255,255,.96);box-shadow:0 10px 26px rgba(0,54,120,.34),inset 0 1px 0 #fff;color:#0b2540;font:900 2.8cqw/1 "Open Sans",Arial,sans-serif;white-space:nowrap;box-sizing:border-box;transform:translateX(-50%)}
-  .okla-side-art--showcase .okla-showcase__price .okla-side-price__value{font:inherit!important;letter-spacing:-.02em!important}
-  .okla-side-art--showcase.okla-side-art--left .okla-showcase__product{left:0;right:33.333%}
-  .okla-side-art--showcase.okla-side-art--right .okla-showcase__product{left:33.333%;right:0}
-  .okla-side-art--showcase.okla-side-art--left .okla-showcase__contact{left:4.333%;right:37.667%}
-  .okla-side-art--showcase.okla-side-art--right .okla-showcase__contact{left:37.667%;right:4.333%}
-  .okla-side-art--showcase.okla-side-art--left .okla-showcase__price{left:33.333%}
-  .okla-side-art--showcase.okla-side-art--right .okla-showcase__price{left:66.667%}
-  .okla-side-art--showcase .okla-showcase:focus-visible{outline:3px solid #0859d8;outline-offset:-3px}
-}
-
 /* the spotlight banner (okla_home_side.js): white at the top, our blue towards the bottom; heading, three facts, the
    product's picture, "Více zde »" - everything in units of the banner's own width, so it keeps its proportions */
 
