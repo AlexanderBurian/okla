@@ -120,3 +120,44 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+
+/* the pill switch's white pill slides to the clicked tab: one element moved by a spring (mass 1, stiffness 520,
+   damping just under critical) - quick, smooth, a hint of settle, like a real object; no hover look */
+(function(){
+ 'use strict';
+ if(window.__oklaPtabSlide)return;window.__oklaPtabSlide=1;
+ var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function init(ul){
+  if(ul.__oklaInd)return;ul.__oklaInd=1;
+  var ind=document.createElement('li');ind.className='okla-ptab-ind';ind.setAttribute('aria-hidden','true');ind.setAttribute('role','presentation');
+  ul.insertBefore(ind,ul.firstChild);
+  var x=0,w=0,vx=0,vw=0,tx=0,tw=0,raf=0,last=0,placed=false;
+  var K=520,C=2*Math.sqrt(K)*0.82;
+  function draw(){ind.style.setProperty('transform','translateX('+x.toFixed(2)+'px)','important');ind.style.setProperty('width',Math.max(0,w).toFixed(2)+'px','important')}
+  function target(){
+   var a=ul.querySelector(':scope > li.active > a');if(!a)return false;
+   var u=ul.getBoundingClientRect(),r=a.getBoundingClientRect();if(!r.width)return false;
+   tx=r.left-u.left-ul.clientLeft;tw=r.width;return true;
+  }
+  function step(t){
+   var dt=Math.min(0.032,(t-last)/1000||0.016);last=t;
+   var n=4,h=dt/n;
+   for(var i=0;i<n;i++){vx+=(-K*(x-tx)-C*vx)*h;x+=vx*h;vw+=(-K*(w-tw)-C*vw)*h;w+=vw*h}
+   draw();
+   if(Math.abs(x-tx)<0.3&&Math.abs(vx)<2&&Math.abs(w-tw)<0.3&&Math.abs(vw)<2){x=tx;w=tw;vx=vw=0;draw();raf=0;return}
+   raf=requestAnimationFrame(step);
+  }
+  function go(animate){
+   if(!target())return;
+   if(!placed||!animate||REDUCED){cancelAnimationFrame(raf);raf=0;x=tx;w=tw;vx=vw=0;draw();placed=true;ul.classList.add('okla-ptab-sliding');return}
+   if(!raf){last=performance.now();raf=requestAnimationFrame(step)}
+  }
+  go(false);
+  new MutationObserver(function(){go(true)}).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});
+  if(window.ResizeObserver)new ResizeObserver(function(){go(false)}).observe(ul);
+  addEventListener('load',function(){go(false)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){go(false)});
+ }
+ function find(){var ul=document.querySelector('#content .okla-ptabs ul.p-detail-tabs');if(ul){init(ul);return true}return false}
+ if(!find()){var n=0,iv=setInterval(function(){if(find()||++n>60)clearInterval(iv)},250)}
+})();
