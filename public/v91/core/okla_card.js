@@ -14,18 +14,11 @@
  if(window.__oklaCardV2)return;window.__oklaCardV2=1;
  /* the sale box's line: the occasion, then the saving */
  var SALE_LABEL='BLACK FRIDAY';
- var CART='M7 7h14l-2.2 9H9L7 7Z|M2 3.8h3.6L8 16.2h11|c10 20.5 1.7|c18 20.5 1.7';
-
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  /* the sale tag's prices the Alza way: '2 590,-' */
  function kd(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+',-'}
  function num(v){var s=String(v==null?'':v).replace(/\s| /g,'').replace(/[^\d,.-]/g,'').replace(',','.');var n=parseFloat(s);return isFinite(n)?n:0}
- function cartIcon(){
-  var ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('class','okc-cart-ic');
-  CART.split('|').forEach(function(d){var e;if(d[0]==='c'){var p=d.slice(1).split(' ');e=document.createElementNS(ns,'circle');e.setAttribute('cx',p[0]);e.setAttribute('cy',p[1]);e.setAttribute('r',p[2])}else{e=document.createElementNS(ns,'path');e.setAttribute('d',d);if(d.indexOf('M2')===0){e.setAttribute('fill','none');e.setAttribute('stroke','currentColor');e.setAttribute('stroke-width','1.8')}}s.appendChild(e)});
-  return s;
- }
  /* the rating row: real reviews only */
  function rating(value,count){
   var r=el('div','okc-rating'+(count>0?'':' okc-rating--none'));
@@ -60,7 +53,7 @@
  }
  function disc(now,was){return el('span','okc-disc','-'+pct(now,was)+' %')}
  function addButton(code,href){
-  var b=el('button','btn btn-cart okc-add');b.type='button';b.append(cartIcon(),el('span','','Do košíku'));
+  var b=el('button','btn btn-cart okc-add');b.type='button';b.appendChild(el('span','','Do košíku'));
   b.addEventListener('click',function(e){
    e.preventDefault();e.stopPropagation();
    /* no lasting highlight once pressed (a pressed button kept its hover look) */
@@ -85,7 +78,7 @@
   var pic=el('a','okc-pic');pic.href=d.url;var im=el('img');im.src=d.image||'';im.alt=d.name||'';im.loading='lazy';im.decoding='async';im.draggable=false;if(d.w){im.width=d.w;im.height=d.h||d.w}pic.appendChild(im);
   var name=el('a','okc-name',d.name);name.href=d.url;
   var foot=el('div','okc-foot');
-  if(d.form){var fb=d.form.querySelector('button');if(fb){fb.classList.add('okc-add');if(!fb.querySelector('svg'))fb.prepend(cartIcon());if(!fb.querySelector('span'))fb.appendChild(el('span','','Do košíku'))}foot.appendChild(d.form)}
+  if(d.form){var fb=d.form.querySelector('button');if(fb){fb.classList.add('okc-add');if(!fb.querySelector('span'))fb.appendChild(el('span','','Do košíku'))}foot.appendChild(d.form)}
   else{var b=addButton(d.code||codeFor(d.url),d.url);if(d.onAdd){b=b.cloneNode(true);b.addEventListener('click',function(e){e.preventDefault();try{b.blur()}catch(x){}d.onAdd(b)})}foot.appendChild(b)}
   card.append(pic,rating(d.rating||0,d.count||0),name,el('div','okc-pricebox'),el('div','okc-stock'),foot);
   window.oklaCardUpdate(card,d);

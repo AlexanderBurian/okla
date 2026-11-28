@@ -92,8 +92,6 @@ html body .okc-add@G:not(#okc17#okc18#okc19#okc20)::before{content:""!important;
 html body :is(.okc-card,#content .products .product,#content .okla-cards>.product,#content .okla-slider-track>.product):hover :is(.okc-add,.p-tools .btn-cart)@G:not(#okc17#okc18#okc19):not(:hover){background:var(--okc-btn-bg)!important;border-color:var(--okc-btn-line)!important;color:var(--okc-btn-fg)!important}
 html body .okc-add@G:not(#okc17#okc18#okc19):hover,html body :is(#content .products .product,#content .okla-cards>.product) .p-tools .btn-cart@G:not(#okc17#okc18#okc19):hover{background:var(--okc-btn-hover-bg)!important;border-color:var(--okc-btn-hover-line)!important;color:var(--okc-btn-hover-fg)!important}
 html body .okc-add@G>span{display:block!important;font:inherit!important;color:inherit!important;-webkit-text-fill-color:currentColor!important}
-html body .okc-add@G svg{display:block!important;flex:none!important;width:20px!important;height:20px!important;margin:0!important;fill:currentColor!important;color:inherit!important}
-html body .okc-add@G::before,html body .okc-add@G::after{display:none!important}
 html body .okc-add.is-busy@G{opacity:.6!important}
 
 /* ---------- the shop's cards (Shoptet markup): one column, its parts in order ---------- */
