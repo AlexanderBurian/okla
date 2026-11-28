@@ -403,11 +403,12 @@
      white-to-black stage then continues as pure black to the page bottom. */
   if(left.classList.contains('okla-side-art--showcase')){
    var docH=Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)/z;
+   var showTop=c.top+sy;
    var lw=Math.ceil(leftSpace*1.5),rw=Math.ceil(rightSpace*1.5);
    left.style.width=lw+'px';right.style.width=rw+'px';
-   left.style.height=right.style.height=Math.ceil(docH)+'px';
+   left.style.height=right.style.height=Math.ceil(Math.max(0,docH-showTop))+'px';
    left.style.maxHeight=right.style.maxHeight='none';
-   left.style.top=right.style.top='0px';
+   left.style.top=right.style.top=showTop+'px';
    left.style.left=sx+'px';
    right.style.left=(c.right+sx-rightSpace*.5)+'px';
    card.style.minHeight='';
