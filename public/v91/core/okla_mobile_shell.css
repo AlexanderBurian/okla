@@ -214,3 +214,11 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   html body #header #okla-v61-header .okla-m-sbar__icon{order:2!important;flex:none!important;display:block!important;width:19px!important;height:19px!important;fill:none!important;stroke:#5b6676!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
   html body #header #okla-v61-header .okla-m-sbar__go{display:none!important}
 }
+
+/* the logo row is a row again: the logo on the left, the flag on the right, both on the row's middle line (the flag
+   had dropped under the logo once the row stopped being a flex row) */
+@media(max-width:767px){
+  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okm61-top{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important}
+  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okm61-logo{flex:0 1 auto!important;width:auto!important;align-items:center!important}
+  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okla-m-lang{align-self:center!important;align-items:center!important;margin:0 -4px 0 auto!important}
+}

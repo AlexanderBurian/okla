@@ -154,8 +154,9 @@
   }
   function resync(){document.querySelectorAll('#content .okla-cards > .product').forEach(syncCard)}
   [PHONE,DESKTOP].forEach(function(mq){if(mq.addEventListener)mq.addEventListener('change',resync);else if(mq.addListener)mq.addListener(resync)});
+  /* phones only: the PC keeps its filters in the menu on the left, with no "Otevřít filtr" button over the listing */
   function placeFilterTrigger(){
-    if(!document.body||!document.body.classList.contains('type-category'))return;
+    if(!document.body||!document.body.classList.contains('type-category')||!PHONE.matches)return;
     var target=document.querySelector('#filters-wrapper');
     var trigger=document.querySelector('.filters-unveil-button-wrapper');
     if(target&&trigger&&trigger.parentElement!==target)target.appendChild(trigger);

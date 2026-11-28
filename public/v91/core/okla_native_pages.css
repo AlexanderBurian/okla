@@ -76,11 +76,14 @@ html body.type-category .category-filter-trigger{
 }
 html body.type-category a.unveil-button:hover,
 html body.type-category .unveil-button.btn:hover{background:#053a8c!important;border-color:#053a8c!important;color:#fff!important}
-/* Shoptet renders the filter trigger in the sidebar. JS moves that original node
-   (not a clone) into the main listing hook, so its native filtering handlers remain intact. */
+/* Phones only: Shoptet renders the filter trigger in the sidebar; JS moves that original node (not a clone) into the
+   main listing hook, so its native filtering handlers remain intact. The PC has no such button over the listing. */
+@media(max-width:767px){
 html body.type-category #filters-wrapper{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:44px!important;margin:14px 0 22px!important;clear:both!important}
 html body.type-category #filters-wrapper>.filters-unveil-button-wrapper{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0!important;padding:0!important}
 html body.type-category #filters-wrapper .unveil-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:156px!important;min-height:42px!important;margin:0!important;padding:0 20px!important;white-space:nowrap!important}
+}
+@media(min-width:768px){html body.type-category #content #filters-wrapper:not(#onp-a#onp-b){display:none!important}}
 
 /* ---------- Category & search cards: the Okla product card ----------
    One definition that reproduces the homepage card 1:1 on the category and search

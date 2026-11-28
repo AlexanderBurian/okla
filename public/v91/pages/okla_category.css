@@ -41,9 +41,9 @@ html body.type-category #content .okla-cat-about h2:not(#ocat-a#ocat-b#ocat-c#oc
   html body.type-category #content .okla-cat-about h2:not(#ocat-a#ocat-b#ocat-c#ocat-d){font-size:18px!important}
 }
 
-/* --- PC: four products in a row (the listing is narrower than the page: the category menu stands beside it) --- */
+/* --- PC: five products in a row beside the category menu, like the product rows --- */
 @media(min-width:992px){
-  html body.type-category #content .okla-cards:not(.okla-slider-track):not(#okla-cards-a#okla-cards-b#ocat-a#ocat-b){grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:16px!important}
+  html body.type-category #content .okla-cards:not(.okla-slider-track):not(#okla-cards-a#okla-cards-b#ocat-a#ocat-b){grid-template-columns:repeat(5,minmax(0,1fr))!important;column-gap:16px!important}
 }
 /* the title starts as low as the menu's "KATEGORIE" heading beside it */
 @media(min-width:992px){
