@@ -147,11 +147,13 @@
  function build(){
   if(document.getElementById('okla-side-left'))return;
   if(measurePage()){buildPod();return}
-  /* every page without its own stage, every other load: both margins a promo panel instead of the hand and the product */
+  /* Every page without its own category stage rotates four equal treatments. */
   var pick=shuffled(RIGHT.slice());
   var r=Math.random();
-  if(location.hash==='#okla-spot'||(location.hash!=='#okla-promo'&&r<0.34)){buildSpot();return}
-  if(r<0.67||location.hash==='#okla-promo'){buildPromo();return}
+  if(location.hash==='#okla-showcase'){buildShowcase();return}
+  if(location.hash==='#okla-spot'||(location.hash!=='#okla-promo'&&r<0.25)){buildSpot();return}
+  if(r<0.5||location.hash==='#okla-promo'){buildPromo();return}
+  if(r<0.75){buildShowcase();return}
   block('okla-side-left','left',
    '<a class="okla-side-art__link" href="/obchodni-podminky/">'+
    '<div class="okla-side-art__img okla-side-art__img--phone" role="img" aria-label="Ruka s telefonem Okla"></div>'+
@@ -209,6 +211,35 @@
    '<span class="okla-spot__btn">Více zde »</span>'+
    '</a>');
   d.classList.add('okla-side-art--promo','okla-side-art--spot');
+  return d;
+ }
+ /* The fourth treatment uses the supplied black stage: one product only, its
+    live price and no copy. The tall crop exposes roughly two thirds of the
+    podium while keeping the white-to-black background untouched. */
+ var SHOWCASE=[
+  {img:'flipperzero',href:'/flipper-zero-kapesni-multitool-pro-elektroniku/',alt:'Flipper Zero',price:5690},
+  {img:'cardputer',href:'/m5stack-cardputer-adv-programovatelny-mini-pocitac/',alt:'M5Stack Cardputer ADV',price:990},
+  {img:'wmt10',href:'/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/',alt:'FNIRSI WMT-10 bezkontaktní vlhkoměr',price:1189},
+  {img:'lcrp1',href:'/fnirsi-lcr-p1-tester-soucastek/',alt:'FNIRSI LCR-P1 tester součástek',price:1289},
+  {img:'th104',href:'/aneng-th104-bezkontaktni-infracerveny-teplomer-s-barevnym-displejem-50-az-550-c/',alt:'ANENG TH104 bezkontaktní teploměr',price:489},
+  {img:'tembed',href:'/lilygo-t-embed-cc1101-multifunkcni-esp32-s3/',alt:'LILYGO T-Embed CC1101',price:2590}
+ ];
+ function buildShowcase(){
+  var t=shuffled(SHOWCASE.slice());
+  showcaseBlock('okla-side-left','left',t[0]);showcaseBlock('okla-side-right','right',t[1]);
+  if(typeof layout==='function')layout();
+ }
+ function showcaseBlock(id,side,t){
+  var base=window.__oklaAssetBase||'';
+  var d=block(id,side,
+   '<a class="okla-showcase" href="'+t.href+'" aria-label="'+t.alt+'">'+
+   '<img class="okla-showcase__stage" src="'+base+'v91/img/side/showcase-stage.png" alt="" width="942" height="1675" decoding="async">'+
+   '<span class="okla-showcase__contact" aria-hidden="true"></span>'+
+   '<span class="okla-showcase__product"><img src="'+base+'v91/img/side/promo/'+t.img+'.webp" alt="" decoding="async"></span>'+
+   '<span class="okla-showcase__price" aria-hidden="true"><span class="okla-side-price__value">'+price(t.price)+'</span></span>'+
+   '</a>');
+  d.classList.add('okla-side-art--promo','okla-side-art--showcase');
+  refreshPrice(d,t);
   return d;
  }
  /* The promo (homepage, both margins), laid out one to one like the big shops' side banners: an upright rectangle -

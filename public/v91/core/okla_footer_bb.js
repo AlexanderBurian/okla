@@ -3,9 +3,9 @@
    - the four icons on top go; the newsletter strip (no line) under the link columns, above the partners: the shop's own Shoptet newsletter
      form when it is switched on in the administration; until then the e-mail goes to the shop's registration (Shoptet
      subscribes registered customers to its newsletter unless they tick it off), filled in there for them;
-   - beside the four link columns "Výdejní místa" (no link text, the map itself is the link): the Czech Republic with its 14 regions (the real borders - ČÚZK
+   - beside the four link columns "Výdejní místa": the Czech Republic with its 14 regions (the real borders - ČÚZK
      INSPIRE data, CC BY 4.0, via github.com/siwekm/czech-geojson, simplified), a pin in each region (no counts - we
-     have no real numbers to show), the whole block one link to Zásilkovna's own pickup-point finder;
+     have no real numbers to show); the map is informative, not a link;
    - the footer's blue block goes;
    - the copyright line "© <year> Okla.cz. Všechna práva vyhrazena.";
    - the language stays where it always was (the last column), exactly as it was;
@@ -33,10 +33,8 @@
     region: Zásilkovna runs over 6 700 Z-BOXes alone in the Czech Republic (Oct 2026), so even the smallest region
     has well over a hundred pickup points. (No made-up numbers.) Kept to three characters so it always fits. */
  var LABEL='99+';
- var FINDER='https://www.zasilkovna.cz/pobocky';
  function mapBlock(){
-  var a=el('a','okla-footer-map');a.id='okla-footer-map';a.href=FINDER;a.target='_blank';a.rel='noopener';
-  a.setAttribute('aria-label','Výdejní místa – vyhledat na zasilkovna.cz');
+  var a=el('div','okla-footer-map');a.id='okla-footer-map';a.setAttribute('aria-label','Výdejní místa');
   var regions=MAP.regions.map(function(d){return '<path d="'+d+'"/>'}).join('');
   var pins=MAP.pins.map(function(p){return '<g transform="translate('+p[0]+' '+(p[1]+11)+')"><path d="M0 0C-3.6-5.8-11-10.6-11-16.6a11 11 0 0 1 22 0C11-10.6 3.6-5.8 0 0Z"/><text y="-13.6" text-anchor="middle">'+LABEL+'</text></g>'}).join('');
   a.innerHTML='<span class="okla-footer-map__head">Výdejní místa</span>'+

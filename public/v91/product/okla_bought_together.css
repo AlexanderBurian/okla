@@ -3,6 +3,9 @@
    section's place are set here. */
 html body.ok89-detail #content #okla-bought-together.okla-bt:not(#obt-a#obt-b#obt-c#obt-d#obt-e){margin-top:8px!important;margin-bottom:28px!important}
 html body.ok89-detail #content #okla-bought-together.okla-bt--empty .okla-bt__chips~*{display:none!important}
+/* The filtered recommendation slider above the tabs is the single product
+   recommendation row. The old native row at the bottom only repeated it. */
+html body.ok89-detail #content .ok86-related:not(#okla-bought-together){display:none!important}
 
 /* chips: one line (scrolls sideways if a narrow screen cannot fit them) */
 html body #okla-bought-together .okla-bt__chips:not(#obt-a#obt-b#obt-c#obt-d#obt-e){display:flex!important;flex-wrap:nowrap!important;gap:8px!important;margin:0 0 16px!important;padding:2px 0!important;overflow-x:auto!important;scrollbar-width:none!important}
