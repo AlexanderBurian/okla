@@ -37,8 +37,8 @@ html.okla-cpn-lock:not(#ocpn-a#ocpn-b),html.okla-cm-lock:not(#ocpn-a#ocpn-b){scr
 .okla-cpn__ship[hidden]{display:none}
 .okla-cpn__ship-text{margin:0 0 8px;color:#0b2540;font:400 14px/1.35 "Open Sans",Arial,sans-serif}
 .okla-cpn__ship-text strong{color:#0859d8;font-weight:var(--okla-price-bold,800);white-space:nowrap}
-.okla-cpn__track{height:8px;border-radius:999px;background:#e3e8ef;overflow:hidden}
-.okla-cpn__fill{display:block;width:0;height:100%;border-radius:999px;background:#0859d8;transition:width 1.6s cubic-bezier(.22,1,.36,1),background-color .4s ease}
+.okla-cpn__track{height:14px;border-radius:999px;background:#e3e8ef;overflow:hidden}
+.okla-cpn__fill{display:block;width:0;height:100%;border-radius:999px;background:#3a9a0c;transition:width 1.6s cubic-bezier(.22,1,.36,1),background-color .4s ease}
 .okla-cpn__ship.is-done .okla-cpn__fill{background:#3a9a0c}
 
 /* the products: picture | name, amount | price | cross - no lines between them, room instead */
