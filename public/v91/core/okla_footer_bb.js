@@ -89,14 +89,16 @@
   shell.setAttribute('data-okla-bb','1');
   return true;
  }
- /* the phone's left edge: a little in from the map's own left edge, measured in the footer's own (unzoomed) pixels */
+ /* the phone in the middle of the room under the map, measured in the footer's own (unzoomed) pixels */
  function placePhone(){
   var ph=document.getElementById('okla-footer-phone'),map=document.getElementById('okla-footer-map'),content=document.getElementById('okla-footer-content');
   if(!ph||!map||!content)return;
   /* screen distance from the footer's left edge, in the footer's own pixels (the page may be zoomed) */
   var z=content.getBoundingClientRect().width/(content.offsetWidth||1)||1;
   var x=(map.getBoundingClientRect().left-content.getBoundingClientRect().left)/z;
-  ph.style.setProperty('--okla-fp-left',Math.round(x+28)+'px');
+  /* in the middle of the room under the map */
+  var w=map.getBoundingClientRect().width/z;
+  ph.style.setProperty('--okla-fp-left',Math.round(x+(w-ph.offsetWidth)/2)+'px');
  }
  function phoneLater(){clearTimeout(placePhone.t);placePhone.t=setTimeout(placePhone,150)}
  addEventListener('resize',phoneLater,{passive:true});addEventListener('load',phoneLater);
