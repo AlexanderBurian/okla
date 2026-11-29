@@ -130,8 +130,19 @@
   bg.style.top=hb+'px';bg.style.height='520px';
   bg.style.backgroundImage='linear-gradient(180deg,#ffffff 0px,#ffffff 30px,#f3f9fe 110px,#e3f1fd 190px,#cfe7fb 280px,#c2e3fa 370px,#bbe0f9 460px,#bbe0f9 520px)';
  }
+ /* the product lines the Alza way: the product's code under its name, the stock after the amount */
+ function lines(){
+  if(!PC.matches)return;
+  [].forEach.call(document.querySelectorAll('#content .cart-table tr.removeable'),function(r){
+   if(r.__oklaLine)return;r.__oklaLine=1;
+   var name=r.querySelector('td.p-name'),sku=r.getAttribute('data-micro-sku');
+   if(name&&sku&&!name.querySelector('.okla-ci-code')){var c=document.createElement('span');c.className='okla-ci-code';c.textContent='('+sku+')';name.appendChild(c)}
+   var av=r.querySelector('td.p-availability'),q=r.querySelector('td.p-quantity');
+   if(av&&q&&q.nextElementSibling!==av)q.after(av);
+  });
+ }
  var t=0;
- function run(){arrows();var on=PC.matches&&!!document.querySelector('#content .cart-inner:not(.cart-empty)');document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);coupon();offers()}
+ function run(){lines();arrows();var on=PC.matches&&!!document.querySelector('#content .cart-inner:not(.cart-empty)');document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);coupon();offers()}
  function later(){clearTimeout(t);t=setTimeout(run,120)}
  run();
  /* the shop redraws the whole cart after every change (amount, removal, an added product): offers again */
