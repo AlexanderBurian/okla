@@ -143,51 +143,8 @@
    if(av&&q&&q.nextElementSibling!==av)q.after(av);
   });
  }
- /* steps 2 and 3 (PC): the price to pay in the bottom bar, next to "Pokračovat" (the cart's bar has its own,
-    okla_checkout_alza.js), and the bar marked while it sticks to the screen's bottom (a marker after it in view = not) */
- function stepBar(){
-  if(!PC.matches)return;
-  var nav=document.querySelector('#content .okla-step-nav'),actions=nav&&nav.querySelector('.next-step');
-  if(!actions)return;
-  if(!CART){
-  var src=document.querySelector('#checkoutSidebar .order-summary-item.price,#summary-box .order-summary-item.price');
-  var m=src&&(src.textContent||'').replace(/\s+/g,' ').match(/(\d[\d\s\u00a0]*(?:,\d+)?\s?Kč)(?!.*Kč)/);
-  var hold=actions.querySelector('.okla-ci-total');
-  if(m){
-   if(!hold){hold=document.createElement('div');hold.className='okla-ci-total';hold.innerHTML='<span class="okla-ci-total__label">Cena k úhradě</span><strong class="okla-ci-total__value"></strong>';
-    var fwd=actions.querySelector('#orderFormButton,.next-step-forward,.next-step-finish,.btn-conversion');actions.insertBefore(hold,fwd||null)}
-   var v=hold.querySelector('.okla-ci-total__value');if(v.textContent!==m[1].trim())v.textContent=m[1].trim();
-  }
-  }
-  if(!nav.__oklaCiSent&&'IntersectionObserver' in window){
-   nav.__oklaCiSent=1;var sen=document.createElement('div');sen.className='okla-ci-sentinel';sen.setAttribute('aria-hidden','true');nav.after(sen);
-   new IntersectionObserver(function(es){es.forEach(function(e){nav.classList.toggle('is-stuck',!e.isIntersecting)})}).observe(sen);
-  }
- }
- /* step 2 (PC): the price to pay at the bottom of the recap (Shoptet redraws the summary after a change: put back
-    again), and over the choices three short facts - only what the shop states elsewhere (free delivery from 2 000 Kč,
-    14 days to return goods, the lifelong 5 % for registered customers) */
- /* the shop's facts as tiles in the right card - only what the shop states elsewhere (free delivery from 2 000 Kč,
-    returns within 14 days, the lifelong 5 % for registered customers) */
- var FACTS=null;
- function facts(){
-  if(!FACTS&&window.oklaPicto){FACTS=document.createElement('div');FACTS.className='okla-ci-facts';
-   FACTS.innerHTML=[['truck','Doprava zdarma','u objednávek od 2 000 Kč'],['return','Vrácení do 14 dnů','zboží bez udání důvodu'],['star','Sleva 5 % navždy','pro registrované zákazníky']].map(function(x){
-    return '<div class="okla-ci-fact">'+window.oklaPicto(x[0])+'<span><strong>'+x[1]+'</strong>'+x[2]+'</span></div>'}).join('')}
-  return FACTS;
- }
- /* step 2 (PC): the total, then the facts, at the bottom of the recap card (Shoptet redraws the summary after a change:
-    put back again); the cart: the facts at the bottom of its right card */
- function sideCard(){
-  if(!PC.matches||!facts())return;
-  if(CART){var a=document.querySelector('#content .cart-inner>.okla-cart-aside');if(a&&FACTS.parentNode!==a)a.appendChild(FACTS);return}
-  if(!B.classList.contains('in-krok-1'))return;
-  var card=document.querySelector('#summary-box>.okla-recap-card'),price=document.querySelector('#summary-box .order-summary-item.price');
-  if(card&&price&&price.parentNode!==card)card.appendChild(price);
-  if(card&&(FACTS.parentNode!==card||card.lastElementChild!==FACTS))card.appendChild(FACTS);
- }
  var t=0;
- function run(){stepBar();sideCard();if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART){coupon();offers()}}
+ function run(){if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART){coupon();offers()}}
  function later(){clearTimeout(t);t=setTimeout(run,120)}
  run();
  /* the shop redraws the whole cart after every change (amount, removal, an added product): offers again */
