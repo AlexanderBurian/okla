@@ -6,7 +6,8 @@
      the shop's own cart actions, then everything is read again);
    - "Doplňte si k nákupu": up to six cards - the real accessories of the products in it first, then the wider choice
      of the product pages (okla_addons.js), each with "Přidat";
-   - at the bottom the total, "Přejít do košíku" and "Pokračovat v nákupu".
+   - at the bottom the total, then "Pokračovat v nákupu" and "Pokračovat do košíku" side by side (as in "Zboží přidáno
+     do košíku").
    The cart and the order steps themselves keep the plain link to /kosik/; phones keep theirs (the bottom bar). The
    panel reads the cart page (/kosik/) - the same source the hover preview used. */
 (function(){
@@ -15,8 +16,8 @@
  var PC=window.matchMedia('(min-width:992px)');
  var LIMIT=2000;
  var T={
-  cs:{title:'Košík',empty:'Košík je prázdný',loading:'Načítám košík…',error:'Košík se nepodařilo načíst',total:'Celkem',go:'Přejít do košíku',stay:'Pokračovat v nákupu',acc:'Doplňte si k nákupu',add:'Přidat',adding:'Přidávám…',remove:'Odebrat z košíku',less:'Ubrat kus',more:'Přidat kus',close:'Zavřít',left:'Ještě {x} do dopravy zdarma',done:'Doprava je na nás'},
-  sk:{title:'Košík',empty:'Košík je prázdny',loading:'Načítavam košík…',error:'Košík sa nepodarilo načítať',total:'Celkom',go:'Prejsť do košíka',stay:'Pokračovať v nákupe',acc:'Doplňte si k nákupu',add:'Pridať',adding:'Pridávam…',remove:'Odobrať z košíka',less:'Ubrať kus',more:'Pridať kus',close:'Zavrieť',left:'Ešte {x} do dopravy zadarmo',done:'Doprava je na nás'},
+  cs:{title:'Košík',empty:'Košík je prázdný',loading:'Načítám košík…',error:'Košík se nepodařilo načíst',total:'Celkem',go:'Pokračovat do košíku',stay:'Pokračovat v nákupu',acc:'Doplňte si k nákupu',add:'Přidat',adding:'Přidávám…',remove:'Odebrat z košíku',less:'Ubrat kus',more:'Přidat kus',close:'Zavřít',left:'Ještě {x} do dopravy zdarma',done:'Doprava je na nás'},
+  sk:{title:'Košík',empty:'Košík je prázdny',loading:'Načítavam košík…',error:'Košík sa nepodarilo načítať',total:'Celkom',go:'Pokračovať do košíka',stay:'Pokračovať v nákupe',acc:'Doplňte si k nákupu',add:'Pridať',adding:'Pridávam…',remove:'Odobrať z košíka',less:'Ubrať kus',more:'Pridať kus',close:'Zavrieť',left:'Ešte {x} do dopravy zadarmo',done:'Doprava je na nás'},
   en:{title:'Cart',empty:'Your cart is empty',loading:'Loading the cart…',error:'The cart could not be loaded',total:'Total',go:'Go to cart',stay:'Continue shopping',acc:'Complete your order',add:'Add',adding:'Adding…',remove:'Remove from cart',less:'One less',more:'One more',close:'Close',left:'{x} more to free delivery',done:'Delivery is on us'},
   hu:{title:'Kosár',empty:'A kosár üres',loading:'Kosár betöltése…',error:'A kosarat nem sikerült betölteni',total:'Összesen',go:'Tovább a kosárhoz',stay:'Vásárlás folytatása',acc:'Egészítse ki',add:'Hozzáad',adding:'Hozzáadás…',remove:'Eltávolítás',less:'Eggyel kevesebb',more:'Eggyel több',close:'Bezárás',left:'Még {x} az ingyenes szállításig',done:'A szállítást mi álljuk'}
  };
@@ -52,7 +53,8 @@
   var total=el('div','okla-cpn__total');var tl=el('span'),tv=el('strong');total.append(tl,tv);
   var go=el('a','okla-cpn__go');go.href='/kosik/';
   var stay=el('button','okla-cpn__stay');stay.type='button';
-  foot.append(total,go,stay);
+  var btns=el('div','okla-cpn__btns');btns.append(stay,go);
+  foot.append(total,btns);
   box.append(head,scroll,foot);root.append(overlay,box);document.body.appendChild(root);
   refs={h:h,close:close,ship:ship,items:items,acc:acc,foot:foot,tl:tl,tv:tv,go:go,stay:stay,scroll:scroll};
   overlay.addEventListener('click',hide);close.addEventListener('click',hide);stay.addEventListener('click',hide);
@@ -60,7 +62,9 @@
  }
  function words(){
   var w=t();refs.close.setAttribute('aria-label',w.close);refs.tl.textContent=w.total;
-  refs.go.innerHTML='<span></span>'+SVG('m9 18 6-6-6-6');refs.go.firstChild.textContent=w.go;refs.stay.textContent=w.stay;
+  /* the two ways on as in "Zboží přidáno do košíku": back to the shop on the left, on to the cart on the right */
+  refs.go.innerHTML='<span></span>'+SVG('m9 18 6-6-6-6');refs.go.firstChild.textContent=w.go;
+  refs.stay.innerHTML=SVG('m15 18-6-6 6-6')+'<span></span>';refs.stay.lastChild.textContent=w.stay;
  }
  function open(){
   build();words();
