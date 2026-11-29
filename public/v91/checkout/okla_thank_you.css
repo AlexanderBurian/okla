@@ -118,10 +118,11 @@ html.okla-ty-page body #content .okla-ty__pay{width:100%!important;max-width:600
 html.okla-ty-page okla-ai-chat{display:none!important}
 
 /* ===== the thank-you page on PC like the order steps: the light blue page under the white-to-blue layer
-   (okla_cart_island.js), the whole thank-you one white island with the islands' outline ===== */
+   (okla_cart_island.js), the whole thank-you one white island with the islands' outline - drawn inside its edge (an
+   outline outside it was cut off by the page around it, so only the corners showed) ===== */
 @media (min-width:1024px){
   html.okla-ty-page body #content .okla-ty:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){margin:24px -20px 32px!important;padding:28px 40px 40px!important;border-radius:16px!important;background:#fff!important;
-    outline:1px solid #b9c4d2!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important}
+    outline:0!important;box-shadow:inset 0 0 0 1px #b9c4d2,0 1px 3px rgba(11,37,64,.06)!important}
   html.okla-ty-page body :is(#content,.content-inner,.cart-inner):not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){background:transparent!important;box-shadow:none!important;border:0!important}
 }
 
