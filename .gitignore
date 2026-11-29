@@ -1,1 +1,4 @@
 node_modules/
+
+# Instagram post templates live outside the web repo (C:\Users\OMEN\Desktop\OKLA.CZ\ig-templates): jsDelivr serves at most 50 MB per version
+public/ig-templates/
