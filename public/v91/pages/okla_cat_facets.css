@@ -77,3 +77,10 @@
 @media(min-width:992px){
   html body.type-category #content-wrapper aside.sidebar-left #categories img.okla-cat-photo:not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n){mix-blend-mode:multiply!important}
 }
+
+/* a filter being applied (okla_cat_facets.js): the products dim for the moment the new listing takes, nothing jumps */
+html body.type-category #content #products.okla-fac-loading:not(#ofl-a#ofl-b#ofl-c){opacity:.45!important;pointer-events:none!important;transition:opacity .15s ease .05s!important}
+html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:opacity .2s ease!important}
+/* PC: the shop's own filter box never shows in the listing either (the shop may move it there after a page put in place
+   without a load; this panel is built from it) */
+@media (min-width:992px){html body.type-category #content #filters-wrapper:not(#ofl-a#ofl-b#ofl-c){display:none!important}}

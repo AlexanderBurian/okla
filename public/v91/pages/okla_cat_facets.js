@@ -45,7 +45,8 @@
 
  function build(){
   var side=document.querySelector('aside.sidebar-left .sidebar-inner');
-  var filters=side&&side.querySelector('#filters');
+  /* the shop's filter box: in the left column, or (a listing put in place without a page load) where the page has it */
+  var filters=side&&(side.querySelector('#filters')||document.querySelector('#filters'));
   if(!side||!filters)return false;
   var old=document.getElementById('okla-facets');if(old)old.remove();
 
@@ -112,7 +113,7 @@
     e.preventDefault();
     var lo=i1.value===''?catMin:Math.max(0,Math.floor(+i1.value)),hi=i2.value===''?catMax:Math.max(0,Math.ceil(+i2.value));
     if(hi<lo){var t=lo;lo=hi;hi=t}
-    location.href=priceUrl(lo,hi);
+    soft(priceUrl(lo,hi));
    });
    s3.body.appendChild(f);
    bands.forEach(function(x){var on=curMin===x.min&&curMax===x.max;s3.body.appendChild(option(on?priceUrl(null):priceUrl(x.min,x.max),x.label,null,on,true))});
@@ -158,12 +159,87 @@
   return true;
  }
 
+
+ /* ---------- a filter changes only the listing ----------
+    A click on a filter (or the price form) no longer loads the whole page again: the filtered listing is fetched in the
+    background and only what a filter changes is put in place - the products, the count and sorting line above them, the
+    paging under them and the shop's own filter box (from which this panel is built again). The page stays where it is,
+    the choice shows ticked at once and the products only dim for the moment it takes. The address follows (back and
+    forward work the same way). Anything unexpected: the ordinary page load, as before. */
+ var softing=null;
+ function swap(doc){
+  var parts=['#category-header','#products','.category-content-wrapper>.listingControls'];
+  var olds=parts.map(function(q){return document.querySelector('#content '+q)}),news=parts.map(function(q){return doc.querySelector('#content '+q)});
+  if(!olds[1]||!news[1])return false;
+  /* the product list keeps its own element (the classes the site's scripts gave it); its products are the new ones */
+  var list=olds[1];
+  list.replaceChildren.apply(list,[].map.call(news[1].childNodes,function(n){return document.importNode(n,true)}));
+  [0,2].forEach(function(k){if(olds[k]&&news[k])olds[k].replaceWith(document.importNode(news[k],true));else if(olds[k]&&!news[k])olds[k].remove()});
+  /* pictures the shop leaves for its lazy loader */
+  [].forEach.call(list.querySelectorAll('img[data-src]'),function(im){if(!im.getAttribute('src')||/data:image|blank/.test(im.getAttribute('src')))im.src=im.getAttribute('data-src')});
+  /* the shop's filter box: the panel above is built from it again (watch() below) */
+  var fo=document.querySelector('aside.sidebar-left #filters')||document.querySelector('#filters'),fn=doc.querySelector('#filters');
+  if(fo&&fn)fo.replaceWith(document.importNode(fn,true));
+  if(doc.title)document.title=doc.title;
+  return true;
+ }
+ function soft(url,back){
+  var target;try{target=new URL(url,location.href)}catch(e){location.href=url;return}
+  if(target.origin!==location.origin){location.href=url;return}
+  if(softing)softing.abort();
+  var ctl=window.AbortController?new AbortController():null;softing=ctl;
+  var list=document.querySelector('#content #products');if(list)list.classList.add('okla-fac-loading');
+  fetch(target.href,{credentials:'same-origin',signal:ctl&&ctl.signal}).then(function(r){
+   if(!r.ok||r.redirected&&new URL(r.url).pathname!==target.pathname)throw new Error('status');
+   return r.text();
+  }).then(function(html){
+   if(softing!==ctl)return;
+   softing=null;
+   var doc=new DOMParser().parseFromString(html,'text/html');
+   if(!shown)shown=location.href;
+   if(!back)history.pushState({oklaFac:1},'',target.pathname+target.search);
+   shown=location.href;
+   if(!swap(doc))throw new Error('swap');
+   var l=document.querySelector('#content #products');
+   build();
+   try{document.dispatchEvent(new CustomEvent('okla:listing-updated'))}catch(e){}
+   if(l)requestAnimationFrame(function(){l.classList.remove('okla-fac-loading')});
+   /* the listing's top out of sight above: brought back into view, smoothly */
+   var head=document.querySelector('#content #category-header')||l;
+   if(head){var top=head.getBoundingClientRect().top;if(top<0)scrollTo({top:Math.max(0,pageYOffset+top-110),behavior:'smooth'})}
+  }).catch(function(e){
+   if(e&&e.name==='AbortError')return;
+   location.href=target.href;
+  });
+ }
+ document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('#okla-facets a[href]');
+  if(!a||a.target==='_blank')return;
+  e.preventDefault();
+  /* the choice shows at once */
+  if(a.classList.contains('okla-fac-opt')){var on=!a.classList.contains('is-on');
+   if(a.classList.contains('is-radio'))[].forEach.call(a.parentNode.querySelectorAll('.okla-fac-opt.is-radio.is-on'),function(o){o.classList.remove('is-on');o.setAttribute('aria-checked','false')});
+   a.classList.toggle('is-on',on);a.setAttribute('aria-checked',on?'true':'false')}
+  else if(a.classList.contains('okla-chip'))a.classList.toggle('is-on');
+  soft(a.href);
+ });
+ /* back and forward over listings put in place this way: the same quiet swap (and not the shop's own reload of the
+    whole content, which would leave this panel behind) */
+ var shown=null;
+ addEventListener('popstate',function(e){
+  if(!shown)return;
+  e.stopImmediatePropagation();
+  if(location.href!==shown)soft(location.href,true);
+ },true);
+
  var n=0;(function tick(){if(build())return;if(++n<60)setTimeout(tick,150)})();
  /* the shop redraws its filters after a change made in place (e.g. sorting): the panel is built again from them */
  var queued=false;
  function watch(){
   var f=document.querySelector('aside.sidebar-left #filters');if(!f){if(++watch.n<40)setTimeout(watch,300);return}
-  new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;build()})}).observe(f.parentNode||f,{childList:true,subtree:true});
+  var box=f.closest('.box')||f.parentNode||f;
+  new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;build()})}).observe(box,{childList:true,subtree:true});
  }
  watch.n=0;watch();
 })();

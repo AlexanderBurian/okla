@@ -1,7 +1,7 @@
 /* Okla – the cart on PC (okla_cart_island.css): under each product up to two companions to add ("Doporučujeme
    přidat" - the same pairings as the product page, okla_addons.js), never a product already in the cart and never the
    same one twice; "Přidat" puts it into the cart through the shop's own cart (the cart then redraws itself and the
-   product shows up as a line of its own). The discount code is folded behind one link. Only from 1024 px. */
+   product shows up as a line of its own). Only from 1024 px. */
 (function(){
  'use strict';
  if(window.__oklaCartIsland)return;window.__oklaCartIsland=true;
@@ -9,7 +9,6 @@
  var B=document.body;if(!B||!/(^| )in-(kosik|krok-1|krok-2)( |$)/.test(B.className))return;
  var CART=B.classList.contains('in-kosik');
  var PC=window.matchMedia('(min-width:1024px)');
- var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
  function pathOf(u){try{var p=new URL(u,location.origin).pathname;return p.charAt(p.length-1)==='/'?p:p+'/'}catch(e){return ''}}
  function fmt(n){n=Math.round(n);return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -23,6 +22,10 @@
  function saveMap(m){try{sessionStorage.setItem(KEY,JSON.stringify(m))}catch(e){}}
  function rowPath(r){var a=r.querySelector('a.main-link')||r.querySelector('a[href]');return a?pathOf(a.getAttribute('href')):''}
  var busy=false,again=false;
+ /* the companions picked for each product (a few more than shown), so a redrawn cart gets its rows back at once - in the
+    same frame, before the browser paints the shop's bare cart - and the rows built last time (pictures already shown)
+    are put back as they are when nothing in them changed */
+ var cache={},built={};
  function offers(){
   if(!PC.matches||!window.oklaAddons)return;
   if(busy){again=true;return}
@@ -48,8 +51,14 @@
     return {href:k,name:(r.querySelector('a.main-link')||{}).textContent||'',img:img?(img.getAttribute('data-src')||img.src):'',priceText:pr?pr.textContent.trim():'',line:r,on:true};
    });
    var need=Math.max(0,2-ticked.length);
-   (need?window.oklaAddons.pick(path,used,need):Promise.resolve([])).then(function(list){
-    list=(list||[]).slice(0,need);
+   var pool=(cache[path]||[]).filter(function(it){return used.indexOf(it.href)<0});
+   if(!need||pool.length>=need){
+    var list=pool.slice(0,need);list.forEach(function(it){used.push(it.href)});
+    place(row,ticked.concat(list));next();return;
+   }
+   window.oklaAddons.pick(path,used,need+2).then(function(list){
+    list=list||[];if(list.length)cache[path]=list;
+    list=list.slice(0,need);
     list.forEach(function(it){used.push(it.href)});
     place(row,ticked.concat(list));
     next();
@@ -57,13 +66,20 @@
   })();
  }
  var TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+ function lineOf(href){
+  var rows=document.querySelectorAll('#content .cart-table tr.removeable');
+  for(var i=0;i<rows.length;i++)if(rowPath(rows[i])===href)return rows[i];
+  return null;
+ }
  function place(row,list){
   var old=row.nextElementSibling;
   if(old&&old.classList.contains('okla-ci-offers'))old.remove();
   row.__oklaCi=1;
   row.classList.toggle('okla-ci-has-offers',!!list.length);
   if(!list.length)return;
-  var tr=document.createElement('tr');tr.className='okla-ci-offers';
+  var path=rowPath(row),sig=list.map(function(it){return it.href+(it.on?'+':'-')}).join('|'),keep=built[path];
+  if(keep&&keep.sig===sig&&!keep.tr.querySelector('.is-busy')){keep.tr.firstChild.colSpan=Math.max(1,row.children.length);row.after(keep.tr);return}
+  var tr=document.createElement('tr');tr.className='okla-ci-offers';built[path]={sig:sig,tr:tr};
   var td=document.createElement('td');td.colSpan=Math.max(1,row.children.length);
   td.innerHTML='<div class="okla-ci">'+list.map(function(it,k){
    return '<label class="okla-ci__row'+(it.on?' is-on':'')+'" data-k="'+k+'">'+
@@ -78,39 +94,18 @@
    cb.addEventListener('change',function(){
     var lab=cb.closest('.okla-ci__row'),it=list[+lab.getAttribute('data-k')];if(!it)return;
     lab.classList.add('is-busy');cb.disabled=true;
-    var map=loadMap(),parent=rowPath(row);
+    var map=loadMap(),parent=path;
     if(cb.checked){
      map[it.href]=parent;saveMap(map);
      try{window.shoptet.cartShared.addToCart({priceId:String(it.prc),amount:1})}catch(e){location.href=it.href}
     }else{
      delete map[it.href];saveMap(map);
-     var rm=it.line&&it.line.querySelector('.remove-item,button[type=submit]');
+     var line=lineOf(it.href),rm=line&&line.querySelector('.remove-item,button[type=submit]');
      if(rm)rm.click();else location.reload();
     }
    });
   });
   tr.appendChild(td);row.after(tr);
- }
-
- /* ---------- the discount code behind one link ---------- */
- var couponOpen=false;
- function coupon(){
-  if(!PC.matches)return;
-  var card=document.querySelector('#content .okla-cart-aside__card--coupon');if(!card||card.__oklaCi)return;
-  card.__oklaCi=1;
-  var input=card.querySelector('.okla-coupon__input');
-  /* a code already being typed or applied stays open */
-  if(input&&input.value)couponOpen=true;
-  var b=document.createElement('button');b.type='button';b.className='okla-ci-coupon-toggle';
-  b.innerHTML='<span>Máte slevový nebo dárkový kód?</span>'+CHEV;
-  b.setAttribute('aria-expanded',String(couponOpen));
-  b.addEventListener('click',function(){
-   couponOpen=!card.classList.toggle('okla-ci-closed');b.setAttribute('aria-expanded',String(couponOpen));
-   if(couponOpen&&input)try{input.focus({preventScroll:true})}catch(e){}
-  });
-  card.classList.toggle('okla-ci-closed',!couponOpen);
-  var slot=card.querySelector('.okla-coupon');
-  if(slot&&slot.parentNode)slot.parentNode.insertBefore(b,slot);else card.appendChild(b);
  }
 
  /* the suggestions' arrows level with the middle of the product pictures, as on the homepage rows */
@@ -144,14 +139,15 @@
   });
  }
  var t=0;
- function run(){if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART){coupon();offers()}}
+ function run(){if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART)offers()}
  function later(){clearTimeout(t);t=setTimeout(run,120)}
  run();
  /* the shop redraws the whole cart after every change (amount, removal, an added product): offers again */
  if(window.MutationObserver){
   var host=document.getElementById('content')||document.body;
   new MutationObserver(function(rs){
-   for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType===1&&!(n.classList&&(n.classList.contains('okla-ci-offers')||n.classList.contains('okla-ci-coupon-toggle')))){later();return}}}
+   /* at once (not a moment later): the cart is put together again before the browser paints the bare one */
+   for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType===1&&!(n.classList&&n.classList.contains('okla-ci-offers'))){run();return}}}
   }).observe(host,{childList:true,subtree:true});
  }
  if(window.oklaLiveCatalog&&window.oklaLiveCatalog.ready)window.oklaLiveCatalog.ready.then(later);

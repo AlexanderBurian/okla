@@ -148,6 +148,8 @@
  function run(){enhanceAll();mark()}
  var t=0;function later(){clearTimeout(t);t=setTimeout(run,200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+ /* a filtered listing put in place without a page load (okla_cat_facets.js): its cards at once, before they are painted */
+ document.addEventListener('okla:listing-updated',run);
  addEventListener('load',run,{once:true});[800,2000,4000,7000].forEach(function(ms){setTimeout(run,ms)});
  if(window.MutationObserver)new MutationObserver(function(rs){
   for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType===1&&(n.classList.contains('product')||n.matches(ROWS)||(n.querySelector&&n.querySelector('.product,.ocr-card')))){later();return}}}

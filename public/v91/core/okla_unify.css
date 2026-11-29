@@ -70,7 +70,17 @@ html body #content .okc-stock--in::before:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl
   html body .okla-exact-header>.okla-header-locale:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:3!important}
   html body .okla-exact-header>.okla-exact-separator--orders:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:4!important}
   html body .okla-exact-header>.okla-header-account:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:5!important}
-  html body .okla-exact-header>.okla-header-account:is(:hover,:focus-visible):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){--okla-account-bg:#e2e6eb}
   html body .okla-exact-header>.okla-exact-separator--cart:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:6!important}
   html body .okla-exact-header>a.cart-count:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:7!important}
 }
+
+/* no grey grounds under the small icon buttons when the pointer is over them (the amount's - and +, the cross that
+   removes a line, the crosses that close a window): they stay as they are, only the sign turns our blue */
+html body #content#content :is(.okla-qty,.remove-item):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active),
+html body.in-kosik #content#content .quantity>button:is(.increase,.decrease):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active),
+html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active),
+html body .okla-ro__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active){background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+html body #content#content :is(.okla-qty,.remove-item):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover,
+html body.in-kosik #content#content .quantity>button:is(.increase,.decrease):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover,
+html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover,
+html body .okla-ro__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover{color:#0859d8!important}
