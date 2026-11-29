@@ -1,5 +1,5 @@
-/* Okla – free delivery progress in the cart: "Ještě 1 411 Kč do dopravy zdarma" and under it a big ring filling slowly
-   with our blue (the share in its middle); "Doprava je na nás" over a full green ring once the limit is reached.
+/* Okla – free delivery progress in the cart: "Ještě 1 411 Kč do dopravy zdarma" and under it one plain horizontal bar
+   filling slowly with our blue; "Doprava je na nás" over a full green bar once the limit is reached.
 
    Where: in the cart only, right under the discount-code field (always open, on PC and on phones). Not in the "Zboží přidáno do košíku" popup.
 
@@ -15,13 +15,11 @@
   var LIMIT = 2000;
 
   var TEXT = {
-    cs: {left: 'Ještě {x} do dopravy zdarma', done: 'Doprava je na nás', of: 'z {x}', doneIn: 'Zdarma'},
-    sk: {left: 'Ešte {x} do dopravy zadarmo', done: 'Doprava je na nás', of: 'z {x}', doneIn: 'Zadarmo'},
-    en: {left: '{x} more to free delivery', done: 'Delivery is on us', of: 'of {x}', doneIn: 'Free'},
-    hu: {left: 'Még {x} az ingyenes szállításig', done: 'A szállítást mi álljuk', of: '{x}', doneIn: 'Ingyenes'}
+    cs: {left: 'Ještě {x} do dopravy zdarma', done: 'Doprava je na nás'},
+    sk: {left: 'Ešte {x} do dopravy zadarmo', done: 'Doprava je na nás'},
+    en: {left: '{x} more to free delivery', done: 'Delivery is on us'},
+    hu: {left: 'Még {x} az ingyenes szállításig', done: 'A szállítást mi álljuk'}
   };
-  /* the ring: radius 52 in a 120 box, so its length is 2πr */
-  var RING = 2 * Math.PI * 52;
 
   function lang() {
     var l = (window.oklaLang && window.oklaLang.current) || document.documentElement.getAttribute('data-okla-lang') || 'cs';
@@ -86,19 +84,14 @@
     }
   }
 
-  /* the sentence on top ("Ještě 1 611 Kč do dopravy zdarma", the amount in our blue), under it a big ring that fills
-     slowly with our blue - the share in the middle, "z 2 000 Kč" under it; reached: a full green ring, "Zdarma" in it */
+  /* the sentence ("Ještě 1 611 Kč do dopravy zdarma", the amount in our blue) and under it one plain horizontal bar that
+     fills slowly with our blue; reached: "Doprava je na nás" over a full green bar */
   function build() {
     var box = document.createElement('div');
     box.className = 'okla-fship okla-fship--cart';
     box.setAttribute('data-okla-i18n-skip', '');
     box.setAttribute('role', 'status');
-    box.innerHTML = '<p class="okla-fship__text"></p>' +
-      '<div class="okla-fship__ring" aria-hidden="true">' +
-        '<svg viewBox="0 0 120 120"><circle class="okla-fship__track" cx="60" cy="60" r="52"/>' +
-        '<circle class="okla-fship__arc" cx="60" cy="60" r="52" stroke-dasharray="' + RING.toFixed(2) + '" stroke-dashoffset="' + RING.toFixed(2) + '" transform="rotate(-90 60 60)"/></svg>' +
-        '<span class="okla-fship__mid"><strong class="okla-fship__pct"></strong><span class="okla-fship__of"></span></span>' +
-      '</div>';
+    box.innerHTML = '<p class="okla-fship__text"></p><div class="okla-fship__track" aria-hidden="true"><span class="okla-fship__fill"></span></div>';
     return box;
   }
 
@@ -119,15 +112,13 @@
         b.textContent = money(left, state.currency);
         text.append(document.createTextNode(parts[0]), b, document.createTextNode(parts[1] || ''));
       }
-      box.querySelector('.okla-fship__pct').textContent = done ? t.doneIn : Math.floor(share * 100) + ' %';
-      box.querySelector('.okla-fship__of').textContent = done ? '' : t.of.replace('{x}', money(state.limit, state.currency));
     }
-    var arc = box.querySelector('.okla-fship__arc'), off = (RING * (1 - share)).toFixed(2);
+    var fill = box.querySelector('.okla-fship__fill'), w = (share * 100).toFixed(1) + '%';
     /* the first time: from empty, slowly up to where the cart is */
     if (!box.__oklaShown) {
       box.__oklaShown = true;
-      requestAnimationFrame(function () { requestAnimationFrame(function () { arc.style.strokeDashoffset = off; }); });
-    } else arc.style.strokeDashoffset = off;
+      requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = w; }); });
+    } else fill.style.width = w;
   }
 
   /* the cart: right above the discount-code field (the PC aside card or the phone's coupon box) */

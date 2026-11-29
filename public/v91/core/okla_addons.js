@@ -128,7 +128,8 @@
    var out=[],seen={};seen[at]=1;(exclude||[]).forEach(function(u){seen[u]=1});
    function add(u){
     var p=byPath[u];if(out.length>=n||seen[u]||!usable(p))return;seen[u]=1;
-    out.push({pid:p.pid,prc:p.prc,name:p.name,note:'',price:p.price,href:u,img:p.image});
+    var note=String(p.shortDescription||'').replace(/\s+/g,' ').trim();if(note.length>90)note=note.slice(0,87).replace(/\s+\S*$/,'')+'…';
+    out.push({pid:p.pid,prc:p.prc,name:p.name,note:note,price:p.price,href:u,img:p.image});
    }
    (ACCESSORIES[at]||[]).forEach(add);
    var k=me&&key(me.name);

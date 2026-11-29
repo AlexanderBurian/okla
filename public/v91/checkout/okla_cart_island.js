@@ -1,7 +1,8 @@
-/* Okla – the cart on PC (okla_cart_island.css): under each product up to two of its real accessories to add
-   (okla_addons.js accessories()), never a product already in the cart and never the
-   same one twice; "Přidat" puts it into the cart through the shop's own cart (the cart then redraws itself and the
-   product shows up as a line of its own). Only from 1024 px. */
+/* Okla – the cart on PC (okla_cart_island.css): in the right column, under the summary and "Pokračovat", the real
+   accessories of the products in the cart ("Doplňte si k nákupu", okla_addons.js accessories()), never one already in
+   the cart; "Přidat" puts it into the cart through the shop's own cart (the cart then redraws itself and the product
+   shows up as a line of its own). Only from 1024 px. (The ticked rows under each product, offers(), are no longer
+   used.) */
 (function(){
  'use strict';
  if(window.__oklaCartIsland)return;window.__oklaCartIsland=true;
@@ -65,6 +66,47 @@
    },function(){place(row,ticked);next()});
   })();
  }
+ /* ---------- the right column: "Doplňte si k nákupu" ----------
+    Under the summary and "Pokračovat", the real accessories of the products in the cart (okla_addons.js accessories()):
+    a picture, the name, a line about it, the price and "Přidat", which puts it into the cart through the shop's own
+    cart - the cart redraws itself, the accessory becomes a line of its own and leaves this list. Nothing to offer:
+    no list. The list built last time is put back at once when the cart is redrawn with the same products. */
+ var accSig='',accBox=null,accRun=0;
+ function accItem(it){
+  var row=document.createElement('div');row.className='okla-ci-acc__item';
+  row.innerHTML='<a class="okla-ci-acc__pic" href="'+esc(it.href)+'" tabindex="-1" aria-hidden="true">'+(it.img?'<img src="'+esc(it.img)+'" alt="" loading="lazy">':'')+'</a>'+
+   '<div class="okla-ci-acc__body"><a class="okla-ci-acc__name" href="'+esc(it.href)+'">'+esc(it.name)+'</a>'+(it.note?'<span class="okla-ci-acc__note">'+esc(it.note)+'</span>':'')+'<span class="okla-ci-acc__price">'+fmt(it.price)+'</span></div>'+
+   '<button type="button" class="okla-ci-acc__add">Přidat</button>';
+  var b=row.querySelector('.okla-ci-acc__add');
+  b.setAttribute('aria-label','Přidat do košíku: '+it.name);
+  b.addEventListener('click',function(){
+   if(row.classList.contains('is-busy'))return;row.classList.add('is-busy');b.textContent='Přidávám…';
+   try{window.shoptet.cartShared.addToCart({priceId:String(it.prc),amount:1})}catch(e){location.href=it.href}
+  });
+  return row;
+ }
+ function accPanel(){
+  var inner=document.querySelector('#content .cart-inner:not(.cart-empty)');
+  if(!PC.matches||!inner||!window.oklaAddons||!window.oklaAddons.accessories){if(accBox)accBox.remove();return}
+  var paths=[].map.call(document.querySelectorAll('#content .cart-table tr.removeable'),rowPath).filter(Boolean);
+  var sig=paths.join('|');
+  if(accBox&&accBox.__sig===sig){if(accBox.parentNode!==inner)inner.appendChild(accBox);return}
+  if(sig===accSig)return;
+  accSig=sig;var run=++accRun;
+  Promise.all(paths.map(function(p){return window.oklaAddons.accessories(p,paths,4).then(null,function(){return null})})).then(function(lists){
+   if(run!==accRun)return;
+   var seen={},items=[];
+   lists.forEach(function(l){(l||[]).forEach(function(it){if(!seen[it.href]&&items.length<4){seen[it.href]=1;items.push(it)}})});
+   if(accBox)accBox.remove();accBox=null;
+   if(!items.length)return;
+   var box=document.createElement('section');box.className='okla-ci-acc';box.__sig=sig;
+   var h=document.createElement('h3');h.className='okla-ci-acc__title';h.textContent='Doplňte si k nákupu';box.appendChild(h);
+   items.forEach(function(it){box.appendChild(accItem(it))});
+   accBox=box;
+   var host=document.querySelector('#content .cart-inner:not(.cart-empty)');if(host)host.appendChild(box);
+  });
+ }
+
  var TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
  function lineOf(href){
   var rows=document.querySelectorAll('#content .cart-table tr.removeable');
@@ -139,7 +181,7 @@
   });
  }
  var t=0;
- function run(){if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART)offers()}
+ function run(){if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART)accPanel()}
  function later(){clearTimeout(t);t=setTimeout(run,120)}
  run();
  /* the shop redraws the whole cart after every change (amount, removal, an added product): offers again */
@@ -147,7 +189,7 @@
   var host=document.getElementById('content')||document.body;
   new MutationObserver(function(rs){
    /* at once (not a moment later): the cart is put together again before the browser paints the bare one */
-   for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType===1&&!(n.classList&&n.classList.contains('okla-ci-offers'))){run();return}}}
+   for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType===1&&!(n.classList&&(n.classList.contains('okla-ci-offers')||n.classList.contains('okla-ci-acc')))){run();return}}}
   }).observe(host,{childList:true,subtree:true});
  }
  if(window.oklaLiveCatalog&&window.oklaLiveCatalog.ready)window.oklaLiveCatalog.ready.then(later);
