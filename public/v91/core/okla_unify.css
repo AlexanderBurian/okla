@@ -40,3 +40,37 @@ html body #okla-footer-news form :is(input[type=email],input[name=email]):is(:ho
 html body .okla-newsroom :is(input,select):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m){box-shadow:inset 0 0 0 2px #0859d8!important}
 @media(max-width:991px){html body #footer #okla-footer-shell :is(#okla-footer-links,.okla-footer-col,#okla-footer-news,#okla-footer-payrow,.footer-rows,.container,.footer-links-icons,.custom-footer):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:transparent!important;box-shadow:none!important}
   html body #footer:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#f5f6f8!important}}
+
+/* ===== one principle everywhere: the island's own outline is the only line - inside it calm full colours next to each
+   other (the boxes inside an island: no edge of their own, a light grey ground; fields in them white without an edge -
+   their blue edge comes on hover and while typing) ===== */
+html body #content :is(.ok97-review-summary,.ok97-review-block,.ok97-review-empty):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#f5f6f8!important;border-radius:12px!important}
+html body #content .ok97-review-form:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#eef0f3!important}
+html body #content :is(.oka-c-form__inner,.oka-stat,.okla-rk__step,.okla-rk__consent,.okla-rk__actions):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#f5f6f8!important}
+html body #content .ohb-checklist li:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#f5f6f8!important}
+html body #content :is(.ok97-review-form,.oka-c-form__inner,.okla-rk__step,.okla-rk__consent) :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:transparent!important;background:#fff!important}
+
+/* the footer's strip under its line (the copyright) a shade greyer on PC */
+@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#eef0f3!important}}
+
+/* the add-on tiles on the product page: an added tile keeps our blue edge also while the pointer is over it */
+html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n),
+html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:hover:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important}
+
+/* Okla's green (#5dd311, the shop owner's choice) for every green thing: stock, "added to cart", success marks */
+html body :is(.okc-stock--in,.olg-stock--in,.okla-dbb__stock.is-in,.availability-label,.availability-amount,.okla-cm__title):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){color:#5dd311!important;-webkit-text-fill-color:#5dd311!important}
+html body .okla-cm__ok:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#5dd311!important}
+html body #content .okc-stock--in::before:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#5dd311!important}
+
+/* PC header: the three icons (orders, help, language) first, then the account, then the cart (the account's own look - a
+   light grey pill - is drawn in okla_header_template103.js) */
+@media(min-width:992px){
+  html body .okla-exact-header>.okla-header-orders:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:1!important}
+  html body .okla-exact-header>.okla-header-support:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:2!important}
+  html body .okla-exact-header>.okla-header-locale:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:3!important}
+  html body .okla-exact-header>.okla-exact-separator--orders:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:4!important}
+  html body .okla-exact-header>.okla-header-account:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:5!important}
+  html body .okla-exact-header>.okla-header-account:is(:hover,:focus-visible):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){--okla-account-bg:#e2e6eb}
+  html body .okla-exact-header>.okla-exact-separator--cart:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:6!important}
+  html body .okla-exact-header>a.cart-count:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){order:7!important}
+}

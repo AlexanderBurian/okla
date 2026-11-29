@@ -113,7 +113,8 @@
   if(!fill()){var n=0,iv=setInterval(function(){if(fill()||++n>40)clearInterval(iv)},250)}
  })();
  /* the payment logos arrive a little later than the footer: wait for them, then build */
- function tryApply(){var shell=document.getElementById('okla-footer-shell');if(!shell)return false;if(!shell.querySelector('.okla-pay')&&tries<40)return false;return apply()}
+ function bottom(shell){if(shell.querySelector('.footer-bottom'))return;var b=el('div','container footer-bottom');b.appendChild(el('span','copyright'));shell.appendChild(b)}
+ function tryApply(){var shell=document.getElementById('okla-footer-shell');if(!shell)return false;bottom(shell);if(!shell.querySelector('.okla-pay')&&tries<40)return false;return apply()}
  var tries=0;(function tick(){if(tryApply())return;if(++tries<80)setTimeout(tick,250)})();
  if(window.MutationObserver){
   var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){var s=document.getElementById('okla-footer-shell');if(s&&s.getAttribute('data-okla-bb')!=='1'){tries=0;(function tick(){if(tryApply())return;if(++tries<60)setTimeout(tick,250)})()}},150)}).observe(document.body,{childList:true,subtree:false});

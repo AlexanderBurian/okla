@@ -55,7 +55,7 @@ html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-name{
   height:38px!important;font-size:13px!important;line-height:19px!important;font-weight:400!important;color:#1d2939!important;
 }
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-card:hover .olg-name{text-decoration:underline!important}
-html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-stock{display:block!important;min-height:17px!important;margin-top:4px!important;font-size:12px!important;line-height:17px!important;font-weight:600!important;color:#1a7f37!important}
+html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-stock{display:block!important;min-height:17px!important;margin-top:4px!important;font-size:12px!important;line-height:17px!important;font-weight:600!important;color:#5dd311!important}
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-price{display:block!important;margin-top:auto!important;padding-top:4px!important;font-size:20px!important;line-height:26px!important;font-weight:700!important;color:#0b2540!important;white-space:nowrap!important}
 /* the arrows: round, white, over the row's ends; gone at that end */
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-arrow{

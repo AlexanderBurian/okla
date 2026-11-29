@@ -33,7 +33,7 @@ SRC = r'''/* Okla – THE product card, one look for every product on the site: 
   --okc-sale-now-size:26px;--okc-sale-was-size:15px;--okc-sale-bar-size:14px;
   --okc-tag:15px;                 /* the sale tag's scale: its top line's text size */
   --okc-disc-bg:#fee956;--okc-disc-fg:#212121;--okc-disc:48px;
-  --okc-stock-size:12px;--okc-stock-lh:17px;--okc-stock-w:600;--okc-in:#1a7f37;--okc-soon:#b35c00;
+  --okc-stock-size:12px;--okc-stock-lh:17px;--okc-stock-w:600;--okc-in:#5dd311;--okc-soon:#b35c00;
   --okc-badge-bg:#0859d8;--okc-badge-fg:#fff;--okc-badge-size:12px;
   /* the shop's own "Do košíku" button, exactly as it was */
   --okc-btn-h:35px;--okc-btn-bg:#fff;--okc-btn-line:#d9e4f9;--okc-btn-fg:#164194;--okc-btn-size:14px;--okc-btn-radius:6px;
@@ -189,8 +189,8 @@ html body .btn:not(#okw-a#okw-b){font-weight:600!important}
   html body .okla-slider-shell>.okla-slider-controls>:is(.okla-slider-prev,.okla-slider-next)@G:not(#okc17#okc18),html body #okla-cart-recs .ocr-arrow@G:not(#okc17#okc18){width:24px!important;height:64px!important;margin:-32px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-color:#0859d8!important;background-position:center!important;background-size:9px 15px!important;background-repeat:no-repeat!important;color:#fff!important}
   html body .okla-slider-shell>.okla-slider-controls>:is(.okla-slider-prev:hover,.okla-slider-next)@G:not(#okc17#okc18):hover,html body #okla-cart-recs .ocr-arrow@G:not(#okc17#okc18):hover{background-color:#0751c6!important;box-shadow:none!important}
   html body .okla-slider-shell>.okla-slider-controls>:is(.okla-slider-prev,.okla-slider-next)@G svg:not(#okc17#okc18),html body #okla-cart-recs .ocr-arrow@G svg:not(#okc17#okc18){display:none!important}
-  html body .okla-slider-shell>.okla-slider-controls>.okla-slider-prev@G:not(#okc17#okc18),html body #okla-cart-recs :is(.ocr-arrow--prev,.ocr-arrow:first-of-type)@G:not(#okc17#okc18){left:0!important;right:auto!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M9 0L0 7.5 9 15z' fill='%23fff'/%3E%3C/svg%3E")!important}
-  html body .okla-slider-shell>.okla-slider-controls>.okla-slider-next@G:not(#okc17#okc18),html body #okla-cart-recs :is(.ocr-arrow--next,.ocr-arrow:last-of-type)@G:not(#okc17#okc18){right:0!important;left:auto!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M0 0l9 7.5L0 15z' fill='%23fff'/%3E%3C/svg%3E")!important}
+  html body .okla-slider-shell>.okla-slider-controls>.okla-slider-prev@G:not(#okc17#okc18),html body #okla-cart-recs :is(.ocr-arrow--prev,.ocr-arrow:first-of-type)@G:not(#okc17#okc18){left:-1px!important;right:auto!important;width:25px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M9 0L0 7.5 9 15z' fill='%23fff'/%3E%3C/svg%3E")!important}
+  html body .okla-slider-shell>.okla-slider-controls>.okla-slider-next@G:not(#okc17#okc18),html body #okla-cart-recs :is(.ocr-arrow--next,.ocr-arrow:last-of-type)@G:not(#okc17#okc18){right:-1px!important;left:auto!important;width:25px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M0 0l9 7.5L0 15z' fill='%23fff'/%3E%3C/svg%3E")!important}
   html body.type-index #content .olg-band .olg-arrow--prev@G{left:-6px!important}
   html body.type-index #content .olg-band .olg-arrow--next@G{right:10px!important}
   html body.type-index #content .olg-band .olg-arrow@G{top:50%!important}
