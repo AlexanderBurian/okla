@@ -5,7 +5,9 @@
 (function(){
  'use strict';
  if(window.__oklaCartIsland)return;window.__oklaCartIsland=true;
- if(!document.body||!document.body.classList.contains('in-kosik'))return;
+ /* the cart and the two order steps after it (Doprava a platba, Dodací údaje); the cart's own parts only in the cart */
+ var B=document.body;if(!B||!/(^| )in-(kosik|krok-1|krok-2)( |$)/.test(B.className))return;
+ var CART=B.classList.contains('in-kosik');
  var PC=window.matchMedia('(min-width:1024px)');
  var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
  function pathOf(u){try{var p=new URL(u,location.origin).pathname;return p.charAt(p.length-1)==='/'?p:p+'/'}catch(e){return ''}}
@@ -142,7 +144,7 @@
   });
  }
  var t=0;
- function run(){lines();arrows();var on=PC.matches&&!!document.querySelector('#content .cart-inner:not(.cart-empty)');document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);coupon();offers()}
+ function run(){if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART){coupon();offers()}}
  function later(){clearTimeout(t);t=setTimeout(run,120)}
  run();
  /* the shop redraws the whole cart after every change (amount, removal, an added product): offers again */

@@ -149,12 +149,36 @@ html body #content#content .okla-fship .okla-fship__ic:not(#oci-a#oci-b#oci-c#oc
   html body.in-kosik #content#content .okla-ci__price:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){font:600 13px/1.2 "Open Sans",Arial,sans-serif!important;text-align:left!important}
 }
 
-/* step 2 (Doprava a platba) on PC: no help box; the total with "Pokračovat" first in the right column, the order's recap
-   under it. The recap's wrappers step aside (display:contents) so its parts sit in the column's grid on their own */
-@media (min-width:992px){
+/* step 2 (Doprava a platba) on PC: the whole step one island like the cart - the choices of delivery and payment on the
+   left with the order's recap under them (where the cart has its products), the total with "Pokračovat" in the quiet
+   grey column on the right; no help box. The recap's wrappers step aside (display:contents) so its parts sit in the
+   island's grid on their own; the grey column is the island's own background, so it runs the whole height. */
+@media (min-width:1024px){
+  html body.in-krok-1 #content#content .cart-inner:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:grid!important;grid-template-columns:minmax(0,1fr) 360px!important;grid-template-rows:auto auto 1fr auto!important;gap:0!important;
+    width:calc(100% + 40px)!important;max-width:none!important;margin:24px -20px 24px!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;
+    outline:1px solid #dfe3e8!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important;
+    background:linear-gradient(to right,#fff calc(100% - 360px),#e5e8ec calc(100% - 360px),#e5e8ec calc(100% - 359px),#f5f6f8 calc(100% - 359px))!important}
   html body.in-krok-1 #content#content .cart-inner :is(#checkoutSidebar,#checkoutSidebar>.cart-content,#checkoutSidebar .order-summary,#summary-box):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:contents!important}
-  html body.in-krok-1 #content#content .cart-inner #summary-box>.order-summary-item.price:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:2!important;grid-row:1!important;align-self:end!important}
-  html body.in-krok-1 #content#content .cart-inner>.okla-step-nav:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:2!important;grid-row:2!important;align-self:start!important}
-  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:2!important;grid-row:3!important;align-self:start!important;margin:16px 0 0!important}
+  /* the left: the step's own content, then the recap */
+  html body.in-krok-1 #content#content .cart-inner .cart-row>[class*="col-"]:not(#checkoutSidebar):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:1!important;grid-row:1/4!important;float:none!important;width:auto!important;max-width:none!important;margin:0!important;padding:28px 40px 8px!important;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  html body.in-krok-1 #content#content .cart-inner .cart-row>[class*="col-"]:not(#checkoutSidebar) :is(.cart-content,.co-box,#order-form):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:1!important;grid-row:4!important;margin:0 40px 32px!important;padding:24px 0 0!important;
+    background:transparent!important;border:0!important;border-top:1px solid #eef1f5!important;border-radius:0!important;box-shadow:none!important}
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card>h2:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){margin:0 0 14px!important;font-size:18px!important;color:#0b2540!important}
+  /* its products like the cart's lines: picture, name (with the amount, "1x"), price */
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card .cart-item:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){display:grid!important;grid-template-columns:64px minmax(0,1fr) auto!important;align-items:center!important;gap:20px!important;margin:0!important;padding:12px 0!important;border:0!important;border-bottom:1px solid #eef1f5!important}
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card .cart-item>img:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){width:64px!important;height:64px!important;object-fit:contain!important;border:0!important;border-radius:8px!important;background:#fff!important;padding:0!important}
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card .cart-item-name a:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:600 15px/1.35 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card .cart-item-name a:hover:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){color:#0859d8!important;-webkit-text-fill-color:#0859d8!important}
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card .cart-item-amount:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){display:none!important}
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card .cart-item-price:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:var(--okla-price-bold,800) 16px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;text-align:right!important}
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.okla-recap-card .order-recapitulation:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){margin-top:6px!important;padding-top:10px!important;border-top:0!important}
+  /* the right: the total, then "Pokračovat" and "Zpět", on the grey */
+  html body.in-krok-1 #content#content .cart-inner #summary-box>.order-summary-item.price:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:2!important;grid-row:1!important;align-self:start!important;margin:0!important;padding:32px 32px 6px!important;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  html body.in-krok-1 #content#content .cart-inner>.okla-step-nav:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:2!important;grid-row:2!important;align-self:start!important;margin:0!important;padding:8px 32px 32px!important;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
   html body.in-krok-1 #content#content .cart-inner>.okla-step-help:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
+}
 }
