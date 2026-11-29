@@ -101,14 +101,6 @@
   html body.in-kosik #content .cart-table tr.okla-ci-offers{display:none!important}
 }
 
-/* the suggestions under the cart (okla_cart_recs.js) on PC: the same island as the cart (corners, no edge), their
-   arrows exactly as on the homepage rows: square blue tabs flat against the island's own edge, level with the middle
-   of the product pictures (okla_cart_island.js measures it) */
-@media (min-width:1024px){
-  html body.in-kosik #okla-cart-recs#okla-cart-recs:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){border:0!important;border-radius:16px!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important;overflow:visible!important}
-  html body.in-kosik #okla-cart-recs#okla-cart-recs .ocr-prev:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n#oci-o#oci-p#oci-q#oci-r){left:-20px!important;right:auto!important;border-radius:0!important;top:var(--oci-arrow-top,50%)!important;transform:none!important}
-  html body.in-kosik #okla-cart-recs#okla-cart-recs .ocr-next:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n#oci-o#oci-p#oci-q#oci-r){right:-20px!important;left:auto!important;border-radius:0!important;top:var(--oci-arrow-top,50%)!important;transform:none!important}
-}
 
 /* the free-shipping line with the site's own truck pictogram (okla_picto.js - the dark solid shapes of the header and
    the phone menu), navy, no circle */
@@ -185,8 +177,7 @@ html body #content#content .okla-fship .okla-fship__ic:not(#oci-a#oci-b#oci-c#oc
 
 /* the order steps' islands on PC (the cart, its suggestions, step 2): a firm outline - the light one was lost on the blue */
 @media (min-width:1024px){
-  html body:is(.in-kosik,.in-krok-1,.in-krok-2) #content#content .cart-inner:not(.cart-empty):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n),
-  html body.in-kosik #okla-cart-recs:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){outline:1px solid #b9c4d2!important;outline-offset:0!important}
+  html body:is(.in-kosik,.in-krok-1,.in-krok-2) #content#content .cart-inner:not(.cart-empty):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){outline:1px solid #b9c4d2!important;outline-offset:0!important}
 }
 /* the recap's delivery and payment with the site's own pictograms (okla_picto.js: the truck and the card - dark solid
    shapes, navy), not line icons */
@@ -200,4 +191,12 @@ html body.ordering-process #content#content .okla-recap-card .recapitulation-shi
 @media (max-width:1023px){
   html body.ordering-process #content-wrapper:not(#odt-a#odt-b#odt-c#odt-d#odt-e#odt-f#odt-g#odt-h#odt-i#odt-j#odt-k#odt-l),
   html body.ordering-process .overall-wrapper:not(#odt-a#odt-b#odt-c#odt-d#odt-e#odt-f#odt-g#odt-h#odt-i#odt-j#odt-k#odt-l){min-height:0!important}
+}
+
+/* PC: the cart page ends with the shop's own footer (the other order steps keep it hidden) */
+@media (min-width:992px){
+  html body.in-kosik #footer:not(#oft-a#oft-b#oft-c#oft-d){display:block!important}
+  /* (no minimum height in between: the footer follows the cart's island at the usual distance) */
+  html body.in-kosik #content-wrapper:not(#oft-a#oft-b#oft-c#oft-d#oft-e#oft-f#oft-g#oft-h#oft-i#oft-j#oft-k#oft-l),
+  html body.in-kosik .overall-wrapper:not(#oft-a#oft-b#oft-c#oft-d#oft-e#oft-f#oft-g#oft-h#oft-i#oft-j#oft-k#oft-l){min-height:0!important}
 }
