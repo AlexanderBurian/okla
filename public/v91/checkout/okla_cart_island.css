@@ -182,3 +182,15 @@ html body #content#content .okla-fship .okla-fship__ic:not(#oci-a#oci-b#oci-c#oc
   html body.in-krok-1 #content#content .cart-inner>.okla-step-help:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
 }
 }
+
+/* the order steps' islands on PC (the cart, its suggestions, step 2): a firm outline - the light one was lost on the blue */
+@media (min-width:1024px){
+  html body:is(.in-kosik,.in-krok-1,.in-krok-2) #content#content .cart-inner:not(.cart-empty):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n),
+  html body.in-kosik #okla-cart-recs:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){outline:1px solid #b9c4d2!important;outline-offset:0!important}
+}
+/* the recap's delivery and payment with the site's own pictograms (okla_picto.js: the truck and the card - dark solid
+   shapes, navy), not line icons */
+html body.ordering-process #content#content .okla-recap-card .recapitulation-shipping-billing:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n)::before{background:#0b2540!important;background-image:none!important;border:0!important;border-radius:0!important;
+  -webkit-mask:var(--okla-recap-ic) center/22px 22px no-repeat!important;mask:var(--okla-recap-ic) center/22px 22px no-repeat!important}
+html body.ordering-process #content#content .okla-recap-card .recapitulation-shipping-billing:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){--okla-recap-ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%20d%3D%22M3.5%204.6h9.7A1.5%201.5%200%200%201%2014.7%206.1v9.1H2V6.1a1.5%201.5%200%200%201%201.5-1.5ZM15.6%207.8h3.1a1.5%201.5%200%200%201%201.2.6l2.3%203.1a1.5%201.5%200%200%201%20.3.9v1.3a1.5%201.5%200%200%201-1.5%201.5h-5.4ZM17.2%209.4v2.7h3.3l-1.9-2.7ZM6.6%2015.7a2.5%202.5%200%201%200%200%205.0%202.5%202.5%200%200%200%200-5.0ZM6.6%2017.3a0.9%200.9%200%201%200%200%201.8%200.9%200.9%200%200%200%200-1.8ZM17.8%2015.7a2.5%202.5%200%201%200%200%205.0%202.5%202.5%200%200%200%200-5.0ZM17.8%2017.3a0.9%200.9%200%201%200%200%201.8%200.9%200.9%200%200%200%200-1.8Z%22%2F%3E%3C%2Fsvg%3E")}
+html body.ordering-process #content#content .okla-recap-card .recapitulation-shipping-billing.last:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){--okla-recap-ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20fill%3D%22%23000%22%20fill-rule%3D%22evenodd%22%20d%3D%22M4.5%204.5h15A2.5%202.5%200%200%201%2022%207v10a2.5%202.5%200%200%201-2.5%202.5h-15A2.5%202.5%200%200%201%202%2017V7a2.5%202.5%200%200%201%202.5-2.5ZM2%208.2h20v2.6H2ZM5.80%2014.6h3.80a0.9%200.9%200%200%201%200%201.8H5.80a0.9%200.9%200%200%201%200-1.8Z%22%2F%3E%3C%2Fsvg%3E")}
