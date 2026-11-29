@@ -20,9 +20,10 @@ html body :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):no
 html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important;outline:0!important}
 html body :is(.query-input,.okla-hsearch__in,.okla-m-sbar__input):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){outline:0!important;box-shadow:none!important}
 
-/* product cards: the card clips its content, and at some zooms the last fraction of a pixel of the 'Do košíku' button's
-   bottom edge fell outside it - 2 px more room inside, the same 2 px less outside (nothing moves) */
-html body :is(.products .product,.okla-cards>.product,.okla-slider-track>.product) .p:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){padding-bottom:2px!important;margin-bottom:-2px!important}
+/* product cards: the card clips its content, and its 'Do košíku' button ends exactly at the card's bottom - at some zooms
+   the last fraction of a pixel of the button's edge was cut off. The card still clips (clip-path instead of overflow),
+   only 3 px more generously at the bottom, so the whole edge always shows */
+html body :is(.products .product,.okla-cards>.product,.okla-slider-track>.product) .p:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m#oun-n#oun-o#oun-p#oun-q#oun-r#oun-s#oun-t#oun-u#oun-v){overflow:visible!important;clip-path:inset(0 0 -3px 0)!important}
 
 /* the sorting pills over the product list: more room above and below them */
 html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){margin-bottom:28px!important}
