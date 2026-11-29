@@ -11,7 +11,8 @@
  if(window.__oklaTextContrast)return;window.__oklaTextContrast=true;
 
  var BLACK='#1a1a1a';   /* prominent grey -> near-black            */
- var SOFT ='#555555';   /* lighter grey   -> weaker ("slabší") black */
+ var SOFT ='#555555';
+ /* (a grey heading becomes our navy, like every dark heading - okla_unify.css) */   /* lighter grey   -> weaker ("slabší") black */
 
  /* A colour counts as grey when R,G,B are close together (low saturation) and
     the brightness is neither almost-black (already fine) nor near-white. */
@@ -72,7 +73,7 @@
     if(a<0.4)continue;
     var lum=grey(+m[1],+m[2],+m[3]);
     if(lum<0){el.__oktc=0;el.__oktcSeen=1;continue;}
-    el.style.setProperty('color', lum<140?BLACK:SOFT, 'important');el.__oktcPainted=1;
+    el.style.setProperty('color', /^H[1-4]$/.test(el.tagName)?'#0b2540':(lum<140?BLACK:SOFT), 'important');el.__oktcPainted=1;
    }
    /* transitions back on only after the new colours are in place (no animation from the unpainted colour) */
    if(untr.length){getComputedStyle(untr[0][0]).color;untr.forEach(function(u){if(u[1])u[0].style.setProperty('transition',u[1],u[2]);else u[0].style.removeProperty('transition')})}

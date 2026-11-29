@@ -1,0 +1,13 @@
+/* Okla – one look for the things that are the same thing. A survey of the shop's pages (PC and phones) found the dark
+   headings in six near-black / near-navy shades and a few buttons and prices off the house style; they all follow the
+   house values here: dark headings in our navy (#0b2540) - white headings on pictures and the blue headings inside the
+   product descriptions are meant to stand out and are left as they are -, prices in navy, buttons with 8 px corners. */
+html body #content :is(.okd-title,.okla-warranty-title,.okla-campaign__lilygo-title,.oks-title,.okn-heading,.okla-brands__title,.nr-title,.nr-card__title,.okla-clanek__title,.oka-h2):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),
+html body #content .p-detail-inner-header h1:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),
+html body #content .okla-clanek__body :is(h2,h3):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),
+html body #content :is(.oka-c-top,.oka-c-cards,.oka-c-loc,.oka-c-panel,.oka-c-form,.oka-feat) :is(h1,h2,h3):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){
+  color:#0b2540!important;-webkit-text-fill-color:#0b2540!important
+}
+html body #content .okd-price:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important}
+html body #content .okla-campaign__cta:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),
+html body #okla-footer-news button:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-radius:8px!important}

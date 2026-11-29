@@ -326,7 +326,7 @@ var BUNDLES=[
  ['26-checkout-skin','checkout',['v91/checkout/okla_cart_simple.css','v91/checkout/okla_checkout_layout_v2.css','v91/checkout/okla_checkout_home_sync.css','v91/checkout/okla_cart_aside.css','v91/checkout/okla_checkout_alza.js','v91/core/okla_addons.js','v91/checkout/okla_cart_island.css','v91/checkout/okla_cart_island.js']],
  ['27-thank-you','thankYou',['v91/checkout/okla_thank_you.css','v91/checkout/okla_thank_you.js']],
  /* No zoom on phone fields, AI chat branding, the logo blue for Shoptet's own template colours */
- ['28-last','all',['v91/core/okla_mobile_no_zoom.css','v91/core/okla_ai_brand.js','v91/core/okla_brand_blue.css','v91/core/okla_catbar.css','v91/core/okla_catbar.js','v91/core/okla_pc_menu.css','v91/core/okla_pc_topbar.css','v91/core/okla_pc_topbar.js','v91/core/okla_islands.css','v91/core/okla_ui_categories.css','v91/core/okla_sidebar_clean.css','v91/core/okla_header_pro.css','v91/core/okla_mobile_sliders.css','v91/core/okla_mobile_bottombar.css','v91/core/okla_mobile_downbar.js','v91/core/okla_mobile_forms_clean.css','v91/core/okla_form_widths.css','v91/core/okla_no_caps.css','v91/core/okla_free_shipping.css','v91/core/okla_free_shipping.js','v91/core/okla_mobile_viewport.css','v91/core/okla_mobile_viewport.js','v91/core/okla_listing_ui.css','v91/core/okla_listing_ui.js','v91/core/okla_card.css','v91/core/okla_card.js','v91/core/okla_mobile_top_gap.js','v91/core/okla_img_ready.js']],
+ ['28-last','all',['v91/core/okla_mobile_no_zoom.css','v91/core/okla_ai_brand.js','v91/core/okla_brand_blue.css','v91/core/okla_catbar.css','v91/core/okla_catbar.js','v91/core/okla_pc_menu.css','v91/core/okla_pc_topbar.css','v91/core/okla_pc_topbar.js','v91/core/okla_islands.css','v91/core/okla_ui_categories.css','v91/core/okla_sidebar_clean.css','v91/core/okla_header_pro.css','v91/core/okla_mobile_sliders.css','v91/core/okla_mobile_bottombar.css','v91/core/okla_mobile_downbar.js','v91/core/okla_mobile_forms_clean.css','v91/core/okla_form_widths.css','v91/core/okla_no_caps.css','v91/core/okla_free_shipping.css','v91/core/okla_free_shipping.js','v91/core/okla_mobile_viewport.css','v91/core/okla_mobile_viewport.js','v91/core/okla_listing_ui.css','v91/core/okla_listing_ui.js','v91/core/okla_card.css','v91/core/okla_card.js','v91/core/okla_unify.css','v91/core/okla_mobile_top_gap.js','v91/core/okla_img_ready.js']],
  /* Homepage editorial blocks, the search field typing example searches */
  ['29-home-magazine','home',['v91/home/okla_news_home_datart.css','v91/home/okla_news_home_alza.css','v91/home/okla_home_brands.css','v91/home/okla_home_brands.js','v91/home/okla_home_retail_refresh.css','v91/home/okla_home_retail_refresh.js','v91/home/okla_search_typing.js','v91/home/okla_home_mobile.css']],
  /* Category pages: sorting as round chips, the category's definition and its about text */
@@ -436,6 +436,10 @@ function loadAi(){
  (document.head||document.documentElement).appendChild(script);
 }
 
+/* The homepage always opens at its top: a reload restored the previous scroll position while the page was still being
+   put together under the curtain (other heights), so it opened somewhere further down. (Back/forward from the browser's
+   page cache is not affected: that page is shown as it was.) */
+if(location.pathname==='/'&&!location.hash){try{history.scrollRestoration='manual'}catch(e){}}
 var PAGE=detectPage();
 if(PAGE.legal)document.documentElement.classList.add('okla-legal-wide');
 var lists=filesFor(PAGE),modules=lists.modules,deferred=lists.deferred;
@@ -549,7 +553,10 @@ function finalize(){
  window.__oklaAssetLoaderStatus='v91-loaded';
  /* the AI chat only once the page is shown: its button drawing earlier would end the browser's "keep the previous
     page on screen" phase too soon */
- (function aiAfterReveal(){if(window.__oklaRevealed)loadAi();else setTimeout(aiAfterReveal,50)})();
+ /* ... and not in the first seconds after it is shown either (its script took ~0.2 s on a phone right when the visitor
+    starts to scroll): when the browser is idle, at the latest 4 s after the page is shown */
+ (function aiAfterReveal(){if(!window.__oklaRevealed){setTimeout(aiAfterReveal,50);return}
+  setTimeout(function(){if(window.requestIdleCallback)requestIdleCallback(loadAi,{timeout:2500});else loadAi()},1500)})();
  hints.concat(earlyHints).forEach(function(hint){hint.remove()});
  /* One more turn so the last scripts can draw before the page is shown. */
  setTimeout(revealWhenTranslated,30);
