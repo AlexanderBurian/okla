@@ -82,7 +82,7 @@
   /* PC: the shop on a phone in the empty room under the map, its lower third out of sight below the footer's line */
   if(!document.getElementById('okla-footer-phone')){
    var ph=el('div','okla-footer-phone');ph.id='okla-footer-phone';ph.setAttribute('aria-hidden','true');
-   var pi=el('img');pi.src=(window.__oklaAssetBase||'')+'v91/img/footer/okla-phone.webp';pi.alt='';pi.width=300;pi.height=601;pi.loading='lazy';pi.decoding='async';
+   var pi=el('img');pi.src=(window.__oklaAssetBase||'')+'v91/img/footer/okla-phone.webp';pi.alt='';pi.width=540;pi.height=1082;pi.loading='lazy';pi.decoding='async';
    ph.appendChild(pi);content.appendChild(ph);
   }
   placePhone();
