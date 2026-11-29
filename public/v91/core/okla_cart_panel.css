@@ -102,3 +102,9 @@ html.okla-cpn-lock:not(#ocpn-a#ocpn-b),html.okla-cm-lock:not(#ocpn-a#ocpn-b){scr
 .okla-cpn__card-price{margin-top:auto;color:#0b2540;font:var(--okla-price-bold,800) 15px/1.2 "Open Sans",Arial,sans-serif}
 #okla-cart-panel .okla-cpn__card-price{font-weight:var(--okla-price-bold,800)!important}
 .okla-cpn .okla-cpn__card-add{height:36px;margin:4px 0 0;padding:0;border:0;border-radius:9px;background:#fff;color:#0859d8;font:500 14px/1 "Open Sans",Arial,sans-serif;cursor:pointer;box-shadow:none}
+
+/* the cards are the site's own product cards (okla_card.js) on a light grey field, three in a row; the chat button
+   steps aside while the panel is open */
+.okla-cpn__cards.okc-on-grey{padding:12px;border-radius:12px;background:#f5f6f8}
+.okla-cpn__cards .okc-card.is-busy{opacity:.6;pointer-events:none}
+html.okla-cpn-lock okla-ai-chat,html.okla-cpn-lock #okla-ai-chat,html.okla-cpn-lock .okla-ai-launcher{display:none!important}

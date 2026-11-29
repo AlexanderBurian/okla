@@ -6,8 +6,9 @@
 (function(){
  'use strict';
  if(window.__oklaCartIsland)return;window.__oklaCartIsland=true;
- /* the cart and the two order steps after it (Doprava a platba, Dodací údaje); the cart's own parts only in the cart */
- var B=document.body;if(!B||!/(^| )in-(kosik|krok-1|krok-2)( |$)/.test(B.className))return;
+ /* the cart, the two order steps after it (Doprava a platba, Dodací údaje) and the thank-you page; the cart's own parts
+    only in the cart */
+ var B=document.body;if(!B||!/(^| )in-(kosik|krok-1|krok-2|dekujeme)( |$)/.test(B.className))return;
  var CART=B.classList.contains('in-kosik');
  var PC=window.matchMedia('(min-width:1024px)');
  function pathOf(u){try{var p=new URL(u,location.origin).pathname;return p.charAt(p.length-1)==='/'?p:p+'/'}catch(e){return ''}}

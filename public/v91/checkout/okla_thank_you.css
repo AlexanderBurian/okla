@@ -116,3 +116,30 @@ html.okla-ty-page body #content .okla-ty__pay{width:100%!important;max-width:600
   html.okla-ty-page body #content a.okla-ty__btn{width:100%!important}
 }
 html.okla-ty-page okla-ai-chat{display:none!important}
+
+/* ===== the thank-you page on PC like the order steps: the light blue page under the white-to-blue layer
+   (okla_cart_island.js), the whole thank-you one white island with the islands' outline ===== */
+@media (min-width:1024px){
+  html.okla-ty-page body #content .okla-ty:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){margin:24px -20px 32px!important;padding:28px 40px 40px!important;border-radius:16px!important;background:#fff!important;
+    outline:1px solid #b9c4d2!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important}
+  html.okla-ty-page body :is(#content,.content-inner,.cart-inner):not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){background:transparent!important;box-shadow:none!important;border:0!important}
+}
+
+/* ===== the success mark: the ring draws round, a light blue disc swells in behind it, the tick strokes in, then the
+   whole mark gives one soft bounce while a ring of light spreads out and eight short rays flash around it ===== */
+html.okla-ty-page body #content svg.okla-ty__success:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){overflow:visible!important;transform-origin:50% 50%;animation:oklaTyPop .6s cubic-bezier(.34,1.56,.64,1) 1.3s both}
+html.okla-ty-page body #content .okla-ty__success-disc:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){fill:#e6effc!important;stroke:none!important;transform-origin:128px 128px;transform:scale(0);animation:oklaTyDisc .55s cubic-bezier(.34,1.56,.64,1) .65s forwards}
+html.okla-ty-page body #content .okla-ty__success-ring:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){stroke-width:12!important;animation:oklaTyRing .75s cubic-bezier(.65,0,.35,1) .1s forwards!important}
+html.okla-ty-page body #content .okla-ty__success-check:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){stroke-width:20!important;animation:oklaTyCheck .5s cubic-bezier(.65,0,.35,1) .95s forwards!important}
+html.okla-ty-page body #content .okla-ty__success-wave:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){fill:none!important;stroke:#0859d8!important;stroke-width:6!important;opacity:0;transform-origin:128px 128px;animation:oklaTyWave .9s cubic-bezier(.22,1,.36,1) 1.35s forwards}
+html.okla-ty-page body #content .okla-ty__rays:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){transform-origin:128px 128px}
+html.okla-ty-page body #content .okla-ty__ray:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){fill:none!important;stroke:#0859d8!important;stroke-width:8!important;stroke-linecap:round!important;stroke-dasharray:1!important;stroke-dashoffset:1;opacity:0;
+  transform-origin:128px 128px;transform:rotate(var(--a)) translateY(-6px);animation:oklaTyRay .7s cubic-bezier(.22,1,.36,1) 1.4s forwards}
+@keyframes oklaTyDisc{0%{transform:scale(0)}100%{transform:scale(1)}}
+@keyframes oklaTyPop{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes oklaTyWave{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
+@keyframes oklaTyRay{0%{opacity:0;stroke-dashoffset:1;transform:rotate(var(--a)) translateY(-6px)}35%{opacity:1}70%{stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:-1;transform:rotate(var(--a)) translateY(-22px)}}
+@media(prefers-reduced-motion:reduce){
+  html.okla-ty-page body #content :is(svg.okla-ty__success,.okla-ty__success-disc,.okla-ty__success-wave,.okla-ty__ray):not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){animation:none!important}
+  html.okla-ty-page body #content .okla-ty__success-disc:not(#otx-a#otx-b#otx-c#otx-d#otx-e#otx-f#otx-g#otx-h#otx-i#otx-j){transform:none!important}
+}

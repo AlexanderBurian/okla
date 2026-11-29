@@ -49,3 +49,11 @@
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){left:1px!important;right:auto!important;margin-left:0!important;margin-right:0!important}
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){right:1px!important;left:auto!important;margin-left:0!important;margin-right:0!important}
 }
+/* PC: the band reaches the island's very edge (over the content column's 1 px edge), and the arrow tabs sit over the
+   island's own outline - so beside a tab there is no sliver of white or of the outline, only the page */
+@media(min-width:992px){
+  html body #okla-cat-feature:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l){margin-left:-21px!important;margin-right:-21px!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l){z-index:7!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l#och-m#och-n#och-o#och-p#och-q#och-r#och-s#och-t#och-u#och-v#och-w#och-x#och-y){left:0!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l#och-m#och-n#och-o#och-p#och-q#och-r#och-s#och-t#och-u#och-v#och-w#och-x#och-y){right:0!important}
+}

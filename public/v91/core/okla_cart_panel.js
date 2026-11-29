@@ -132,6 +132,14 @@
   post('/action/Cart/addCartItem/',f).then(function(){setTimeout(function(){window.__oklaXsellAdding=false},400);return after()},function(){window.__oklaXsellAdding=false;row.classList.remove('is-busy');btn.textContent=t().add});
  }
 
+ /* a card's "Do košíku": into the cart through the shop's own cart action, quietly (no second panel), then read again */
+ function addCard(it,btn,card){
+  if(card.classList.contains('is-busy'))return;
+  card.classList.add('is-busy');try{btn.disabled=true}catch(e){}
+  var f=new URLSearchParams();f.set('productId',it.pid);f.set('priceId',it.prc);f.set('amount','1');f.set('language','cs');
+  window.__oklaXsellAdding=true;
+  post('/action/Cart/addCartItem/',f).then(function(){setTimeout(function(){window.__oklaXsellAdding=false},400);return after()},function(){window.__oklaXsellAdding=false;card.classList.remove('is-busy');try{btn.disabled=false}catch(e){}});
+ }
  function line(it){
   var w=t(),row=el('div','okla-cpn__item');
   var pic=el('a','okla-cpn__pic');pic.href=it.href;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');
@@ -177,16 +185,20 @@
    lists.forEach(function(l){(l||[]).forEach(function(it){var k=pathOf(it.href);if(!seen[k]&&items.length<N&&it.pid&&it.prc){seen[k]=1;items.push(it)}})});
    box.textContent='';box.hidden=!items.length;if(!items.length)return;
    box.appendChild(el('h3','okla-cpn__acc-title',w.acc));
-   var grid=el('div','okla-cpn__cards');
+   /* the site's one product card (okla_card.js), as in "Zboží přidáno do košíku" */
+   var grid=el('div','okla-cpn__cards okc-on-grey');
    items.forEach(function(it){
-    var card=el('div','okla-cpn__card');
-    var pic=el('a','okla-cpn__card-pic');pic.href=it.href;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');
-    if(it.img){var im=el('img');im.src=it.img;im.alt='';im.loading='lazy';pic.appendChild(im)}
-    var nm=el('a','okla-cpn__card-name',it.name);nm.href=it.href;
-    var pr=el('span','okla-cpn__card-price',money(it.price));
-    var btn=el('button','okla-cpn__card-add',w.add);btn.type='button';btn.setAttribute('aria-label',w.add+': '+it.name);
-    btn.addEventListener('click',function(){addAccessory(it,btn,card)});
-    card.append(pic,nm,pr,btn);grid.appendChild(card);
+    var card;
+    if(window.oklaCardBuild){
+     card=window.oklaCardBuild({url:it.href,name:it.name,image:it.img,price:it.price,stock:'Skladem',stockClass:'okc-stock--in',onAdd:function(b){addCard(it,b,card)}});
+    }else{
+     card=el('div','okla-cpn__card');
+     var pic=el('a','okla-cpn__card-pic');pic.href=it.href;if(it.img){var im=el('img');im.src=it.img;im.alt='';pic.appendChild(im)}
+     var nm=el('a','okla-cpn__card-name',it.name);nm.href=it.href;
+     var btn=el('button','okla-cpn__card-add',w.add);btn.type='button';btn.addEventListener('click',function(){addCard(it,btn,card)});
+     card.append(pic,nm,el('span','okla-cpn__card-price',money(it.price)),btn);
+    }
+    grid.appendChild(card);
    });
    box.appendChild(grid);
   });
