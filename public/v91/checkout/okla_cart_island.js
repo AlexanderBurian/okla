@@ -86,8 +86,17 @@
   if(slot&&slot.parentNode)slot.parentNode.insertBefore(b,slot);else card.appendChild(b);
  }
 
+ /* the suggestions' arrows level with the middle of the product pictures, as on the homepage rows */
+ function arrows(){
+  if(!PC.matches)return;
+  var wrap=document.querySelector('#okla-cart-recs .ocr-wrap'),pic=wrap&&wrap.querySelector('.okc-pic,.ocr-pic,img');
+  if(!wrap||!pic)return;
+  var w=wrap.getBoundingClientRect(),r=pic.getBoundingClientRect();if(!r.height)return;
+  var top=Math.round(r.top-w.top+r.height/2-32)+'px';
+  if(wrap.style.getPropertyValue('--oci-arrow-top')!==top)wrap.style.setProperty('--oci-arrow-top',top);
+ }
  var t=0;
- function run(){document.documentElement.classList.toggle('okla-ci-page',!!document.querySelector('#content .cart-inner:not(.cart-empty)'));coupon();offers()}
+ function run(){arrows();document.documentElement.classList.toggle('okla-ci-page',!!document.querySelector('#content .cart-inner:not(.cart-empty)'));coupon();offers()}
  function later(){clearTimeout(t);t=setTimeout(run,120)}
  run();
  /* the shop redraws the whole cart after every change (amount, removal, an added product): offers again */
@@ -99,4 +108,5 @@
  }
  if(window.oklaLiveCatalog&&window.oklaLiveCatalog.ready)window.oklaLiveCatalog.ready.then(later);
  if(PC.addEventListener)PC.addEventListener('change',later);
+ addEventListener('resize',later,{passive:true});addEventListener('load',later);
 })();
