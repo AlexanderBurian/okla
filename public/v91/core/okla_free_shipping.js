@@ -1,8 +1,7 @@
-/* Okla – free delivery progress in the cart: "Přihoďte ještě za 1 411 Kč a doprava je na nás" with a slim bar that fills
-   up as the cart grows (what is in the cart on its left, the limit on its right), and "Doprava je na nás" with a full
-   green bar once the limit is reached.
+/* Okla – free delivery progress in the cart: one thick pill like the site's big buttons, filling slowly with our blue,
+   "Ještě 1 411 Kč do dopravy zdarma" inside it; "Doprava je na nás" on a full green pill once the limit is reached.
 
-   Where: in the cart only - on PC right under the discount-code field, on phones above the folded discount-code box. Not in the "Zboží přidáno do košíku" popup.
+   Where: in the cart only, right under the discount-code field (always open, on PC and on phones). Not in the "Zboží přidáno do košíku" popup.
 
    The limit: free delivery from 2 000 Kč. When the shop sets its own limit in Shoptet ("Doprava zdarma od", dataLayer
    cartInfo.freeShippingFrom), that one is used and the remaining amount is Shoptet's own (its delivery note "Nakupte
@@ -14,13 +13,12 @@
 
   /* free delivery from (Kč), used while no limit is set in Shoptet */
   var LIMIT = 2000;
-  var PC = window.matchMedia('(min-width:1024px)');
 
   var TEXT = {
-    cs: {before: 'Přihoďte ještě za', after: 'a doprava je na nás', done: 'Doprava je na nás', sub: 'Objednávku vám dovezeme zdarma.'},
-    sk: {before: 'Pridajte ešte za', after: 'a doprava je na nás', done: 'Doprava je na nás', sub: 'Objednávku vám dovezieme zadarmo.'},
-    en: {before: 'Add', after: 'more and delivery is on us', done: 'Delivery is on us', sub: 'We deliver your order for free.'},
-    hu: {before: 'Még', after: 'és a szállítást mi álljuk', done: 'A szállítást mi álljuk', sub: 'A rendelését ingyen kiszállítjuk.'}
+    cs: {left: 'Ještě {x} do dopravy zdarma', done: 'Doprava je na nás'},
+    sk: {left: 'Ešte {x} do dopravy zadarmo', done: 'Doprava je na nás'},
+    en: {left: '{x} more to free delivery', done: 'Delivery is on us'},
+    hu: {left: 'Még {x} az ingyenes szállításig', done: 'A szállítást mi álljuk'}
   };
 
   function lang() {
@@ -86,18 +84,28 @@
     }
   }
 
-  /* a calm light blue card, no pictogram: one sentence with the amount still to go in our blue, a slim bar, and under
-     it what is in the cart now on the left and the free delivery's limit on the right; reached: a light green card,
-     "Doprava je na nás", a full green bar */
+  /* one thick bar shaped like the site's big buttons (a full pill): the light blue track, our blue filling it slowly
+     from the left, the sentence inside it - navy over the track and white over the filling (the same sentence twice,
+     the white one cut to the filling's width); reached: the whole pill in Okla's green, "Doprava je na nás" */
   function build() {
     var box = document.createElement('div');
     box.className = 'okla-fship okla-fship--cart';
     box.setAttribute('data-okla-i18n-skip', '');
     box.setAttribute('role', 'status');
-    box.innerHTML = '<p class="okla-fship__text"></p>' +
-      '<div class="okla-fship__track" aria-hidden="true"><span class="okla-fship__fill"></span></div>' +
-      '<div class="okla-fship__scale" aria-hidden="true"><span class="okla-fship__now"></span><span class="okla-fship__goal"></span></div>';
+    box.innerHTML = '<div class="okla-fship__pill">' +
+      '<span class="okla-fship__fill" aria-hidden="true"></span>' +
+      '<span class="okla-fship__label"></span>' +
+      '<span class="okla-fship__label okla-fship__label--on" aria-hidden="true"></span>' +
+      '</div>';
     return box;
+  }
+
+  function sentence(label, t, left, done) {
+    label.textContent = '';
+    if (done) { label.textContent = t.done; return; }
+    var parts = t.left.split('{x}'), b = document.createElement('strong');
+    b.textContent = money(left, state.currency);
+    label.append(document.createTextNode(parts[0]), b, document.createTextNode(parts[1] || ''));
   }
 
   function paint(box) {
@@ -106,27 +114,20 @@
     var done = left <= 0;
     var share = done ? 1 : Math.min(1, Math.max(0, (state.limit - left) / state.limit));
     box.classList.toggle('is-done', done);
-    var text = box.querySelector('.okla-fship__text');
-    var key = (done ? 'd' : left) + '|' + lang();
-    if (text.getAttribute('data-k') !== key) {
-      text.setAttribute('data-k', key);
-      text.textContent = '';
-      var b = document.createElement('strong');
-      if (done) {
-        b.textContent = t.done;
-        var sub = document.createElement('span');
-        sub.textContent = t.sub;
-        text.append(b, sub);
-      } else {
-        b.textContent = money(left, state.currency);
-        text.append(document.createTextNode(t.before + ' '), b, document.createTextNode(' ' + t.after));
-      }
+    var key = (done ? 'd' : left) + '|' + lang(), labels = box.querySelectorAll('.okla-fship__label');
+    if (box.getAttribute('data-k') !== key) {
+      box.setAttribute('data-k', key);
+      for (var i = 0; i < labels.length; i++) sentence(labels[i], t, left, done);
     }
-    box.querySelector('.okla-fship__fill').style.width = (share * 100).toFixed(1) + '%';
-    var now = box.querySelector('.okla-fship__now'), goal = box.querySelector('.okla-fship__goal');
-    var nowText = done ? '' : money(state.limit - left, state.currency), goalText = done ? '' : money(state.limit, state.currency);
-    if (now.textContent !== nowText) now.textContent = nowText;
-    if (goal.textContent !== goalText) goal.textContent = goalText;
+    var p = (share * 100).toFixed(1);
+    var fill = box.querySelector('.okla-fship__fill'), on = labels[1];
+    var apply = function () { fill.style.width = p + '%'; on.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)'; };
+    /* the first time: from empty, slowly up to where the cart is */
+    if (!box.__oklaShown) {
+      box.__oklaShown = true;
+      fill.style.width = '0%'; on.style.clipPath = 'inset(0 100% 0 0)';
+      requestAnimationFrame(function () { requestAnimationFrame(apply); });
+    } else apply();
   }
 
   /* the cart: right above the discount-code field (the PC aside card or the phone's coupon box) */
@@ -138,9 +139,8 @@
     /* on phones the code field sits in a folded "Využít slevový / dárkový poukaz" box: the bar goes above that box, so it
        is always seen */
     var anchor = coupon.closest('.okla-cart-summary__coupon') || coupon;
-    /* on PC the discount-code field (always open there) comes first and the card under it */
-    if (PC.matches) { if (box.previousElementSibling !== anchor) anchor.after(box); }
-    else if (box.nextElementSibling !== anchor) anchor.parentElement.insertBefore(box, anchor);
+    /* the discount-code field (always open) comes first and the bar under it */
+    if (box.previousElementSibling !== anchor) anchor.after(box);
     paint(box);
   }
 

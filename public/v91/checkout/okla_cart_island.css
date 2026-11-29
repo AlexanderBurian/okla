@@ -277,3 +277,11 @@ html body.ordering-process #content#content .okla-recap-card .recapitulation-shi
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t) #checkoutSidebar #summary-box>.order-summary-item.price{padding:14px 0 6px!important}
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t) #checkoutSidebar .okla-step-order{margin-top:14px!important}
 }
+
+/* phones too: the discount-code field always open - no "Využít slevový / dárkový poukaz" fold; the free-delivery
+   pill under it */
+@media (max-width:1023px){
+  html body.in-kosik #content#content .okla-cart-summary .okla-cart-summary__toggle:not(#ocp-a#ocp-b#ocp-c#ocp-d#ocp-e#ocp-f#ocp-g#ocp-h#ocp-i#ocp-j#ocp-k#ocp-l){display:none!important}
+  html body.in-kosik #content#content .okla-cart-summary .okla-cart-summary__coupon-body:not(#ocp-a#ocp-b#ocp-c#ocp-d#ocp-e#ocp-f#ocp-g#ocp-h#ocp-i#ocp-j#ocp-k#ocp-l){display:block!important;margin:0!important;max-width:none!important;padding:0!important}
+  html body.in-kosik #content#content .okla-cart-summary .okla-cart-summary__coupon:not(#ocp-a#ocp-b#ocp-c#ocp-d#ocp-e#ocp-f#ocp-g#ocp-h#ocp-i#ocp-j#ocp-k#ocp-l){margin-bottom:0!important}
+}
