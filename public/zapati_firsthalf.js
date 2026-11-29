@@ -290,7 +290,7 @@ var BUNDLES=[
  /* Side banners and the product catalogue (prices, stock, names) */
  ['03-catalog','all',['v91/core/okla_home_side.css','v91/core/okla_home_side.js','okla_v86_catalog.js','v91/core/okla_live_catalog.js']],
  /* Product page: the description's own styles (product texts imported into Shoptet), layout, cross-sell */
- ['04-product','product',['content-v91/layout.css','v91/product/okla_detail.css','v91/product/okla_detail.js','v91/product/okla_cross_sell.css','v91/product/okla_cross_sell.js']],
+ ['04-product','product',['content-v91/layout.css','v91/product/okla_detail.css','v91/product/okla_detail.js','v91/product/okla_cross_sell.css','v91/core/okla_addons.js','v91/product/okla_cross_sell.js']],
  /* Navigation, phone shell, product cards, native pages, sidebar */
  ['05-layout','all',['v91/core/okla_navigation.css','v91/core/okla_navigation.js','v91/core/okla_mobile_shell.css','v91/core/okla_mobile_shell.js','v91/core/okla_product_cards.css','v91/core/okla_native_pages.css','v91/core/okla_cards_everywhere.css','v91/core/okla_native_pages.js','v91/core/okla_sidebar.css','v91/core/okla_sidebar.js','v91/core/okla_sidebar_top10.js','v91/core/okla_cat_photos.css','v91/core/okla_cat_photos.js','v91/core/okla_subcats.css','v91/core/okla_cat_text.js','v91/core/okla_subcats.js']],
  /* Product page on phones */
@@ -323,7 +323,7 @@ var BUNDLES=[
  /* Call-to-action buttons: colour and shape */
  ['25-buttons','all',['v91/core/okla_green_buttons.js','v91/core/okla_all_cta_blue.css','v91/core/okla_cta_shape.js']],
  /* Checkout skin */
- ['26-checkout-skin','checkout',['v91/checkout/okla_cart_simple.css','v91/checkout/okla_checkout_layout_v2.css','v91/checkout/okla_checkout_home_sync.css','v91/checkout/okla_cart_aside.css','v91/checkout/okla_checkout_alza.js']],
+ ['26-checkout-skin','checkout',['v91/checkout/okla_cart_simple.css','v91/checkout/okla_checkout_layout_v2.css','v91/checkout/okla_checkout_home_sync.css','v91/checkout/okla_cart_aside.css','v91/checkout/okla_checkout_alza.js','v91/core/okla_addons.js','v91/checkout/okla_cart_island.css','v91/checkout/okla_cart_island.js']],
  ['27-thank-you','thankYou',['v91/checkout/okla_thank_you.css','v91/checkout/okla_thank_you.js']],
  /* No zoom on phone fields, AI chat branding, the logo blue for Shoptet's own template colours */
  ['28-last','all',['v91/core/okla_mobile_no_zoom.css','v91/core/okla_ai_brand.js','v91/core/okla_brand_blue.css','v91/core/okla_catbar.css','v91/core/okla_catbar.js','v91/core/okla_pc_menu.css','v91/core/okla_pc_topbar.css','v91/core/okla_pc_topbar.js','v91/core/okla_islands.css','v91/core/okla_ui_categories.css','v91/core/okla_sidebar_clean.css','v91/core/okla_header_pro.css','v91/core/okla_mobile_sliders.css','v91/core/okla_mobile_bottombar.css','v91/core/okla_mobile_downbar.js','v91/core/okla_mobile_forms_clean.css','v91/core/okla_form_widths.css','v91/core/okla_no_caps.css','v91/core/okla_free_shipping.css','v91/core/okla_free_shipping.js','v91/core/okla_mobile_viewport.css','v91/core/okla_mobile_viewport.js','v91/core/okla_listing_ui.css','v91/core/okla_listing_ui.js','v91/core/okla_card.css','v91/core/okla_card.js']],

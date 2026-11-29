@@ -1,0 +1,100 @@
+/* Okla – the cart on PC (from 1024 px) as ONE island on a light blue page (okla_cart_island.js adds the offers under
+   each product and folds the discount code away):
+   - the products on the left, the order summary, the button on and the discount code in a quiet column on the right
+     of the same white island (no separate cards, no help box, no mascot);
+   - under each product up to two companions to add ("Doporučujeme přidat"), in our button style;
+   - the stock line without the "(>5 ks)" count.
+   Phones and tablets keep their cart as it is. Selectors carry 12 extra ids: okla_cart_aside.css and
+   okla_cart_simple.css style the same boxes with long id-based selectors. */
+@media (min-width:1024px){
+  /* the whole page light blue (the class comes from okla_cart_island.js while the cart has products) */
+  html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l),
+  html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) body,
+  html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) .overall-wrapper,
+  html body.in-kosik #content-wrapper:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l),
+  html body.in-kosik .content-wrapper-in:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){background:#e9f3fc!important;box-shadow:none!important}
+
+  /* ---------- the island ---------- */
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){
+    display:grid!important;grid-template-columns:minmax(0,1fr) 360px!important;grid-template-rows:auto auto 1fr!important;
+    gap:0!important;width:100%!important;max-width:none!important;margin:24px 0 32px!important;padding:0!important;
+    background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important;overflow:hidden!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty)>.row.cart-row:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){
+    grid-column:1!important;grid-row:1/4!important;display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:28px 40px 32px!important;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty)>.row.cart-row>[class*="col-"]:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l),
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty) .cart-content:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){
+    float:none!important;flex:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
+    background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+
+  /* the right column: summary, button, discount code - one quiet column of the same island */
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty)>:is(.okla-cart-summary,.okla-step-nav,.okla-cart-aside):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){
+    grid-column:2!important;position:static!important;width:auto!important;max-width:none!important;margin:0!important;padding:0 32px!important;
+    background:#f6f9fd!important;border:0!important;border-left:1px solid #e6ebf1!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty)>.okla-cart-summary:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-row:1!important;padding-top:32px!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty)>.okla-step-nav:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-row:2!important;padding-top:8px!important;padding-bottom:8px!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty)>.okla-cart-aside:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-row:3!important;align-self:stretch!important;padding-bottom:32px!important}
+  html body.in-kosik #content#content .okla-cart-aside .okla-cart-aside__card:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){
+    margin:16px 0 0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  /* clutter out: the help box with the mascot */
+  html body.in-kosik #content#content .okla-cart-aside .okla-help:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
+  html body.in-kosik #content#content .okla-cart-summary .okla-cart-summary__title:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){margin:0 0 14px!important;font-size:18px!important;color:#0b2540!important}
+
+  /* the discount code folded away behind one link (okla_cart_island.js) */
+  html body.in-kosik #content#content .okla-cart-aside__card--coupon .okla-cart-aside__title:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
+  html body.in-kosik #content#content .okla-cart-aside__card--coupon.okla-ci-closed .okla-coupon:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
+  html body.in-kosik #content#content .okla-ci-coupon-toggle:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){
+    display:inline-flex!important;align-items:center!important;gap:6px!important;margin:14px 0 10px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+    color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font:600 14px/1.3 "Open Sans",Arial,sans-serif!important;cursor:pointer!important;text-decoration:none!important}
+  html body.in-kosik #content#content .okla-ci-coupon-toggle:hover:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){text-decoration:underline!important}
+  html body.in-kosik #content#content .okla-ci-coupon-toggle svg:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){width:14px!important;height:14px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important;transition:transform .2s ease!important}
+  html body.in-kosik #content#content .okla-cart-aside__card--coupon:not(.okla-ci-closed) .okla-ci-coupon-toggle svg:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){transform:rotate(180deg)!important}
+
+  /* ---------- the products ---------- */
+  html body.in-kosik #content#content .cart-table:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){width:100%!important;table-layout:auto!important;margin:8px 0 0!important;border-collapse:collapse!important;background:transparent!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){padding:20px 0!important;vertical-align:middle!important;border:0!important;border-bottom:1px solid #eef1f5!important;background:transparent!important}
+  html body.in-kosik #content#content .cart-table tr.removeable.okla-ci-has-offers>td:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){border-bottom:0!important;padding-bottom:10px!important}
+  html body.in-kosik #content#content .cart-table tr:is(.removeable,.okla-ci-offers):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){border:0!important;box-shadow:none!important;background:transparent!important}
+  html body.in-kosik #content#content .okla-cart-aside .okla-fship:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){border:0!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.p-name:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){width:100%!important;padding-right:24px!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.p-availability:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){width:110px!important;min-width:110px!important;white-space:nowrap!important;text-align:left!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.p-quantity:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){width:170px!important;min-width:170px!important;text-align:center!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.p-total:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){width:150px!important;min-width:150px!important;text-align:right!important;white-space:nowrap!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.p-total>*:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:inline-block!important;vertical-align:middle!important;float:none!important;position:static!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.p-total>.p-label:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.p-total form:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){margin:0 0 0 14px!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.cart-p-image:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){width:104px!important;padding-right:24px!important}
+  html body.in-kosik #content#content .cart-table tr.removeable>td.cart-p-image img:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:block!important;width:80px!important;height:80px!important;object-fit:contain!important}
+  html body.in-kosik #content#content .cart-table tr.removeable a.main-link:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:600 15px/1.35 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
+  html body.in-kosik #content#content .cart-table tr.removeable a.main-link:hover:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){color:#0859d8!important;-webkit-text-fill-color:#0859d8!important}
+  html body.in-kosik #content#content .cart-table tr.removeable .availability-amount:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
+  html body.in-kosik #content#content .cart-table tr.removeable .availability-label:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){font:600 13px/1.3 "Open Sans",Arial,sans-serif!important}
+  html body.in-kosik #content#content .cart-table tr.removeable .price-final:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:var(--okla-price-bold,800) 16px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
+  html body.in-kosik #content#content .cart-table tr.removeable .remove-item:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){color:#8a96a6!important;background:transparent!important;border:0!important;box-shadow:none!important}
+  html body.in-kosik #content#content .cart-table tr.removeable .remove-item:hover:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){color:#0b2540!important}
+
+  /* ---------- the offers under a product ---------- */
+  html body.in-kosik #content#content .cart-table tr.okla-ci-offers>td:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){padding:0 0 18px 88px!important;border:0!important;border-bottom:1px solid #eef1f5!important;background:transparent!important}
+  html body.in-kosik #content#content .okla-ci:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:block!important;margin:0!important;padding:12px 16px!important;background:#f6f9fd!important;border-radius:12px!important}
+  html body.in-kosik #content#content .okla-ci__head:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:block!important;margin:0 0 4px!important;color:#5b6b7f!important;font:600 12.5px/1.3 "Open Sans",Arial,sans-serif!important}
+  html body.in-kosik #content#content .okla-ci__row:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:grid!important;grid-template-columns:40px minmax(0,1fr) auto auto!important;align-items:center!important;gap:14px!important;padding:6px 0!important}
+  html body.in-kosik #content#content .okla-ci__row+.okla-ci__row:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){border-top:1px solid #e6ebf1!important}
+  html body.in-kosik #content#content .okla-ci__pic:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;border-radius:8px!important;background:#fff!important;overflow:hidden!important}
+  html body.in-kosik #content#content .okla-ci__pic img:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:block!important;max-width:36px!important;max-height:36px!important;object-fit:contain!important}
+  html body.in-kosik #content#content .okla-ci__name:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:block!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:600 13.5px/1.3 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
+  html body.in-kosik #content#content .okla-ci__name:hover:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){color:#0859d8!important;-webkit-text-fill-color:#0859d8!important}
+  html body.in-kosik #content#content .okla-ci__note:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:block!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;margin-top:1px!important;color:#64748b!important;font:400 12px/1.3 "Open Sans",Arial,sans-serif!important}
+  html body.in-kosik #content#content .okla-ci__price:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){color:#0b2540!important;font:var(--okla-price-bold,800) 14px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
+  html body.in-kosik #content#content .okla-ci__add:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-width:96px!important;height:32px!important;margin:0!important;padding:0 12px!important;
+    border:1px solid #d9e4f9!important;border-radius:6px!important;background:#fff!important;color:#164194!important;-webkit-text-fill-color:#164194!important;
+    font:600 13px/1 "Open Sans",Arial,sans-serif!important;box-shadow:none!important;cursor:pointer!important;transition:background-color .15s ease!important}
+  html body.in-kosik #content#content .okla-ci__add:hover:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){background:#dbe5f6!important;border-color:#dbe5f6!important;color:#053d96!important;-webkit-text-fill-color:#053d96!important}
+  html body.in-kosik #content#content .okla-ci__add:disabled:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){opacity:.6!important;cursor:default!important}
+  html body.in-kosik #content#content .okla-ci__add :is(span,svg,path):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){color:inherit!important;-webkit-text-fill-color:inherit!important}
+  html body.in-kosik #content#content .okla-ci__add svg:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:block!important;width:14px!important;height:14px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important}
+}
+/* below PC the offers are not shown */
+@media (max-width:1023px){
+  html body.in-kosik #content .cart-table tr.okla-ci-offers{display:none!important}
+}
