@@ -57,10 +57,10 @@ html body #content :is(.ok97-review-form,.oka-c-form__inner,.okla-rk__step,.okla
 html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n),
 html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:hover:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important}
 
-/* Okla's green (#5dd311, the shop owner's choice) for every green thing: stock, "added to cart", success marks */
-html body :is(.okc-stock--in,.olg-stock--in,.okla-dbb__stock.is-in,.availability-label,.availability-amount,.okla-cm__title):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){color:#5dd311!important;-webkit-text-fill-color:#5dd311!important}
-html body .okla-cm__ok:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#5dd311!important}
-html body #content .okc-stock--in::before:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#5dd311!important}
+/* Okla's green (#3a9a0c, the shop owner's choice) for every green thing: stock, "added to cart", success marks */
+html body :is(.okc-stock--in,.olg-stock--in,.okla-dbb__stock.is-in,.availability-label,.availability-amount,.okla-cm__title):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){color:#3a9a0c!important;-webkit-text-fill-color:#3a9a0c!important}
+html body .okla-cm__ok:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#3a9a0c!important}
+html body #content .okc-stock--in::before:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#3a9a0c!important}
 
 /* PC header: the three icons (orders, help, language) first, then the account, then the cart (the account's own look - a
    light grey pill - is drawn in okla_header_template103.js) */

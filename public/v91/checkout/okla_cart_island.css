@@ -330,3 +330,30 @@ html body.ordering-process #content#content .okla-recap-card .recapitulation-shi
   html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocr-a#ocr-b#ocr-c#ocr-d#ocr-e#ocr-f#ocr-g#ocr-h#ocr-i#ocr-j#ocr-k#ocr-l#ocr-m#ocr-n#ocr-o#ocr-p#ocr-q#ocr-r#ocr-s#ocr-t) .cart-table tr.okla-ci-offers{display:none!important}
   html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocr-a#ocr-b#ocr-c#ocr-d#ocr-e#ocr-f#ocr-g#ocr-h#ocr-i#ocr-j#ocr-k#ocr-l#ocr-m#ocr-n#ocr-o#ocr-p#ocr-q#ocr-r#ocr-s#ocr-t) .cart-table tr.removeable.okla-ci-addon-line{display:table-row!important}
 }
+
+/* ===== the cart's summary, lighter: only the prices and "K úhradě" carry weight - the words ("v dalším kroku",
+   "Doprava je na nás", the accessories' names) in the regular or a medium weight ===== */
+html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__row--ship .okla-cart-summary__val{font-weight:400!important}
+html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__row>span:first-child{font-weight:400!important}
+@media (min-width:1024px){
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__row--gross>span{font-weight:500!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__title{font-weight:500!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-ci-acc__title{font-weight:500!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-ci-acc__name{font-weight:500!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-ci-acc__add{font-weight:500!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-coupon__btn{font-weight:500!important}
+}
+/* ===== phones: more room between the parts of the cart and no line twice - the last product without its line (the
+   discount code follows), no divider over "K úhradě" (space does it), the bar with "Pokračovat" with its top line only
+   while it floats over the page ===== */
+@media (max-width:1023px){
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .cart-table tr.removeable:last-child,html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .cart-table tbody>tr.removeable:last-of-type{border-bottom:0!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .cart-table tr.removeable:last-of-type>td{border-bottom:0!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__coupon{margin:12px 0 0!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-fship{margin:28px 0 8px!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__totals{margin-top:28px!important;padding-top:0!important;border-top:0!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__row{padding:5px 0!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__divider{display:none!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u) .okla-cart-summary__row--gross{margin-top:16px!important;padding-top:0!important;border-top:0!important}
+  html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-b#ocs-c#ocs-d#ocs-e#ocs-f#ocs-g#ocs-h#ocs-i#ocs-j#ocs-k#ocs-l#ocs-m#ocs-n#ocs-o#ocs-p#ocs-q#ocs-r#ocs-s#ocs-t#ocs-u)>.okla-step-nav:not(.is-stuck){margin-top:24px!important;border-top:0!important;box-shadow:none!important}
+}

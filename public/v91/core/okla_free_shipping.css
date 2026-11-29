@@ -6,8 +6,7 @@ html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh
 html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__text strong{font-weight:var(--okla-price-bold,800)!important;color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;white-space:nowrap!important}
 html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__track{display:block!important;position:relative!important;height:8px!important;margin:0!important;border:0!important;border-radius:999px!important;background:#e3e8ef!important;overflow:hidden!important}
 html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__fill{display:block!important;width:0;height:100%!important;border-radius:999px!important;background:#0859d8!important;transition:width 1.6s cubic-bezier(.22,1,.36,1),background-color .4s ease!important}
-html body .okla-fship.is-done:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__text{font-weight:600!important}
-html body .okla-fship.is-done:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__fill{background:#5dd311!important}
+html body .okla-fship.is-done:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__fill{background:#3a9a0c!important}
 @media (prefers-reduced-motion:reduce){
   html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__fill{transition:none!important}
 }
