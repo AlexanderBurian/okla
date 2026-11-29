@@ -41,3 +41,11 @@
   html body #okla-cat-feature .okla-slider-track.okla-slider-track:not(#ocf-a#ocf-b#ocf-c#ocf-d#ocf-e#ocf-f#ocf-g#ocf-h#ocf-i#ocf-j){gap:10px!important;column-gap:10px!important;padding-left:0!important;padding-right:0!important}
   html body #okla-cat-feature .okla-slider-viewport:not(#ocf-a#ocf-b#ocf-c#ocf-d#ocf-e#ocf-f#ocf-g#ocf-h#ocf-i#ocf-j){padding-left:0!important;padding-right:0!important;scroll-padding-left:0!important}
 }
+
+/* PC: four whole cards in view - the row exactly as wide as what is seen (the slider counts four places in it now), and
+   the two arrow tabs flush with the band's edges (their frame is a pixel wider than the band), not a pixel over them */
+@media(min-width:992px){
+  html body #okla-cat-feature .okla-slider-track.okla-slider-track:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){--okla-card-width:calc((100% - 36px) / 4)!important;width:100%!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){left:1px!important;right:auto!important;margin-left:0!important;margin-right:0!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){right:1px!important;left:auto!important;margin-left:0!important;margin-right:0!important}
+}

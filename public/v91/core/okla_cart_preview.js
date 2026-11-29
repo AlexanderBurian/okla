@@ -88,6 +88,9 @@ function delay(){
 window.__oklaCartPreviewClose=close;
 function show(c){
  if(!mq.matches||document.documentElement.classList.contains('okla-search-open'))return;
+ /* the cart panel (okla_cart_panel.js) takes the click: no hover peek beside it (on the cart and the order steps the
+    peek stays, the click goes to the cart there) */
+ if(window.oklaCartPanel&&!/^\/(kosik|objednavka)(\/|$)/.test(location.pathname))return;
  clearTimeout(timer);timer=0;if(anchor===c)return;
  if(typeof window.__oklaLoginHoverClose==='function')window.__oklaLoginHoverClose();
  build();anchor=c;pop.classList.add('is-open');pop.setAttribute('aria-hidden','false');
@@ -129,6 +132,8 @@ function start(){
  document.addEventListener('click',function(e){
   var c=target(e.target);
   if(!mq.matches||!c||e.button>0)return;
+  /* the cart panel opens instead (okla_cart_panel.js handles this click) */
+  if(window.oklaCartPanel&&!/^\/(kosik|objednavka)(\/|$)/.test(location.pathname)&&!(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)){clearTimeout(timer);timer=0;close();return}
   e.stopImmediatePropagation();
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
   e.preventDefault();
