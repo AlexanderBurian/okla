@@ -149,7 +149,7 @@
   if(!PC.matches)return;
   var nav=document.querySelector('#content .okla-step-nav'),actions=nav&&nav.querySelector('.next-step');
   if(!actions)return;
-  if(!CART&&!B.classList.contains('in-krok-1')){
+  if(!CART){
   var src=document.querySelector('#checkoutSidebar .order-summary-item.price,#summary-box .order-summary-item.price');
   var m=src&&(src.textContent||'').replace(/\s+/g,' ').match(/(\d[\d\s\u00a0]*(?:,\d+)?\s?Kč)(?!.*Kč)/);
   var hold=actions.querySelector('.okla-ci-total');
@@ -167,22 +167,27 @@
  /* step 2 (PC): the price to pay at the bottom of the recap (Shoptet redraws the summary after a change: put back
     again), and over the choices three short facts - only what the shop states elsewhere (free delivery from 2 000 Kč,
     14 days to return goods, the lifelong 5 % for registered customers) */
- function step2(){
-  if(!B.classList.contains('in-krok-1')||!PC.matches)return;
+ /* the shop's facts as tiles in the right card - only what the shop states elsewhere (free delivery from 2 000 Kč,
+    returns within 14 days, the lifelong 5 % for registered customers) */
+ var FACTS=null;
+ function facts(){
+  if(!FACTS&&window.oklaPicto){FACTS=document.createElement('div');FACTS.className='okla-ci-facts';
+   FACTS.innerHTML=[['truck','Doprava zdarma','u objednávek od 2 000 Kč'],['return','Vrácení do 14 dnů','zboží bez udání důvodu'],['star','Sleva 5 % navždy','pro registrované zákazníky']].map(function(x){
+    return '<div class="okla-ci-fact">'+window.oklaPicto(x[0])+'<span><strong>'+x[1]+'</strong>'+x[2]+'</span></div>'}).join('')}
+  return FACTS;
+ }
+ /* step 2 (PC): the total, then the facts, at the bottom of the recap card (Shoptet redraws the summary after a change:
+    put back again); the cart: the facts at the bottom of its right card */
+ function sideCard(){
+  if(!PC.matches||!facts())return;
+  if(CART){var a=document.querySelector('#content .cart-inner>.okla-cart-aside');if(a&&FACTS.parentNode!==a)a.appendChild(FACTS);return}
+  if(!B.classList.contains('in-krok-1'))return;
   var card=document.querySelector('#summary-box>.okla-recap-card'),price=document.querySelector('#summary-box .order-summary-item.price');
   if(card&&price&&price.parentNode!==card)card.appendChild(price);
-  if(!document.querySelector('.okla-ci-facts')){
-   var h=document.querySelector('#content h2.order-delivery,#content .order-delivery');
-   if(h&&window.oklaPicto){
-    var f=document.createElement('div');f.className='okla-ci-facts';
-    f.innerHTML=[['truck','Doprava zdarma','u objednávek od 2 000 Kč'],['return','Vrácení do 14 dnů','zboží bez udání důvodu'],['star','Sleva 5 % navždy','pro registrované zákazníky']].map(function(x){
-     return '<div class="okla-ci-fact">'+window.oklaPicto(x[0])+'<span><strong>'+x[1]+'</strong>'+x[2]+'</span></div>'}).join('');
-    h.parentNode.insertBefore(f,h);
-   }
-  }
+  if(card&&(FACTS.parentNode!==card||card.lastElementChild!==FACTS))card.appendChild(FACTS);
  }
  var t=0;
- function run(){stepBar();step2();if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART){coupon();offers()}}
+ function run(){stepBar();sideCard();if(CART){lines();arrows()}var on=PC.matches&&(CART?!!document.querySelector('#content .cart-inner:not(.cart-empty)'):true);document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);if(CART){coupon();offers()}}
  function later(){clearTimeout(t);t=setTimeout(run,120)}
  run();
  /* the shop redraws the whole cart after every change (amount, removal, an added product): offers again */
