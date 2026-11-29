@@ -15,6 +15,8 @@
  var KEY='okla-live-catalog-v2',TTL=3*60*60*1000;
  var FALLBACK_CATS=['/elektronicke-multitooly/','/chytra-elektronika/','/merici-technika-a-naradi/','/endoskopy-a-inspekcni-kamery/','/prakticke-vychytavky/','/designove-gadgety/','/projektory-a-obraz/','/prislusenstvi/'];
  var NOT_CATEGORY=/(podminky|kontakt|o-nas|doprava|reklama|vraceni|jak-nakupovat|newsroom|novinky|blog|stav-objednavky|klient|login|registrace)/i;
+ /* a product photo from the shop's own storage (not Shoptet's logo, a placeholder or an inline blank) */
+ function photo(u){return !!u&&/\/user\/shop\//.test(u)&&!/^data:/.test(u)}
  function catalog(){if(!window.OKLA_V86_CATALOG)window.OKLA_V86_CATALOG={};return window.OKLA_V86_CATALOG}
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return null}}
  function text(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
@@ -34,7 +36,10 @@
    var offer=c.querySelector('[data-micro-price]');
    var img=c.querySelector('a.image img');
    var src=img?(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
-   if(/^data:/.test(src))src='';
+   /* only a real product photo: a card whose picture is not loaded yet shows Shoptet's logo or a blank (one product's
+      search suggestion showed the logo); then the card's microdata picture, else none (the known one is kept) */
+   if(!photo(src)){var mi=c.querySelector('[data-micro-image]');src=(mi&&mi.getAttribute('data-micro-image'))||c.getAttribute('data-micro-image')||''}
+   if(!photo(src))src='';
    var url=path(a.getAttribute('href'));if(!url)return null;
    /* the card's own add-to-cart ids (missing on products with variants: those are chosen on their page) */
    var pidIn=c.querySelector('input[name="productId"]'),prcIn=c.querySelector('input[name="priceId"]');
@@ -75,7 +80,7 @@
     /* confirmed on the shop now, with its cart ids */
     existing.live=true;if(it.pid)existing.pid=it.pid;if(it.prc)existing.prc=it.prc;
     /* the listing's picture is the current one (a renamed or replaced photo); Okla's own product pictures stay */
-    if(it.image&&!/\/v91\/img\/products\//.test(existing.image||''))existing.image=it.image;
+    if(photo(it.image)&&!/\/v91\/img\/products\//.test(existing.image||''))existing.image=it.image;
    }else{
     it.related=(byCat[it.defaultCategory]||[]).filter(function(c){return c!==it.code}).slice(0,6);
     cat[it.code]=it;

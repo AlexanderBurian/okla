@@ -57,7 +57,8 @@
   var img=el('img','okla-search-item__img');
   img.alt='';
   img.loading='lazy';
-  img.src=p.image||'';
+  /* a missing or non-photo picture (Shoptet's logo, a blank): an empty square, never a broken picture */
+  if(p.image&&/\/user\/shop\/|\/v91\/img\//.test(p.image))img.src=p.image;else img.style.visibility='hidden';
   var info=el('span','okla-search-item__info');
   info.appendChild(el('span','okla-search-item__name',p.name||''));
   if(hot){

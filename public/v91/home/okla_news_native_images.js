@@ -16,7 +16,7 @@
   if (!A) return;
   window.__oklaNewsNativeImages = true;
 
-  /* two big cards, then (PC) an endless row of the others; phones and tablets show the first five, no slider */
+  /* two big cards and three under them (PC); phones and tablets show the first five; no slider anywhere */
   var MAX = 12;
   var PHONE = window.matchMedia('(max-width:767px)');
   var PC = window.matchMedia('(min-width:992px)');
@@ -140,7 +140,6 @@
     /* no articles known: the block is not shown at all */
     if (!list) { section.style.setProperty('display', 'none', 'important'); return; }
     section.style.removeProperty('display');
-    unbuildSlider(section);
     var grid = section.querySelector('.okn-grid');
     var els = section.querySelectorAll('.okn-grid > .okn-card:not([data-okla-news-clone])');
     /* more articles than the block's five cards: more cards like the last one */
@@ -155,63 +154,8 @@
       else els[i].hidden = true;
     }
     removeNewsLoop();
-    if (PC.matches) buildSlider(section);
-  }
-
-  /* ---------- PC: the cards after the two big ones as an endless row - three in view, the shared row arrows (the
-     Datart tab, okla_card.css) move it one card at a time, softly; copies of the row before and after it let it run
-     on for ever ---------- */
-  var slider = null;
-  function buildSlider(section) {
-    var grid = section.querySelector('.okn-grid');
-    if (!grid) return;
-    var real = [].slice.call(grid.querySelectorAll(':scope > .okn-card:not([hidden])')).slice(2);
-    if (!real.length) return;
-    var shell = document.createElement('div'); shell.className = 'okla-slider-shell okn-slider';
-    var viewport = document.createElement('div'); viewport.className = 'okla-slider-viewport okn-viewport';
-    var track = document.createElement('div'); track.className = 'okn-track';
-    real.forEach(function (c) { track.appendChild(c); });
-    viewport.appendChild(track); shell.appendChild(viewport); grid.appendChild(shell);
-    var VIS = 3, n = real.length;
-    if (n < 2) { slider = { shell: shell, real: real }; return; }
-    function copy(c) {
-      var d = c.cloneNode(true); d.setAttribute('data-okn-copy', '1'); d.setAttribute('aria-hidden', 'true');
-      d.querySelectorAll('a,button').forEach(function (x) { x.setAttribute('tabindex', '-1'); });
-      return d;
-    }
-    real.slice().reverse().forEach(function (c) { track.insertBefore(copy(c), track.firstChild); });
-    real.forEach(function (c) { track.appendChild(copy(c)); });
-    var controls = document.createElement('span'); controls.className = 'okla-slider-controls';
-    var prev = document.createElement('button'), next = document.createElement('button');
-    prev.type = next.type = 'button'; prev.className = 'okla-slider-prev'; next.className = 'okla-slider-next';
-    prev.setAttribute('aria-label', 'Předchozí články'); next.setAttribute('aria-label', 'Další články');
-    controls.append(prev, next); shell.appendChild(controls);
-    var index = n, busy = false;
-    function step() { var c = track.children[0]; return c ? c.offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0) : 0; }
-    function place(animate) {
-      track.style.transition = animate ? 'transform .7s cubic-bezier(.22,1,.36,1)' : 'none';
-      track.style.transform = 'translate3d(' + (-index * step()) + 'px,0,0)';
-    }
-    function go(d) { if (busy) return; busy = true; index += d; place(true); }
-    track.addEventListener('transitionend', function (e) {
-      if (e.target !== track) return;
-      if (index >= 2 * n) index -= n; else if (index < n) index += n;
-      place(false); void track.offsetWidth; busy = false;
-    });
-    prev.addEventListener('click', function () { go(-1); });
-    next.addEventListener('click', function () { go(1); });
-    place(false);
-    var onResize = function () { place(false); busy = false; };
-    window.addEventListener('resize', onResize, { passive: true });
-    slider = { shell: shell, real: real, onResize: onResize };
-  }
-  function unbuildSlider(section) {
-    if (!slider) return;
-    var grid = section.querySelector('.okn-grid');
-    if (slider.onResize) window.removeEventListener('resize', slider.onResize);
-    slider.real.forEach(function (c) { grid.appendChild(c); });
-    slider.shell.remove();
-    slider = null;
+    /* PC: no slider - the two big cards and the three under them, nothing more */
+    if (PC.matches) for (var j = 5; j < els.length; j++) els[j].hidden = true;
   }
 
   function start() {

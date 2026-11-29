@@ -74,10 +74,6 @@ html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button svg{s
 /* PC: under the two big articles an endless row of the others, three in view (okla_news_native_images.js); the arrows
    are the shared row arrows (the Datart tab in our blue, okla_card.css) */
 @media(min-width:992px){
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b#okn-c#okn-d#okn-e) .okn-slider{grid-column:1/-1!important;position:relative!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b#okn-c#okn-d#okn-e) .okn-viewport{overflow:hidden!important;width:100%!important;min-width:0!important}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b#okn-c#okn-d#okn-e) .okn-track{display:flex!important;flex-wrap:nowrap!important;gap:22px!important;will-change:transform}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b#okn-c#okn-d#okn-e) .okn-track>.okn-card{flex:0 0 calc((100% - 44px)/3)!important;width:calc((100% - 44px)/3)!important;max-width:none!important;min-width:0!important;grid-column:auto!important}
 }
 /* phones: no slider - the first article big, the next four as compact rows (picture on the left, title on the right) */
 @media(max-width:767px){
@@ -95,6 +91,4 @@ html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button svg{s
 
 /* the article row's arrows on the island's own edges (the island's side padding is 24 px) */
 @media(min-width:992px){
-  html body.type-index #content #okla-news-v55 .okn-slider>.okla-slider-controls>.okla-slider-prev:not(#okn-a#okn-b#okn-c#okn-d#okn-e#okn-f#okn-g#okn-h#okn-i#okn-j#okn-k#okn-l#okn-m#okn-n#okn-o#okn-p#okn-q#okn-r#okn-s#okn-t#okn-u){left:var(--okn-edge,-24px)!important}
-  html body.type-index #content #okla-news-v55 .okn-slider>.okla-slider-controls>.okla-slider-next:not(#okn-a#okn-b#okn-c#okn-d#okn-e#okn-f#okn-g#okn-h#okn-i#okn-j#okn-k#okn-l#okn-m#okn-n#okn-o#okn-p#okn-q#okn-r#okn-s#okn-t#okn-u){right:var(--okn-edge,-24px)!important}
 }
