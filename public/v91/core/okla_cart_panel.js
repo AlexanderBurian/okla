@@ -4,7 +4,8 @@
    - on top how far it is to free delivery (one plain bar, as in the cart);
    - the products: picture, name, the amount with - and +, the price and a cross that takes the line out (all through
      the shop's own cart actions, then everything is read again);
-   - "Doplňte si k nákupu": the real accessories of the products in it (okla_addons.js accessories()), "Přidat";
+   - "Doplňte si k nákupu": up to six cards - the real accessories of the products in it first, then the wider choice
+     of the product pages (okla_addons.js), each with "Přidat";
    - at the bottom the total, "Přejít do košíku" and "Pokračovat v nákupu".
    The cart and the order steps themselves keep the plain link to /kosik/; phones keep theirs (the bottom bar). The
    panel reads the cart page (/kosik/) - the same source the hover preview used. */
@@ -162,27 +163,32 @@
   else fill.style.width=wv;
  }
  var accRun=0;
+ /* "Doplňte si k nákupu": up to six cards, three in a row - the products' real accessories first, then the wider choice
+    the product pages offer with them (okla_addons.js pick()), never a product already in the cart */
  function accessories(list){
-  var w=t(),box=refs.acc,run=++accRun;
-  if(!list.length||!window.oklaAddons||!window.oklaAddons.accessories){box.hidden=true;return}
-  var paths=list.map(function(i){return i.path});
-  Promise.all(paths.map(function(p){return window.oklaAddons.accessories(p,paths,4).then(null,function(){return null})})).then(function(lists){
+  var w=t(),box=refs.acc,run=++accRun,A=window.oklaAddons;
+  if(!list.length||!A){box.hidden=true;return}
+  var paths=list.map(function(i){return i.path}),N=6;
+  var asks=paths.map(function(p){return A.accessories?A.accessories(p,paths,N).then(null,function(){return null}):Promise.resolve(null)})
+   .concat(paths.map(function(p){return A.pick?A.pick(p,paths,N).then(null,function(){return null}):Promise.resolve(null)}));
+  Promise.all(asks).then(function(lists){
    if(run!==accRun)return;
-   var seen={},items=[];
-   lists.forEach(function(l){(l||[]).forEach(function(it){if(!seen[it.href]&&items.length<4){seen[it.href]=1;items.push(it)}})});
+   var seen={},items=[];paths.forEach(function(p){seen[p]=1});
+   lists.forEach(function(l){(l||[]).forEach(function(it){var k=pathOf(it.href);if(!seen[k]&&items.length<N&&it.pid&&it.prc){seen[k]=1;items.push(it)}})});
    box.textContent='';box.hidden=!items.length;if(!items.length)return;
    box.appendChild(el('h3','okla-cpn__acc-title',w.acc));
+   var grid=el('div','okla-cpn__cards');
    items.forEach(function(it){
-    var row=el('div','okla-cpn__acc-item');
-    var pic=el('a','okla-cpn__pic okla-cpn__pic--small');pic.href=it.href;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');
+    var card=el('div','okla-cpn__card');
+    var pic=el('a','okla-cpn__card-pic');pic.href=it.href;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');
     if(it.img){var im=el('img');im.src=it.img;im.alt='';im.loading='lazy';pic.appendChild(im)}
-    var body=el('div','okla-cpn__acc-body');var nm=el('a','okla-cpn__acc-name',it.name);nm.href=it.href;body.appendChild(nm);
-    if(it.note)body.appendChild(el('span','okla-cpn__acc-note',it.note));
-    body.appendChild(el('span','okla-cpn__acc-price',money(it.price)));
-    var btn=el('button','okla-cpn__acc-add',w.add);btn.type='button';btn.setAttribute('aria-label',w.add+': '+it.name);
-    btn.addEventListener('click',function(){addAccessory(it,btn,row)});
-    row.append(pic,body,btn);box.appendChild(row);
+    var nm=el('a','okla-cpn__card-name',it.name);nm.href=it.href;
+    var pr=el('span','okla-cpn__card-price',money(it.price));
+    var btn=el('button','okla-cpn__card-add',w.add);btn.type='button';btn.setAttribute('aria-label',w.add+': '+it.name);
+    btn.addEventListener('click',function(){addAccessory(it,btn,card)});
+    card.append(pic,nm,pr,btn);grid.appendChild(card);
    });
+   box.appendChild(grid);
   });
  }
  function render(list){
