@@ -153,3 +153,33 @@ M5Stack Cardputer kombinuje klávesnici, barevný displej a ESP32-S3 v jednom ko
 Co by na něm běželo jako první u tebe?
 
 #oklacz #m5stack #cardputer #programovani
+
+### 16 · FNIRSI WMT-10
+
+Měřit vlhkost znamená vždy propíchnout povrch. Mýtus, nebo fakt? 💙
+
+FNIRSI WMT-10 kontroluje vlhkost dřeva, omítky i zdiva bez vpichu. Indukční měření sahá do hloubky až 17 mm a výsledek ukáže na barevném displeji.
+
+Kde by se ti bezkontaktní kontrola hodila nejvíc — doma, v dílně, nebo na stavbě?
+
+#oklacz #fnirsi #vlhkomer #mereni
+
+### 17 · FNIRSI LCR-P1
+
+Poznáš přístroj jen podle jeho testovací patice? 👀
+
+FNIRSI LCR-P1 automaticky rozpozná tranzistory, diody, rezistory, kondenzátory i cívky a jejich hodnoty ukáže na barevném displeji.
+
+Svůj tip napiš do komentáře. Správnou odpověď ukážeme zítra ve stories.
+
+#oklacz #fnirsi #elektronika #tester
+
+### 18 · FNIRSI FNB58
+
+Co skutečně posílá tvoje nabíječka do telefonu nebo notebooku? ⚡
+
+FNIRSI FNB58 změří napětí, proud i výkon a pomůže zkontrolovat rychlé nabíjení. Hodí se při porovnávání adaptérů, kabelů i USB zařízení.
+
+Kterou nabíječku bys otestoval jako první?
+
+#oklacz #fnirsi #usb #nabijeni
