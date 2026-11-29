@@ -7,12 +7,16 @@
    Phones and tablets keep their cart as it is. Selectors carry 12 extra ids: okla_cart_aside.css and
    okla_cart_simple.css style the same boxes with long id-based selectors. */
 @media (min-width:1024px){
-  /* the whole page light blue (the class comes from okla_cart_island.js while the cart has products) */
-  html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l),
+  /* the whole page the homepage's light blue (the class comes from okla_cart_island.js while the cart has products);
+     everything over it transparent, so the white-to-blue layer under the header (#okla-pod-backdrop) shows */
+  html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){background:#bbe0f9!important;background-image:none!important}
   html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) body,
   html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) .overall-wrapper,
-  html body.in-kosik #content-wrapper:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l),
-  html body.in-kosik .content-wrapper-in:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){background:#bbe0f9!important;background-image:none!important;box-shadow:none!important}
+  html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) #content-wrapper,
+  html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) .content-wrapper-in{background:transparent!important;background-image:none!important;box-shadow:none!important}
+
+  /* the shop's own white-to-grey fade has no place on the blue page */
+  html.okla-ci-page #okla-page-fade:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
 
   /* ---------- the island ---------- */
   html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){

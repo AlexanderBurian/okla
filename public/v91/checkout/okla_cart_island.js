@@ -95,8 +95,18 @@
   var top=Math.round(r.top-w.top+r.height/2-32)+'px';
   if(wrap.style.getPropertyValue('--oci-arrow-top')!==top)wrap.style.setProperty('--oci-arrow-top',top);
  }
+ /* the homepage's own backdrop (okla_home_side.js, spotBackground): under the header the white turns softly into the
+    light blue that then runs on down the page - the same layer, the same gradient */
+ function backdrop(on){
+  var bg=document.getElementById('okla-pod-backdrop');
+  if(!on){if(bg&&bg.getAttribute('data-okla-ci'))bg.remove();return}
+  var z=window.__oklaDZ||1,hd=document.getElementById('header'),hb=hd?(hd.getBoundingClientRect().bottom+window.pageYOffset)/z:0;
+  if(!bg){bg=document.createElement('div');bg.id='okla-pod-backdrop';bg.setAttribute('aria-hidden','true');bg.setAttribute('data-okla-ci','1');document.body.insertBefore(bg,document.body.firstChild)}
+  bg.style.top=hb+'px';bg.style.height='520px';
+  bg.style.backgroundImage='linear-gradient(180deg,#ffffff 0px,#ffffff 30px,#f3f9fe 110px,#e3f1fd 190px,#cfe7fb 280px,#c2e3fa 370px,#bbe0f9 460px,#bbe0f9 520px)';
+ }
  var t=0;
- function run(){arrows();document.documentElement.classList.toggle('okla-ci-page',!!document.querySelector('#content .cart-inner:not(.cart-empty)'));coupon();offers()}
+ function run(){arrows();var on=PC.matches&&!!document.querySelector('#content .cart-inner:not(.cart-empty)');document.documentElement.classList.toggle('okla-ci-page',on);backdrop(on);coupon();offers()}
  function later(){clearTimeout(t);t=setTimeout(run,120)}
  run();
  /* the shop redraws the whole cart after every change (amount, removal, an added product): offers again */
