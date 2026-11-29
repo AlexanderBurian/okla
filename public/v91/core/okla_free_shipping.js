@@ -1,5 +1,5 @@
-/* Okla – free delivery progress in the cart: one thick pill like the site's big buttons, filling slowly with our blue,
-   "Ještě 1 411 Kč do dopravy zdarma" inside it; "Doprava je na nás" on a full green pill once the limit is reached.
+/* Okla – free delivery progress in the cart: "Ještě 1 411 Kč do dopravy zdarma" and under it a big ring filling slowly
+   with our blue (the share in its middle); "Doprava je na nás" over a full green ring once the limit is reached.
 
    Where: in the cart only, right under the discount-code field (always open, on PC and on phones). Not in the "Zboží přidáno do košíku" popup.
 
@@ -15,11 +15,13 @@
   var LIMIT = 2000;
 
   var TEXT = {
-    cs: {left: 'Ještě {x} do dopravy zdarma', done: 'Doprava je na nás'},
-    sk: {left: 'Ešte {x} do dopravy zadarmo', done: 'Doprava je na nás'},
-    en: {left: '{x} more to free delivery', done: 'Delivery is on us'},
-    hu: {left: 'Még {x} az ingyenes szállításig', done: 'A szállítást mi álljuk'}
+    cs: {left: 'Ještě {x} do dopravy zdarma', done: 'Doprava je na nás', of: 'z {x}', doneIn: 'Zdarma'},
+    sk: {left: 'Ešte {x} do dopravy zadarmo', done: 'Doprava je na nás', of: 'z {x}', doneIn: 'Zadarmo'},
+    en: {left: '{x} more to free delivery', done: 'Delivery is on us', of: 'of {x}', doneIn: 'Free'},
+    hu: {left: 'Még {x} az ingyenes szállításig', done: 'A szállítást mi álljuk', of: '{x}', doneIn: 'Ingyenes'}
   };
+  /* the ring: radius 52 in a 120 box, so its length is 2πr */
+  var RING = 2 * Math.PI * 52;
 
   function lang() {
     var l = (window.oklaLang && window.oklaLang.current) || document.documentElement.getAttribute('data-okla-lang') || 'cs';
@@ -84,28 +86,20 @@
     }
   }
 
-  /* one thick bar shaped like the site's big buttons (a full pill): the light blue track, our blue filling it slowly
-     from the left, the sentence inside it - navy over the track and white over the filling (the same sentence twice,
-     the white one cut to the filling's width); reached: the whole pill in Okla's green, "Doprava je na nás" */
+  /* the sentence on top ("Ještě 1 611 Kč do dopravy zdarma", the amount in our blue), under it a big ring that fills
+     slowly with our blue - the share in the middle, "z 2 000 Kč" under it; reached: a full green ring, "Zdarma" in it */
   function build() {
     var box = document.createElement('div');
     box.className = 'okla-fship okla-fship--cart';
     box.setAttribute('data-okla-i18n-skip', '');
     box.setAttribute('role', 'status');
-    box.innerHTML = '<div class="okla-fship__pill">' +
-      '<span class="okla-fship__fill" aria-hidden="true"></span>' +
-      '<span class="okla-fship__label"></span>' +
-      '<span class="okla-fship__label okla-fship__label--on" aria-hidden="true"></span>' +
+    box.innerHTML = '<p class="okla-fship__text"></p>' +
+      '<div class="okla-fship__ring" aria-hidden="true">' +
+        '<svg viewBox="0 0 120 120"><circle class="okla-fship__track" cx="60" cy="60" r="52"/>' +
+        '<circle class="okla-fship__arc" cx="60" cy="60" r="52" stroke-dasharray="' + RING.toFixed(2) + '" stroke-dashoffset="' + RING.toFixed(2) + '" transform="rotate(-90 60 60)"/></svg>' +
+        '<span class="okla-fship__mid"><strong class="okla-fship__pct"></strong><span class="okla-fship__of"></span></span>' +
       '</div>';
     return box;
-  }
-
-  function sentence(label, t, left, done) {
-    label.textContent = '';
-    if (done) { label.textContent = t.done; return; }
-    var parts = t.left.split('{x}'), b = document.createElement('strong');
-    b.textContent = money(left, state.currency);
-    label.append(document.createTextNode(parts[0]), b, document.createTextNode(parts[1] || ''));
   }
 
   function paint(box) {
@@ -114,20 +108,26 @@
     var done = left <= 0;
     var share = done ? 1 : Math.min(1, Math.max(0, (state.limit - left) / state.limit));
     box.classList.toggle('is-done', done);
-    var key = (done ? 'd' : left) + '|' + lang(), labels = box.querySelectorAll('.okla-fship__label');
+    var key = (done ? 'd' : left) + '|' + lang();
     if (box.getAttribute('data-k') !== key) {
       box.setAttribute('data-k', key);
-      for (var i = 0; i < labels.length; i++) sentence(labels[i], t, left, done);
+      var text = box.querySelector('.okla-fship__text');
+      text.textContent = '';
+      if (done) text.textContent = t.done;
+      else {
+        var parts = t.left.split('{x}'), b = document.createElement('strong');
+        b.textContent = money(left, state.currency);
+        text.append(document.createTextNode(parts[0]), b, document.createTextNode(parts[1] || ''));
+      }
+      box.querySelector('.okla-fship__pct').textContent = done ? t.doneIn : Math.floor(share * 100) + ' %';
+      box.querySelector('.okla-fship__of').textContent = done ? '' : t.of.replace('{x}', money(state.limit, state.currency));
     }
-    var p = (share * 100).toFixed(1);
-    var fill = box.querySelector('.okla-fship__fill'), on = labels[1];
-    var apply = function () { fill.style.width = p + '%'; on.style.clipPath = 'inset(0 ' + (100 - p) + '% 0 0)'; };
+    var arc = box.querySelector('.okla-fship__arc'), off = (RING * (1 - share)).toFixed(2);
     /* the first time: from empty, slowly up to where the cart is */
     if (!box.__oklaShown) {
       box.__oklaShown = true;
-      fill.style.width = '0%'; on.style.clipPath = 'inset(0 100% 0 0)';
-      requestAnimationFrame(function () { requestAnimationFrame(apply); });
-    } else apply();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { arc.style.strokeDashoffset = off; }); });
+    } else arc.style.strokeDashoffset = off;
   }
 
   /* the cart: right above the discount-code field (the PC aside card or the phone's coupon box) */
