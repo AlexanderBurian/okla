@@ -11,7 +11,10 @@
  /* The "Do košíku" in product previews (listing / carousel cards, the cart drawer's suggestions) is styled entirely
     in CSS (okla_product_commerce.css: square corners, no icon, a fixed size), so this script leaves it alone - setting
     its size or adding an icon after load is what made it jump in width. */
- var CARD_SEL='.product .p-tools .btn-cart,.product .p-tools .add-to-cart-button,#okla-cart-recs .ocr-btn';
+ /* our shared product card's button (okla_card.js, .okc-add) draws its own cart: never decorated here. Without it the
+    cart's suggestions (whose script strips this icon) and this script added and removed the icon for ever and froze
+    the cart page on PC */
+ var CARD_SEL='.okc-add,.product .p-tools .btn-cart,.product .p-tools .add-to-cart-button,#okla-cart-recs .ocr-btn';
  function isCard(b){return b.matches(CARD_SEL)&&!b.closest('#product-detail-form')}
  /* every button gets the same corner */
  var RADIUS_SEL='.btn-primary,.btn-conversion,.btn-cart,.add-to-cart-button,.okla-green-cta,.okla-m-buybar__btn,.okla-dbb__btn,#okla-cart-preview .okla-cp__go,.next-step-forward,.next-step-finish,.okla-ord-btn--track,.btn:not(.okla-hsearch__btn),.okla-hero__cta,.okla-warranty-button,.okn-button,.okla-promo-btn,.oka-c-btn,.ohb-btn,.okla-social-btn,.okla-os-lookup__btn,.okla-rk__submit,#okla-cart-drawer .okla-cd__btn,.loadMore__button,.okla-lang-pill';

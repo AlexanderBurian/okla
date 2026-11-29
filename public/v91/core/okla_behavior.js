@@ -461,7 +461,8 @@ if(base)document.querySelectorAll('body nav,body [role="navigation"]').forEach(e
    the content (every slider step, every lazily added block while scrolling) */
 if(navChecked.has(el))return;navChecked.add(el);
 if(el===base||el.contains(base)||base.contains(el)||el.closest('#okla-v61-drawer')||el.id==='navigation')return;
-const labels=(el.innerText||'').replace(/\s+/g,' ').trim().toLowerCase();
+/* textContent, not innerText: innerText lays the whole page out to know what is visible */
+const labels=(el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
 if(!labels||!['domů katalog košík objednávky menu','domů katalog košík objednávky menu'].includes(labels))return;
 if(getComputedStyle(el).position!=='fixed')return;
 if(el.getBoundingClientRect().bottom>=innerHeight-85){el.remove()}

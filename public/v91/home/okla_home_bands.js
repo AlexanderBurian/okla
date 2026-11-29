@@ -90,7 +90,14 @@
   function run(){
    if(done)return;done=true;
    [].forEach.call(sec.querySelectorAll('.olg-card:not([data-okla-loop])'),function(card){
-    fetch(card.getAttribute('data-url'),{credentials:'same-origin'}).then(function(r){
+    var st=card.querySelector('.olg-stock');
+    function stock(inStock){if(inStock){st.textContent='Skladem';st.className='olg-stock olg-stock--in'}else{st.textContent='Připravujeme';st.className='olg-stock olg-stock--soon'}}
+    /* from the shop's live index first (no download); the product page itself only for a product the index lacks */
+    (window.oklaCatalogFind?window.oklaCatalogFind(card.getAttribute('data-url')):Promise.resolve(null)).then(function(p){
+     if(p&&p.price>0){card.querySelector('.olg-price').textContent=kc(p.price);if(p.available!=null)stock(p.available);return}
+     page();
+    });
+    function page(){fetch(card.getAttribute('data-url'),{credentials:'same-origin'}).then(function(r){
      if(r.status===404||r.status===410){card.remove();return null}
      return r.ok?r.text():null;
     }).then(function(html){
@@ -98,10 +105,9 @@
      var m=html.match(/itemprop="price"\s+content="([\d.]+)"/);
      if(m&&+m[1]>0)card.querySelector('.olg-price').textContent=kc(+m[1]);
      var s=html.match(/itemprop="availability"\s+href="https?:\/\/schema\.org\/(\w+)"/);
-     var st=card.querySelector('.olg-stock');
-     if(s&&/InStock/.test(s[1])){st.textContent='Skladem';st.className='olg-stock olg-stock--in'}
-     else if(s&&/PreOrder|OutOfStock|SoldOut/.test(s[1])){st.textContent='Připravujeme';st.className='olg-stock olg-stock--soon'}
-    }).catch(function(){});
+     if(s&&/InStock/.test(s[1]))stock(true);
+     else if(s&&/PreOrder|OutOfStock|SoldOut/.test(s[1]))stock(false);
+    }).catch(function(){})}
    });
   }
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();run()}},{rootMargin:'400px'});io.observe(sec)}

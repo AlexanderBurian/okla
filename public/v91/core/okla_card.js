@@ -138,11 +138,12 @@
   }
   return [255,255,255];
  }
+ /* all grounds read first, then the classes set: a class changed between two reads made the browser restyle the whole
+    page again for the next read (one full restyle per row on a phone) */
  function mark(){
-  document.querySelectorAll(ROWS).forEach(function(row){
-   var g=ground(row.parentElement),grey=(g[0]+g[1]+g[2])/3<246;
-   if(row.classList.contains('okc-on-grey')!==grey)row.classList.toggle('okc-on-grey',grey);
-  });
+  var rows=[].slice.call(document.querySelectorAll(ROWS));
+  var greys=rows.map(function(row){var g=ground(row.parentElement);return (g[0]+g[1]+g[2])/3<246});
+  rows.forEach(function(row,i){if(row.classList.contains('okc-on-grey')!==greys[i])row.classList.toggle('okc-on-grey',greys[i])});
  }
  function run(){enhanceAll();mark()}
  var t=0;function later(){clearTimeout(t);t=setTimeout(run,200)}

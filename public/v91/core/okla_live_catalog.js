@@ -205,6 +205,15 @@
  var shown=usable?(cached.src==='service'?forCustomer(cached.items,pct):cached.items):null;
  if(shown)merge(shown,true);
  var fresh=usable&&cached.t>Date.now()-TTL;
+ /* one product of the index by its address (once the index is ready): the homepage rows and side banners read the price
+    and stock from here instead of downloading the whole product page (about 100 kB each); null when the shop's
+    listings do not have it (then they may still ask the page itself) */
+ window.oklaCatalogFind=function(u){
+  var want=path(u);var live=window.oklaLiveCatalog;
+  return (live&&live.ready?live.ready:Promise.resolve()).then(function(){
+   var c=catalog();for(var k in c){var p=c[k];if(p&&p.live&&p.url&&path(p.url)===want)return p}return null;
+  },function(){return null});
+ };
  window.oklaLiveCatalog={ready:fresh?Promise.resolve(shown):new Promise(function(res){
   var run=function(){refresh().then(res,function(){res(null)})};
   if(window.requestIdleCallback)requestIdleCallback(run,{timeout:3000});else setTimeout(run,1500);

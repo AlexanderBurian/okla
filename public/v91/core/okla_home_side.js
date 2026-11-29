@@ -301,7 +301,12 @@
   function show(n){var t=el.querySelector('.okla-side-price__value');if(t&&n>0)t.textContent=price(n)}
   if(cached&&cached.t>Date.now()-3600000){if(cached.gone){if(unavailable)unavailable()}else show(cached.p);return}
   if(!window.fetch)return;
-  fetch(v.href,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
+  /* from the shop's live index first (no download of the whole product page) */
+  (window.oklaCatalogFind?window.oklaCatalogFind(v.href):Promise.resolve(null)).then(function(p){
+   if(p&&p.price>0){try{sessionStorage.setItem(key,JSON.stringify({p:p.price,t:Date.now()}))}catch(e){}show(p.price);return}
+   page();
+  });
+  function page(){fetch(v.href,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
    /* the product's own offer (not the other product cards on its page) */
    var doc=new DOMParser().parseFromString(html,'text/html');
    var form=doc.querySelector('#product-detail-form');
@@ -312,7 +317,7 @@
    try{sessionStorage.setItem(key,JSON.stringify(out?{gone:true,t:Date.now()}:{p:n,t:Date.now()}))}catch(e){}
    if(out){if(unavailable)unavailable();return}
    show(n);
-  }).catch(function(){});
+  }).catch(function(){})}
  }
 
  /* Search, contacts, the cart and checkout pages, the account pages (login, registration, forgotten password,
