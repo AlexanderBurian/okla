@@ -79,9 +79,30 @@
    if(!pay.querySelector('.okla-pay__item--carrier')){pay.appendChild(carriers());pay.setAttribute('aria-label','Platby a doprava')}
    var prow=document.getElementById('okla-footer-payrow')||el('div','okla-footer-payrow');prow.id='okla-footer-payrow';prow.appendChild(pay);content.appendChild(prow);
   }
+  /* PC: the shop on a phone in the empty room under the map, its lower third out of sight below the footer's line */
+  if(!document.getElementById('okla-footer-phone')){
+   var ph=el('div','okla-footer-phone');ph.id='okla-footer-phone';ph.setAttribute('aria-hidden','true');
+   var pi=el('img');pi.src=(window.__oklaAssetBase||'')+'v91/img/footer/okla-phone.webp';pi.alt='';pi.width=300;pi.height=601;pi.loading='lazy';pi.decoding='async';
+   ph.appendChild(pi);content.appendChild(ph);
+  }
+  placePhone();
   shell.setAttribute('data-okla-bb','1');
   return true;
  }
+ /* the phone's left edge: a little in from the map's own left edge, measured in the footer's own (unzoomed) pixels */
+ function placePhone(){
+  var ph=document.getElementById('okla-footer-phone'),map=document.getElementById('okla-footer-map'),content=document.getElementById('okla-footer-content');
+  if(!ph||!map||!content)return;
+  /* screen distance from the footer's left edge, in the footer's own pixels (the page may be zoomed) */
+  var z=content.getBoundingClientRect().width/(content.offsetWidth||1)||1;
+  var x=(map.getBoundingClientRect().left-content.getBoundingClientRect().left)/z;
+  ph.style.setProperty('--okla-fp-left',Math.round(x+28)+'px');
+ }
+ function phoneLater(){clearTimeout(placePhone.t);placePhone.t=setTimeout(placePhone,150)}
+ addEventListener('resize',phoneLater,{passive:true});addEventListener('load',phoneLater);
+ /* the footer is laid out (its columns, fonts, zoom) after it is built: measured again whenever its size changes */
+ (function watch(){var c=document.getElementById('okla-footer-content');if(!c){setTimeout(watch,500);return}
+  if(window.ResizeObserver)new ResizeObserver(phoneLater).observe(c);[600,1500,3000].forEach(function(ms){setTimeout(placePhone,ms)})})();
  /* the registration: the e-mail given in the footer's newsletter strip filled in (once) */
  (function(){
   var v;try{v=sessionStorage.getItem('oklaNewsletterEmail')}catch(x){}

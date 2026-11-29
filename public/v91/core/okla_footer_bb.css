@@ -84,3 +84,13 @@ html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c
 }
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){outline:0!important;box-shadow:none!important;border:1px solid #c3cbd5!important;border-radius:6px!important;transition:none!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):is(:hover,:focus):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){border:2px solid #0859d8!important;box-shadow:none!important;outline:0!important}
+
+/* PC: the shop on a phone (okla_footer_bb.js) in the empty room under the pickup map, not big, a little in from the
+   map's left edge; its lower third out of sight below the footer's line (the window ends at the content's bottom) */
+#okla-footer-phone{display:none}
+@media(min-width:992px){
+  html body #okla-footer-content:not(#ofp-a#ofp-b#ofp-c#ofp-d#ofp-e#ofp-f){position:relative!important}
+  html body #okla-footer-phone:not(#ofp-a#ofp-b#ofp-c#ofp-d#ofp-e#ofp-f){display:block!important;position:absolute!important;left:var(--okla-fp-left,auto)!important;right:auto!important;bottom:0!important;top:auto!important;
+    width:132px!important;height:176px!important;margin:0!important;padding:0!important;overflow:hidden!important;pointer-events:none!important;z-index:0!important}
+  html body #okla-footer-phone img:not(#ofp-a#ofp-b#ofp-c#ofp-d#ofp-e#ofp-f){display:block!important;width:132px!important;max-width:none!important;height:auto!important;margin:0!important}
+}
