@@ -1,19 +1,18 @@
-/* Okla – free delivery progress (okla_free_shipping.js): a calm light blue card, no outline and no pictogram - one
-   sentence with the amount still to go in our blue, a slim bar on a white track, under it what is in the cart (left)
-   and the limit (right). Reached: a light green card, "Doprava je na nás" and a line under it, the bar full in Okla's
-   green. */
+/* Okla – free delivery progress (okla_free_shipping.js): no ground, no outline, no pictogram - one sentence with the
+   amount still to go in our blue and under it one thick bar. Reached: "Doprava je na nás" with a line under it, the bar
+   full in Okla's green. */
 html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o){
-  display:block!important;box-sizing:border-box!important;width:100%!important;margin:14px 0 0!important;padding:14px 16px 12px!important;
-  border:0!important;outline:0!important;border-radius:12px!important;background:#e6effc!important;box-shadow:none!important;
+  display:block!important;box-sizing:border-box!important;width:100%!important;margin:18px 0 18px!important;padding:0!important;
+  border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
   font:400 14px/1.4 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;text-align:left!important;transition:background-color .3s ease!important}
-html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__text{margin:0 0 10px!important;padding:0!important;font:inherit!important;color:inherit!important;text-wrap:pretty}
+html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__text{margin:0 0 8px!important;padding:0!important;font:inherit!important;color:inherit!important;text-wrap:pretty}
 html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__text strong{font-weight:var(--okla-bold,700)!important;color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;white-space:nowrap!important}
-html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__track{display:block!important;position:relative!important;height:8px!important;margin:0!important;border:0!important;border-radius:4px!important;background:#fff!important;overflow:hidden!important}
-html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__fill{display:block!important;height:100%!important;min-width:8px!important;border-radius:4px!important;background:#0859d8!important;transition:width .5s cubic-bezier(.22,1,.36,1),background-color .3s ease!important}
-html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__scale{display:flex!important;justify-content:space-between!important;gap:12px!important;margin:6px 0 0!important;font:400 12px/1.3 "Open Sans",Arial,sans-serif!important;color:#5b6b80!important}
+html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__track{display:block!important;position:relative!important;height:14px!important;margin:0!important;border:0!important;border-radius:7px!important;background:#dfe6ef!important;overflow:hidden!important}
+html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__fill{display:block!important;height:100%!important;min-width:14px!important;border-radius:7px!important;background:#0859d8!important;transition:width .5s cubic-bezier(.22,1,.36,1),background-color .3s ease!important}
+html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__scale{display:none!important;justify-content:space-between!important;gap:12px!important;margin:6px 0 0!important;font:400 12px/1.3 "Open Sans",Arial,sans-serif!important;color:#5b6b80!important}
 html body .okla-fship:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__goal{font-weight:600!important;color:#0b2540!important}
 /* reached */
-html body .okla-fship.is-done:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o){background:#eefbe5!important}
+html body .okla-fship.is-done:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o){background:transparent!important}
 html body .okla-fship.is-done:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__text strong{display:block!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font-size:15px!important}
 html body .okla-fship.is-done:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__text span{display:block!important;margin-top:2px!important;font-size:13px!important;color:#5b6b80!important}
 html body .okla-fship.is-done:not(#ofsh-a#ofsh-b#ofsh-c#ofsh-d#ofsh-e#ofsh-f#ofsh-g#ofsh-h#ofsh-i#ofsh-j#ofsh-k#ofsh-l#ofsh-m#ofsh-n#ofsh-o) .okla-fship__fill{background:#5dd311!important}
