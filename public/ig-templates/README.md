@@ -1,6 +1,6 @@
 # Instagram HTML šablony
 
-Sada obsahuje 15 jednoduchých kompozic inspirovaných čistým produktovým stylem Alzy. Neobsahuje cizí ani vlastní logo, horní štítky ani dekorativní UI. Každý post stojí na krátkém nadpisu, velké produktové fotografii a výrazné jednobarevné ploše.
+Sada obsahuje 18 jednoduchých kompozic inspirovaných čistým produktovým stylem Alzy. Neobsahuje cizí ani vlastní logo, horní štítky ani dekorativní UI. Každý post stojí na krátkém nadpisu, velké produktové fotografii a výrazné jednobarevné ploše.
 
 Textový tón, struktura popisků a připravené ukázky jsou v souboru [CAPTIONS.md](CAPTIONS.md).
 
@@ -31,6 +31,9 @@ Textový tón, struktura popisků a připravené ukázky jsou v souboru [CAPTION
 13. `13-flipper-zero-editorial.html` – produktový editoriál Flipper Zero
 14. `14-lilygo-t-embed-editorial.html` – produktový editoriál LILYGO T-Embed
 15. `15-m5stack-cardputer-editorial.html` – produktový editoriál M5Stack Cardputer
+16. `16-fnirsi-wmt10.html` – FNIRSI WMT-10 ve formátu Mýtus / Fakt
+17. `17-fnirsi-lcr-p1.html` – FNIRSI LCR-P1 ve formátu Uhodni detail
+18. `18-fnirsi-fnb58.html` – FNIRSI FNB58 ve formátu Otázka týdne
 
 ## Barevný manuál
 
