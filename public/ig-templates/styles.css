@@ -28,9 +28,9 @@
 /* Product series 02: large measuring instruments. These reuse the existing
    09 / 07 / 12 compositions and add only a transparent product cutout. */
 .meter-poster .inner{inset:7.4cqw 7.8cqw auto}.meter-poster h1{font-size:8.3cqw;line-height:1.01}.meter-poster .sub{max-width:78cqw;margin:1.9cqw auto 0;font-size:2.9cqw}.meter-poster .meter-product{position:absolute;z-index:2;display:block;object-fit:contain;filter:drop-shadow(0 2.2cqw 2.6cqw rgba(8,29,59,.22));-webkit-user-drag:none;user-select:none}
-.wmt10-poster .split{width:64cqw;margin:3.6cqw auto 0}.wmt10-poster .meter-product{left:8cqw;bottom:-3cqw;width:84cqw;height:83cqw}
-.lcr-p1-poster .inner{inset:7.5cqw 7.5cqw auto}.lcr-p1-poster h1{font-size:8.6cqw}.lcr-p1-poster .meter-product{right:-8cqw;bottom:-6cqw;width:108cqw;height:99cqw;transform:rotate(4deg);transform-origin:center}
-.fnb58-poster .inner{inset:7.6cqw 8cqw auto}.fnb58-poster h1{font-size:8.6cqw}.fnb58-poster .meter-product{left:2cqw;bottom:-2cqw;width:96cqw;height:91cqw}
+.wmt10-poster .split{width:64cqw;margin:3.6cqw auto 0}.wmt10-poster .meter-product{left:9cqw;bottom:1.5cqw;width:82cqw;height:78cqw}
+.lcr-p1-poster .inner{inset:7.5cqw 7.5cqw auto}.lcr-p1-poster h1{font-size:8.6cqw}.lcr-p1-poster .meter-product{right:0;bottom:1cqw;width:96cqw;height:89cqw;transform:rotate(4deg);transform-origin:center}
+.fnb58-poster .inner{inset:7.6cqw 8cqw auto}.fnb58-poster h1{font-size:8.6cqw}.fnb58-poster .meter-product{left:4cqw;bottom:1.5cqw;width:92cqw;height:84cqw}
 
 /* Story export: the 4:5 artwork stays untouched in the middle. Only the edge
    colours continue symmetrically above and below it. */
