@@ -34,7 +34,7 @@
   /* the right column: summary, button, discount code - one quiet column of the same island */
   html body.in-kosik #content#content .cart-inner:not(.cart-empty)>:is(.okla-cart-summary,.okla-step-nav,.okla-cart-aside):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){
     grid-column:2!important;position:static!important;width:auto!important;max-width:none!important;margin:0!important;padding:0 32px!important;
-    background:#f5f6f8!important;border:0!important;border-left:1px solid #e5e8ec!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+    background:#fff!important;border:0!important;border-left:1px solid #e5e8ec!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
   html body.in-kosik #content#content .cart-inner:not(.cart-empty)>.okla-cart-summary:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-row:1!important;padding-top:32px!important}
   html body.in-kosik #content#content .cart-inner:not(.cart-empty)>.okla-step-nav:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-row:2!important;padding-top:8px!important;padding-bottom:8px!important}
   html body.in-kosik #content#content .cart-inner:not(.cart-empty)>.okla-cart-aside:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-row:3!important;align-self:stretch!important;padding-bottom:32px!important}
@@ -135,7 +135,7 @@
   html body.in-krok-1 #content#content .cart-inner:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:grid!important;grid-template-columns:minmax(0,1fr) 360px!important;grid-template-rows:auto auto 1fr auto!important;gap:0!important;
     width:calc(100% + 40px)!important;max-width:none!important;margin:24px -20px 24px!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;
     outline:1px solid #dfe3e8!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important;
-    background:linear-gradient(to right,#fff calc(100% - 360px),#e5e8ec calc(100% - 360px),#e5e8ec calc(100% - 359px),#f5f6f8 calc(100% - 359px))!important}
+    background:linear-gradient(to right,#fff calc(100% - 360px),#e5e8ec calc(100% - 360px),#e5e8ec calc(100% - 359px),#fff calc(100% - 359px))!important}
   html body.in-krok-1 #content#content .cart-inner :is(#checkoutSidebar,#checkoutSidebar>.cart-content,#checkoutSidebar .order-summary,#summary-box):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:contents!important}
   /* the left: the step's own content, then the recap */
   html body.in-krok-1 #content#content .cart-inner .cart-row>[class*="col-"]:not(#checkoutSidebar):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:1!important;grid-row:1/4!important;float:none!important;width:auto!important;max-width:none!important;margin:0!important;padding:28px 40px 8px!important;
@@ -254,7 +254,7 @@ html body.ordering-process #content#content .okla-recap-card .recapitulation-shi
 @media (min-width:1024px){
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t){display:block!important;width:calc(100% + 40px)!important;max-width:none!important;margin:24px -20px 24px!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;
     outline:1px solid #b9c4d2!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important;
-    background:linear-gradient(to right,#fff calc(100% - 360px),#e5e8ec calc(100% - 360px),#e5e8ec calc(100% - 359px),#f5f6f8 calc(100% - 359px))!important}
+    background:linear-gradient(to right,#fff calc(100% - 360px),#e5e8ec calc(100% - 360px),#e5e8ec calc(100% - 359px),#fff calc(100% - 359px))!important}
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t) #order-form{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t) #order-form>.cart-row{display:grid!important;grid-template-columns:minmax(0,1fr) 360px!important;align-items:stretch!important;margin:0!important;padding:0!important}
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t) #order-form>.cart-row::before,html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t) #order-form>.cart-row::after{content:none!important;display:none!important}

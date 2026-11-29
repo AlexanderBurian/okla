@@ -1,5 +1,5 @@
-/* Okla – the cart on PC (okla_cart_island.css): under each product up to two companions to add ("Doporučujeme
-   přidat" - the same pairings as the product page, okla_addons.js), never a product already in the cart and never the
+/* Okla – the cart on PC (okla_cart_island.css): under each product up to two of its real accessories to add
+   (okla_addons.js accessories()), never a product already in the cart and never the
    same one twice; "Přidat" puts it into the cart through the shop's own cart (the cart then redraws itself and the
    product shows up as a line of its own). Only from 1024 px. */
 (function(){
@@ -56,7 +56,7 @@
     var list=pool.slice(0,need);list.forEach(function(it){used.push(it.href)});
     place(row,ticked.concat(list));next();return;
    }
-   window.oklaAddons.pick(path,used,need+2).then(function(list){
+   window.oklaAddons.accessories(path,used,need+2).then(function(list){
     list=list||[];if(list.length)cache[path]=list;
     list=list.slice(0,need);
     list.forEach(function(it){used.push(it.href)});
