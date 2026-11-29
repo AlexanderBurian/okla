@@ -188,7 +188,13 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
   /* the sign-in and sign-up pages: their white card outlined like every island */
   html body.in-login #content:not(:has(>.okla-order-status))>.content-inner:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g),html body.in-registrace #content>.content-inner:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid #dfe3e8!important;outline-offset:0!important}
   /* the category: the white island holding the sidebar and the content - its outline on the content's own border */
-  html body.type-category #content-wrapper .content-wrapper-in:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid #dfe3e8!important;outline-offset:-1px!important}
+  /* (drawn by a layer over the island's own content: the outline alone was painted under the grey sidebar, so the
+     island had no line on its left) */
+  html body.type-category #content-wrapper .content-wrapper-in:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:0!important;position:relative!important}
+  html body.type-category #content-wrapper .content-wrapper-in:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g)::after{content:""!important;position:absolute!important;inset:0!important;z-index:6!important;border:1px solid #dfe3e8!important;border-radius:inherit!important;pointer-events:none!important}
+  /* the cart (PC): its island and the suggestions island under it outlined like every island */
+  html body.in-kosik #content .cart-inner:not(.cart-empty):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g),
+  html body.in-kosik #okla-cart-recs:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid #dfe3e8!important;outline-offset:0!important}
   /* two-part islands: the upper part without its bottom line, the lower part without its top line; the lower part
      (2px over the upper one) is cut 1px inside its top so no sliver of its shadow shows at fractional zoom */
   html body.type-index #content#content>:is(.homepage-group-title,.banners-row):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g),
