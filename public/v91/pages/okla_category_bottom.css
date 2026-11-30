@@ -98,3 +98,13 @@
 @media(min-width:992px){html body #okla-cat-more .okla-slider-track.okla-slider-track:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){--okla-card-width:calc((100% - 56px) / 5)!important;column-gap:14px!important;gap:14px!important;width:calc(125% + 3.5px)!important;max-width:none!important;min-width:0!important;padding-left:0!important;padding-right:0!important}
   html body #okla-cat-more .okla-slider-viewport:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){padding-left:0!important;padding-right:0!important}}
 @media(min-width:768px) and (max-width:991px){html body #okla-cat-more .okla-slider-track.okla-slider-track:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){--okla-card-width:calc((100% - 28px) / 3)!important;column-gap:14px!important;gap:14px!important}}
+
+/* PC: "Mohlo by vás zajímat" with five whole cards - the row exactly as wide as what is seen (the slider counts five
+   places in it); its arrow tabs over the island's outline */
+@media(min-width:992px){
+  html body #okla-cat-more .okla-slider-track.okla-slider-track:not(#ocq-a#ocq-b#ocq-c#ocq-d#ocq-e#ocq-f#ocq-g#ocq-h#ocq-i#ocq-j#ocq-k#ocq-l#ocq-m#ocq-n#ocq-o#ocq-p){--okla-card-width:calc((100% - 56px) / 5)!important;width:100%!important}
+  html body #okla-cat-more .okla-slider-shell>.okla-slider-controls>button:not(#ocq-a#ocq-b#ocq-c#ocq-d#ocq-e#ocq-f#ocq-g#ocq-h#ocq-i#ocq-j#ocq-k#ocq-l#ocq-m#ocq-n#ocq-o#ocq-p){z-index:7!important}
+  /* flush with the island's edges (a pixel further out they stood over the page) */
+  html body #okla-cat-more .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#ocq-a#ocq-b#ocq-c#ocq-d#ocq-e#ocq-f#ocq-g#ocq-h#ocq-i#ocq-j#ocq-k#ocq-l#ocq-m#ocq-n#ocq-o#ocq-p#ocq-q#ocq-r#ocq-s#ocq-t#ocq-u#ocq-v#ocq-w#ocq-x){left:0!important}
+  html body #okla-cat-more .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#ocq-a#ocq-b#ocq-c#ocq-d#ocq-e#ocq-f#ocq-g#ocq-h#ocq-i#ocq-j#ocq-k#ocq-l#ocq-m#ocq-n#ocq-o#ocq-p#ocq-q#ocq-r#ocq-s#ocq-t#ocq-u#ocq-v#ocq-w#ocq-x){right:0!important}
+}

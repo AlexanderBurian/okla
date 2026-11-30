@@ -131,3 +131,11 @@ html.okla-cpn-lock okla-ai-chat,html.okla-cpn-lock #okla-ai-chat,html.okla-cpn-l
 #okla-cart-panel .okla-cpn__close,#okla-cart-panel .okla-cpn__close:is(:hover,:focus,:active){display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;background:transparent!important;box-shadow:none!important;line-height:0!important}
 /* no ring around the panel's cross when it only got the focus by opening (a keyboard user still sees it) */
 #okla-cart-panel .okla-cpn__close:focus:not(:focus-visible){outline:0!important;box-shadow:none!important;border:0!important}
+
+/* the panel's small buttons (the crosses, - and +): never a ground of their own, whatever the site's button rules
+   give buttons on hover (those rules carry many ids, so these carry more) */
+html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):not(#ocx-a#ocx-b#ocx-c#ocx-d#ocx-e#ocx-f#ocx-g#ocx-h#ocx-i#ocx-j#ocx-k#ocx-l),
+html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):not(#ocx-a#ocx-b#ocx-c#ocx-d#ocx-e#ocx-f#ocx-g#ocx-h#ocx-i#ocx-j#ocx-k#ocx-l):is(:hover,:focus,:active,:focus-visible){background:transparent!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):not(#ocx-a#ocx-b#ocx-c#ocx-d#ocx-e#ocx-f#ocx-g#ocx-h#ocx-i#ocx-j#ocx-k#ocx-l)::before,
+html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):not(#ocx-a#ocx-b#ocx-c#ocx-d#ocx-e#ocx-f#ocx-g#ocx-h#ocx-i#ocx-j#ocx-k#ocx-l)::after{content:none!important;display:none!important}
+html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):not(#ocx-a#ocx-b#ocx-c#ocx-d#ocx-e#ocx-f#ocx-g#ocx-h#ocx-i#ocx-j#ocx-k#ocx-l):hover{color:#0859d8!important}
