@@ -81,3 +81,6 @@ html.okla-hp-on body #header .okla-header-support .okla-support-menu{display:non
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohr-a#ohr-b#ohr-c#ohr-d#ohr-e#ohr-f#ohr-g#ohr-h#ohr-i#ohr-j#ohr-k#ohr-l)>.okla-exact-separator{margin-left:26px!important;margin-right:26px!important}
 }
 
+/* more room round the free delivery bar: a little under the sentence, clearly more under the bar */
+.okla-hp:not(#ohx-a#ohx-b#ohx-c#ohx-d#ohx-e#ohx-f#ohx-g#ohx-h#ohx-i#ohx-j#ohx-k#ohx-l#ohx-m#ohx-n) .okla-cpn__ship{margin:4px 0 32px}
+.okla-hp:not(#ohx-a#ohx-b#ohx-c#ohx-d#ohx-e#ohx-f#ohx-g#ohx-h#ohx-i#ohx-j#ohx-k#ohx-l#ohx-m#ohx-n#ohx-o#ohx-p#ohx-q#ohx-r#ohx-s#ohx-t) .okla-cpn__ship-text{margin:0 0 12px}
