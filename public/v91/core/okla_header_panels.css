@@ -171,3 +171,5 @@ html.okla-hp-on body #header .okla-header-support .okla-support-menu{display:non
 /* no ring round the cross the panel focuses when it opens; a keyboard user sees the cross turn blue */
 .okla-hp:not(#ohv-a#ohv-b#ohv-c#ohv-d#ohv-e#ohv-f#ohv-g#ohv-h#ohv-i#ohv-j#ohv-k#ohv-l#ohv-m#ohv-n#ohv-o#ohv-p) .okla-cpn__close:is(:focus,:focus-visible){outline:0!important;border:0!important;box-shadow:none!important}
 .okla-hp:not(#ohv-a#ohv-b#ohv-c#ohv-d#ohv-e#ohv-f#ohv-g#ohv-h#ohv-i#ohv-j#ohv-k#ohv-l#ohv-m#ohv-n#ohv-o#ohv-p) .okla-cpn__close:focus-visible{color:#0859d8!important}
+/* no doubled lines: the foot holds only the outlined "Pokračovat v nákupu", so no line above it */
+.okla-hp:not(#ohw-a#ohw-b#ohw-c#ohw-d#ohw-e#ohw-f#ohw-g#ohw-h#ohw-i#ohw-j#ohw-k#ohw-l#ohw-m#ohw-n) .okla-hp__foot{border-top:0;box-shadow:none;padding-top:12px}
