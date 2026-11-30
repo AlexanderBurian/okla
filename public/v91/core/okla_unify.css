@@ -120,3 +120,6 @@ html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,
 @media(max-width:991px){
   html body #content a.p-thumbnail:not(#oti-a#oti-b#oti-c#oti-d#oti-e#oti-f#oti-g#oti-h#oti-i#oti-j#oti-k#oti-l#oti-m#oti-n#oti-o#oti-p) img{width:100px!important;height:100px!important;max-width:none!important;max-height:none!important}
 }
+/* the product's photo tiles: white all round (no grey frame around the white photo); only the shown one has its dark edge */
+html body #content a.p-thumbnail:not(#otj-a#otj-b#otj-c#otj-d#otj-e#otj-f#otj-g#otj-h#otj-i#otj-j#otj-k#otj-l#otj-m#otj-n#otj-o#otj-p) img{background:#fff!important}
+html body #content a.p-thumbnail:not(.highlighted):not(#otj-a#otj-b#otj-c#otj-d#otj-e#otj-f#otj-g#otj-h#otj-i#otj-j#otj-k#otj-l#otj-m#otj-n#otj-o#otj-p) img{border-color:transparent!important}
