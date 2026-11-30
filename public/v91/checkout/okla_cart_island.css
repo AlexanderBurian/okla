@@ -379,3 +379,12 @@ html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-
   html body.ordering-process #content .cart-table tr.removeable:first-child:not(#omv-a#omv-b#omv-c#omv-d#omv-e#omv-f#omv-g#omv-h#omv-i#omv-j#omv-k#omv-l#omv-m#omv-n#omv-o#omv-p#omv-q#omv-r#omv-s#omv-t#omv-u#omv-v#omv-w#omv-x){padding-top:8px!important}
   html body.ordering-process #content .okla-cart-summary:not(#omv-a#omv-b#omv-c#omv-d#omv-e#omv-f#omv-g#omv-h#omv-i#omv-j#omv-k#omv-l#omv-m#omv-n#omv-o#omv-p#omv-q#omv-r#omv-s#omv-t#omv-u#omv-v#omv-w#omv-x){margin-top:26px!important}
 }
+
+/* PC: the empty cart the same island as the full one - as wide (20 px past the content on each side), the same
+   rounding, the same fine outline and soft shadow, the same room above */
+@media (min-width:992px){
+  html body.in-kosik #content#content :is(.cart-inner.cart-empty,.cart-inner:has(.okla-cart-empty)):not(#oce-a#oce-b#oce-c#oce-d#oce-e#oce-f#oce-g#oce-h#oce-i#oce-j#oce-k#oce-l#oce-m#oce-n#oce-o#oce-p#oce-q#oce-r#oce-s#oce-t#oce-u#oce-v){
+    width:calc(100% + 40px)!important;max-width:none!important;margin:8px -20px 24px!important;box-sizing:border-box!important;
+    border:0!important;border-radius:16px!important;background:#fff!important;
+    outline:1px solid #dfe3e8!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important}
+}
