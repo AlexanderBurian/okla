@@ -84,3 +84,6 @@ html.okla-hp-on body #header .okla-header-support .okla-support-menu{display:non
 /* more room round the free delivery bar: a little under the sentence, clearly more under the bar */
 .okla-hp:not(#ohx-a#ohx-b#ohx-c#ohx-d#ohx-e#ohx-f#ohx-g#ohx-h#ohx-i#ohx-j#ohx-k#ohx-l#ohx-m#ohx-n) .okla-cpn__ship{margin:4px 0 32px}
 .okla-hp:not(#ohx-a#ohx-b#ohx-c#ohx-d#ohx-e#ohx-f#ohx-g#ohx-h#ohx-i#ohx-j#ohx-k#ohx-l#ohx-m#ohx-n#ohx-o#ohx-p#ohx-q#ohx-r#ohx-s#ohx-t) .okla-cpn__ship-text{margin:0 0 12px}
+/* the rows never change under the pointer: no ground, no colour, no tooltip (the e-mail row's own words say it copies) */
+html body .okla-hp:not(#ohy-a#ohy-b#ohy-c#ohy-d#ohy-e#ohy-f#ohy-g#ohy-h#ohy-i#ohy-j#ohy-k#ohy-l#ohy-m#ohy-n#ohy-o#ohy-p#ohy-q#ohy-r#ohy-s#ohy-t) .okla-hp__row:is(:hover,:focus,:active){background:none!important;background-color:transparent!important;box-shadow:none!important;color:#0b2540!important;text-decoration:none!important}
+html body .okla-hp:not(#ohy-a#ohy-b#ohy-c#ohy-d#ohy-e#ohy-f#ohy-g#ohy-h#ohy-i#ohy-j#ohy-k#ohy-l#ohy-m#ohy-n#ohy-o#ohy-p#ohy-q#ohy-r#ohy-s#ohy-t) .okla-hp__row:is(:hover,:focus,:active) .okla-hp__tile{background:#f5f6f8!important;color:#0b2540!important}

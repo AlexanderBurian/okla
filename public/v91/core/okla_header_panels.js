@@ -245,7 +245,7 @@
   /* the e-mail as a row: a click copies it */
   var top=section(null);
   top.appendChild(el('p','okla-hp__lead',w.supportLead));
-  var mail=row(null,'mail',MAIL,w2.hours);mail.classList.add('okla-hp__row--mail');mail.setAttribute('role','button');mail.tabIndex=0;mail.title=w.copy;mail.setAttribute('aria-label',w.copy+': '+MAIL);
+  var mail=row(null,'mail',MAIL,w2.hours);mail.classList.add('okla-hp__row--mail');mail.setAttribute('role','button');mail.tabIndex=0;mail.setAttribute('aria-label',w.copy+': '+MAIL);
   var cp=el('span','okla-hp__copy',w.copy);mail.appendChild(cp);
   function copy(){
    if(mail.classList.contains('is-copied'))return;
