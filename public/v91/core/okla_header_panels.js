@@ -1,10 +1,14 @@
 /* Okla – PC header: "Stav objednávky" and "Podpora" open beside the page, as the cart does (okla_cart_panel.js): the
    same panel on the right, full height, over the dimmed and blurred page, sliding in calmly (okla_header_panels.css
    adds only what is inside).
-   - Stav objednávky (the clipboard): the parcel number and the post code to look the parcel up (the same lookup as the
-     /stav-objednavky/ page, which then shows the steps), for a signed-in customer first the way to all their orders,
-     for a guest the way to sign in; under it the pages about returns and complaints.
-   - Podpora (the headset): "Jsme tu pro vás", the e-mail (a click copies it), the help pages and the order status.
+   Both look like the cart panel: the free delivery sentence and the green bar under the title, rows like the cart's
+   products (a grey square with our solid pictogram, a name, one line), "Pokračovat v nákupu" and one blue way on at
+   the bottom.
+   - Stav objednávky (the clipboard): the parcel lookup (the same as the /stav-objednavky/ page, which then shows the
+     steps), the way of an order in four rows, the help pages with the shop's promises; at the bottom "Přihlásit se"
+     (a guest) or "Moje objednávky" (a customer).
+   - Podpora (the headset): the e-mail as a row (a click copies it) with the hours, the contact form (sent with
+     "Odeslat zprávu" at the bottom), the help pages.
    The headset's small hover drop-down gives way to the panel on PC; phones keep their own bottom bar. A click with
    Ctrl / Cmd / Shift or the middle button keeps the browser's new tab for the orders link. */
 (function(){
@@ -91,8 +95,33 @@
  function pict(k){return '<svg class="okla-hp__pi" viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>'}
  function guest(){return !!document.querySelector('#navigation a[data-testid="signin"],.top-navigation-bar .top-nav-button-login')}
 
- /* one panel: the shell of the cart panel (its classes, so the same look and motion), with our own inside */
+ /* one panel: the cart panel's shell and its parts (its classes, so the same look and motion): under the title the
+    free delivery sentence and the green bar, then rows like the cart's products (a grey square with our pictogram, a
+    name, one line under it), at the bottom two buttons side by side */
  var panels={},current=null,closing=0;
+ var SHIP={cs:['Ještě {x} do dopravy zdarma','Doprava je na nás'],sk:['Ešte {x} do dopravy zadarmo','Doprava je na nás'],en:['{x} more to free delivery','Delivery is on us'],hu:['Még {x} az ingyenes szállításig','A szállítást mi álljuk']};
+ var LIMIT=2000;
+ function money(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
+ function amount(s){var m=String(s||'').replace(/\s+/g,' ').match(/(\d[\d\s .]*(?:,\d+)?)/);return m?parseFloat(m[1].replace(/[\s .]/g,'').replace(',','.')):0}
+ /* what is in the cart now: the header cart's own total (Shoptet keeps it current), else the shop's data layer */
+ function cartSum(){
+  var pr=document.querySelector('#header a.cart-count .cart-price');var n=pr?amount(pr.textContent):0;
+  if(n>0)return n;
+  try{var dl=window.dataLayer||[];for(var i=dl.length-1;i>=0;i--){var c=dl[i]&&dl[i].shoptet&&dl[i].shoptet.cartInfo;if(c&&c.getNoBillingShippingPrice)return +c.getNoBillingShippingPrice.withVat||0}}catch(e){}
+  return 0;
+ }
+ function shipLimit(){try{var dl=window.dataLayer||[];for(var i=dl.length-1;i>=0;i--){var c=dl[i]&&dl[i].shoptet&&dl[i].shoptet.cartInfo;if(c&&+c.freeShippingFrom>0)return +c.freeShippingFrom}}catch(e){}return LIMIT}
+ function drawShip(p){
+  var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs',w=SHIP[l]||SHIP.cs;
+  var sum=cartSum(),limit=shipLimit(),left=Math.max(0,limit-sum),done=left<=0;
+  var txt=p.ship.querySelector('.okla-cpn__ship-text');txt.textContent='';
+  if(done)txt.textContent=w[1];
+  else{var parts=w[0].split('{x}'),b=el('strong',null,money(left));txt.append(document.createTextNode(parts[0]),b,document.createTextNode(parts[1]||''))}
+  p.ship.classList.toggle('is-done',done);
+  var fill=p.ship.querySelector('.okla-cpn__fill');fill.style.width='0%';
+  var wv=(Math.min(1,sum/limit)*100).toFixed(1)+'%';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width=wv})});
+ }
  function shell(id){
   if(panels[id])return panels[id];
   var root=el('div','okla-cpn okla-hp');root.id='okla-'+id+'-panel';root.hidden=true;
@@ -103,48 +132,39 @@
   var close=el('button','okla-cpn__close');close.type='button';close.innerHTML=icon(X);
   head.append(h,close);
   var scroll=el('div','okla-cpn__scroll okla-hp__scroll');
+  var ship=el('div','okla-cpn__ship');ship.innerHTML='<p class="okla-cpn__ship-text"></p><div class="okla-cpn__track"><span class="okla-cpn__fill"></span></div>';
+  var body=el('div','okla-hp__body');
+  scroll.append(ship,body);
   var foot=el('footer','okla-cpn__foot okla-hp__foot');
-  var stay=el('button','okla-cpn__stay okla-hp__stay');stay.type='button';
-  foot.append(stay);
+  var stay=el('button','okla-cpn__stay');stay.type='button';
+  var go=el('a','okla-cpn__go');go.href='#';
+  var btns=el('div','okla-cpn__btns');btns.append(stay,go);foot.append(btns);
   box.append(head,scroll,foot);root.append(overlay,box);document.body.appendChild(root);
   overlay.addEventListener('click',hide);close.addEventListener('click',hide);stay.addEventListener('click',hide);
-  return panels[id]={root:root,h:h,close:close,scroll:scroll,stay:stay};
+  return panels[id]={root:root,h:h,close:close,scroll:scroll,ship:ship,body:body,stay:stay,go:go};
  }
- function link(href,ic,label,onClick){
-  var a=el('a','okla-hp__link');a.href=href;
-  a.innerHTML='<span class="okla-hp__ic">'+pict(ic)+'</span><span class="okla-hp__label"></span>'+icon(CHEV_R,'okla-hp__chev');
-  a.querySelector('.okla-hp__label').textContent=label;
+ /* a row like the cart's product: the grey square with the pictogram, the name and one line; the whole row is the link */
+ function row(href,ic,name,line,onClick){
+  var a=el(href?'a':'div','okla-hp__row');if(href)a.href=href;
+  a.innerHTML='<span class="okla-hp__tile">'+pict(ic)+'</span><span class="okla-hp__rtext"><span class="okla-hp__rname"></span><span class="okla-hp__rline"></span></span>'+(href?icon(CHEV_R,'okla-hp__chev'):'');
+  a.querySelector('.okla-hp__rname').textContent=name;
+  if(line)a.querySelector('.okla-hp__rline').textContent=line;else a.querySelector('.okla-hp__rline').remove();
   if(onClick)a.addEventListener('click',function(e){if(e.button>0||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();onClick()});
   return a;
  }
+ /* a heading as the cart's "Doplňte si k nákupu" */
  function section(title){var s=el('section','okla-hp__sec');if(title)s.appendChild(el('h3','okla-hp__h',title));return s}
-
- /* the way of an order: four steps, each a pictogram on a thin line, its name and one sentence */
- function howItGoes(w2){
-  var sec=section(w2.how),ol=el('ol','okla-hp__steps'),ics=['orders','box','truck','home'];
-  w2.steps.forEach(function(st,k){
-   var li=el('li','okla-hp__step');
-   li.innerHTML='<span class="okla-hp__step-ic">'+pict(ics[k])+'</span><span class="okla-hp__step-text"><strong></strong><span></span></span>';
-   li.querySelector('strong').textContent=st[0];li.querySelector('.okla-hp__step-text>span').textContent=st[1];
-   ol.appendChild(li);
-  });
-  sec.appendChild(ol);return sec;
- }
- /* the shop's promises side by side: free delivery, returns, complaints */
- function facts(w2){
-  var row=el('div','okla-hp__facts');
-  w2.facts.forEach(function(f){
-   var d=el('div','okla-hp__fact');d.innerHTML='<span class="okla-hp__fact-ic">'+pict(f[0])+'</span><strong></strong><span></span>';
-   d.querySelector('strong').textContent=f[1];d.querySelector('span:last-child').textContent=f[2];row.appendChild(d);
-  });
-  return row;
+ function footButton(p,label,href,onClick){
+  p.go.innerHTML='<span></span>'+icon(CHEV_R);p.go.firstChild.textContent=label;p.go.href=href||'#';
+  p.go.onclick=onClick?function(e){if(e.button>0||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();onClick()}:null;
  }
 
  /* ---- Stav objednávky ---- */
  function fillOrders(p,w){
-  var w2=t2(),s=p.scroll;s.textContent='';
-  var look=el('section','okla-hp__card okla-hp__lookup');
-  look.appendChild(el('p','okla-hp__lead okla-hp__lookup-lead',w.ordersLead));
+  var w2=t2(),b=p.body;b.textContent='';
+  /* the parcel lookup: the sentence, the two fields, our blue button */
+  var look=section(w.orders);look.classList.add('okla-hp__lookup');look.querySelector('.okla-hp__h').remove();
+  look.appendChild(el('p','okla-hp__lead',w.ordersLead));
   var form=el('form','okla-hp__form');form.noValidate=true;
   var f1=el('label','okla-hp__field'),f2=el('label','okla-hp__field okla-hp__field--psc');
   f1.appendChild(el('span','okla-hp__flabel',w.num));var i1=el('input');i1.type='text';i1.name='num';i1.autocomplete='off';i1.placeholder=w.numPh;f1.appendChild(i1);
@@ -156,26 +176,25 @@
    e.preventDefault();
    var num=(i1.value||'').trim().replace(/\s+/g,''),psc=(i2.value||'').trim().replace(/\s+/g,'');
    if(!num){err.textContent=w.needNum;err.hidden=false;i1.focus();return}
-   /* the order status page looks the parcel up and shows its steps */
    location.href='/stav-objednavky/?t='+encodeURIComponent(num)+'&status=expedovano'+(psc?'&psc='+encodeURIComponent(psc):'');
   });
   i1.addEventListener('input',function(){err.hidden=true});
-  var acc=el('section','okla-hp__card okla-hp__account');
-  if(guest()){
-   var txt=el('div','okla-hp__acc-text');txt.append(el('strong','',w.signIn),el('span','',w.signInLead));
-   var sb=el('button','okla-hp__ghost');sb.type='button';sb.innerHTML='<span class="okla-hp__ic">'+pict('user')+'</span><span></span>';sb.lastChild.textContent=w.signInBtn;
-   sb.addEventListener('click',function(){hide();var b=document.querySelector('#header .okla-header-account');setTimeout(function(){if(b)b.click();else location.href='/login/'},380)});
-   acc.append(txt,sb);
-  }else{
-   var mine=link('/klient/objednavky/','orders',w.mine);mine.classList.add('okla-hp__link--big');
-   mine.querySelector('.okla-hp__label').appendChild(el('small','',w.mineLead));
-   acc.appendChild(mine);acc.classList.add('is-member');
-  }
-  var more=section(w.more),list=el('div','okla-hp__links');
-  list.append(link('/vraceni-zbozi-a-odstoupeni/','back',w.returns),link('/reklamacni-rad/','shield',w.complaint),link('/doprava-a-platba/','truck',w.shipping),link('/kontakt/','form',w.contact,function(){open('support')}));
-  more.appendChild(list);
-  if(guest())s.append(look,acc,howItGoes(w2),facts(w2),more);else s.append(acc,look,howItGoes(w2),facts(w2),more);
-  p.focusAfter=guest()?i1:null;
+  /* the way of an order: four rows like products */
+  var how=section(w2.how),ics=['orders','box','truck','home'];
+  w2.steps.forEach(function(st,k){how.appendChild(row(null,ics[k],st[0],st[1]))});
+  /* help: the shop's promises in the rows' lines */
+  var f=w2.facts,more=section(w.more);
+  more.append(
+   row('/vraceni-zbozi-a-odstoupeni/','back',w.returns,f[1][2]),
+   row('/reklamacni-rad/','shield',w.complaint,f[2][2]),
+   row('/doprava-a-platba/','truck',w.shipping,f[0][1]+' '+f[0][2]),
+   row('/kontakt/','form',w.contact,MAIL,function(){open('support')})
+  );
+  b.append(look,how,more);
+  /* the way on: all the orders (a customer) or signing in (a guest) */
+  if(guest())footButton(p,w.signInBtn,'/login/',function(){hide();var a=document.querySelector('#header .okla-header-account');setTimeout(function(){if(a)a.click();else location.href='/login/'},380)});
+  else footButton(p,w.mine,'/klient/objednavky/');
+  p.focusAfter=i1;
  }
 
  /* ---- Podpora ---- */
@@ -183,27 +202,28 @@
   if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text);
   return new Promise(function(ok,no){var a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:-1000px;left:0;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(e){no(e)}a.remove()});
  }
- /* the contact form: the same fields and the same sending as the contact page (Shoptet's own mail form, formId 1),
-    so the panel stays open and says whether it went */
- var ENDPOINT='/action/MailForm/SendEmail/',FORM_ID='1',CONSENT_ID='40';
- function contactForm(w2){
-  var sec=el('section','okla-hp__card okla-hp__contact');
-  sec.appendChild(el('h3','okla-hp__h',w2.fTitle));
-  var form=el('form','okla-hp__cform');form.action=ENDPOINT;form.method='post';
-  function field(label,node,full){var f=el('label','okla-hp__field'+(full?' okla-hp__field--full':''));f.append(el('span','okla-hp__flabel',label),node);return f}
+ /* the contact form: the same fields and the same sending as the contact page (Shoptet's own mail form, formId 1);
+    "Odeslat zprávu" sits in the foot, beside "Pokračovat v nákupu" */
+ var ENDPOINT='/action/MailForm/SendEmail/',FORM_ID='1',CONSENT_ID='40',formSeq=0;
+ function contactForm(w2,p){
+  var sec=section(w2.fTitle);
+  var form=el('form','okla-hp__cform');form.action=ENDPOINT;form.method='post';form.id='okla-hp-form-'+(++formSeq);
+  function field(label,node){var f=el('label','okla-hp__field');f.append(el('span','okla-hp__flabel',label),node);return f}
   var name=el('input');name.type='text';name.name='fullName';name.autocomplete='name';name.required=true;name.placeholder=w2.fNamePh;
   var mail=el('input');mail.type='email';mail.name='email';mail.autocomplete='email';mail.required=true;mail.placeholder=w2.fMailPh;
   var topic=el('select');topic.name='topic';w2.topics.forEach(function(x){topic.appendChild(el('option','',x))});
   var msg=el('textarea');msg.name='message';msg.rows=5;msg.required=true;msg.placeholder=w2.fMsgPh;
   var cons=el('label','okla-hp__consent');var cb=el('input');cb.type='checkbox';cb.required=true;cons.append(cb,el('span','',w2.consent));
   var trap=el('input','okla-hp__trap');trap.type='text';trap.name='surname';trap.tabIndex=-1;trap.autocomplete='off';trap.setAttribute('aria-hidden','true');
-  var send=el('button','okla-hp__btn');send.type='submit';send.innerHTML='<span></span>'+icon(ARROW);send.firstChild.textContent=w2.send;
   var status=el('p','okla-hp__status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-  form.append(field(w2.fName,name),field(w2.fMail,mail),field(w2.fTopic,topic,true),field(w2.fMsg,msg,true),cons,trap,send,status);
+  var pair=el('div','okla-hp__pair');pair.append(field(w2.fName,name),field(w2.fMail,mail));
+  form.append(pair,field(w2.fTopic,topic),field(w2.fMsg,msg),cons,trap,status);
+  function sendLabel(t){p.go.firstChild.textContent=t}
   form.addEventListener('submit',function(e){
    e.preventDefault();
    if(!form.checkValidity()){form.reportValidity();return}
-   send.disabled=true;send.firstChild.textContent=w2.sending;status.textContent='';status.className='okla-hp__status';
+   if(p.go.getAttribute('aria-disabled')==='true')return;
+   p.go.setAttribute('aria-disabled','true');sendLabel(w2.sending);status.textContent='';status.className='okla-hp__status';
    var body=new URLSearchParams();
    body.set('formId',FORM_ID);body.set('fullName',name.value.trim());body.set('email',mail.value.trim());body.set('surname',trap.value);
    body.set('message','Téma: '+topic.value+'\n\n'+msg.value.trim());body.append('consents[]',CONSENT_ID);
@@ -215,36 +235,35 @@
      form.reset();status.textContent=w2.sent;status.classList.add('is-success');
     })
     .catch(function(){status.textContent=w2.fail;var a=el('a','',MAIL);a.href='mailto:'+MAIL;status.appendChild(a);status.classList.add('is-error')})
-    .then(function(){send.disabled=false;send.firstChild.textContent=w2.send});
+    .then(function(){p.go.removeAttribute('aria-disabled');sendLabel(w2.send);try{status.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}});
   });
   sec.appendChild(form);
-  return sec;
+  return {sec:sec,form:form};
  }
  function fillSupport(p,w){
-  var w2=t2(),s=p.scroll;s.textContent='';
-  var hero=el('section','okla-hp__hero');
-  hero.append(el('p','okla-hp__hero-title',w.supportTitle),el('p','okla-hp__lead',w.supportLead),el('p','okla-hp__hours',w2.hours));
-  var mail=el('button','okla-hp__mail');mail.type='button';mail.title=w.copy;mail.setAttribute('aria-label',w.copy+': '+MAIL);
-  mail.innerHTML='<span class="okla-hp__ic">'+pict('mail')+'</span><span class="okla-hp__mail-text"><small></small><strong></strong></span><span class="okla-hp__copy">'+pict('copy')+'</span>';
-  mail.querySelector('small').textContent=w.mail;mail.querySelector('strong').textContent=MAIL;
-  mail.addEventListener('click',function(){
+  var w2=t2(),b=p.body;b.textContent='';
+  /* the e-mail as a row: a click copies it */
+  var top=section(null);
+  top.appendChild(el('p','okla-hp__lead',w.supportLead));
+  var mail=row(null,'mail',MAIL,w2.hours);mail.classList.add('okla-hp__row--mail');mail.setAttribute('role','button');mail.tabIndex=0;mail.title=w.copy;mail.setAttribute('aria-label',w.copy+': '+MAIL);
+  var cp=el('span','okla-hp__copy',w.copy);mail.appendChild(cp);
+  function copy(){
    if(mail.classList.contains('is-copied'))return;
-   copyText(MAIL).then(function(){
-    mail.classList.add('is-copied');mail.querySelector('small').textContent=w.copied;mail.querySelector('.okla-hp__copy').innerHTML=pict('tick');
-    setTimeout(function(){mail.classList.remove('is-copied');mail.querySelector('small').textContent=w.mail;mail.querySelector('.okla-hp__copy').innerHTML=pict('copy')},1600);
-   }).catch(function(){});
-  });
-  hero.appendChild(mail);
-  var help=section(w.help),list=el('div','okla-hp__links');
-  list.append(
-   link('/stav-objednavky/','box',w.orders,function(){open('orders')}),
-   link('/doprava-a-platba/','truck',w.shipping),
-   link('/vraceni-zbozi-a-odstoupeni/','back',w.returns),
-   link('/reklamacni-rad/','shield',w.complaint),
-   link('/jak-nakupovat/','bag',w.howto)
+   copyText(MAIL).then(function(){mail.classList.add('is-copied');cp.textContent=w.copied;setTimeout(function(){mail.classList.remove('is-copied');cp.textContent=w.copy},1600)}).catch(function(){});
+  }
+  mail.addEventListener('click',copy);mail.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copy()}});
+  top.appendChild(mail);
+  var cf=contactForm(w2,p);
+  var help=section(w.help);
+  help.append(
+   row('/stav-objednavky/','orders',w.orders,null,function(){open('orders')}),
+   row('/doprava-a-platba/','truck',w.shipping,w2.facts[0][1]+' '+w2.facts[0][2]),
+   row('/vraceni-zbozi-a-odstoupeni/','back',w.returns,w2.facts[1][2]),
+   row('/reklamacni-rad/','shield',w.complaint,w2.facts[2][2]),
+   row('/jak-nakupovat/','bag',w.howto,null)
   );
-  help.appendChild(list);
-  s.append(hero,contactForm(w2),facts(w2),help);
+  b.append(top,cf.sec,help);
+  footButton(p,w2.send,'#',function(){if(cf.form.requestSubmit)cf.form.requestSubmit();else cf.form.dispatchEvent(new Event('submit',{cancelable:true}))});
   p.focusAfter=null;
  }
 
@@ -259,6 +278,7 @@
   try{window.oklaCartPanel&&window.oklaCartPanel.close()}catch(e){}
   clearTimeout(closing);p.root.classList.remove('is-closing');
   p.root.hidden=false;current=p;document.documentElement.classList.add('okla-cpn-lock');
+  p.scroll.scrollTop=0;drawShip(p);
   requestAnimationFrame(function(){p.root.classList.add('is-open')});
   setTimeout(function(){try{(p.focusAfter||p.close).focus({preventScroll:true})}catch(e){}},p.focusAfter?650:0);
  }

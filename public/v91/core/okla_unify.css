@@ -111,3 +111,12 @@ html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#
   object-fit:contain!important;border:2px solid transparent!important;border-radius:12px!important;background:#f5f6f8!important;box-shadow:none!important;transition:border-color .15s ease!important}
 html body #content a.p-thumbnail.highlighted:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n) img{border-color:#5b6b80!important}
 html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n):not(.highlighted):hover img{border-color:#c3cbd5!important}
+
+/* the header's search field: the one field with no blue edge - under the pointer and while typing it keeps its own
+   light grey edge */
+html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oug-a#oug-b#oug-c#oug-d#oug-e#oug-f#oug-g#oug-h#oug-i#oug-j#oug-k#oug-l#oug-m#oug-n#oug-o#oug-p){border-color:#dbe2ec!important;box-shadow:none!important;outline:0!important}
+/* phones and tablets: the product's photo strip is 100 px high, so each tile is exactly that (it was 116 px and its
+   bottom was cut off) */
+@media(max-width:991px){
+  html body #content a.p-thumbnail:not(#oti-a#oti-b#oti-c#oti-d#oti-e#oti-f#oti-g#oti-h#oti-i#oti-j#oti-k#oti-l#oti-m#oti-n#oti-o#oti-p) img{width:100px!important;height:100px!important;max-width:none!important;max-height:none!important}
+}
