@@ -96,3 +96,18 @@ html.okla-hp-on body #header .okla-header-support .okla-support-menu{display:non
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohr-a#ohr-b#ohr-c#ohr-d#ohr-e#ohr-f#ohr-g#ohr-h#ohr-i#ohr-j#ohr-k#ohr-l)>:is(.okla-header-support,.okla-header-locale){margin-left:26px!important}
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohr-a#ohr-b#ohr-c#ohr-d#ohr-e#ohr-f#ohr-g#ohr-h#ohr-i#ohr-j#ohr-k#ohr-l)>.okla-exact-separator{margin-left:26px!important;margin-right:26px!important}
 }
+
+/* ===== our pictograms and a plain look: solid navy figures with nothing behind them (no tinted circles), no moving
+   chevrons; the lookup without a picture ===== */
+.okla-hp svg.okla-hp__pi{fill:currentColor;stroke:none}
+.okla-hp svg.okla-hp__pi path{stroke:none}
+.okla-hp .okla-hp__ic,.okla-hp .okla-hp__ic--blue{width:24px;height:24px;border-radius:0;background:none;color:#0b2540}
+.okla-hp .okla-hp__ic svg{width:22px;height:22px}
+.okla-hp:not(#ohq-a#ohq-b#ohq-c#ohq-d#ohq-e#ohq-f#ohq-g#ohq-h#ohq-i#ohq-j#ohq-k#ohq-l) .okla-hp__link:hover .okla-hp__ic{color:#0859d8}
+.okla-hp .okla-hp__link:hover svg.okla-hp__chev{transform:none}
+.okla-hp:not(#ohq-a#ohq-b#ohq-c#ohq-d#ohq-e#ohq-f#ohq-g#ohq-h#ohq-i#ohq-j#ohq-k#ohq-l) .okla-hp__link{gap:16px;padding:14px 2px}
+.okla-hp:not(#ohs-a#ohs-b#ohs-c#ohs-d#ohs-e#ohs-f#ohs-g#ohs-h#ohs-i#ohs-j#ohs-k#ohs-l#ohs-m#ohs-n) .okla-hp__lookup-lead{margin:0 0 16px}
+.okla-hp .okla-hp__copy{color:#0b2540}
+.okla-hp .okla-hp__mail:hover .okla-hp__copy{color:#0859d8}
+.okla-hp .okla-hp__link--primary .okla-hp__ic,.okla-hp .okla-hp__link--primary:hover .okla-hp__ic{color:#fff}
+.okla-hp .okla-hp__ghost .okla-hp__ic svg{width:20px;height:20px}
