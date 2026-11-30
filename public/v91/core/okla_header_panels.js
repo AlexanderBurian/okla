@@ -42,6 +42,31 @@
    support:'Ügyfélszolgálat',supportTitle:'Írjon nekünk',supportLead:'Segítünk a választásban és a rendelésben. Munkanapokon, általában 24 órán belül válaszolunk.',
    mail:'E-mail',copy:'E-mail-cím másolása',copied:'Másolva',form:'Kapcsolatfelvételi űrlap',howto:'Hogyan vásároljon',help:'További információ'}
  };
+ /* the words of the longer panels: the way of an order, the shop's promises (as on the shop's own pages) and the
+    contact form (the same as on the contact page) */
+ var T2={
+  cs:{how:'Jak to probíhá',steps:[['Objednáno','Potvrzení vám přijde e-mailem hned po objednání.'],['Zpracování','Zboží připravíme a zabalíme na našem skladu v Ostravě.'],['Expedováno','Odesíláme zpravidla do 24 hodin v pracovní dny. Číslo zásilky vám přijde e-mailem.'],['Doručeno','Zásilku převezmete na výdejním místě nebo od kurýra.']],
+   facts:[['truck','Doprava zdarma','od 2 000 Kč'],['back','Vrácení zboží','do 14 dnů'],['shield','Reklamace','24 měsíců']],
+   hours:'Podpora: Po–Pá 9:00–17:00',fTitle:'Kontaktní formulář',fName:'Jméno a příjmení',fNamePh:'Jan Novák',fMail:'E-mail',fMailPh:'vas@email.cz',fTopic:'Téma',
+   topics:['Dotaz k objednávce','Poradenství s výběrem','Reklamace nebo vrácení','Velkoobchod / spolupráce','Jiné'],fMsg:'Zpráva',fMsgPh:'S čím vám můžeme pomoci?',
+   consent:'Souhlasím se zpracováním uvedených údajů za účelem vyřízení dotazu.',send:'Odeslat zprávu',sending:'Odesílám…',sent:'Zpráva byla odeslána. Ozveme se vám co nejdříve.',fail:'Zprávu se nepodařilo odeslat. Napište nám prosím na '},
+  sk:{how:'Ako to prebieha',steps:[['Objednané','Potvrdenie vám príde e-mailom hneď po objednaní.'],['Spracovanie','Tovar pripravíme a zabalíme na našom sklade v Ostrave.'],['Expedované','Odosielame spravidla do 24 hodín v pracovné dni. Číslo zásielky vám príde e-mailom.'],['Doručené','Zásielku prevezmete na výdajnom mieste alebo od kuriéra.']],
+   facts:[['truck','Doprava zdarma','od 2 000 Kč'],['back','Vrátenie tovaru','do 14 dní'],['shield','Reklamácia','24 mesiacov']],
+   hours:'Podpora: Po–Pi 9:00–17:00',fTitle:'Kontaktný formulár',fName:'Meno a priezvisko',fNamePh:'Ján Novák',fMail:'E-mail',fMailPh:'vas@email.sk',fTopic:'Téma',
+   topics:['Otázka k objednávke','Poradenstvo s výberom','Reklamácia alebo vrátenie','Veľkoobchod / spolupráca','Iné'],fMsg:'Správa',fMsgPh:'S čím vám môžeme pomôcť?',
+   consent:'Súhlasím so spracovaním uvedených údajov na účel vybavenia otázky.',send:'Odoslať správu',sending:'Odosielam…',sent:'Správa bola odoslaná. Ozveme sa vám čo najskôr.',fail:'Správu sa nepodarilo odoslať. Napíšte nám prosím na '},
+  en:{how:'How it goes',steps:[['Ordered','You get the confirmation by e-mail right after ordering.'],['Processing','We prepare and pack the goods in our warehouse in Ostrava.'],['Shipped','We usually ship within 24 hours on working days. The parcel number comes by e-mail.'],['Delivered','You pick the parcel up at a pick-up point or from the courier.']],
+   facts:[['truck','Free delivery','from 2 000 Kč'],['back','Returns','within 14 days'],['shield','Complaints','24 months']],
+   hours:'Support: Mon–Fri 9:00–17:00',fTitle:'Contact form',fName:'Full name',fNamePh:'Jan Novák',fMail:'E-mail',fMailPh:'you@email.com',fTopic:'Topic',
+   topics:['Question about an order','Help with choosing','Complaint or return','Wholesale / cooperation','Other'],fMsg:'Message',fMsgPh:'How can we help?',
+   consent:'I agree to the processing of the details above to handle my question.',send:'Send message',sending:'Sending…',sent:'The message has been sent. We will get back to you soon.',fail:'The message could not be sent. Please write to us at '},
+  hu:{how:'Hogyan zajlik',steps:[['Megrendelve','A visszaigazolást a rendelés után azonnal e-mailben küldjük.'],['Feldolgozás','Az árut ostravai raktárunkban készítjük elő és csomagoljuk.'],['Feladva','Munkanapokon általában 24 órán belül feladjuk. A csomagszámot e-mailben küldjük.'],['Kézbesítve','A csomagot átvételi ponton vagy a futártól veszi át.']],
+   facts:[['truck','Ingyenes szállítás','2 000 Kč felett'],['back','Visszaküldés','14 napon belül'],['shield','Reklamáció','24 hónap']],
+   hours:'Ügyfélszolgálat: H–P 9:00–17:00',fTitle:'Kapcsolatfelvételi űrlap',fName:'Teljes név',fNamePh:'Kovács Anna',fMail:'E-mail',fMailPh:'on@email.hu',fTopic:'Téma',
+   topics:['Kérdés a rendelésről','Segítség a választásban','Reklamáció vagy visszaküldés','Nagykereskedelem / együttműködés','Egyéb'],fMsg:'Üzenet',fMsgPh:'Miben segíthetünk?',
+   consent:'Hozzájárulok a fenti adatok kezeléséhez a kérdés megválaszolása céljából.',send:'Üzenet küldése',sending:'Küldés…',sent:'Az üzenetet elküldtük. Hamarosan jelentkezünk.',fail:'Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk: '}
+ };
+ function t2(){var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs';return T2[l]||T2.cs}
  function t(){var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs';return T[l]||T.cs}
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function icon(d,cls){var s='<svg class="'+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true">';d.split('|').forEach(function(p){s+='<path d="'+p+'"/>'});return s+'</svg>'}
@@ -60,7 +85,8 @@
   user:F('M12 12.2a4.6 4.6 0 1 0 0-9.2 4.6 4.6 0 0 0 0 9.2Zm0 1.9c-4.6 0-8.2 2.4-8.2 5.6v.5c0 .66.54 1.2 1.2 1.2h14c.66 0 1.2-.54 1.2-1.2v-.5c0-3.2-3.6-5.6-8.2-5.6Z'),
   mail:F('M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Zm2.3 1.2V9l7.7 5.1L19.7 9V7.2L12 12.3Z'),
   copy:F('M9.5 7h10A1.5 1.5 0 0 1 21 8.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 8 19.5v-11A1.5 1.5 0 0 1 9.5 7Z')+F('M4.5 3h9A1.5 1.5 0 0 1 15 4.5V5.4H9.5A3.1 3.1 0 0 0 6.4 8.5V17H4.5A1.5 1.5 0 0 1 3 15.5v-11A1.5 1.5 0 0 1 4.5 3Z'),
-  tick:F('M19.6 5.8 9.4 16l-4.6-4.6-1.8 1.8 6.4 6.4L21.4 7.6Z')
+  tick:F('M19.6 5.8 9.4 16l-4.6-4.6-1.8 1.8 6.4 6.4L21.4 7.6Z'),
+  home:F('M12 2.8 2 11.2h2.8V21h5.4v-6.2h3.6V21h5.4v-9.8H22Z')
  };
  function pict(k){return '<svg class="okla-hp__pi" viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>'}
  function guest(){return !!document.querySelector('#navigation a[data-testid="signin"],.top-navigation-bar .top-nav-button-login')}
@@ -93,9 +119,30 @@
  }
  function section(title){var s=el('section','okla-hp__sec');if(title)s.appendChild(el('h3','okla-hp__h',title));return s}
 
+ /* the way of an order: four steps, each a pictogram on a thin line, its name and one sentence */
+ function howItGoes(w2){
+  var sec=section(w2.how),ol=el('ol','okla-hp__steps'),ics=['orders','box','truck','home'];
+  w2.steps.forEach(function(st,k){
+   var li=el('li','okla-hp__step');
+   li.innerHTML='<span class="okla-hp__step-ic">'+pict(ics[k])+'</span><span class="okla-hp__step-text"><strong></strong><span></span></span>';
+   li.querySelector('strong').textContent=st[0];li.querySelector('.okla-hp__step-text>span').textContent=st[1];
+   ol.appendChild(li);
+  });
+  sec.appendChild(ol);return sec;
+ }
+ /* the shop's promises side by side: free delivery, returns, complaints */
+ function facts(w2){
+  var row=el('div','okla-hp__facts');
+  w2.facts.forEach(function(f){
+   var d=el('div','okla-hp__fact');d.innerHTML='<span class="okla-hp__fact-ic">'+pict(f[0])+'</span><strong></strong><span></span>';
+   d.querySelector('strong').textContent=f[1];d.querySelector('span:last-child').textContent=f[2];row.appendChild(d);
+  });
+  return row;
+ }
+
  /* ---- Stav objednávky ---- */
  function fillOrders(p,w){
-  var s=p.scroll;s.textContent='';
+  var w2=t2(),s=p.scroll;s.textContent='';
   var look=el('section','okla-hp__card okla-hp__lookup');
   look.appendChild(el('p','okla-hp__lead okla-hp__lookup-lead',w.ordersLead));
   var form=el('form','okla-hp__form');form.noValidate=true;
@@ -125,9 +172,9 @@
    acc.appendChild(mine);acc.classList.add('is-member');
   }
   var more=section(w.more),list=el('div','okla-hp__links');
-  list.append(link('/vraceni-zbozi-a-odstoupeni/','back',w.returns),link('/reklamacni-rad/','shield',w.complaint),link('/doprava-a-platba/','truck',w.shipping),link('/kontakt/','form',w.contact));
+  list.append(link('/vraceni-zbozi-a-odstoupeni/','back',w.returns),link('/reklamacni-rad/','shield',w.complaint),link('/doprava-a-platba/','truck',w.shipping),link('/kontakt/','form',w.contact,function(){open('support')}));
   more.appendChild(list);
-  if(guest())s.append(look,acc,more);else s.append(acc,look,more);
+  if(guest())s.append(look,acc,howItGoes(w2),facts(w2),more);else s.append(acc,look,howItGoes(w2),facts(w2),more);
   p.focusAfter=guest()?i1:null;
  }
 
@@ -136,10 +183,47 @@
   if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text);
   return new Promise(function(ok,no){var a=document.createElement('textarea');a.value=text;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:-1000px;left:0;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(e){no(e)}a.remove()});
  }
+ /* the contact form: the same fields and the same sending as the contact page (Shoptet's own mail form, formId 1),
+    so the panel stays open and says whether it went */
+ var ENDPOINT='/action/MailForm/SendEmail/',FORM_ID='1',CONSENT_ID='40';
+ function contactForm(w2){
+  var sec=el('section','okla-hp__card okla-hp__contact');
+  sec.appendChild(el('h3','okla-hp__h',w2.fTitle));
+  var form=el('form','okla-hp__cform');form.action=ENDPOINT;form.method='post';
+  function field(label,node,full){var f=el('label','okla-hp__field'+(full?' okla-hp__field--full':''));f.append(el('span','okla-hp__flabel',label),node);return f}
+  var name=el('input');name.type='text';name.name='fullName';name.autocomplete='name';name.required=true;name.placeholder=w2.fNamePh;
+  var mail=el('input');mail.type='email';mail.name='email';mail.autocomplete='email';mail.required=true;mail.placeholder=w2.fMailPh;
+  var topic=el('select');topic.name='topic';w2.topics.forEach(function(x){topic.appendChild(el('option','',x))});
+  var msg=el('textarea');msg.name='message';msg.rows=5;msg.required=true;msg.placeholder=w2.fMsgPh;
+  var cons=el('label','okla-hp__consent');var cb=el('input');cb.type='checkbox';cb.required=true;cons.append(cb,el('span','',w2.consent));
+  var trap=el('input','okla-hp__trap');trap.type='text';trap.name='surname';trap.tabIndex=-1;trap.autocomplete='off';trap.setAttribute('aria-hidden','true');
+  var send=el('button','okla-hp__btn');send.type='submit';send.innerHTML='<span></span>'+icon(ARROW);send.firstChild.textContent=w2.send;
+  var status=el('p','okla-hp__status');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  form.append(field(w2.fName,name),field(w2.fMail,mail),field(w2.fTopic,topic,true),field(w2.fMsg,msg,true),cons,trap,send,status);
+  form.addEventListener('submit',function(e){
+   e.preventDefault();
+   if(!form.checkValidity()){form.reportValidity();return}
+   send.disabled=true;send.firstChild.textContent=w2.sending;status.textContent='';status.className='okla-hp__status';
+   var body=new URLSearchParams();
+   body.set('formId',FORM_ID);body.set('fullName',name.value.trim());body.set('email',mail.value.trim());body.set('surname',trap.value);
+   body.set('message','Téma: '+topic.value+'\n\n'+msg.value.trim());body.append('consents[]',CONSENT_ID);
+   try{if(window.shoptet&&shoptet.csrf&&shoptet.csrf.token)body.set('__csrf__',shoptet.csrf.token)}catch(err){}
+   fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest','Accept':'application/json, text/javascript, */*; q=0.01'},body:body.toString(),credentials:'same-origin'})
+    .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.text()})
+    .then(function(text){
+     if(/"errors?"\s*:\s*\[[^\]]+\]|has-error|js-error/i.test(text||''))throw new Error('form error');
+     form.reset();status.textContent=w2.sent;status.classList.add('is-success');
+    })
+    .catch(function(){status.textContent=w2.fail;var a=el('a','',MAIL);a.href='mailto:'+MAIL;status.appendChild(a);status.classList.add('is-error')})
+    .then(function(){send.disabled=false;send.firstChild.textContent=w2.send});
+  });
+  sec.appendChild(form);
+  return sec;
+ }
  function fillSupport(p,w){
-  var s=p.scroll;s.textContent='';
+  var w2=t2(),s=p.scroll;s.textContent='';
   var hero=el('section','okla-hp__hero');
-  hero.append(el('p','okla-hp__hero-title',w.supportTitle),el('p','okla-hp__lead',w.supportLead));
+  hero.append(el('p','okla-hp__hero-title',w.supportTitle),el('p','okla-hp__lead',w.supportLead),el('p','okla-hp__hours',w2.hours));
   var mail=el('button','okla-hp__mail');mail.type='button';mail.title=w.copy;mail.setAttribute('aria-label',w.copy+': '+MAIL);
   mail.innerHTML='<span class="okla-hp__ic">'+pict('mail')+'</span><span class="okla-hp__mail-text"><small></small><strong></strong></span><span class="okla-hp__copy">'+pict('copy')+'</span>';
   mail.querySelector('small').textContent=w.mail;mail.querySelector('strong').textContent=MAIL;
@@ -151,7 +235,6 @@
    }).catch(function(){});
   });
   hero.appendChild(mail);
-  var form=link('/kontakt/','form',w.form);form.classList.add('okla-hp__link--primary');
   var help=section(w.help),list=el('div','okla-hp__links');
   list.append(
    link('/stav-objednavky/','box',w.orders,function(){open('orders')}),
@@ -161,7 +244,7 @@
    link('/jak-nakupovat/','bag',w.howto)
   );
   help.appendChild(list);
-  s.append(hero,form,help);
+  s.append(hero,contactForm(w2),facts(w2),help);
   p.focusAfter=null;
  }
 
