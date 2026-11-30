@@ -37,7 +37,9 @@
   /* only the first thing right under the header is aligned, by a small step (never content further down, never
      more than 40 px either way) */
   if(f[1]-h.bottom>80)return;
-  var delta=Math.round(GAP-(f[1]-h.bottom));if(Math.abs(delta)<1||Math.abs(delta)>40)return;
+  /* the order steps (cart, delivery and payment, details) start with more air above their steps row */
+  var gap=document.body.classList.contains('ordering-process')?30:GAP;
+  var delta=Math.round(gap-(f[1]-h.bottom));if(Math.abs(delta)<1||Math.abs(delta)>40)return;
   /* the block of the page that holds it: the ancestor sitting next to the header's own branch */
   var t=f[0];while(t.parentElement&&!t.parentElement.contains(hdr))t=t.parentElement;
   if(!t||t===document.body||t===document.documentElement||t.matches('#footer,footer'))return;

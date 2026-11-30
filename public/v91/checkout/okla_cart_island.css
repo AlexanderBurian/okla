@@ -370,3 +370,12 @@ html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-
   html body:is(.in-krok-1,.in-krok-2) #content#content .cart-inner:not(#orb-a#orb-b#orb-c#orb-d#orb-e#orb-f#orb-g#orb-h#orb-i#orb-j#orb-k#orb-l#orb-m#orb-n#orb-o#orb-p#orb-q#orb-r#orb-s#orb-t#orb-u#orb-v) #summary-box>.okla-recap-card>.cart-items:first-of-type .cart-item{border:0!important;border-bottom:1px solid #eef0f3!important;padding:10px 0!important}
   html body:is(.in-krok-1,.in-krok-2) #content#content .cart-inner:not(#orb-a#orb-b#orb-c#orb-d#orb-e#orb-f#orb-g#orb-h#orb-i#orb-j#orb-k#orb-l#orb-m#orb-n#orb-o#orb-p#orb-q#orb-r#orb-s#orb-t#orb-u#orb-v) #summary-box>.okla-recap-card>.cart-items:first-of-type .cart-item:last-child{border-bottom:0!important}
 }
+
+/* ===== phone: more room up and down in the order steps - above and under the steps row, between the cart's products
+   and around the coupon ===== */
+@media (max-width:767px){
+  html body.ordering-process #content ol.cart-header:not(#omv-a#omv-b#omv-c#omv-d#omv-e#omv-f#omv-g#omv-h#omv-i#omv-j#omv-k#omv-l#omv-m#omv-n#omv-o#omv-p#omv-q#omv-r#omv-s#omv-t#omv-u#omv-v#omv-w#omv-x){margin-bottom:18px!important;padding-bottom:12px!important}
+  html body.ordering-process #content .cart-table tr.removeable:not(#omv-a#omv-b#omv-c#omv-d#omv-e#omv-f#omv-g#omv-h#omv-i#omv-j#omv-k#omv-l#omv-m#omv-n#omv-o#omv-p#omv-q#omv-r#omv-s#omv-t#omv-u#omv-v#omv-w#omv-x){padding-top:20px!important;padding-bottom:20px!important}
+  html body.ordering-process #content .cart-table tr.removeable:first-child:not(#omv-a#omv-b#omv-c#omv-d#omv-e#omv-f#omv-g#omv-h#omv-i#omv-j#omv-k#omv-l#omv-m#omv-n#omv-o#omv-p#omv-q#omv-r#omv-s#omv-t#omv-u#omv-v#omv-w#omv-x){padding-top:8px!important}
+  html body.ordering-process #content .okla-cart-summary:not(#omv-a#omv-b#omv-c#omv-d#omv-e#omv-f#omv-g#omv-h#omv-i#omv-j#omv-k#omv-l#omv-m#omv-n#omv-o#omv-p#omv-q#omv-r#omv-s#omv-t#omv-u#omv-v#omv-w#omv-x){margin-top:26px!important}
+}
