@@ -17,28 +17,28 @@
  var PC=window.matchMedia('(min-width:992px)');
  var MAIL='podpora@okla.cz';
  var T={
-  cs:{close:'Zavřít',stay:'Pokračovat v nákupu',
+  cs:{close:'Zavřít',stay:'Pokračovat v nákupu',stayLink:'Nebo pokračovat v nákupu',
    orders:'Stav objednávky',ordersLead:'Zadejte číslo zásilky a PSČ z doručovací adresy. Číslo zásilky najdete v e-mailu „Odeslaná zásilka“.',
    num:'Číslo zásilky',numPh:'např. Z123 456 789',psc:'PSČ',pscPh:'110 00',show:'Zobrazit stav',needNum:'Zadejte prosím číslo zásilky.',
    mine:'Moje objednávky',mineLead:'Všechny vaše objednávky na jednom místě.',signIn:'Máte u nás účet?',signInLead:'Po přihlášení uvidíte všechny své objednávky.',signInBtn:'Přihlásit se',
    more:'Potřebujete něco dalšího?',returns:'Vrácení zboží',complaint:'Reklamace',shipping:'Doprava a platba',contact:'Kontaktujte nás',
    support:'Podpora',supportTitle:'Napište nám',supportLead:'Poradíme s výběrem i s objednávkou. Odpovídáme v pracovní dny, obvykle do 24 hodin.',
    mail:'E-mail',copy:'Zkopírovat e-mail',copied:'Zkopírováno',form:'Kontaktní formulář',howto:'Jak nakupovat',help:'Další informace'},
-  sk:{close:'Zavrieť',stay:'Pokračovať v nákupe',
+  sk:{close:'Zavrieť',stay:'Pokračovať v nákupe',stayLink:'Alebo pokračovať v nákupe',
    orders:'Stav objednávky',ordersLead:'Zadajte číslo zásielky a PSČ z doručovacej adresy. Číslo zásielky nájdete v e-maile „Odoslaná zásielka“.',
    num:'Číslo zásielky',numPh:'napr. Z123 456 789',psc:'PSČ',pscPh:'811 01',show:'Zobraziť stav',needNum:'Zadajte prosím číslo zásielky.',
    mine:'Moje objednávky',mineLead:'Všetky vaše objednávky na jednom mieste.',signIn:'Máte u nás účet?',signInLead:'Po prihlásení uvidíte všetky svoje objednávky.',signInBtn:'Prihlásiť sa',
    more:'Potrebujete niečo ďalšie?',returns:'Vrátenie tovaru',complaint:'Reklamácia',shipping:'Doprava a platba',contact:'Kontaktujte nás',
    support:'Podpora',supportTitle:'Napíšte nám',supportLead:'Poradíme s výberom aj s objednávkou. Odpovedáme v pracovné dni, zvyčajne do 24 hodín.',
    mail:'E-mail',copy:'Skopírovať e-mail',copied:'Skopírované',form:'Kontaktný formulár',howto:'Ako nakupovať',help:'Ďalšie informácie'},
-  en:{close:'Close',stay:'Continue shopping',
+  en:{close:'Close',stay:'Continue shopping',stayLink:'Or continue shopping',
    orders:'Order status',ordersLead:'Enter the parcel number and the post code of the delivery address. You will find the parcel number in the “Parcel sent” e-mail.',
    num:'Parcel number',numPh:'e.g. Z123 456 789',psc:'Post code',pscPh:'110 00',show:'Show status',needNum:'Please enter the parcel number.',
    mine:'My orders',mineLead:'All your orders in one place.',signIn:'Do you have an account?',signInLead:'Sign in to see all your orders.',signInBtn:'Sign in',
    more:'Need something else?',returns:'Returns',complaint:'Complaints',shipping:'Delivery and payment',contact:'Contact us',
    support:'Support',supportTitle:'Write to us',supportLead:'We help with choosing and with your order. We reply on working days, usually within 24 hours.',
    mail:'E-mail',copy:'Copy the e-mail address',copied:'Copied',form:'Contact form',howto:'How to buy',help:'More information'},
-  hu:{close:'Bezárás',stay:'Vásárlás folytatása',
+  hu:{close:'Bezárás',stay:'Vásárlás folytatása',stayLink:'Vagy folytassa a vásárlást',
    orders:'Rendelés állapota',ordersLead:'Adja meg a csomagszámot és a szállítási cím irányítószámát. A csomagszámot a „Csomag elküldve” e-mailben találja.',
    num:'Csomagszám',numPh:'pl. Z123 456 789',psc:'Irányítószám',pscPh:'1011',show:'Állapot megtekintése',needNum:'Kérjük, adja meg a csomagszámot.',
    mine:'Rendeléseim',mineLead:'Minden rendelése egy helyen.',signIn:'Van fiókja?',signInLead:'Bejelentkezés után láthatja az összes rendelését.',signInBtn:'Bejelentkezés',
@@ -138,7 +138,7 @@
   var foot=el('footer','okla-cpn__foot okla-hp__foot');
   var stay=el('button','okla-cpn__stay');stay.type='button';
   var go=el('a','okla-cpn__go');go.href='#';
-  var btns=el('div','okla-cpn__btns');btns.append(stay,go);foot.append(btns);
+  var btns=el('div','okla-cpn__btns');btns.append(go,stay);foot.append(btns);
   box.append(head,scroll,foot);root.append(overlay,box);document.body.appendChild(root);
   overlay.addEventListener('click',hide);close.addEventListener('click',hide);stay.addEventListener('click',hide);
   return panels[id]={root:root,h:h,close:close,scroll:scroll,ship:ship,body:body,stay:stay,go:go};
@@ -271,7 +271,8 @@
   var w=t(),p=shell(id);
   p.h.textContent=id==='orders'?w.orders:w.support;
   p.close.setAttribute('aria-label',w.close);
-  p.stay.innerHTML=icon(CHEV_L)+'<span></span>';p.stay.lastChild.textContent=w.stay;
+  /* the way back to the shop: a quiet line of text under the one big button */
+  p.stay.textContent=w.stayLink||w.stay;
   if(id==='orders')fillOrders(p,w);else fillSupport(p,w);
   /* one panel at a time: the other one gives way at once */
   if(current&&current!==p){current.root.hidden=true;current.root.classList.remove('is-open','is-closing')}
