@@ -10,17 +10,28 @@ const engine: ChatEngine = { async *stream() { yield "Odpověď."; } };
 afterEach(async () => { await Promise.all(apps.splice(0).map((app) => app.close())); });
 
 describe("security hardening", () => {
-  /* behind Render's one proxy the header reads "<whatever the client sent>, <the client's real address>": only the
-     last entry (added by the proxy) counts */
+  /* behind the service's three proxies the header reads "<whatever the client sent>, <the client's real address>,
+     <proxy>, <proxy>": the client's own entries before the real address never count */
   it("a forged X-Forwarded-For does not get round the rate limit", async () => {
     const app = await buildApp({ config: loadConfig({ MOCK_MODE: "true", RATE_LIMIT_MAX: "2", KNOWLEDGE_FILE: "./data/knowledge.json" }), engine });
     apps.push(app);
     const codes: number[] = [];
     for (let i = 0; i < 5; i++) {
-      const res = await app.inject({ method: "POST", url: "/api/chat", headers: { "x-forwarded-for": `10.0.0.${i}, 203.0.113.5` }, payload: { message: "Ahoj" } });
+      const res = await app.inject({ method: "POST", url: "/api/chat", headers: { "x-forwarded-for": `10.0.0.${i}, 203.0.113.5, 10.1.1.1, 10.1.1.2` }, payload: { message: "Ahoj" } });
       codes.push(res.statusCode);
     }
     expect(codes.filter((c) => c === 429).length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("different real visitors behind the proxies keep their own limits", async () => {
+    const app = await buildApp({ config: loadConfig({ MOCK_MODE: "true", RATE_LIMIT_MAX: "2", KNOWLEDGE_FILE: "./data/knowledge.json" }), engine });
+    apps.push(app);
+    const codes: number[] = [];
+    for (let i = 0; i < 5; i++) {
+      const res = await app.inject({ method: "POST", url: "/api/chat", headers: { "x-forwarded-for": `203.0.113.${i + 10}, 10.1.1.1, 10.1.1.2` }, payload: { message: "Ahoj" } });
+      codes.push(res.statusCode);
+    }
+    expect(codes.every((c) => c === 200)).toBe(true);
   });
 
   it("refuses odd order numbers and post codes before asking Shoptet", async () => {
