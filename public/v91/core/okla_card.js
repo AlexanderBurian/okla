@@ -145,7 +145,10 @@
   var greys=rows.map(function(row){var g=ground(row.parentElement);return (g[0]+g[1]+g[2])/3<246});
   rows.forEach(function(row,i){if(row.classList.contains('okc-on-grey')!==greys[i])row.classList.toggle('okc-on-grey',greys[i])});
  }
- function run(){enhanceAll();mark()}
+ /* the grounds are read (getComputedStyle) together with the other passes just before the page is shown, not while
+    the scripts are still changing it (every read in between made the browser restyle the whole page) */
+ function markSoon(){var q=window.__oklaBeforeReveal;if(q&&q.push){if(q.indexOf(mark)<0)q.push(mark);return}mark()}
+ function run(){enhanceAll();markSoon()}
  var t=0;function later(){clearTimeout(t);t=setTimeout(run,200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
  /* a filtered listing put in place without a page load (okla_cat_facets.js): its cards at once, before they are painted */

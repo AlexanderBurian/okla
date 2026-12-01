@@ -51,5 +51,7 @@
  var q=window.__oklaBeforeReveal;if(q&&q.push)q.push(soon);else if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',soon,{once:true});else soon();
  /* content that arrives a little later at the top (the cart's steps, a page's own top) */
  setTimeout(soon,1200);
- var lastW=innerWidth;addEventListener('resize',function(){if(innerWidth!==lastW){lastW=innerWidth;soon()}},{passive:true});
+ /* the width is first read at the first resize (reading it while the page was being put together forced an early layout
+    of the whole page) */
+ var lastW=-1;addEventListener('resize',function(){var w=innerWidth;if(lastW<0){lastW=w;soon();return}if(w!==lastW){lastW=w;soon()}},{passive:true});
 })();
