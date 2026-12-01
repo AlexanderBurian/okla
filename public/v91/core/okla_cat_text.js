@@ -60,11 +60,28 @@
     }}),n;
     while((n=w.nextNode()))if(n.nodeValue.indexOf('PŘÍSLUŠENSTVÍ')>=0)n.nodeValue=n.nodeValue.replace(/PŘÍSLUŠENSTVÍ/g,'Příslušenství');
   }
-  var queued = false;
-  function soon() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; fixCaps(); }); } }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', soon, {once: true}); else soon();
-  window.addEventListener('load', soon);
-  if (window.MutationObserver) new MutationObserver(function (r) { for (var i = 0; i < r.length; i++) if (r[i].addedNodes.length||r[i].type==='characterData') { soon(); return; } }).observe(document.documentElement, {childList: true, characterData:true, subtree: true});
+  /* the whole page once when it is in place, afterwards only what was added (the old way walked every text of the page
+     again after each change - also during scrolling, when sliders and pictures keep changing the page) */
+  var queued = false, pending = [];
+  function flush() {
+    queued = false;
+    var list = pending; pending = [];
+    list.forEach(function (n) {
+      if (!n.isConnected) return;
+      if (n.nodeType === 3) { if (n.nodeValue.indexOf('PŘÍSLUŠENSTVÍ') >= 0) n.nodeValue = n.nodeValue.replace(/PŘÍSLUŠENSTVÍ/g, 'Příslušenství'); }
+      else if (n.nodeType === 1 && (n.textContent || '').indexOf('PŘÍSLUŠENSTVÍ') >= 0) fixCaps(n);
+    });
+  }
+  function soon(node) { pending.push(node || document.body); if (!queued) { queued = true; requestAnimationFrame(flush); } }
+  function all() { soon(document.body); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all, {once: true}); else all();
+  window.addEventListener('load', all);
+  if (window.MutationObserver) new MutationObserver(function (r) {
+    for (var i = 0; i < r.length; i++) {
+      if (r[i].type === 'characterData') soon(r[i].target);
+      else for (var k = 0; k < r[i].addedNodes.length; k++) soon(r[i].addedNodes[k]);
+    }
+  }).observe(document.documentElement, {childList: true, characterData: true, subtree: true});
 
   window.oklaCatText = function (href) {
     var row = T[path(href)];

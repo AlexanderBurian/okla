@@ -147,20 +147,41 @@
   updateTotal(sec,list);
  }
 
- var checked=null;
+ /* While the companions are still on their way (the product index comes from the Okla service and can take a moment),
+    their place is kept by a quiet outline of the same size: the price and "Přidat do košíku" under it no longer jump down
+    when the panel arrives after the page is shown. A product without companions gives its place back; a slow answer
+    (more than 8 s) too, and a later one is then left out. */
+ function skeleton(){
+  var sec=document.createElement('section');
+  sec.className='okla-xsell okla-xsell--tiles okla-xsell--skeleton';
+  sec.setAttribute('aria-hidden','true');
+  sec.innerHTML='<div class="okla-xsell__head"><h2 class="okla-xsell__title">Doporučujeme přidat k nákupu</h2>'+
+   '<p class="okla-xsell__sub">Zaškrtněte, co chcete přidat do košíku spolu s tímto produktem.</p></div>'+
+   '<div class="okla-xsell__list">'+[0,1,2].map(function(){return '<div class="okla-xsell__item okla-xsell__tile okla-xsell__ph"></div>'}).join('')+'</div>';
+  return sec;
+ }
+ function placeOn(host,sec){var anchor=host.querySelector('.social-buttons-wrapper');if(anchor)host.insertBefore(sec,anchor);else host.appendChild(sec)}
+ function dropSkeleton(){var sk=document.querySelector('.okla-xsell--skeleton');if(sk)sk.remove()}
+ var checked=null,gaveUp=false;
  function mount(){
   var base=items();
   if(!base){window.__oklaXsellSelected=null;return true;}
-  if(document.querySelector('.okla-xsell'))return true;
+  if(document.querySelector('.okla-xsell:not(.okla-xsell--skeleton)'))return true;
   var host=document.querySelector('#content .p-detail .p-info-wrapper');
   if(!host)return false;
-  if(!checked){checked=current(base).then(function(list){checked.list=list;mount()});return true}
+  if(!checked){
+   if(!window.oklaAddons)return true;
+   placeOn(host,skeleton());
+   checked=current(base).then(function(list){if(gaveUp)return;checked.list=list;mount()},function(){if(gaveUp)return;checked.list=null;mount()});
+   setTimeout(function(){if(checked.list===undefined){gaveUp=true;checked.list=null;dropSkeleton()}},8000);
+   return true;
+  }
   if(checked.list===undefined)return true;
   var list=checked.list;
-  if(!list){window.__oklaXsellSelected=null;return true;}
+  if(!list){window.__oklaXsellSelected=null;dropSkeleton();return true;}
   var sec=build(list);
-  var anchor=host.querySelector('.social-buttons-wrapper');
-  if(anchor)host.insertBefore(sec,anchor);else host.appendChild(sec);
+  var sk=host.querySelector('.okla-xsell--skeleton');
+  if(sk)sk.replaceWith(sec);else placeOn(host,sec);
   wire(sec,list);
   return true;
  }

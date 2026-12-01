@@ -356,12 +356,13 @@
   /* Switching between the header in the page and the fixed one happens without
      animation: otherwise the fixed white bar would flash over the page-top
      gradient and slide away (scrolling down), which looked like a broken gradient. */
-  if (changed) root.classList.add('okla-m-instant');
+  /* (on the header itself, not on <html>: a class on <html> made the browser restyle the whole page at every switch) */
+  if (changed) h.classList.add('okla-m-instant');
   root.classList.toggle('okla-m-stuck', on);
   root.classList.toggle('okla-m-hidden', on && hidden);
   if (changed) {
    void h.offsetWidth;
-   requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.remove('okla-m-instant'); }); });
+   requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.remove('okla-m-instant'); }); });
   }
  }
  function inCheckout() { return !!(document.body && document.body.classList.contains('ordering-process')); }

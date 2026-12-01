@@ -19,7 +19,7 @@ html body #header #okla-v61-header .okla-m-search-open svg{display:block!importa
 html body .okla-m-header-spacer{display:block!important}
 html body #okla-v69-floating{display:none!important}
 html body #header #okla-v61-header{transition:transform .24s ease,box-shadow .24s ease!important}
-html.okla-m-instant body #header #okla-v61-header{transition:none!important}
+html body #header #okla-v61-header.okla-m-instant{transition:none!important}
 html.okla-m-stuck body #header #okla-v61-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:520!important;background:#fff!important}
 html.okla-m-stuck.okla-m-hidden body #header #okla-v61-header{transform:translateY(-105%)!important;transition:none!important}
 /* Hiding is instant (no white bar sliding away over the page-top gradient); only showing on scroll-up slides in. */
@@ -81,7 +81,7 @@ html body .okla-m-buybar__icon{display:block!important;flex:0 0 20px!important;w
    even on a slow phone) soon after the header comes, with a soft shadow at its top edge, and goes with it. */
 html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
 @media(max-width:767px){
-  html.okla-m-instant body #header #okla-v61-header{transition:none!important}
+  html body #header #okla-v61-header.okla-m-instant{transition:none!important}
 
   /* the support headset in the logo row (where the magnifier was) and its panel */
   html body #header #okla-v61-header .okla-m-support svg{fill:currentColor!important;stroke:none!important}
@@ -180,8 +180,8 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
 @media(max-width:767px){
   /* switching between the page's header and the floating one happens with no motion at all (it flashed: the slower
      transitions above outranked the instant switch, so the header slid in and out while it was being hidden) */
-  html.okla-m-instant body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i) #header #okla-v61-header,
-  html.okla-m-instant body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i) #header #okla-v61-header *{transition:none!important}
+  html body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i) #header #okla-v61-header.okla-m-instant,
+  html body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i) #header #okla-v61-header.okla-m-instant *{transition:none!important}
 }
 @media(max-width:767px){
   /* with the search open everything is one plain white: no shadows, no grey lines; the band's white also reaches up
