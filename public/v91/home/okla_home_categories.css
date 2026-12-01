@@ -9,7 +9,7 @@ html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-item{
 }
 html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-circle{
   position:relative!important;display:grid!important;place-items:center!important;width:100%!important;max-width:150px!important;aspect-ratio:1!important;
-  border-radius:50%!important;background:#f1f3f6!important;overflow:hidden!important;
+  border-radius:50%!important;background:#eef0f3!important;overflow:hidden!important;
 }
 html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-photo{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;transition:transform .35s cubic-bezier(.2,.8,.2,1)!important}
 html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-icon{display:block!important;width:46%!important;height:46%!important;object-fit:contain!important;opacity:.9!important}

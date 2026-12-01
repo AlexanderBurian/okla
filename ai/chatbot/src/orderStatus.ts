@@ -59,6 +59,24 @@ function zipDigits(value: string): string {
   return (value || "").replace(/\D+/g, "");
 }
 
+/* an order number as the shop writes it (letters, digits, dashes) - anything else never reaches the Shoptet API (no
+   "." or ".." that would turn the address into another endpoint) */
+export const ORDER_ID = /^[A-Za-z0-9-]{4,20}$/;
+/* a post code of the countries the shop delivers to: 5 digits (CZ, SK) or 4 (HU), spaces allowed */
+export function validZip(value: string): boolean {
+  return /^\d{4,5}$/.test(zipDigits(value)) && /^[\d\s-]{4,8}$/.test(value.trim());
+}
+
+/* a tracking address shown to the customer: an https address only */
+function safeTracking(value: string): string {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
 /* Reads the first present value among several candidate dot-paths, so small
    differences in the Shoptet order payload do not break the lookup. */
 function pick(source: unknown, paths: string[]): unknown {
@@ -78,12 +96,15 @@ export async function lookupOrder(
   fetchImpl: typeof fetch = fetch
 ): Promise<OrderStatusResult> {
   if (!config.shoptetApiToken) return { ok: false, configured: false };
+  const id = input.identifier.trim();
+  if (!ORDER_ID.test(id) || !validZip(input.zip)) return { ok: false, configured: true };
 
-  const code = encodeURIComponent(input.identifier.trim());
+  const code = encodeURIComponent(id);
   let payload: unknown;
   try {
     const res = await fetchImpl(`${config.shoptetApiBase}/api/orders/${code}`, {
-      headers: { "Shoptet-Access-Token": config.shoptetApiToken, Accept: "application/json" }
+      headers: { "Shoptet-Access-Token": config.shoptetApiToken, Accept: "application/json" },
+      signal: AbortSignal.timeout(8000)
     });
     if (!res.ok) return { ok: false, configured: true };
     payload = await res.json();
@@ -96,7 +117,8 @@ export async function lookupOrder(
   const zip = pick(order, [
     "deliveryAddress.zip", "delivery.zip", "shippingAddress.zip", "deliveryZip", "billingAddress.zip"
   ]);
-  if (!zip || zipDigits(String(zip)) !== zipDigits(input.zip)) {
+  const orderZip = zip ? zipDigits(String(zip)) : "";
+  if (orderZip.length < 4 || orderZip !== zipDigits(input.zip)) {
     // ZIP missing or does not match -> do not reveal whether the order exists.
     return { ok: false, configured: true };
   }
@@ -105,9 +127,9 @@ export async function lookupOrder(
   const mapped = mapStatus(statusName);
   const number = String(pick(order, ["code", "orderCode", "number"]) ?? input.identifier);
   const creation = pick(order, ["creationTime", "creationDate", "created"]);
-  const trackingUrl = String(
+  const trackingUrl = safeTracking(String(
     pick(order, ["shipping.trackingUrl", "shipment.trackingUrl", "trackingUrl", "trackingLink"]) ?? ""
-  );
+  ));
 
   return {
     ok: true,

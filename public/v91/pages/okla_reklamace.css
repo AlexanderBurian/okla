@@ -29,7 +29,7 @@ html body .okla-rk__lead a{color:#0859d8;font-weight:600;text-decoration:underli
 /* The reference chip under the lead */
 html body .okla-rk__ref{
   display:inline-flex;align-items:center;gap:8px;margin:0 auto 24px;padding:7px 14px;
-  border:1px dashed #bfe3fa;border-radius:999px;background:#f2f9ff;color:#0646aa;
+  border:1px dashed #bbe0f9;border-radius:999px;background:#f3f9fe;color:#0646ab;
   font-size:13px;font-weight:600;
 }
 html body .okla-rk__ref b{font-weight:800;letter-spacing:.02em}
@@ -93,7 +93,7 @@ html body .okla-rk__choice input[type=radio]{
 }
 html body .okla-rk__choice label{
   position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;min-height:78px;padding:13px 14px 13px 44px;cursor:pointer;
-  border:1.5px solid #dbe2ec;border-radius:13px;background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
+  border:1.5px solid #dfe3e8;border-radius:13px;background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
 }
 html body .okla-rk__choice label:before{
  content:"";position:absolute;left:15px;top:50%;width:17px;height:17px;border-radius:50%;
@@ -168,7 +168,7 @@ html body .okla-rk__done-links a{
 html body .okla-rk__done-links .is-primary{border:1px solid #0859d8}
 html body .okla-rk__done-links .is-primary:hover{background:#0859d8;border-color:#0859d8}
 html body .okla-rk__done-links .is-ghost{border:1px solid #d7deea}
-html body .okla-rk__done-links .is-ghost:hover{background:#f4f7fb}
+html body .okla-rk__done-links .is-ghost:hover{background:#f5f6f8}
 
 /* Mobile */
 @media(max-width:760px){
@@ -200,7 +200,7 @@ html body .okla-rk .okla-rk__step{
 html body .okla-rk .okla-rk__step:last-of-type{margin-bottom:20px}
 /* keep the legend inside the card (not on the fieldset edge) */
 html body .okla-rk .okla-rk__legend{
-  float:left;width:100%;margin:0 0 24px;padding:0 0 16px;border-bottom:1px solid #eef2f7;
+  float:left;width:100%;margin:0 0 24px;padding:0 0 16px;border-bottom:1px solid #eef0f3;
   font-size:18px;gap:12px;
 }
 html body .okla-rk .okla-rk__legend + *{clear:both}
@@ -233,7 +233,7 @@ html body .okla-rk .okla-rk__choice input:checked+label::after{transform:scale(1
 /* consent: one round checkbox only, aligned with the first text line */
 html body .okla-rk .okla-rk__consent{
   align-items:flex-start;gap:12px;margin:26px 0 0;padding:18px 20px;
-  background:#f7f9fc;border:1px solid #e6ebf2;border-radius:14px;
+  background:#f5f6f8;border:1px solid #e6ebf2;border-radius:14px;
 }
 html body .okla-rk .okla-rk__consent label::before,
 html body .okla-rk .okla-rk__consent label::after{content:none!important;display:none!important}

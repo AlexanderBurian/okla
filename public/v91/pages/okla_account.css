@@ -29,7 +29,7 @@ html body:is(.in-login,.in-registrace,.in-zapomenute-heslo,[class*="in-klient"])
 
 /* Registration and forgotten password links: centred under the button. */
 html body:is(.in-login,.in-registrace,.in-zapomenute-heslo,[class*="in-klient"]) #content .alternative-links{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px 24px!important;margin:20px 0 0!important;text-align:center!important}
-html body:is(.in-login,.in-registrace,.in-zapomenute-heslo,[class*="in-klient"]) #content .alternative-links a{display:inline-block!important;font-size:14px!important;font-weight:600!important;color:#0859d9!important;text-decoration:none!important}
+html body:is(.in-login,.in-registrace,.in-zapomenute-heslo,[class*="in-klient"]) #content .alternative-links a{display:inline-block!important;font-size:14px!important;font-weight:600!important;color:#0859d8!important;text-decoration:none!important}
 html body:is(.in-login,.in-registrace,.in-zapomenute-heslo,[class*="in-klient"]) #content .alternative-links a:hover{text-decoration:underline!important}
 
 /* Registration: a compact single column; hidden company fields stay hidden until asked for. */
@@ -90,7 +90,7 @@ html.okla-acc-center #content a{color:#0859d8}
 /* Native Shoptet account tables → calm, rounded, light rules. */
 html.okla-acc-center #content table{width:100%!important;border-collapse:collapse!important}
 html.okla-acc-center #content table th{font:700 11.5px/1.3 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#8995a5!important;text-align:left!important;padding:10px 12px!important;border-bottom:1px solid #e6ebf2!important}
-html.okla-acc-center #content table td{padding:12px!important;border-bottom:1px solid #eef2f6!important;color:#2d3b4f!important;font-size:14px!important}
+html.okla-acc-center #content table td{padding:12px!important;border-bottom:1px solid #eef0f3!important;color:#2d3b4f!important;font-size:14px!important}
 
 /* ---- Rebuilt account navigation ---- */
 html.okla-acc .okla-acc-nav{
@@ -105,9 +105,9 @@ html.okla-acc .okla-acc-nav__link{
   display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;
   color:#2d3b4f;font:600 14px/1.25 "Open Sans",Arial,sans-serif;text-decoration:none;transition:background-color .15s ease,color .15s ease;
 }
-html.okla-acc .okla-acc-nav__link:hover{background:#f6f7f9}
-html.okla-acc .okla-acc-nav__link.is-active{background:#eaf6ff;color:#0646aa;font-weight:700}
-html.okla-acc .okla-acc-nav__link.is-logout{margin-top:6px;padding-top:12px;border-top:1px solid #eef2f6;border-radius:0;color:#c0344a}
+html.okla-acc .okla-acc-nav__link:hover{background:#f5f6f8}
+html.okla-acc .okla-acc-nav__link.is-active{background:#eaf3fc;color:#0646ab;font-weight:700}
+html.okla-acc .okla-acc-nav__link.is-logout{margin-top:6px;padding-top:12px;border-top:1px solid #eef0f3;border-radius:0;color:#c0344a}
 html.okla-acc .okla-acc-nav__link.is-logout:hover{background:#fdecee}
 
 @media(max-width:767px){

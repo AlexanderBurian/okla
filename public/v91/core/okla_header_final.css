@@ -70,7 +70,7 @@
   -webkit-mask:none!important;
   mask:none!important;
   fill:none!important;
-  stroke:#151b23!important;
+  stroke:#111827!important;
   stroke-width:1.7!important;
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
@@ -79,7 +79,7 @@
  }
  html.okla-header-reference body #header .header-top>.search form.search-form button[type="submit"]>svg.okla-search-vector :is(circle,path){
   fill:none!important;
-  stroke:#151b23!important;
+  stroke:#111827!important;
   stroke-width:1.7!important;
   stroke-linecap:round!important;
   stroke-linejoin:round!important;
@@ -241,7 +241,7 @@
    padding:0 4px!important;
    border:2px solid #fff!important;
    border-radius:999px!important;
-   background:#0859d9!important;
+   background:#0859d8!important;
    color:#fff!important;
    -webkit-text-fill-color:#fff!important;
    font:700 11px/16px "Open Sans",Arial,sans-serif!important;

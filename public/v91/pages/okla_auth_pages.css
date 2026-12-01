@@ -26,7 +26,7 @@ body.in-registrace fieldset.co-registration{display:none!important}
 body.in-registrace .okla-auth-hide{display:none!important}
 
 /* A calm page-top gradient behind the card. */
-:where(html:not(.okla-os-login-combo)) body.in-login,body.in-registrace{background:#c2e8ff linear-gradient(180deg,#eaf6ff 0%,#dff0ff 42%,#cfe9ff 100%) no-repeat!important;min-height:100vh!important}
+:where(html:not(.okla-os-login-combo)) body.in-login,body.in-registrace{background:#c2e3fa linear-gradient(180deg,#eaf3fc 0%,#e3f1fd 42%,#cfe7fb 100%) no-repeat!important;min-height:100vh!important}
 /* Strip the account "shell" box (#content-wrapper.okla-acc-shell: white card +
    shadow + rounded border + ::before/::after) so only the login card floats on
    the gradient. ID-boosted to beat html.okla-acc-polished …#content-wrapper. */
@@ -41,7 +41,7 @@ body.in-registrace #content-wrapper::before,body.in-registrace #content-wrapper:
 /* Mobile: Alza-style full-width — the card goes edge-to-edge (no box) under a
    light logo band, instead of a floating card. */
 @media(max-width:767px){
-  .okla-auth-top{width:100%!important;background:linear-gradient(180deg,#eaf6ff 0%,#dff0ff 100%)!important;margin:0!important}
+  .okla-auth-top{width:100%!important;background:linear-gradient(180deg,#eaf3fc 0%,#e3f1fd 100%)!important;margin:0!important}
   :where(html:not(.okla-os-login-combo)) body.in-login main#content,body.in-registrace main#content{padding:0!important}
   :where(html:not(.okla-os-login-combo)) body.in-login .content-inner,body.in-registrace .content-inner{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;padding:24px 18px 30px!important}
 }

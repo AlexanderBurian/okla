@@ -9,7 +9,7 @@ body.in-kosik table.cart-table tr.removeable td:first-child{border-radius:14px 0
 body.in-kosik table.cart-table tr.removeable td:last-child{border-radius:0 14px 14px 0;padding-right:16px}
 body.in-kosik .cart-p-image img{width:88px;height:88px;}
 body.in-kosik .p-name a.main-link{font-size:16px;font-weight:600;line-height:1.35;color:#0b2540;text-transform:none;text-decoration:none}
-body.in-kosik .p-name a.main-link:hover{color:#0859d9;text-decoration:underline}
+body.in-kosik .p-name a.main-link:hover{color:#0859d8;text-decoration:underline}
 body.in-kosik .availability-label{font-size:14px;font-weight:600}
 body.in-kosik .p-quantity .p-label,body.in-kosik .p-availability .p-label{display:none}
 body.in-kosik .quantity-form{margin:0;}

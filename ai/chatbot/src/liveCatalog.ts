@@ -1,4 +1,9 @@
 import { gunzipSync } from "node:zlib";
+
+/* a character from its number, or nothing for a number that is not one (a broken "&#99999999;" in a page) */
+function codePoint(n: number): string {
+  return Number.isInteger(n) && n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : "";
+}
 import type { KnowledgeItem } from "./types.js";
 
 /* Live knowledge straight from the shop: the sitemap lists every product and information page; each product page
@@ -42,8 +47,8 @@ export function decodeEntities(value: string): string {
     .replace(/&mdash;/gi, "—")
     .replace(/&plus;/gi, "+")
     .replace(/&minus;/gi, "−")
-    .replace(/&#(\d+);/g, (_m, code) => String.fromCodePoint(Number(code)))
-    .replace(/&#x([0-9a-f]+);/gi, (_m, code) => String.fromCodePoint(parseInt(code, 16)));
+    .replace(/&#(\d+);/g, (_m, code) => codePoint(Number(code)))
+    .replace(/&#x([0-9a-f]+);/gi, (_m, code) => codePoint(parseInt(code, 16)));
 }
 
 export function htmlToText(html: string): string {
@@ -257,25 +262,30 @@ export function parseArticlePage(html: string, url: string): KnowledgeItem | und
   };
 }
 
+/* the time limit covers the whole answer, body included (a slow body cannot hold the crawl); an answer that says it
+   is larger than 20 MB is not read */
 async function get(url: string, timeoutMs = 15000): Promise<Response> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { signal: controller.signal, headers: { "user-agent": "Okla-poradce/1.0 (+katalog pro chat)", accept: "text/html,application/xml,*/*" } });
-  } finally {
-    clearTimeout(timer);
-  }
+  const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs), headers: { "user-agent": "Okla-poradce/1.0 (+katalog pro chat)", accept: "text/html,application/xml,*/*" } });
+  if (Number(res.headers.get("content-length") || 0) > 20e6) throw new Error("response too large");
+  return res;
+}
+
+/* only the shop's own addresses are read (not "https://www.okla.cz.example/...", which merely starts the same) */
+function sameOrigin(url: string, origin: string): boolean {
+  try { return new URL(url).origin === origin; } catch { return false; }
 }
 
 async function sitemapUrls(base: string): Promise<string[]> {
+  const origin = new URL(base).origin;
   const index = await (await get(new URL("/sitemap.xml", base).toString())).text();
   const maps = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => (m[1] ?? "").trim()).filter(Boolean);
   const out: string[] = [];
   for (const map of maps) {
     if (!/sitemap/i.test(map) || !/\.xml(\.gz)?$/i.test(map)) { out.push(map); continue; }
+    if (!sameOrigin(map, origin)) continue;
     const res = await get(map);
     const buf = Buffer.from(await res.arrayBuffer());
-    const xml = /\.gz$/i.test(map) || (buf[0] === 0x1f && buf[1] === 0x8b) ? gunzipSync(buf).toString("utf8") : buf.toString("utf8");
+    const xml = /\.gz$/i.test(map) || (buf[0] === 0x1f && buf[1] === 0x8b) ? gunzipSync(buf, { maxOutputLength: 50e6 }).toString("utf8") : buf.toString("utf8");
     out.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decodeEntities((m[1] ?? "").trim())).filter(Boolean));
   }
   return [...new Set(out)];
@@ -299,7 +309,7 @@ function pageMatchesTitle(slug: string, text: string): boolean {
 
 export async function crawlShop(base: string, maxPages = 400, concurrency = 4): Promise<CrawlResult> {
   const origin = new URL(base).origin;
-  const urls = (await sitemapUrls(base)).filter((u) => u.startsWith(origin)).slice(0, maxPages);
+  const urls = (await sitemapUrls(base)).filter((u) => sameOrigin(u, origin)).slice(0, maxPages);
   const products: KnowledgeItem[] = [];
   const pages: KnowledgeItem[] = [];
   const shipping = new Map<string, ShippingOption & { maxPrice?: number }>();

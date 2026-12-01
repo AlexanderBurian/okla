@@ -15,7 +15,7 @@
     align-items:start!important;column-gap:0!important;row-gap:0!important;
     /* the card's inner padding: the right panel reaches its right edge */
     margin-right:-20px!important;
-    background:linear-gradient(to right,transparent calc(100% - 340px),#e1e6ed calc(100% - 340px),#e1e6ed calc(100% - 339px),#f6f8fb calc(100% - 339px))!important;
+    background:linear-gradient(to right,transparent calc(100% - 340px),#e6ebf2 calc(100% - 340px),#e6ebf2 calc(100% - 339px),#f5f6f8 calc(100% - 339px))!important;
   }
 
   /* --- step 1: items left, summary + buttons right --- */
@@ -113,4 +113,4 @@ html body.in-krok-2:not(#okc-a#okc-b) #content#content .okla-step-nav.is-stuck{b
 /* step 3 at rest: the bar's own top line would double the summary column's bottom line - only one line shows; while the
    bar rides along it is set off by its shadow (and a line) */
 html body.in-krok-2:not(#okc-a#okc-b) #content#content .okla-step-nav:not(.is-stuck){border-top-color:transparent!important}
-html body.in-krok-2:not(#okc-a#okc-b) #content#content .okla-step-nav.is-stuck{border-top-color:#e3e7ed!important}
+html body.in-krok-2:not(#okc-a#okc-b) #content#content .okla-step-nav.is-stuck{border-top-color:#e6ebf2!important}

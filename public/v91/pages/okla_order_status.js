@@ -29,7 +29,7 @@
      known carrier — otherwise the "Sledovat zásilku" button would be an open
      redirect (an okla.cz-looking page whose CTA sends the visitor anywhere).
      Add carriers here if you start shipping with others. */
-  trackingHosts:['packeta.com','zasilkovna.cz','zasilkovna.sk','ppl.cz','dpd.cz','dpdgroup.com','ceskaposta.cz','cpost.cz','postaonline.cz','balikovna.cz','gls-group.com','gls-group.eu','geis.cz','geis-group.cz']
+  trackingHosts:['packeta.com','zasilkovna.cz','zasilkovna.sk','ppl.cz','dpd.cz','dpdgroup.com','dpd.de','ceskaposta.cz','cpost.cz','postaonline.cz','balikovna.cz','gls-group.com','gls-group.eu','geis.cz','geis-group.cz']
  };
 
  /* Turn the ?t= value into a safe tracking URL: a full URL is kept only if its
@@ -107,7 +107,7 @@
   var numEl=scope.querySelector('[class*="order-number"],[class*="order-code"],[class*="orderNumber"]');
   var number=numEl?(numEl.textContent.match(/\d{4,}/)||[''])[0]:'';
   if(!a&&!statusText)return null;
-  return {number:number,statusLabel:statusText,trackingUrl:a?a.href:'',dateLabel:''};
+  return {number:number,statusLabel:statusText,trackingUrl:a?safeTrackingUrl(a.href):'',dateLabel:''};
  }
 
  function demoOrder(){
@@ -233,7 +233,7 @@
     .then(function(res){
      loading(false);
      if(res&&res.ok){
-      var node=build({number:res.number,dateLabel:res.dateLabel||'',statusLabel:res.statusLabel,currentStep:typeof res.step==='number'?res.step:0,cancelled:!!res.cancelled,trackingUrl:res.trackingUrl||'',carrier:res.carrier||'Zásilkovna'});
+      var node=build({number:res.number,dateLabel:res.dateLabel||'',statusLabel:res.statusLabel,currentStep:typeof res.step==='number'?res.step:0,cancelled:!!res.cancelled,trackingUrl:res.trackingUrl?safeTrackingUrl(res.trackingUrl):'',carrier:res.carrier||'Zásilkovna'});
       if(sec.parentNode)sec.parentNode.replaceChild(node,sec);
       return;
      }

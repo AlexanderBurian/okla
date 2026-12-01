@@ -88,7 +88,9 @@ export function resolveLinks(text: string, table: LinkTable): string {
   return mergeRepeatedName(text)
     /* "**Name** ([p37](…))": a link whose text is only the key adds nothing */
     .replace(/\s?\(\[#?p\d+\]\([^)\s]*\)\)|\[#?p\d+\]\([^)\s]*\)/gi, "")
-    .replace(/\[([^\]\n]{1,200})\]\(([^)\s]{1,300})\)/g, (_m, label: string, target: string) => {
+    /* every "[text](target)" the widget could show as a link is checked here (spaces, long targets too): only the
+       shop's own pages and its e-mail stay links */
+    .replace(/\[([^\]\n]+)\]\(([^)\n]*)\)/g, (_m, label: string, target: string) => {
       const url = resolveTarget(target, table);
       return url ? `[${label}](${url})` : label;
     })

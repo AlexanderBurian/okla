@@ -9,7 +9,7 @@ html.okla-ro-open,html.okla-ro-open body{overflow:hidden!important}
 .okla-ro.is-in .okla-ro__card{opacity:1;transform:none}
 .okla-ro__gift{position:absolute;left:50%;top:-104px;width:232px;height:auto;transform:translateX(-50%);pointer-events:none;user-select:none;-webkit-user-drag:none}
 .okla-ro__close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:38px;height:38px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#0b2540;cursor:pointer;box-shadow:none}
-.okla-ro__close:hover,.okla-ro__close:focus-visible{background:#f0f2f5}
+.okla-ro__close:hover,.okla-ro__close:focus-visible{background:#eef0f3}
 .okla-ro__close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .okla-ro__title{margin:0 0 10px;font-size:26px;line-height:1.2;font-weight:800;color:#0b2540;letter-spacing:-.01em;text-transform:none}
 .okla-ro__title em{font-style:normal;color:#0859d8}

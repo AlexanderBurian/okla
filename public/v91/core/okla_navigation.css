@@ -70,12 +70,12 @@ html body .breadcrumbs .navigation-bullet.ok91-generated-bullet{
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
  align-items:center!important;justify-content:center!important;flex:0 0 9px!important;
  width:9px!important;min-width:9px!important;max-width:9px!important;height:18px!important;
- margin:0 5px!important;padding:0!important;color:#8D96A2!important;font-size:0!important;
+ margin:0 5px!important;padding:0!important;color:#8995a5!important;font-size:0!important;
  line-height:1!important;background:transparent!important;border:0!important;box-shadow:none!important;
 }
 html body .breadcrumbs .navigation-bullet .ok91-chevron{
  display:inline-block!important;visibility:visible!important;opacity:1!important;
- color:#8D96A2!important;font:500 12px/1 "Open Sans",Arial,sans-serif!important;
+ color:#8995a5!important;font:500 12px/1 "Open Sans",Arial,sans-serif!important;
 }
 
 /* Breadcrumb fail-safe: Shoptet can repaint this row after the JS pass.  Keep
@@ -88,7 +88,7 @@ html body .breadcrumbs #navigation-first a.navigation-home-icon::before{
 html body .breadcrumbs #navigation-first a.navigation-home-icon .ok91-home-icon{display:none!important}
 html body .breadcrumbs .navigation-bullet::before{
  content:">"!important;display:block!important;visibility:visible!important;opacity:1!important;
- color:#8D96A2!important;font:500 12px/1 "Open Sans",Arial,sans-serif!important;
+ color:#8995a5!important;font:500 12px/1 "Open Sans",Arial,sans-serif!important;
  background:none!important;border:0!important;box-shadow:none!important;
 }
 html body .breadcrumbs .navigation-bullet.ok91-normalized-bullet::before{content:none!important;display:none!important}
@@ -126,6 +126,6 @@ html body .breadcrumbs #navigation-first a.navigation-home-icon:has(svg.ok91-hom
    left of the first ">" - never the script's SVG (the shop sometimes repaints the row and drops it) and never the
    outline fallback that was absolutely placed (it flew off, or sat tilted above the row) */
 html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d){position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;vertical-align:middle!important}
-html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d)::before{content:""!important;display:block!important;position:static!important;inset:auto!important;transform:none!important;width:16px!important;height:16px!important;margin:0!important;background:#4a5566!important;background-image:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10.9 2.75a1.75 1.75 0 0 1 2.2 0l6.95 5.6c.45.36.7.9.7 1.47V20a1.8 1.8 0 0 1-1.8 1.8H5.05a1.8 1.8 0 0 1-1.8-1.8V9.82c0-.57.25-1.11.7-1.47ZM10.2 21.8v-5.1a1.8 1.8 0 0 1 3.6 0v5.1Z'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10.9 2.75a1.75 1.75 0 0 1 2.2 0l6.95 5.6c.45.36.7.9.7 1.47V20a1.8 1.8 0 0 1-1.8 1.8H5.05a1.8 1.8 0 0 1-1.8-1.8V9.82c0-.57.25-1.11.7-1.47ZM10.2 21.8v-5.1a1.8 1.8 0 0 1 3.6 0v5.1Z'/%3E%3C/svg%3E") center/contain no-repeat!important;filter:none!important}
+html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d)::before{content:""!important;display:block!important;position:static!important;inset:auto!important;transform:none!important;width:16px!important;height:16px!important;margin:0!important;background:#46556a!important;background-image:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10.9 2.75a1.75 1.75 0 0 1 2.2 0l6.95 5.6c.45.36.7.9.7 1.47V20a1.8 1.8 0 0 1-1.8 1.8H5.05a1.8 1.8 0 0 1-1.8-1.8V9.82c0-.57.25-1.11.7-1.47ZM10.2 21.8v-5.1a1.8 1.8 0 0 1 3.6 0v5.1Z'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10.9 2.75a1.75 1.75 0 0 1 2.2 0l6.95 5.6c.45.36.7.9.7 1.47V20a1.8 1.8 0 0 1-1.8 1.8H5.05a1.8 1.8 0 0 1-1.8-1.8V9.82c0-.57.25-1.11.7-1.47ZM10.2 21.8v-5.1a1.8 1.8 0 0 1 3.6 0v5.1Z'/%3E%3C/svg%3E") center/contain no-repeat!important;filter:none!important}
 html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d):hover::before{background:#0859d8!important}
 html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d) :is(svg,img,i){display:none!important}

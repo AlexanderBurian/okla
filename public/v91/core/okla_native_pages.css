@@ -33,7 +33,7 @@ html body .cart-empty .empty-cart-boxes > .col-md-6{
   float:none!important;padding:0!important;margin:0!important;min-width:0!important;box-sizing:border-box!important;
 }
 html body .cart-empty .empty-cart-boxes h3{
-  font-size:16px!important;font-weight:700!important;color:#09336c!important;margin:0 0 16px!important;
+  font-size:16px!important;font-weight:700!important;color:#0d356b!important;margin:0 0 16px!important;
 }
 html body .cart-empty .empty-cart-boxes ul{list-style:none!important;margin:0!important;padding:0!important}
 
@@ -44,7 +44,7 @@ html body .cart-empty .empty-cart-boxes ul li a{
 html body .cart-empty .empty-cart-boxes ul li a:before{
   content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#0859d8;
 }
-html body .cart-empty .empty-cart-boxes ul li a:hover{color:#0646aa!important}
+html body .cart-empty .empty-cart-boxes ul li a:hover{color:#0646ab!important}
 html body .cart-empty .empty-cart-boxes .search-form{display:flex!important;gap:8px!important;flex-wrap:nowrap!important;max-width:460px!important}
 html body .cart-empty .empty-cart-boxes .search-form input:not([type="submit"]){
   flex:1 1 auto!important;min-width:0!important;padding:0 14px!important;
@@ -161,7 +161,7 @@ html body.type-category #products:not(.okla-cards) .product a.name,
 html body.type-search #products:not(.okla-cards) .product a.name{
   display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
   width:100%!important;min-height:40px!important;height:40px!important;max-height:40px!important;margin:0 0 6px!important;text-align:left!important;
-  font-size:14px!important;font-weight:600!important;line-height:20px!important;color:#0642a2!important;text-decoration:none!important;
+  font-size:14px!important;font-weight:600!important;line-height:20px!important;color:#0642a1!important;text-decoration:none!important;
 }
 html body.type-category #products:not(.okla-cards) .product .availability,
 html body.type-search #products:not(.okla-cards) .product .availability{display:block!important;width:100%!important;margin:0 0 2px!important;text-align:left!important;font-size:11px!important;line-height:1.4!important}
@@ -219,13 +219,13 @@ html body #content-wrapper aside.sidebar.sidebar-left #categories .topic > a.okl
   top:0!important;width:3px!important;border-radius:0!important;background:transparent!important;pointer-events:none!important;z-index:1!important;
 }
 @media(hover:hover) and (pointer:fine){
-  html body #content-wrapper aside.sidebar.sidebar-left #categories .topic > a.okla-category-with-icon:hover{background:#eef4fb!important;color:#0642A1!important;box-shadow:calc(-1 * var(--okla-hover-overhang,20px)) 0 0 0 #eef4fb!important}
+  html body #content-wrapper aside.sidebar.sidebar-left #categories .topic > a.okla-category-with-icon:hover{background:#eaf3fc!important;color:#0642A1!important;box-shadow:calc(-1 * var(--okla-hover-overhang,20px)) 0 0 0 #eaf3fc!important}
   html body #content-wrapper aside.sidebar.sidebar-left #categories .topic > a.okla-category-with-icon:hover::before{background:#0642A1!important}
   html body #content-wrapper aside.sidebar.sidebar-left #categories .topic > a.okla-category-with-icon:hover .okla-cat-svg{color:#0642A1!important}
 }
 html body #content-wrapper aside.sidebar.sidebar-left #categories .topic.active > a.okla-category-with-icon,
 html body #content-wrapper aside.sidebar.sidebar-left #categories .topic.active > a.okla-category-with-icon:hover{
-  background:#eef4fb!important;color:#0642A1!important;font-weight:700!important;box-shadow:calc(-1 * var(--okla-hover-overhang,20px)) 0 0 0 #eef4fb!important;
+  background:#eaf3fc!important;color:#0642A1!important;font-weight:700!important;box-shadow:calc(-1 * var(--okla-hover-overhang,20px)) 0 0 0 #eaf3fc!important;
 }
 html body #content-wrapper aside.sidebar.sidebar-left #categories .topic.active > a.okla-category-with-icon::before{background:#0642A1!important}
 html body #content-wrapper aside.sidebar.sidebar-left #categories .topic.active > a.okla-category-with-icon .okla-cat-label,
@@ -258,7 +258,7 @@ html body.in-vyhledavani #content > h2 strong,html body.type-search #content > h
 html body.in-vyhledavani .search-products-heading,html body.type-search .search-products-heading,
 html body.in-vyhledavani .search-results-group h4,html body.type-search .search-results-group h4{
   font-size:13px!important;font-weight:800!important;text-transform:none!important;letter-spacing:0!important;
-  color:#09336c!important;margin:26px 0 14px!important;
+  color:#0d356b!important;margin:26px 0 14px!important;
 }
 /* Articles: styled result rows (card + document glyph + chevron) instead of a bare list. */
 html body.in-vyhledavani .search-results-group-list ul,html body.type-search .search-results-group-list ul{
@@ -268,19 +268,19 @@ html body.in-vyhledavani .search-results-group-list li,html body.type-search .se
 html body.in-vyhledavani .search-results-group-list li a,html body.type-search .search-results-group-list li a{
   display:flex!important;align-items:center!important;gap:12px!important;padding:13px 16px!important;
   border:1px solid #e6ebf2!important;border-radius:12px!important;background:#fff!important;
-  color:#06419d!important;font-weight:600!important;font-size:14px!important;text-decoration:none!important;
+  color:#0642a1!important;font-weight:600!important;font-size:14px!important;text-decoration:none!important;
   box-shadow:0 1px 3px rgba(6,29,58,.05)!important;transition:border-color .15s ease,box-shadow .15s ease,color .15s ease!important;
 }
 /* A proper article pictogram: a soft blue rounded badge with a document glyph. */
 html body.in-vyhledavani .search-results-group-list li a:before,html body.type-search .search-results-group-list li a:before{
   content:""!important;flex:0 0 40px!important;width:40px!important;height:40px!important;border-radius:10px!important;
-  background:#eaf4fd no-repeat center/22px 22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230751c5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z'/%3E%3Cpath d='M14 3v4h4'/%3E%3Cpath d='M9 12h6M9 15.5h6M9 19h4'/%3E%3C/svg%3E")!important;
+  background:#eaf3fc no-repeat center/22px 22px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230751c5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z'/%3E%3Cpath d='M14 3v4h4'/%3E%3Cpath d='M9 12h6M9 15.5h6M9 19h4'/%3E%3C/svg%3E")!important;
 }
 html body.in-vyhledavani .search-results-group-list li a:after,html body.type-search .search-results-group-list li a:after{
-  content:"\203A"!important;margin-left:auto!important;color:#9aa7b8!important;font-size:20px!important;line-height:1!important;
+  content:"\203A"!important;margin-left:auto!important;color:#9aa6b5!important;font-size:20px!important;line-height:1!important;
 }
 html body.in-vyhledavani .search-results-group-list li a:hover,html body.type-search .search-results-group-list li a:hover{
-  border-color:#0859d8!important;box-shadow:0 3px 10px rgba(6,29,58,.1)!important;color:#0646aa!important;
+  border-color:#0859d8!important;box-shadow:0 3px 10px rgba(6,29,58,.1)!important;color:#0646ab!important;
 }
 html body.in-vyhledavani .search-results-group-list li a:hover:after,html body.type-search .search-results-group-list li a:hover:after{color:#0859d8!important}
 /* "Zobrazit vše (N)" link: keep it clear of the list above (it was cramped). */
@@ -321,7 +321,7 @@ html body .siteCookies.js-siteCookies .siteCookies__content:before{
   font-size:20px!important;font-weight:800!important;color:#0b2540!important;margin:0 0 12px!important;line-height:1.25!important;
 }
 html body .siteCookies.js-siteCookies .siteCookies__text{
-  color:#45546a!important;font-size:13px!important;line-height:1.6!important;margin:0!important;
+  color:#46556a!important;font-size:13px!important;line-height:1.6!important;margin:0!important;
   column-count:2!important;column-gap:44px!important;
 }
 html body .siteCookies.js-siteCookies .siteCookies__text p{
@@ -405,7 +405,7 @@ html body #filters .filter-section-boolean fieldset>div{
    solid black. Stroke it like everywhere else so no icon renders as a black block. */
 #okla-v61-drawer .okm61-category-icon svg{
   fill:none!important;stroke:currentColor!important;stroke-width:1.85!important;
-  stroke-linecap:round!important;stroke-linejoin:round!important;color:#06409c!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;color:#0642a1!important;
 }
 /* Bigger, legible pictogram slot in the desktop sidebar category list. */
 
@@ -437,7 +437,7 @@ html body #filters .filter-section-boolean fieldset>div{
    no edge. The scrolled white-header states are left untouched. */
 @media(max-width:767px){
   html body:not(.type-index):not(.okla-v65-white-header):not(.okla-v66-show-header) #header #okla-v61-header{
-    background:linear-gradient(180deg,#e9f4fd 0%,#f2f8fe 60%,#fbfdff 88%,#fff 100%)!important;
+    background:linear-gradient(180deg,#eaf3fc 0%,#f3f9fe 60%,#fbfdff 88%,#fff 100%)!important;
     box-shadow:none!important;
   }
 }
@@ -458,7 +458,7 @@ html body #filters .filter-section-boolean fieldset>div{
   }
 }
 
-/* Desktop page background: left to the original legacy #c2e8ff blue gradient
+/* Desktop page background: left to the original legacy #c2e3fa blue gradient
    (blue on both sides of the content). No override here on purpose. */
 
 /* ---------- Sidebar + TOP 10 products ----------
@@ -476,7 +476,7 @@ html body #content-wrapper aside.sidebar.sidebar-left .sidebar-inner > .box:not(
   box-shadow:none!important;margin-right:11px!important;
 }
 .top-products-wrapper ol.top-products li:nth-child(1)::before{background:#e9b63f!important;color:#5a3d00!important}
-.top-products-wrapper ol.top-products li:nth-child(2)::before{background:#cbd1d9!important;color:#3a434f!important}
+.top-products-wrapper ol.top-products li:nth-child(2)::before{background:#cdd2da!important;color:#3a434f!important}
 .top-products-wrapper ol.top-products li:nth-child(3)::before{background:#c28f5b!important;color:#fff!important}
 
 /* Desktop: product cards 8% larger */
@@ -631,7 +631,7 @@ html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__data{
   margin:0 0 24px!important;padding:0!important;border:0!important;background:transparent!important;
 }
 html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item{
-  display:block!important;margin:0!important;padding:18px 18px 16px!important;border:0!important;border-radius:16px!important;background:#f3f5f8!important;
+  display:block!important;margin:0!important;padding:18px 18px 16px!important;border:0!important;border-radius:16px!important;background:#eef0f3!important;
 }
 html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__col1,
 html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__col2{width:auto!important;float:none!important;margin:0!important;padding:0!important}
@@ -729,7 +729,7 @@ html body #content .listingControls:not(#okla-lc-a#okla-lc-b) :is(.pagination__c
   min-width:38px!important;width:auto!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0 8px!important;
   border-radius:10px!important;line-height:1!important;box-sizing:border-box!important;text-decoration:none!important;
 }
-html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__currentPage{border:1px solid #074ebf!important;background:#074ebf!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700!important}
+html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__currentPage{border:1px solid #074dbb!important;background:#074dbb!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-weight:700!important}
 html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__link:not(.btn){border:1px solid transparent!important}
 @media(max-width:767px){
   /* phones: "Načíst další" across the width, then the pages and "Nahoru" in one row */
@@ -760,6 +760,6 @@ html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__link:
   html body .siteCookies.js-siteCookies:not(#okck-a#okck-b) .siteCookies__links{order:3!important;margin:12px 0 0!important;padding:0!important;text-align:center!important}
   html body .siteCookies.js-siteCookies:not(#okck-a#okck-b) .siteCookies__links .siteCookies__link{
     display:inline-block!important;width:auto!important;height:auto!important;min-height:0!important;padding:4px 8px!important;
-    color:#45546a!important;-webkit-text-fill-color:#45546a!important;font-size:13.5px!important;font-weight:600!important;text-decoration:underline!important;text-underline-offset:3px!important;background:none!important;border:0!important;
+    color:#46556a!important;-webkit-text-fill-color:#46556a!important;font-size:13.5px!important;font-weight:600!important;text-decoration:underline!important;text-underline-offset:3px!important;background:none!important;border:0!important;
   }
 }

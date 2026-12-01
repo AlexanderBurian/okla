@@ -10,7 +10,7 @@
   html body #header:not(#okis-a#okis-b){background:#fff!important;box-shadow:none!important}
   html body #header:not(#okis-a#okis-b)>.container.navigation-wrapper{background:transparent!important;box-shadow:none!important}
   /* on the white header the search field keeps its light grey */
-  html:not(.okla-desktop-sticky) body #header:not(#okis-a#okis-b) .header-top>.search :is(input.query-input,form.search-form,fieldset){background-color:#f3f5f8!important}
+  html:not(.okla-desktop-sticky) body #header:not(#okis-a#okis-b) .header-top>.search :is(input.query-input,form.search-form,fieldset){background-color:#eef0f3!important}
   /* the breadcrumbs (home icon > category > product) on the grey page, between the category bar and the first island */
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b){display:block!important;width:1337px!important;max-width:1337px!important;background:transparent!important;box-shadow:none!important;margin:0 auto!important;border-radius:0!important;padding:18px 0 16px!important;box-sizing:border-box!important;min-height:0!important}
   /* the content: an island (rounded white card) on every page but the homepage; 21px below the category bar - the
@@ -95,11 +95,11 @@ html:not(.okla-os-login-combo) body:is(.in-login,.in-registrace) .breadcrumbs-wr
    homepage (it has no breadcrumbs of its own) */
 @media(min-width:992px){
   html body.type-index .breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c){display:none!important}
-  html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:0!important;margin:0!important;padding:0!important;min-height:20px!important;background:none!important;border:0!important;font:400 13px/20px "Open Sans",Arial,sans-serif!important;color:#5b6573!important}
+  html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:0!important;margin:0!important;padding:0!important;min-height:20px!important;background:none!important;border:0!important;font:400 13px/20px "Open Sans",Arial,sans-serif!important;color:#5a6473!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs>span{display:inline-flex!important;align-items:center!important;height:20px!important;min-height:0!important;margin:0!important;padding:0!important;color:inherit!important;font:inherit!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs a :is(span,strong){font:inherit!important;color:inherit!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs>span>span:not(.navigation-bullet){font:inherit!important;color:inherit!important}
-  html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs a{display:inline-flex!important;align-items:center!important;color:#5b6573!important;text-decoration:none!important;font:inherit!important;background:none!important;padding:0!important}
+  html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs a{display:inline-flex!important;align-items:center!important;color:#5a6473!important;text-decoration:none!important;font:inherit!important;background:none!important;padding:0!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs a:hover{color:#0859d8!important;text-decoration:underline!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs>span:last-child{color:#0b2540!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c) .navigation-home-icon svg{display:block!important;width:17px!important;height:17px!important;fill:currentColor!important;stroke:none!important}

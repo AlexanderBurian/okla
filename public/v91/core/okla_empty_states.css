@@ -10,10 +10,10 @@ html body #content .okla-empty-search{
 }
 html body #content .okla-empty-search input{
   flex:1 1 auto!important;width:100%!important;height:52px!important;min-height:52px!important;margin:0!important;padding:0 60px 0 18px!important;box-sizing:border-box!important;
-  border:1px solid #d9e0e8!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;outline:0!important;
+  border:1px solid #d5dbe3!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;outline:0!important;
   font:400 16px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;-webkit-appearance:none;appearance:none;
 }
-html body #content .okla-empty-search input::placeholder{color:#8a96a6!important;opacity:1!important}
+html body #content .okla-empty-search input::placeholder{color:#8995a5!important;opacity:1!important}
 html body #content .okla-empty-search input:focus{border-color:#0859d8!important;box-shadow:0 0 0 3px rgba(8,89,216,.14)!important}
 html body #content .okla-empty-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 html body #content .okla-empty-search button{
@@ -26,11 +26,11 @@ html body #content .okla-empty-search button svg{width:20px!important;height:20p
 html body #content .okla-empty-chips{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;margin:0!important;padding:0!important}
 html body #content .okla-empty-chip{
   display:inline-flex!important;align-items:center!important;min-height:38px!important;padding:0 14px!important;box-sizing:border-box!important;
-  border:0!important;border-radius:999px!important;background:#f3f5f8!important;
+  border:0!important;border-radius:999px!important;background:#eef0f3!important;
   font:600 14px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;text-decoration:none!important;text-transform:none!important;
   transition:background-color .15s ease,color .15s ease!important;
 }
-html body #content .okla-empty-chip:is(:hover,:focus-visible){background:#e7f1fb!important;color:#0642a1!important}
+html body #content .okla-empty-chip:is(:hover,:focus-visible){background:#eaf3fc!important;color:#0642a1!important}
 html body #content .okla-empty-chip::before,html body #content .okla-empty-chip::after{content:none!important;display:none!important}
 
 /* ---------- 404 (the card itself is okla_404.css) ---------- */
@@ -46,7 +46,7 @@ html body.in-vyhledavani #content .okla-empty-card{
   font-family:"Open Sans",Arial,sans-serif!important;
 }
 html body.in-vyhledavani #content .okla-empty-icon{
-  display:grid!important;place-items:center!important;width:72px!important;height:72px!important;margin:0 auto 16px!important;border-radius:50%!important;background:#eef6fd!important;
+  display:grid!important;place-items:center!important;width:72px!important;height:72px!important;margin:0 auto 16px!important;border-radius:50%!important;background:#eaf3fc!important;
 }
 html body.in-vyhledavani #content .okla-empty-icon::before{
   content:""!important;width:34px!important;height:34px!important;
@@ -66,11 +66,11 @@ html body .cart-empty .empty-cart-boxes ul li{margin:0!important;padding:0!impor
 html body .cart-empty .empty-cart-boxes ul li::before,html body .cart-empty .empty-cart-boxes ul li a::before{content:none!important;display:none!important}
 html body .cart-empty .empty-cart-boxes ul li a{
   display:inline-flex!important;align-items:center!important;min-height:38px!important;padding:0 14px!important;box-sizing:border-box!important;
-  border-radius:999px!important;background:#f3f5f8!important;
+  border-radius:999px!important;background:#eef0f3!important;
   font:600 14px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;text-decoration:none!important;text-transform:none!important;
 }
-html body .cart-empty .empty-cart-boxes ul li a:is(:hover,:focus-visible){background:#e7f1fb!important;color:#0642a1!important}
-html body .cart-empty .empty-cart-boxes .search-form input:not([type="submit"]){height:48px!important;border-radius:12px!important;border:1px solid #d9e0e8!important;box-shadow:none!important}
+html body .cart-empty .empty-cart-boxes ul li a:is(:hover,:focus-visible){background:#eaf3fc!important;color:#0642a1!important}
+html body .cart-empty .empty-cart-boxes .search-form input:not([type="submit"]){height:48px!important;border-radius:12px!important;border:1px solid #d5dbe3!important;box-shadow:none!important}
 html body .cart-empty .empty-cart-boxes .search-form button[type="submit"]{height:48px!important;border-radius:12px!important;padding:0 20px!important}
 
 /* ---------- forgotten password: just the form, no sidebar ---------- */
@@ -128,7 +128,7 @@ html body .okla-cart-empty{display:none}
   html body .okla-ce-step:not(#okce-a#okce-b#okce-c){display:flex;align-items:center;gap:9px;margin:0;padding:0;list-style:none;color:#0b2540;font:600 14px/1.2 "Open Sans",Arial,sans-serif;white-space:nowrap}
   html body .okla-ce-step::before{content:none!important}
   html body .okla-ce-step+.okla-ce-step:not(#okce-a#okce-b#okce-c)::before{content:""!important;display:block!important;width:34px;height:2px;margin:0 12px 0 4px;border-radius:1px;background:#d5dbe3}
-  html body .okla-ce-step__dot:not(#okce-a#okce-b#okce-c){display:grid;place-items:center;flex:none;width:34px;height:34px;border:1.5px solid #cfd6df;border-radius:50%;background:#fff;color:#5b6b80;box-sizing:border-box}
+  html body .okla-ce-step__dot:not(#okce-a#okce-b#okce-c){display:grid;place-items:center;flex:none;width:34px;height:34px;border:1.5px solid #cdd2da;border-radius:50%;background:#fff;color:#5b6b80;box-sizing:border-box}
   html body .okla-ce-step__dot svg:not(#okce-a#okce-b#okce-c){display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   html body .okla-ce-step.is-current:not(#okce-a#okce-b#okce-c){color:#0859d8}
   html body .okla-ce-step.is-current .okla-ce-step__dot:not(#okce-a#okce-b#okce-c){border-color:#0859d8;background:#0859d8;color:#fff}
@@ -142,9 +142,9 @@ html body .okla-cart-empty{display:none}
   html body .okla-ce-note:not(#okce-a#okce-b#okce-c){margin:-6px 0 0 25px;padding:0;color:#5b6b80;font:400 13px/1.45 "Open Sans",Arial,sans-serif}
   html body .okla-ce-note[hidden]{display:none!important}
   html body a.okla-ce-back:not(#okce-a#okce-b#okce-c){display:inline-flex;align-items:center;gap:6px;height:44px;margin:0;padding:0 18px 0 14px;border:1px solid #d5dbe3;border-radius:8px;background:#fff;color:#0b2540;-webkit-text-fill-color:#0b2540;font:600 14px/1 "Open Sans",Arial,sans-serif;text-decoration:none}
-  html body a.okla-ce-back:not(#okce-a#okce-b#okce-c):hover{border-color:#b9c3cf}
+  html body a.okla-ce-back:not(#okce-a#okce-b#okce-c):hover{border-color:#b9c4d2}
   html body a.okla-ce-back svg:not(#okce-a#okce-b#okce-c){display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  html body .okla-cart-empty__pic{display:flex;align-items:flex-end;justify-content:center;width:184px;height:184px;margin:0 0 24px;padding:8px 8px 0;box-sizing:border-box;overflow:hidden;border:0;border-radius:50%;background:#edf0f3;box-shadow:none}
+  html body .okla-cart-empty__pic{display:flex;align-items:flex-end;justify-content:center;width:184px;height:184px;margin:0 0 24px;padding:8px 8px 0;box-sizing:border-box;overflow:hidden;border:0;border-radius:50%;background:#eef0f3;box-shadow:none}
   html body .okla-cart-empty__pic{-webkit-user-select:none;user-select:none}
   html body .okla-cart-empty__pic img{-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important;-webkit-touch-callout:none!important;pointer-events:none!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;object-fit:contain!important;object-position:center bottom!important;transform:translateY(10px) scale(1.08)!important;transform-origin:center bottom!important;filter:none!important}
   html body .okla-cart-empty__title:not(#okce-a#okce-b#okce-c){margin:0 0 10px!important;padding:0!important;color:#0b2540!important;font:800 26px/1.2 "Open Sans",Arial,sans-serif!important;text-align:center!important}

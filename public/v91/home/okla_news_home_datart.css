@@ -29,7 +29,7 @@ html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-chi
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-image,
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n) .okn-image{
   position:relative!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;
-  border:0!important;border-radius:8px!important;background:#eef3fa!important;overflow:hidden!important;
+  border:0!important;border-radius:8px!important;background:#eaf3fc!important;overflow:hidden!important;
 }
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-image img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:none!important;transition:none!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-body,
@@ -49,10 +49,10 @@ html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-title::after
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-desc,
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n) .okn-desc{
   display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;margin:0!important;
-  color:#4a596c!important;font:400 14px/1.55 "Open Sans",Arial,sans-serif!important;
+  color:#46556a!important;font:400 14px/1.55 "Open Sans",Arial,sans-serif!important;
 }
-html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-meta{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 14px!important;margin-top:10px!important;padding:0!important;color:#6b7686!important;font:400 13px/1.2 "Open Sans",Arial,sans-serif!important}
-html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-date{margin:0!important;color:#6b7686!important;font:inherit!important}
+html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-meta{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 14px!important;margin-top:10px!important;padding:0!important;color:#66758a!important;font:400 13px/1.2 "Open Sans",Arial,sans-serif!important}
+html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-date{margin:0!important;color:#66758a!important;font:inherit!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-date:empty{display:none!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-read{display:inline-flex!important;align-items:center!important;gap:5px!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-read svg{display:block!important;width:14px!important;height:14px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}

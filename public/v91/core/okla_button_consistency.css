@@ -82,7 +82,7 @@ html.okla-ord-ready body .okla-ord-head:is(:hover,:active){
     button,input[type="button"],input[type="submit"],input[type="reset"],
     .btn,a.btn,.button,a.button,[role="button"]
   ).okla-button--empty:not(.okla-header-account):not(.okla-ord-head):not(.oka-c-tab):not(.okla-password-toggle):not(.okla-xsell__item):not(.btn-cart):not(.add-to-cart-button):not(#__okla_button_empty_a#__okla_button_empty_b#__okla_button_empty_c#__okla_button_empty_d):not(.ordering-process *):not([disabled]):not([aria-disabled="true"]):hover{
-    background-color:#f6f9fd!important;
+    background-color:#f5f6f8!important;
     background-image:none!important;
     filter:none!important;
   }
@@ -194,10 +194,10 @@ html.okla-acc-polished body #content :is(.btn.btn-default,.btn.btn-secondary),
 html.okla-acc-polished body #content :is(.btn.btn-default,.btn.btn-secondary):is(:hover,:active,:focus){
   border-color:#0859d8!important;
   background:#fff!important;
-  color:#074fc1!important;
+  color:#0751c6!important;
 }
 html.okla-acc-polished body .okla-acc-nav__link:hover{
-  background:#f6f7f9!important;
+  background:#f5f6f8!important;
   color:#193650!important;
   outline:0!important;
   box-shadow:none!important;
@@ -215,7 +215,7 @@ html.okla-acc-polished body .okla-acc-nav__head:is(:hover,:focus,:active){
 html body .okla-acc-confirm__cancel:is(:hover,:active,:focus){
   border-color:#cfd9e3!important;
   background:#fff!important;
-  color:#17324d!important;
+  color:#193650!important;
 }
 html body .okla-acc-confirm__logout:is(:hover,:active,:focus){
   border-color:#d63b4a!important;
@@ -250,7 +250,7 @@ html body .okla-rk__choice label::after{
     outline-offset:2px!important;
   }
   html body .okla-rk__choice input:checked+label:hover{
-    background:#f3faff!important;
+    background:#f3f9fe!important;
   }
 }
 html body .okla-rk__submit,
@@ -301,7 +301,7 @@ html body .siteCookies.js-siteCookies .siteCookies__buttonWrap .siteCookies__but
 /* Footer action remains a white/very lightly tinted button. */
 html body #okla-footer-promo .okla-promo-btn:is(:hover,:active,:focus){
   background:#fff!important;
-  color:#074cb8!important;
+  color:#074dbb!important;
 }
 
 /* Keep Shoptet's responsive “Více” helper compact. This final layer wins over
@@ -323,7 +323,7 @@ html body #content .okla-slider-shell>.okla-slider-controls>button.okla-slider-n
   border-radius:6px 0 0 6px!important;
 }
 html body #content .okla-slider-shell>.okla-slider-controls>button:is(.okla-slider-prev,.okla-slider-next):not(#okla_slider_hover_a#okla_slider_hover_b#okla_slider_hover_c#okla_slider_hover_d):is(:hover,:focus){
-  background:#053A8D!important;
+  background:#053a8c!important;
   color:#fff!important;
 }
 
@@ -332,7 +332,7 @@ html body #content .okla-slider-shell>.okla-slider-controls>button:is(.okla-slid
 
 /* Quantity steppers are neutral controls, not hover actions. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>button:is(.decrease,.increase):not(#okla_qty_hover_a#okla_qty_hover_b#okla_qty_hover_c#okla_qty_hover_d):hover{
-  background:transparent!important;background-image:none!important;color:#7b8191!important;
+  background:transparent!important;background-image:none!important;color:#7a8696!important;
   box-shadow:none!important;filter:none!important;transform:none!important;
 }
 
@@ -395,7 +395,7 @@ html body .slider-wrapper .slider-header{display:flex!important;justify-content:
 html body .slider-wrapper .slider-header :is(.from,.to){font:600 13px/1.3 "Open Sans",Arial,sans-serif!important;color:#1a1a1a!important}
 html body .slider-wrapper #min,html body .slider-wrapper #max,html body .slider-wrapper .slider-header .from *,html body .slider-wrapper .slider-header .to *{color:#1a1a1a!important}
 /* A narrow 2px line (grey base + blue selected range). */
-html body #slider.ui-slider{height:2px!important;margin:20px 12px 8px!important;padding:0!important;border:0!important;border-radius:2px!important;background:#dfe5ee!important;box-shadow:none!important}
+html body #slider.ui-slider{height:2px!important;margin:20px 12px 8px!important;padding:0!important;border:0!important;border-radius:2px!important;background:#dde5ef!important;box-shadow:none!important}
 html body #slider .ui-slider-range{height:2px!important;top:0!important;border:0!important;border-radius:2px!important;background:#0859d8!important;box-shadow:none!important}
 /* Hollow ring handle: the ring (2px border) is exactly the width of the line,
    box-sizing:border-box so it is counted inside the 20px and the handle stays
@@ -421,11 +421,11 @@ html body #filters p#clear-filters a:hover{text-decoration:underline!important}
    colours; the ID-boost beats the older per-button hover rules.
    ============================================================ */
 html body .okla-button--green:not(#okla-gh-a#okla-gh-b#okla-gh-c#okla-gh-d#okla-gh-e):is(:hover,:focus-visible,:active){
-  background:#0751C5!important;background-color:#0751C5!important;
-  background:color-mix(in srgb,var(--okla-button-rest-background,#0857d5) 92%,#000)!important;
-  background-color:color-mix(in srgb,var(--okla-button-rest-background,#0857d5) 92%,#000)!important;
+  background:#0751c6!important;background-color:#0751c6!important;
+  background:color-mix(in srgb,var(--okla-button-rest-background,#0859d8) 92%,#000)!important;
+  background-color:color-mix(in srgb,var(--okla-button-rest-background,#0859d8) 92%,#000)!important;
   background-image:none!important;
-  border-color:color-mix(in srgb,var(--okla-button-rest-border,var(--okla-button-rest-background,#0857d5)) 92%,#000)!important;
+  border-color:color-mix(in srgb,var(--okla-button-rest-border,var(--okla-button-rest-background,#0859d8)) 92%,#000)!important;
   /* the text keeps its resting colour (dark text stays dark, never turns white) */
   color:var(--okla-button-rest-color,#fff)!important;-webkit-text-fill-color:var(--okla-button-rest-color,#fff)!important;
   filter:none!important;box-shadow:none!important;

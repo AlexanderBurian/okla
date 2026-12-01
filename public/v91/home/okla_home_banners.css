@@ -18,7 +18,7 @@ html body.type-index #content #okla-v61-dots{display:none!important}
 .okla-hero__slide--4 .okla-hero__media{background-image:url('../assets/hero-4-desktop.webp')}
 /* Endoscope hero slide (mobile only): the endoscope cut-out on a navy light,
    reusing the lower endoscope tile's treatment. */
-.okla-hero__slide--endo .okla-hero__media{background:url('../assets/side-endoscope.png') right 7% center/auto 94% no-repeat,radial-gradient(90% 140% at 82% 50%,#0857d3 0%,#053888 45%,#0b2540 80%)!important}
+.okla-hero__slide--endo .okla-hero__media{background:url('../assets/side-endoscope.png') right 7% center/auto 94% no-repeat,radial-gradient(90% 140% at 82% 50%,#0859d8 0%,#053685 45%,#0b2540 80%)!important}
 .okla-hero__text{position:absolute;left:0;top:0;bottom:0;width:52%;padding:0 4% 0 3%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;z-index:2}
 .okla-hero__title{margin:0;font-size:30px;font-weight:700;line-height:1.15;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.25)}
 .okla-hero__lead{margin:0;font-size:15px;line-height:1.4;color:#fff}
@@ -35,7 +35,7 @@ html body.type-index #content #okla-v61-dots{display:none!important}
 .okla-tile--1 .okla-tile__media{background-image:url('../assets/tile-1-desktop.webp')}
 .okla-tile--2 .okla-tile__media{background-image:url('../assets/tile-2-desktop.webp')}
 /* Endoscope tile: the product cut-out on a navy light, the same darkening and text as the other tiles. */
-.okla-tile--3 .okla-tile__media{background:url('../assets/side-endoscope.png') right 7% center/auto 94% no-repeat,radial-gradient(90% 140% at 82% 50%,#0857d3 0%,#053888 45%,#0b2540 80%)}
+.okla-tile--3 .okla-tile__media{background:url('../assets/side-endoscope.png') right 7% center/auto 94% no-repeat,radial-gradient(90% 140% at 82% 50%,#0859d8 0%,#053685 45%,#0b2540 80%)}
 .okla-tile__text{position:absolute;left:0;top:0;bottom:0;width:60%;padding:0 4%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;z-index:2}
 .okla-tile__title{margin:0;font-size:22px;font-weight:700;line-height:1.15;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.25)}
 .okla-tile__lead{margin:0;font-size:14px;line-height:1.4;color:#fff}
@@ -90,8 +90,8 @@ html body .okla-hero .okla-hero__cta:hover,html body .okla-tile .okla-tile__cta:
  /* Compact neutral pagination: dots for waiting banners, a long pill for the
     banner that is playing now. */
  .okla-hero__dots{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;min-height:11px}
- .okla-hero__dots button{display:block;flex:0 0 9px;width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#c7ced8;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease}
- .okla-hero__dots button[aria-current="true"]{flex-basis:42px;width:42px;background:#aeb7c3;box-shadow:none;transform:none}
+ .okla-hero__dots button{display:block;flex:0 0 9px;width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#c3cbd5;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease}
+ .okla-hero__dots button[aria-current="true"]{flex-basis:42px;width:42px;background:#aeb9c5;box-shadow:none;transform:none}
  .okla-hero__dots button:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
  /* the dots stay small, but a finger hits them: an invisible 32 px tall target around each */
  .okla-hero__dots button{position:relative}
@@ -131,8 +131,8 @@ html body .okla-hero .okla-hero__cta:hover,html body .okla-tile .okla-tile__cta:
   html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__lead{font-size:18px!important;line-height:1.45!important}
   html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__cta{height:48px!important;padding:0 28px!important;margin-top:10px!important;border-radius:24px!important;font-size:16px!important}
   html body.type-index #content .okla-hero__dots:not(#okhb-a){gap:12px!important;margin-top:18px!important;margin-bottom:0!important;min-height:14px!important}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a) button{flex:0 0 14px!important;width:14px!important;height:14px!important;background:#c7ced8!important}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a) button[aria-current="true"]{flex-basis:64px!important;width:64px!important;background:#aeb7c3!important}
+  html body.type-index #content .okla-hero__dots:not(#okhb-a) button{flex:0 0 14px!important;width:14px!important;height:14px!important;background:#c3cbd5!important}
+  html body.type-index #content .okla-hero__dots:not(#okhb-a) button[aria-current="true"]{flex-basis:64px!important;width:64px!important;background:#aeb9c5!important}
 }
 @media (min-width:768px){
   /* the slot grows with the taller hero (no fixed height left from the old layout) */

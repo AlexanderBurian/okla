@@ -98,8 +98,8 @@
  /* ---------- flat graphic map (styled SVG choropleth; real borders, one colour) ---------- */
  function mapFallback(box){
   box.classList.add('is-fallback');
-  box.innerHTML='<div style="text-align:center;color:#5c6676;font-size:14px;line-height:1.6">'+
-   '<b style="display:block;color:#141c28;font-size:15px;margin-bottom:6px">Doručujeme do 3 zemí</b>'+
+  box.innerHTML='<div style="text-align:center;color:#5a6473;font-size:14px;line-height:1.6">'+
+   '<b style="display:block;color:#17212c;font-size:15px;margin-bottom:6px">Doručujeme do 3 zemí</b>'+
    'Česko · Slovensko · Maďarsko</div>';
  }
  function mercY(lat){return Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*(180/Math.PI)}

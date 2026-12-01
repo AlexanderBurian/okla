@@ -5,11 +5,11 @@
 html body.ordering-process{
   --okla-page:#eef0f3;
   --okla-surface:#fff;
-  --okla-line:#e1e6ed;
+  --okla-line:#e6ebf2;
   --okla-ink:#081d3a;
-  --okla-muted:#5e6b7c;
+  --okla-muted:#5b6b80;
   --okla-blue:#0859d8;
-  --okla-blue-hover:#074cba;
+  --okla-blue-hover:#074dbb;
   --okla-radius:8px;
   --okla-shadow:0 1px 3px rgba(16,24,40,.10),0 1px 2px rgba(16,24,40,.06);
   background:var(--okla-page)!important;
@@ -34,7 +34,7 @@ html body.ordering-process .overall-wrapper{background:var(--okla-page)!importan
   }
   html body.ordering-process #content-wrapper.content-wrapper::before{
     height:4px!important;
-    background:#0645a8!important;
+    background:#0646ab!important;
     border-radius:var(--okla-radius) var(--okla-radius) 0 0!important;
   }
 }
@@ -67,7 +67,7 @@ html body.ordering-process #content#content ol.cart-header>li.step:not(:last-chi
   width:34px!important;
   height:2px!important;
   margin:0 10px!important;
-  background:#d7dde5!important;
+  background:#d5dbe3!important;
 }
 html body.ordering-process #content#content ol.cart-header>li.step.active{color:var(--okla-blue)!important}
 
@@ -97,7 +97,7 @@ html body.in-kosik #content#content table.cart-table .p-total .price-final{
 }
 html body.in-kosik #content#content .quantity-form{
   height:38px!important;
-  border:1px solid #d6dde6!important;
+  border:1px solid #d5dbe3!important;
   border-radius:5px!important;
   background:#fff!important;
   box-shadow:none!important;
@@ -168,7 +168,7 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
 }
 html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-table>.radio-wrapper:has(input:checked){
   border-color:var(--okla-blue)!important;
-  background:#f2f7ff!important;
+  background:#f3f9fe!important;
 }
 
 /* Recommended products are a second homepage-style island, with the same neutral hover and CTA treatment. */

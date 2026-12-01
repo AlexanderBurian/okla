@@ -32,7 +32,7 @@ html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#o
 
 /* the footer: on phones a very light grey ground; on PC the strip under its line (the copyright) very light grey */
 @media(max-width:991px){html body #footer :is(#okla-footer-shell,.footer-bottom,#okla-footer-content):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#f5f6f8!important}}
-@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#f7f8fa!important}}
+@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#f5f6f8!important}}
 
 /* (the newsletter field's own hover drew a 2 px border - now the same 1 px edge + 1 px inside as every field; the
    newsroom's borderless search fields get the 2 px inside) */
@@ -51,7 +51,7 @@ html body #content .ohb-checklist li:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#of
 html body #content :is(.ok97-review-form,.oka-c-form__inner,.okla-rk__step,.okla-rk__consent) :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:transparent!important;background:#fff!important}
 
 /* the footer's strip under its line (the copyright) a shade greyer on PC */
-@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#f7f8fa!important}}
+@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#f5f6f8!important}}
 
 /* the add-on tiles on the product page: an added tile keeps our blue edge also while the pointer is over it */
 html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n),
@@ -114,7 +114,7 @@ html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#
 
 /* the header's search field: the one field with no blue edge - under the pointer and while typing it keeps its own
    light grey edge */
-html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oug-a#oug-b#oug-c#oug-d#oug-e#oug-f#oug-g#oug-h#oug-i#oug-j#oug-k#oug-l#oug-m#oug-n#oug-o#oug-p){border-color:#dbe2ec!important;box-shadow:none!important;outline:0!important}
+html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oug-a#oug-b#oug-c#oug-d#oug-e#oug-f#oug-g#oug-h#oug-i#oug-j#oug-k#oug-l#oug-m#oug-n#oug-o#oug-p){border-color:#dfe3e8!important;box-shadow:none!important;outline:0!important}
 /* phones and tablets: the product's photo strip is 100 px high, so each tile is exactly that (it was 116 px and its
    bottom was cut off) */
 @media(max-width:991px){

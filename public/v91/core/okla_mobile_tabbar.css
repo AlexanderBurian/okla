@@ -51,7 +51,7 @@
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okla-mm-logo{display:block!important;width:auto!important;height:32px!important;max-width:none!important;object-fit:contain!important}
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-close{
     display:grid!important;place-items:center!important;width:40px!important;height:40px!important;min-width:0!important;margin:-4px 0 0!important;padding:0!important;
-    border:0!important;border-radius:50%!important;background:transparent!important;color:#053787!important;box-shadow:none!important;
+    border:0!important;border-radius:50%!important;background:transparent!important;color:#053685!important;box-shadow:none!important;
   }
   /* the whole panel scrolls (the logo and the close button go up with the content); the content slides in from the right */
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-body{

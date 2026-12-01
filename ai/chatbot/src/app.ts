@@ -7,7 +7,7 @@ import type { AppConfig } from "./config.js";
 import { availableModels, GroqEngine, MockEngine, providerErrors } from "./engine.js";
 import { normalize } from "./knowledge.js";
 import { KnowledgeStore } from "./knowledge.js";
-import { lookupOrder } from "./orderStatus.js";
+import { lookupOrder, ORDER_ID, validZip } from "./orderStatus.js";
 import type { ChatEngine } from "./types.js";
 import { isPersonalOrderRequest, validateChatBody, ValidationError } from "./validation.js";
 import { buildLinkTable, linkStream } from "./links.js";
@@ -37,6 +37,46 @@ function rememberAnswer(key: string, text: string): void {
   while (answerCache.size > 300) answerCache.delete(answerCache.keys().next().value as string);
 }
 
+/* a fixed-window counter for the whole service (not per visitor): the ceiling of language-model questions and of
+   Shoptet look-ups, so no number of visitors or spoofed addresses can run up the bill or the API quota */
+function windowCounter(limit: number, windowMs: number) {
+  let start = Date.now();
+  let used = 0;
+  return {
+    take(): boolean {
+      const now = Date.now();
+      if (now - start >= windowMs) { start = now; used = 0; }
+      if (used >= limit) return false;
+      used++;
+      return true;
+    }
+  };
+}
+
+/* order look-ups: after 5 wrong post codes for one order number, that number answers "not found" for a day (guessing a
+   post code takes thousands of tries; the customer who knows theirs gets it right at once) */
+const LOOKUP_FAILS = 5;
+const LOOKUP_LOCK_MS = 24 * 60 * 60_000;
+const lookupFails = new Map<string, { fails: number; until: number }>();
+function lookupLocked(id: string): boolean {
+  const hit = lookupFails.get(id);
+  if (!hit) return false;
+  if (hit.until && Date.now() > hit.until) { lookupFails.delete(id); return false; }
+  return hit.fails >= LOOKUP_FAILS;
+}
+function lookupFailed(id: string): void {
+  const hit = lookupFails.get(id) ?? { fails: 0, until: 0 };
+  hit.fails++;
+  if (hit.fails >= LOOKUP_FAILS) hit.until = Date.now() + LOOKUP_LOCK_MS;
+  lookupFails.set(id, hit);
+  while (lookupFails.size > 5000) lookupFails.delete(lookupFails.keys().next().value as string);
+}
+/* every order answer takes about the same time, found or not (no "this order exists" from the timing) */
+async function padTo(startedAt: number, ms: number): Promise<void> {
+  const wait = ms - (Date.now() - startedAt) + Math.floor(Math.random() * 120);
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
+}
+
 function sse(event: string, data: unknown): string {
   return `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
 }
@@ -61,12 +101,26 @@ export async function buildApp(options: BuildOptions): Promise<FastifyInstance> 
       redact: ["req.headers.authorization", "req.headers.cookie", "res.headers.set-cookie"]
     },
     bodyLimit: 32 * 1024,
-    trustProxy: true
+    /* only the proxies in front of the service are trusted (Render: one), so the address the rate limits count is the
+       visitor's own and cannot be chosen with a forged X-Forwarded-For */
+    trustProxy: (_address: string, hop: number) => hop < config.trustProxyHops
+  });
+
+  /* plain hardening for every answer; the demo page also gets a strict content policy */
+  app.addHook("onSend", async (request, reply, payload) => {
+    reply.header("x-content-type-options", "nosniff");
+    reply.header("referrer-policy", "strict-origin-when-cross-origin");
+    if (request.url === "/" || request.url.startsWith("/?")) {
+      reply.header("content-security-policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'");
+      reply.header("x-frame-options", "DENY");
+    }
+    return payload;
   });
 
   await app.register(cors, {
     methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["content-type"],
+    maxAge: 600,
     origin(origin, callback) {
       if (!origin || config.allowedOrigins.includes(origin.replace(/\/$/, ""))) return callback(null, true);
       return callback(null, false);
@@ -93,7 +147,10 @@ export async function buildApp(options: BuildOptions): Promise<FastifyInstance> 
 
   app.addHook("onClose", async () => knowledge.close());
 
-  app.get("/health", async () => ({
+  app.get("/health", async (request) => ({
+    /* how many addresses the proxies wrote in X-Forwarded-For for this request (no addresses shown): with one forged
+       entry sent along it tells how many proxies stand in front, for TRUST_PROXY_HOPS */
+    forwardedEntries: String(request.headers["x-forwarded-for"] ?? "").split(",").filter((x) => x.trim()).length,
     version: (process.env.RENDER_GIT_COMMIT || "").slice(0, 7) || undefined,
     ok: true,
     mode: config.mockMode ? "mock" : "groq",
@@ -102,8 +159,12 @@ export async function buildApp(options: BuildOptions): Promise<FastifyInstance> 
     topicGate: gateStats,
     declines: declineStats,
     cachedAnswers: answerCache.size,
-    providerErrors
+    /* the provider's own error texts stay in the log (they carry account details) */
+    providerErrors: providerErrors.map(({ model, status, at }) => ({ model, status, at }))
   }));
+
+  const llmBudget = windowCounter(config.llmRequestsPerMinute, 60_000);
+  const lookupBudget = windowCounter(config.orderLookupsPerHour, 60 * 60_000);
 
   /* the storefront's product index (okla_live_catalog.js): every product with its listing picture, price, stock and
      cart ids, from the service's regular crawl - one small JSON instead of every category page read by each visitor */
@@ -179,8 +240,15 @@ app.get("/assets/okla-mobile-assistant-glyph-v1.png", async (_request, reply) =>
 
     const key = input.history.length === 0 && !(engine instanceof MockEngine) ? cacheKey(input.message, input.page, input.lang) : undefined;
     try {
-      if (isPersonalOrderRequest(input.message)) {
+      if (key && cachedAnswer(key)) {
+        /* the same first question asked a moment ago (it passed the topic check then): the same answer, streamed in
+           pieces like a fresh one, with no call to the language model */
+        const text = cachedAnswer(key) as string;
+        for (let i = 0; i < text.length; i += 48) reply.raw.write(sse("token", { text: text.slice(i, i + 48) }));
+      } else if (isPersonalOrderRequest(input.message)) {
         reply.raw.write(sse("token", { text: "Ke konkrétní objednávce nemám přístup. Kvůli ochraně soukromí sem neposílejte číslo objednávky ani osobní údaje. Napište prosím na [podpora@okla.cz](mailto:podpora@okla.cz)." }));
+      } else if (!(engine instanceof MockEngine) && !llmBudget.take()) {
+        reply.raw.write(sse("error", { code: "rate_limited", message: "AI služba je dočasně vytížená. Zkuste to prosím za chvíli." }));
       } else if (!(await (async () => {
         /* the hard topic block: anything not about Okla, its products or buying is refused with a fixed text */
         const verdict = await gate.check(input.message, input.history, knowledge.products(), controller.signal, knowledge.byUrl(input.page)?.title);
@@ -191,10 +259,6 @@ app.get("/assets/okla-mobile-assistant-glyph-v1.png", async (_request, reply) =>
         return false;
       })())) {
         /* refused above */
-      } else if (key && cachedAnswer(key)) {
-        /* the same first question asked a moment ago: the same answer, streamed in pieces like a fresh one */
-        const text = cachedAnswer(key) as string;
-        for (let i = 0; i < text.length; i += 48) reply.raw.write(sse("token", { text: text.slice(i, i + 48) }));
       } else {
         /* the question alone, and together with the last exchange (so "a ten druhý?" still finds the products) */
         const lastUser = [...input.history].reverse().find((entry) => entry.role === "user")?.content ?? "";
@@ -247,15 +311,24 @@ app.get("/assets/okla-mobile-assistant-glyph-v1.png", async (_request, reply) =>
   /* Verified order status for /stav-objednavky/: order number + delivery ZIP.
      The ZIP is checked against the order, so a number alone reveals nothing. */
   app.post("/api/order-status", {
-    config: { rateLimit: { max: config.rateLimitMax, timeWindow: config.rateLimitWindow } }
+    /* stricter than the chat: a customer looks up an order a few times, guessing needs thousands */
+    config: { rateLimit: { max: 5, timeWindow: "15 minutes" } }
   }, async (request, reply) => {
+    const startedAt = Date.now();
     const body = (request.body ?? {}) as Record<string, unknown>;
     const identifier = typeof body.identifier === "string" ? body.identifier.trim() : "";
     const zip = typeof body.zip === "string" ? body.zip.trim() : "";
-    if (!identifier || identifier.length > 40 || !zip || zip.length > 12) {
+    if (!ORDER_ID.test(identifier) || !validZip(zip)) {
       return reply.code(400).send({ ok: false, error: "invalid_input" });
     }
-    const result = await lookupOrder({ identifier, zip }, config);
+    if (!config.shoptetApiToken) return reply.send({ ok: false, configured: false });
+    const id = identifier.toUpperCase();
+    let result: Awaited<ReturnType<typeof lookupOrder>> = { ok: false, configured: true };
+    if (!lookupLocked(id) && lookupBudget.take()) {
+      result = await lookupOrder({ identifier, zip }, config);
+      if (!result.ok) lookupFailed(id);
+    }
+    await padTo(startedAt, 900);
     return reply.send(result);
   });
 

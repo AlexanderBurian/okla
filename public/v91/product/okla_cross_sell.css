@@ -1,10 +1,10 @@
 /* Okla – "Doporučujeme přidat k nákupu" unified cross-sell panel (okla_cross_sell.js).
    One card, a "přidat" checkbox per row that adds/removes the item from the cart,
    and a live footer summary. One blue accent, clean white, no gradients. */
-.okla-xsell{margin:26px 0 6px;font-family:"Open Sans",Arial,sans-serif;border:1px solid #e3e9f1;border-radius:18px;background:#fff;overflow:hidden}
+.okla-xsell{margin:26px 0 6px;font-family:"Open Sans",Arial,sans-serif;border:1px solid #e6ebf2;border-radius:18px;background:#fff;overflow:hidden}
 .okla-xsell__head{padding:16px 18px 2px}
 .okla-xsell__title{margin:0;font:800 18px/1.25 "Open Sans",Arial,sans-serif;color:#0b2540}
-.okla-xsell__sub{margin:4px 0 0;font:400 13px/1.4 "Open Sans",Arial,sans-serif;color:#64748b}
+.okla-xsell__sub{margin:4px 0 0;font:400 13px/1.4 "Open Sans",Arial,sans-serif;color:#66758a}
 .okla-xsell__list{padding:10px 8px 6px}
 
 .okla-xsell__item{position:relative;display:flex;align-items:center;gap:12px;box-sizing:border-box;padding:10px;border-radius:12px;cursor:pointer;background:#fff!important;transition:none;-webkit-tap-highlight-color:transparent}
@@ -25,16 +25,16 @@
 .okla-xsell__item.is-added .okla-xsell__check{background:#0859d8;border-color:#0859d8;color:#fff}
 .okla-xsell__item.is-added .okla-xsell__check svg{opacity:1;transform:none}
 
-.okla-xsell__thumb{flex:0 0 52px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #eef2f7;border-radius:10px;overflow:hidden}
+.okla-xsell__thumb{flex:0 0 52px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #eef0f3;border-radius:10px;overflow:hidden}
 .okla-xsell__thumb img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
 
 .okla-xsell__info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
 .okla-xsell__name{font:700 14.5px/1.3 "Open Sans",Arial,sans-serif;color:#0b2540;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.okla-xsell__note{font:400 12.5px/1.35 "Open Sans",Arial,sans-serif;color:#64748b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.okla-xsell__note{font:400 12.5px/1.35 "Open Sans",Arial,sans-serif;color:#66758a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .okla-xsell__state{display:none}
 
-.okla-xsell__detail{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:#9aa6b4;text-decoration:none;transition:color .15s ease,background-color .15s ease}
-.okla-xsell__detail:hover{color:#0642a1;background:#eaf1fb}
+.okla-xsell__detail{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:#9aa6b5;text-decoration:none;transition:color .15s ease,background-color .15s ease}
+.okla-xsell__detail:hover{color:#0642a1;background:#eaf3fc}
 .okla-xsell__detail svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 .okla-xsell__price{flex:0 0 auto;font:800 15px/1 "Open Sans",Arial,sans-serif;color:#0b2540;white-space:nowrap;text-align:right}
@@ -55,17 +55,17 @@ html body .okla-xsell-plus{display:inline-block!important;margin-left:8px!import
 
 /* ===== option A: three tiles side by side (phones: a row to swipe) ===== */
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:12px 14px 14px!important;margin:0!important}
-html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;margin:0!important;padding:12px 10px!important;border:1px solid #e3e9f1!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;text-align:center!important;cursor:default!important;transition:border-color .2s ease,box-shadow .2s ease!important}
+html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile{display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;margin:0!important;padding:12px 10px!important;border:1px solid #e6ebf2!important;border-radius:12px!important;background:#fff!important;box-shadow:none!important;text-align:center!important;cursor:default!important;transition:border-color .2s ease,box-shadow .2s ease!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile.is-added{border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile.is-busy{opacity:.6!important;pointer-events:none!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__thumb{display:flex!important;align-items:center!important;justify-content:center!important;width:72px!important;height:72px!important;margin:0 0 8px!important;padding:0!important;border:0!important;background:transparent!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__thumb img{display:block!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__name{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.6em!important;margin:0 0 3px!important;color:#0b2540!important;font:600 13px/1.3 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__name:hover{text-decoration:underline!important}
-html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__note{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.5em!important;margin:0 0 6px!important;color:#64748b!important;font:400 12px/1.25 "Open Sans",Arial,sans-serif!important}
+html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__note{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.5em!important;margin:0 0 6px!important;color:#66758a!important;font:400 12px/1.25 "Open Sans",Arial,sans-serif!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__price{display:block!important;margin:0 0 9px!important;color:#0b2540!important;font:var(--okla-price-bold,800) 15px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__add{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;height:34px!important;margin:auto 0 0!important;padding:0 10px!important;border:1px solid #d9e4f9!important;border-radius:6px!important;background:#fff!important;color:#164194!important;-webkit-text-fill-color:#164194!important;font:600 13px/1 "Open Sans",Arial,sans-serif!important;box-shadow:none!important;cursor:pointer!important;transition:background-color .15s ease,border-color .15s ease!important}
-html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__add:hover,html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile.is-added .okla-xsell__add{background:#dbe5f6!important;border-color:#dbe5f6!important;color:#053d96!important;-webkit-text-fill-color:#053d96!important}
+html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__add:hover,html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile.is-added .okla-xsell__add{background:#d9e4f9!important;border-color:#d9e4f9!important;color:#063f99!important;-webkit-text-fill-color:#063f99!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__add svg{display:block!important;width:15px!important;height:15px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__add-ok{display:none!important}
 html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile.is-added .okla-xsell__add-ic{display:none!important}
@@ -86,7 +86,7 @@ html body #content#content .p-info-wrapper .okla-xsell.okla-xsell--tiles:not(#ox
 html body #content#content .p-info-wrapper .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__sub{display:none!important}
 html body #content#content .p-info-wrapper .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__list{padding:0!important;gap:12px!important}
 /* a tile not yet added: a strong grey edge on hover (as strong as the blue one); added: blue */
-html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile:not(.is-added):hover{border-color:#b6c0cc!important;box-shadow:inset 0 0 0 1px #b6c0cc!important}
+html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile:not(.is-added):hover{border-color:#b7c0cc!important;box-shadow:inset 0 0 0 1px #b7c0cc!important}
 /* the strong grey edge at rest too; a shade darker on hover; added: blue */
-html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile:not(.is-added){border-color:#c3ccd7!important;box-shadow:inset 0 0 0 1px #c3ccd7!important}
-html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile:not(.is-added):hover{border-color:#9ba7b5!important;box-shadow:inset 0 0 0 1px #9ba7b5!important}
+html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile:not(.is-added){border-color:#c3cbd5!important;box-shadow:inset 0 0 0 1px #c3cbd5!important}
+html body #content#content .okla-xsell.okla-xsell--tiles:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l) .okla-xsell__tile:not(.is-added):hover{border-color:#9aa6b5!important;box-shadow:inset 0 0 0 1px #9aa6b5!important}

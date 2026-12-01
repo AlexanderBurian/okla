@@ -17,7 +17,7 @@
   --okc-x:6px;                   /* the texts' inset under the box */
   --okc-gap:12px;--okc-label-size:12px;--okc-label-lh:16px;--okc-old:#6b7280;--okc-old-size:13px;
   --okc-name:#1d252c;--okc-name-size:14px;--okc-name-lh:20px;--okc-name-w:400;
-  --okc-star:#f5a623;--okc-star-off:#d5dae1;--okc-rate-size:13px;
+  --okc-star:#f5a623;--okc-star-off:#d5dbe3;--okc-rate-size:13px;
   --okc-price:#0b2540;--okc-price-size:22px;--okc-price-lh:28px;--okc-price-w:var(--okla-price-bold);
   /* the sale tag, 1:1 the Alza one: yellow, near black and white only */
   --okc-sale-bg:#212121;--okc-sale-now:#fff;--okc-sale-was:#bcbcbc;--okc-sale-bar:#fee956;--okc-sale-bar-fg:#212121;
@@ -28,7 +28,7 @@
   --okc-badge-bg:#0859d8;--okc-badge-fg:#fff;--okc-badge-size:12px;
   /* the shop's own "Do košíku" button, exactly as it was */
   --okc-btn-h:35px;--okc-btn-bg:#fff;--okc-btn-line:#d9e4f9;--okc-btn-fg:#164194;--okc-btn-size:14px;--okc-btn-radius:6px;
-  --okc-btn-hover-bg:#dbe5f6;--okc-btn-hover-line:#dbe5f6;--okc-btn-hover-fg:#053d96;--okc-btn-card-hover:#dbe5f6;
+  --okc-btn-hover-bg:#d9e4f9;--okc-btn-hover-line:#d9e4f9;--okc-btn-hover-fg:#063f99;--okc-btn-card-hover:#d9e4f9;
   --okc-font:'Open Sans',system-ui,sans-serif;
   /* the few heavier places (the build caps plain weights at 600, not these): prices and big promo headings, the menu */
   --okla-bold:700;--okla-semi:650;--okla-price-bold:800;
@@ -47,7 +47,7 @@ html body #content .okc-on-grey>.product>.p:not(#okc1#okc2#okc3#okc4#okc5#okc6#o
 }
 
 /* ---------- the parts every card shares (the shop's cards and ours) ---------- */
-html body .okc-rating:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:18px!important;margin:0!important;font:400 var(--okc-rate-size)/18px var(--okc-font)!important;color:#5b6472!important;-webkit-text-fill-color:currentColor!important}
+html body .okc-rating:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){display:flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:18px!important;margin:0!important;font:400 var(--okc-rate-size)/18px var(--okc-font)!important;color:#5a6473!important;-webkit-text-fill-color:currentColor!important}
 html body .okc-rating .okc-stars:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){flex:none!important;display:block!important;width:85px!important;height:16px!important;background:linear-gradient(90deg,var(--okc-star) var(--okc-r,0%),var(--okc-star-off) var(--okc-r,0%))!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.85 5.9 6.45.95-4.67 4.5 1.1 6.4L12 17.3l-5.73 3.05 1.1-6.4L2.7 9.45l6.45-.95z'/%3E%3C/svg%3E") 0 0/17px 16px repeat-x!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.6l2.85 5.9 6.45.95-4.67 4.5 1.1 6.4L12 17.3l-5.73 3.05 1.1-6.4L2.7 9.45l6.45-.95z'/%3E%3C/svg%3E") 0 0/17px 16px repeat-x!important}
 html body .okc-rating .okc-rating__val:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){font-weight:600!important;color:var(--okc-name)!important}
 html body .okc-rating .okc-rating__count:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0!important}
@@ -64,8 +64,8 @@ html body .okc-sale .okc-sale__now:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#
 html body .okc-sale .okc-sale__was:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){position:relative!important;display:inline-block!important;margin:.405em 0 0!important;color:#bcbcbc!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;font-size:1.157em!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;white-space:nowrap!important}
 html body .okc-sale .okc-sale__was:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16)::after{content:''!important;position:absolute!important;left:-2%!important;width:104%!important;top:56%!important;height:.12em!important;margin:0!important;background:#bcbcbc!important;transform:rotate(-9deg)!important}
 html body .okc-sale--plain .okc-sale__prices:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){padding:.575em .6em .62em!important}
-/* the same tag for the shop's new products: "NOVINKA", calm colours - a pale blue line on top (#ecf5fe, navy text), the deep navy block under it (#00275b) */
-html body .okc-sale--new .okc-sale__bar:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){background:#ecf5fe!important;color:#00275b!important}
+/* the same tag for the shop's new products: "NOVINKA", calm colours - a pale blue line on top (#eaf3fc, navy text), the deep navy block under it (#00275b) */
+html body .okc-sale--new .okc-sale__bar:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){background:#eaf3fc!important;color:#00275b!important}
 html body .okc-sale--new .okc-sale__prices:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){background:#00275b!important}
 /* the NOVINKA tag always the same proportions: as wide as the widest usual price needs, so every card's tag matches */
 html body .okc-sale--new:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){min-width:8em!important}

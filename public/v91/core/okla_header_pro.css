@@ -16,7 +16,7 @@
 
   /* dividers: after the account and before the cart */
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-exact-separator{
-    display:block!important;width:1px!important;height:30px!important;margin:0 20px!important;padding:0!important;background:#d9dfe8!important;opacity:1!important
+    display:block!important;width:1px!important;height:30px!important;margin:0 20px!important;padding:0!important;background:#d5dbe3!important;opacity:1!important
   }
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-exact-separator::before,html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-exact-separator::after{content:none!important;display:none!important}
 
@@ -52,10 +52,10 @@
   }
   /* the language flag (a click opens the language dialog, styled below) */
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-locale>svg{
-    display:block!important;width:26px!important;height:26px!important;margin:0!important;border:1px solid #d9dfe8!important;border-radius:50%!important;box-sizing:border-box!important;
+    display:block!important;width:26px!important;height:26px!important;margin:0!important;border:1px solid #d5dbe3!important;border-radius:50%!important;box-sizing:border-box!important;
     transition:border-color .15s ease!important
   }
-  html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-locale:hover>svg{border-color:#d9dfe8!important}
+  html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-locale:hover>svg{border-color:#d5dbe3!important}
 
   /* support: the headset, and its drop-down - a plain white panel with a soft shadow, square-ish corners, no pointer:
      a short heading, the help pages as rows, and the e-mail as the last row (plain dark text, no pictogram) */
@@ -77,11 +77,11 @@
     display:flex!important;align-items:center!important;gap:10px!important;height:40px!important;padding:0 18px!important;box-sizing:border-box!important;border-radius:0!important;
     background:none!important;color:#0b2540!important;font:400 14px/1.25 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;transition:background-color .12s ease,color .12s ease!important
   }
-  html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-mail{margin-top:4px!important;border-top:1px solid #e6eaf0!important;border-bottom:0!important;color:#0b2540!important;font-weight:600!important;height:44px!important}
+  html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-mail{margin-top:4px!important;border-top:1px solid #e6ebf2!important;border-bottom:0!important;color:#0b2540!important;font-weight:600!important;height:44px!important}
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support :is(.okla-support-mail,.okla-support-link):hover{background:none!important;color:#0b2540!important}
   /* hover: no colour, no background - the row's text is underlined */
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support :is(.okla-support-mail,.okla-support-link):hover>.okla-support-label{text-decoration:underline!important;text-underline-offset:3px!important}
-  html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-links{display:block!important;margin-top:0!important;border-top:1px solid #e6eaf0!important;padding-top:4px!important}
+  html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-links{display:block!important;margin-top:0!important;border-top:1px solid #e6ebf2!important;padding-top:4px!important}
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-label{display:block!important;flex:1 1 auto!important;min-width:0!important;font:inherit!important;color:inherit!important;white-space:nowrap!important}
   /* the e-mail row copies the address: pointer, no text selection, the copy pictogram (a tick while "Zkopírováno") */
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-mail{cursor:pointer!important;user-select:none!important;outline:0!important}
@@ -89,7 +89,7 @@
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-mail:hover>.okla-support-copy{stroke:#0b2540!important}
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-mail.is-copied>.okla-support-copy{stroke:#1b7a3d!important;stroke-width:2.2!important}
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-mail.is-copied>.okla-support-label{text-decoration:none!important}
-  html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-arrow{display:block!important;flex:none!important;width:6px!important;height:10px!important;color:#9aa6b6!important}
+  html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohp-a#ohp-b#ohp-c)>.okla-header-support .okla-support-arrow{display:block!important;flex:none!important;width:6px!important;height:10px!important;color:#9aa6b5!important}
 
   /* favourites: no function in the shop */
   
@@ -108,16 +108,16 @@
 .okla-langdlg__shade{position:absolute;inset:0;background:rgba(11,37,64,.45)}
 .okla-langdlg__box{position:relative;width:316px;max-width:calc(100vw - 32px);padding:22px 22px 22px;box-sizing:border-box;background:#fff;border-radius:4px;box-shadow:0 10px 40px rgba(11,37,64,.3);color:#0b2540}
 .okla-langdlg__title{margin:0 24px 16px 0;font:700 18px/1.3 "Open Sans",Arial,sans-serif;color:#0859d8;letter-spacing:0;text-transform:none}
-.okla-langdlg__close{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:4px;background:none;color:#8a95a5;cursor:pointer;box-shadow:none}
-.okla-langdlg__close:hover{background:#f3f6fa;color:#0b2540}
+.okla-langdlg__close{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:28px;height:28px;margin:0;padding:0;border:0;border-radius:4px;background:none;color:#8995a5;cursor:pointer;box-shadow:none}
+.okla-langdlg__close:hover{background:#f5f6f8;color:#0b2540}
 .okla-langdlg__close svg{display:block;width:16px;height:16px}
 .okla-langdlg__list{display:grid;gap:8px}
-.okla-langdlg__opt{display:flex;align-items:center;gap:10px;height:42px;margin:0;padding:0 12px;box-sizing:border-box;border:1px solid #e3e8ef;border-radius:3px;background:#fff;cursor:pointer;font:400 14px/1 "Open Sans",Arial,sans-serif;color:#0b2540;transition:box-shadow .12s ease,border-color .12s ease}
-.okla-langdlg__opt:hover{border-color:#c9d3e0}
-.okla-langdlg__opt:has(input:checked){border-color:#d6dee9;box-shadow:0 2px 8px rgba(11,37,64,.14);font-weight:600}
+.okla-langdlg__opt{display:flex;align-items:center;gap:10px;height:42px;margin:0;padding:0 12px;box-sizing:border-box;border:1px solid #e6ebf2;border-radius:3px;background:#fff;cursor:pointer;font:400 14px/1 "Open Sans",Arial,sans-serif;color:#0b2540;transition:box-shadow .12s ease,border-color .12s ease}
+.okla-langdlg__opt:hover{border-color:#c8d2e5}
+.okla-langdlg__opt:has(input:checked){border-color:#d7deea;box-shadow:0 2px 8px rgba(11,37,64,.14);font-weight:600}
 /* the site hides native radios (its own are drawn on labels); this one stays a real, visible radio */
 html body .okla-langdlg .okla-langdlg__opt input[type=radio]{position:static!important;left:auto!important;top:auto!important;clip:auto!important;clip-path:none!important;-webkit-appearance:radio!important;appearance:auto!important;display:block!important;flex:none!important;width:16px!important;height:16px!important;margin:0!important;opacity:1!important;accent-color:#0859d8;cursor:pointer}
-.okla-langdlg__opt svg{display:block;flex:none;width:20px;height:20px;border:1px solid #e0e4ea;border-radius:50%;box-sizing:border-box}
+.okla-langdlg__opt svg{display:block;flex:none;width:20px;height:20px;border:1px solid #dfe3e8;border-radius:50%;box-sizing:border-box}
 .okla-langdlg__foot{display:flex;justify-content:flex-end;margin-top:18px}
 .okla-langdlg__ok{height:36px;margin:0;padding:0 16px;border:0;background:#0859d8;color:#fff;font:700 13px/36px "Open Sans",Arial,sans-serif;cursor:pointer;box-shadow:none}
 .okla-langdlg__ok:hover{background:#0859d8}

@@ -1,7 +1,7 @@
 /* Okla "added to cart" dialog (okla_cart_modal.js), Alza style: centred dialog on PC, full screen on phones.
    Everything is scoped under #okla-cart-modal and guarded, so the site's global button and text rules stay out. */
 html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
-#okla-cart-modal{--cm-green:#0859d8;--cm-green-dark:#0751c6;--cm-navy:#0b2540;--cm-ink:#164194;--cm-red:#d0102b;--cm-grey:#6b7686;
+#okla-cart-modal{--cm-green:#0859d8;--cm-green-dark:#0751c6;--cm-navy:#0b2540;--cm-ink:#164194;--cm-red:#d0102b;--cm-grey:#66758a;
   position:fixed;inset:0;z-index:10000;display:none;font-family:"Open Sans",Arial,sans-serif;color:var(--cm-navy);-webkit-font-smoothing:antialiased}
 #okla-cart-modal.is-open{align-items:center;justify-content:center}
 #okla-cart-modal *{box-sizing:border-box}
@@ -13,8 +13,8 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal .okla-cm__scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 
 /* close */
-#okla-cart-modal#okla-cart-modal .okla-cm__close:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){position:absolute;top:16px;right:16px;z-index:3;display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#8a94a3;cursor:pointer;box-shadow:none}
-#okla-cart-modal#okla-cart-modal .okla-cm__close:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):hover{background:#f1f3f6;color:var(--cm-navy)}
+#okla-cart-modal#okla-cart-modal .okla-cm__close:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){position:absolute;top:16px;right:16px;z-index:3;display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#8995a5;cursor:pointer;box-shadow:none}
+#okla-cart-modal#okla-cart-modal .okla-cm__close:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):hover{background:#eef0f3;color:var(--cm-navy)}
 #okla-cart-modal .okla-cm__close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 
 /* top: confirmation and the added product */
@@ -25,7 +25,7 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__title{margin:0;padding:0;font:700 21px/1.25 "Open Sans",Arial,sans-serif;letter-spacing:-.01em}
 #okla-cart-modal .okla-cm__items{margin-top:30px}
 #okla-cart-modal .okla-cm__item{display:grid;align-items:center;padding:12px 0}
-#okla-cart-modal .okla-cm__item+.okla-cm__item{border-top:1px solid #eef1f5}
+#okla-cart-modal .okla-cm__item+.okla-cm__item{border-top:1px solid #eef0f3}
 #okla-cart-modal .okla-cm__pic{display:flex;align-items:center;justify-content:center;}
 #okla-cart-modal .okla-cm__pic img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
 #okla-cart-modal#okla-cart-modal .okla-cm__name{color:var(--cm-navy);font:600 15px/1.75 "Open Sans",Arial,sans-serif;text-decoration:none;-webkit-text-fill-color:currentColor}
@@ -45,7 +45,7 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal .okla-cm__price-novat{margin-top:6px;color:var(--cm-grey);font:400 12px/1.2 "Open Sans",Arial,sans-serif;white-space:nowrap}
 
 /* bought together */
-#okla-cart-modal .okla-cm__more{background:#f4f5f7}
+#okla-cart-modal .okla-cm__more{background:#f5f6f8}
 #okla-cart-modal#okla-cart-modal .okla-cm__subtitle{margin:0 0 20px;padding:0;color:var(--cm-navy);font:700 21px/1.25 "Open Sans",Arial,sans-serif;letter-spacing:-.01em}
 #okla-cart-modal .okla-cm__cards{display:grid;gap:10px}
 #okla-cart-modal .okla-cm__card{display:flex;flex-direction:column;align-items:center;padding:14px 10px 18px;background:#fff;border-radius:6px;text-align:center;box-shadow:0 1px 3px rgba(16,24,40,.10),0 1px 2px rgba(16,24,40,.06)}
@@ -67,7 +67,7 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){display:flex;align-items:center;justify-content:center;gap:12px;height:52px;margin:0;padding:0 18px;border-radius:6px;font:600 15px/1 "Open Sans",Arial,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;transition:background-color .15s ease,border-color .15s ease}
 #okla-cart-modal .okla-cm__btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #okla-cart-modal#okla-cart-modal .okla-cm__btn--back:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){border:1px solid #d5dbe3;background:#fff;color:var(--cm-ink);-webkit-text-fill-color:var(--cm-ink)}
-#okla-cart-modal#okla-cart-modal .okla-cm__btn--back:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):hover{border-color:#b9c3d0;background:#f7f9fb}
+#okla-cart-modal#okla-cart-modal .okla-cm__btn--back:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):hover{border-color:#b9c4d2;background:#f5f6f8}
 #okla-cart-modal#okla-cart-modal .okla-cm__btn--go:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){border:1px solid var(--cm-green);background:var(--cm-green);}
 #okla-cart-modal#okla-cart-modal .okla-cm__btn--go:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):hover{border-color:var(--cm-green-dark);background:var(--cm-green-dark);text-decoration:none}
 
@@ -115,13 +115,13 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal .okla-cm__price{grid-area:price;align-self:center}
 #okla-cart-modal .okla-cm__foot{padding:16px 20px}
 /* the stepper: one rounded unit, both buttons and the middle exactly the same height */
-#okla-cart-modal#okla-cart-modal .okla-cm__qty:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){display:inline-flex;align-items:stretch;gap:0;height:42px;border-radius:8px;overflow:hidden;background:#eaf1fd}
+#okla-cart-modal#okla-cart-modal .okla-cm__qty:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){display:inline-flex;align-items:stretch;gap:0;height:42px;border-radius:8px;overflow:hidden;background:#eaf3fc}
 #okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j),
 #okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):is(:hover,:focus,:active,:focus-visible){flex:0 0 42px!important;width:42px!important;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#0859d8!important;background-image:none!important;color:#fff!important;box-shadow:none!important;outline:0!important;transform:none!important;opacity:1!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):hover{background:#0859d8!important}
-#okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):active{background:#0646ad!important}
+#okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):active{background:#0646ab!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):disabled{background:#b7cdf2!important;cursor:default!important}
-#okla-cart-modal#okla-cart-modal .okla-cm__qty-val:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){height:42px;min-width:70px;margin:0;padding:0 10px;background:#eaf1fd;line-height:42px}
+#okla-cart-modal#okla-cart-modal .okla-cm__qty-val:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){height:42px;min-width:70px;margin:0;padding:0 10px;background:#eaf3fc;line-height:42px}
 /* card button: rest white with a light blue edge; hover a grey-blue fill with the edge in the same colour */
 #okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){background:#fff!important;border:1px solid #d9e4f9!important;color:#164194!important;-webkit-text-fill-color:#164194!important;box-shadow:none!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):is(:hover,:focus-visible,:active){background:#c8d2e5!important;border-color:#c8d2e5!important}
@@ -143,11 +143,11 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__btn--go:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):hover{color:#fff!important;-webkit-text-fill-color:#fff!important}
 /* "+N" companions added along: small, dark, beside the name */
 #okla-cart-modal .okla-cm__namewrap{grid-area:name;display:flex;align-items:baseline;gap:8px;min-width:0}
-#okla-cart-modal .okla-cm__plus{flex:none;padding:1px 6px;border-radius:5px;background:#eef1f5;color:#fff;font:600 12px/1.5 "Open Sans",Arial,sans-serif}
+#okla-cart-modal .okla-cm__plus{flex:none;padding:1px 6px;border-radius:5px;background:#eef0f3;color:#fff;font:600 12px/1.5 "Open Sans",Arial,sans-serif}
 /* one clean edge above the buttons: the scrolling area is grey to the end (no white strip under the cards),
    the footer has a single hairline instead of a shadow */
-#okla-cart-modal .okla-cm__scroll{background:#f4f5f7}
-#okla-cart-modal .okla-cm__foot{box-shadow:none;border-top:1px solid #e3e7ed}
+#okla-cart-modal .okla-cm__scroll{background:#f5f6f8}
+#okla-cart-modal .okla-cm__foot{box-shadow:none;border-top:1px solid #e6ebf2}
 /* the confirmation tick: the same green as the title beside it, white check */
 #okla-cart-modal .okla-cm__ok{background:var(--cm-text-green)}
 #okla-cart-modal .okla-cm__ok svg{stroke:#fff}

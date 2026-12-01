@@ -493,10 +493,15 @@ import {
 
   function scrollDown() { messages.scrollTop = messages.scrollHeight; }
 
+  /* links in answers: the shop's own pages (okla.cz, or the page the widget runs on) and the shop's e-mail only */
   function safeLink(value: string): string | undefined {
     try {
-      const parsed = new URL(value, window.location.href);
-      return ["http:", "https:", "mailto:"].includes(parsed.protocol) ? parsed.toString() : undefined;
+      const parsed = new URL(value.trim(), window.location.href);
+      if (parsed.protocol === "mailto:") return /^[^\s@]+@okla\.cz$/i.test(decodeURIComponent(parsed.pathname)) ? parsed.toString() : undefined;
+      const host = parsed.hostname.toLowerCase();
+      if (parsed.protocol === "https:" && (host === "okla.cz" || host === "www.okla.cz")) return parsed.toString();
+      if ((parsed.protocol === "https:" || parsed.protocol === "http:") && parsed.origin === window.location.origin) return parsed.toString();
+      return undefined;
     } catch {
       return undefined;
     }

@@ -68,15 +68,15 @@
 /* the strip between the cart and the panel keeps the hover alive */
 #okla-cart-preview::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 #okla-cart-preview .okla-cp__list{flex:1 1 auto;min-height:0;max-height:min(380px,calc(100vh - 220px));padding:4px 18px;overflow-x:hidden;overflow-y:auto}
-#okla-cart-preview .okla-cp__item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef1f5}
+#okla-cart-preview .okla-cp__item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f3}
 #okla-cart-preview .okla-cp__item:last-child{border-bottom:0}
 #okla-cart-preview .okla-cp__thumb{display:block;width:44px;height:44px;object-fit:contain;background:#fff}
 #okla-cart-preview .okla-cp__name{display:block;color:#0859d8;text-decoration:none;font:400 13px/1.35 "Open Sans",Arial,sans-serif;overflow-wrap:anywhere}
 #okla-cart-preview .okla-cp__name:hover{text-decoration:underline}
-#okla-cart-preview .okla-cp__qty{margin-top:4px;font:400 12px/1.4 "Open Sans",Arial,sans-serif;color:#7d8899}
+#okla-cart-preview .okla-cp__qty{margin-top:4px;font:400 12px/1.4 "Open Sans",Arial,sans-serif;color:#7a8696}
 #okla-cart-preview .okla-cp__price{max-width:130px;text-align:right;white-space:nowrap;font:400 13px/1.4 "Open Sans",Arial,sans-serif;color:#e3262f}
 #okla-cart-preview .okla-cp__message{padding:18px 0;text-align:center;font:400 13px/1.5 "Open Sans",Arial,sans-serif;color:#5b6b80}
-#okla-cart-preview .okla-cp__total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 18px 16px;border-top:1px solid #e6eaf0;font:700 15px/1.4 "Open Sans",Arial,sans-serif;color:#0b2540}
+#okla-cart-preview .okla-cp__total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 18px 16px;border-top:1px solid #e6ebf2;font:700 15px/1.4 "Open Sans",Arial,sans-serif;color:#0b2540}
 #okla-cart-preview .okla-cp__total strong{font:700 17px/1.3 "Open Sans",Arial,sans-serif;color:#e3262f}
 @media(prefers-reduced-motion:reduce){#okla-cart-preview{transition:none!important}}
 @media(max-width:991px){#okla-cart-preview{display:none!important}}

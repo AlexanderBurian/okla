@@ -263,7 +263,7 @@ html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools
  html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button):not(:disabled):is(:hover,:focus-visible,:active){
   position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;z-index:2!important;
   width:100%!important;max-width:none!important;margin:0!important;
-  border:0!important;border-top:1px solid #e6e9ee!important;
+  border:0!important;border-top:1px solid #e6ebf2!important;
  }
 }
 /* the same colours as the reference: red price, amber stars, dark navy name */

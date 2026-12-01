@@ -1,10 +1,10 @@
 /* Okla V99 — one canonical product-detail stylesheet.
    Deliberately scoped: homepage and categories are never modified. */
 :root{
- --okd-blue:#1D54AA;--okd-darkblue:#0642A1;--okd-page:#BEE3F8;
- --okd-ink:#1A1A1A;--okd-muted:#707070;--okd-line:#DDE3EA;
+ --okd-blue:#1D54AA;--okd-darkblue:#0642A1;--okd-page:#bbe0f9;
+ --okd-ink:#1A1A1A;--okd-muted:#707070;--okd-line:#dfe3e8;
  --okd-price:#E30613;--okd-green:#0859d8;--okd-green-hover:#0751c6;--okd-green-ink:#111;
- --okd-disabled:#C8CDD3;--okd-disabled-ink:#6B7280;
+ --okd-disabled:#c3cbd5;--okd-disabled-ink:#6B7280;
  --okd-gap:16px;--okd-card-gap:24px;--okd-width:1114px;
  --okd-font:"Open Sans","Segoe UI",Arial,sans-serif;
 }
@@ -42,16 +42,16 @@ html body.ok89-detail #content .p-detail .p-detail-inner-header .p-code{display:
 /* 4. Shoptet-native amount input and its REAL increase/decrease buttons.
    The input is inside a label (Shoptet 2025); no duplicated JavaScript controls. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:16px!important;position:static!important;float:none!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 0 16px!important;padding:0!important;overflow:visible!important}
-html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity{display:flex!important;align-items:center!important;justify-content:space-between!important;flex:0 0 150px!important;position:static!important;float:none!important;order:0!important;width:150px!important;min-width:150px!important;max-width:150px!important;height:52px!important;max-height:52px!important;margin:0!important;padding:0!important;border:1px solid #D0D5DD!important;border-radius:7px!important;background:#fff!important;overflow:hidden!important}
+html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity{display:flex!important;align-items:center!important;justify-content:space-between!important;flex:0 0 150px!important;position:static!important;float:none!important;order:0!important;width:150px!important;min-width:150px!important;max-width:150px!important;height:52px!important;max-height:52px!important;margin:0!important;padding:0!important;border:1px solid #cdd2da!important;border-radius:7px!important;background:#fff!important;overflow:hidden!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity :is(.increase-tooltip,.decrease-tooltip){display:none!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>label{display:flex!important;align-items:center!important;justify-content:center!important;position:static!important;float:none!important;flex:1 1 0!important;order:2!important;min-width:0!important;width:auto!important;height:50px!important;margin:0!important;padding:0!important;background:#fff!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity input.amount{display:block!important;position:static!important;width:100%!important;min-width:0!important;height:50px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;appearance:textfield!important;-moz-appearance:textfield!important;color:#1A1A1A!important;text-align:center!important;box-shadow:none!important;font:700 21px/1.2 var(--okd-font)!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity input.amount::-webkit-inner-spin-button,
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity input.amount::-webkit-outer-spin-button{-webkit-appearance:none!important;margin:0!important}
-html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>:is(button.decrease,button.increase){display:inline-flex!important;align-items:center!important;justify-content:center!important;position:static!important;float:none!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:50px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#7B8191!important;font:800 25px/1 var(--okd-font)!important;cursor:pointer!important}
+html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>:is(button.decrease,button.increase){display:inline-flex!important;align-items:center!important;justify-content:center!important;position:static!important;float:none!important;flex:0 0 42px!important;width:42px!important;min-width:42px!important;height:50px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#7a8696!important;font:800 25px/1 var(--okd-font)!important;cursor:pointer!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>button.decrease{order:1!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>button.increase{order:3!important}
-html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>:is(button.decrease,button.increase):hover{background:transparent!important;color:#7B8191!important;box-shadow:none!important;filter:none!important;transform:none!important}
+html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>:is(button.decrease,button.increase):hover{background:transparent!important;color:#7a8696!important;box-shadow:none!important;filter:none!important;transform:none!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>.ok86-qty-step{display:none!important}
 /* 5. One purchase CTA. Other Shoptet duplicate purchase buttons are hidden by JS marker. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button:not(.ok99-native-primary){display:none!important}
@@ -77,7 +77,7 @@ html body.ok89-detail #content .p-detail .ok86-micro{display:flex!important;alig
 html body.ok89-detail #content .p-detail .p-info-wrapper .okla-detail-favorite{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:24px!important;margin:12px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--okd-blue)!important;font:400 14px/1.4 var(--okd-font)!important;cursor:pointer!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .okla-detail-favorite svg{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
 /* 6c. Product-page slider cards use the homepage slider classes; unavailable button is grey and disabled. */
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart.ok97-unavailable,html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart:disabled{background:#C8CDD3!important;border-color:#C8CDD3!important;color:#6B7280!important;cursor:not-allowed!important;opacity:1!important}
+html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart.ok97-unavailable,html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart:disabled{background:#c3cbd5!important;border-color:#c3cbd5!important;color:#6B7280!important;cursor:not-allowed!important;opacity:1!important}
 /* 6g. Cart button in the product slider: same as homepage (icon comes from the button background; the inline SVG stays hidden). */
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart svg.ok89-cart{display:none!important}
 /* 6f. Tabs: full-width baseline, inactive tabs light grey, active tab keeps its blue top bar aligned with the others. */
@@ -103,23 +103,23 @@ html body.ok89-detail #content .ok97-review-block{box-sizing:border-box!importan
 html body.ok89-detail #content .ok97-review-block:not(.active){display:none!important}
 html body.ok89-detail #content .ok97-review-block.active{display:block!important}
 html body.ok89-detail #content .ok97-review-title{margin:0 0 24px!important;color:#102A54!important;font:700 26px/1.3 var(--okd-font)!important}
-html body.ok89-detail #content .ok97-review-summary{display:grid!important;grid-template-columns:minmax(240px,1fr) minmax(320px,1.7fr)!important;gap:0!important;overflow:hidden!important;border:1px solid #DCE5EF!important;border-radius:10px!important;background:#fff!important}
+html body.ok89-detail #content .ok97-review-summary{display:grid!important;grid-template-columns:minmax(240px,1fr) minmax(320px,1.7fr)!important;gap:0!important;overflow:hidden!important;border:1px solid #dde5ef!important;border-radius:10px!important;background:#fff!important}
 html body.ok89-detail #content .ok97-review-score{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-height:190px!important;padding:28px!important;background:#fff!important;text-align:center!important}
 html body.ok89-detail #content .ok97-review-score>strong{margin:0 0 8px!important;color:#102A54!important;font:700 52px/1 var(--okd-font)!important;letter-spacing:-1px!important}
 html body.ok89-detail #content .ok97-review-score>strong.is-empty{font-size:22px!important;line-height:1.25!important;letter-spacing:0!important}
-html body.ok89-detail #content .ok97-review-score>span{margin-top:10px!important;color:#52677F!important;font:500 14px/1.4 var(--okd-font)!important}
+html body.ok89-detail #content .ok97-review-score>span{margin-top:10px!important;color:#56657a!important;font:500 14px/1.4 var(--okd-font)!important}
 html body.ok89-detail #content .ok97-review-stars{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;line-height:1!important}
 html body.ok89-detail #content .ok97-review-stars svg.ok99-star{display:block!important;flex:0 0 27px!important;width:27px!important;height:27px!important;fill:#fff!important;stroke:#F3B91D!important;stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 html body.ok89-detail #content .ok97-review-stars svg.ok99-star.is-filled{fill:#F3B91D!important;stroke:#F3B91D!important}
 html body.ok89-detail #content .ok97-review-action{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;min-height:190px!important;padding:32px 40px!important;background:#fff!important}
 html body.ok89-detail #content .ok97-review-action>strong{margin:0 0 6px!important;color:#102A54!important;font:700 20px/1.35 var(--okd-font)!important}
-html body.ok89-detail #content .ok97-review-action>span{color:#52677F!important;font:400 15px/1.5 var(--okd-font)!important}
-html body.ok89-detail #content .ok97-write-review{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:44px!important;margin:20px 0 0!important;padding:10px 18px!important;border:1px solid #0857D3!important;border-radius:8px!important;background:#0857D3!important;color:#fff!important;font:700 15px/1.3 var(--okd-font)!important;text-decoration:none!important;box-shadow:none!important}
-html body.ok89-detail #content .ok97-write-review:hover{border-color:#074FC2!important;background:#074FC2!important;color:#fff!important}
+html body.ok89-detail #content .ok97-review-action>span{color:#56657a!important;font:400 15px/1.5 var(--okd-font)!important}
+html body.ok89-detail #content .ok97-write-review{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:44px!important;margin:20px 0 0!important;padding:10px 18px!important;border:1px solid #0859d8!important;border-radius:8px!important;background:#0859d8!important;color:#fff!important;font:700 15px/1.3 var(--okd-font)!important;text-decoration:none!important;box-shadow:none!important}
+html body.ok89-detail #content .ok97-write-review:hover{border-color:#0751c6!important;background:#0751c6!important;color:#fff!important}
 html body.ok89-detail #content .ok97-write-review svg{display:block!important;width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-html body.ok89-detail #content .ok97-review-empty{margin:24px 0 0!important;padding:24px!important;border:1px solid #E2E8F0!important;border-radius:8px!important;background:#FAFCFE!important;color:#52677F!important;font:500 15px/1.5 var(--okd-font)!important;text-align:center!important}
+html body.ok89-detail #content .ok97-review-empty{margin:24px 0 0!important;padding:24px!important;border:1px solid #e6ebf2!important;border-radius:8px!important;background:#FAFCFE!important;color:#56657a!important;font:500 15px/1.5 var(--okd-font)!important;text-align:center!important}
 html body.ok89-detail #content .ok97-native-reviews{margin:28px 0 0!important;padding:0!important;background:#fff!important}
-html body.ok89-detail #content .ok97-native-reviews :is(.vote-wrap,.vote-item,.vote){box-sizing:border-box!important;margin:0!important;padding:24px 0!important;border:0!important;border-top:1px solid #E2E8F0!important;background:#fff!important;box-shadow:none!important}
+html body.ok89-detail #content .ok97-native-reviews :is(.vote-wrap,.vote-item,.vote){box-sizing:border-box!important;margin:0!important;padding:24px 0!important;border:0!important;border-top:1px solid #e6ebf2!important;background:#fff!important;box-shadow:none!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-header,.vote-summary){color:#102A54!important;font-family:var(--okd-font)!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-content,.vote-text){color:#26384A!important;font:400 15px/1.65 var(--okd-font)!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.star,.star::before){color:#F3B91D!important}
@@ -128,14 +128,14 @@ html body.ok89-detail #content .ok97-native-reviews :is(.star,.star::before){col
  html body.ok89-detail #content .ok97-review-title{font-size:22px!important;margin-bottom:18px!important}
  html body.ok89-detail #content .ok97-review-summary{grid-template-columns:1fr!important}
  html body.ok89-detail #content .ok97-review-score,html body.ok89-detail #content .ok97-review-action{min-height:0!important;padding:24px 20px!important}
- html body.ok89-detail #content .ok97-review-action{align-items:center!important;text-align:center!important;border-top:1px solid #DCE5EF!important}
+ html body.ok89-detail #content .ok97-review-action{align-items:center!important;text-align:center!important;border-top:1px solid #dde5ef!important}
  html body.ok89-detail #content .ok97-review-score>strong{font-size:44px!important}
 }
 /* 9. Related slider, same card geometry as homepage but isolated. */
 html body.ok89-detail #content .ok86-related{box-sizing:border-box!important;position:relative!important;width:100%!important;min-width:0!important;margin:40px 0 0!important;padding:32px 0 20px!important;background:#fff!important}
 html body.ok89-detail #content .ok86-related h2{margin:0 0 20px!important;font:700 22px/1.4 var(--okd-font)!important}
 /* 10. Four documented trust facts only; exact original wording. */
-html body.ok89-detail #content .ok86-trust{box-sizing:border-box!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;width:100%!important;max-width:100%!important;margin:40px 0 24px!important;padding:20px!important;border-radius:8px!important;background:#F5F5F5!important}
+html body.ok89-detail #content .ok86-trust{box-sizing:border-box!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;width:100%!important;max-width:100%!important;margin:40px 0 24px!important;padding:20px!important;border-radius:8px!important;background:#f5f6f8!important}
 html body.ok89-detail #content .ok86-trust>div{display:flex!important;align-items:center!important;gap:9px!important;color:#1A1A1A!important;font:500 12px/1.4 var(--okd-font)!important}
 html body.ok89-detail #content .ok86-trust svg{display:block!important;flex:0 0 22px!important;width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;stroke:#1D54AA!important;fill:none!important}
 html body.ok89-detail #content .ok86-trust a{color:#1D54AA!important}
@@ -191,7 +191,7 @@ html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)
 /* 8d. One separator between the rating block and the carousel: the review block no longer draws its own bottom line (the carousel draws its top line). */
 html body.ok89-detail #content .ok97-review-block{border-bottom:0!important}
 /* 8e. Tabs as on Alza: unselected tabs sit on a light grey box, the selected one stays white with the blue top bar. */
-html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:#F5F6F8!important;border-color:#DDE3EA!important}
+html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:#F5F6F8!important;border-color:#dfe3e8!important}
 html body.ok89-detail #content ul.p-detail-tabs>li:not(.active)>a{background:#F5F6F8!important;color:#4A4A4A!important}
 /* 8f. Trust bar is not shown on product pages (the legal facts stay in the cart and on the legal pages). */
 html body.ok89-detail #content .ok86-trust{display:none!important}
@@ -224,7 +224,7 @@ html body.ok89-detail #content .p-detail-inner-header [class*="close-after"]::af
 @media(min-width:992px){
 html body.ok89-detail #content .p-detail-tabs-wrapper,html body.ok89-detail #content .p-details-tabs-wrapper{margin-left:-44px!important;margin-right:-44px!important;width:calc(100% + 88px)!important}
 }
-html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){border-top:1px solid #DDE3EA!important;box-shadow:none!important}
+html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){border-top:1px solid #dfe3e8!important;box-shadow:none!important}
 /* 8r. Product slider, option B: full width of the product sheet, card size exactly as homepage (186 px), six cards spread evenly across the row. */
 @media(min-width:992px){
 html body.ok89-detail #content .ok86-related{max-width:none!important}
@@ -253,7 +253,7 @@ html body.ok89-detail #content ul.p-detail-tabs{gap:4px!important}
 /* 8w. Blue cap on the selected tab: drawn on the tab link (the link covers the list item, so a shadow on the item was hidden). Inset, so the tab does not get taller. */
 html body.ok89-detail #content ul.p-detail-tabs>li.active{box-shadow:none!important}
 html body.ok89-detail #content ul.p-detail-tabs>li.active>a{background:#fff!important;}
-/* 8y. Cart button hover in the product slider: background #DBE5F6, outline and text the same colour #053D96 (identical outline and content), label included. background-color only, so the cart icon image stays. */
+/* 8y. Cart button hover in the product slider: background #d9e4f9, outline and text the same colour #063f99 (identical outline and content), label included. background-color only, so the cart icon image stays. */
 /* 8aa. Selected tab: blue cap 1 px wider on each side than the tab, shown at once (no transition). */
 html body.ok89-detail #content ul.p-detail-tabs>li,html body.ok89-detail #content ul.p-detail-tabs>li>a{transition:none!important}
 html body.ok89-detail #content ul.p-detail-tabs>li.active{position:relative!important}
@@ -262,14 +262,14 @@ html body.ok89-detail #content ul.p-detail-tabs>li.active::before{content:""!imp
 /* 8ab. Product slider cart button: icon and label centred together; the icon is a mask filled with the button text colour, so icon, label and outline share one colour on hover. */
 /* 8ac. Product slider cart button copied from the homepage: the same filled cart glyph (drawn as a mask in the button colour), 6 px from the label, whole group centred. Outline, glyph and label share the hover colour. */
 /* 8ad. Cart button: outline and content change together and at once. The homepage button animates border and background over 0.18 s (the text does not), and its keyboard focus state uses a lighter outline; both are overridden here. */
-/* 8ae. Cart button hover as in the reference screenshot: light blue fill, outline in the same light blue (no dark frame), label and cart glyph dark blue #0642A2. */
+/* 8ae. Cart button hover as in the reference screenshot: light blue fill, outline in the same light blue (no dark frame), label and cart glyph dark blue #0642a1. */
 /* 8af. Cart button hover is instant: no transition on the button, its label, its glyph, or the card that contains it. */
-/* 8ai. Cart button normal state: original dark outline #0642A1, label #0642A2. Card hover is left to the homepage rule (light blue, as on homepage). */
+/* 8ai. Cart button normal state: original dark outline #0642A1, label #0642a1. Card hover is left to the homepage rule (light blue, as on homepage). */
 /* 8ak. Hovering the product card does not change the cart button: it keeps its normal look. Only hovering the button itself changes it (8ae/8y). */
 /* 8am. Cart button transition as on homepage: background and outline fade over 0.18 s; the label and glyph change at once, as on homepage. */
 /* 8an. Buy box rhythm after Alza (more air between the blocks). Only the right-hand purchase column changes. */
 /* 8ao. Quantity stepper: the + and − signs are visible again (they were hidden by the native sign spans), same colour as the stepper arrows. */
-html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>:is(button.increase,button.decrease) :is(.increase__sign,.decrease__sign){display:inline-block!important;font:400 22px/1 var(--okd-font)!important;color:#7B8191!important}
+html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>:is(button.increase,button.decrease) :is(.increase__sign,.decrease__sign){display:inline-block!important;font:400 22px/1 var(--okd-font)!important;color:#7a8696!important}
 /* 8ap. Mobile: the product content keeps the 16 px side gutters (the title and buy box were touching the screen edges). */
 @media(max-width:991px){
 html body.ok89-detail #content .p-detail{padding-left:16px!important;padding-right:16px!important}
@@ -369,7 +369,7 @@ html body.type-product #content .p-detail .availability-value{
 /* Parametry tab: product data as a striped two-column table, label grey on the left, value dark on the right. */
 #ok86-parameters .ok86-params-title{font-size:28px;font-weight:500;line-height:1.25;color:#1d1d1d;margin:0 0 20px}
 #ok86-parameters table.detail-parameters{width:100%;border-collapse:collapse;margin:0}
-#ok86-parameters table.detail-parameters tr:nth-child(odd){background:#f5f6f7}
+#ok86-parameters table.detail-parameters tr:nth-child(odd){background:#f5f6f8}
 #ok86-parameters table.detail-parameters th,#ok86-parameters table.detail-parameters td{padding:14px 16px;text-align:left;vertical-align:top;border:0;font-size:15px;line-height:1.4}
 #ok86-parameters table.detail-parameters th{width:32%;color:#6b6b6b;font-weight:400}
 #ok86-parameters table.detail-parameters td{color:#1d1d1d;font-weight:400}

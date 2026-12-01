@@ -24,7 +24,7 @@
   .okla-dbb__btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 24px;border:1px solid #0859d8;border-radius:12px;background:#0859d8;color:#fff;font:700 15px/1 "Open Sans",Arial,sans-serif;cursor:pointer;transition:background-color .15s ease}
   .okla-dbb__btn:hover,.okla-dbb__btn:focus-visible{background:#0859d8;border-color:#0859d8}
   .okla-dbb__btn.is-watch{background:#fff;border-color:#0859d8;color:#0642a1}
-  .okla-dbb__btn.is-watch:hover{background:#eef6fd}
+  .okla-dbb__btn.is-watch:hover{background:#eaf3fc}
   .okla-dbb__btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
   /* the buy bar replaces the sticky header while shown */
   html.okla-dbb-on body #header .header-top{visibility:hidden!important;opacity:0!important;pointer-events:none!important;transition:none!important}

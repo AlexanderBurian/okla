@@ -40,14 +40,14 @@
     font:400 11px/15px "Open Sans",Arial,sans-serif!important;color:#1d54aa!important;
   }
   html body #header .header-top .navigation-buttons .okla-exact-header .okla-header-icon{
-    color:#0642a0!important;
+    color:#0642a1!important;
   }
   html body #header .header-top .navigation-buttons .okla-exact-header>:is(button,a):hover{
     background:transparent!important;
   }
   html body #header .header-top .navigation-buttons .okla-exact-header>a.cart-count .okla-cart-symbol svg,
   html body #header .header-top .navigation-buttons .okla-exact-header>a.cart-count .okla-cart-symbol svg path{
-    stroke:#06419e!important;
+    stroke:#0642a1!important;
   }
   html body #header .header-top .navigation-buttons .okla-exact-header>*:focus-visible{
     outline:2px solid #0859d8!important;outline-offset:2px!important;
@@ -62,10 +62,10 @@
     width:100%!important;height:52px!important;min-height:52px!important;
     padding:4px!important;border:1px solid #cedeed!important;
     background:#fff!important;border-radius:13px!important;
-    box-shadow:0 0 0 3px #e9f4ff!important;box-sizing:border-box!important;
+    box-shadow:0 0 0 3px #eaf3fc!important;box-sizing:border-box!important;
   }
   html body #header .header-top .search form.search-form fieldset:focus-within{
-    border-color:#0755ce!important;box-shadow:0 0 0 3px rgba(8,85,208,.18)!important;
+    border-color:#0856d1!important;box-shadow:0 0 0 3px rgba(8,85,208,.18)!important;
   }
   html body #header .header-top .search form.search-form .query-input{
     flex:1 1 auto!important;min-width:0!important;width:0!important;
@@ -84,7 +84,7 @@
     box-shadow:none!important;text-transform:none!important;
   }
   html body #header .header-top .search form.search-form button[type="submit"]:hover{
-    background:#0649b3!important;color:#fff!important;
+    background:#0649b2!important;color:#fff!important;
   }
 }
 /* Tablets: keep native search actions and a compact account/cart set. */
@@ -133,7 +133,7 @@
   html body #header .header-top>.navigation-buttons.okla-header-ready>.okla-header-account .okla-header-icon{
     width:32px!important;height:32px!important;flex:0 0 32px!important;
     display:grid!important;place-items:center!important;
-    border-radius:10px!important;background:#edf4fb!important;
+    border-radius:10px!important;background:#eaf3fc!important;
   }
   html body #header .header-top>.navigation-buttons.okla-header-ready>a.cart-count .okla-cart-symbol{
     display:flex!important;width:31px!important;height:31px!important;
@@ -141,7 +141,7 @@
   }
   html body #header .header-top>.navigation-buttons.okla-header-ready>a.cart-count .okla-cart-symbol svg{
     display:block!important;width:26px!important;height:26px!important;
-    stroke:#06419d!important;
+    stroke:#0642a1!important;
   }
   html body #header .header-top .search form.search-form button[type="submit"]{
     flex-basis:75px!important;width:75px!important;min-width:75px!important;
@@ -192,9 +192,9 @@
   html.okla-header-v92 body #header .header-top>.search form.search-form fieldset{
     display:flex!important;align-items:center!important;gap:6px!important;
     height:52px!important;min-height:52px!important;
-    padding:4px!important;border:1px solid #cbddea!important;border-radius:13px!important;
+    padding:4px!important;border:1px solid #cedeed!important;border-radius:13px!important;
     background:#fff!important;background-image:none!important;
-    box-shadow:0 0 0 3px #eaf4ff!important;
+    box-shadow:0 0 0 3px #eaf3fc!important;
   }
   html.okla-header-v92 body #header .header-top>.search form.search-form fieldset::before{
     display:block!important;content:''!important;
@@ -229,7 +229,7 @@
     content:none!important;display:none!important;
   }
   html.okla-header-v92 body #header .header-top>.search form.search-form button[type="submit"]:hover{
-    color:#fff!important;background:#074fc2!important;
+    color:#fff!important;background:#0751c6!important;
   }
   html.okla-header-v92 body #header .header-top .navigation-buttons>.okla-exact-header{
     display:flex!important;align-items:center!important;
@@ -279,7 +279,7 @@
     flex:0 0 32px!important;width:32px!important;min-width:32px!important;
     height:32px!important;min-height:32px!important;
     border:0!important;border-radius:50%!important;
-    background:#edf4fb!important;box-shadow:none!important;
+    background:#eaf3fc!important;box-shadow:none!important;
     display:grid!important;place-items:center!important;
   }
   html body #header .header-top .navigation-buttons .okla-exact-header .okla-header-copy{
