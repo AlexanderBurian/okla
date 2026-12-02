@@ -20,12 +20,14 @@ html body.type-index #content :is(#okla-gifts .okg-title,#okla-explore .oke-titl
 html body.type-index #content #okla-gifts:not(#oks-a#oks-b#oks-c){
   display:grid!important;grid-template-columns:1fr 1fr!important;gap:20px!important;margin:32px 0 0!important;padding:0!important;
 }
-html body.type-index #content #okla-gifts .okg-card:not(#oks-a#oks-b#oks-c){padding:26px 22px 30px!important;min-width:0!important}
-html body.type-index #content #okla-gifts .okg-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px;margin:20px 0 0}
+/* the model's card: larger corners, title, then a 2 x 2 grid with wide gaps between the rows */
+html body.type-index #content #okla-gifts .okg-card:not(#oks-a#oks-b#oks-c){padding:28px 22px 34px!important;min-width:0!important;border-radius:14px!important}
+html body.type-index #content #okla-gifts .okg-title:not(#oks-a#oks-b#oks-c){font-size:24px!important;font-weight:600!important}
+html body.type-index #content #okla-gifts .okg-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 14px;margin:20px 0 0}
 html body.type-index #content #okla-gifts .okg-tile:not(#oks-a#oks-b#oks-c){display:block!important;min-width:0!important;color:#0b2540!important;text-decoration:none!important}
 html body.type-index #content #okla-gifts .okg-pic{display:block;aspect-ratio:768/435;overflow:hidden;border-radius:8px;background:#0b3f99}
 html body.type-index #content #okla-gifts .okg-pic img{display:block;width:100%;height:100%;object-fit:cover}
-html body.type-index #content #okla-gifts .okg-label{display:block;margin:12px 0 0;color:#0b2540;font:700 17px/1.3 "Open Sans",Arial,sans-serif}
+html body.type-index #content #okla-gifts .okg-label{display:block;margin:14px 0 0;color:#0b2540;font:700 16px/1.3 "Open Sans",Arial,sans-serif}
 html body.type-index #content #okla-gifts .okg-tile:is(:hover,:focus-visible) .okg-label{text-decoration:underline;text-underline-offset:3px}
 html body.type-index #content #okla-gifts .okg-tile:focus-visible{outline:2px solid #0859d8!important;outline-offset:3px!important;border-radius:8px}
 

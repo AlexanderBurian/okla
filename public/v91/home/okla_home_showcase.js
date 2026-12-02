@@ -1,7 +1,8 @@
 /* Okla – three homepage sections in the Best Buy manner, with our own products (okla_home_showcase.css):
    1. #okla-gifts (high up, right under the category circles): two white cards, "Vánoční dárky, které potěší" and
-      "Dárky pro každého na seznamu", each with four tiles - our products on a deep blue stage with a yellow gift
-      (pictures v91/img/gifts/*.webp, made from the shop's own product photos) - each tile opens its category;
+      "Dárky pro každého na seznamu" in the layout of the Best Buy model: tiles with our products on a blue two-step stage
+      and tiles with a photo of people (Unsplash, free licence) set in the blue frame, both with the yellow gift, trees
+      and baubles (pictures v91/img/gifts/*.webp) - each tile opens its category;
    2. #okla-explore (right above the "Novinky" product row): a white card "Vyberte techniku podle oboru" with chips of
       four categories, a big photo of the chosen one and round tiles of its subcategories (names from Shoptet's menu,
       photos of their products from okla_subcats.js; a category with few subcategories is filled up with its own
@@ -30,13 +31,13 @@
    {img:'tech',url:'/elektronicke-multitooly/',label:{cs:'Pro technické nadšence',sk:'Pre technických nadšencov',en:'For tech enthusiasts',hu:'Technikarajongóknak'}},
    {img:'dilna',url:'/merici-technika-a-naradi/',label:{cs:'Pro kutily a dílnu',sk:'Pre kutilov a dielňu',en:'For DIY and the workshop',hu:'Barkácsolóknak és a műhelybe'}},
    {img:'bastl',url:'/esp32-a-vyvojove-desky/',label:{cs:'Pro bastlíře a programátory',sk:'Pre bastličov a programátorov',en:'For makers and coders',hu:'Makereknek és programozóknak'}},
-   {img:'oprava',url:'/endoskopy-a-inspekcni-kamery/',label:{cs:'Pro opraváře',sk:'Pre opravárov',en:'For repairers',hu:'Szerelőknek'}}
+   {img:'rodina',url:'/designove-gadgety/',label:{cs:'Pro celou rodinu',sk:'Pre celú rodinu',en:'For the whole family',hu:'Az egész családnak'}}
   ]},
   {title:{cs:'Dárky pro každého na seznamu',sk:'Darčeky pre každého na zozname',en:'Gifts for everyone on your list',hu:'Ajándék mindenkinek a listán'},tiles:[
-   {img:'ridic',url:'/auto-diagnostika/',label:{cs:'Pro řidiče',sk:'Pre vodičov',en:'For drivers',hu:'Autósoknak'}},
-   {img:'design',url:'/designove-gadgety/',label:{cs:'Pro milovníky designu',sk:'Pre milovníkov dizajnu',en:'For design lovers',hu:'Dizájnkedvelőknek'}},
-   {img:'elektro',url:'/elektricka-mereni/',label:{cs:'Pro elektrikáře',sk:'Pre elektrikárov',en:'For electricians',hu:'Villanyszerelőknek'}},
-   {img:'dum',url:'/vlhkost-a-kvalita-vody/',label:{cs:'Pro dům a stavbu',sk:'Pre dom a stavbu',en:'For home and building',hu:'Házba és építkezéshez'}}
+   {img:'nej',url:'/kapesni-platformy/',label:{cs:'Pro něj',sk:'Pre neho',en:'For him',hu:'Férfiaknak'}},
+   {img:'ni',url:'/chytra-elektronika/',label:{cs:'Pro ni',sk:'Pre ňu',en:'For her',hu:'Nőknek'}},
+   {img:'deti',url:'/mikroskopy/',label:{cs:'Pro děti',sk:'Pre deti',en:'For kids',hu:'Gyerekeknek'}},
+   {img:'prarodice',url:'/prakticke-vychytavky/',label:{cs:'Pro prarodiče',sk:'Pre starých rodičov',en:'For grandparents',hu:'Nagyszülőknek'}}
   ]}
  ];
  function buildGifts(){
@@ -56,10 +57,10 @@
 
  /* ---------- 2. explore by field + inspiration panel ---------- */
  var FIELDS=[
-  {cat:'/merici-technika-a-naradi/',photo:'v91/img/gifts/explore-measure.webp',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
-  {cat:'/elektronicke-multitooly/',photo:'v91/img/side/okla-multi-left.webp',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
-  {cat:'/prakticke-vychytavky/',photo:'v91/img/side/okla-gadget-left.webp',chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
-  {cat:'/prislusenstvi/',photo:'v91/img/side/okla-gadget-right.webp',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
+  {cat:'/merici-technika-a-naradi/',photo:'v91/img/gifts/explore-mereni.webp',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
+  {cat:'/elektronicke-multitooly/',photo:'v91/img/gifts/explore-multi.webp',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
+  {cat:'/prakticke-vychytavky/',photo:'v91/img/gifts/explore-vych.webp',chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
+  {cat:'/prislusenstvi/',photo:'v91/img/gifts/explore-pris.webp',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
  ];
  var TILE_COUNT=8;   /* subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
