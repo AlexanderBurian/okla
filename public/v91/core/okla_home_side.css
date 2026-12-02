@@ -77,7 +77,8 @@ body.in-vyhledavani .okla-side-art,body.in-kontakty .okla-side-art,body.ordering
    deep blue, the picture's own colours, then a light blue-grey for the rest of the page. The picture takes two thirds
    of the margin by the content; its top, bottom and outer side fade into the backdrop. Above it, by the content, the
    heading, a line and a real "Kup teď" button; the text can be selected. Sizes in cqw (with the stage), capped. */
-html.okla-measure-pod:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:var(--okla-pod-page,#c8dcfd)!important;background-image:none!important}
+/* below the stage the backdrop has turned into our grey: the rest of the page is grey */
+html.okla-measure-pod:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:#eef0f3!important;background-image:none!important}
 html.okla-measure-pod body:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f),html.okla-measure-pod body .overall-wrapper:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:transparent!important;background-image:none!important}
 #okla-pod-backdrop{position:absolute;left:0;right:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
 html body .okla-side-art--pod:not(#osp-a#osp-b#osp-c#osp-d){transform:none!important;clip-path:none!important;pointer-events:none}
@@ -166,8 +167,9 @@ html body .okla-side-art--pod .okla-side-pod__hot:focus-visible{outline:2px soli
    product's picture, "Více zde »" - everything in units of the banner's own width, so it keeps its proportions */
 
 /* the spotlight banners are part of the page's backdrop: no box - the page turns from the header's white into a light blue
-   that runs on down the whole page (#okla-pod-backdrop, then the page's own colour) */
-html.okla-spot-page:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:var(--okla-spot-blue,#bbe0f9)!important;background-image:none!important}
+   behind the banners, then fades into our grey (#okla-pod-backdrop) */
+/* under the banners the backdrop fades into our grey (#okla-pod-backdrop): the rest of the page is grey */
+html.okla-spot-page:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:#eef0f3!important;background-image:none!important}
 html.okla-spot-page body:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f),html.okla-spot-page body .overall-wrapper:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:transparent!important;background-image:none!important}
 
 /* the spotlight banner, laid out top to bottom: the heading, the three facts with their pictograms, the product in the

@@ -87,8 +87,8 @@
  }
  /* the backdrop is a layer of its own across the whole page width, placed in the same coordinates as the pictures
     (so its colours meet the picture's own backdrop exactly at any window size): white under the header, turning
-    slowly into the stage's deep blue by the text, the picture's own colours row by row, then a long, slow turn into a
-    light blue (#c8dcfd) that stays for the rest of the page */
+    slowly into the stage's deep blue by the text, the picture's own colours row by row, then a slow turn into our grey
+    (#eef0f3), the page's colour for the rest of the page */
  function podColour(row){
   var BG=STAGE.bg;
   for(var i=1;i<BG.length;i++){if(row<=BG[i][0]){var a=BG[i-1],b=BG[i],t=(row-a[0])/(b[0]-a[0]),A=hex(a[1]),B=hex(b[1]);
@@ -102,14 +102,14 @@
   var hd=document.getElementById('header'),hb=hd?(hd.getBoundingClientRect().bottom+sy)/z:0;
   var top=(ir.top+sy)/z,h=ir.height/z,at=(ar.top+sy)/z,k=h/STAGE.h,BG=STAGE.bg;
   if(!(k>0))return;
-  var end=top+h+1400,stops=[];
+  var end=top+h+700,stops=[];
   /* the header's white turns, slowly and evenly, into exactly the picture's own colour at the row where the picture starts
      to show (its darker top rows stay transparent, okla_home_side.css), then the picture's own colours follow - no
      darker band anywhere */
   var R=STAGE.from,from=podColour(R);
   ease(stops,'#ffffff',from,0,Math.max(320,top-hb+R*k),48);
   BG.forEach(function(p){if(p[0]>R)stops.push(p[1]+' '+(top-hb+p[0]*k).toFixed(1)+'px')});
-  ease(stops,BG[BG.length-1][1],STAGE.page,top-hb+h,end-hb,40);
+  ease(stops,BG[BG.length-1][1],GREY,top-hb+h,end-hb,40);
   var bg=document.getElementById('okla-pod-backdrop');
   if(!bg){bg=document.createElement('div');bg.id='okla-pod-backdrop';bg.setAttribute('aria-hidden','true');document.body.insertBefore(bg,document.body.firstChild)}
   bg.style.top=hb+'px';bg.style.height=(end-hb)+'px';
@@ -183,15 +183,21 @@
   {img:'lcrp1',href:'/fnirsi-lcr-p1-tester-soucastek/',alt:'FNIRSI LCR-P1 tester součástek',head:['Změřte','každou','součástku'],
    facts:[['rlc','R, L, C','odpor, indukčnost, kapacita'],['diode','Diody a tranzistory','pozná je sám'],['screen','Barevný displej','výsledek hned']]}
  ];
- /* the page's own backdrop under the banners: the header's white turning, softly, into a light blue that then runs on
-    down the whole page (the banners have no box: they are part of it) */
+ /* the page's own backdrop under the banners: the header's white turning, softly, into a light blue that stays behind
+    the banners and the category circles, then turns slowly (smootherstep in OKLab) into our grey for the rest of the page
+    (the banners have no box: they are part of it) */
  var SPOT_BLUE='#bbe0f9';
  function spotBackground(){
   var z=window.__oklaDZ||1,sy=window.pageYOffset,hd=document.getElementById('header'),hb=hd?(hd.getBoundingClientRect().bottom+sy)/z:0;
   var bg=document.getElementById('okla-pod-backdrop');
   if(!bg){bg=document.createElement('div');bg.id='okla-pod-backdrop';bg.setAttribute('aria-hidden','true');document.body.insertBefore(bg,document.body.firstChild)}
-  bg.style.top=hb+'px';bg.style.height='520px';
-  bg.style.backgroundImage='linear-gradient(180deg,#ffffff 0px,#ffffff 30px,#f3f9fe 110px,#e3f1fd 190px,#cfe7fb 280px,#c2e3fa 370px,'+SPOT_BLUE+' 460px,'+SPOT_BLUE+' 520px)';
+  /* the blue holds down to the lowest of the banners and the category circles, then fades out */
+  var low=0;['okla-side-left','okla-side-right','okla-cat-circles'].forEach(function(id){var e=document.getElementById(id);if(e){var b=e.getBoundingClientRect();if(b.height)low=Math.max(low,(b.bottom+sy)/z)}});
+  var hold=Math.max(520,Math.round(low-hb+24)),OUT=440;
+  var stops=['#ffffff 0px','#ffffff 30px','#f3f9fe 110px','#e3f1fd 190px','#cfe7fb 280px','#c2e3fa 370px',SPOT_BLUE+' 460px',SPOT_BLUE+' '+hold+'px'];
+  ease(stops,SPOT_BLUE,GREY,hold,hold+OUT,32);
+  bg.style.top=hb+'px';bg.style.height=(hold+OUT)+'px';
+  bg.style.backgroundImage='linear-gradient(180deg,'+stops.join(',')+')';
  }
  function buildSpot(){
   document.documentElement.classList.add('okla-spot-page');document.documentElement.style.setProperty('--okla-spot-blue',SPOT_BLUE);

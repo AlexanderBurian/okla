@@ -1,0 +1,12 @@
+/* Okla – product page, two small fixes:
+   - the product's photo strip under the big picture: every tile exactly 100 x 100 px on every screen (on PC the tile
+     came out 115 px high in a 100 px strip, so the frame of the shown photo was cut off at the bottom); the photos
+     themselves are loaded sharper by okla_product_thumbs.js;
+   - the grey bands in the description (.okla-feature-section, .okla-usecase-band--gray): one grey, the page's own -
+     the band ran across the card in #eef0f3 while the block itself stayed #f3f4f6, so two greys showed. */
+html body #content a.p-thumbnail:not(#opp1#opp2#opp3#opp4#opp5#opp6#opp7#opp8#opp9#opp10#opp11#opp12#opp13#opp14#opp15#opp16#opp17) img{
+  width:100px!important;height:100px!important;max-width:none!important;max-height:none!important
+}
+html body #content #description :is(.okla-feature-section,.okla-usecase-band--gray):not(#opp1#opp2#opp3#opp4#opp5#opp6#opp7#opp8#opp9#opp10#opp11#opp12#opp13#opp14#opp15#opp16#opp17){
+  background:#eef0f3!important;background-image:none!important
+}

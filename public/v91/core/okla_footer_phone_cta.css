@@ -1,37 +1,36 @@
-/* Okla – the call to action at the footer's shop-on-a-phone picture (okla_footer_phone_cta.js). PC: down left of the
-   phone, under the language buttons - the QR code, two lines and a hand-drawn arrow curving into the phone's screen.
-   Phones: over the phone, centred - two lines, "Přidat na plochu" and an arrow down to the phone. Okla navy text,
-   the shop's blue for the arrow and the button. */
+/* Okla – the call to action by the footer's shop-on-a-phone picture (okla_footer_phone_cta.js): right of the phone,
+   no arrow. PC: the phone moves a little left (from under the map) so that it and the call to action both fit in the
+   footer's content, side by side, at its right end. Phones: the phone on the left, the call to action beside it.
+   Okla navy text, the shop's blue button. */
 #okla-fpc{display:none}
-#okla-fpc .okla-fpc__arrow path{fill:none;stroke:#0859d8;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#okla-fpc strong{display:block;color:#0b2540;font-weight:700}
-#okla-fpc span{display:block;color:#33465c}
+#okla-fpc .okla-fpc__title{display:block;margin:0 0 6px;color:#0b2540;font:700 18px/1.25 "Open Sans",Arial,sans-serif}
+#okla-fpc .okla-fpc__text{display:block;margin:0 0 14px;color:#3f4b59;font:400 14px/1.45 "Open Sans",Arial,sans-serif}
+#okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d){
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;height:42px!important;padding:0 18px!important;margin:0!important;
+  border:0!important;border-radius:8px!important;background:#0859d8!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  font:600 14.5px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;text-transform:none!important;box-shadow:none!important;white-space:nowrap!important;transition:background-color .15s ease!important
+}
+#okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d):hover{background:#0751c6!important}
+#okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d):focus-visible{outline:2px solid #0b2540!important;outline-offset:2px!important}
+#okla-fpc .okla-fpc__mail{margin:10px 0 0;color:#56657a;font:400 13px/1.4 "Open Sans",Arial,sans-serif}
+#okla-fpc .okla-fpc__mail a{color:#0859d8;text-decoration:underline;text-underline-offset:2px}
 
 @media(min-width:992px){
+  /* the phone: from under the map to the right end of the content, leaving room for the call to action after it */
+  html body #okla-footer-phone:not(#ofp-a#ofp-b#ofp-c#ofp-d#ofp-e#ofp-f#ofp-g#ofp-h){left:calc(100% - 210px - 32px - 260px)!important}
   html body #okla-footer-content #okla-fpc:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f){display:block!important;position:absolute!important;
-    left:calc(var(--okla-fp-left,0px) - 300px)!important;bottom:26px!important;width:272px!important;margin:0!important;z-index:1!important}
-  #okla-fpc .okla-fpc__m{display:none!important}
-  #okla-fpc .okla-fpc__pc{position:relative;display:flex;align-items:center;gap:12px}
-  #okla-fpc .okla-fpc__qr{flex:none;width:76px;height:76px;padding:4px;border:1px solid #dfe3e8;border-radius:8px;background:#fff;box-sizing:border-box}
-  #okla-fpc .okla-fpc__qr path{fill:#0b2540}
-  #okla-fpc .okla-fpc__txt{min-width:0;padding-right:8px}
-  #okla-fpc .okla-fpc__txt strong{font-size:15px;line-height:1.3;margin:0 0 3px}
-  #okla-fpc .okla-fpc__txt span{font-size:13px;line-height:1.4}
-  /* the arrow from the text's end up into the phone's screen */
-  #okla-fpc .okla-fpc__arrow--pc{position:absolute;right:-92px;top:-66px;width:100px;height:75px;overflow:visible;pointer-events:none}
+    left:calc(100% - 260px)!important;right:auto!important;bottom:44px!important;width:260px!important;margin:0!important;z-index:1!important}
 }
 
 @media(max-width:991px){
-  html body #okla-footer-content #okla-fpc:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f){display:block!important;position:relative!important;order:98!important;flex:none!important;
-    align-self:center!important;width:100%!important;max-width:340px!important;margin:30px auto 0!important;padding:0!important;text-align:center!important}
-  #okla-fpc .okla-fpc__pc{display:none!important}
-  #okla-fpc .okla-fpc__m{position:relative}
-  #okla-fpc .okla-fpc__m strong{font-size:17px;line-height:1.3;margin:0 0 4px}
-  #okla-fpc .okla-fpc__m span{font-size:14px;line-height:1.45;margin:0 auto 14px;max-width:300px}
-  #okla-fpc .okla-fpc__btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;margin:0;border:1px solid #0859d8;border-radius:8px;
-    background:#fff;color:#0859d8;font:600 15px/1 "Open Sans",Arial,sans-serif;cursor:pointer;box-shadow:none}
-  #okla-fpc .okla-fpc__btn:is(:hover,:focus-visible){background:#0859d8;color:#fff}
-  #okla-fpc .okla-fpc__tip{margin:10px auto 0;max-width:300px;font-size:13px;line-height:1.45;color:#33465c}
-  /* the arrow from the button down to the phone, on its left */
-  #okla-fpc .okla-fpc__arrow--m{position:absolute;left:6px;bottom:-66px;width:76px;height:58px;overflow:visible;pointer-events:none}
+  html body #okla-footer-content:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f){position:relative!important}
+  /* the phone to the left, the call to action beside it, in the room on its right */
+  html body #okla-footer-phone:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f#ofq-g#ofq-h#ofq-i#ofq-j#ofq-k#ofq-l#ofq-m#ofq-n){align-self:flex-start!important;margin:28px 0 -1px 4px!important;width:150px!important;height:200px!important}
+  html body #okla-footer-phone img:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f#ofq-g#ofq-h#ofq-i#ofq-j#ofq-k#ofq-l#ofq-m#ofq-n){width:150px!important}
+  html body #okla-footer-content #okla-fpc:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f){display:block!important;position:absolute!important;
+    left:170px!important;right:12px!important;bottom:26px!important;width:auto!important;margin:0!important;z-index:1!important}
+  #okla-fpc .okla-fpc__title{font-size:16.5px}
+  #okla-fpc .okla-fpc__text{font-size:13px;margin-bottom:12px}
+  #okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d){height:40px!important;padding:0 14px!important;font-size:13.5px!important;white-space:normal!important;text-align:center!important}
+  #okla-fpc .okla-fpc__mail{font-size:12px}
 }
