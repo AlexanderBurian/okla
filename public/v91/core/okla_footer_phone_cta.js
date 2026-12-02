@@ -1,6 +1,6 @@
 /* Okla – a call to action by the shop-on-a-phone picture in the footer (okla_footer_bb.js), right of the phone
    (okla_footer_phone_cta.css): "Potřebujete poradit?" - our assistant answers at once, evenings and weekends too -
-   a button that opens the assistant (the chat in the corner, <okla-ai-chat>), and the support e-mail under it.
+   a button that opens the assistant (the chat in the corner, <okla-ai-chat>).
    No arrow. When the chat is not on the page, the button goes to the contact page.
    Also on PC: the footer's "Jazyk webu" moves to the first column on the left.
    Shown in Czech, Slovak, English or Hungarian like the rest of the web. */
@@ -8,10 +8,10 @@
  'use strict';
  if(window.__oklaFooterPhoneCta)return;window.__oklaFooterPhoneCta=true;
  var TEXT={
-  cs:{title:'Potřebujete poradit?',text:'Zeptejte se našeho asistenta – odpoví hned, i večer a o víkendu.',btn:'Zeptat se asistenta',or:'nebo napište na'},
-  sk:{title:'Potrebujete poradiť?',text:'Opýtajte sa nášho asistenta – odpovie hneď, aj večer a cez víkend.',btn:'Opýtať sa asistenta',or:'alebo napíšte na'},
-  en:{title:'Need advice?',text:'Ask our assistant – it answers right away, evenings and weekends too.',btn:'Ask the assistant',or:'or write to'},
-  hu:{title:'Segítség kell?',text:'Kérdezze asszisztensünket – azonnal válaszol, este és hétvégén is.',btn:'Kérdezze az asszisztenst',or:'vagy írjon ide:'}
+  cs:{title:'Potřebujete poradit?',text:'Náš asistent odpoví hned, i o víkendu.',btn:'Zeptat se asistenta',or:'nebo napište na'},
+  sk:{title:'Potrebujete poradiť?',text:'Náš asistent odpovie hneď, aj cez víkend.',btn:'Opýtať sa asistenta',or:'alebo napíšte na'},
+  en:{title:'Need advice?',text:'Our assistant answers right away, weekends too.',btn:'Ask the assistant',or:'or write to'},
+  hu:{title:'Segítség kell?',text:'Asszisztensünk azonnal válaszol, hétvégén is.',btn:'Kérdezze az asszisztenst',or:'vagy írjon ide:'}
  };
  var MAIL='podpora@okla.cz';
  function words(){var l=(window.oklaLang&&window.oklaLang.current)||window.OKLA_LANG||document.documentElement.getAttribute('data-okla-lang')||'cs';return TEXT[l]||TEXT.cs}
@@ -26,13 +26,12 @@
  function build(){
   var phone=document.getElementById('okla-footer-phone'),content=document.getElementById('okla-footer-content');
   if(!phone||!content)return false;
-  var old=document.getElementById('okla-fpc');if(old&&old.getAttribute('data-v')==='2')return true;if(old)old.remove();
+  var old=document.getElementById('okla-fpc');if(old&&old.getAttribute('data-v')==='3')return true;if(old)old.remove();
   var w=words();
-  var box=el('div');box.id='okla-fpc';box.setAttribute('data-v','2');box.setAttribute('data-okla-i18n-skip','');
+  var box=el('div');box.id='okla-fpc';box.setAttribute('data-v','3');box.setAttribute('data-okla-i18n-skip','');
   var btn=el('a','okla-fpc__btn',w.btn);btn.href='/kontakt/';
   btn.addEventListener('click',function(e){if(openChat())e.preventDefault()});
-  var mail=el('p','okla-fpc__mail');mail.append(document.createTextNode(w.or+' '));var a=el('a',null,MAIL);a.href='mailto:'+MAIL;mail.appendChild(a);
-  box.append(el('strong','okla-fpc__title',w.title),el('span','okla-fpc__text',w.text),btn,mail);
+  box.append(el('strong','okla-fpc__title',w.title),el('span','okla-fpc__text',w.text),btn);
   phone.parentNode.insertBefore(box,phone.nextSibling);
   return true;
  }
