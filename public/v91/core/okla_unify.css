@@ -31,15 +31,15 @@ html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#o
 @media(max-width:767px){html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){margin-top:12px!important;margin-bottom:22px!important}}
 
 /* the footer: on phones a very light grey ground; on PC the strip under its line (the copyright) very light grey */
-@media(max-width:991px){html body #footer :is(#okla-footer-shell,.footer-bottom,#okla-footer-content):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#f5f6f8!important}}
-@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#f5f6f8!important}}
+@media(max-width:991px){html body #footer :is(#okla-footer-shell,.footer-bottom,#okla-footer-content):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fdfdfe!important}}
+@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fdfdfe!important}}
 
 /* (the newsletter field's own hover drew a 2 px border - now the same 1 px edge + 1 px inside as every field; the
    newsroom's borderless search fields get the 2 px inside) */
 html body #okla-footer-news form :is(input[type=email],input[name=email]):is(:hover,:focus):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m){border-width:1px!important}
 html body .okla-newsroom :is(input,select):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m){box-shadow:inset 0 0 0 2px #0859d8!important}
 @media(max-width:991px){html body #footer #okla-footer-shell :is(#okla-footer-links,.okla-footer-col,#okla-footer-news,#okla-footer-payrow,.footer-rows,.container,.footer-links-icons,.custom-footer):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:transparent!important;box-shadow:none!important}
-  html body #footer:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#f5f6f8!important}}
+  html body #footer:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fdfdfe!important}}
 
 /* ===== one principle everywhere: the island's own outline is the only line - inside it calm full colours next to each
    other (the boxes inside an island: no edge of their own, a light grey ground; fields in them white without an edge -
@@ -51,7 +51,7 @@ html body #content .ohb-checklist li:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#of
 html body #content :is(.ok97-review-form,.oka-c-form__inner,.okla-rk__step,.okla-rk__consent) :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:transparent!important;background:#fff!important}
 
 /* the footer's strip under its line (the copyright) a shade greyer on PC */
-@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#f5f6f8!important}}
+@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#fdfdfe!important}}
 
 /* the add-on tiles on the product page: an added tile keeps our blue edge also while the pointer is over it */
 html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n),
