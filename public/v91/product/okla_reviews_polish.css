@@ -1,0 +1,44 @@
+/* Okla – product page, "Hodnocení zákazníků": even proportions and rounded corners.
+   - the grey panel: room above the heading, the same padding on every side;
+   - the summary as one white card with rounded corners: the score, the bars and the note side by side, split by thin
+     lines (before: the bars column sat on the grey and only some corners were rounded);
+   - the reviews as a white card with rounded corners; stars and text start under the name, not under the avatar.
+   Phones: the summary's parts one under another, split by lines. Placed over okla_detail.css, okla_detail_tabs.css
+   and okla_unify.css (hence the specificity). */
+html body #content #ok97-review-block.ok97-review-block:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){
+  padding:28px 32px 32px!important;border-radius:12px!important;background:#f5f6f8!important
+}
+html body #content #ok97-review-block .ok97-review-title:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){margin:0 0 20px!important}
+html body #content #ok97-review-block .ok97-review-summary:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){
+  display:grid!important;grid-template-columns:minmax(200px,.8fr) minmax(260px,1.4fr) minmax(240px,1.2fr)!important;gap:0!important;
+  overflow:hidden!important;border:0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important
+}
+html body #content #ok97-review-block .ok97-review-summary:not(.has-bars):not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){grid-template-columns:minmax(200px,.8fr) minmax(240px,2fr)!important}
+html body #content #ok97-review-block .ok97-review-summary>*:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){
+  min-width:0!important;min-height:180px!important;margin:0!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important
+}
+html body #content #ok97-review-block .ok97-review-summary>*+*:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){border-left:1px solid #e6e9ee!important}
+html body #content #ok97-review-block .ok97-review-score:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){padding:26px 24px!important}
+html body #content #ok97-review-block .ok97-review-bars:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){display:flex!important;flex-direction:column!important;justify-content:center!important;padding:26px 32px!important}
+html body #content #ok97-review-block .ok97-review-action:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){padding:26px 32px!important}
+/* the reviews */
+html body #content #ok97-review-block #ratingsList.ok97-native-reviews:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){
+  margin:16px 0 0!important;padding:4px 28px!important;border:0!important;border-radius:12px!important;background:#fff!important;box-shadow:0 1px 2px rgba(16,24,40,.05)!important
+}
+html body #content #ok97-review-block #ratingsList .vote-wrap:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){padding:22px 0!important;border-top:1px solid #e6e9ee!important}
+html body #content #ok97-review-block #ratingsList .vote-wrap:first-child:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){border-top:0!important}
+html body #content #ok97-review-block #ratingsList .vote-header:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){align-items:center!important;gap:12px!important}
+/* stars and text start under the name (avatar 44 px + gap 12 px) */
+html body #content #ok97-review-block #ratingsList :is(.ok97-vote-stars,.vote-content):not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){margin:0 0 0 56px!important;padding:0!important}
+html body #content #ok97-review-block #ratingsList .ok97-vote-stars:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){margin-top:10px!important;margin-bottom:6px!important}
+
+@media(max-width:767px){
+  html body #content #ok97-review-block.ok97-review-block:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){padding:20px 14px 18px!important}
+  html body #content #ok97-review-block .ok97-review-summary:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16),
+  html body #content #ok97-review-block .ok97-review-summary:not(.has-bars):not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){grid-template-columns:1fr!important}
+  html body #content #ok97-review-block .ok97-review-summary>*:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){min-height:0!important}
+  html body #content #ok97-review-block .ok97-review-summary>*+*:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){border-left:0!important;border-top:1px solid #e6e9ee!important}
+  html body #content #ok97-review-block :is(.ok97-review-score,.ok97-review-bars,.ok97-review-action):not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){padding:20px!important}
+  html body #content #ok97-review-block #ratingsList.ok97-native-reviews:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){padding:2px 16px!important}
+  html body #content #ok97-review-block #ratingsList .vote-wrap:not(#orp1#orp2#orp3#orp4#orp5#orp6#orp7#orp8#orp9#orp10#orp11#orp12#orp13#orp14#orp15#orp16){padding:18px 0!important}
+}
