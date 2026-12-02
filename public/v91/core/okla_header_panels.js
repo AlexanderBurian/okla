@@ -1,11 +1,11 @@
 /* Okla – PC header: "Stav objednávky" and "Podpora" open beside the page, as the cart does (okla_cart_panel.js): the
    same panel on the right, full height, over the dimmed and blurred page, sliding in calmly (okla_header_panels.css
    adds only what is inside).
-   Both look like the cart panel: the free delivery sentence and the green bar under the title, rows like the cart's
+   Both look like the cart panel: a sentence and the green bar under the title (here: whether we ship / answer today), rows like the cart's
    products (a grey square with our solid pictogram, a name, one line), "Pokračovat v nákupu" and one blue way on at
    the bottom.
    - Stav objednávky (the clipboard): the parcel lookup (the same as the /stav-objednavky/ page, which then shows the
-     steps), the way of an order in four rows, the help pages with the shop's promises; at the bottom "Přihlásit se"
+     steps), the way of an order as a vertical timeline (four steps joined by a line), the help pages with the shop's promises; at the bottom "Přihlásit se"
      (a guest) or "Moje objednávky" (a customer).
    - Podpora (the headset): the e-mail as a row (a click copies it) with the hours, the contact form (sent with
      "Odeslat zprávu" at the bottom), the help pages.
@@ -122,6 +122,42 @@
   var wv=(Math.min(1,sum/limit)*100).toFixed(1)+'%';
   requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width=wv})});
  }
+ /* the green bar in these two panels is not about delivery: it says whether we work today (Prague time, Czech public
+    holidays): a working day - the bar full, "Dnes odesíláme / odpovídáme, zpravidla / obvykle do 24 hodin" (the shop's
+    own promises); a weekend or a holiday - "v nejbližší pracovní den", the bar filling up to the next working morning */
+ var WORK={
+  cs:{orders:['Dnes odesíláme – zpravidla do 24 hodin','Odešleme v nejbližší pracovní den'],support:['Dnes odpovídáme – obvykle do 24 hodin','Odpovíme v nejbližší pracovní den']},
+  sk:{orders:['Dnes odosielame – spravidla do 24 hodín','Odošleme v najbližší pracovný deň'],support:['Dnes odpovedáme – zvyčajne do 24 hodín','Odpovieme v najbližší pracovný deň']},
+  en:{orders:['We ship today – usually within 24 hours','We ship on the next working day'],support:['We answer today – usually within 24 hours','We answer on the next working day']},
+  hu:{orders:['Ma feladjuk – általában 24 órán belül','A következő munkanapon adjuk fel'],support:['Ma válaszolunk – általában 24 órán belül','A következő munkanapon válaszolunk']}
+ };
+ function pragueNow(){
+  try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};
+   f.forEach(function(x){o[x.type]=x.value});return new Date(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute)}catch(e){return new Date()}
+ }
+ function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+ function workday(d){
+  var w=d.getDay();if(w===0||w===6)return false;
+  var md=(d.getMonth()+1)+'-'+d.getDate();
+  if(['1-1','5-1','5-8','7-5','7-6','9-28','10-28','11-17','12-24','12-25','12-26'].indexOf(md)>=0)return false;
+  var e=easter(d.getFullYear()),gf=new Date(e),em=new Date(e);gf.setDate(e.getDate()-2);em.setDate(e.getDate()+1);
+  return !(d.toDateString()===gf.toDateString()||d.toDateString()===em.toDateString());
+ }
+ function drawWork(p,id){
+  var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs',w=(WORK[l]||WORK.cs)[id==='orders'?'orders':'support'];
+  var now=pragueNow(),on=workday(now),frac=1;
+  if(!on){
+   /* from the start of the days off to the next working morning */
+   var start=new Date(now.getFullYear(),now.getMonth(),now.getDate());while(!workday(new Date(start.getTime()-864e5)))start=new Date(start.getTime()-864e5);
+   var next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);while(!workday(next))next=new Date(next.getTime()+864e5);
+   frac=Math.max(.06,Math.min(1,(now-start)/(next-start)));
+  }
+  p.ship.querySelector('.okla-cpn__ship-text').textContent=on?w[0]:w[1];
+  p.ship.classList.add('is-done');p.ship.classList.add('okla-hp__work');
+  var fill=p.ship.querySelector('.okla-cpn__fill');fill.style.width='0%';
+  var wv=(frac*100).toFixed(1)+'%';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width=wv})});
+ }
  function shell(id){
   if(panels[id])return panels[id];
   var root=el('div','okla-cpn okla-hp');root.id='okla-'+id+'-panel';root.hidden=true;
@@ -180,8 +216,8 @@
   });
   i1.addEventListener('input',function(){err.hidden=true});
   /* the way of an order: four rows like products */
-  var how=section(w2.how),ics=['orders','box','truck','home'];
-  w2.steps.forEach(function(st,k){how.appendChild(row(null,ics[k],st[0],st[1]))});
+  var how=section(w2.how),ics=['orders','box','truck','home'];how.classList.add('okla-hp__sec--timeline');
+  w2.steps.forEach(function(st,k){var r=row(null,ics[k],st[0],st[1]);r.classList.add('okla-hp__row--step');how.appendChild(r)});
   /* help: the shop's promises in the rows' lines */
   var f=w2.facts,more=section(w.more);
   more.append(
@@ -279,7 +315,7 @@
   try{window.oklaCartPanel&&window.oklaCartPanel.close()}catch(e){}
   clearTimeout(closing);p.root.classList.remove('is-closing');
   p.root.hidden=false;current=p;document.documentElement.classList.add('okla-cpn-lock');
-  p.scroll.scrollTop=0;drawShip(p);
+  p.scroll.scrollTop=0;drawWork(p,id);
   requestAnimationFrame(function(){p.root.classList.add('is-open')});
   setTimeout(function(){try{(p.focusAfter||p.close).focus({preventScroll:true})}catch(e){}},p.focusAfter?650:0);
  }
