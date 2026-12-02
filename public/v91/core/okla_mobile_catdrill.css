@@ -1,5 +1,5 @@
 /* Okla – phones: the Katalog panel's subcategories open right under their category (okla_mobile_catdrill.js): the
-   category's arrow turns down, the list slides open below on a light grey ground, a little indented - "Zobrazit vše"
+   category's arrow turns down, the list slides open below on the white, a little indented - "Zobrazit vše"
    first in our blue, then the subcategories with a small product photo each */
 @media(max-width:767px){
   #okla-v61-drawer .okm61-drawer-body>.okm61-drawer-list>.okm61-cat-row .okm61-cat-row-chevron svg{transition:transform .22s ease!important}
@@ -8,14 +8,14 @@
   #okla-v61-drawer .okm61-drawer-body>.okm61-drawer-list>.okm61-cat-row.is-expanded .okm61-cat-row-chevron svg{transform:rotate(90deg)!important}
 
   /* the sliding box: its height follows the list (grid rows 0fr -> 1fr) */
-  #okla-v61-drawer .okla-cd-sub{display:grid!important;grid-template-rows:0fr!important;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1)!important;background:#f5f6f8!important}
+  #okla-v61-drawer .okla-cd-sub{display:grid!important;grid-template-rows:0fr!important;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1)!important;background:#fff!important}
   #okla-v61-drawer .okla-cd-sub.is-open{grid-template-rows:1fr!important;border-bottom:1px solid #eef0f3!important}
   #okla-v61-drawer .okla-cd-sub__in{min-height:0!important;overflow:hidden!important}
   #okla-v61-drawer .okla-cd-sub__list{padding:4px 0 8px!important}
   #okla-v61-drawer .okla-cd-sub .okm61-cat-row{min-height:52px!important;padding:8px 16px 8px 38px!important;gap:12px!important;border-bottom:0!important;background:transparent!important;font-size:15px!important;font-weight:500!important}
-  #okla-v61-drawer .okla-cd-sub .okm61-cat-row:active{background:#eef0f3!important}
+  #okla-v61-drawer .okla-cd-sub .okm61-cat-row:active{background:#fff!important}
   #okla-v61-drawer .okla-cd-sub .okla-cd__all .okm61-cat-row-label{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font-weight:700!important}
-  #okla-v61-drawer .okla-cd-sub .okla-cd__icon{flex:0 0 32px!important;width:32px!important;height:32px!important;border-radius:8px!important;background:#fff!important;overflow:hidden!important}
+  #okla-v61-drawer .okla-cd-sub .okla-cd__icon{flex:0 0 32px!important;width:32px!important;height:32px!important;border-radius:0!important;background:transparent!important;overflow:hidden!important}
   #okla-v61-drawer .okla-cd-sub .okla-cd__icon img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
   #okla-v61-drawer .okla-cd-sub .okla-cd__icon img:not([src]){visibility:hidden!important}
   #okla-v61-drawer .okla-cd-sub .okm61-cat-row-chevron{color:#9aa6b5!important}
