@@ -65,7 +65,17 @@
  var TILE_COUNT=8;   /* subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
  /* Shoptet's listing photos are 100 px; the same address gives a sharper one for the round tiles */
- function sharp(u){return String(u||'').replace(/([?&])x=\d+&y=\d+/,'$1x=240&y=240')}
+ function sharp(u){return String(u||'').replace(/([?&])x=\d+&y=\d+/,'$1x=480&y=480')}
+ /* our own clean cut-outs (v91/img/cut, from the shop's 1200 px originals) for the products that have one, keyed by
+    the number Shoptet puts at the start of the photo's file name */
+ var CUT={'443':'flipperone','49':'tdeckplus','280':'tencoder','211':'aos03','422-8':'2c23t','389':'th104','175':'a616','178':'g50',
+  '271':'tdisplay','431-7':'tlora','274':'waveshare','184':'p80','181':'b313','416-7':'lcrp1','392':'kingbolen','386':'ec02',
+  '217':'id32','223':'tv15','425-7':'fnb58','419-8':'wmt10','265':'gm8902'};
+ function photoOf(u,img){
+  var m=String(u||'').match(/\/user\/shop\/[^/]+\/(\d+(?:-\d+)?)_/),k=m&&CUT[m[1]];
+  if(k){img.classList.add('is-cut');return base+'v91/img/cut/'+k+'.webp'}
+  return sharp(u);
+ }
  /* the same round tile as the homepage category circles (okcc-*): grey circle, the photo in it, the name under it */
  function circle(href,label,cls){
   var a=el('a','oke-tile okcc-item'+(cls?' '+cls:''));a.href=href;
@@ -82,12 +92,12 @@
   var used={};
   var pics=(S&&S.images&&subs.length)?S.images(f.cat,subs):Promise.resolve({});
   pics.then(function(map){
-   Object.keys(made).forEach(function(h){var src=map&&map[h];if(src){made[h].img.src=sharp(src);used[src]=1}else made[h].a.classList.add('is-empty')});
+   Object.keys(made).forEach(function(h){var src=map&&map[h];if(src){made[h].img.src=photoOf(src,made[h].img);used[src]=1}else made[h].a.classList.add('is-empty')});
    var need=TILE_COUNT-subs.length;
    if(need<=0||!S||!S.products)return;
    return S.products(f.cat).then(function(items){
     (items||[]).filter(function(p){return p.s&&!used[p.s]}).slice(0,need).forEach(function(p){
-     var c=circle(p.u,p.t,'oke-tile--product');c.img.src=sharp(p.s);box.appendChild(c.a);
+     var c=circle(p.u,p.t,'oke-tile--product');c.img.src=photoOf(p.s,c.img);box.appendChild(c.a);
     });
    });
   }).catch(function(){}).then(function(){box.dispatchEvent(new Event('scroll'))});
@@ -142,9 +152,9 @@
   h.append(em,document.createTextNode(t({cs:' nápady a inspiraci pro váš další projekt.',sk:' nápady a inšpiráciu pre váš ďalší projekt.',en:' ideas and inspiration for your next project.',hu:' ötleteket és inspirációt a következő projektjéhez.'})));
   var btn=own(el('a','oke-panel__btn',t({cs:'Číst magazín',sk:'Čítať magazín',en:'Read the magazine',hu:'Magazin olvasása'})));btn.href='/nase-novinky/';
   txt.append(h,btn);panel.appendChild(txt);
-  [['oke-shot oke-shot--a','v91/img/gifts/panel-flipperone.webp','/elektronicke-multitooly/',{cs:'Elektronické multitooly',sk:'Elektronické multitooly',en:'Electronic multitools',hu:'Elektronikus multitoolok'}],
-   ['oke-shot oke-shot--b','v91/img/deals/th104.webp','/merici-technika-a-naradi/',{cs:'Měřicí technika',sk:'Meracia technika',en:'Measuring instruments',hu:'Mérőműszerek'}],
-   ['oke-shot oke-shot--c','v91/img/promo/lilygo-hand.webp','/kapesni-platformy/',{cs:'Kapesní platformy',sk:'Vreckové platformy',en:'Pocket platforms',hu:'Zsebplatformok'}]].forEach(function(s){
+  [['oke-shot oke-shot--a','v91/img/gifts/panel-tv15.webp','/yesido-tv15-bezdratovy-hdmi-adapter/',{cs:'YESIDO TV15 bezdrátový HDMI adaptér',sk:'YESIDO TV15 bezdrôtový HDMI adaptér',en:'YESIDO TV15 wireless HDMI adapter',hu:'YESIDO TV15 vezeték nélküli HDMI adapter'}],
+   ['oke-shot oke-shot--b','v91/img/gifts/panel-tdeckplus.webp','/lilygo-t-deck-plus-kapesni-esp32-komunikator/',{cs:'LILYGO T-Deck Plus',sk:'LILYGO T-Deck Plus',en:'LILYGO T-Deck Plus',hu:'LILYGO T-Deck Plus'}],
+   ['oke-shot oke-shot--c','v91/img/gifts/panel-2c23t.webp','/fnirsi-2c23t-osciloskop-multimetr-a-generator-3v1/',{cs:'FNIRSI 2C23T osciloskop, multimetr a generátor',sk:'FNIRSI 2C23T osciloskop, multimeter a generátor',en:'FNIRSI 2C23T oscilloscope, multimeter and generator',hu:'FNIRSI 2C23T oszcilloszkóp, multiméter és generátor'}]].forEach(function(s){
    var a=el('a',s[0]);a.href=s[2];a.setAttribute('aria-label',t(s[3]));a.appendChild(img(base+s[1],''));panel.appendChild(a);
   });
   sec.append(card,panel);

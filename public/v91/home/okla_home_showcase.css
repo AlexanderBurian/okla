@@ -63,6 +63,8 @@ html body.type-index #content #okla-explore .okcc-circle{
 /* the shop's photos have a white ground: multiplied, it disappears into the grey */
 html body.type-index #content #okla-explore .okcc-photo{display:block;width:74%;height:74%;object-fit:contain;mix-blend-mode:multiply;-webkit-user-drag:none}
 html body.type-index #content #okla-explore .okcc-photo:not([src]){visibility:hidden}
+/* our own cut-outs: no white ground to hide, a soft shadow under the product */
+html body.type-index #content #okla-explore .okcc-photo.is-cut{width:70%;height:70%;mix-blend-mode:normal;filter:drop-shadow(0 6px 8px rgba(8,29,58,.16))}
 html body.type-index #content #okla-explore .okcc-name{
   display:-webkit-box;max-width:116px;overflow:hidden;color:#081d3a;font:700 14px/1.3 "Open Sans",Arial,sans-serif;letter-spacing:0;-webkit-line-clamp:2;-webkit-box-orient:vertical
 }
@@ -79,8 +81,8 @@ html body.type-index #content #okla-explore .oke-arrow--prev::before{transform:r
 html body.type-index #content #okla-explore .oke-arrow[hidden]:not(#oks-a#oks-b#oks-c){display:none!important}
 html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):hover{box-shadow:0 3px 12px rgba(16,24,40,.24)!important}
 html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid #0859d8!important;outline-offset:2px!important}
-html body.type-index #content #okla-explore .oke-arrow--prev:not(#oks-a#oks-b#oks-c){left:8px!important}
-html body.type-index #content #okla-explore .oke-arrow--next:not(#oks-a#oks-b#oks-c){right:16px!important}
+html body.type-index #content #okla-explore .oke-arrow--prev:not(#oks-a#oks-b#oks-c){left:-16px!important}
+html body.type-index #content #okla-explore .oke-arrow--next:not(#oks-a#oks-b#oks-c){right:6px!important}
 
 /* the inspiration panel: the colours and layout of its model - a violet-to-blue text block, two violet squares in
    the middle and a tall deep violet one on the right, products large in them, a white button */
@@ -102,12 +104,12 @@ html body.type-index #content #okla-explore .oke-panel__btn:not(#oks-a#oks-b#oks
 html body.type-index #content #okla-explore .oke-panel__btn:not(#oks-a#oks-b#oks-c):hover{background:#f0ecfa!important}
 html body.type-index #content #okla-explore .oke-panel__btn:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid #ffe600!important;outline-offset:3px!important}
 html body.type-index #content #okla-explore .oke-shot{position:relative;display:block;min-width:0;min-height:0;overflow:hidden}
-html body.type-index #content #okla-explore .oke-shot img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(30,0,70,.35))}
+html body.type-index #content #okla-explore .oke-shot img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(30,0,70,.38))}
 html body.type-index #content #okla-explore .oke-shot:focus-visible{outline:2px solid #ffe600!important;outline-offset:-4px!important}
 html body.type-index #content #okla-explore .oke-shot--a{grid-column:2;grid-row:1;background:#7f00cf}
 html body.type-index #content #okla-explore .oke-shot--b{grid-column:2;grid-row:2;background:#a000ff}
 html body.type-index #content #okla-explore .oke-shot--c{grid-column:3;grid-row:1/3;background:#5b0fa0}
-html body.type-index #content #okla-explore .oke-shot--c img{inset:5% 3% 0;width:94%;height:95%;object-position:bottom center}
+html body.type-index #content #okla-explore .oke-shot--c img{inset:9% 8%;width:84%;height:82%;object-position:center}
 
 /* ---------- 3. shop with confidence ---------- */
 html body.type-index #content #okla-trust:not(#oks-a#oks-b#oks-c){

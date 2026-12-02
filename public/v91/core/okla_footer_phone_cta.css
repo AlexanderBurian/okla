@@ -3,6 +3,10 @@
    footer's content, side by side, at its right end. Phones: the phone on the left, the call to action beside it.
    Okla navy text, the shop's blue button. */
 #okla-fpc{display:none}
+/* Praha on the footer's map in the same white as the other regions */
+html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path.is-prague:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){fill:#fff!important}
+/* "Jazyk webu" moved under the first column (PC): room above it */
+@media(min-width:992px){html body #okla-footer-links .okla-lang-head.okla-lang-head--left:not(#ofl-a#ofl-b#ofl-c){margin-top:26px!important}}
 #okla-fpc .okla-fpc__title{display:block;margin:0 0 6px;color:#0b2540;font:700 18px/1.25 "Open Sans",Arial,sans-serif}
 #okla-fpc .okla-fpc__text{display:block;margin:0 0 14px;color:#3f4b59;font:400 14px/1.45 "Open Sans",Arial,sans-serif}
 #okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d){

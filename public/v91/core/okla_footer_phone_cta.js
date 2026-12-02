@@ -2,6 +2,7 @@
    (okla_footer_phone_cta.css): "Potřebujete poradit?" - our assistant answers at once, evenings and weekends too -
    a button that opens the assistant (the chat in the corner, <okla-ai-chat>), and the support e-mail under it.
    No arrow. When the chat is not on the page, the button goes to the contact page.
+   Also on PC: the footer's "Jazyk webu" moves to the first column on the left.
    Shown in Czech, Slovak, English or Hungarian like the rest of the web. */
 (function(){
  'use strict';
@@ -36,4 +37,24 @@
   return true;
  }
  var tries=0;(function again(){if(build()||++tries>40)return;setTimeout(again,250)})();
+
+ /* PC: "Jazyk webu" (heading + the language buttons, okla_i18n.js) under the first column ("Nakupování") on the left,
+    where there is room above the newsletter; phones keep it where the footer puts it */
+ var pc=window.matchMedia?matchMedia('(min-width:992px)'):{matches:true,addListener:function(){}},home=null,busy=false;
+ function placeLang(){
+  if(busy)return;
+  var links=document.getElementById('okla-footer-links'),head=links&&links.querySelector('.okla-lang-head'),lang=head&&head.nextElementSibling;
+  if(!head||!lang||!lang.classList.contains('okla-lang'))return;
+  var first=links.querySelector(':scope>.okla-footer-col');
+  if(!home&&head.parentNode!==first)home=head.parentNode;
+  var target=pc.matches?first:home;
+  if(!target||head.parentNode===target)return;
+  busy=true;target.append(head,lang);head.classList.toggle('okla-lang-head--left',target===first);busy=false;
+ }
+ (function wait(n){var links=document.getElementById('okla-footer-links');
+  if(!links||!links.querySelector('.okla-lang')){if(n<40)setTimeout(function(){wait(n+1)},250);return}
+  placeLang();
+  if(window.MutationObserver)new MutationObserver(function(){if(!busy)setTimeout(placeLang,0)}).observe(links,{childList:true,subtree:true});
+  if(pc.addEventListener)pc.addEventListener('change',placeLang);else pc.addListener(placeLang);
+ })(0);
 })();
