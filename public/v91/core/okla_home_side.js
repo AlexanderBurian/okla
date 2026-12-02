@@ -399,7 +399,11 @@
       so the page above it can turn from the header's white into the blue slowly */
    /* on a laptop the whole page is drawn smaller (window.__oklaDZ < 1): there the stage takes nearly the whole margin
       instead of two thirds, so the products do not come out too small */
-   var UNDER=16,DROP=260,pw=Math.ceil(space*(z<0.95?0.97:2/3)+UNDER);
+   var UNDER=16,DROP=z<0.95?170:260,pw=Math.ceil(space*(z<0.95?0.97:2/3)+UNDER);
+   /* laptops: the margin is narrow, so the stage picture is drawn larger than it (up to 1.9x, about 440 px), anchored
+      at the content's edge; its outer side runs out past the window's edge, where it fades into the backdrop anyway */
+   var big=z<0.95?Math.min(1.9,Math.max(1,440/pw)):1;
+   left.style.setProperty('--okla-pod-k',big.toFixed(3));right.style.setProperty('--okla-pod-k',big.toFixed(3));
    left.style.width=pw+'px';right.style.width=pw+'px';
    left.style.top=right.style.top=(c.top+sy+DROP)+'px';
    left.style.left=(c.left+sx-pw+UNDER)+'px';

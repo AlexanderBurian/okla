@@ -119,6 +119,11 @@ html body .okla-side-art--pod:not(#osp-a#osp-b#osp-c#osp-d){transform:none!impor
 .okla-side-art--pod.okla-side-art--pod-dark a.okla-side-pod__btn:active{box-shadow:0 3px 10px rgba(60,30,0,.24)}
 .okla-side-art--pod.okla-side-art--pod-dark a.okla-side-pod__btn:focus-visible{outline-color:#0b2540}
 .okla-side-art--pod.okla-side-art--pod-short .okla-side-pod__pic{margin-top:-32cqw}
+/* laptops (okla_home_side.js sets --okla-pod-k above 1): the picture larger than the margin, kept at the content's edge,
+   its outer side past the window's edge (clipped, no sideways scrolling) */
+.okla-side-art--pod .okla-side-pod__pic{width:calc(100% * var(--okla-pod-k,1))}
+.okla-side-art--pod.okla-side-art--left .okla-side-pod__pic{margin-left:calc(100% - 100% * var(--okla-pod-k,1))}
+html.okla-measure-pod:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f#osp-g),html.okla-measure-pod body:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f#osp-g){overflow-x:clip!important}
 
 /* Homepage promo (okla_home_side.js promoBlock, one page load in five), one to one like the big shops' side banners:
    both margins, 24 px from the content, level with the first island's top, an upright rectangle (1 : 3) with no
