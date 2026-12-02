@@ -23,7 +23,7 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__re
   /* the phone: from under the map to the right end of the content, leaving room for the call to action after it */
   html body #okla-footer-phone:not(#ofp-a#ofp-b#ofp-c#ofp-d#ofp-e#ofp-f#ofp-g#ofp-h){left:calc(100% - 210px - 32px - 260px)!important}
   html body #okla-footer-content #okla-fpc:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f){display:block!important;position:absolute!important;
-    left:calc(100% - 210px)!important;right:auto!important;bottom:52px!important;width:210px!important;margin:0!important;z-index:1!important}
+    left:calc(100% - 236px)!important;right:auto!important;bottom:52px!important;width:220px!important;margin:0!important;z-index:1!important}
 }
 
 @media(max-width:991px){

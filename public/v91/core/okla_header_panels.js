@@ -195,6 +195,75 @@
   p.go.onclick=onClick?function(e){if(e.button>0||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();onClick()}:null;
  }
 
+ /* ---- colour and a little life in both panels (in the manner of the big shops' cart drawers):
+    - "Mohlo by se vám hodit": one product card at a time on a light blue card, arrows to go through five of our bold
+      products, the visitor's price, "Přidat" (into the cart through the shop's own cart action, then the cart panel opens);
+    - a light yellow card with our mascot: in Stav objednávky the 2-year warranty, in Podpora the chat assistant ---- */
+ var REC=[['/fnirsi-fnb58-usb-tester-rychleho-nabijeni/','fnb58'],['/lilygo-t-deck-plus-kapesni-esp32-komunikator/','tdeckplus'],
+  ['/aneng-th104-bezkontaktni-infracerveny-teplomer-s-barevnym-displejem-50-az-550-c/','th104'],['/fnirsi-lcr-p1-tester-soucastek/','lcrp1'],['/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/','wmt10']];
+ var XT={
+  cs:{rec:'Mohlo by se vám hodit',add:'Přidat',adding:'Přidávám…',prev:'Předchozí',next:'Další',
+   warrT:'2 roky záruka',warrL:'Na zboží pro spotřebitele. Reklamaci vyřídíte online.',warrB:'Reklamace',
+   chatT:'Zeptejte se asistenta',chatL:'Odpoví hned, i večer a o víkendu.',chatB:'Zeptat se'},
+  sk:{rec:'Mohlo by sa vám hodiť',add:'Pridať',adding:'Pridávam…',prev:'Predchádzajúce',next:'Ďalšie',
+   warrT:'2 roky záruka',warrL:'Na tovar pre spotrebiteľov. Reklamáciu vybavíte online.',warrB:'Reklamácia',
+   chatT:'Opýtajte sa asistenta',chatL:'Odpovie hneď, aj večer a cez víkend.',chatB:'Opýtať sa'},
+  en:{rec:'You might like',add:'Add',adding:'Adding…',prev:'Previous',next:'Next',
+   warrT:'2-year warranty',warrL:'On consumer goods. Claims are handled online.',warrB:'Claims',
+   chatT:'Ask our assistant',chatL:'It answers right away, evenings and weekends too.',chatB:'Ask'},
+  hu:{rec:'Ez is jól jöhet',add:'Hozzáadás',adding:'Hozzáadás…',prev:'Előző',next:'Következő',
+   warrT:'2 év garancia',warrL:'Fogyasztói termékekre. A reklamációt online intézheti.',warrB:'Reklamáció',
+   chatT:'Kérdezze az asszisztenst',chatL:'Azonnal válaszol, este és hétvégén is.',chatB:'Kérdezek'}
+ };
+ function xt(){var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs';return XT[l]||XT.cs}
+ function catalogItem(u){var c=window.OKLA_V86_CATALOG||{};for(var k in c){var x=c[k];if(x&&x.url&&x.url.indexOf(u)>=0&&x.pid&&x.prc&&x.available!==false)return x}return null}
+ function recCard(){
+  var x=xt(),base=window.__oklaAssetBase||'';
+  var sec=el('section','okla-hp__rec');sec.appendChild(el('h3','okla-hp__h',x.rec));
+  var card=el('div','okla-hp__rcard'),prev=el('button','okla-hp__rnav okla-hp__rnav--prev'),next=el('button','okla-hp__rnav okla-hp__rnav--next');
+  prev.type=next.type='button';prev.setAttribute('aria-label',x.prev);next.setAttribute('aria-label',x.next);
+  prev.innerHTML=icon('M15 6l-6 6 6 6');next.innerHTML=icon(CHEV_R);
+  var view=el('div','okla-hp__rview');card.append(prev,view,next);sec.appendChild(card);
+  var list=[],i=0;
+  function draw(){
+   var it=list[i];view.textContent='';if(!it)return;
+   var pic=el('a','okla-hp__rpic');pic.href=it.x.url;var im=el('img');im.src=base+'v91/img/cut/'+it.cut+'.webp';im.alt='';im.decoding='async';pic.appendChild(im);
+   var tx=el('div','okla-hp__rtx'),nm=el('a','okla-hp__rnm',it.x.name);nm.href=it.x.url;
+   var pr=el('span','okla-hp__rpr',money(it.x.price)),btn=el('button','okla-hp__radd',x.add);btn.type='button';
+   btn.addEventListener('click',function(){
+    if(btn.disabled)return;btn.disabled=true;btn.textContent=x.adding;
+    var f=new URLSearchParams();f.set('productId',it.x.pid);f.set('priceId',it.x.prc);f.set('amount','1');f.set('language','cs');
+    var tk='';try{tk=(window.shoptet&&shoptet.csrf&&shoptet.csrf.token)||''}catch(e){}if(tk)f.set('__csrf__',tk);
+    window.__oklaXsellAdding=true;
+    fetch('/action/Cart/addCartItem/',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest','Accept':'application/json, text/html'},body:f.toString()})
+     .then(function(r){if(!r.ok)throw 0;
+      try{if(window.shoptet&&shoptet.cartShared&&shoptet.cartShared.getCartContent)shoptet.cartShared.getCartContent()}catch(e){}
+      setTimeout(function(){window.__oklaXsellAdding=false},400);
+      hide();setTimeout(function(){try{window.oklaCartPanel&&window.oklaCartPanel.open()}catch(e){}},420);
+     }).catch(function(){window.__oklaXsellAdding=false;btn.disabled=false;btn.textContent=x.add});
+   });
+   tx.append(nm,pr,btn);view.append(pic,tx);
+   prev.hidden=next.hidden=list.length<2;
+  }
+  prev.addEventListener('click',function(){i=(i-1+list.length)%list.length;draw()});
+  next.addEventListener('click',function(){i=(i+1)%list.length;draw()});
+  function fill(){list=REC.map(function(r){var it=catalogItem(r[0]);return it?{x:it,cut:r[1]}:null}).filter(Boolean);sec.hidden=!list.length;i=0;draw()}
+  fill();if(!list.length&&window.oklaLiveCatalog&&window.oklaLiveCatalog.ready)window.oklaLiveCatalog.ready.then(fill);
+  return sec;
+ }
+ function mascotCard(kind){
+  var x=xt(),base=window.__oklaAssetBase||'',isChat=kind==='chat';
+  var box=el('section','okla-hp__promo okla-hp__promo--'+kind);
+  var im=el('img','okla-hp__pimg');im.src=base+'v91/img/'+(isChat?'okla-manul-avatar.webp':'okla-manul-warranty.webp');im.alt='';im.decoding='async';
+  var tx=el('div','okla-hp__ptx');tx.append(el('strong','okla-hp__pt',isChat?x.chatT:x.warrT),el('span','okla-hp__pl',isChat?x.chatL:x.warrL));
+  var a=el('a','okla-hp__pbtn',isChat?x.chatB:x.warrB);a.href=isChat?'/kontakt/':'/reklamace/';
+  if(isChat)a.addEventListener('click',function(e){
+   var host=document.querySelector('okla-ai-chat'),root=host&&host.shadowRoot,l=root&&root.querySelector('.launcher');
+   if(!l)return;e.preventDefault();hide();setTimeout(function(){var pn=root.querySelector('.panel');if(!(pn&&pn.classList.contains('open')))l.click()},420);
+  });
+  box.append(im,tx,a);return box;
+ }
+
  /* ---- Stav objednávky ---- */
  function fillOrders(p,w){
   var w2=t2(),b=p.body;b.textContent='';
@@ -226,7 +295,7 @@
    row('/doprava-a-platba/','truck',w.shipping,f[0][1]+' '+f[0][2]),
    row('/kontakt/','form',w.contact,MAIL,function(){open('support')})
   );
-  b.append(look,how,more);
+  b.append(look,how,mascotCard('warranty'),recCard(),more);
   /* the way on: all the orders (a customer) or signing in (a guest) */
   if(guest())footButton(p,w.signInBtn,'/login/',function(){hide();var a=document.querySelector('#header .okla-header-account');setTimeout(function(){if(a)a.click();else location.href='/login/'},380)});
   else footButton(p,w.mine,'/klient/objednavky/');
@@ -298,7 +367,7 @@
    row('/reklamacni-rad/','shield',w.complaint,w2.facts[2][2]),
    row('/jak-nakupovat/','bag',w.howto,null)
   );
-  b.append(top,cf.sec,help);
+  b.append(top,mascotCard('chat'),cf.sec,help,recCard());
   footButton(p,w2.send,'#',function(){if(cf.form.requestSubmit)cf.form.requestSubmit();else cf.form.dispatchEvent(new Event('submit',{cancelable:true}))});
   p.focusAfter=null;
  }

@@ -141,8 +141,11 @@
   function draw(){ind.style.setProperty('transform','translateX('+x.toFixed(2)+'px)','important');ind.style.setProperty('width',Math.max(0,w).toFixed(2)+'px','important')}
   function target(){
    var a=ul.querySelector(':scope > li.active > a');if(!a)return false;
-   var u=ul.getBoundingClientRect(),r=a.getBoundingClientRect();if(!r.width)return false;
-   tx=r.left-u.left-ul.clientLeft;tw=r.width;return true;
+   /* layout offsets, not screen rectangles: on PC the page is drawn scaled (zoom), the bar moves in layout pixels */
+   var li=a.parentElement;if(!a.offsetWidth)return false;
+   if(li.offsetParent===ul&&a.offsetParent===li){tx=li.offsetLeft+a.offsetLeft;tw=a.offsetWidth;return true}
+   var u=ul.getBoundingClientRect(),r=a.getBoundingClientRect(),z=ul.offsetWidth?u.width/ul.offsetWidth:1;
+   tx=(r.left-u.left)/z-ul.clientLeft;tw=r.width/z;return true;
   }
   function step(t){
    var dt=Math.min(0.032,(t-last)/1000||0.016);last=t;

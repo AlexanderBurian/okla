@@ -171,17 +171,84 @@
   [['prev','Předchozí obrázek','m14.5 6-6 6 6 6',-1],['next','Další obrázek','m9.5 6 6 6-6 6',1]].forEach(function(b){
    var btn=el('button','okla-pnav okla-pnav--'+b[0]);btn.type='button';btn.setAttribute('aria-label',b[1]);
    btn.appendChild(icon(b[2]));
-   btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();step(b[3])});
+   btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();slide(pi,b[3])});
    pi.appendChild(btn);
   });
-  var x0=null,y0=0;
+  /* smooth swipe: the picture follows the finger, the next (or previous) one comes in beside it; let go past a quarter
+     of the width (or with a quick flick) and it slides the rest of the way by itself, otherwise it springs back.
+     Up/down movement stays the page's scroll. */
+  var x0=null,y0=0,t0=0,dx=0,mode=0,g=null;
   pi.addEventListener('touchstart',function(e){
-   if(e.touches.length===1&&!e.target.closest('.okla-pnav')){x0=e.touches[0].clientX;y0=e.touches[0].clientY}else x0=null;
+   if(busy||e.touches.length!==1||e.target.closest('.okla-pnav')){x0=null;return}
+   x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();dx=0;mode=0;
   },{passive:true});
-  pi.addEventListener('touchend',function(e){
-   if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
-   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){swipedAt=Date.now();step(dx<0?1:-1)}
-  },{passive:true});
+  pi.addEventListener('touchmove',function(e){
+   if(x0===null)return;var t=e.touches[0],mx=t.clientX-x0,my=t.clientY-y0;
+   if(!mode){if(Math.abs(mx)<8&&Math.abs(my)<8)return;mode=Math.abs(mx)>Math.abs(my)?1:2}
+   if(mode!==1)return;
+   if(e.cancelable)e.preventDefault();
+   dx=mx;var d=dx<0?1:-1;
+   if(!g||g.d!==d){if(g)g.drop();g=ghost(pi,d)}
+   if(!g){x0=null;return}
+   g.move(dx);
+  },{passive:false});
+  function end(){
+   if(x0===null)return;x0=null;
+   if(mode!==1||!g)return;
+   swipedAt=Date.now();
+   var w=g.w,fast=Math.abs(dx)>30&&Math.abs(dx)/Math.max(1,Date.now()-t0)>0.5;
+   if(Math.abs(dx)>w*0.25||fast)g.finish();else g.back();
+   g=null;
+  }
+  pi.addEventListener('touchend',end,{passive:true});
+  pi.addEventListener('touchcancel',end,{passive:true});
+ }
+ /* the main picture and a copy of the neighbouring one, moved together */
+ var busy=false,EASE='transform .3s cubic-bezier(.2,.7,.25,1)';
+ function mainImg(pi){return pi.querySelector('a.p-main-image img')||pi.querySelector('img:not(.okla-pghost)')}
+ function neighbour(d){
+  var t=thumbLinks();if(t.length<2)return null;
+  var i=-1;for(var j=0;j<t.length;j++)if(t[j].classList.contains('highlighted')){i=j;break}
+  if(i<0){var k=key((document.querySelector('#content .p-detail a.p-main-image[href]')||{}).href||'');for(j=0;j<t.length;j++)if(key(t[j].href)===k){i=j;break}}
+  if(i<0)i=0;
+  return t[(i+d+t.length)%t.length];
+ }
+ function ghost(pi,d){
+  var im=mainImg(pi),nb=neighbour(d);if(!im||!nb)return null;
+  var w=pi.clientWidth||im.offsetWidth;
+  var gh=el('img','okla-pghost');gh.alt='';gh.src=nb.href;gh.draggable=false;
+  gh.style.cssText='position:absolute;z-index:2;pointer-events:none;object-fit:contain;margin:0;max-width:none;max-height:none;'+
+   'left:'+im.offsetLeft+'px;top:'+im.offsetTop+'px;width:'+im.offsetWidth+'px;height:'+im.offsetHeight+'px;background:transparent';
+  pi.appendChild(gh);
+  var off=d*w;
+  function set(x,anim){
+   im.style.transition=gh.style.transition=anim?EASE:'none';
+   im.style.transform='translate3d('+x+'px,0,0)';gh.style.transform='translate3d('+(x+off)+'px,0,0)';
+  }
+  function clean(){im.style.transition='';im.style.transform='';gh.remove();busy=false}
+  set(0,false);
+  return {d:d,w:w,
+   move:function(x){set(x,false)},
+   drop:function(){im.style.transition='';im.style.transform='';gh.remove()},
+   back:function(){busy=true;set(0,true);setTimeout(clean,320)},
+   finish:function(){
+    busy=true;set(-off,true);
+    setTimeout(function(){
+     /* the new picture is in place: let Shoptet switch the main picture (same file, already loaded), then drop the copy */
+     im.style.transition='none';im.style.visibility='hidden';
+     nb.click();
+     var cur=mainImg(pi),done=false;
+     function swap(){if(done)return;done=true;cur.style.transition='none';cur.style.transform='';cur.style.visibility='';if(cur!==im){im.style.transform='';im.style.visibility=''}
+      requestAnimationFrame(function(){cur.style.transition='';gh.remove();busy=false})}
+     if(cur.complete&&cur.naturalWidth&&key(cur.currentSrc||cur.src)===key(nb.href))swap();
+     else{cur.addEventListener('load',swap,{once:true});setTimeout(swap,600)}
+    },310);
+   }};
+ }
+ function slide(pi,d){
+  if(busy)return;
+  var g=ghost(pi,d);if(!g){step(d);return}
+  requestAnimationFrame(function(){g.finish()});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',inlineNav,{once:true});else inlineNav();
  window.addEventListener('load',inlineNav);
