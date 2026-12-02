@@ -51,3 +51,6 @@ html body #content #okla-brands-v1 .okla-brands__viewport.is-dragging a{pointer-
 /* each logo fades in softly once loaded (okla_home_brands.js; copies made for the endless row are loaded already) */
 #okla-brands-v1 .okla-brands__logo{opacity:0;transition:opacity .45s ease}
 #okla-brands-v1 .okla-brands__logo.is-loaded,#okla-brands-v1 [data-okla-loop] .okla-brands__logo{opacity:1}
+
+/* no arrows on the brands strip (PC and tablets too): it moves by dragging and by the wheel, like on a phone */
+html body.type-index #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls:not(#okb1#okb2#okb3#okb4#okb5#okb6#okb7#okb8#okb9#okb10#okb11#okb12#okb13#okb14#okb15#okb16#okb17#okb18){display:none!important}

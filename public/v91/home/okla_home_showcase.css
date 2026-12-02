@@ -1,7 +1,8 @@
 /* Okla – the homepage gift cards, the "Vyberte techniku podle oboru" card with its inspiration panel and the
    "Nakupujte s klidem" strip (okla_home_showcase.js). White cards like the other homepage sections (8 px corners,
-   the light outline and soft shadow), headings in Okla navy, the shop's blue for active chips and the panel, the
-   yellow gift as the only accent. No gradients, no capitals. Phones: one card under another, tiles in a grid. */
+   the light outline and soft shadow), headings in Okla navy, the site's own chips and grey category circles, the
+   shop's blue arrow tabs. The inspiration panel keeps the colours of its Best Buy model (violet). No zoom on hover
+   (only ordinary product cards grow). Phones: one card under another, tiles in a grid. */
 #okla-gifts,#okla-explore,#okla-trust{display:none}
 
 /* ---------- shared card look ---------- */
@@ -22,78 +23,88 @@ html body.type-index #content #okla-gifts:not(#oks-a#oks-b#oks-c){
 html body.type-index #content #okla-gifts .okg-card:not(#oks-a#oks-b#oks-c){padding:24px 28px 26px!important;min-width:0!important}
 html body.type-index #content #okla-gifts .okg-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;margin:20px 0 0}
 html body.type-index #content #okla-gifts .okg-tile:not(#oks-a#oks-b#oks-c){display:block!important;min-width:0!important;color:#0b2540!important;text-decoration:none!important}
-html body.type-index #content #okla-gifts .okg-pic{display:block;aspect-ratio:664/376;overflow:hidden;border-radius:6px;background:#08328f}
-html body.type-index #content #okla-gifts .okg-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
+html body.type-index #content #okla-gifts .okg-pic{display:block;aspect-ratio:664/376;overflow:hidden;border-radius:8px;background:#0b3f99}
+html body.type-index #content #okla-gifts .okg-pic img{display:block;width:100%;height:100%;object-fit:cover}
 html body.type-index #content #okla-gifts .okg-label{display:block;margin:10px 0 0;color:#0b2540;font:600 15.5px/1.3 "Open Sans",Arial,sans-serif}
 html body.type-index #content #okla-gifts .okg-tile:is(:hover,:focus-visible) .okg-label{color:#0859d8;text-decoration:underline;text-underline-offset:3px}
-html body.type-index #content #okla-gifts .okg-tile:hover .okg-pic img{transform:scale(1.03)}
-html body.type-index #content #okla-gifts .okg-tile:focus-visible{outline:2px solid #0859d8!important;outline-offset:3px!important;border-radius:6px}
+html body.type-index #content #okla-gifts .okg-tile:focus-visible{outline:2px solid #0859d8!important;outline-offset:3px!important;border-radius:8px}
 
-/* ---------- 2. explore by field + inspiration panel ---------- */
+/* ---------- 2. explore by field ---------- */
 html body.type-index #content #okla-explore:not(#oks-a#oks-b#oks-c){
   display:grid!important;grid-template-columns:41fr 59fr!important;gap:20px!important;margin:32px 0 8px!important;padding:0!important;align-items:stretch!important;
 }
 html body.type-index #content #okla-explore .oke-card:not(#oks-a#oks-b#oks-c){display:flex!important;flex-direction:column!important;min-width:0!important;padding:24px 0 24px 28px!important;overflow:hidden!important}
 html body.type-index #content #okla-explore .oke-title{padding-right:28px!important}
-html body.type-index #content #okla-explore .oke-chips{display:flex;gap:10px;margin:16px 0 20px;padding:2px 28px 2px 2px;overflow-x:auto;scrollbar-width:none}
-html body.type-index #content #okla-explore .oke-chips::-webkit-scrollbar{display:none}
-html body.type-index #content #okla-explore .oke-chip:not(#oks-a#oks-b#oks-c){
-  flex:none!important;height:36px!important;min-height:0!important;margin:0!important;padding:0 16px!important;border:1px solid #c9d0d9!important;border-radius:18px!important;
-  background:#fff!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:600 14px/1 "Open Sans",Arial,sans-serif!important;
-  text-transform:none!important;letter-spacing:0!important;box-shadow:none!important;cursor:pointer!important;transition:border-color .15s ease,color .15s ease!important;
+/* the site's chips (okla_card.css) - here in the card's flow, right under the heading */
+html body #content #okla-explore .okla-row-chips.okla-bt__chips:not(#oks1#oks2#oks3#oks4#oks5#oks6#oks7#oks8#oks9#oks10#oks11#oks12#oks13#oks14#oks15#oks16#oks17){
+  order:0!important;flex:none!important;width:auto!important;margin:16px 0 20px!important;padding:2px 28px 2px 0!important
 }
-html body.type-index #content #okla-explore .oke-chip:not(#oks-a#oks-b#oks-c):hover{border-color:#0859d8!important}
-html body.type-index #content #okla-explore .oke-chip.is-active:not(#oks-a#oks-b#oks-c){border:2px solid #0859d8!important;padding:0 15px!important;color:#0859d8!important;-webkit-text-fill-color:#0859d8!important}
-html body.type-index #content #okla-explore .oke-chip:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid #0859d8!important;outline-offset:2px!important}
 html body.type-index #content #okla-explore .oke-body{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:20px;flex:1 1 auto;min-height:0}
-html body.type-index #content #okla-explore .oke-photo{position:relative;display:block;min-height:280px;overflow:hidden;border-radius:6px;background:#eef0f3}
+html body.type-index #content #okla-explore .oke-photo{position:relative;display:block;min-height:280px;overflow:hidden;border-radius:8px;background:#eef0f3}
 html body.type-index #content #okla-explore .oke-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+html body.type-index #content #okla-explore .oke-tiles-wrap{position:relative;min-width:0}
 html body.type-index #content #okla-explore .oke-tiles{
-  display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:112px;gap:16px 14px;align-content:start;
-  min-width:0;padding:0 28px 4px 0;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none
+  display:grid;grid-template-rows:auto auto;grid-auto-flow:column;grid-auto-columns:116px;gap:18px 14px;align-content:start;
+  height:100%;min-width:0;padding:0 28px 4px 0;box-sizing:border-box;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none
 }
 html body.type-index #content #okla-explore .oke-tiles::-webkit-scrollbar{display:none}
 html body.type-index #content #okla-explore .oke-tiles.is-dragging{cursor:grabbing}
 html body.type-index #content #okla-explore .oke-tiles.is-dragging a{pointer-events:none}
-html body.type-index #content #okla-explore .oke-tile:not(#oks-a#oks-b#oks-c){display:flex!important;flex-direction:column!important;align-items:center!important;min-width:0!important;color:#0b2540!important;text-decoration:none!important;text-align:center!important}
-html body.type-index #content #okla-explore .oke-circle{
-  display:grid;place-items:center;box-sizing:border-box;width:104px;height:104px;overflow:hidden;border:1px solid #dfe3e8;border-radius:50%;background:#fff;transition:border-color .15s ease
+/* the round tiles: the homepage category circles (okla_home_categories.css) - grey circle, photo, bold name */
+html body.type-index #content #okla-explore .okcc-item:not(#oks-a#oks-b#oks-c){
+  display:flex!important;flex-direction:column!important;align-items:center!important;gap:10px!important;min-width:0!important;
+  color:#081d3a!important;text-decoration:none!important;text-align:center!important;-webkit-tap-highlight-color:transparent!important
 }
-html body.type-index #content #okla-explore .oke-circle img{display:block;width:72%;height:72%;object-fit:contain;-webkit-user-drag:none}
-html body.type-index #content #okla-explore .oke-circle img:not([src]){visibility:hidden}
-html body.type-index #content #okla-explore .oke-tile.is-empty .oke-circle{background:#f4f6f8}
-html body.type-index #content #okla-explore .oke-tile--all .oke-circle{border-color:#0859d8;background:#fff}
-html body.type-index #content #okla-explore .oke-tile--all svg{width:34px;height:34px;fill:none;stroke:#0859d8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-html body.type-index #content #okla-explore .oke-name{
-  display:-webkit-box;margin:8px 0 0;overflow:hidden;color:#0b2540;font:500 14px/1.3 "Open Sans",Arial,sans-serif;-webkit-line-clamp:2;-webkit-box-orient:vertical
+html body.type-index #content #okla-explore .okcc-circle{
+  position:relative;display:grid;place-items:center;width:100%;max-width:116px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:#eef0f3
 }
-html body.type-index #content #okla-explore .oke-tile--all .oke-name{color:#0859d8;font-weight:600}
-html body.type-index #content #okla-explore .oke-tile:hover .oke-circle{border-color:#0859d8}
-html body.type-index #content #okla-explore .oke-tile:hover .oke-name{color:#0859d8}
-html body.type-index #content #okla-explore .oke-tile:focus-visible{outline:2px solid #0859d8!important;outline-offset:2px!important;border-radius:8px}
-/* the panel: Okla blue, the text on the left, three product tiles on the right */
+/* the shop's photos have a white ground: multiplied, it disappears into the grey */
+html body.type-index #content #okla-explore .okcc-photo{display:block;width:74%;height:74%;object-fit:contain;mix-blend-mode:multiply;-webkit-user-drag:none}
+html body.type-index #content #okla-explore .okcc-photo:not([src]){visibility:hidden}
+html body.type-index #content #okla-explore .okcc-name{
+  display:-webkit-box;max-width:116px;overflow:hidden;color:#081d3a;font:700 14px/1.3 "Open Sans",Arial,sans-serif;letter-spacing:0;-webkit-line-clamp:2;-webkit-box-orient:vertical
+}
+html body.type-index #content #okla-explore .okcc-item:hover .okcc-name{color:#0859d8}
+html body.type-index #content #okla-explore .okcc-item:focus-visible{outline:2px solid #0859d8!important;outline-offset:2px!important;border-radius:12px}
+/* the arrow tabs: the shop's blue tab, straight on the outer side, the next one flush with the card's right edge */
+html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c){
+  position:absolute!important;top:50%!important;z-index:2!important;display:block!important;width:21px!important;height:84px!important;min-height:0!important;margin:-42px 0 0!important;padding:0!important;
+  border:0!important;box-shadow:none!important;cursor:pointer!important;background:#0859d8 center/8px 14px no-repeat!important;transition:background-color .15s ease!important
+}
+html body.type-index #content #okla-explore .oke-arrow[hidden]:not(#oks-a#oks-b#oks-c){display:none!important}
+html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):hover{background-color:#0751c6!important}
+html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid #0b2540!important;outline-offset:2px!important}
+html body.type-index #content #okla-explore .oke-arrow--prev:not(#oks-a#oks-b#oks-c){left:0!important;border-radius:0 10px 10px 0!important;background-position:calc(50% - 1px) 50%!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M9 0L0 7.5 9 15z' fill='%23fff'/%3E%3C/svg%3E")!important}
+html body.type-index #content #okla-explore .oke-arrow--next:not(#oks-a#oks-b#oks-c){right:0!important;border-radius:10px 0 0 10px!important;background-position:calc(50% + 1px) 50%!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M0 0l9 7.5L0 15z' fill='%23fff'/%3E%3C/svg%3E")!important}
+
+/* the inspiration panel: the colours and layout of its model - a violet-to-blue text block, two violet squares in
+   the middle and a tall deep violet one on the right, products large in them, a white button */
 html body.type-index #content #okla-explore .oke-panel{
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr) minmax(0,.85fr);grid-template-rows:1fr 1fr;
-  min-width:0;min-height:420px;overflow:hidden;border-radius:8px;background:#0045f9
+  display:grid;grid-template-columns:39fr 30.5fr 30.5fr;grid-template-rows:1fr 1fr;
+  min-width:0;min-height:420px;overflow:hidden;border-radius:8px;background:#5b1fc4
 }
-html body.type-index #content #okla-explore .oke-panel__text{grid-row:1/3;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:32px 28px}
-html body.type-index #content #okla-explore .oke-panel__title{margin:0;color:#fff;font:600 32px/1.25 "Open Sans",Arial,sans-serif;letter-spacing:0}
-html body.type-index #content #okla-explore .oke-panel__title em{font-style:normal;color:#ffd23f}
+html body.type-index #content #okla-explore .oke-panel__text{
+  grid-row:1/3;display:flex;flex-direction:column;justify-content:center;gap:34px;padding:32px 26px 32px 28px;
+  background:linear-gradient(160deg,#7a2bd0 0%,#5a35cc 45%,#2f47c4 100%)
+}
+html body.type-index #content #okla-explore .oke-panel__title{margin:0;color:#fff;font:400 31px/1.3 "Open Sans",Arial,sans-serif;letter-spacing:0}
+html body.type-index #content #okla-explore .oke-panel__title em{font-style:normal;color:#ffe600}
 html body.type-index #content #okla-explore .oke-panel__btn:not(#oks-a#oks-b#oks-c){
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;height:44px!important;padding:0 24px!important;
-  border:0!important;border-radius:6px!important;background:#fff!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;height:48px!important;padding:0 34px!important;
+  border:0!important;border-radius:6px!important;background:#fff!important;color:#111820!important;-webkit-text-fill-color:#111820!important;
   font:600 15px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;text-transform:none!important;box-shadow:none!important;transition:background-color .15s ease!important
 }
-html body.type-index #content #okla-explore .oke-panel__btn:not(#oks-a#oks-b#oks-c):hover{background:#eef3ff!important}
-html body.type-index #content #okla-explore .oke-panel__btn:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid #ffd23f!important;outline-offset:3px!important}
+html body.type-index #content #okla-explore .oke-panel__btn:not(#oks-a#oks-b#oks-c):hover{background:#f0ecfa!important}
+html body.type-index #content #okla-explore .oke-panel__btn:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid #ffe600!important;outline-offset:3px!important}
 html body.type-index #content #okla-explore .oke-shot{position:relative;display:block;min-width:0;min-height:0;overflow:hidden}
-html body.type-index #content #okla-explore .oke-shot img{position:absolute;inset:12%;width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(0,16,60,.35));transition:transform .25s ease}
-html body.type-index #content #okla-explore .oke-shot:hover img{transform:scale(1.05)}
-html body.type-index #content #okla-explore .oke-shot:focus-visible{outline:2px solid #ffd23f!important;outline-offset:-4px!important}
-html body.type-index #content #okla-explore .oke-shot--a{grid-column:2;grid-row:1;background:#1a5cff}
-html body.type-index #content #okla-explore .oke-shot--b{grid-column:2;grid-row:2;background:#3a75ff}
-html body.type-index #content #okla-explore .oke-shot--c{grid-column:3;grid-row:1/3;background:#0037c8}
-html body.type-index #content #okla-explore .oke-shot--c img{inset:6% 4% 0;width:92%;height:94%;object-position:bottom center}
+html body.type-index #content #okla-explore .oke-shot img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(30,0,70,.35))}
+html body.type-index #content #okla-explore .oke-shot:focus-visible{outline:2px solid #ffe600!important;outline-offset:-4px!important}
+html body.type-index #content #okla-explore .oke-shot--a{grid-column:2;grid-row:1;background:#7f00cf}
+html body.type-index #content #okla-explore .oke-shot--b{grid-column:2;grid-row:2;background:#a000ff}
+html body.type-index #content #okla-explore .oke-shot--c{grid-column:3;grid-row:1/3;background:#5b0fa0}
+html body.type-index #content #okla-explore .oke-shot--c img{inset:5% 3% 0;width:94%;height:95%;object-position:bottom center}
 
 /* ---------- 3. shop with confidence ---------- */
 html body.type-index #content #okla-trust:not(#oks-a#oks-b#oks-c){
@@ -127,20 +138,18 @@ html body.type-index #content #okla-trust .okt-item__text{display:block;color:#3
   html body.type-index #content #okla-explore:not(#oks-a#oks-b#oks-c){gap:16px!important;margin:24px 0 8px!important}
   html body.type-index #content #okla-explore .oke-card:not(#oks-a#oks-b#oks-c){padding:18px 0 20px 16px!important}
   html body.type-index #content #okla-explore .oke-title{padding-right:16px!important}
-  html body.type-index #content #okla-explore .oke-chips{gap:8px;margin:12px 0 16px;padding-right:16px}
-  html body.type-index #content #okla-explore .oke-chip:not(#oks-a#oks-b#oks-c){height:34px!important;padding:0 14px!important;font-size:13.5px!important}
-  html body.type-index #content #okla-explore .oke-chip.is-active:not(#oks-a#oks-b#oks-c){padding:0 13px!important}
-  /* no big photo on a phone: the tiles take the width, three in a row */
+  html body #content #okla-explore .okla-row-chips.okla-bt__chips:not(#oks1#oks2#oks3#oks4#oks5#oks6#oks7#oks8#oks9#oks10#oks11#oks12#oks13#oks14#oks15#oks16#oks17){margin:12px 0 16px!important;padding:2px 16px 2px 0!important}
+  /* no big photo and no arrows on a phone: the tiles take the width, three in a row, two rows */
   html body.type-index #content #okla-explore .oke-body{display:block}
   html body.type-index #content #okla-explore .oke-photo{display:none}
+  html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c){display:none!important}
   html body.type-index #content #okla-explore .oke-tiles{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;gap:16px 10px;padding:0 16px 0 0;overflow:visible;cursor:auto}
-  html body.type-index #content #okla-explore .oke-circle{width:100%;height:auto;aspect-ratio:1}
-  html body.type-index #content #okla-explore .oke-name{font-size:13px}
-  /* two full rows: five tiles and "Zobrazit vše" */
-  html body.type-index #content #okla-explore .oke-tile:not(.oke-tile--all):nth-child(n+6):not(#oks-a#oks-b#oks-c#oks-d){display:none!important}
+  html body.type-index #content #okla-explore .okcc-circle{max-width:none}
+  html body.type-index #content #okla-explore .okcc-name{max-width:none;font-size:13px}
+  html body.type-index #content #okla-explore .oke-tile:nth-child(n+7):not(#oks-a#oks-b#oks-c#oks-d){display:none!important}
   /* the panel: text first, the three pictures in a row under it */
   html body.type-index #content #okla-explore .oke-panel{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto 128px;min-height:0}
-  html body.type-index #content #okla-explore .oke-panel__text{grid-row:1;grid-column:1/4;gap:18px;padding:24px 20px 22px}
+  html body.type-index #content #okla-explore .oke-panel__text{grid-row:1;grid-column:1/4;gap:20px;padding:24px 20px 24px}
   html body.type-index #content #okla-explore .oke-panel__title{font-size:24px}
   html body.type-index #content #okla-explore .oke-shot--a{grid-column:1;grid-row:2}
   html body.type-index #content #okla-explore .oke-shot--b{grid-column:2;grid-row:2}
