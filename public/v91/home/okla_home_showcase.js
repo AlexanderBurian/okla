@@ -6,7 +6,7 @@
       four categories, a big photo of the chosen one and round tiles of its subcategories (names from Shoptet's menu,
       photos of their products from okla_subcats.js; a category with few subcategories is filled up with its own
       products), and next to it a blue panel "Objevte nápady a inspiraci…" leading to the magazine;
-   3. #okla-trust (lower, before the brands strip): "Nakupujte s klidem" - the yellow gift and four true promises of the
+   3. #okla-trust (lower, right above the "Novinky" magazine): "Nakupujte s klidem" - the yellow gift and four true promises of the
       shop (free delivery from the shop's own limit, dispatch within 24 hours, the 2-year warranty, 14-day returns).
    No zoom on hover anywhere here (only the ordinary product cards grow on hover).
    Phones: the same sections, laid out for a narrow screen (cards one under another, tiles in a grid, the panel's
@@ -33,9 +33,9 @@
    {img:'oprava',url:'/endoskopy-a-inspekcni-kamery/',label:{cs:'Pro opraváře',sk:'Pre opravárov',en:'For repairers',hu:'Szerelőknek'}}
   ]},
   {title:{cs:'Dárky pro každého na seznamu',sk:'Darčeky pre každého na zozname',en:'Gifts for everyone on your list',hu:'Ajándék mindenkinek a listán'},tiles:[
-   {img:'domov',url:'/chytra-elektronika/',label:{cs:'Pro chytrou domácnost',sk:'Pre inteligentnú domácnosť',en:'For the smart home',hu:'Okosotthonba'}},
+   {img:'ridic',url:'/auto-diagnostika/',label:{cs:'Pro řidiče',sk:'Pre vodičov',en:'For drivers',hu:'Autósoknak'}},
    {img:'design',url:'/designove-gadgety/',label:{cs:'Pro milovníky designu',sk:'Pre milovníkov dizajnu',en:'For design lovers',hu:'Dizájnkedvelőknek'}},
-   {img:'kancl',url:'/prakticke-vychytavky/',label:{cs:'Do domácí kanceláře',sk:'Do domácej kancelárie',en:'For the home office',hu:'Az otthoni irodába'}},
+   {img:'elektro',url:'/elektricka-mereni/',label:{cs:'Pro elektrikáře',sk:'Pre elektrikárov',en:'For electricians',hu:'Villanyszerelőknek'}},
    {img:'dum',url:'/vlhkost-a-kvalita-vody/',label:{cs:'Pro dům a stavbu',sk:'Pre dom a stavbu',en:'For home and building',hu:'Házba és építkezéshez'}}
   ]}
  ];
@@ -141,7 +141,7 @@
   h.append(em,document.createTextNode(t({cs:' nápady a inspiraci pro váš další projekt.',sk:' nápady a inšpiráciu pre váš ďalší projekt.',en:' ideas and inspiration for your next project.',hu:' ötleteket és inspirációt a következő projektjéhez.'})));
   var btn=own(el('a','oke-panel__btn',t({cs:'Číst magazín',sk:'Čítať magazín',en:'Read the magazine',hu:'Magazin olvasása'})));btn.href='/nase-novinky/';
   txt.append(h,btn);panel.appendChild(txt);
-  [['oke-shot oke-shot--a','v91/img/catc/multitooly.webp','/elektronicke-multitooly/',{cs:'Elektronické multitooly',sk:'Elektronické multitooly',en:'Electronic multitools',hu:'Elektronikus multitoolok'}],
+  [['oke-shot oke-shot--a','v91/img/gifts/panel-flipperone.webp','/elektronicke-multitooly/',{cs:'Elektronické multitooly',sk:'Elektronické multitooly',en:'Electronic multitools',hu:'Elektronikus multitoolok'}],
    ['oke-shot oke-shot--b','v91/img/deals/th104.webp','/merici-technika-a-naradi/',{cs:'Měřicí technika',sk:'Meracia technika',en:'Measuring instruments',hu:'Mérőműszerek'}],
    ['oke-shot oke-shot--c','v91/img/promo/lilygo-hand.webp','/kapesni-platformy/',{cs:'Kapesní platformy',sk:'Vreckové platformy',en:'Pocket platforms',hu:'Zsebplatformok'}]].forEach(function(s){
    var a=el('a',s[0]);a.href=s[2];a.setAttribute('aria-label',t(s[3]));a.appendChild(img(base+s[1],''));panel.appendChild(a);
@@ -185,7 +185,7 @@
   return {
    gifts:circles?circles.nextElementSibling:null,
    explore:novinkyHeading(main),
-   trust:main.querySelector(':scope>#okla-brands-v1')||null
+   trust:main.querySelector(':scope>#okla-news-v55')||main.querySelector(':scope>#okla-brands-v1')||null
   };
  }
  var tries=0;
