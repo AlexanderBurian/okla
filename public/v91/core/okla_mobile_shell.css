@@ -194,7 +194,7 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
 }
 /* One authoritative mobile header/search geometry. Normal and sticky states intentionally share every dimension. */
 @media(max-width:767px){
-  html body #header #okla-v61-header{padding:0 10px 3px!important;background:#fff!important;box-shadow:0 2px 9px rgba(16,24,40,.065)!important;transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .28s ease!important}
+  html body #header #okla-v61-header{padding:0 10px 8px!important;background:#fff!important;box-shadow:0 2px 9px rgba(16,24,40,.065)!important;transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .28s ease!important}
   html.okla-m-attop body #header #okla-v61-header{box-shadow:none!important}
   html.okla-m-stuck.okla-m-sbar-on body #header #okla-v61-header{box-shadow:none!important}
   html body #header #okla-v61-header .okm61-top{height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;align-items:flex-start!important;box-sizing:border-box!important}

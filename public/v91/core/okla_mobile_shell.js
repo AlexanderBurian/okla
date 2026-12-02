@@ -366,6 +366,14 @@
   }
  }
  function inCheckout() { return !!(document.body && document.body.classList.contains('ordering-process')); }
+ /* product pages keep only their ordinary header at the top of the page: no floating header and no search bar coming
+    down while scrolling (the product's own buy bar is the only thing that follows the visitor there) */
+ function onProduct() {
+  var b = document.body;
+  var yes = !!(b && b.classList.contains('type-product')) || !!document.querySelector('#content .p-detail');
+  if (yes && !document.documentElement.classList.contains('okla-m-detail-no-sticky')) document.documentElement.classList.add('okla-m-detail-no-sticky');
+  return yes;
+ }
  function onScroll() {
   if (!measured) measureStickyAfter();
   ticking = false;
@@ -377,8 +385,8 @@
   if (anchorJump && Math.abs(dy - anchorJump) <= 6) { anchorJump = 0; return; }
   anchorJump = 0;
   if (!narrow.matches || document.documentElement.classList.contains('okla-m-lock') || document.documentElement.classList.contains('okla-m-sdrop-on')) return;
-  /* the cart / checkout steps never get the floating header */
-  if (inCheckout()) {
+  /* the cart / checkout steps and product pages never get the floating header */
+  if (inCheckout() || onProduct()) {
    if (stuck) setSticky(false, false);
    return;
   }

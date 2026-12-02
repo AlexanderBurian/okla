@@ -13,7 +13,7 @@ html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .navigation-b
 html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .hidden-links{display:none!important}
 
 /* ================= desktop / tablet: three equal tabs ================= */
-@media(min-width:0px){
+@media(min-width:768px){
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .shp-tabs-row,
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .shp-tabs-holder{
     display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;
@@ -65,7 +65,7 @@ html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .hidden-links
 /* ================= phone: accordion =================
    No grey box around: the rows themselves are the grey UI, the open content
    sits straight on the white page. */
-@media(max-width:0px){
+@media(max-width:767px){
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .shp-tabs-row{display:none!important}
   /* rows line up with the gallery and the rest of the page */
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) > .row > [class*="col-"]{padding-left:0!important;padding-right:0!important}
@@ -442,3 +442,19 @@ html body #content#content .okla-ptabs:not(#opl-a#opl-b#opl-c#opl-d#opl-e#opl-f#
 html body #content#content .okla-ptabs:not(#opl-a#opl-b#opl-c#opl-d#opl-e#opl-f#opl-g#opl-h#opl-i#opl-j#opl-k#opl-l#opl-m#opl-n):not(#opl-o) ul.p-detail-tabs > li > a:hover{background:transparent!important}
 html body #content#content .okla-ptabs:not(#opl-a#opl-b#opl-c#opl-d#opl-e#opl-f#opl-g#opl-h#opl-i#opl-j#opl-k#opl-l#opl-m#opl-n):not(#opl-o) ul.p-detail-tabs:not(.okla-ptab-sliding) > li:not(.active) > a:hover{background:transparent!important}
 html body #content#content .okla-ptabs:not(#opl-a#opl-b#opl-c#opl-d#opl-e#opl-f#opl-g#opl-h#opl-i#opl-j#opl-k#opl-l#opl-m#opl-n):not(#opl-o) ul.p-detail-tabs > li:not(.active) > a:hover,html body #content#content .okla-ptabs:not(#opl-a#opl-b#opl-c#opl-d#opl-e#opl-f#opl-g#opl-h#opl-i#opl-j#opl-k#opl-l#opl-m#opl-n):not(#opl-o) ul.p-detail-tabs > li:not(.active) > a:hover :is(span,strong,b){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important}
+
+/* ===== phones: the three rows in our blue - white name on the left, a short chevron on the right (down when closed,
+   up when open), centred, compact; the open content sits under its row on the white page ===== */
+@media(max-width:767px){
+  html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) #tab-content{gap:8px!important}
+  html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-head,
+  html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-head:is(:hover,:focus,:active){
+    min-height:50px!important;padding:0 16px 0 18px!important;border-radius:10px!important;background:#0859d8!important;color:#fff!important;
+    -webkit-text-fill-color:#fff!important;font:600 16px/1.2 "Open Sans",Arial,sans-serif!important;box-shadow:none!important;outline:0!important}
+  html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-head:focus-visible{outline:2px solid #0b2540!important;outline-offset:2px!important}
+  html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-chev,
+  html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-head.is-open .okla-ptab-chev{flex:0 0 20px!important;width:20px!important;height:20px!important;border-radius:0!important;background:transparent!important;color:#fff!important;align-self:center!important;transition:transform .2s ease!important}
+  html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-chev svg{width:18px!important;height:18px!important;stroke-width:2.4!important}
+  html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) #tab-content > .tab-pane.okla-ptab-open{margin:2px 0 10px!important;padding:6px 2px 4px!important}
+}
+@media(max-width:767px){html body #content .okla-ptabs:not(#opb-a#opb-b#opb-c#opb-d#opb-e#opb-f#opb-g#opb-h#opb-i#opb-j#opb-k#opb-l) .okla-ptab-dup{display:none!important}}

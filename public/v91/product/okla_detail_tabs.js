@@ -3,15 +3,16 @@
    parameters – keep their content and look; only the switching changes:
    - desktop: three equal tabs, the active one is a white tab joined to the
      white content panel below it;
-   - phone: an accordion of rounded rows, the description open by default.
+   - phone: three blue rows under each other (description, parameters, reviews), each opens and closes on its own,
+     all closed at first.
    Discussion is not offered. This module owns the switching: its capture-phase
    listener handles the tab clicks before the older native/okla_detail handlers,
    and a pane is shown only by the .okla-ptab-open class. */
 (function(){
  'use strict';
  if(window.__oklaDetailTabsV1)return;window.__oklaDetailTabsV1=true;
- /* tabs on every screen size (the phone accordion is no longer used) */
- var PHONE=window.matchMedia('(max-width:0px)');
+ /* PC and tablet: tabs; phones: the three sections as rows under each other that open and close on their own */
+ var PHONE=window.matchMedia('(max-width:767px)');
  var NS='http://www.w3.org/2000/svg';
  function chevron(){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d','m6 9 6 6 6-6');s.appendChild(p);return s}
  /* the description starts straight with its content: no "Detailní popis produktu"
@@ -67,6 +68,9 @@
    var c=document.createElement('span');c.className='okla-ptab-chev';c.appendChild(chevron());head.appendChild(c);
    head.style.order=String(i*2);it.pane.style.order=String(i*2+1);
    content.insertBefore(head,it.pane);it.head=head;
+   /* the section's own heading repeating the row's name ("Parametry" under the "Parametry" row) is left out on phones */
+   var own=it.pane.querySelector('h2,h3');
+   if(own&&norm(own.textContent)===norm(it.label)&&own.getBoundingClientRect().top-it.pane.getBoundingClientRect().top<80)own.classList.add('okla-ptab-dup');
    head.addEventListener('click',function(){setOpen(it,!it.pane.classList.contains('okla-ptab-open'))});
   });
   function setOpen(it,open){
@@ -91,8 +95,9 @@
   /* start: the tab Shoptet marked active, a matching #hash, else the description */
   var hash=(location.hash||'').slice(1);
   var start=items.find(function(x){return hash&&x.id===hash})||items.find(function(x){return x.li.classList.contains('active')})||items[0];
-  if(PHONE.matches){items.forEach(function(x){setOpen(x,x===start)})}
-  activate(start);
+  /* phones: all three rows closed (the visitor sees all three at once), unless the address points at one */
+  if(PHONE.matches){items.forEach(function(x){setOpen(x,!!hash&&x.id===hash)})}
+  else activate(start);
   function onChange(){
    if(PHONE.matches)return;
    var open=items.filter(function(x){return x.pane.classList.contains('okla-ptab-open')});
