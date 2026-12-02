@@ -348,9 +348,17 @@
    h.parentNode.insertBefore(spacer, h.nextSibling);
   }
   var root = document.documentElement, changed = on !== stuck;
-  if (on && !stuck) { spacer.style.height = h.offsetHeight + 'px'; anchorJump = h.offsetHeight; }
-  if (!on && stuck) anchorJump = -h.offsetHeight;
+  /* The header leaves the page's flow and the spacer takes its place in the same frame, so nothing below moves. The
+     browser's scroll anchoring still "corrected" that swap and threw the page 40 px further down at the first touch
+     at the top (190 px for a 150 px swipe). Anchoring is off for the two frames of the swap, then on again (it keeps
+     the page steady when sections are added above later). */
+  if (changed) {
+   root.style.overflowAnchor = 'none';
+   requestAnimationFrame(function () { requestAnimationFrame(function () { root.style.overflowAnchor = ''; }); });
+  }
+  if (on && !stuck) spacer.style.height = h.offsetHeight + 'px';
   if (!on && stuck) spacer.style.height = '0px';
+  anchorJump = 0;
   if (!on || hidden) { searchBar(false); upSwipes = 0; upSince = 0; }
   stuck = on;
   /* Switching between the header in the page and the fixed one happens without

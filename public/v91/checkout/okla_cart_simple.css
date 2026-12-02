@@ -719,7 +719,7 @@ html body.ordering-process:not(.in-kosik) #content#content .cart-row>.col-md-4{b
   html body.in-kosik #content#content#content .cart-inner>.okla-step-nav:is(.is-stuck,:not(.is-stuck)){padding-left:24px!important;padding-right:24px!important}
   html body.in-kosik #content#content#content table.cart-table tr.removeable td.p-total{padding-right:0!important}
   /* the 32px cross button has its 12px glyph centred: 10px of the button stick out so the glyph ends on the line */
-  html body.in-kosik #content#content#content table.cart-table tr.removeable .remove-item{margin-right:-10px!important}
+  html body.in-kosik #content#content#content table.cart-table tr.removeable .remove-item{margin-right:0!important}
   /* checkout steps 2/3: the row spans the whole card, the form column and the recap both keep 24px */
   html body.ordering-process:not(.in-kosik) #content#content#content .cart-row{margin-left:-20px!important;margin-right:-20px!important}
   html body.ordering-process:not(.in-kosik) #content#content#content .cart-row>.col-md-8{padding-left:24px!important;padding-right:24px!important}
