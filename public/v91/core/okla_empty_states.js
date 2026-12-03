@@ -85,8 +85,8 @@
   syncWrapperGap();
   window.addEventListener('resize',syncWrapperGap,{passive:true});
   setTimeout(syncWrapperGap,250);setTimeout(syncWrapperGap,1200);
-  /* the order steps on top (the cart is the current one) and the message in the middle - no picture and no discount
-     code; "Začít nakupovat" is the one way on */
+  /* the order steps on top (the cart is the current one) and the cart picture and the message in the middle - no
+     discount code; "Začít nakupovat" is the one way on */
   var hero=el('section','okla-cart-empty');
   var SVG=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'};
   var steps=el('ol','okla-ce-steps');steps.setAttribute('aria-label','Kroky objednávky');
@@ -99,6 +99,9 @@
   });
   hero.appendChild(steps);
   var main=el('div','okla-cart-empty__main');
+  var pic=el('div','okla-cart-empty__pic');pic.setAttribute('aria-hidden','true');
+  pic.innerHTML='<img src="'+(window.__oklaAssetBase||'')+'v91/img/okla-cart-empty.webp" alt="" width="440" height="440" loading="eager" decoding="async">';
+  main.appendChild(pic);
   main.appendChild(el('h1','okla-cart-empty__title','Váš košík je prázdný'));
   var go=el('a','okla-cart-empty__btn','Začít nakupovat');go.href='/';
   main.appendChild(go);

@@ -198,7 +198,7 @@
  /* ---- colour and a little life in both panels (in the manner of the big shops' cart drawers):
     - "Mohlo by se vám hodit": one product card at a time on a light blue card, arrows to go through five of our bold
       products, the visitor's price, "Přidat" (into the cart through the shop's own cart action, then the cart panel opens);
-    - a light yellow card with our mascot: in Stav objednávky the 2-year warranty, in Podpora the chat assistant ---- */
+    - a light yellow card with our shopping cart picture: in Stav objednávky the 2-year warranty, in Podpora the chat assistant ---- */
  var REC=[['/fnirsi-fnb58-usb-tester-rychleho-nabijeni/','fnb58'],['/lilygo-t-deck-plus-kapesni-esp32-komunikator/','tdeckplus'],
   ['/aneng-th104-bezkontaktni-infracerveny-teplomer-s-barevnym-displejem-50-az-550-c/','th104'],['/fnirsi-lcr-p1-tester-soucastek/','lcrp1'],['/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/','wmt10']];
  var XT={
@@ -254,7 +254,7 @@
  function mascotCard(kind){
   var x=xt(),base=window.__oklaAssetBase||'',isChat=kind==='chat';
   var box=el('section','okla-hp__promo okla-hp__promo--'+kind);
-  var im=el('img','okla-hp__pimg');im.src=base+'v91/img/'+(isChat?'okla-manul-avatar.webp':'okla-manul-warranty.webp');im.alt='';im.decoding='async';
+  var im=el('img','okla-hp__pimg');im.src=base+'v91/img/okla-cart-small.webp';im.alt='';im.decoding='async';
   var tx=el('div','okla-hp__ptx');tx.append(el('strong','okla-hp__pt',isChat?x.chatT:x.warrT),el('span','okla-hp__pl',isChat?x.chatL:x.warrL));
   var a=el('a','okla-hp__pbtn',isChat?x.chatB:x.warrB);a.href=isChat?'/kontakt/':'/reklamace/';
   if(isChat)a.addEventListener('click',function(e){
