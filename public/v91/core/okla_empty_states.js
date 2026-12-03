@@ -85,8 +85,8 @@
   syncWrapperGap();
   window.addEventListener('resize',syncWrapperGap,{passive:true});
   setTimeout(syncWrapperGap,250);setTimeout(syncWrapperGap,1200);
-  /* as on Alza: the order steps on top (the cart is the current one), the message in the middle, and at the bottom the
-     discount code (it can be used once something is in the cart: a click says so); "Začít nakupovat" is the one way on */
+  /* the order steps on top (the cart is the current one) and the message in the middle - no picture and no discount
+     code; "Začít nakupovat" is the one way on */
   var hero=el('section','okla-cart-empty');
   var SVG=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'};
   var steps=el('ol','okla-ce-steps');steps.setAttribute('aria-label','Kroky objednávky');
@@ -99,20 +99,10 @@
   });
   hero.appendChild(steps);
   var main=el('div','okla-cart-empty__main');
-  var pic=el('div','okla-cart-empty__pic');pic.setAttribute('aria-hidden','true');
-  pic.innerHTML='<img src="'+(window.__oklaAssetBase||'')+'v91/img/okla-manul-empty-cart.webp" alt="" width="440" height="440" loading="eager" decoding="async">';
-  main.appendChild(pic);
   main.appendChild(el('h1','okla-cart-empty__title','Váš košík je prázdný'));
   var go=el('a','okla-cart-empty__btn','Začít nakupovat');go.href='/';
   main.appendChild(go);
   hero.appendChild(main);
-  var foot=el('div','okla-cart-empty__foot');
-  var coupon=el('button','okla-ce-coupon');coupon.type='button';coupon.setAttribute('aria-expanded','false');
-  coupon.innerHTML=SVG('M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17zM10.5 8.5 14 12l-3.5 3.5')+'<span>Využít slevový / dárkový poukaz</span>';
-  var note=el('p','okla-ce-note','Slevový nebo dárkový kód zadáte v košíku, jakmile do něj vložíte zboží.');note.hidden=true;
-  coupon.addEventListener('click',function(){var open=note.hidden;note.hidden=!open;coupon.setAttribute('aria-expanded',open?'true':'false');coupon.classList.toggle('is-open',open)});
-  foot.append(coupon,note);
-  hero.appendChild(foot);
   box.insertBefore(hero,box.firstChild);
  }
  function run(){page404();pageSearch();emptyCart()}
