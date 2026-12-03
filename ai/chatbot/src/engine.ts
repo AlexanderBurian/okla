@@ -327,9 +327,11 @@ export class GroqEngine implements ChatEngine {
       temperature: 0.5,
       top_p: 0.9,
       /* the thinking counts here too: room for a structured answer of up to ~180 words after it */
-      max_completion_tokens: lean ? 650 : 950,
+      max_completion_tokens: lean ? 650 : model === this.model ? 1400 : 950,
       /* gpt-oss "thinks" before it answers: a short think keeps the first words quick; Qwen 3 does not think at all */
-      ...(!plain && /gpt-oss/i.test(model) ? { reasoning_effort: "low" as const, include_reasoning: false } : {}),
+      /* the main model thinks a little longer (it keeps to the budget, the structure and the sources much better); the
+         fallbacks and the lean retry stay quick */
+      ...(!plain && /gpt-oss/i.test(model) ? { reasoning_effort: (model === this.model && !lean ? "medium" : "low") as "medium" | "low", include_reasoning: false } : {}),
       ...(!plain && /qwen3/i.test(model) ? { reasoning_effort: "none" as const } : {}),
       ...(plain && /qwen/i.test(model) ? { reasoning_format: "hidden" as const } : {}),
       stream: true

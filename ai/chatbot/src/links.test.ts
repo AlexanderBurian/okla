@@ -32,6 +32,14 @@ describe("odkazy v odpovědi", () => {
     expect(resolveLinks("Doporučuji [Flipper Zero](#p1).", table)).toBe("Doporučuji [Flipper Zero](https://www.okla.cz/flipper-zero/).");
     expect(resolveLinks("[multimetr](p2)", table)).toBe("[multimetr](https://www.okla.cz/aneng-616/)");
   });
+  it("odrážka začínající holým názvem produktu dostane odkaz, i když přijde po kouscích", async () => {
+    expect(resolveLinks("- Flipper Zero – **5 690 Kč** – multitool\n- Něco jiného – 10 Kč", table))
+      .toBe("- [Flipper Zero](https://www.okla.cz/flipper-zero/) – **5 690 Kč** – multitool\n- Něco jiného – 10 Kč");
+    expect(resolveLinks("- **ANENG 616 digitální multimetr** – 589 Kč", table)).toBe("- [ANENG 616 digitální multimetr](https://www.okla.cz/aneng-616/) – 589 Kč");
+    expect(resolveLinks("Text – Flipper Zero – nic", table)).toBe("Text – Flipper Zero – nic");
+    expect(await collect(linkStream(from(["Tipy:\n\n- Flip", "per Ze", "ro – 5 690 Kč\n", "- [ANENG 616](#p2) – 589 Kč"]), table)))
+      .toBe("Tipy:\n\n- [Flipper Zero](https://www.okla.cz/flipper-zero/) – 5 690 Kč\n- [ANENG 616](https://www.okla.cz/aneng-616/) – 589 Kč");
+  });
   it("vymyšlený produkt nebo cizí web zůstane jen textem", () => {
     expect(resolveLinks("Máme [Projektor X-1000](#p99).", table)).toBe("Máme Projektor X-1000.");
     expect(resolveLinks("Viz [projektor](https://www.okla.cz/projektor-x1000/).", table)).toBe("Viz projektor.");

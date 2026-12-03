@@ -99,6 +99,11 @@ export function resolveLinks(text: string, table: LinkTable): string {
       const url = table.byName.get(nameKey(label));
       return url ? `[${label}](${url})` : match;
     })
+    /* a list item that starts with a product's plain name ("- Flipper ONE – 13 990 Kč – …"): the name as its link */
+    .replace(/^(\s*(?:[-*•]|\d+[.)])\s+)(\*\*)?([^[\]*\n–]{3,90}?)(\*\*)?(?=\s+[–-]\s|:\s)/gm, (match, lead: string, _b1, label: string) => {
+      const url = table.byName.get(nameKey(label));
+      return url ? `${lead}[${label.trim()}](${url})` : match;
+    })
     /* a key the model wrote outside a link: "(#p12)" or "#p12" */
     .replace(/\s?\(#p\d+\)/gi, "")
     .replace(/(^|[\s(])#p\d+\b/gi, "$1")
@@ -132,6 +137,11 @@ function holdFrom(text: string): number {
     const finished = /^\[[^\]\n]*\]\([^)\n]*\)/.test(rest) || /^\[[^\]\n]*\](?!\()./.test(rest) || rest.length > 400;
     if (!finished) return open;
   }
+  /* a list item whose leading name is still being written ("- Flipper O" may become "- Flipper ONE – …", a link) */
+  const lineStart = text.lastIndexOf("\n") + 1;
+  const line = text.slice(lineStart);
+  if (/^\s*(?:[-*•]|\d+[.)])?\s*$/.test(line) && line.length) return lineStart;
+  if (/^\s*(?:[-*•]|\d+[.)])\s+/.test(line) && !/\s[–-]\s|:\s|\]\(/.test(line) && line.length < 120) return lineStart;
   /* bold text not closed yet ("**Flipper" may become a product name), or a "*" that may start one */
   const bold = text.lastIndexOf("**");
   if (bold >= 0 && (text.match(/\*\*/g) ?? []).length % 2 === 1 && text.length - bold < 120) return bold;
