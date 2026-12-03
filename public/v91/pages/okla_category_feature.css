@@ -57,3 +57,12 @@
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l#och-m#och-n#och-o#och-p#och-q#och-r#och-s#och-t#och-u#och-v#och-w#och-x#och-y){left:0!important}
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l#och-m#och-n#och-o#och-p#och-q#och-r#och-s#och-t#och-u#och-v#och-w#och-x#och-y){right:0!important}
 }
+
+/* PC: the arrow tabs halfway down the cards (centred on their own height), and the right one reaching the island's
+   very edge whatever the page zoom: it is pushed a little past it and the content column clips what is outside (the
+   1 px outline is drawn as one device pixel, a fraction of a CSS pixel at the site's zoom, which a fixed offset misses) */
+@media(min-width:992px){
+  html body #content-wrapper:has(#okla-cat-feature):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n#oci-o#oci-p#oci-q#oci-r#oci-s#oci-t){overflow-x:clip!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n#oci-o#oci-p#oci-q#oci-r#oci-s#oci-t#oci-u#oci-v#oci-w#oci-x#oci-y#oci-z){top:0!important;bottom:0!important;margin-top:auto!important;margin-bottom:auto!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n#oci-o#oci-p#oci-q#oci-r#oci-s#oci-t#oci-u#oci-v#oci-w#oci-x#oci-y#oci-z){right:-2px!important}
+}
