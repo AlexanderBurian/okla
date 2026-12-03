@@ -254,7 +254,7 @@
  function mascotCard(kind){
   var x=xt(),base=window.__oklaAssetBase||'',isChat=kind==='chat';
   var box=el('section','okla-hp__promo okla-hp__promo--'+kind);
-  var im=el('img','okla-hp__pimg');im.src=base+'v91/img/okla-cart-small.webp';im.alt='';im.decoding='async';
+  var im=el('img','okla-hp__pimg');im.src=base+(isChat?'v91/img/okla-hp-robot.webp':'v91/img/okla-hp-headset.webp');im.alt='';im.decoding='async';
   var tx=el('div','okla-hp__ptx');tx.append(el('strong','okla-hp__pt',isChat?x.chatT:x.warrT),el('span','okla-hp__pl',isChat?x.chatL:x.warrL));
   var a=el('a','okla-hp__pbtn',isChat?x.chatB:x.warrB);a.href=isChat?'/kontakt/':'/reklamace/';
   if(isChat)a.addEventListener('click',function(e){
