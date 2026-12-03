@@ -57,10 +57,10 @@
 
  /* ---------- 2. explore by field + inspiration panel ---------- */
  var FIELDS=[
-  {cat:'/merici-technika-a-naradi/',photo:'v91/img/gifts/explore-mereni.webp',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
-  {cat:'/elektronicke-multitooly/',photo:'v91/img/gifts/explore-multi.webp',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
+  {cat:'/merici-technika-a-naradi/',photo:'v91/img/gifts/explore-mereni.webp',pos:'50% 28%',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
+  {cat:'/elektronicke-multitooly/',photo:'v91/img/gifts/explore-multi.webp',pos:'55% 42%',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
   {cat:'/prakticke-vychytavky/',photo:'v91/img/gifts/explore-vych.webp',chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
-  {cat:'/prislusenstvi/',photo:'v91/img/gifts/explore-pris.webp',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
+  {cat:'/prislusenstvi/',photo:'v91/img/gifts/explore-pris.webp',pos:'50% 30%',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
  ];
  var TILE_COUNT=8;   /* subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
@@ -138,7 +138,7 @@
   function choose(i){
    if(i===active)return;active=i;var f=FIELDS[i];
    [].forEach.call(chips.children,function(b,j){b.classList.toggle('is-active',j===i);b.setAttribute('aria-selected',j===i?'true':'false')});
-   photo.href=f.cat;pimg.src=base+f.photo;
+   photo.href=f.cat;pimg.src=base+f.photo;pimg.style.objectPosition=f.pos||'';
    if(started)fillTiles(tiles,f);
   }
   FIELDS.forEach(function(f,i){
