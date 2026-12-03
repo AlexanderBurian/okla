@@ -66,3 +66,12 @@
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n#oci-o#oci-p#oci-q#oci-r#oci-s#oci-t#oci-u#oci-v#oci-w#oci-x#oci-y#oci-z){top:0!important;bottom:0!important;margin-top:auto!important;margin-bottom:auto!important}
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n#oci-o#oci-p#oci-q#oci-r#oci-s#oci-t#oci-u#oci-v#oci-w#oci-x#oci-y#oci-z){right:-2px!important}
 }
+
+/* PC: the island's outline is drawn by an overlay over the whole content (.content-wrapper-in::after, z-index 6), and
+   the slider shell isolates its own layer, so the outline's right line ran over the right arrow tab. The band is lifted
+   over the overlay; on the right it runs a little past the island's edge (clipped there, see above), so the arrow tab
+   and the grey reach the page; on the left it stops at the outline, which stays whole as the line by the side column */
+@media(min-width:992px){
+  html body #okla-cat-feature:not(#ocj-a#ocj-b#ocj-c#ocj-d#ocj-e#ocj-f#ocj-g#ocj-h#ocj-i#ocj-j#ocj-k#ocj-l#ocj-m#ocj-n#ocj-o#ocj-p#ocj-q#ocj-r#ocj-s#ocj-t){z-index:7!important;margin-left:-20px!important;margin-right:-23px!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls:not(#ocj-a#ocj-b#ocj-c#ocj-d#ocj-e#ocj-f#ocj-g#ocj-h#ocj-i#ocj-j#ocj-k#ocj-l#ocj-m#ocj-n#ocj-o#ocj-p#ocj-q#ocj-r#ocj-s#ocj-t){left:-40px!important}
+}
