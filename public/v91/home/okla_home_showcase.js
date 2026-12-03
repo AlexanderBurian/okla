@@ -59,8 +59,8 @@
  var FIELDS=[
   {cat:'/merici-technika-a-naradi/',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
   {cat:'/elektronicke-multitooly/',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
-  {cat:'/prakticke-vychytavky/',more:['/designove-gadgety/','/chytra-elektronika/','/projektory-a-obraz/'],chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
-  {cat:'/prislusenstvi/',more:['/chytra-elektronika/','/prakticke-vychytavky/','/designove-gadgety/'],chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
+  {cat:'/prakticke-vychytavky/',more:['/designove-gadgety/','/chytra-elektronika/','/projektory-a-obraz/','/endoskopy-a-inspekcni-kamery/','/elektronicke-multitooly/','/merici-technika-a-naradi/'],chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
+  {cat:'/prislusenstvi/',more:['/chytra-elektronika/','/prakticke-vychytavky/','/designove-gadgety/','/elektronicke-multitooly/','/endoskopy-a-inspekcni-kamery/','/projektory-a-obraz/','/merici-technika-a-naradi/'],chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
  ];
  var TILE_COUNT=16;  /* up to 16 tiles: the subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
