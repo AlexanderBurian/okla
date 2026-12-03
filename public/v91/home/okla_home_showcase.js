@@ -57,10 +57,10 @@
 
  /* ---------- 2. explore by field + inspiration panel ---------- */
  var FIELDS=[
-  {cat:'/merici-technika-a-naradi/',photo:'v91/img/gifts/explore-mereni.webp',pos:'40% 50%',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
-  {cat:'/elektronicke-multitooly/',photo:'v91/img/gifts/explore-multi.webp',pos:'55% 50%',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
-  {cat:'/prakticke-vychytavky/',photo:'v91/img/gifts/explore-vych.webp',pos:'50% 35%',chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
-  {cat:'/prislusenstvi/',photo:'v91/img/gifts/explore-pris.webp',pos:'58% 50%',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
+  {cat:'/merici-technika-a-naradi/',photo:'v91/img/gifts/explore-mereni.webp',pos:'65% 50%',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
+  {cat:'/elektronicke-multitooly/',photo:'v91/img/gifts/explore-multi.webp',pos:'50% 50%',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
+  {cat:'/prakticke-vychytavky/',photo:'v91/img/gifts/explore-vych.webp',pos:'50% 75%',chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
+  {cat:'/prislusenstvi/',photo:'v91/img/gifts/explore-pris.webp',pos:'50% 50%',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
  ];
  var TILE_COUNT=8;   /* subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
