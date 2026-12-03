@@ -204,6 +204,9 @@ html body #content .homepage-group-title.okla-has-chips@G{flex-wrap:wrap!importa
 @media(max-width:767px){
   html body #content .okla-row-chips.okla-bt__chips@G{margin:12px -14px 0!important;padding:2px 14px!important;width:auto!important}
 }
+/* no zoom of the product photo on hover anywhere: also the cards outside the rows above (the shop template zooms them);
+   weaker than the cards' own photo size above (16 ids), so their resting size stays */
+html body .product:hover :is(.image,a.image,.p-image) img:not(#onz1#onz2),html body .p:hover :is(.image,a.image) img:not(#onz1#onz2){transform:none!important}
 '''
 
 L = 'html body.type-index #content .olg-band .olg-card' + G

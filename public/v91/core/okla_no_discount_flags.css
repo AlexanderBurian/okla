@@ -3,3 +3,8 @@
    the cart, the pictures stay clean. okla_no_discount_flags.js hides any such badge Shoptet draws under another name. */
 html body :is(.flag-discount,.flag.flag-discount,.flags-extra .flag-discount,.extra-flags .flag-discount,.flags .price-save,.extra-flags .price-save,.p-image .price-save,.image .price-save):not(#ondf-a#ondf-b#ondf-c#ondf-d){display:none!important}
 html body .okla-no-discount-flag:not(#ondf-a#ondf-b#ondf-c#ondf-d){display:none!important}
+
+/* the discount badge inside the picture's flags: okla_card.css draws every flag there as a blue badge with a stronger
+   selector (16 ids), which won over the rules above - a signed-in customer with a customer discount got an empty blue
+   square on every card (its price and percentage hidden inside). Hidden here with a still stronger one. */
+html body .flags .flag:is(.flag-discount,.okla-no-discount-flag,:has(.price-save,.price-standard,.okla-no-discount-flag)):not(#odf1#odf2#odf3#odf4#odf5#odf6#odf7#odf8#odf9#odf10#odf11#odf12#odf13#odf14#odf15#odf16#odf17#odf18#odf19#odf20){display:none!important}
