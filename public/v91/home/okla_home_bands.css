@@ -48,7 +48,6 @@ html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-card{
 }
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-pic{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;aspect-ratio:1/0.86!important;padding:12px 10px 4px!important;background:#fff!important}
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-pic img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;transition:transform .25s ease!important}
-html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-card:hover .olg-pic img{transform:scale(1.04)!important}
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-body{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;padding:10px 14px 14px!important}
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-name{
   display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;

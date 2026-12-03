@@ -21,7 +21,6 @@ SRC = r'''/* Okla – THE product card, one look for every product on the site: 
   --okc-img-bg:transparent;      /* the photo's box: none - the product on the card's own ground */
   --okc-img-pad:0%;              /* room around the product in its box */
   --okc-img-base:1.08;           /* the product at rest a little bigger than its box's frame (its photo has white margins) */
-  --okc-img-zoom:1.08;           /* the product on hover */
   --okc-radius:10px;             /* the box's corners */
   --okc-x:6px;                   /* the texts' inset under the box */
   --okc-gap:12px;--okc-label-size:12px;--okc-label-lh:16px;--okc-old:#6b7280;--okc-old-size:13px;
@@ -107,7 +106,6 @@ html body .okc-add.is-busy@G{opacity:.6!important}
 /* the photo's box */
 @C>.p>a.image{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;order:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;margin:0 0 14px!important;padding:var(--okc-img-pad)!important;border:0!important;border-radius:var(--okc-radius)!important;background:var(--okc-img-bg)!important;overflow:hidden!important;box-shadow:none!important}
 @C>.p>a.image img{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;margin:0!important;object-fit:contain!important;mix-blend-mode:multiply!important;transform:scale(var(--okc-img-base))!important;transition:transform .25s ease!important;opacity:1!important}
-@C:hover>.p>a.image img{transform:scale(calc(var(--okc-img-base) * var(--okc-img-zoom)))!important}
 @C>.p>a.image .flags{position:absolute!important;top:8px!important;left:8px!important;right:auto!important;bottom:auto!important;z-index:2!important;display:flex!important;flex-wrap:wrap!important;gap:4px!important;max-width:calc(100% - var(--okc-disc) - 24px)!important;margin:0!important;padding:0!important}
 @C>.p>a.image .flags .flag{display:inline-block!important;margin:0!important;padding:4px 7px!important;border:0!important;border-radius:4px!important;background:var(--okc-badge-bg)!important;color:var(--okc-badge-fg)!important;font:600 var(--okc-badge-size)/1.15 var(--okc-font)!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important;white-space:nowrap!important}
 @C :is(.flags-extra,.flag-discount,.price-save,.ratings-wrapper,.ok89-decor-stars,.stars-placeholder,.okla-retail-rating-meta,.p-desc,.p-code,.availability-amount,.price-standard-wrapper,.price-additional){display:none!important}
@@ -132,7 +130,6 @@ html body .okc-add.is-busy@G{opacity:.6!important}
 html body .okc-card@G{position:relative!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;min-width:0!important;height:100%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;text-align:center!important;font-family:var(--okc-font)!important;color:var(--okc-name)!important}
 html body .okc-card .okc-pic@G{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;margin:0 0 14px!important;padding:var(--okc-img-pad)!important;border-radius:var(--okc-radius)!important;background:var(--okc-img-bg)!important;overflow:hidden!important}
 html body .okc-card .okc-pic img@G{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;mix-blend-mode:multiply!important;transform:scale(var(--okc-img-base))!important;transition:transform .25s ease!important}
-html body .okc-card@G:hover .okc-pic img{transform:scale(calc(var(--okc-img-base) * var(--okc-img-zoom)))!important}
 html body .okc-card .okc-rating@G{margin:0 var(--okc-x) 8px!important}
 html body .okc-card .okc-name@G{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;height:calc(var(--okc-name-lh) * 2)!important;margin:0 var(--okc-x) 12px!important;color:var(--okc-name)!important;-webkit-text-fill-color:currentColor!important;font:var(--okc-name-w) var(--okc-name-size)/var(--okc-name-lh) var(--okc-font)!important;text-decoration:none!important;text-align:center!important}
 html body .okc-card@G:hover .okc-name{text-decoration:underline!important}
@@ -152,7 +149,6 @@ html body #okla-cart-recs .ocr-grid>.okc-card@G{height:auto!important}
 @L{padding:8px 8px 12px!important;border-radius:8px!important;background:#fff!important}
 @L .olg-pic{aspect-ratio:1/1.08!important;padding:4%!important;border-radius:8px!important;background:#fff!important;overflow:hidden!important}
 @L .olg-pic img{mix-blend-mode:multiply!important;transition:transform .25s ease!important}
-@L:hover .olg-pic img{transform:scale(var(--okc-img-zoom))!important}
 @L .olg-body{padding:12px 6px 0!important}
 @L .olg-name{height:40px!important;color:#1d252c!important;font:400 14px/20px var(--okc-font)!important}
 @L .olg-stock{min-height:var(--okc-label-lh)!important;margin-top:5px!important;font:700 var(--okc-label-size)/var(--okc-label-lh) var(--okc-font)!important}

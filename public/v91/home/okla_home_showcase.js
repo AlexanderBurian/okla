@@ -9,7 +9,7 @@
       products), and next to it a blue panel "Objevte nápady a inspiraci…" leading to the magazine;
    3. #okla-trust (lower, right above the "Novinky" magazine): "Nakupujte s klidem" - the yellow gift and four true promises of the
       shop (free delivery from the shop's own limit, dispatch within 24 hours, the 2-year warranty, 14-day returns).
-   No zoom on hover anywhere here (only the ordinary product cards grow on hover).
+   No zoom on hover anywhere here.
    Phones: the same sections, laid out for a narrow screen (cards one under another, tiles in a grid, the panel's
    pictures in a row under its text). Texts in Czech, Slovak, English and Hungarian like the rest of the web; the
    names of categories and products come from the shop and are translated by okla_i18n.js. */
