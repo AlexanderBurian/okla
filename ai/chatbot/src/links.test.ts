@@ -62,6 +62,14 @@ describe("odkazy v odpovědi", () => {
     expect(resolveLinks("Jsme OKLA.CZ, tedy OKLA, viz [Vrácení](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/).", table)).toBe("Jsme Okla.cz, tedy Okla, viz [Vrácení](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/).");
     expect(await collect(linkStream(from(["U nás v O", "KL", "A.", "CZ najdete…"]), table))).toBe("U nás v Okla.cz najdete…");
   });
+  it("holou adresu známé stránky udělá odkazem s jejím názvem, i když přijde po kouscích", async () => {
+    expect(resolveLinks("Podrobnosti: https://www.okla.cz/vraceni-zbozi-a-odstoupeni/.", table))
+      .toBe("Podrobnosti: [Vrácení zboží](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/).");
+    expect(resolveLinks("Viz [Vrácení](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/) a https://www.okla.cz/neznama/", table))
+      .toBe("Viz [Vrácení](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/) a https://www.okla.cz/neznama/");
+    expect(await collect(linkStream(from(["Viz https://www.ok", "la.cz/flipper-", "zero/ dnes."]), table)))
+      .toBe("Viz [Flipper Zero](https://www.okla.cz/flipper-zero/) dnes.");
+  });
   it("klíč mimo odkaz vynechá", () => {
     expect(resolveLinks("Flipper Zero (#p1) je skvělý.", table)).toBe("Flipper Zero je skvělý.");
   });

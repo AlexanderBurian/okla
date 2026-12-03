@@ -456,7 +456,11 @@ export function liveShopNotes(result: Pick<CrawlResult, "shipping" | "groups">, 
       id: "live-shipping",
       type: "faq",
       title: "Doprava – aktuální způsoby a ceny z e-shopu",
-      content: `Způsoby dopravy, které e-shop u zboží právě nabízí, a jejich ceny: ${lines.join("; ")}. Výdejní místo nebo box si zákazník vybere v košíku na mapě. Způsob platby se volí v košíku podle zvolené dopravy (převodem na účet, nebo na dobírku); jiné způsoby platby nejsou v podkladech uvedené. Konečnou cenu dopravy i platby zákazník vidí v košíku před odesláním objednávky.`,
+      content: `Způsoby dopravy, které e-shop u zboží právě nabízí, a jejich ceny: ${lines.join("; ")}.${(() => {
+        const listed = new Set(result.shipping.map((s) => s.country).filter(Boolean));
+        const missing = ["CZ", "SK", "HU"].filter((c) => !listed.has(c)).map((c) => COUNTRY[c]);
+        return missing.length ? ` Pro ${missing.join(" a ")} cena dopravy v podkladech není – zákazník ji uvidí v košíku po zadání adresy.` : "";
+      })()} Doba doručení v podkladech není: platí jen, že objednávky odesíláme z Ostravy zpravidla do 24 hodin v pracovní dny. Výdejní místo nebo box si zákazník vybere v košíku na mapě. Způsob platby se volí v košíku podle zvolené dopravy (převodem na účet, nebo na dobírku); jiné způsoby platby nejsou v podkladech uvedené. Konečnou cenu dopravy i platby zákazník vidí v košíku před odesláním objednávky.`,
       url: new URL("/doprava-a-platba/", base).toString(),
       keywords: ["doprava", "doručení", "dopravce", "zásilkovna", "výdejní místo", "box", "z-box", "poštovné", "cena dopravy", "kolik stojí doprava", "doprava zdarma", "platba", "zaplatit", "dobírka", "převod", "kartou"]
     });

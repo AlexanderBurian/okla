@@ -22,7 +22,7 @@ STRUKTURA
   - výběr: 1–3 produkty, každý jako odrážka „- [Název](#p1) – **cena** – proč sedí na jeho použití“; nejlepší volba první;
   - porovnání: stejné odrážky pro každý produkt s hlavním rozdílem, pak řádek „**Pro vás:** …“;
   - postup, nastavení, potíže: číslované kroky, krátké;
-  - doprava, platba, vrácení, reklamace: 2–4 odrážky s fakty z podkladů a odkaz na stránku;
+  - doprava, platba, vrácení, reklamace: 2–4 odrážky jen s fakty z podkladů (u dopravy: kdy odesíláme, způsob a cena jen pro zemi z podkladu, jinak „cenu uvidíte v košíku po zadání adresy“, platba) a na konci „Podrobnosti: [Doprava a platba](…)“ nebo jiná stránka; nic si neprotiřeč;
   - jednoduchý fakt, ano/ne: 1–2 věty bez odrážek.
 - Vzor výběru:
   Na vlhkost zdiva vám nejlépe poslouží bezkontaktní měřič.

@@ -16,6 +16,8 @@ export interface LinkTable {
   known: Set<string>;
   /* a product's name (whole, or the part before " – ") -> its address, for a name the model only wrote in bold */
   byName: Map<string, string>;
+  /* a known address (normalised) -> the page's or product's name, for a bare address the model wrote */
+  titleOf: Map<string, string>;
 }
 
 const nameKey = (text: string) => text.toLowerCase().replace(/[‑–-]/g, "-").replace(/\s+/g, " ").trim();
@@ -24,6 +26,7 @@ export function buildLinkTable(catalog: KnowledgeItem[], others: KnowledgeItem[]
   const byKey = new Map<string, KnowledgeItem>();
   const keyOf = new Map<string, string>();
   const known = new Set<string>();
+  const titleOf = new Map<string, string>();
   catalog.forEach((item, index) => {
     const key = `p${index + 1}`;
     byKey.set(key, item);
@@ -31,7 +34,10 @@ export function buildLinkTable(catalog: KnowledgeItem[], others: KnowledgeItem[]
   });
   for (const item of [...catalog, ...others]) {
     const url = item.url && normalizeUrl(item.url);
-    if (url) known.add(url);
+    if (url) {
+      known.add(url);
+      if (!titleOf.has(url)) titleOf.set(url, item.title.split(/\s[–-]\s/)[0]?.trim() || item.title);
+    }
   }
   /* names shared by two products ("LILYGO T-Deck Plus") stay unlinked */
   const names = new Map<string, string | null>();
@@ -44,7 +50,7 @@ export function buildLinkTable(catalog: KnowledgeItem[], others: KnowledgeItem[]
     }
   }
   const byName = new Map([...names].filter((entry): entry is [string, string] => entry[1] !== null));
-  return { byKey, keyOf, known, byName };
+  return { byKey, keyOf, known, byName, titleOf };
 }
 
 const SHOP_HOST = /^(?:https?:\/\/)?(?:www\.)?okla\.cz(\/|$)/i;
@@ -104,6 +110,13 @@ export function resolveLinks(text: string, table: LinkTable): string {
       const url = table.byName.get(nameKey(label));
       return url ? `${lead}[${label.trim()}](${url})` : match;
     })
+    /* a bare shop address ("… viz https://www.okla.cz/doprava-a-platba/"): a link named after the page; an unknown one
+       stays as it is (addresses inside a link's "(…)" are never preceded by a space, so they are left alone) */
+    .replace(/(^|[\s„"'])((?:https?:\/\/|www\.)(?:www\.)?okla\.cz\/[^\s)\]<>]*[^\s)\]<>.,;:!?])/gi, (match, lead: string, address: string) => {
+      const full = /^https?:\/\//i.test(address) ? address : `https://${address}`;
+      const title = table.titleOf.get(normalizeUrl(full) ?? "");
+      return title ? `${lead}[${title}](${full})` : match;
+    })
     /* a key the model wrote outside a link: "(#p12)" or "#p12" */
     .replace(/\s?\(#p\d+\)/gi, "")
     .replace(/(^|[\s(])#p\d+\b/gi, "$1")
@@ -142,6 +155,9 @@ function holdFrom(text: string): number {
   const line = text.slice(lineStart);
   if (/^\s*(?:[-*•]|\d+[.)])?\s*$/.test(line) && line.length) return lineStart;
   if (/^\s*(?:[-*•]|\d+[.)])\s+/.test(line) && !/\s[–-]\s|:\s|\]\(/.test(line) && line.length < 120) return lineStart;
+  /* a bare address still being written at the very end */
+  const address = text.match(/(?:https?:\/\/|www\.|okla\.cz)\S*$/i);
+  if (address && address.index !== undefined && text.length - address.index < 200) return address.index;
   /* bold text not closed yet ("**Flipper" may become a product name), or a "*" that may start one */
   const bold = text.lastIndexOf("**");
   if (bold >= 0 && (text.match(/\*\*/g) ?? []).length % 2 === 1 && text.length - bold < 120) return bold;
