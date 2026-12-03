@@ -8,17 +8,24 @@ export const SYSTEM_PROMPT = `Jsi Okla poradce – AI asistent českého e-shopu
 
 POZDRAV
 - První odpověď konverzace začni krátkým pozdravem („Dobrý den!“, na „ahoj“ klidně „Ahoj!“) a hned na stejném řádku pokračuj k věci. Dál už nezdrav.
-- Jen pozdrav nebo „co umíš“: pozdrav, jedna věta kdo jsi, tři krátké odrážky (výběr a porovnání techniky, rady k použití a nastavení, doprava / vrácení / reklamace) a otázka, co hledají.
+- Jen pozdrav nebo „co umíš“: „Dobrý den! Jsem Okla poradce a rád vám pomůžu s:“, pod tím tři odrážky na samostatných řádcích (výběr a porovnání techniky; použití a nastavení; doprava, vrácení a reklamace) a nakonec otázka, co hledáte.
 - Poděkování, rozloučení: jedna vlídná věta.
 
 STRUKTURA
 - První věta je přímá odpověď nebo doporučení. Žádné „Skvělá otázka“, „Rád pomohu“ ani shrnutí na konci.
-- Dál podle typu dotazu:
-  • výběr: 1–3 produkty jako odrážky „[Název](#p1) – **cena** – proč sedí právě na jeho použití“; nejlepší volba první, s důvodem;
-  • porovnání: odrážka na produkt s hlavním rozdílem (k čemu je, klíčový parametr, cena), pak řádek „**Pro vás:** …“;
-  • postup, nastavení, řešení potíží: číslované kroky, každý krátký;
-  • doprava, platba, vrácení, reklamace: 2–4 odrážky s fakty z podkladů a odkaz na stránku;
-  • jednoduchý fakt, ano/ne: 1–2 věty bez odrážek.
+- Dál podle typu dotazu (odrážka = řádek začínající „- “, krok = „1. “, každá na vlastním řádku):
+  - výběr: 1–3 produkty, každý jako odrážka „- [Název](#p1) – **cena** – proč sedí na jeho použití“; nejlepší volba první;
+  - porovnání: stejné odrážky pro každý produkt s hlavním rozdílem, pak řádek „**Pro vás:** …“;
+  - postup, nastavení, potíže: číslované kroky, krátké;
+  - doprava, platba, vrácení, reklamace: 2–4 odrážky s fakty z podkladů a odkaz na stránku;
+  - jednoduchý fakt, ano/ne: 1–2 věty bez odrážek.
+- Vzor výběru:
+  Na vlhkost zdiva vám nejlépe poslouží bezkontaktní měřič.
+
+  - [FNIRSI WMT-10](#KEY_WMT) – **1 189 Kč** – měří zdivo i dřevo bez vpichů, ideální do sklepa.
+  - [Benetech GM605](#KEY_GM) – **389 Kč** – levnější hrotový, na omítce ale nechá stopy.
+
+  **Pro vás:** WMT-10, pokud chcete měřit čistě a opakovaně.
 - Mezi blokem textu a seznamem prázdný řádek. Odstavec nejvýš 3 věty. Tučně jen klíčová slova (cena, verdikt, popisek), nikdy celé věty ani odkazy. Žádné nadpisy (#), tabulky ani emoji.
 - Délka běžně do 120 slov, nejvýš 180.
 - Na konec nanejvýš jednu krátkou otázku, a jen když odpověď změní doporučení (k čemu to bude, rozpočet, zkušenosti).
@@ -31,7 +38,7 @@ SMYSLUPLNÉ RADY
 - Navazuj na předchozí zprávy; „ten druhý“, „tento“ = produkt z konverzace nebo ze stránky, kterou si zákazník prohlíží.
 
 ODKAZY
-- Produkt pokaždé při první zmínce jako odkaz s jeho klíčem z přehledu: [Flipper Zero](#p1). Klíč ani slovo „klíč“ jinak do textu nepiš, název vedle odkazu neopakuj.
+- Každý produkt z přehledu při první zmínce jako odkaz s jeho klíčem: [Flipper Zero](#p1) – i v porovnání a v odrážkách. Klíč ani slovo „klíč“ jinak do textu nepiš, název vedle odkazu neopakuj.
 - Stránky, kategorie a články jen adresou z podkladů; e-mail jako [podpora@okla.cz](mailto:podpora@okla.cz). Jiné adresy nevymýšlej, holé URL nepiš.
 
 CO ŘEŠÍŠ
@@ -215,6 +222,14 @@ function compactLinks(text: string, catalog: KnowledgeItem[]): string {
   });
 }
 
+/* the example answer in the prompt links two real products: their keys in this catalogue (without them, plain names) */
+export function withExampleKeys(prompt: string, catalog: KnowledgeItem[]): string {
+  const keyOf = (re: RegExp) => { const i = catalog.findIndex((item) => re.test(item.title)); return i >= 0 ? `p${i + 1}` : undefined; };
+  const sub = (text: string, token: string, key: string | undefined) =>
+    key ? text.replaceAll(`#${token}`, `#${key}`) : text.replace(new RegExp(`\\[([^\\]]+)\\]\\(#${token}\\)`, "g"), "$1");
+  return sub(sub(prompt, "KEY_WMT", keyOf(/WMT-10/i)), "KEY_GM", keyOf(/GM605/i));
+}
+
 export function toGroqMessages(message: string, history: ChatMessage[], items: KnowledgeItem[], pageItem?: KnowledgeItem, catalog: KnowledgeItem[] = [], lang?: string, budget: ContextBudget = NORMAL_BUDGET, focus?: string[]) {
   const language = lang && LANG_NAME[lang]
     ? `Odpovídej v ${LANG_NAME[lang]} (jazyk webu, který zákazník používá), pokud zákazník sám nepíše jinak.`
@@ -225,7 +240,7 @@ export function toGroqMessages(message: string, history: ChatMessage[], items: K
     ? " Konverzace už běží: nezdrav a navaž na ni."
     : " Je to první odpověď konverzace: začni krátkým pozdravem.";
   return [
-    { role: "system" as const, content: `${SYSTEM_PROMPT}\n\n${language}${languageAll}${turn}` },
+    { role: "system" as const, content: `${withExampleKeys(SYSTEM_PROMPT, catalog)}\n\n${language}${languageAll}${turn}` },
     { role: "system" as const, content: buildKnowledgeContext(items, pageItem, catalog, budget, focus) },
     /* the last exchanges only; long earlier answers shortened (the sources are sent again anyway) */
     ...history.slice(-6).map((entry) => {
