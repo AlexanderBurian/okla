@@ -59,10 +59,10 @@
  var FIELDS=[
   {cat:'/merici-technika-a-naradi/',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
   {cat:'/elektronicke-multitooly/',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
-  {cat:'/prakticke-vychytavky/',chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
-  {cat:'/prislusenstvi/',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
+  {cat:'/prakticke-vychytavky/',more:['/designove-gadgety/','/chytra-elektronika/','/projektory-a-obraz/'],chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
+  {cat:'/prislusenstvi/',more:['/chytra-elektronika/','/prakticke-vychytavky/','/designove-gadgety/'],chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
  ];
- var TILE_COUNT=8;   /* subcategories, filled up with the category's products (phones show the first six) */
+ var TILE_COUNT=16;  /* up to 16 tiles: the subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
  /* Shoptet's listing photos are 100 px; the same address gives a sharper one for the round tiles */
  function sharp(u){return String(u||'').replace(/([?&])x=\d+&y=\d+/,'$1x=480&y=480')}
@@ -97,8 +97,11 @@
    Object.keys(made).forEach(function(h){var src=map&&map[h];if(src){made[h].img.src=photoOf(src,made[h].img);used[src]=1}else made[h].a.classList.add('is-empty')});
    var need=TILE_COUNT-subs.length;
    if(need<=0||!S||!S.products)return;
-   return S.products(f.cat).then(function(items){
-    (items||[]).filter(function(p){return p.s&&!used[p.s]}).slice(0,need).forEach(function(p){
+   /* the category's own products, then its subcategories' ones, then (a small category) products of related ones */
+   var from=[f.cat].concat(subs.map(function(s){return s.href}),f.more||[]);
+   return Promise.all(from.map(function(h){return S.products(h).catch(function(){return []})})).then(function(lists){
+    var seen={};
+    [].concat.apply([],lists).filter(function(p){var k=path(p.u);if(!p.s||used[p.s]||seen[k])return false;seen[k]=1;return true}).slice(0,need).forEach(function(p){
      var c=circle(p.u,p.t,'oke-tile--product');c.img.src=photoOf(p.s,c.img);box.appendChild(c.a);
     });
    });
@@ -154,7 +157,7 @@
   txt.append(h,btn);panel.appendChild(txt);
   [['oke-shot oke-shot--a','v91/img/gifts/panel-tv15.webp','/yesido-tv15-bezdratovy-hdmi-adapter/',{cs:'YESIDO TV15 bezdrátový HDMI adaptér',sk:'YESIDO TV15 bezdrôtový HDMI adaptér',en:'YESIDO TV15 wireless HDMI adapter',hu:'YESIDO TV15 vezeték nélküli HDMI adapter'}],
    ['oke-shot oke-shot--b','v91/img/gifts/panel-tdeckplus.webp','/lilygo-t-deck-plus-kapesni-esp32-komunikator/',{cs:'LILYGO T-Deck Plus',sk:'LILYGO T-Deck Plus',en:'LILYGO T-Deck Plus',hu:'LILYGO T-Deck Plus'}],
-   ['oke-shot oke-shot--c','v91/img/gifts/panel-2c23t.webp','/fnirsi-2c23t-osciloskop-multimetr-a-generator-3v1/',{cs:'FNIRSI 2C23T osciloskop, multimetr a generátor',sk:'FNIRSI 2C23T osciloskop, multimeter a generátor',en:'FNIRSI 2C23T oscilloscope, multimeter and generator',hu:'FNIRSI 2C23T oszcilloszkóp, multiméter és generátor'}]].forEach(function(s){
+   ['oke-shot oke-shot--c','v91/img/gifts/panel-g50.webp','/aneng-g50-zeleny-laserovy-dalkomer-50-m/',{cs:'ANENG G50 zelený laserový dálkoměr 50 m',sk:'ANENG G50 zelený laserový diaľkomer 50 m',en:'ANENG G50 green laser distance meter 50 m',hu:'ANENG G50 zöld lézeres távolságmérő 50 m'}]].forEach(function(s){
    var a=el('a',s[0]);a.href=s[2];a.setAttribute('aria-label',t(s[3]));a.appendChild(img(base+s[1],''));panel.appendChild(a);
   });
   sec.append(card,panel);
