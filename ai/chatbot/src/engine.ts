@@ -176,8 +176,8 @@ function pageAnswer(page: KnowledgeItem, question: string): string {
       .sort((a, b) => b.score - a.score).slice(0, 4).sort((a, b) => a.index - b.index).map((r) => r.sentence);
   }
   const [lead, ...rest] = chosen;
-  const list = rest.length ? `\n\n${rest.map((line, i) => `${i + 1}. ${line}`).join("\n")}` : "";
-  const more = page.url && !page.url.startsWith("mailto:") ? `\n\nVíce najdete na stránce [${page.title}](${page.url}).` : "";
+  const list = rest.length ? `\n\n${rest.map((line) => `- ${line}`).join("\n")}` : "";
+  const more = page.url && !page.url.startsWith("mailto:") ? `\n\nPodrobnosti: [${page.title}](${page.url})` : "";
   return `${lead ?? page.title}${list}${more}`;
 }
 
@@ -324,9 +324,10 @@ export class GroqEngine implements ChatEngine {
       model,
       messages: toGroqMessages(context.message, lean ? context.history.slice(-4) : context.history, context.knowledge, context.pageItem, context.catalog, context.lang, budget, context.focus),
       /* natural, varied wording; the facts come from the sources */
-      temperature: 0.6,
+      temperature: 0.5,
       top_p: 0.9,
-      max_completion_tokens: lean ? 500 : 700,
+      /* the thinking counts here too: room for a structured answer of up to ~180 words after it */
+      max_completion_tokens: lean ? 650 : 950,
       /* gpt-oss "thinks" before it answers: a short think keeps the first words quick; Qwen 3 does not think at all */
       ...(!plain && /gpt-oss/i.test(model) ? { reasoning_effort: "low" as const, include_reasoning: false } : {}),
       ...(!plain && /qwen3/i.test(model) ? { reasoning_effort: "none" as const } : {}),
