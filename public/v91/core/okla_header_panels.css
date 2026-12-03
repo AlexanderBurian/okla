@@ -171,3 +171,6 @@ html body .okla-hp:not(#ohu1#ohu2#ohu3#ohu4#ohu5#ohu6#ohu7#ohu8#ohu9#ohu10#ohu11
 html body .okla-hp:not(#ohu1#ohu2#ohu3#ohu4#ohu5#ohu6#ohu7#ohu8#ohu9#ohu10#ohu11#ohu12#ohu13#ohu14#ohu15#ohu16#ohu17#ohu18#ohu19#ohu20#ohu21#ohu22#ohu23#ohu24#ohu25#ohu26#ohu27#ohu28) .okla-hp__pbtn:hover{background:#0649b2!important}
 /* "Mohlo by se vám hodit" on a light grey card (the product picture stays on white) */
 html body .okla-hp:not(#ohu1#ohu2#ohu3#ohu4#ohu5#ohu6#ohu7#ohu8#ohu9#ohu10#ohu11#ohu12#ohu13#ohu14#ohu15#ohu16#ohu17#ohu18#ohu19#ohu20#ohu21#ohu22#ohu23#ohu24#ohu25#ohu26#ohu27#ohu28) .okla-hp__rcard{background:#f3f4f6!important}
+/* the product picture without its white ground: the frame is see-through and the photo's white melts into the grey card */
+html body .okla-hp:not(#ohu1#ohu2#ohu3#ohu4#ohu5#ohu6#ohu7#ohu8#ohu9#ohu10#ohu11#ohu12#ohu13#ohu14#ohu15#ohu16#ohu17#ohu18#ohu19#ohu20#ohu21#ohu22#ohu23#ohu24#ohu25#ohu26#ohu27#ohu28) .okla-hp__rpic{background:transparent!important;box-shadow:none!important;border:0!important}
+html body .okla-hp:not(#ohu1#ohu2#ohu3#ohu4#ohu5#ohu6#ohu7#ohu8#ohu9#ohu10#ohu11#ohu12#ohu13#ohu14#ohu15#ohu16#ohu17#ohu18#ohu19#ohu20#ohu21#ohu22#ohu23#ohu24#ohu25#ohu26#ohu27#ohu28) .okla-hp__rpic img{mix-blend-mode:multiply!important;background:transparent!important;filter:none!important}
