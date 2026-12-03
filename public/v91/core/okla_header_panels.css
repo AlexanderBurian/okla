@@ -27,7 +27,7 @@
 .okla-hp .okla-hp__rline{color:#5b6b80;font:400 13.5px/1.4 "Open Sans",Arial,sans-serif}
 .okla-hp svg.okla-hp__chev{width:18px;height:18px;fill:none;stroke:#8995a5;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .okla-hp .okla-hp__copy{color:#0859d8;font:600 13.5px/1 "Open Sans",Arial,sans-serif;white-space:nowrap}
-.okla-hp .okla-hp__row--mail.is-copied .okla-hp__copy{color:#3a9a0c}
+.okla-hp .okla-hp__row--mail.is-copied .okla-hp__copy{color:#2f800a}
 .okla-hp .okla-hp__row--mail .okla-hp__rname{font-weight:600}
 .okla-hp .okla-hp__row--mail:focus-visible{outline:2px solid #0859d8;outline-offset:2px;border-radius:12px}
 

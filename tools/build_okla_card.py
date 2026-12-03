@@ -33,7 +33,7 @@ SRC = r'''/* Okla – THE product card, one look for every product on the site: 
   --okc-sale-now-size:26px;--okc-sale-was-size:15px;--okc-sale-bar-size:14px;
   --okc-tag:15px;                 /* the sale tag's scale: its top line's text size */
   --okc-disc-bg:#fee956;--okc-disc-fg:#212121;--okc-disc:48px;
-  --okc-stock-size:12px;--okc-stock-lh:17px;--okc-stock-w:600;--okc-in:#3a9a0c;--okc-soon:#b35c00;
+  --okc-stock-size:12px;--okc-stock-lh:17px;--okc-stock-w:600;--okc-in:#2f800a;--okc-soon:#b35c00;
   --okc-badge-bg:#0859d8;--okc-badge-fg:#fff;--okc-badge-size:12px;
   /* the shop's own "Do košíku" button, exactly as it was */
   --okc-btn-h:35px;--okc-btn-bg:#fff;--okc-btn-line:#d9e4f9;--okc-btn-fg:#164194;--okc-btn-size:14px;--okc-btn-radius:6px;
