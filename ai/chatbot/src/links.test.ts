@@ -69,6 +69,8 @@ describe("odkazy v odpovědi", () => {
       .toBe("Viz [Vrácení](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/) a https://www.okla.cz/neznama/");
     expect(await collect(linkStream(from(["Viz https://www.ok", "la.cz/flipper-", "zero/ dnes."]), table)))
       .toBe("Viz [Flipper Zero](https://www.okla.cz/flipper-zero/) dnes.");
+    expect(await collect(linkStream(from(["- Podrobnosti: https", "://www.okla.cz/vraceni-zbozi-a-", "odstoupeni/  \n", "Hotovo."]), table)))
+      .toBe("- Podrobnosti: [Vrácení zboží](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/)  \nHotovo.");
   });
   it("klíč mimo odkaz vynechá", () => {
     expect(resolveLinks("Flipper Zero (#p1) je skvělý.", table)).toBe("Flipper Zero je skvělý.");

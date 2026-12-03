@@ -20,6 +20,18 @@ export interface LinkTable {
   titleOf: Map<string, string>;
 }
 
+/* the shop's pages by the names the site uses (several FAQ answers share one page, their titles are questions) */
+const PAGE_NAMES: Record<string, string> = {
+  "okla.cz/doprava-a-platba": "Doprava a platba",
+  "okla.cz/vraceni-zbozi-a-odstoupeni": "Vrácení zboží",
+  "okla.cz/reklamacni-rad": "Reklamační řád",
+  "okla.cz/obchodni-podminky": "Obchodní podmínky",
+  "okla.cz/jak-nakupovat": "Jak nakupovat",
+  "okla.cz/kontakt": "Kontakt",
+  "okla.cz/o-nas": "O nás",
+  "okla.cz/stav-objednavky": "Stav objednávky"
+};
+
 const nameKey = (text: string) => text.toLowerCase().replace(/[‑–-]/g, "-").replace(/\s+/g, " ").trim();
 
 export function buildLinkTable(catalog: KnowledgeItem[], others: KnowledgeItem[] = []): LinkTable {
@@ -36,7 +48,7 @@ export function buildLinkTable(catalog: KnowledgeItem[], others: KnowledgeItem[]
     const url = item.url && normalizeUrl(item.url);
     if (url) {
       known.add(url);
-      if (!titleOf.has(url)) titleOf.set(url, item.title.split(/\s[–-]\s/)[0]?.trim() || item.title);
+      if (!titleOf.has(url)) titleOf.set(url, PAGE_NAMES[url] ?? (item.title.split(/\s[–-]\s/)[0]?.trim() || item.title));
     }
   }
   /* names shared by two products ("LILYGO T-Deck Plus") stay unlinked */
@@ -156,7 +168,7 @@ function holdFrom(text: string): number {
   if (/^\s*(?:[-*•]|\d+[.)])?\s*$/.test(line) && line.length) return lineStart;
   if (/^\s*(?:[-*•]|\d+[.)])\s+/.test(line) && !/\s[–-]\s|:\s|\]\(/.test(line) && line.length < 120) return lineStart;
   /* a bare address still being written at the very end */
-  const address = text.match(/(?:https?:\/\/|www\.|okla\.cz)\S*$/i);
+  const address = text.match(/(?:https?:\/\/|www\.|okla\.cz)\S*$/i) ?? text.match(/(?<=^|\s)(?:h(?:t(?:t(?:p(?:s)?)?)?)?(?::\/{0,2})?|w{1,3})$/i);
   if (address && address.index !== undefined && text.length - address.index < 200) return address.index;
   /* bold text not closed yet ("**Flipper" may become a product name), or a "*" that may start one */
   const bold = text.lastIndexOf("**");
