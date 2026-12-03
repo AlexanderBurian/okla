@@ -4,7 +4,7 @@
       and tiles with a photo of people (Unsplash, free licence) set in the blue frame, both with the yellow gift, trees
       and baubles (pictures v91/img/gifts/*.webp) - each tile opens its category;
    2. #okla-explore (right above the "Novinky" product row): a white card "Vyberte techniku podle oboru" with chips of
-      four categories, a big photo of the chosen one and round tiles of its subcategories (names from Shoptet's menu,
+      four categories and round tiles of its subcategories (names from Shoptet's menu,
       photos of their products from okla_subcats.js; a category with few subcategories is filled up with its own
       products), and next to it a blue panel "Objevte nápady a inspiraci…" leading to the magazine;
    3. #okla-trust (lower, right above the "Novinky" magazine): "Nakupujte s klidem" - the yellow gift and four true promises of the
@@ -57,10 +57,10 @@
 
  /* ---------- 2. explore by field + inspiration panel ---------- */
  var FIELDS=[
-  {cat:'/merici-technika-a-naradi/',photo:'v91/img/gifts/explore-mereni.webp',pos:'65% 50%',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
-  {cat:'/elektronicke-multitooly/',photo:'v91/img/gifts/explore-multi.webp',pos:'50% 50%',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
-  {cat:'/prakticke-vychytavky/',photo:'v91/img/gifts/explore-vych.webp',pos:'50% 75%',chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
-  {cat:'/prislusenstvi/',photo:'v91/img/gifts/explore-pris.webp',pos:'50% 50%',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
+  {cat:'/merici-technika-a-naradi/',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
+  {cat:'/elektronicke-multitooly/',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
+  {cat:'/prakticke-vychytavky/',chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
+  {cat:'/prislusenstvi/',chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
  ];
  var TILE_COUNT=8;   /* subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
@@ -119,7 +119,6 @@
   /* the site's own chips (okla_card.css: .okla-row-chips .okla-bt__chip) */
   var chips=el('div','okla-row-chips okla-bt__chips oke-chips');chips.setAttribute('role','tablist');
   var body=el('div','oke-body');
-  var photo=el('a','oke-photo');photo.tabIndex=-1;photo.setAttribute('aria-hidden','true');var pimg=el('img');pimg.alt='';pimg.decoding='async';photo.appendChild(pimg);
   var tiles=el('div','oke-tiles');tiles.setAttribute('role','tabpanel');
   /* PC: the shop's blue arrow tabs to move the tiles (the next one glued to the card's right edge) */
   var wrap=el('div','oke-tiles-wrap');
@@ -133,12 +132,11 @@
   function arrows(){var max=tiles.scrollWidth-tiles.clientWidth;prev.hidden=tiles.scrollLeft<=2;next.hidden=tiles.scrollLeft>=max-2}
   tiles.addEventListener('scroll',arrows,{passive:true});window.addEventListener('resize',arrows);
   wrap.append(tiles,prev,next);
-  body.append(photo,wrap);
+  body.appendChild(wrap);
   var active=-1,started=false;
   function choose(i){
    if(i===active)return;active=i;var f=FIELDS[i];
    [].forEach.call(chips.children,function(b,j){b.classList.toggle('is-active',j===i);b.setAttribute('aria-selected',j===i?'true':'false')});
-   photo.href=f.cat;pimg.src=base+f.photo;pimg.style.objectPosition=f.pos||'';
    if(started)fillTiles(tiles,f);
   }
   FIELDS.forEach(function(f,i){
