@@ -151,9 +151,9 @@
   /* the inspiration panel */
   var panel=el('div','oke-panel');
   var txt=el('div','oke-panel__text');
-  var h=own(el('p','oke-panel__title'));var em=el('em',null,t({cs:'Objevte',sk:'Objavte',en:'Discover',hu:'Fedezzen fel'}));
-  h.append(em,document.createTextNode(t({cs:' nápady a inspiraci pro váš další projekt.',sk:' nápady a inšpiráciu pre váš ďalší projekt.',en:' ideas and inspiration for your next project.',hu:' ötleteket és inspirációt a következő projektjéhez.'})));
-  var btn=own(el('a','oke-panel__btn',t({cs:'Číst magazín',sk:'Čítať magazín',en:'Read the magazine',hu:'Magazin olvasása'})));btn.href='/nase-novinky/';
+  var h=own(el('p','oke-panel__title'));var em=el('em',null,t({cs:'Nevíte, co vybrat?',sk:'Neviete, čo vybrať?',en:'Not sure what to pick?',hu:'Nem tudja, mit válasszon?'}));
+  h.append(em,document.createTextNode(t({cs:' Naše návody vám poradí.',sk:' Naše návody vám poradia.',en:' Our guides will help.',hu:' Útmutatóink segítenek.'})));
+  var btn=own(el('a','oke-panel__btn',t({cs:'Přečíst návody',sk:'Prečítať návody',en:'Read the guides',hu:'Útmutatók olvasása'})));btn.href='/nase-novinky/';
   txt.append(h,btn);panel.appendChild(txt);
   [['oke-shot oke-shot--a','v91/img/gifts/panel-tv15.webp','/yesido-tv15-bezdratovy-hdmi-adapter/',{cs:'YESIDO TV15 bezdrátový HDMI adaptér',sk:'YESIDO TV15 bezdrôtový HDMI adaptér',en:'YESIDO TV15 wireless HDMI adapter',hu:'YESIDO TV15 vezeték nélküli HDMI adapter'}],
    ['oke-shot oke-shot--b','v91/img/gifts/panel-tdeckplus.webp','/lilygo-t-deck-plus-kapesni-esp32-komunikator/',{cs:'LILYGO T-Deck Plus',sk:'LILYGO T-Deck Plus',en:'LILYGO T-Deck Plus',hu:'LILYGO T-Deck Plus'}],
