@@ -4,7 +4,8 @@
      and the map on the right. Zásilkovna in Czechia is drawn by Okla itself from the shop's own pickup point service
      (/action/LogisticsPickupPoint/..., the same data as the checkout's picker): MapLibre over Shoptet's map tiles, places
      in clusters, the nearest places in the list, search by town / street / place. DPD Pickup (One Boxes by Allegro are part
-     of the DPD Pickup network in Czechia) shows DPD's official map; Zásilkovna abroad links to Packeta's official map,
+     of the DPD Pickup network in Czechia) links to DPD's official map (it stays blank when framed); Zásilkovna abroad
+     links to Packeta's official map,
      because the shop's Zásilkovna delivery covers Czechia only;
    - three cards about the carriers.
    Loaded only on /prodejni-sit/ (the loader is at the end of core/okla_header_panels.js). */
@@ -36,7 +37,7 @@
    err:'Místa se nepodařilo načíst. Zkuste to prosím znovu.',places:'Místa',towns:'Obce a adresy',
    dpdNote:'Oficiální mapa DPD Pickup: pobočky i samoobslužné boxy. Zemi vyberete přímo v mapě.',
    oneNote:'One Boxy od Allegra jsou v Česku součástí sítě DPD Pickup – na mapě je najdete mezi samoobslužnými boxy.',
-   abroadT:function(c){return 'Zásilkovna '+c},abroad:'Výdejní místa a Z-BOXy Zásilkovny v této zemi najdete na oficiální mapě Packeta.',open:'Otevřít mapu Zásilkovny',
+   abroadT:function(c){return 'Zásilkovna '+c},abroad:'Výdejní místa a Z-BOXy Zásilkovny v této zemi najdete na oficiální mapě Packeta.',open:'Otevřít mapu Zásilkovny',openDpd:'Otevřít mapu DPD Pickup',
    know:'Poznejte naše výdejní místa',price:'Cena za doručení',soon:'připravujeme',show:'Zobrazit na mapě',
    zas:['Obsluhovaná výdejní místa i Z-BOXy','Sledování zásilky','Vyzvednutí s kódem z SMS nebo z aplikace'],
    one:['Samoobslužné One Boxy','Součást sítě DPD Pickup v Česku','Sledování zásilky'],
@@ -52,7 +53,7 @@
    err:'Miesta sa nepodarilo načítať. Skúste to prosím znova.',places:'Miesta',towns:'Obce a adresy',
    dpdNote:'Oficiálna mapa DPD Pickup: pobočky aj samoobslužné boxy. Krajinu vyberiete priamo v mape.',
    oneNote:'One Boxy od Allegra sú v Česku súčasťou siete DPD Pickup – na mape ich nájdete medzi samoobslužnými boxmi.',
-   abroadT:function(c){return 'Zásielkovňa '+c},abroad:'Výdajné miesta a Z-BOXy Zásielkovne v tejto krajine nájdete na oficiálnej mape Packeta.',open:'Otvoriť mapu Zásielkovne',
+   abroadT:function(c){return 'Zásielkovňa '+c},abroad:'Výdajné miesta a Z-BOXy Zásielkovne v tejto krajine nájdete na oficiálnej mape Packeta.',open:'Otvoriť mapu Zásielkovne',openDpd:'Otvoriť mapu DPD Pickup',
    know:'Spoznajte naše výdajné miesta',price:'Cena za doručenie',soon:'pripravujeme',show:'Zobraziť na mape',
    zas:['Obsluhované výdajné miesta aj Z-BOXy','Sledovanie zásielky','Vyzdvihnutie s kódom z SMS alebo z aplikácie'],
    one:['Samoobslužné One Boxy','Súčasť siete DPD Pickup v Česku','Sledovanie zásielky'],
@@ -68,7 +69,7 @@
    err:'The places could not be loaded. Please try again.',places:'Places',towns:'Towns and addresses',
    dpdNote:'The official DPD Pickup map: shops and self-service lockers. Choose the country in the map itself.',
    oneNote:'One Boxes by Allegro are part of the DPD Pickup network in Czechia – find them on the map among the self-service lockers.',
-   abroadT:function(c){return 'Zásilkovna in '+c},abroad:'Zásilkovna pickup points and Z-BOXes in this country are on the official Packeta map.',open:'Open the Zásilkovna map',
+   abroadT:function(c){return 'Zásilkovna in '+c},abroad:'Zásilkovna pickup points and Z-BOXes in this country are on the official Packeta map.',open:'Open the Zásilkovna map',openDpd:'Open the DPD Pickup map',
    know:'Get to know our pickup places',price:'Delivery price',soon:'coming soon',show:'Show on the map',
    zas:['Staffed pickup points and Z-BOXes','Parcel tracking','Pick up with the code from the SMS or the app'],
    one:['Self-service One Boxes','Part of the DPD Pickup network in Czechia','Parcel tracking'],
@@ -84,7 +85,7 @@
    err:'A helyeket nem sikerült betölteni. Kérjük, próbálja újra.',places:'Helyek',towns:'Települések és címek',
    dpdNote:'A DPD Pickup hivatalos térképe: üzletek és csomagautomaták. Az országot magán a térképen választhatja ki.',
    oneNote:'Az Allegro One Boxai Csehországban a DPD Pickup hálózat részei – a térképen a csomagautomaták között találja őket.',
-   abroadT:function(c){return 'Zásilkovna – '+c},abroad:'Az ország Zásilkovna (Packeta) átvételi pontjai és Z-BOX-ai a Packeta hivatalos térképén találhatók.',open:'A Packeta térkép megnyitása',
+   abroadT:function(c){return 'Zásilkovna – '+c},abroad:'Az ország Zásilkovna (Packeta) átvételi pontjai és Z-BOX-ai a Packeta hivatalos térképén találhatók.',open:'A Packeta térkép megnyitása',openDpd:'A DPD Pickup térkép megnyitása',
    know:'Ismerje meg átvételi pontjainkat',price:'Szállítási díj',soon:'hamarosan',show:'Megjelenítés a térképen',
    zas:['Személyes átvételi pontok és Z-BOX-ok','Csomagkövetés','Átvétel az SMS-ben vagy az alkalmazásban kapott kóddal'],
    one:['One Box csomagautomaták','A DPD Pickup hálózat része Csehországban','Csomagkövetés'],
@@ -191,9 +192,10 @@
    ext.innerHTML='<div class="okpn-abroad"><div class="okpn-abroad__ic">'+IC.parcel+'</div><h3>'+esc(X.abroadT(X.cn[state.country]))+'</h3><p>'+esc(X.abroad)+'</p>'+
     '<a class="okpn-btn" href="'+PACKETA[state.country]+'" target="_blank" rel="noopener">'+esc(X.open)+IC.ext+'</a></div>';
   }else{
-   ext.className='okpn-ext okpn-ext--frame';
-   note.textContent=state.carrier==='one'?X.oneNote:X.dpdNote;note.hidden=false;
-   if(!ext.querySelector('iframe')){ext.innerHTML='<iframe src="'+DPD_MAP+(LANG==='en'||LANG==='hu'?'en/':'')+'" title="DPD Pickup" loading="lazy" allow="geolocation" referrerpolicy="strict-origin-when-cross-origin"></iframe>'}
+   var one=state.carrier==='one';
+   ext.className='okpn-ext okpn-ext--link';
+   ext.innerHTML='<div class="okpn-abroad"><div class="okpn-abroad__ic">'+(one?IC.box:IC.shop)+'</div><h3>'+(one?'One by Allegro':'DPD Pickup')+'</h3><p>'+esc(one?X.oneNote:X.dpdNote)+'</p>'+
+    '<a class="okpn-btn" href="'+DPD_MAP+(LANG==='en'||LANG==='hu'?'en/':'')+'" target="_blank" rel="noopener">'+esc(X.openDpd)+IC.ext+'</a></div>';
   }
  }
 
