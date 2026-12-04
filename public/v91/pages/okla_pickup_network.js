@@ -1,12 +1,12 @@
 /* OKLA – /prodejni-sit/ "Výdejní místa a boxy": the pickup network page (takes over the empty CMS page).
    - a short head with three check lines (the number of Zásilkovna places and the delivery price come live from the shop);
    - a finder: carrier (Zásilkovna, One by Allegro, DPD Pickup) and country (CZ, SK, HU, PL) on the left, the list of places
-     and the map on the right. Zásilkovna in Czechia is drawn by Okla itself from the shop's own pickup point service
-     (/action/LogisticsPickupPoint/..., the same data as the checkout's picker): MapLibre over Shoptet's map tiles, places
-     in clusters, the nearest places in the list, search by town / street / place. DPD Pickup (One Boxes by Allegro are part
-     of the DPD Pickup network in Czechia) links to DPD's official map (it stays blank when framed); Zásilkovna abroad
-     links to Packeta's official map,
-     because the shop's Zásilkovna delivery covers Czechia only;
+     and the map on the right, drawn by Okla itself (MapLibre over Shoptet's map tiles, places in clusters, the nearest
+     places in the list, search by town / street / place):
+       Zásilkovna in Czechia from the shop's own pickup point service (/action/LogisticsPickupPoint/..., the checkout's data);
+       DPD Pickup (CZ, SK, HU, PL) and One Boxes by Allegro (part of DPD Pickup, Czechia only) from DPD's documented public
+       export for e-shops (pickup.dpd.cz/api/getAll, see pickup.dpd.cz/integrace), loaded per country only when chosen;
+       Zásilkovna abroad links to Packeta's official map, because the shop's Zásilkovna delivery covers Czechia only;
    - three cards about the carriers.
    Loaded only on /prodejni-sit/ (the loader is at the end of core/okla_header_panels.js). */
 (function(){
@@ -19,25 +19,25 @@
  var METHOD=70;                 /* the shop's "Zásilkovna výdejní místa a boxy" delivery */
  var ML='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/';
  var STYLE='https://maps.myshoptet.com/styles/OSM%20OpenMapTiles/style.json';
- var DPD_MAP='https://pickup.dpd.cz/';
+ var DPD_API='https://pickup.dpd.cz/api/getAll';
+ var ISO={cz:203,sk:703,hu:348,pl:616};
  var PACKETA={cz:'https://www.zasilkovna.cz/pobocky',sk:'https://www.packeta.sk/pobocky',hu:'https://www.packeta.hu/atvevohelyek',pl:'https://www.packeta.pl/oddzialy'};
  /* delivery price shown on the cards for the carriers the checkout does not offer yet (null = "připravujeme") */
  var PRICE={one:null,dpd:null};
- var CZ={center:[15.47,49.82],zoom:6.2};
+ var VIEW={cz:{center:[15.47,49.82],zoom:6.2},sk:{center:[19.6,48.7],zoom:6.4},hu:{center:[19.4,47.15],zoom:6.2},pl:{center:[19.3,52.05],zoom:5.4}};
 
  var T={
   cs:{h1:'Výdejní místa a boxy',lead:'Objednávku si vyzvednete tam, kde se vám to hodí – cestou z práce, při nákupu nebo kdykoli v Z-BOXu.',
    c1n:function(n){return 'Vyzvedněte si objednávku na jednom z <b>více než '+n+' míst Zásilkovny</b> v Česku.'},
    c1:'Vyzvedněte si objednávku na <b>výdejním místě nebo v Z-BOXu Zásilkovny</b> v Česku.',
    c2free:'<b>Doprava na výdejní místo Zásilkovny je zdarma.</b>',c2p:function(p){return 'Doprava na výdejní místo Zásilkovny za <b>'+p+'</b>.'},
-   c3:'Na mapě najdete také místa <b>One by Allegro</b> a <b>DPD Pickup</b> v Česku, na Slovensku, v Maďarsku a v Polsku.',
+   c3:'Na mapě najdete také místa <b>DPD Pickup</b> v Česku, na Slovensku, v Maďarsku a v Polsku a <b>One Boxy od Allegra</b> v Česku.',
    search:'Vyhledat adresu nebo místo…',carrier:'Přepravce',country:'Země',list:'Seznam míst',
    cn:{cz:'Česko',sk:'Slovensko',hu:'Maďarsko',pl:'Polsko'},cin:{cz:'v Česku',sk:'na Slovensku',hu:'v Maďarsku',pl:'v Polsku'},
-   box:'Z-BOX',point:'Výdejní místo',off:'Dočasně mimo provoz',free:'Zdarma',loading:'Načítám místa…',none:'Tady jsme žádné místo nenašli.',
+   box:'Z-BOX',dbox:'Výdejní box',today:'Dnes',closed:'zavřeno',nonstop:'nonstop',point:'Výdejní místo',off:'Dočasně mimo provoz',free:'Zdarma',loading:'Načítám místa…',none:'Tady jsme žádné místo nenašli.',
    err:'Místa se nepodařilo načíst. Zkuste to prosím znovu.',places:'Místa',towns:'Obce a adresy',
-   dpdNote:'Oficiální mapa DPD Pickup: pobočky i samoobslužné boxy. Zemi vyberete přímo v mapě.',
-   oneNote:'One Boxy od Allegra jsou v Česku součástí sítě DPD Pickup – na mapě je najdete mezi samoobslužnými boxy.',
-   abroadT:function(c){return 'Zásilkovna '+c},abroad:'Výdejní místa a Z-BOXy Zásilkovny v této zemi najdete na oficiální mapě Packeta.',open:'Otevřít mapu Zásilkovny',openDpd:'Otevřít mapu DPD Pickup',
+   oneNote:'One Boxy od Allegra jsou jen v Česku a patří do sítě DPD Pickup.',
+   abroadT:function(c){return 'Zásilkovna '+c},abroad:'Výdejní místa a Z-BOXy Zásilkovny v této zemi najdete na oficiální mapě Packeta.',open:'Otevřít mapu Zásilkovny',
    know:'Poznejte naše výdejní místa',price:'Cena za doručení',soon:'připravujeme',show:'Zobrazit na mapě',
    zas:['Obsluhovaná výdejní místa i Z-BOXy','Sledování zásilky','Vyzvednutí s kódem z SMS nebo z aplikace'],
    one:['Samoobslužné One Boxy','Součást sítě DPD Pickup v Česku','Sledování zásilky'],
@@ -46,14 +46,13 @@
    c1n:function(n){return 'Vyzdvihnite si objednávku na jednom z <b>viac ako '+n+' miest Zásielkovne</b> v Česku.'},
    c1:'Vyzdvihnite si objednávku na <b>výdajnom mieste alebo v Z-BOXe Zásielkovne</b> v Česku.',
    c2free:'<b>Doprava na výdajné miesto Zásielkovne je zadarmo.</b>',c2p:function(p){return 'Doprava na výdajné miesto Zásielkovne za <b>'+p+'</b>.'},
-   c3:'Na mape nájdete aj miesta <b>One by Allegro</b> a <b>DPD Pickup</b> v Česku, na Slovensku, v Maďarsku a v Poľsku.',
+   c3:'Na mape nájdete aj miesta <b>DPD Pickup</b> v Česku, na Slovensku, v Maďarsku a v Poľsku a <b>One Boxy od Allegra</b> v Česku.',
    search:'Vyhľadať adresu alebo miesto…',carrier:'Prepravca',country:'Krajina',list:'Zoznam miest',
    cn:{cz:'Česko',sk:'Slovensko',hu:'Maďarsko',pl:'Poľsko'},cin:{cz:'v Česku',sk:'na Slovensku',hu:'v Maďarsku',pl:'v Poľsku'},
-   box:'Z-BOX',point:'Výdajné miesto',off:'Dočasne mimo prevádzky',free:'Zadarmo',loading:'Načítavam miesta…',none:'Tu sme žiadne miesto nenašli.',
+   box:'Z-BOX',dbox:'Výdajný box',today:'Dnes',closed:'zatvorené',nonstop:'nonstop',point:'Výdajné miesto',off:'Dočasne mimo prevádzky',free:'Zadarmo',loading:'Načítavam miesta…',none:'Tu sme žiadne miesto nenašli.',
    err:'Miesta sa nepodarilo načítať. Skúste to prosím znova.',places:'Miesta',towns:'Obce a adresy',
-   dpdNote:'Oficiálna mapa DPD Pickup: pobočky aj samoobslužné boxy. Krajinu vyberiete priamo v mape.',
-   oneNote:'One Boxy od Allegra sú v Česku súčasťou siete DPD Pickup – na mape ich nájdete medzi samoobslužnými boxmi.',
-   abroadT:function(c){return 'Zásielkovňa '+c},abroad:'Výdajné miesta a Z-BOXy Zásielkovne v tejto krajine nájdete na oficiálnej mape Packeta.',open:'Otvoriť mapu Zásielkovne',openDpd:'Otvoriť mapu DPD Pickup',
+   oneNote:'One Boxy od Allegra sú len v Česku a patria do siete DPD Pickup.',
+   abroadT:function(c){return 'Zásielkovňa '+c},abroad:'Výdajné miesta a Z-BOXy Zásielkovne v tejto krajine nájdete na oficiálnej mape Packeta.',open:'Otvoriť mapu Zásielkovne',
    know:'Spoznajte naše výdajné miesta',price:'Cena za doručenie',soon:'pripravujeme',show:'Zobraziť na mape',
    zas:['Obsluhované výdajné miesta aj Z-BOXy','Sledovanie zásielky','Vyzdvihnutie s kódom z SMS alebo z aplikácie'],
    one:['Samoobslužné One Boxy','Súčasť siete DPD Pickup v Česku','Sledovanie zásielky'],
@@ -62,14 +61,13 @@
    c1n:function(n){return 'Collect your order at one of <b>more than '+n+' Zásilkovna places</b> in Czechia.'},
    c1:'Collect your order at a <b>Zásilkovna pickup point or Z-BOX</b> in Czechia.',
    c2free:'<b>Delivery to a Zásilkovna pickup point is free.</b>',c2p:function(p){return 'Delivery to a Zásilkovna pickup point for <b>'+p+'</b>.'},
-   c3:'The map also shows <b>One by Allegro</b> and <b>DPD Pickup</b> places in Czechia, Slovakia, Hungary and Poland.',
+   c3:'The map also shows <b>DPD Pickup</b> places in Czechia, Slovakia, Hungary and Poland and <b>One Boxes by Allegro</b> in Czechia.',
    search:'Search an address or place…',carrier:'Carrier',country:'Country',list:'Places',
    cn:{cz:'Czechia',sk:'Slovakia',hu:'Hungary',pl:'Poland'},cin:{cz:'in Czechia',sk:'in Slovakia',hu:'in Hungary',pl:'in Poland'},
-   box:'Z-BOX',point:'Pickup point',off:'Temporarily closed',free:'Free',loading:'Loading places…',none:'No place found here.',
+   box:'Z-BOX',dbox:'Locker',today:'Today',closed:'closed',nonstop:'open 24/7',point:'Pickup point',off:'Temporarily closed',free:'Free',loading:'Loading places…',none:'No place found here.',
    err:'The places could not be loaded. Please try again.',places:'Places',towns:'Towns and addresses',
-   dpdNote:'The official DPD Pickup map: shops and self-service lockers. Choose the country in the map itself.',
-   oneNote:'One Boxes by Allegro are part of the DPD Pickup network in Czechia – find them on the map among the self-service lockers.',
-   abroadT:function(c){return 'Zásilkovna in '+c},abroad:'Zásilkovna pickup points and Z-BOXes in this country are on the official Packeta map.',open:'Open the Zásilkovna map',openDpd:'Open the DPD Pickup map',
+   oneNote:'One Boxes by Allegro are in Czechia only and belong to the DPD Pickup network.',
+   abroadT:function(c){return 'Zásilkovna in '+c},abroad:'Zásilkovna pickup points and Z-BOXes in this country are on the official Packeta map.',open:'Open the Zásilkovna map',
    know:'Get to know our pickup places',price:'Delivery price',soon:'coming soon',show:'Show on the map',
    zas:['Staffed pickup points and Z-BOXes','Parcel tracking','Pick up with the code from the SMS or the app'],
    one:['Self-service One Boxes','Part of the DPD Pickup network in Czechia','Parcel tracking'],
@@ -78,14 +76,13 @@
    c1n:function(n){return 'Vegye át rendelését a <b>több mint '+n+' Zásilkovna-pont</b> egyikén Csehországban.'},
    c1:'Vegye át rendelését egy <b>Zásilkovna átvételi ponton vagy Z-BOX-ban</b> Csehországban.',
    c2free:'<b>A szállítás Zásilkovna átvételi pontra ingyenes.</b>',c2p:function(p){return 'Szállítás Zásilkovna átvételi pontra <b>'+p+'</b>.'},
-   c3:'A térképen a <b>One by Allegro</b> és a <b>DPD Pickup</b> pontjai is megtalálhatók Csehországban, Szlovákiában, Magyarországon és Lengyelországban.',
+   c3:'A térképen a <b>DPD Pickup</b> pontjai is megtalálhatók Csehországban, Szlovákiában, Magyarországon és Lengyelországban, valamint az <b>Allegro One Boxai</b> Csehországban.',
    search:'Cím vagy hely keresése…',carrier:'Futárszolgálat',country:'Ország',list:'Helyek listája',
    cn:{cz:'Csehország',sk:'Szlovákia',hu:'Magyarország',pl:'Lengyelország'},cin:{cz:'Csehországban',sk:'Szlovákiában',hu:'Magyarországon',pl:'Lengyelországban'},
-   box:'Z-BOX',point:'Átvételi pont',off:'Átmenetileg zárva',free:'Ingyenes',loading:'Helyek betöltése…',none:'Itt nem találtunk helyet.',
+   box:'Z-BOX',dbox:'Csomagautomata',today:'Ma',closed:'zárva',nonstop:'non-stop',point:'Átvételi pont',off:'Átmenetileg zárva',free:'Ingyenes',loading:'Helyek betöltése…',none:'Itt nem találtunk helyet.',
    err:'A helyeket nem sikerült betölteni. Kérjük, próbálja újra.',places:'Helyek',towns:'Települések és címek',
-   dpdNote:'A DPD Pickup hivatalos térképe: üzletek és csomagautomaták. Az országot magán a térképen választhatja ki.',
-   oneNote:'Az Allegro One Boxai Csehországban a DPD Pickup hálózat részei – a térképen a csomagautomaták között találja őket.',
-   abroadT:function(c){return 'Zásilkovna – '+c},abroad:'Az ország Zásilkovna (Packeta) átvételi pontjai és Z-BOX-ai a Packeta hivatalos térképén találhatók.',open:'A Packeta térkép megnyitása',openDpd:'A DPD Pickup térkép megnyitása',
+   oneNote:'Az Allegro One Boxai csak Csehországban vannak, és a DPD Pickup hálózat részei.',
+   abroadT:function(c){return 'Zásilkovna – '+c},abroad:'Az ország Zásilkovna (Packeta) átvételi pontjai és Z-BOX-ai a Packeta hivatalos térképén találhatók.',open:'A Packeta térkép megnyitása',
    know:'Ismerje meg átvételi pontjainkat',price:'Szállítási díj',soon:'hamarosan',show:'Megjelenítés a térképen',
    zas:['Személyes átvételi pontok és Z-BOX-ok','Csomagkövetés','Átvétel az SMS-ben vagy az alkalmazásban kapott kóddal'],
    one:['One Box csomagautomaták','A DPD Pickup hálózat része Csehországban','Csomagkövetés'],
@@ -165,6 +162,8 @@
  /* ---------- finder ---------- */
  var $=function(s){return root.querySelector(s)};
  var map=null,mapReady=false,mlLoading=null,selId=null,tileCache={},listSeq=0,priceLabel=null;
+ var EMPTY={type:'FeatureCollection',features:[]};
+ var curMode=null,curCountry=null,local=[],localReady=false,byId={},dpdCache={};
  function wire(){
   root.querySelectorAll('input[name=okpn-carrier]').forEach(function(r){r.addEventListener('change',function(){setCarrier(r.value)})});
   root.querySelectorAll('.okpn-chip').forEach(function(b){b.addEventListener('click',function(){setCountry(b.getAttribute('data-c'))})});
@@ -178,25 +177,21 @@
  }
  function setCarrier(k){state.carrier=k;render()}
  function setCountry(c){state.country=c;root.querySelectorAll('.okpn-chip').forEach(function(b){var on=b.getAttribute('data-c')===c;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on)});render()}
+ /* zas = Zásilkovna from the shop (Czechia only), dpd = DPD Pickup (all four countries), one = One Boxes (Czechia only); null = a link card */
+ function mode(){if(state.carrier==='one')return 'one';if(state.carrier==='dpd')return 'dpd';return state.country==='cz'?'zas':null}
+ function modeCountry(m){return m==='one'?'cz':state.country}
  function render(){
-  var own=state.carrier==='zas'&&state.country==='cz';
+  var m=mode(),own=!!m;
   root.classList.toggle('is-own',own);
   $('.okpn-own').hidden=!own;$('.okpn-search').hidden=!own;
-  $('.okpn-countries').hidden=state.carrier!=='zas';
+  $('.okpn-countries').hidden=state.carrier==='one';
   var ext=$('.okpn-ext'),note=$('.okpn-note');
-  note.hidden=true;
+  note.hidden=state.carrier!=='one';if(state.carrier==='one')note.textContent=X.oneNote;
   if(own){ext.hidden=true;ext.innerHTML='';ensureMap();return}
   ext.hidden=false;
-  if(state.carrier==='zas'){
-   ext.className='okpn-ext okpn-ext--link';
-   ext.innerHTML='<div class="okpn-abroad"><div class="okpn-abroad__ic">'+IC.parcel+'</div><h3>'+esc(X.abroadT(X.cn[state.country]))+'</h3><p>'+esc(X.abroad)+'</p>'+
-    '<a class="okpn-btn" href="'+PACKETA[state.country]+'" target="_blank" rel="noopener">'+esc(X.open)+IC.ext+'</a></div>';
-  }else{
-   var one=state.carrier==='one';
-   ext.className='okpn-ext okpn-ext--link';
-   ext.innerHTML='<div class="okpn-abroad"><div class="okpn-abroad__ic">'+(one?IC.box:IC.shop)+'</div><h3>'+(one?'One by Allegro':'DPD Pickup')+'</h3><p>'+esc(one?X.oneNote:X.dpdNote)+'</p>'+
-    '<a class="okpn-btn" href="'+DPD_MAP+(LANG==='en'||LANG==='hu'?'en/':'')+'" target="_blank" rel="noopener">'+esc(X.openDpd)+IC.ext+'</a></div>';
-  }
+  ext.className='okpn-ext okpn-ext--link';
+  ext.innerHTML='<div class="okpn-abroad"><div class="okpn-abroad__ic">'+IC.parcel+'</div><h3>'+esc(X.abroadT(X.cn[state.country]))+'</h3><p>'+esc(X.abroad)+'</p>'+
+   '<a class="okpn-btn" href="'+PACKETA[state.country]+'" target="_blank" rel="noopener">'+esc(X.open)+IC.ext+'</a></div>';
  }
 
  /* ---------- live numbers for the head and the card ---------- */
@@ -205,12 +200,38 @@
    var n=(p.data||[]).reduce(function(a,d){return a+(d.size||(d.id?1:0))},0);
    if(n>=500){var li=root.querySelector('[data-k=c1] span');li.innerHTML=X.c1n(round100(n))}
   }).catch(function(){});
-  getJSON(API+'findByLocation/?carrierKey=s119&lng='+CZ.center[0]+'&lat='+CZ.center[1]).then(function(p){
+  getJSON(API+'findByLocation/?carrierKey=s119&lng='+VIEW.cz.center[0]+'&lat='+VIEW.cz.center[1]).then(function(p){
    var pt=(p.pickupPoints||[])[0];if(!pt||!pt.priceWithTaxFormatted)return;
    priceLabel=pt.priceWithTaxFormatted;var free=/zdarma|zadarmo|free|ingyen/i.test(priceLabel);
    var li=root.querySelector('[data-k=c2]');li.querySelector('span').innerHTML=free?X.c2free:X.c2p(esc(priceLabel));li.hidden=false;
    var cp=root.querySelector('[data-live=zas]');if(cp)cp.textContent=free?X.free.toLowerCase():priceLabel;
   }).catch(function(){var cp=root.querySelector('[data-live=zas]');if(cp)cp.textContent=''});
+ }
+
+ /* ---------- DPD Pickup data: DPD's documented public export for e-shops (pickup.dpd.cz/integrace), loaded per country on demand ---------- */
+ function tc(s){s=String(s||'').trim();if(s.length<3||s!==s.toUpperCase()||s===s.toLowerCase())return s;return s.toLowerCase().replace(/(^|[\s\-\/.(])(\S)/g,function(m,a,b){return a+b.toUpperCase()})}
+ function zip(z,cc){z=String(z||'').replace(/\s+/g,'');return (cc==='cz'||cc==='sk')&&/^\d{5}$/.test(z)?z.slice(0,3)+' '+z.slice(3):z}
+ function fold(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+ function dpdData(cc){
+  if(dpdCache[cc])return dpdCache[cc];
+  var lang=LANG==='cs'||LANG==='sk'||LANG==='hu'?LANG:'en';
+  dpdCache[cc]=fetch(DPD_API+'?country='+ISO[cc]+'&lang='+lang).then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){
+   var it=(j&&j.data&&j.data.items)||[];if(!it.length)throw new Error('empty');
+   return it.filter(function(p){return p.pickup_allowed!==0&&isFinite(+p.latitude)&&isFinite(+p.longitude)&&+p.latitude!==0}).map(function(p){
+    var o={id:String(p.id),name:tc(p.company),address:tc([p.street,p.house_number].filter(Boolean).join(' ')),zipCode:zip(p.postcode,cc),city:tc(p.city),
+     box:p.pickup_network_type==='dpd_box',lng:+p.longitude,lat:+p.latitude,hours:p.hours||null};
+    o.one=/^one ?box\b/i.test(o.name);o.cq=fold(o.city);o.q=fold(o.name+' '+o.address+' '+o.zipCode+' '+o.city);
+    return o;
+   });
+  }).catch(function(e){delete dpdCache[cc];throw e});
+  return dpdCache[cc];
+ }
+ function today(p){
+  var h=p.hours;if(!h||!h.length)return '';
+  var d=(new Date().getDay()+6)%7+1,r=h.filter(function(x){return +x.day===d})[0];if(!r)return '';
+  var a=[];if(r.openMorning&&r.closeMorning)a.push(r.openMorning+'–'+r.closeMorning);if(r.openAfternoon&&r.closeAfternoon)a.push(r.openAfternoon+'–'+r.closeAfternoon);
+  if(a.length===1&&/^0?0:00–(23:59|24:00)$/.test(a[0]))return X.today+': '+X.nonstop;
+  return X.today+': '+(a.length?a.join(', '):X.closed);
  }
 
  /* ---------- map ---------- */
@@ -223,38 +244,80 @@
   });
   return mlLoading;
  }
+ var CLUSTER_PAINT={'circle-color':'#0859d8','circle-stroke-color':'#ffffff','circle-stroke-width':3};
+ var LABEL_LAYOUT={'text-font':['Noto Sans Bold'],'text-size':12,'text-allow-overlap':true,'text-ignore-placement':true};
+ var SEL_PAINT={'circle-radius':13,'circle-color':'rgba(8,89,216,.18)','circle-stroke-color':'#0859d8','circle-stroke-width':2};
  function ensureMap(){
-  if(map){setTimeout(function(){map.resize()},30);return}
+  if(map){setTimeout(function(){map.resize()},30);applyMode();return}
   var box=$('.okpn-map');
   loadML().then(function(){
    if(map)return;
-   map=new maplibregl.Map({container:box,style:STYLE,center:CZ.center,zoom:CZ.zoom,minZoom:4,maxZoom:18,attributionControl:{compact:true},cooperativeGestures:false,dragRotate:false,pitchWithRotate:false,touchPitch:false});
+   var v=VIEW[modeCountry(mode()||'zas')]||VIEW.cz;
+   map=new maplibregl.Map({container:box,style:STYLE,center:v.center,zoom:v.zoom,minZoom:4,maxZoom:18,attributionControl:{compact:true},cooperativeGestures:false,dragRotate:false,pitchWithRotate:false,touchPitch:false});
    map.addControl(new maplibregl.NavigationControl({showCompass:false}),'bottom-right');
    map.addControl(new maplibregl.GeolocateControl({positionOptions:{enableHighAccuracy:false},trackUserLocation:false,showUserLocation:true}),'bottom-right');
    map.on('load',function(){
-    map.addSource('okpn',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-    map.addLayer({id:'okpn-cl',type:'circle',source:'okpn',filter:['==',['get','k'],'c'],paint:{
-     'circle-color':'#0859d8','circle-stroke-color':'#ffffff','circle-stroke-width':3,
-     'circle-radius':['step',['get','n'],15,10,17,100,20,1000,24]}});
-    map.addLayer({id:'okpn-cl-n',type:'symbol',source:'okpn',filter:['==',['get','k'],'c'],layout:{
-     'text-field':['get','label'],'text-font':['Noto Sans Bold'],'text-size':12,'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#ffffff'}});
-    map.addLayer({id:'okpn-sel',type:'circle',source:'okpn',filter:['==',['get','id'],-1],paint:{'circle-radius':13,'circle-color':'rgba(8,89,216,.18)','circle-stroke-color':'#0859d8','circle-stroke-width':2}});
+    /* Zásilkovna: clusters and points come ready-made from the shop, tile by tile */
+    map.addSource('okpn',{type:'geojson',data:EMPTY});
+    map.addLayer({id:'okpn-cl',type:'circle',source:'okpn',filter:['==',['get','k'],'c'],paint:Object.assign({'circle-radius':['step',['get','n'],15,10,17,100,20,1000,24]},CLUSTER_PAINT)});
+    map.addLayer({id:'okpn-cl-n',type:'symbol',source:'okpn',filter:['==',['get','k'],'c'],layout:Object.assign({'text-field':['get','label']},LABEL_LAYOUT),paint:{'text-color':'#ffffff'}});
+    map.addLayer({id:'okpn-sel',type:'circle',source:'okpn',filter:['==',['get','id'],-1],paint:SEL_PAINT});
     map.addLayer({id:'okpn-pt',type:'circle',source:'okpn',filter:['==',['get','k'],'p'],paint:{
      'circle-radius':['interpolate',['linear'],['zoom'],12,5,16,8],
      'circle-color':['case',['!=',['get','status'],'available'],'#9aa5b4',['==',['get','type'],'box'],'#0b2540','#0859d8'],
      'circle-stroke-color':'#ffffff','circle-stroke-width':2}});
+    /* DPD Pickup / One Boxes: the whole country at once, clustered by the map */
+    map.addSource('okpnd',{type:'geojson',data:EMPTY,cluster:true,clusterRadius:48,clusterMaxZoom:13});
+    map.addLayer({id:'okpnd-cl',type:'circle',source:'okpnd',filter:['has','point_count'],paint:Object.assign({'circle-radius':['step',['get','point_count'],15,10,17,100,20,1000,24]},CLUSTER_PAINT)});
+    map.addLayer({id:'okpnd-cl-n',type:'symbol',source:'okpnd',filter:['has','point_count'],layout:Object.assign({'text-field':['case',['<',['get','point_count'],100],['to-string',['get','point_count']],
+     ['concat',['to-string',['*',['floor',['/',['get','point_count'],100]],100]],'+']]},LABEL_LAYOUT),paint:{'text-color':'#ffffff'}});
+    map.addLayer({id:'okpnd-sel',type:'circle',source:'okpnd',filter:['==',['get','id'],'-'],paint:SEL_PAINT});
+    map.addLayer({id:'okpnd-pt',type:'circle',source:'okpnd',filter:['!',['has','point_count']],paint:{
+     'circle-radius':['interpolate',['linear'],['zoom'],12,5,16,8],
+     'circle-color':['case',['==',['get','box'],1],'#0b2540','#0859d8'],
+     'circle-stroke-color':'#ffffff','circle-stroke-width':2}});
     mapReady=true;
-    ['okpn-cl','okpn-pt'].forEach(function(id){
+    ['okpn-cl','okpn-pt','okpnd-cl','okpnd-pt'].forEach(function(id){
      map.on('mouseenter',id,function(){map.getCanvas().style.cursor='pointer'});
      map.on('mouseleave',id,function(){map.getCanvas().style.cursor=''});
     });
     map.on('click','okpn-cl',function(e){var f=e.features[0];map.easeTo({center:f.geometry.coordinates,zoom:Math.min(map.getZoom()+2.2,16)})});
     map.on('click','okpn-pt',function(e){var f=e.features[0];select(f.properties.id,f.geometry.coordinates,false)});
+    map.on('click','okpnd-cl',function(e){
+     var f=e.features[0],c=f.geometry.coordinates,fb=function(){map.easeTo({center:c,zoom:Math.min(map.getZoom()+2.2,16)})};
+     try{Promise.resolve(map.getSource('okpnd').getClusterExpansionZoom(f.properties.cluster_id)).then(function(z){map.easeTo({center:c,zoom:Math.min((z||map.getZoom()+2)+0.3,16)})},fb)}catch(x){fb()}
+    });
+    map.on('click','okpnd-pt',function(e){var f=e.features[0];select(f.properties.id,f.geometry.coordinates,false)});
     map.on('moveend',onMove);
-    onMove();
+    applyMode();
    });
    map.on('error',function(){});
   }).catch(function(){box.innerHTML='<p class="okpn-err">'+esc(X.err)+'</p>'});
+ }
+ function vis(ids,on){ids.forEach(function(id){map.setLayoutProperty(id,'visibility',on?'visible':'none')})}
+ function applyMode(){
+  if(!mapReady)return;
+  var m=mode();if(!m)return;
+  var cc=modeCountry(m);
+  if(m===curMode&&cc===curCountry)return;
+  var prevCountry=curCountry,first=curMode===null;
+  curMode=m;curCountry=cc;selId=null;local=[];localReady=false;byId={};
+  if(popup){popup.remove();popup=null}
+  var inp=$('.okpn-search input');if(inp)inp.value='';
+  var zas=m==='zas';
+  vis(['okpn-cl','okpn-cl-n','okpn-sel','okpn-pt'],zas);vis(['okpnd-cl','okpnd-cl-n','okpnd-sel','okpnd-pt'],!zas);
+  map.setFilter('okpn-sel',['==',['get','id'],-1]);map.setFilter('okpnd-sel',['==',['get','id'],'-']);
+  map.getSource(zas?'okpnd':'okpn').setData(EMPTY);
+  if(!first&&cc!==prevCountry){var v=VIEW[cc];map.jumpTo({center:v.center,zoom:v.zoom})}
+  if(zas){onMove();return}
+  var ul=$('.okpn-items');ul.innerHTML='<li class="okpn-msg">'+esc(X.loading)+'</li>';
+  dpdData(cc).then(function(all){
+   if(curMode!==m||curCountry!==cc)return;
+   local=m==='one'?all.filter(function(p){return p.one}):all;localReady=true;
+   local.forEach(function(p){byId[p.id]=p});
+   map.getSource('okpnd').setData({type:'FeatureCollection',features:local.map(function(p){return {type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{id:p.id,box:p.box?1:0}}})});
+   localList();
+  }).catch(function(){if(curMode===m&&curCountry===cc)ul.innerHTML='<li class="okpn-msg">'+esc(X.err)+'</li>'});
  }
 
  function qk(x,y,z){var q='';for(var i=z;i>0;i--){var d=0,m=1<<(i-1);if(x&m)d++;if(y&m)d+=2;q+=d}return q}
@@ -274,12 +337,12 @@
  var moveT=null;
  function onMove(){
   clearTimeout(moveT);
-  moveT=setTimeout(function(){drawTiles();loadList()},180);
+  moveT=setTimeout(function(){if(curMode==='zas'){drawTiles();loadList()}else if(curMode&&localReady){localList()}},180);
  }
  function drawTiles(){
   var keys=tilesFor(),seq=++drawTiles.seq;
   Promise.all(keys.map(tile)).then(function(arr){
-   if(seq!==drawTiles.seq||!mapReady)return;
+   if(seq!==drawTiles.seq||!mapReady||curMode!=='zas')return;
    var feats=[],seen={};
    arr.forEach(function(list){list.forEach(function(d){
     if(!d||!d.loc)return;
@@ -292,75 +355,98 @@
  }
  drawTiles.seq=0;
 
- /* ---------- list ---------- */
+ /* ---------- list: one shape for both sources ---------- */
  var lastPts=[];
+ function fromZas(p){return {id:String(p.id),name:p.name,ad:addr(p),box:p.type==='box',badge:p.type==='box'?X.box:X.point,off:!!(p.status&&p.status!=='available'),price:p.priceWithTaxFormatted||'',lng:p.loc.lng,lat:p.loc.lat,hours:''}}
+ function fromDpd(p){return {id:p.id,name:p.name,ad:addr(p),box:p.box,badge:p.one?'One Box':(p.box?X.dbox:X.point),off:false,price:'',lng:p.lng,lat:p.lat,hours:today(p)}}
  function loadList(){
   var c=map.getCenter(),seq=++listSeq,ul=$('.okpn-items');
   ul.classList.add('is-busy');
   getJSON(API+'findByLocation/?carrierKey=s119&lng='+c.lng.toFixed(5)+'&lat='+c.lat.toFixed(5)).then(function(p){
-   if(seq!==listSeq)return;
-   lastPts=p.pickupPoints||[];renderList(lastPts);
-  }).catch(function(){if(seq===listSeq){ul.innerHTML='<li class="okpn-msg">'+esc(X.err)+'</li>'}}).then(function(){ul.classList.remove('is-busy')});
+   if(seq!==listSeq||curMode!=='zas')return;
+   lastPts=p.pickupPoints||[];renderList(lastPts.map(fromZas));
+  }).catch(function(){if(seq===listSeq&&curMode==='zas'){ul.innerHTML='<li class="okpn-msg">'+esc(X.err)+'</li>'}}).then(function(){ul.classList.remove('is-busy')});
+ }
+ function localList(){
+  var c=map.getCenter(),k=Math.cos(c.lat*Math.PI/180),best=[];
+  for(var i=0;i<local.length;i++){var p=local[i],dx=(p.lng-c.lng)*k,dy=p.lat-c.lat,d=dx*dx+dy*dy;
+   if(best.length<20||d<best[best.length-1][0]){best.push([d,p]);best.sort(function(a,b){return a[0]-b[0]});if(best.length>20)best.pop()}}
+  renderList(best.map(function(b){return fromDpd(b[1])}));
  }
  function renderList(pts){
   var ul=$('.okpn-items');
   if(!pts.length){ul.innerHTML='<li class="okpn-msg">'+esc(X.none)+'</li>';return}
   ul.innerHTML=pts.map(function(p){
-   var off=p.status&&p.status!=='available';
-   return '<li><button type="button" class="okpn-item'+(p.id===selId?' is-sel':'')+(off?' is-off':'')+'" data-id="'+p.id+'" data-lng="'+p.loc.lng+'" data-lat="'+p.loc.lat+'">'+
-    '<span class="okpn-item__ic okpn-item__ic--'+(p.type==='box'?'box':'point')+'">'+(p.type==='box'?IC.box:IC.pin)+'</span>'+
-    '<span class="okpn-item__tx"><span class="okpn-item__row"><span class="okpn-item__badge">'+esc(p.type==='box'?X.box:X.point)+'</span>'+
-    (p.priceWithTaxFormatted?'<span class="okpn-item__pr">'+esc(p.priceWithTaxFormatted)+'</span>':'')+'</span>'+
-    '<strong>'+esc(p.name)+'</strong><span class="okpn-item__ad">'+esc(addr(p))+'</span>'+
-    (off?'<span class="okpn-item__off">'+esc(X.off)+'</span>':'')+'</span>'+
+   return '<li><button type="button" class="okpn-item'+(p.id===selId?' is-sel':'')+(p.off?' is-off':'')+'" data-id="'+esc(p.id)+'" data-lng="'+p.lng+'" data-lat="'+p.lat+'">'+
+    '<span class="okpn-item__ic okpn-item__ic--'+(p.box?'box':'point')+'">'+(p.box?IC.box:IC.pin)+'</span>'+
+    '<span class="okpn-item__tx"><span class="okpn-item__row"><span class="okpn-item__badge">'+esc(p.badge)+'</span>'+
+    (p.price?'<span class="okpn-item__pr">'+esc(p.price)+'</span>':'')+'</span>'+
+    '<strong>'+esc(p.name)+'</strong><span class="okpn-item__ad">'+esc(p.ad)+'</span>'+
+    (p.off?'<span class="okpn-item__off">'+esc(X.off)+'</span>':'')+'</span>'+
    '</button></li>';
   }).join('');
   ul.querySelectorAll('.okpn-item').forEach(function(b){b.addEventListener('click',function(){
-   select(+b.getAttribute('data-id'),[+b.getAttribute('data-lng'),+b.getAttribute('data-lat')],true);
+   select(b.getAttribute('data-id'),[+b.getAttribute('data-lng'),+b.getAttribute('data-lat')],true);
   })});
  }
  var popup=null;
+ function showPop(p){
+  if(!p)return;
+  if(popup)popup.remove();
+  popup=new maplibregl.Popup({offset:14,closeButton:true,maxWidth:'280px',className:'okpn-pop'}).setLngLat([p.lng,p.lat]).setHTML(
+   '<span class="okpn-item__badge">'+esc(p.badge)+'</span><strong>'+esc(p.name)+'</strong><span>'+esc(p.ad)+'</span>'+
+   (p.hours?'<span>'+esc(p.hours)+'</span>':'')+
+   (p.off?'<span class="okpn-item__off">'+esc(X.off)+'</span>':'')+
+   (p.price?'<em>'+esc(p.price)+'</em>':'')).addTo(map);
+ }
  function select(id,ll,fly){
-  selId=id;
-  if(mapReady)map.setFilter('okpn-sel',['==',['get','id'],id]);
-  $('.okpn-items').querySelectorAll('.okpn-item').forEach(function(b){b.classList.toggle('is-sel',+b.getAttribute('data-id')===id)});
+  id=String(id);selId=id;
+  var zas=curMode==='zas';
+  if(mapReady){if(zas)map.setFilter('okpn-sel',['==',['get','id'],+id]);else map.setFilter('okpnd-sel',['==',['get','id'],id])}
+  $('.okpn-items').querySelectorAll('.okpn-item').forEach(function(b){b.classList.toggle('is-sel',b.getAttribute('data-id')===id)});
   if(fly)map.flyTo({center:ll,zoom:Math.max(map.getZoom(),16),speed:1.4});
-  var p=lastPts.filter(function(x){return x.id===id})[0];
-  var show=function(p){
-   if(!p)return;
-   if(popup)popup.remove();
-   popup=new maplibregl.Popup({offset:14,closeButton:true,maxWidth:'280px',className:'okpn-pop'}).setLngLat([p.loc.lng,p.loc.lat]).setHTML(
-    '<span class="okpn-item__badge">'+esc(p.type==='box'?X.box:X.point)+'</span><strong>'+esc(p.name)+'</strong><span>'+esc(addr(p))+'</span>'+
-    (p.status&&p.status!=='available'?'<span class="okpn-item__off">'+esc(X.off)+'</span>':'')+
-    (p.priceWithTaxFormatted?'<em>'+esc(p.priceWithTaxFormatted)+'</em>':'')).addTo(map);
-  };
-  if(p){show(p);return}
-  getJSON(API+'findByLocation/?carrierKey=s119&lng='+ll[0]+'&lat='+ll[1]).then(function(r){var q=(r.pickupPoints||[]).filter(function(x){return x.id===id})[0];show(q)}).catch(function(){});
+  if(!zas){showPop(byId[id]?fromDpd(byId[id]):null);return}
+  var p=lastPts.filter(function(x){return String(x.id)===id})[0];
+  if(p){showPop(fromZas(p));return}
+  getJSON(API+'findByLocation/?carrierKey=s119&lng='+ll[0]+'&lat='+ll[1]).then(function(r){var q=(r.pickupPoints||[]).filter(function(x){return String(x.id)===id})[0];if(q&&selId===id)showPop(fromZas(q))}).catch(function(){});
  }
 
  /* ---------- search ---------- */
+ function localSearch(q){
+  var f=fold(q),towns={},order=[],P=[];
+  for(var i=0;i<local.length;i++){var p=local[i];
+   if(p.cq&&(p.cq.indexOf(f)===0||p.cq.indexOf(' '+f)>-1)){var t=towns[p.cq];if(!t){t=towns[p.cq]={name:p.city,n:0,w:180,s:90,e:-180,nn:-90};order.push(t)}
+    t.n++;t.w=Math.min(t.w,p.lng);t.e=Math.max(t.e,p.lng);t.s=Math.min(t.s,p.lat);t.nn=Math.max(t.nn,p.lat)}
+   else if(P.length<5&&p.q.indexOf(f)>-1)P.push(p)}
+  order.sort(function(a,b){return (fold(a.name)===f?-1:0)-(fold(b.name)===f?-1:0)||b.n-a.n});
+  return {L:order.slice(0,5).map(function(t){return {name:t.name,subname:X.cn[curCountry]||'',bb:[[t.w,t.s],[t.e,t.nn]]}}),P:P};
+ }
  function wireSearch(){
   var inp=$('.okpn-search input'),sug=$('.okpn-sugg'),t=null,seq=0,items=[];
   function close(){sug.hidden=true;sug.innerHTML='';items=[]}
   function bounds(b){var a=b.northEast,c=b.southWest;return [[Math.min(a.lng,c.lng),Math.min(a.lat,c.lat)],[Math.max(a.lng,c.lng),Math.max(a.lat,c.lat)]]}
   function pick(i){
-   var it=items[i];if(!it||!map)return;close();
-   if(it.k==='l'){inp.value=it.v.name;map.fitBounds(bounds(it.v.bounds),{padding:40,maxZoom:15,duration:900})}
-   else{inp.value=it.v.name;lastPts=[it.v].concat(lastPts.filter(function(x){return x.id!==it.v.id}));select(it.v.id,[it.v.loc.lng,it.v.loc.lat],true)}
+   var it=items[i];if(!it||!map)return;close();inp.value=it.v.name;
+   if(it.k==='l'){map.fitBounds(it.v.bb||bounds(it.v.bounds),{padding:40,maxZoom:15,duration:900})}
+   else if(it.k==='d'){select(it.v.id,[it.v.lng,it.v.lat],true)}
+   else{lastPts=[it.v].concat(lastPts.filter(function(x){return x.id!==it.v.id}));select(it.v.id,[it.v.loc.lng,it.v.loc.lat],true)}
+  }
+  function show(L,P,pk){
+   items=[];var h='';
+   if(L.length){h+='<p class="okpn-sugg__h">'+esc(X.towns)+'</p>';L.forEach(function(l){items.push({k:'l',v:l});h+='<button type="button" role="option" data-i="'+(items.length-1)+'">'+IC.search+'<span><b>'+esc(l.name)+'</b><small>'+esc(l.subname||'')+'</small></span></button>'})}
+   if(P.length){h+='<p class="okpn-sugg__h">'+esc(X.places)+'</p>';P.forEach(function(pt){items.push({k:pk,v:pt});var bx=pk==='d'?pt.box:pt.type==='box';h+='<button type="button" role="option" data-i="'+(items.length-1)+'">'+(bx?IC.box:IC.pin)+'<span><b>'+esc(pt.name)+'</b><small>'+esc(addr(pt))+'</small></span></button>'})}
+   if(!h){h='<p class="okpn-sugg__none">'+esc(X.none)+'</p>'}
+   sug.innerHTML=h;sug.hidden=false;
+   sug.querySelectorAll('button').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault();pick(+b.getAttribute('data-i'))})});
   }
   inp.addEventListener('input',function(){
    clearTimeout(t);var q=inp.value.trim();if(q.length<2){close();return}
    t=setTimeout(function(){
     var s=++seq;
+    if(curMode!=='zas'){if(localReady){var r=localSearch(q);show(r.L,r.P,'d')}return}
     getJSON(API+'findByText/?carrierKey=s119&text='+encodeURIComponent(q)).then(function(p){
-     if(s!==seq)return;
-     var L=(p.locations||[]).slice(0,5),P=(p.pickupPoints||[]).slice(0,5);items=[];
-     var h='';
-     if(L.length){h+='<p class="okpn-sugg__h">'+esc(X.towns)+'</p>';L.forEach(function(l){items.push({k:'l',v:l});h+='<button type="button" role="option" data-i="'+(items.length-1)+'">'+IC.search+'<span><b>'+esc(l.name)+'</b><small>'+esc(l.subname||'')+'</small></span></button>'})}
-     if(P.length){h+='<p class="okpn-sugg__h">'+esc(X.places)+'</p>';P.forEach(function(pt){items.push({k:'p',v:pt});h+='<button type="button" role="option" data-i="'+(items.length-1)+'">'+(pt.type==='box'?IC.box:IC.pin)+'<span><b>'+esc(pt.name)+'</b><small>'+esc(addr(pt))+'</small></span></button>'})}
-     if(!h){h='<p class="okpn-sugg__none">'+esc(X.none)+'</p>'}
-     sug.innerHTML=h;sug.hidden=false;
-     sug.querySelectorAll('button').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault();pick(+b.getAttribute('data-i'))})});
+     if(s!==seq||curMode!=='zas')return;
+     show((p.locations||[]).slice(0,5),(p.pickupPoints||[]).slice(0,5),'p');
     }).catch(function(){});
    },280);
   });
