@@ -421,3 +421,14 @@
 
  window.oklaHeaderPanels={open:open,close:hide};
 })();
+
+/* /prodejni-sit/ (the pickup network page): its own stylesheet and script are fetched only there
+   (pages/okla_pickup_network.css + .js), so no other page carries them */
+(function(){
+ 'use strict';
+ if(window.__oklaPickupNetLoader||!/^\/prodejni-sit\/?$/.test(location.pathname))return;
+ window.__oklaPickupNetLoader=true;
+ var b=window.__oklaAssetBase||'',h=document.head||document.documentElement;
+ var l=document.createElement('link');l.rel='stylesheet';l.href=b+'v91/pages/okla_pickup_network.css';h.appendChild(l);
+ var s=document.createElement('script');s.src=b+'v91/pages/okla_pickup_network.js';s.async=true;h.appendChild(s);
+})();
