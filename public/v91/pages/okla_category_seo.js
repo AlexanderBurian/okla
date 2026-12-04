@@ -268,6 +268,8 @@
  var base=location.pathname.replace(/strana-\d+\/?$/,'').replace(/:[^/]+\/$/,'/');
  var data=null,banner=null;
 
+ /* shop photos with a reflection under the product: [the photo, where the product ends (% of the height)] */
+ var FLOOR=[[/lcr-p1-tester-soucastek---pohled-1\./,91.5],[/gm1010-digitalni-luxmetr---pohled-1\./,92.4],[/gm1351-digitalni-hlukomer---pohled-1\./,94.6]];
  function money(n,cur){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+cur}
  /* the category's best sellers and its whole price range, from the shop's own listing */
  function load(){
@@ -323,6 +325,10 @@
   data.picks.forEach(function(p){
    var a=el('a','okla-catban__pic');a.href=p.href;a.setAttribute('aria-label',p.name);
    var im=el('img');im.src=p.src;im.alt='';im.width=423;im.height=318;im.decoding='async';
+   /* a few shop photos have a mirror reflection on the floor under the product: the picture is cut where the
+      product ends (the share of the picture's height, measured on the photos) */
+   var cut=null;FLOOR.forEach(function(f){if(f[0].test(p.src))cut=f[1]});
+   if(cut){var g='linear-gradient(180deg,#000 0,#000 '+cut+'%,transparent '+(cut+0.8)+'%)';im.style.setProperty('-webkit-mask-image',g,'important');im.style.setProperty('mask-image',g,'important')}
    a.appendChild(im);pics.appendChild(a);
   });
   sec.appendChild(pics);

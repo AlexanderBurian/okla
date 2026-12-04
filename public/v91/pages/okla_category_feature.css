@@ -75,9 +75,3 @@
   html body #okla-cat-feature:not(#ocj-a#ocj-b#ocj-c#ocj-d#ocj-e#ocj-f#ocj-g#ocj-h#ocj-i#ocj-j#ocj-k#ocj-l#ocj-m#ocj-n#ocj-o#ocj-p#ocj-q#ocj-r#ocj-s#ocj-t){z-index:7!important;margin-left:-20px!important;margin-right:-23px!important}
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls:not(#ocj-a#ocj-b#ocj-c#ocj-d#ocj-e#ocj-f#ocj-g#ocj-h#ocj-i#ocj-j#ocj-k#ocj-l#ocj-m#ocj-n#ocj-o#ocj-p#ocj-q#ocj-r#ocj-s#ocj-t){left:-40px!important}
 }
-
-/* PC: the best sellers band grey, its cards narrower - more of them in view (okla_category_feature.js) */
-@media(min-width:992px){
-  html body #okla-cat-feature.is-narrow:not(#ock-0#ock-1#ock-2#ock-3#ock-4#ock-5#ock-6#ock-7#ock-8#ock-9#ock-10#ock-11#ock-12#ock-13#ock-14#ock-15#ock-16#ock-17#ock-18#ock-19#ock-20#ock-21#ock-22#ock-23#ock-24#ock-25#ock-26#ock-27#ock-28#ock-29){background:#eef0f3!important;padding:20px!important}
-  html body #okla-cat-feature.is-narrow .okla-slider-track.okla-slider-track:not(#ock-0#ock-1#ock-2#ock-3#ock-4#ock-5#ock-6#ock-7#ock-8#ock-9#ock-10#ock-11#ock-12#ock-13#ock-14#ock-15#ock-16#ock-17#ock-18#ock-19#ock-20#ock-21#ock-22#ock-23#ock-24#ock-25#ock-26#ock-27#ock-28#ock-29){--okla-card-width:var(--okla-card-width-js)!important;column-gap:12px!important;gap:12px!important;width:776px!important;min-width:0!important;max-width:none!important}
-}
