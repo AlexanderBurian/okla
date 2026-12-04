@@ -26,6 +26,38 @@
   }).catch(function(){return []});
  };
 
+ /* PC: a photo on the band's left (cut from our own photos, a soft dark veil at its top under the band's name); the
+    band itself is the photo's right edge drawn on to the right - its colours top to bottom, sampled from the photo's
+    last pixels - so photo and band are one surface, and the photo melts into it. The cards stand on it. */
+ var PROMO={
+  measure:{img:'measure.webp',bg:'linear-gradient(180deg,#0b0a08 0%,#161816 25%,#1f2524 50%,#72463b 75%,#695541 100%)'},
+  multi:{img:'multi.webp',bg:'linear-gradient(180deg,#68554e 0%,#7f6458 25%,#af9994 50%,#877870 75%,#898c89 100%)'},
+  pris:{img:'pris.webp',bg:'linear-gradient(180deg,#2b2b2b 0%,#252525 25%,#282828 50%,#1f1f1f 75%,#242424 100%)'},
+  vych:{img:'vych.webp',bg:'linear-gradient(180deg,#31271f 0%,#443b27 25%,#544a42 50%,#413d39 75%,#d2ad8b 100%)'}
+ };
+ var KIND={
+  'merici-technika-a-naradi':'measure','elektricka-mereni':'measure','vzdalenost--svetlo-a-zvuk':'measure','teplota-a-termokamery':'measure',
+  'dilenske-naradi':'measure','vlhkost-a-kvalita-vody':'measure','proudeni-vzduchu':'measure','mikroskopy':'measure',
+  'endoskopy-a-inspekcni-kamery':'measure','endoskopy-s-displejem':'measure','wi-fi-a-usb-endoskopy':'measure',
+  'elektronicke-multitooly':'multi','kapesni-platformy':'multi','esp32-a-vyvojove-desky':'multi','radiove-a-iot-moduly':'multi',
+  'prislusenstvi':'pris','moduly-a-adaptery':'pris','spotrebni-material':'pris','prakticke-vychytavky':'pris',
+  'usb-rozbocovace-a-adaptery':'pris','tisk-a-stitky':'pris','auto-diagnostika':'pris'
+ };
+ var WORDS={cs:['Nejprodávanější','Co si u nás kupují nejvíc'],sk:['Najpredávanejšie','Čo si u nás kupujú najviac'],en:['Best sellers','What our customers buy most'],hu:['Legkelendőbb','Amit nálunk a legtöbben vesznek']};
+ function promo(sec){
+  var slug=(location.pathname.split('/')[1]||'').replace(/:.*$/,''),p=PROMO[KIND[slug]||'vych'];
+  var lg=(document.documentElement.getAttribute('lang')||'cs').toLowerCase();try{var o=localStorage.getItem('okla-lang');if(o)lg=o}catch(e){}
+  var w=WORDS[lg.slice(0,2)]||WORDS.cs;
+  sec.classList.add('has-promo');
+  sec.style.setProperty('--ocf-bg',p.bg);
+  var box=el('div','okla-catfeat__promo');box.setAttribute('aria-hidden','true');
+  var im=el('img','okla-catfeat__img');im.src=(window.__oklaAssetBase||'')+'v91/img/catfeat/'+p.img;im.alt='';im.width=600;im.height=1000;im.decoding='async';
+  var tx=el('div','okla-catfeat__tx');
+  tx.appendChild(el('p','okla-catfeat__t',w[0]));
+  tx.appendChild(el('p','okla-catfeat__s',w[1]));
+  box.appendChild(im);box.appendChild(tx);sec.appendChild(box);
+ }
+
  function run(){
   var top=document.querySelector('#content .category-top'),wrap=document.querySelector('#content .category-content-wrapper');
   if(!top||!wrap||typeof window.__oklaSliderFor!=='function')return false;
@@ -37,6 +69,7 @@
   var sec=el('section','okla-catfeat is-loading');sec.id='okla-cat-feature';sec.setAttribute('aria-label','Nejprodávanější: '+title);
   var heading=el('div','homepage-group-title h4 okla-catfeat__heading','Nejprodávanější');
   sec.appendChild(heading);
+  promo(sec);
   top.parentNode.insertBefore(sec,top.nextSibling);
   /* the shop now and then writes the whole content anew (jQuery .html() on #content): the band then goes back under
      the new category head - the same band, its slider already built */
