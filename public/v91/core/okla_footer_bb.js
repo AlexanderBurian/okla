@@ -5,7 +5,7 @@
      subscribes registered customers to its newsletter unless they tick it off), filled in there for them;
    - beside the four link columns "Výdejní místa": the Czech Republic with its 14 regions (the real borders - ČÚZK
      INSPIRE data, CC BY 4.0, via github.com/siwekm/czech-geojson, simplified), a pin in each region (no counts - we
-     have no real numbers to show); the map is informative, not a link;
+     have no real numbers to show); the map leads to the pickup network page (/prodejni-sit/);
    - the footer's blue block goes;
    - the copyright line "© <year> Okla.cz. Všechna práva vyhrazena.";
    - the language stays where it always was (the last column), exactly as it was;
@@ -34,7 +34,7 @@
     has well over a hundred pickup points. (No made-up numbers.) Kept to three characters so it always fits. */
  var LABEL='99+';
  function mapBlock(){
-  var a=el('div','okla-footer-map');a.id='okla-footer-map';a.setAttribute('aria-label','Výdejní místa');
+  var a=el('a','okla-footer-map');a.id='okla-footer-map';a.href='/prodejni-sit/';a.setAttribute('aria-label','Výdejní místa');
   /* Prague (the first region) drawn last, over the Central Bohemian region that encloses it - otherwise that region's
      ground hides it; its pin points right into it */
   var regions=MAP.regions.map(function(d,i){return '<path'+(i?'':' class="is-prague"')+' d="'+d+'"/>'});regions=regions.slice(1).join('')+regions[0];
