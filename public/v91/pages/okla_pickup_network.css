@@ -2,7 +2,7 @@
    grey only where it helps, Open Sans; calm like a shop's pickup map (filter column, plain list, map) and three carrier
    cards with real photos. No small capital labels, no icon tiles.
    (Generated from a template: every rule starts with the page's root and a 4-id guard.) */
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){display:block!important;margin:0!important;padding:8px 0 44px!important;color:#111!important;font-family:"Open Sans",Arial,sans-serif!important;text-align:left!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){display:block!important;margin:0!important;padding:44px 36px 56px!important;color:#111!important;font-family:"Open Sans",Arial,sans-serif!important;text-align:left!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) *{box-sizing:border-box}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3,p,ul,li,fieldset,legend){margin:0;padding:0;border:0;background:none;text-transform:none;letter-spacing:0;list-style:none}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3)::before,html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3)::after,html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) li::before{content:none!important;display:none!important}
@@ -14,7 +14,7 @@ html.okla-pn-page body #content .content-inner:not(#okpn5#okpn6#okpn7#okpn8){max
 
 /* head */
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head{max-width:860px;margin:0 0 48px}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head h1{margin:0 0 28px!important;color:#111!important;font:800 34px/1.2 "Open Sans",Arial,sans-serif!important;text-align:left!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head h1{margin:0 0 28px!important;color:#111!important;font:700 34px/1.2 "Open Sans",Arial,sans-serif!important;text-align:left!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks{display:grid;gap:22px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks li{display:flex;align-items:flex-start;gap:12px;color:#111;font:400 15.5px/1.5 "Open Sans",Arial,sans-serif}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks li[hidden]{display:none}
@@ -126,7 +126,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__price--soon{c
 
 /* tablet and phone */
 @media(max-width:991px){
-  html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){padding:4px 0 32px!important}
+  html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){padding:24px 4px 40px!important}
   html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head h1{font-size:28px!important}
   html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-body{grid-template-columns:1fr;min-height:0}
   html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-side{display:flex;flex-wrap:wrap;gap:14px 24px;padding:14px 16px;border-right:0;border-bottom:1px solid #dfe3e8;border-radius:0}
