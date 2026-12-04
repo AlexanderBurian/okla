@@ -98,7 +98,6 @@
  var X=T[LANG]||T.cs;
 
  var IC={
-  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
   ext:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></svg>'
  };
@@ -114,7 +113,7 @@
  root.innerHTML=
   '<header class="okpn-head">'+
    '<h1 id="okpn-h1">'+esc(X.h1)+'</h1>'+
-   '<ul class="okpn-checks"><li data-k="c1">'+IC.check+'<span>'+X.c1+'</span></li><li data-k="c2" hidden>'+IC.check+'<span></span></li><li>'+IC.check+'<span>'+X.c3+'</span></li></ul>'+
+   '<ul class="okpn-checks"><li data-k="c1"><i class="okpn-dot" aria-hidden="true"></i><span>'+X.c1+'</span></li><li data-k="c2" hidden><i class="okpn-dot" aria-hidden="true"></i><span></span></li><li><i class="okpn-dot" aria-hidden="true"></i><span>'+X.c3+'</span></li></ul>'+
   '</header>'+
   '<div class="okpn-finder" id="okpn-finder">'+
    '<div class="okpn-search">'+IC.search+'<input type="search" autocomplete="off" spellcheck="false" placeholder="'+esc(X.search)+'" aria-label="'+esc(X.search)+'"><div class="okpn-sugg" role="listbox" hidden></div></div>'+

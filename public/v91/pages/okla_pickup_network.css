@@ -18,7 +18,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head h1{margin:0 0 
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks{display:grid;gap:22px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks li{display:flex;align-items:flex-start;gap:12px;color:#111;font:400 15.5px/1.5 "Open Sans",Arial,sans-serif}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks li[hidden]{display:none}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks svg{flex:0 0 20px;width:20px;height:20px;margin-top:1px;color:#0859d8;stroke-width:3.4}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-dot{flex:0 0 8px;width:8px;height:8px;margin:8px 0 0;border-radius:50%;background:#0859d8}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks b{font-weight:600}
 
 /* finder */
