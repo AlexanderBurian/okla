@@ -24,6 +24,8 @@
  var PACKETA={cz:'https://www.zasilkovna.cz/pobocky',sk:'https://www.packeta.sk/pobocky',hu:'https://www.packeta.hu/atvevohelyek',pl:'https://www.packeta.pl/oddzialy'};
  /* delivery price shown on the cards for the carriers the checkout does not offer yet (null = "připravujeme") */
  var PRICE={one:null,dpd:null};
+ /* map colours per carrier (Zásilkovna's is replaced by the colour from the shop's carrier data when it arrives) */
+ var BRAND={zas:'#BA1B02',dpd:'#DC0032',one:'#0859d8'},DARK={zas:'#7d1201',dpd:'#9e0024',one:'#0b2540'};
  var VIEW={cz:{center:[15.47,49.82],zoom:6.2},sk:{center:[19.6,48.7],zoom:6.4},hu:{center:[19.4,47.15],zoom:6.2},pl:{center:[19.3,52.05],zoom:5.4}};
 
  var T={
@@ -135,7 +137,7 @@
    card('zas','Zásilkovna','zasilkovna.webp',X.zas)+card('dpd','DPD Pickup','dpd-pickup.webp',X.dpd)+card('one','One by Allegro',null,X.one)+
   '</div></div>';
 
- function radio(k,name,on){return '<label class="okpn-radio okpn-radio--'+k+'"><input type="radio" name="okpn-carrier" value="'+k+'"'+(on?' checked':'')+'><span class="okpn-radio__dot"></span><span class="okpn-radio__name">'+esc(name)+'</span></label>'}
+ function radio(k,name,on){return '<label class="okpn-radio okpn-radio--'+k+'"><input type="radio" name="okpn-carrier" value="'+k+'"'+(on?' checked':'')+'><span class="okpn-radio__dot"></span><span class="okpn-radio__name">'+esc(name)+'</span><span class="okpn-radio__logo" aria-hidden="true"></span></label>'}
  /* photos: official ones from zasilkovna.cz and dpd.com (none for One by Allegro yet, so its card has no picture) */
  function card(k,name,photo,bul){
   var pr=k==='zas'?'<span class="okpn-card__price" data-live="zas">…</span>':(PRICE[k]?'<span class="okpn-card__price">'+esc(PRICE[k])+'</span>':'<span class="okpn-card__price okpn-card__price--soon">'+esc(X.soon)+'</span>');
@@ -192,6 +194,12 @@
 
  /* ---------- live numbers for the head and the card ---------- */
  function loadStats(){
+  /* the official Zásilkovna logo and colour, as the shop's checkout shows them */
+  getJSON(API+'getShippingMethods/?methodId='+METHOD).then(function(p){
+   var c=(p.carriers||[]).filter(function(x){return x.key==='s119'})[0];if(!c)return;
+   if(c.logoUrl){var slot=root.querySelector('.okpn-radio--zas .okpn-radio__logo');if(slot)slot.innerHTML='<img src="'+esc(c.logoUrl)+'" alt="" width="22" height="22">'}
+   if(/^[0-9a-f]{6}$/i.test(c.backgroundColor||'')){BRAND.zas='#'+c.backgroundColor;if(mapReady&&curMode==='zas')paint('zas')}
+  }).catch(function(){});
   getJSON(API+'index/?carrierKey=s119&quadKey=1').then(function(p){
    var n=(p.data||[]).reduce(function(a,d){return a+(d.size||(d.id?1:0))},0);
    if(n>=500){var li=root.querySelector('[data-k=c1] span');li.innerHTML=X.c1n(round100(n))}
@@ -290,6 +298,13 @@
    map.on('error',function(){});
   }).catch(function(){box.innerHTML='<p class="okpn-err">'+esc(X.err)+'</p>'});
  }
+ function rgba(h,a){var n=parseInt(h.slice(1),16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+ function paint(m){
+  var c=BRAND[m],d=DARK[m],z=m==='zas',L=z?'okpn':'okpnd';
+  map.setPaintProperty(L+'-cl','circle-color',c);
+  map.setPaintProperty(L+'-sel','circle-color',rgba(c,.18));map.setPaintProperty(L+'-sel','circle-stroke-color',c);
+  map.setPaintProperty(L+'-pt','circle-color',z?['case',['!=',['get','status'],'available'],'#9aa5b4',['==',['get','type'],'box'],d,c]:['case',['==',['get','box'],1],d,c]);
+ }
  function vis(ids,on){ids.forEach(function(id){map.setLayoutProperty(id,'visibility',on?'visible':'none')})}
  function applyMode(){
   if(!mapReady)return;
@@ -301,7 +316,7 @@
   if(popup){popup.remove();popup=null}
   var inp=$('.okpn-search input');if(inp)inp.value='';
   var zas=m==='zas';
-  vis(['okpn-cl','okpn-cl-n','okpn-sel','okpn-pt'],zas);vis(['okpnd-cl','okpnd-cl-n','okpnd-sel','okpnd-pt'],!zas);
+  vis(['okpn-cl','okpn-cl-n','okpn-sel','okpn-pt'],zas);vis(['okpnd-cl','okpnd-cl-n','okpnd-sel','okpnd-pt'],!zas);paint(m);
   map.setFilter('okpn-sel',['==',['get','id'],-1]);map.setFilter('okpnd-sel',['==',['get','id'],'-']);
   map.getSource(zas?'okpnd':'okpn').setData(EMPTY);
   if(!first&&cc!==prevCountry){var v=VIEW[cc];map.jumpTo({center:v.center,zoom:v.zoom})}
