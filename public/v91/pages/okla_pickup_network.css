@@ -52,7 +52,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio__dot{flex:0 0
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio input:checked+.okpn-radio__dot{border-color:#0859d8;background:#0859d8}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio input:focus-visible+.okpn-radio__dot{outline:2px solid #0859d8;outline-offset:2px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio__logo{display:block;flex:0 0 auto;height:24px!important;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;scale:none!important}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio--zas .okpn-radio__logo{height:20px!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio--zas .okpn-radio__logo{height:24px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio--dpd .okpn-radio__logo{height:28px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio--one .okpn-radio__logo{height:26px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -112,7 +112,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__t{display:inl
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__t:hover{opacity:.8}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__t:focus-visible{outline:2px solid #0859d8;outline-offset:4px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__logo{display:block;height:30px!important;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;scale:none!important}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card--zas .okpn-card__logo{height:26px!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card--zas .okpn-card__logo{height:32px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card--dpd .okpn-card__logo{height:40px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card--one .okpn-card__logo{height:36px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card ul{display:grid;gap:10px;margin:0 0 24px}
