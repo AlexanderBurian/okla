@@ -210,7 +210,7 @@
 
  /* ---------- DPD Pickup data: DPD's documented public export for e-shops (pickup.dpd.cz/integrace), loaded per country on demand ---------- */
  function tc(s){s=String(s||'').trim();if(s.length<3||s!==s.toUpperCase()||s===s.toLowerCase())return s;return s.toLowerCase().replace(/(^|[\s\-\/.(])(\S)/g,function(m,a,b){return a+b.toUpperCase()})}
- function zip(z,cc){z=String(z||'').replace(/\s+/g,'');return (cc==='cz'||cc==='sk')&&/^\d{5}$/.test(z)?z.slice(0,3)+' '+z.slice(3):z}
+ function zip(z,cc){z=String(z||'').replace(/\s+/g,'');if(!/^\d{5}$/.test(z))return z;return cc==='cz'||cc==='sk'?z.slice(0,3)+' '+z.slice(3):cc==='pl'?z.slice(0,2)+'-'+z.slice(2):z}
  function fold(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
  function dpdData(cc){
   if(dpdCache[cc])return dpdCache[cc];
@@ -415,11 +415,13 @@
  function localSearch(q){
   var f=fold(q),towns={},order=[],P=[];
   for(var i=0;i<local.length;i++){var p=local[i];
-   if(p.cq&&(p.cq.indexOf(f)===0||p.cq.indexOf(' '+f)>-1)){var t=towns[p.cq];if(!t){t=towns[p.cq]={name:p.city,n:0,w:180,s:90,e:-180,nn:-90};order.push(t)}
-    t.n++;t.w=Math.min(t.w,p.lng);t.e=Math.max(t.e,p.lng);t.s=Math.min(t.s,p.lat);t.nn=Math.max(t.nn,p.lat)}
+   if(p.cq&&(p.cq.indexOf(f)===0||p.cq.indexOf(' '+f)>-1)){var t=towns[p.cq];if(!t){t=towns[p.cq]={name:p.city,n:0,xs:[],ys:[]};order.push(t)}
+    t.n++;t.xs.push(p.lng);t.ys.push(p.lat)}
    else if(P.length<5&&p.q.indexOf(f)>-1)P.push(p)}
   order.sort(function(a,b){return (fold(a.name)===f?-1:0)-(fold(b.name)===f?-1:0)||b.n-a.n});
-  return {L:order.slice(0,5).map(function(t){return {name:t.name,subname:X.cn[curCountry]||'',bb:[[t.w,t.s],[t.e,t.nn]]}}),P:P};
+  /* the town's middle = the median of its places (one place with wrong coordinates must not move it) */
+  function med(a){a=a.slice().sort(function(x,y){return x-y});return a[a.length>>1]}
+  return {L:order.slice(0,5).map(function(t){return {name:t.name,subname:X.cn[curCountry]||'',c:[med(t.xs),med(t.ys)],n:t.n}}),P:P};
  }
  function wireSearch(){
   var inp=$('.okpn-search input'),sug=$('.okpn-sugg'),t=null,seq=0,items=[];
@@ -427,7 +429,7 @@
   function bounds(b){var a=b.northEast,c=b.southWest;return [[Math.min(a.lng,c.lng),Math.min(a.lat,c.lat)],[Math.max(a.lng,c.lng),Math.max(a.lat,c.lat)]]}
   function pick(i){
    var it=items[i];if(!it||!map)return;close();inp.value=it.v.name;
-   if(it.k==='l'){map.fitBounds(it.v.bb||bounds(it.v.bounds),{padding:40,maxZoom:15,duration:900})}
+   if(it.k==='l'){if(it.v.c)map.flyTo({center:it.v.c,zoom:it.v.n>40?12:13,speed:1.6});else map.fitBounds(bounds(it.v.bounds),{padding:40,maxZoom:15,duration:900})}
    else if(it.k==='d'){select(it.v.id,[it.v.lng,it.v.lat],true)}
    else{lastPts=[it.v].concat(lastPts.filter(function(x){return x.id!==it.v.id}));select(it.v.id,[it.v.loc.lng,it.v.loc.lat],true)}
   }
