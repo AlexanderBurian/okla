@@ -214,3 +214,134 @@
  var queued=false;
  try{new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;run()})}).observe(document.getElementById('content')||document.body,{childList:true,subtree:true})}catch(e){}
 })();
+
+/* Okla category pages - a banner at the top of every category and subcategory, as on the big shops: a short headline,
+   two lines with the category's real starting price and a "Kup teď" button on the left; on the right the category's
+   own best-selling products (their shop photos, each a link to the product). The products and the price come from the
+   shop itself (the category sorted by "Nejprodávanější"), so the banner never shows anything the category does not sell.
+   Czech texts are written for each category; the other languages get the category's name and the starting price.
+   A category without products gets no banner. */
+(function(){
+ 'use strict';
+ if(window.__oklaCatBannerV1)return;window.__oklaCatBannerV1=true;
+ var b=document.body;
+ if(!b||!/(^|\s)type-category(\s|$)/.test(b.className))return;
+ /* headline, first line ({p} = the starting price), second line */
+ var T={
+  '/elektronicke-multitooly/':['Elektronické multitooly. Pro zvědavé hlavy.','Flipper, LILYGO a další multitooly již od {p}.','Od hotových zařízení po desky pro vlastní projekty.'],
+  '/kapesni-platformy/':['Kapesní platformy. Laboratoř do kapsy.','Flipper Zero, Flipper ONE a LILYGO již od {p}.','Rádio, NFC, osciloskop i Linux v jednom zařízení.'],
+  '/esp32-a-vyvojove-desky/':['ESP32 a vývojové desky. Postavte si vlastní.','Desky LILYGO, M5Stack a Waveshare již od {p}.','S displejem, klávesnicí nebo jako startovací sada.'],
+  '/radiove-a-iot-moduly/':['Rádiové a IoT moduly. Ať si zařízení povídají.','LoRa moduly LILYGO již od {p}.','Pro senzory, měření na dálku i vlastní IoT projekty.'],
+  '/chytra-elektronika/':['Chytrá elektronika. Pomocník na každý den.','Chytré brýle s překladem již od {p}.','Brýle, které hrají, překládají i fotí.'],
+  '/chytre-bryle/':['Chytré brýle. Překladatel na nose.','Brýle s překladem a kamerou již od {p}.','Hudba, hovory a překlad přímo v obroučkách.'],
+  '/merici-technika-a-naradi/':['Měřicí technika. Přesně na každou práci.','Multimetry, vlhkoměry a teploměry již od {p}.','Pro dílnu, stavbu i domácnost.'],
+  '/elektricka-mereni/':['Elektrická měření. Bez dohadů.','Multimetry a testery součástek již od {p}.','Napětí, proud, součástky i USB nabíjení pod kontrolou.'],
+  '/vzdalenost--svetlo-a-zvuk/':['Vzdálenost, světlo a zvuk. V číslech.','Dálkoměry, luxmetry a hlukoměry již od {p}.','Laserem na desítky metrů, světlo i hluk na displeji.'],
+  '/teplota-a-termokamery/':['Teplota. Na dálku a hned.','Bezkontaktní teploměry již od {p}.','Radiátor, motor i jídlo změříte bez dotyku.'],
+  '/dilenske-naradi/':['Dílenské nářadí. Na desetinu milimetru.','Posuvná měřítka a tloušťkoměry již od {p}.','Pro dílnu, modeláře i kontrolu laku auta.'],
+  '/vlhkost-a-kvalita-vody/':['Vlhkost a voda. Víte, na čem jste.','Vlhkoměry a testery vody již od {p}.','Dřevo, zdivo, pH i kvalita vody.'],
+  '/proudeni-vzduchu/':['Proudění vzduchu. Změřte vítr i průvan.','Digitální anemometry již od {p}.','Pro větrání, klimatizace i venkovní měření.'],
+  '/mikroskopy/':['Mikroskopy. Svět zblízka.','Digitální mikroskopy již od {p}.','Pro děti, sběratele i opravy elektroniky.'],
+  '/endoskopy-a-inspekcni-kamery/':['Endoskopy. Podívejte se, kam nevidíte.','Inspekční kamery s displejem i Wi-Fi již od {p}.','Do motoru, potrubí i za zeď.'],
+  '/endoskopy-s-displejem/':['Endoskopy s displejem. Obraz hned v ruce.','Inspekční kamery s vlastním displejem již od {p}.','Bez telefonu, s kabelem až 5 m.'],
+  '/wi-fi-a-usb-endoskopy/':['Wi-Fi endoskopy. Obraz v telefonu.','Endoskopy pro telefon již od {p}.','Kamera 5,5 mm na 5 m kabelu.'],
+  '/prakticke-vychytavky/':['Praktické vychytávky. Malé věci, velká pomoc.','Huby, adaptéry a tiskárny již od {p}.','Do auta, k počítači i na cesty.'],
+  '/tisk-a-stitky/':['Tisk a štítky. Kdykoli a kdekoli.','Kapesní termotiskárna již od {p}.','Štítky, poznámky i obrázky bez inkoustu.'],
+  '/usb-rozbocovace-a-adaptery/':['USB a adaptéry. Víc portů, méně starostí.','USB huby a adaptéry již od {p}.','Pro notebook, tablet i CarPlay v autě.'],
+  '/auto-diagnostika/':['Diagnostika auta. V telefonu.','OBD2 diagnostika již od {p}.','Chybové kódy a data z motoru přes Bluetooth.'],
+  '/designove-gadgety/':['Designové gadgety. Na stůl i do pokoje.','Pixelové displeje a hodiny již od {p}.','Čas, animace i vlastní pixel art.'],
+  '/pixelove-displeje-a-hodiny/':['Pixelové displeje. Retro, které baví.','Pixelové hodiny a displeje již od {p}.','Budík, animace i vlastní obrázky.'],
+  '/projektory-a-obraz/':['Obraz bez kabelů. Z telefonu na televizi.','Bezdrátové HDMI adaptéry již od {p}.','Fotky, videa i prezentace na velké obrazovce.'],
+  '/bezdratovy-prenos-obrazu/':['Bezdrátový přenos obrazu. Jednoduše.','Bezdrátové HDMI adaptéry již od {p}.','Zapojíte do HDMI a promítáte z telefonu.'],
+  '/prislusenstvi/':['Příslušenství. Ať vše funguje naplno.','Moduly a spotřební materiál již od {p}.','Wi-Fi deska pro Flipper Zero i papír do tiskáren.'],
+  '/spotrebni-material/':['Spotřební materiál. Vždy po ruce.','Termální papír již od {p}.','Role 57 × 25 mm pro kapesní tiskárny a dětské fotoaparáty.'],
+  '/moduly-a-adaptery/':['Moduly a adaptéry. Víc možností.','Rozšíření pro Flipper Zero již od {p}.','Wi-Fi deska pro vývoj a ladění.']
+ };
+ var L={
+  cs:{from:'již od',only:'za',buy:'Kup teď'},
+  sk:{from:'už od',only:'za',buy:'Kúp teraz',line:function(p){return 'Už od '+p+'.'}},
+  en:{from:'from',only:'for',buy:'Shop now',line:function(p){return 'From '+p+'.'}},
+  hu:{from:'',only:'',buy:'Vásárolj most',line:function(p){return 'Már '+p+'-tól.'}}
+ };
+ function lang(){var l=(document.documentElement.getAttribute('lang')||'cs').toLowerCase();try{var o=localStorage.getItem('okla-lang');if(o)l=o}catch(e){}return l.slice(0,2)}
+ function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+ var base=location.pathname.replace(/strana-\d+\/?$/,'').replace(/:[^/]+\/$/,'/');
+ var data=null,banner=null;
+
+ function money(n,cur){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+cur}
+ /* the category's best sellers and its whole price range, from the shop's own listing */
+ function load(){
+  return fetch(base+'?order=bestseller',{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
+   if(!html)return null;
+   var doc=new DOMParser().parseFromString(html,'text/html');
+   var cards=[].slice.call(doc.querySelectorAll('#products > .product'));
+   if(!cards.length)return null;
+   var seen={},picks=[];
+   cards.forEach(function(c){
+    if(picks.length>=3)return;
+    var a=c.querySelector('a.image'),im=a&&a.querySelector('img'),nm=c.querySelector('a.name');
+    if(!a||!im)return;
+    var src=im.getAttribute('data-src')||im.getAttribute('data-lazy-src')||im.getAttribute('src')||'';
+    if(!src||/^data:/.test(src)||seen[src])return;seen[src]=1;
+    picks.push({href:a.getAttribute('href'),src:src.trim(),name:(nm?nm.textContent:im.getAttribute('alt')||'').replace(/\s+/g,' ').trim()});
+   });
+   var priceTxt=(cards[0].querySelector('.price-final')||{}).textContent||'';
+   var cur=(priceTxt.replace(/\s+/g,' ').trim().match(/[^\d\s.,]+$/)||['Kč'])[0];
+   var min=Number(((doc.getElementById('categoryMinValue')||{}).textContent||'').replace(/\D+/g,''));
+   if(!min){min=Infinity;cards.forEach(function(c){var v=c.querySelector('[data-micro-price]');var n=v?Math.round(parseFloat(v.getAttribute('data-micro-price'))):0;if(n&&n<min)min=n});if(min===Infinity)min=0}
+   var total=Number(((doc.querySelector('#content .listItemsTotal')||{}).textContent||'').replace(/\D+/g,''))||cards.length;
+   return {picks:picks,min:min,cur:cur,total:total};
+  }).catch(function(){return null});
+ }
+
+ function build(){
+  var lg=lang(),S=L[lg]||L.cs,t=T[base];
+  var h1=document.querySelector('#content h1');
+  var price=data.min?money(data.min,data.cur):'';
+  var sec=el('section','okla-catban');sec.id='okla-catban';
+  sec.setAttribute('aria-label',(h1?h1.textContent.trim():'')||'Kategorie');
+  var tx=el('div','okla-catban__tx');
+  if(lg==='cs'&&t){
+   tx.appendChild(el('p','okla-catban__h',t[0]));
+   var l1=price?t[1].replace(data.total>1?'{p}':'již od {p}',data.total>1?price:'za '+price):t[1].replace(/ již od \{p\}/,'');
+   tx.appendChild(el('p','okla-catban__l',l1));
+   tx.appendChild(el('p','okla-catban__l',t[2]));
+  }else{
+   tx.appendChild(el('p','okla-catban__h',h1?h1.textContent.trim():''));
+   if(price&&S.line)tx.appendChild(el('p','okla-catban__l',S.line(price)));
+   else if(price)tx.appendChild(el('p','okla-catban__l','Již od '+price+'.'));
+  }
+  var btn=el('a','okla-catban__btn',S.buy);btn.href='#products';
+  btn.addEventListener('click',function(e){
+   var to=document.querySelector('#content .category-header')||document.querySelector('#content #products');
+   if(!to)return;e.preventDefault();
+   window.scrollTo({top:to.getBoundingClientRect().top+window.pageYOffset-110,behavior:'smooth'});
+  });
+  tx.appendChild(btn);
+  sec.appendChild(tx);
+  var pics=el('div','okla-catban__pics okla-catban__pics--'+data.picks.length);
+  data.picks.forEach(function(p){
+   var a=el('a','okla-catban__pic');a.href=p.href;a.setAttribute('aria-label',p.name);
+   var im=el('img');im.src=p.src;im.alt='';im.width=423;im.height=318;im.decoding='async';
+   a.appendChild(im);pics.appendChild(a);
+  });
+  sec.appendChild(pics);
+  return sec;
+ }
+
+ /* at the top of the category, before its title block; put back when the shop redraws the content */
+ function place(){
+  if(!data)return;
+  var content=document.getElementById('content'),top=content&&content.querySelector('.category-top');
+  if(!top)return;
+  if(banner&&banner.isConnected&&banner.nextElementSibling===top)return;
+  if(!banner)banner=build();
+  top.parentNode.insertBefore(banner,top);
+ }
+ load().then(function(d){
+  if(!d||!d.picks.length)return;
+  data=d;place();
+  var queued=false;
+  try{new MutationObserver(function(){if(queued)return;queued=true;setTimeout(function(){queued=false;place()},60)}).observe(document.getElementById('content')||document.body,{childList:true,subtree:true})}catch(e){}
+ });
+})();
