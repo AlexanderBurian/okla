@@ -38,7 +38,7 @@
   /* Prague (the first region) drawn last, over the Central Bohemian region that encloses it - otherwise that region's
      ground hides it; its pin points right into it */
   var regions=MAP.regions.map(function(d,i){return '<path'+(i?'':' class="is-prague"')+' d="'+d+'"/>'});regions=regions.slice(1).join('')+regions[0];
-  var pins=MAP.pins.map(function(p,i){return '<g transform="translate('+p[0]+' '+(p[1]+(i?11:4))+')"><path d="M0 0C-3.6-5.8-11-10.6-11-16.6a11 11 0 0 1 22 0C11-10.6 3.6-5.8 0 0Z"/><text y="-13.6" text-anchor="middle">'+LABEL+'</text></g>'}).join('');
+  var pins=MAP.pins.map(function(p,i){return '<g transform="translate('+p[0]+' '+(p[1]+(i?11:4))+')"><path d="M0 0C-3.9-6.3-12.5-11.6-12.5-18a12.5 12.5 0 0 1 25 0C12.5-11.6 3.9-6.3 0 0Z"/><text y="-15.1" text-anchor="middle">'+LABEL+'</text></g>'}).join('');
   a.innerHTML='<span class="okla-footer-map__head">Výdejní místa</span>'+
    '<svg class="okla-footer-map__svg" viewBox="'+MAP.vb+'" aria-hidden="true" focusable="false"><g class="okla-footer-map__regions">'+regions+'</g><g class="okla-footer-map__pins">'+pins+'</g></svg>';
   return a;

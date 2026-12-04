@@ -10,11 +10,11 @@ html body #okla-footer-shell[data-okla-bb] #okla-footer-promo[data-okla-bb-moved
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map:not(#ofb-a#ofb-b#ofb-c){display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#0b2540!important;text-decoration:none!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__head:not(#ofb-a#ofb-b#ofb-c){display:block!important;margin:0 0 6px!important;color:#082e66!important;font-size:15px!important;font-weight:600!important;line-height:1.3!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__svg:not(#ofb-a#ofb-b#ofb-c){display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;overflow:visible!important}
-html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path:not(#ofb-a#ofb-b#ofb-c){fill:#fff!important;stroke:#c3cbd5!important;stroke-width:.9!important;stroke-linejoin:round!important}
-html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path.is-prague:not(#ofb-a#ofb-b#ofb-c){fill:#eaf3fc!important}
-html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins path:not(#ofb-a#ofb-b#ofb-c){fill:#fff!important;stroke:#0b2540!important;stroke-width:2.2!important;stroke-linejoin:round!important}
+html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path:not(#ofb-a#ofb-b#ofb-c){fill:#e9edf2!important;stroke:#fff!important;stroke-width:1.2!important;stroke-linejoin:round!important}
+html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path.is-prague:not(#ofb-a#ofb-b#ofb-c){fill:#e9edf2!important}
+html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins path:not(#ofb-a#ofb-b#ofb-c){fill:#0859d8!important;stroke:#fff!important;stroke-width:1.5!important;stroke-linejoin:round!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins circle:not(#ofb-a#ofb-b#ofb-c){fill:#0b2540!important}
-html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins text:not(#ofb-a#ofb-b#ofb-c){fill:#0b2540!important;font:600 8.4px/1 'Open Sans',Arial,sans-serif!important;letter-spacing:-.02em!important}
+html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins text:not(#ofb-a#ofb-b#ofb-c){fill:#fff!important;font:700 8px/1 'Open Sans',Arial,sans-serif!important;letter-spacing:0!important}
 /* the icons' row goes; the newsletter strip in its place, a line under it: the short text on the left, the long
    e-mail field and the button on the right */
 html body #okla-footer-shell[data-okla-bb] #okla-footer-benefits:not(#ofb-a#ofb-b#ofb-c){display:none!important}
