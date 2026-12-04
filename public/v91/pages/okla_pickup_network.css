@@ -39,6 +39,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-sugg b{font:600 14p
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-sugg small{color:#444;font:400 12.5px/1.35 "Open Sans",Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-body{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:600px}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4):not(.is-own) .okpn-body{min-height:0}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-side{padding:20px 18px;background:#fff;border-right:1px solid #dfe3e8;border-radius:0 0 0 12px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4):not(.is-own) .okpn-side{border-top-left-radius:12px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) fieldset{display:block;min-width:0}
