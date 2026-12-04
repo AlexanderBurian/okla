@@ -259,7 +259,7 @@
  function txy(lng,lat,z){var s=Math.sin(lat*Math.PI/180),n=Math.pow(2,z);s=Math.max(-0.9999,Math.min(0.9999,s));
   return [Math.max(0,Math.min(n-1,Math.floor((lng+180)/360*n))),Math.max(0,Math.min(n-1,Math.floor((0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n)))]}
  function tilesFor(){
-  var z=map.getZoom(),L=z>=13.5?14:Math.max(3,Math.min(13,Math.floor(z)-1));
+  var z=map.getZoom(),L=z>=13.5?14:Math.max(3,Math.min(13,Math.floor(z)-2));
   var b=map.getBounds(),a=txy(b.getWest(),b.getNorth(),L),c=txy(b.getEast(),b.getSouth(),L),out=[];
   for(var x=a[0];x<=c[0];x++)for(var y=a[1];y<=c[1];y++)out.push(qk(x,y,L));
   return out.slice(0,48);
@@ -307,10 +307,10 @@
    var off=p.status&&p.status!=='available';
    return '<li><button type="button" class="okpn-item'+(p.id===selId?' is-sel':'')+(off?' is-off':'')+'" data-id="'+p.id+'" data-lng="'+p.loc.lng+'" data-lat="'+p.loc.lat+'">'+
     '<span class="okpn-item__ic okpn-item__ic--'+(p.type==='box'?'box':'point')+'">'+(p.type==='box'?IC.box:IC.pin)+'</span>'+
-    '<span class="okpn-item__tx"><span class="okpn-item__badge">'+esc(p.type==='box'?X.box:X.point)+'</span>'+
+    '<span class="okpn-item__tx"><span class="okpn-item__row"><span class="okpn-item__badge">'+esc(p.type==='box'?X.box:X.point)+'</span>'+
+    (p.priceWithTaxFormatted?'<span class="okpn-item__pr">'+esc(p.priceWithTaxFormatted)+'</span>':'')+'</span>'+
     '<strong>'+esc(p.name)+'</strong><span class="okpn-item__ad">'+esc(addr(p))+'</span>'+
     (off?'<span class="okpn-item__off">'+esc(X.off)+'</span>':'')+'</span>'+
-    (p.priceWithTaxFormatted?'<span class="okpn-item__pr">'+esc(p.priceWithTaxFormatted)+'</span>':'')+
    '</button></li>';
   }).join('');
   ul.querySelectorAll('.okpn-item').forEach(function(b){b.addEventListener('click',function(){
