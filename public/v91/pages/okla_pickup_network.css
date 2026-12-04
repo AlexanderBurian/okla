@@ -9,6 +9,9 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3)::before,htm
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) button{font-family:inherit}
 
+/* the page uses the whole white island: the CMS text column (.content-inner, max 800px, centred) is lifted here only */
+html.okla-pn-page body #content .content-inner:not(#okpn5#okpn6#okpn7#okpn8){max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+
 /* head */
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head{max-width:860px;margin:0 0 32px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head h1{margin:0 0 20px!important;color:#0b2540!important;font:800 34px/1.2 "Open Sans",Arial,sans-serif!important;text-align:left!important}
