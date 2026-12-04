@@ -26,36 +26,16 @@
   }).catch(function(){return []});
  };
 
- /* PC: as on the big shops' bands - the band one plain colour all round, picked from the photo, and the photo a tile
-    on its left as tall as the cards, the band's name over its top; on the first slide the tile slides away and the
-    products take its place (the cards keep their width, more of them come into view) */
- var PROMO={
-  measure:{img:'measure.webp',bg:'#252019'},
-  multi:{img:'multi.webp',bg:'#624e48'},
-  pris:{img:'pris.webp',bg:'#222222'},
-  vych:{img:'vych.webp',bg:'#856a56'}
- };
- var KIND={
-  'merici-technika-a-naradi':'measure','elektricka-mereni':'measure','vzdalenost--svetlo-a-zvuk':'measure','teplota-a-termokamery':'measure',
-  'dilenske-naradi':'measure','vlhkost-a-kvalita-vody':'measure','proudeni-vzduchu':'measure','mikroskopy':'measure',
-  'endoskopy-a-inspekcni-kamery':'measure','endoskopy-s-displejem':'measure','wi-fi-a-usb-endoskopy':'measure',
-  'elektronicke-multitooly':'multi','kapesni-platformy':'multi','esp32-a-vyvojove-desky':'multi','radiove-a-iot-moduly':'multi',
-  'prislusenstvi':'pris','moduly-a-adaptery':'pris','spotrebni-material':'pris','prakticke-vychytavky':'pris',
-  'usb-rozbocovace-a-adaptery':'pris','tisk-a-stitky':'pris','auto-diagnostika':'pris'
- };
- var WORDS={cs:['Nejprodávanější','Co si u nás kupují nejvíc'],sk:['Najpredávanejšie','Čo si u nás kupujú najviac'],en:['Best sellers','What our customers buy most'],hu:['Legkelendőbb','Amit nálunk a legtöbben vesznek']};
- function promo(sec){
-  var slug=(location.pathname.split('/')[1]||'').replace(/:.*$/,''),p=PROMO[KIND[slug]||'vych'];
+ /* PC: the band black, its name inside it (the category's name beside it), and the cards a chart - each with its
+    place among the category's best sellers (1 to 10) in its corner */
+ var WORDS={cs:'Nejprodávanější',sk:'Najpredávanejšie',en:'Best sellers',hu:'Legkelendőbb'};
+ function head(sec,title){
   var lg=(document.documentElement.getAttribute('lang')||'cs').toLowerCase();try{var o=localStorage.getItem('okla-lang');if(o)lg=o}catch(e){}
-  var w=WORDS[lg.slice(0,2)]||WORDS.cs;
-  sec.classList.add('has-promo');
-  sec.style.setProperty('--ocf-bg',p.bg);
-  var box=el('div','okla-catfeat__promo');box.setAttribute('aria-hidden','true');
-  var im=el('img','okla-catfeat__img');im.src=(window.__oklaAssetBase||'')+'v91/img/catfeat/'+p.img;im.alt='';im.width=760;im.height=840;im.decoding='async';
-  var tx=el('div','okla-catfeat__tx');
-  tx.appendChild(el('p','okla-catfeat__t',w[0]));
-  tx.appendChild(el('p','okla-catfeat__s',w[1]));
-  box.appendChild(im);box.appendChild(tx);sec.appendChild(box);
+  sec.classList.add('is-chart');
+  var h=el('div','okla-catfeat__head');h.setAttribute('aria-hidden','true');
+  h.appendChild(el('span','okla-catfeat__t',WORDS[lg.slice(0,2)]||WORDS.cs));
+  if(title)h.appendChild(el('span','okla-catfeat__s',title));
+  sec.appendChild(h);
  }
 
  function run(){
@@ -69,7 +49,7 @@
   var sec=el('section','okla-catfeat is-loading');sec.id='okla-cat-feature';sec.setAttribute('aria-label','Nejprodávanější: '+title);
   var heading=el('div','homepage-group-title h4 okla-catfeat__heading','Nejprodávanější');
   sec.appendChild(heading);
-  promo(sec);
+  head(sec,title);
   top.parentNode.insertBefore(sec,top.nextSibling);
   /* the shop now and then writes the whole content anew (jQuery .html() on #content): the band then goes back under
      the new category head - the same band, its slider already built */
@@ -83,14 +63,13 @@
    cards=cards.slice(0,COUNT);
    if(cards.length<4){mo.disconnect();sec.remove();return}
    var group=el('div','products products-block');
-   cards.forEach(function(c){group.appendChild(c)});
+   cards.forEach(function(c,i){c.setAttribute('data-ocf-rank',i+1);group.appendChild(c)});
    sec.appendChild(group);
    window.__oklaSliderFor(group,heading);
    sec.classList.remove('is-loading');
    var viewport=sec.querySelector('.okla-slider-viewport');
    /* no automatic moving here (as on the big shops' bands): the slider's own pause (pointer over the row) is
       switched on and kept on */
-   sec.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.okla-slider-next,.okla-slider-prev'))sec.classList.add('is-slid')},true);
    if(viewport){
     viewport.dispatchEvent(new Event('mouseenter'));
     ['mouseleave','focusout'].forEach(function(t){window.addEventListener(t,function(e){if(e.target===viewport)e.stopPropagation()},true)});
