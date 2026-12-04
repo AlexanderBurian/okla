@@ -134,16 +134,19 @@
    '</div>'+
   '</div>'+
   '<div class="okpn-know"><h2>'+esc(X.know)+'</h2><div class="okpn-cards">'+
-   card('zas','Zásilkovna','zasilkovna.webp',X.zas)+card('dpd','DPD Pickup','dpd-pickup.webp',X.dpd)+card('one','One by Allegro',null,X.one)+
+   card('zas','Zásilkovna','zasilkovna.webp',X.zas)+card('dpd','DPD Pickup','dpd-pickup.webp',X.dpd)+card('one','One by Allegro','one-box.webp',X.one)+
   '</div></div>';
 
- function radio(k,name,on){return '<label class="okpn-radio okpn-radio--'+k+'"><input type="radio" name="okpn-carrier" value="'+k+'"'+(on?' checked':'')+'><span class="okpn-radio__dot"></span><span class="okpn-radio__name">'+esc(name)+'</span><span class="okpn-radio__logo" aria-hidden="true"></span></label>'}
- /* photos: official ones from zasilkovna.cz and dpd.com (none for One by Allegro yet, so its card has no picture) */
+ /* official logos: Zásilkovna press kit, dpd.com, onedelivery.cz (Allegro) */
+ var LOGO={zas:['logo-zasilkovna.svg',2734,625],dpd:['logo-dpd.svg',449,206],one:['logo-one.svg',84,40]};
+ function logo(k,name,cls){var l=LOGO[k];return '<img class="'+cls+'" src="'+(window.__oklaAssetBase||'')+'v91/img/pickup/'+l[0]+'" alt="'+esc(name)+'" width="'+l[1]+'" height="'+l[2]+'" decoding="async">'}
+ function radio(k,name,on){return '<label class="okpn-radio okpn-radio--'+k+'"><input type="radio" name="okpn-carrier" value="'+k+'"'+(on?' checked':'')+'><span class="okpn-radio__dot"></span>'+logo(k,name,'okpn-radio__logo')+'</label>'}
+ /* photos: official ones from zasilkovna.cz, dpd.com and Allegro's press kit */
  function card(k,name,photo,bul){
   var pr=k==='zas'?'<span class="okpn-card__price" data-live="zas">…</span>':(PRICE[k]?'<span class="okpn-card__price">'+esc(PRICE[k])+'</span>':'<span class="okpn-card__price okpn-card__price--soon">'+esc(X.soon)+'</span>');
-  var pic=photo?'<div class="okpn-card__pic"><img src="'+(window.__oklaAssetBase||'')+'v91/img/pickup/'+photo+'" alt="'+esc(name)+'" width="720" height="450" loading="lazy" decoding="async"></div>':'';
+  var pic=photo?'<div class="okpn-card__pic"><img src="'+(window.__oklaAssetBase||'')+'v91/img/pickup/'+photo+'" alt="" width="720" height="450" loading="lazy" decoding="async"></div>':'';
   return '<article class="okpn-card okpn-card--'+k+(photo?'':' okpn-card--nopic')+'">'+pic+'<div class="okpn-card__body">'+
-   '<h3><button type="button" class="okpn-card__t" data-carrier="'+k+'">'+esc(name)+'</button></h3>'+
+   '<h3><button type="button" class="okpn-card__t" data-carrier="'+k+'">'+logo(k,name,'okpn-card__logo')+'</button></h3>'+
    '<ul>'+bul.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>'+
    '<p class="okpn-card__pl"><b>'+esc(X.price)+'</b>'+pr+'</p></div></article>';
  }
@@ -194,10 +197,9 @@
 
  /* ---------- live numbers for the head and the card ---------- */
  function loadStats(){
-  /* the official Zásilkovna logo and colour, as the shop's checkout shows them */
+  /* the Zásilkovna colour, as the shop's checkout shows it (used for the map) */
   getJSON(API+'getShippingMethods/?methodId='+METHOD).then(function(p){
    var c=(p.carriers||[]).filter(function(x){return x.key==='s119'})[0];if(!c)return;
-   if(c.logoUrl){var slot=root.querySelector('.okpn-radio--zas .okpn-radio__logo');if(slot)slot.innerHTML='<img src="'+esc(c.logoUrl)+'" alt="" width="22" height="22">'}
    if(/^[0-9a-f]{6}$/i.test(c.backgroundColor||'')){BRAND.zas='#'+c.backgroundColor;if(mapReady&&curMode==='zas')paint('zas')}
   }).catch(function(){});
   getJSON(API+'index/?carrierKey=s119&quadKey=1').then(function(p){
