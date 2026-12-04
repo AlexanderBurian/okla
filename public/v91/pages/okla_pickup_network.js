@@ -27,7 +27,7 @@
  var VIEW={cz:{center:[15.47,49.82],zoom:6.2},sk:{center:[19.6,48.7],zoom:6.4},hu:{center:[19.4,47.15],zoom:6.2},pl:{center:[19.3,52.05],zoom:5.4}};
 
  var T={
-  cs:{h1:'Výdejní místa a boxy',lead:'Objednávku si vyzvednete tam, kde se vám to hodí – cestou z práce, při nákupu nebo kdykoli v Z-BOXu.',
+  cs:{h1:'Výdejní místa a boxy',
    c1n:function(n){return 'Vyzvedněte si objednávku na jednom z <b>více než '+n+' míst Zásilkovny</b> v Česku.'},
    c1:'Vyzvedněte si objednávku na <b>výdejním místě nebo v Z-BOXu Zásilkovny</b> v Česku.',
    c2free:'<b>Doprava na výdejní místo Zásilkovny je zdarma.</b>',c2p:function(p){return 'Doprava na výdejní místo Zásilkovny za <b>'+p+'</b>.'},
@@ -42,7 +42,7 @@
    zas:['Obsluhovaná výdejní místa i Z-BOXy','Sledování zásilky','Vyzvednutí s kódem z SMS nebo z aplikace'],
    one:['Samoobslužné One Boxy','Součást sítě DPD Pickup v Česku','Sledování zásilky'],
    dpd:['Pobočky DPD Pickup i samoobslužné boxy','Česko, Slovensko, Maďarsko a Polsko','Sledování zásilky']},
-  sk:{h1:'Výdajné miesta a boxy',lead:'Objednávku si vyzdvihnete tam, kde sa vám to hodí – cestou z práce, pri nákupe alebo kedykoľvek v Z-BOXe.',
+  sk:{h1:'Výdajné miesta a boxy',
    c1n:function(n){return 'Vyzdvihnite si objednávku na jednom z <b>viac ako '+n+' miest Zásielkovne</b> v Česku.'},
    c1:'Vyzdvihnite si objednávku na <b>výdajnom mieste alebo v Z-BOXe Zásielkovne</b> v Česku.',
    c2free:'<b>Doprava na výdajné miesto Zásielkovne je zadarmo.</b>',c2p:function(p){return 'Doprava na výdajné miesto Zásielkovne za <b>'+p+'</b>.'},
@@ -57,7 +57,7 @@
    zas:['Obsluhované výdajné miesta aj Z-BOXy','Sledovanie zásielky','Vyzdvihnutie s kódom z SMS alebo z aplikácie'],
    one:['Samoobslužné One Boxy','Súčasť siete DPD Pickup v Česku','Sledovanie zásielky'],
    dpd:['Pobočky DPD Pickup aj samoobslužné boxy','Česko, Slovensko, Maďarsko a Poľsko','Sledovanie zásielky']},
-  en:{h1:'Pickup points and lockers',lead:'Collect your order where it suits you – on your way from work, while shopping or any time from a Z-BOX.',
+  en:{h1:'Pickup points and lockers',
    c1n:function(n){return 'Collect your order at one of <b>more than '+n+' Zásilkovna places</b> in Czechia.'},
    c1:'Collect your order at a <b>Zásilkovna pickup point or Z-BOX</b> in Czechia.',
    c2free:'<b>Delivery to a Zásilkovna pickup point is free.</b>',c2p:function(p){return 'Delivery to a Zásilkovna pickup point for <b>'+p+'</b>.'},
@@ -72,7 +72,7 @@
    zas:['Staffed pickup points and Z-BOXes','Parcel tracking','Pick up with the code from the SMS or the app'],
    one:['Self-service One Boxes','Part of the DPD Pickup network in Czechia','Parcel tracking'],
    dpd:['DPD Pickup shops and self-service lockers','Czechia, Slovakia, Hungary and Poland','Parcel tracking']},
-  hu:{h1:'Átvételi pontok és csomagautomaták',lead:'Ott veheti át a rendelését, ahol Önnek kényelmes – munkából hazafelé, vásárlás közben vagy bármikor egy Z-BOX-ból.',
+  hu:{h1:'Átvételi pontok és csomagautomaták',
    c1n:function(n){return 'Vegye át rendelését a <b>több mint '+n+' Zásilkovna-pont</b> egyikén Csehországban.'},
    c1:'Vegye át rendelését egy <b>Zásilkovna átvételi ponton vagy Z-BOX-ban</b> Csehországban.',
    c2free:'<b>A szállítás Zásilkovna átvételi pontra ingyenes.</b>',c2p:function(p){return 'Szállítás Zásilkovna átvételi pontra <b>'+p+'</b>.'},
@@ -94,12 +94,7 @@
  var IC={
   check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
-  pin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-  box:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="4"/><path d="M7 18h34M7 30h34M24 7v34"/><circle cx="29" cy="12.5" r="1.4"/><circle cx="29" cy="24" r="1.4"/><circle cx="29" cy="35.5" r="1.4"/></svg>',
-  parcel:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l17 8.5v21L24 43 7 34.5v-21z"/><path d="M7 13.5L24 22l17-8.5M24 22v21M15.5 9.3l17 8.5"/></svg>',
-  shop:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 20v21h32V20"/><path d="M5 20l4-12h30l4 12z"/><path d="M5 20c0 3 2.5 5 5.5 5s5.5-2 5.5-5c0 3 2.5 5 5.5 5h4c3 0 5.5-2 5.5-5 0 3 2.5 5 5.5 5S43 23 43 20"/><path d="M19 41V31h10v10"/></svg>',
-  ext:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></svg>',
-  arrow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+  ext:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></svg>'
  };
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
@@ -113,7 +108,6 @@
  root.innerHTML=
   '<header class="okpn-head">'+
    '<h1 id="okpn-h1">'+esc(X.h1)+'</h1>'+
-   '<p class="okpn-lead">'+esc(X.lead)+'</p>'+
    '<ul class="okpn-checks"><li data-k="c1">'+IC.check+'<span>'+X.c1+'</span></li><li data-k="c2" hidden>'+IC.check+'<span></span></li><li>'+IC.check+'<span>'+X.c3+'</span></li></ul>'+
   '</header>'+
   '<div class="okpn-finder" id="okpn-finder">'+
@@ -130,7 +124,7 @@
     '</aside>'+
     '<div class="okpn-main">'+
      '<div class="okpn-own">'+
-      '<div class="okpn-list"><p class="okpn-list__h">'+esc(X.list)+'</p><ul class="okpn-items" aria-live="polite"></ul></div>'+
+      '<div class="okpn-list"><ul class="okpn-items" aria-live="polite" aria-label="'+esc(X.list)+'"></ul></div>'+
       '<div class="okpn-map" role="region" aria-label="'+esc(X.list)+'"></div>'+
      '</div>'+
      '<div class="okpn-ext" hidden></div>'+
@@ -138,14 +132,16 @@
    '</div>'+
   '</div>'+
   '<div class="okpn-know"><h2>'+esc(X.know)+'</h2><div class="okpn-cards">'+
-   card('zas','Zásilkovna',IC.parcel,X.zas)+card('one','One by Allegro',IC.box,X.one)+card('dpd','DPD Pickup',IC.shop,X.dpd)+
+   card('zas','Zásilkovna','zasilkovna.webp',X.zas)+card('dpd','DPD Pickup','dpd-pickup.webp',X.dpd)+card('one','One by Allegro',null,X.one)+
   '</div></div>';
 
  function radio(k,name,on){return '<label class="okpn-radio okpn-radio--'+k+'"><input type="radio" name="okpn-carrier" value="'+k+'"'+(on?' checked':'')+'><span class="okpn-radio__dot"></span><span class="okpn-radio__name">'+esc(name)+'</span></label>'}
- function card(k,name,icon,bul){
+ /* photos: official ones from zasilkovna.cz and dpd.com (none for One by Allegro yet, so its card has no picture) */
+ function card(k,name,photo,bul){
   var pr=k==='zas'?'<span class="okpn-card__price" data-live="zas">…</span>':(PRICE[k]?'<span class="okpn-card__price">'+esc(PRICE[k])+'</span>':'<span class="okpn-card__price okpn-card__price--soon">'+esc(X.soon)+'</span>');
-  return '<article class="okpn-card okpn-card--'+k+'"><div class="okpn-card__pic">'+icon+'</div><div class="okpn-card__body">'+
-   '<h3><button type="button" class="okpn-card__t" data-carrier="'+k+'">'+esc(name)+IC.arrow+'</button></h3>'+
+  var pic=photo?'<div class="okpn-card__pic"><img src="'+(window.__oklaAssetBase||'')+'v91/img/pickup/'+photo+'" alt="'+esc(name)+'" width="720" height="450" loading="lazy" decoding="async"></div>':'';
+  return '<article class="okpn-card okpn-card--'+k+(photo?'':' okpn-card--nopic')+'">'+pic+'<div class="okpn-card__body">'+
+   '<h3><button type="button" class="okpn-card__t" data-carrier="'+k+'">'+esc(name)+'</button></h3>'+
    '<ul>'+bul.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>'+
    '<p class="okpn-card__pl"><b>'+esc(X.price)+'</b>'+pr+'</p></div></article>';
  }
@@ -190,7 +186,7 @@
   if(own){ext.hidden=true;ext.innerHTML='';ensureMap();return}
   ext.hidden=false;
   ext.className='okpn-ext okpn-ext--link';
-  ext.innerHTML='<div class="okpn-abroad"><div class="okpn-abroad__ic">'+IC.parcel+'</div><h3>'+esc(X.abroadT(X.cn[state.country]))+'</h3><p>'+esc(X.abroad)+'</p>'+
+  ext.innerHTML='<div class="okpn-abroad"><h3>'+esc(X.abroadT(X.cn[state.country]))+'</h3><p>'+esc(X.abroad)+'</p>'+
    '<a class="okpn-btn" href="'+PACKETA[state.country]+'" target="_blank" rel="noopener">'+esc(X.open)+IC.ext+'</a></div>';
  }
 
@@ -378,11 +374,9 @@
   if(!pts.length){ul.innerHTML='<li class="okpn-msg">'+esc(X.none)+'</li>';return}
   ul.innerHTML=pts.map(function(p){
    return '<li><button type="button" class="okpn-item'+(p.id===selId?' is-sel':'')+(p.off?' is-off':'')+'" data-id="'+esc(p.id)+'" data-lng="'+p.lng+'" data-lat="'+p.lat+'">'+
-    '<span class="okpn-item__ic okpn-item__ic--'+(p.box?'box':'point')+'">'+(p.box?IC.box:IC.pin)+'</span>'+
-    '<span class="okpn-item__tx"><span class="okpn-item__row"><span class="okpn-item__badge">'+esc(p.badge)+'</span>'+
-    (p.price?'<span class="okpn-item__pr">'+esc(p.price)+'</span>':'')+'</span>'+
     '<strong>'+esc(p.name)+'</strong><span class="okpn-item__ad">'+esc(p.ad)+'</span>'+
-    (p.off?'<span class="okpn-item__off">'+esc(X.off)+'</span>':'')+'</span>'+
+    '<span class="okpn-item__meta">'+esc([p.badge,p.hours].filter(Boolean).join(' · '))+'</span>'+
+    (p.off?'<span class="okpn-item__off">'+esc(X.off)+'</span>':'')+
    '</button></li>';
   }).join('');
   ul.querySelectorAll('.okpn-item').forEach(function(b){b.addEventListener('click',function(){
@@ -394,8 +388,8 @@
   if(!p)return;
   if(popup)popup.remove();
   popup=new maplibregl.Popup({offset:14,closeButton:true,maxWidth:'280px',className:'okpn-pop'}).setLngLat([p.lng,p.lat]).setHTML(
-   '<span class="okpn-item__badge">'+esc(p.badge)+'</span><strong>'+esc(p.name)+'</strong><span>'+esc(p.ad)+'</span>'+
-   (p.hours?'<span>'+esc(p.hours)+'</span>':'')+
+   '<strong>'+esc(p.name)+'</strong><span>'+esc(p.ad)+'</span>'+
+   '<span class="okpn-pop__meta">'+esc([p.badge,p.hours].filter(Boolean).join(' · '))+'</span>'+
    (p.off?'<span class="okpn-item__off">'+esc(X.off)+'</span>':'')+
    (p.price?'<em>'+esc(p.price)+'</em>':'')).addTo(map);
  }
@@ -435,8 +429,8 @@
   }
   function show(L,P,pk){
    items=[];var h='';
-   if(L.length){h+='<p class="okpn-sugg__h">'+esc(X.towns)+'</p>';L.forEach(function(l){items.push({k:'l',v:l});h+='<button type="button" role="option" data-i="'+(items.length-1)+'">'+IC.search+'<span><b>'+esc(l.name)+'</b><small>'+esc(l.subname||'')+'</small></span></button>'})}
-   if(P.length){h+='<p class="okpn-sugg__h">'+esc(X.places)+'</p>';P.forEach(function(pt){items.push({k:pk,v:pt});var bx=pk==='d'?pt.box:pt.type==='box';h+='<button type="button" role="option" data-i="'+(items.length-1)+'">'+(bx?IC.box:IC.pin)+'<span><b>'+esc(pt.name)+'</b><small>'+esc(addr(pt))+'</small></span></button>'})}
+   if(L.length){h+='<p class="okpn-sugg__h">'+esc(X.towns)+'</p>';L.forEach(function(l){items.push({k:'l',v:l});h+='<button type="button" role="option" data-i="'+(items.length-1)+'"><span><b>'+esc(l.name)+'</b><small>'+esc(l.subname||'')+'</small></span></button>'})}
+   if(P.length){h+='<p class="okpn-sugg__h">'+esc(X.places)+'</p>';P.forEach(function(pt){items.push({k:pk,v:pt});h+='<button type="button" role="option" data-i="'+(items.length-1)+'"><span><b>'+esc(pt.name)+'</b><small>'+esc(addr(pt))+'</small></span></button>'})}
    if(!h){h='<p class="okpn-sugg__none">'+esc(X.none)+'</p>'}
    sug.innerHTML=h;sug.hidden=false;
    sug.querySelectorAll('button').forEach(function(b){b.addEventListener('mousedown',function(e){e.preventDefault();pick(+b.getAttribute('data-i'))})});
