@@ -29,7 +29,7 @@
  /* official logos: Zásilkovna press kit, dpd.com, onedelivery.cz (Allegro) */
  var LOGO={zas:['logo-zasilkovna.svg',2734,625],dpd:['logo-dpd.svg',449,206],one:['logo-one.svg',84,40]};
  /* map colours per carrier (Zásilkovna's is replaced by the colour from the shop's carrier data when it arrives) */
- var BRAND={zas:'#BA1B02',dpd:'#DC0032',one:'#0859d8'},DARK={zas:'#7d1201',dpd:'#9e0024',one:'#0b2540'};
+ var BRAND={zas:'#BA1B02',dpd:'#DC0032',one:'#006D57'},DARK={zas:'#7d1201',dpd:'#9e0024',one:'#006D57'};
  var VIEW={cz:{center:[15.47,49.82],zoom:6.2},sk:{center:[19.6,48.7],zoom:6.4},hu:{center:[19.4,47.15],zoom:6.2},pl:{center:[19.3,52.05],zoom:5.4}};
 
  var T={
