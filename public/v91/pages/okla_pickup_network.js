@@ -24,6 +24,8 @@
  var PACKETA={cz:'https://www.zasilkovna.cz/pobocky',sk:'https://www.packeta.sk/pobocky',hu:'https://www.packeta.hu/atvevohelyek',pl:'https://www.packeta.pl/oddzialy'};
  /* delivery price shown on the cards for the carriers the checkout does not offer yet (null = "připravujeme") */
  var PRICE={one:null,dpd:null};
+ /* official logos: Zásilkovna press kit, dpd.com, onedelivery.cz (Allegro) */
+ var LOGO={zas:['logo-zasilkovna.svg',2734,625],dpd:['logo-dpd.svg',449,206],one:['logo-one.svg',84,40]};
  /* map colours per carrier (Zásilkovna's is replaced by the colour from the shop's carrier data when it arrives) */
  var BRAND={zas:'#BA1B02',dpd:'#DC0032',one:'#0859d8'},DARK={zas:'#7d1201',dpd:'#9e0024',one:'#0b2540'};
  var VIEW={cz:{center:[15.47,49.82],zoom:6.2},sk:{center:[19.6,48.7],zoom:6.4},hu:{center:[19.4,47.15],zoom:6.2},pl:{center:[19.3,52.05],zoom:5.4}};
@@ -137,8 +139,6 @@
    card('zas','Zásilkovna','zasilkovna.webp',X.zas)+card('dpd','DPD Pickup','dpd-pickup.webp',X.dpd)+card('one','One by Allegro','one-box.webp',X.one)+
   '</div></div>';
 
- /* official logos: Zásilkovna press kit, dpd.com, onedelivery.cz (Allegro) */
- var LOGO={zas:['logo-zasilkovna.svg',2734,625],dpd:['logo-dpd.svg',449,206],one:['logo-one.svg',84,40]};
  function logo(k,name,cls){var l=LOGO[k];return '<img class="'+cls+'" src="'+(window.__oklaAssetBase||'')+'v91/img/pickup/'+l[0]+'" alt="'+esc(name)+'" width="'+l[1]+'" height="'+l[2]+'" decoding="async">'}
  function radio(k,name,on){return '<label class="okpn-radio okpn-radio--'+k+'"><input type="radio" name="okpn-carrier" value="'+k+'"'+(on?' checked':'')+'><span class="okpn-radio__dot"></span>'+logo(k,name,'okpn-radio__logo')+'</label>'}
  /* photos: official ones from zasilkovna.cz, dpd.com and Allegro's press kit */
