@@ -26,14 +26,14 @@
   }).catch(function(){return []});
  };
 
- /* PC: a photo on the band's left (cut from our own photos, a soft dark veil at its top under the band's name); the
-    band itself is the photo's right edge drawn on to the right - its colours top to bottom, sampled from the photo's
-    last pixels - so photo and band are one surface, and the photo melts into it. The cards stand on it. */
+ /* PC: as on the big shops' bands - the band one plain colour all round, picked from the photo, and the photo a tile
+    on its left as tall as the cards, the band's name over its top; on the first slide the tile slides away and the
+    products take its place (the cards keep their width, more of them come into view) */
  var PROMO={
-  measure:{img:'measure.webp',bg:'linear-gradient(180deg,#0b0a08 0%,#161816 25%,#1f2524 50%,#72463b 75%,#695541 100%)'},
-  multi:{img:'multi.webp',bg:'linear-gradient(180deg,#68554e 0%,#7f6458 25%,#af9994 50%,#877870 75%,#898c89 100%)'},
-  pris:{img:'pris.webp',bg:'linear-gradient(180deg,#2b2b2b 0%,#252525 25%,#282828 50%,#1f1f1f 75%,#242424 100%)'},
-  vych:{img:'vych.webp',bg:'linear-gradient(180deg,#31271f 0%,#443b27 25%,#544a42 50%,#413d39 75%,#d2ad8b 100%)'}
+  measure:{img:'measure.webp',bg:'#252019'},
+  multi:{img:'multi.webp',bg:'#624e48'},
+  pris:{img:'pris.webp',bg:'#222222'},
+  vych:{img:'vych.webp',bg:'#856a56'}
  };
  var KIND={
   'merici-technika-a-naradi':'measure','elektricka-mereni':'measure','vzdalenost--svetlo-a-zvuk':'measure','teplota-a-termokamery':'measure',
@@ -51,7 +51,7 @@
   sec.classList.add('has-promo');
   sec.style.setProperty('--ocf-bg',p.bg);
   var box=el('div','okla-catfeat__promo');box.setAttribute('aria-hidden','true');
-  var im=el('img','okla-catfeat__img');im.src=(window.__oklaAssetBase||'')+'v91/img/catfeat/'+p.img;im.alt='';im.width=600;im.height=1000;im.decoding='async';
+  var im=el('img','okla-catfeat__img');im.src=(window.__oklaAssetBase||'')+'v91/img/catfeat/'+p.img;im.alt='';im.width=760;im.height=840;im.decoding='async';
   var tx=el('div','okla-catfeat__tx');
   tx.appendChild(el('p','okla-catfeat__t',w[0]));
   tx.appendChild(el('p','okla-catfeat__s',w[1]));
@@ -90,6 +90,7 @@
    var viewport=sec.querySelector('.okla-slider-viewport');
    /* no automatic moving here (as on the big shops' bands): the slider's own pause (pointer over the row) is
       switched on and kept on */
+   sec.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.okla-slider-next,.okla-slider-prev'))sec.classList.add('is-slid')},true);
    if(viewport){
     viewport.dispatchEvent(new Event('mouseenter'));
     ['mouseleave','focusout'].forEach(function(t){window.addEventListener(t,function(e){if(e.target===viewport)e.stopPropagation()},true)});
