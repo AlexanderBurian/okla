@@ -124,7 +124,7 @@
       radio('zas','Zásilkovna',true)+radio('one','One by Allegro',false)+radio('dpd','DPD Pickup',false)+
      '</fieldset>'+
      '<fieldset class="okpn-countries"><legend>'+esc(X.country)+'</legend><div class="okpn-chips">'+
-      ['cz','sk','hu','pl'].map(function(c){return '<button type="button" class="okpn-chip'+(c==='cz'?' is-on':'')+'" data-c="'+c+'" aria-pressed="'+(c==='cz')+'" aria-label="'+esc(X.cn[c])+'" title="'+esc(X.cn[c])+'">'+flagImg(c)+'</button>'}).join('')+
+      ['cz','sk','hu','pl'].map(function(c){return '<button type="button" class="okpn-chip'+(c==='cz'?' is-on':'')+'" data-c="'+c+'" aria-pressed="'+(c==='cz')+'" aria-label="'+esc(X.cn[c])+'" title="'+esc(X.cn[c])+'"><span class="okpn-radio__dot"></span>'+flagImg(c)+'</button>'}).join('')+
      '</div></fieldset>'+
      '<p class="okpn-note" hidden></p>'+
     '</aside>'+
