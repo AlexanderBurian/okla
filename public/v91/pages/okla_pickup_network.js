@@ -24,14 +24,8 @@
  var PACKETA={cz:'https://www.zasilkovna.cz/pobocky',sk:'https://www.packeta.sk/pobocky',hu:'https://www.packeta.hu/atvevohelyek',pl:'https://www.packeta.pl/oddzialy'};
  /* delivery price shown on the cards for the carriers the checkout does not offer yet (null = "připravujeme") */
  var PRICE={one:null,dpd:null};
- /* round flags for the country choice: the same drawings as the shop's language switch (okla_i18n.js), plus Poland */
- var FLAG={
-  cz:'<rect width="32" height="32" fill="#fff"/><rect y="16" width="32" height="16" fill="#e0112b"/><path d="M0 0 17 16 0 32Z" fill="#0b2540"/>',
-  sk:'<rect width="32" height="11" fill="#fff"/><rect y="10.6" width="32" height="10.8" fill="#0646ab"/><rect y="21.3" width="32" height="10.7" fill="#ee1c25"/><path d="M6.5 8.5h11v9.2c0 4-3 6.3-5.5 7.3-2.5-1-5.5-3.3-5.5-7.3Z" fill="#ee1c25" stroke="#fff" stroke-width="1"/><path d="M11.3 10.6h1.4v2.4h2.4v1.3h-2.4v1.4h3.1v1.3h-3.1v2.6h-1.4V17H8.2v-1.3h3.1v-1.4H8.9V13h2.4Z" fill="#fff"/><path d="M7.6 21.2c1-1.6 2.5-1.7 3.2-.6.7-1.3 1.7-1.3 2.4 0 .7-1.1 2.2-1 3.2.6-1.4 1.5-3 2.6-4.4 3.2-1.4-.6-3-1.7-4.4-3.2Z" fill="#0646ab"/>',
-  hu:'<rect width="32" height="11" fill="#ce2939"/><rect y="10.6" width="32" height="10.8" fill="#fff"/><rect y="21.3" width="32" height="10.7" fill="#477050"/>',
-  pl:'<rect width="32" height="16" fill="#fff"/><rect y="16" width="32" height="16" fill="#dc143c"/>'
- };
- function flagSvg(c){return '<svg class="okpn-flag__svg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><clipPath id="okpn-fl-'+c+'"><circle cx="16" cy="16" r="16"/></clipPath><g clip-path="url(#okpn-fl-'+c+')">'+FLAG[c]+'</g><circle cx="16" cy="16" r="15.5" fill="none" stroke="rgba(0,0,0,.18)"/></svg>'}
+ /* real national flags (flag-icons, MIT, from jsDelivr like the shop's fonts) */
+ function flagImg(c){return '<img class="okpn-flag" src="https://cdn.jsdelivr.net/npm/flag-icons@7.6.0/flags/4x3/'+c+'.svg" alt="" width="32" height="24" decoding="async">'}
  /* official logos: Zásilkovna press kit, dpd.com, onedelivery.cz (Allegro) */
  var LOGO={zas:['logo-zasilkovna.svg',2734,625],dpd:['logo-dpd.svg',449,206],one:['logo-one.svg',84,40]};
  /* map colours per carrier (Zásilkovna's is replaced by the colour from the shop's carrier data when it arrives) */
@@ -130,7 +124,7 @@
       radio('zas','Zásilkovna',true)+radio('one','One by Allegro',false)+radio('dpd','DPD Pickup',false)+
      '</fieldset>'+
      '<fieldset class="okpn-countries"><legend>'+esc(X.country)+'</legend><div class="okpn-chips">'+
-      ['cz','sk','hu','pl'].map(function(c){return '<button type="button" class="okpn-chip'+(c==='cz'?' is-on':'')+'" data-c="'+c+'" aria-pressed="'+(c==='cz')+'" aria-label="'+esc(X.cn[c])+'" title="'+esc(X.cn[c])+'">'+flagSvg(c)+'</button>'}).join('')+
+      ['cz','sk','hu','pl'].map(function(c){return '<button type="button" class="okpn-chip'+(c==='cz'?' is-on':'')+'" data-c="'+c+'" aria-pressed="'+(c==='cz')+'" aria-label="'+esc(X.cn[c])+'" title="'+esc(X.cn[c])+'">'+flagImg(c)+'</button>'}).join('')+
      '</div></fieldset>'+
      '<p class="okpn-note" hidden></p>'+
     '</aside>'+
