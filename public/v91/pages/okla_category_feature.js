@@ -26,18 +26,6 @@
   }).catch(function(){return []});
  };
 
- /* PC: the band black, its name inside it (the category's name beside it), and the cards a chart - each with its
-    place among the category's best sellers (1 to 10) in its corner */
- var WORDS={cs:'Nejprodávanější',sk:'Najpredávanejšie',en:'Best sellers',hu:'Legkelendőbb'};
- function head(sec,title){
-  var lg=(document.documentElement.getAttribute('lang')||'cs').toLowerCase();try{var o=localStorage.getItem('okla-lang');if(o)lg=o}catch(e){}
-  sec.classList.add('is-chart');
-  var h=el('div','okla-catfeat__head');h.setAttribute('aria-hidden','true');
-  h.appendChild(el('span','okla-catfeat__t',WORDS[lg.slice(0,2)]||WORDS.cs));
-  if(title)h.appendChild(el('span','okla-catfeat__s',title));
-  sec.appendChild(h);
- }
-
  function run(){
   var top=document.querySelector('#content .category-top'),wrap=document.querySelector('#content .category-content-wrapper');
   if(!top||!wrap||typeof window.__oklaSliderFor!=='function')return false;
@@ -46,10 +34,9 @@
   if(total()<MIN)return true;
   var title=((top.querySelector('.category-title')||{}).textContent||'').replace(/\s+/g,' ').trim();
   /* the band holds its place while the cards load (the listing under it does not jump) */
-  var sec=el('section','okla-catfeat is-loading');sec.id='okla-cat-feature';sec.setAttribute('aria-label','Nejprodávanější: '+title);
+  var sec=el('section','okla-catfeat is-narrow is-loading');sec.id='okla-cat-feature';sec.setAttribute('aria-label','Nejprodávanější: '+title);
   var heading=el('div','homepage-group-title h4 okla-catfeat__heading','Nejprodávanější');
   sec.appendChild(heading);
-  head(sec,title);
   top.parentNode.insertBefore(sec,top.nextSibling);
   /* the shop now and then writes the whole content anew (jQuery .html() on #content): the band then goes back under
      the new category head - the same band, its slider already built */
@@ -63,7 +50,7 @@
    cards=cards.slice(0,COUNT);
    if(cards.length<4){mo.disconnect();sec.remove();return}
    var group=el('div','products products-block');
-   cards.forEach(function(c,i){c.setAttribute('data-ocf-rank',i+1);group.appendChild(c)});
+   cards.forEach(function(c){group.appendChild(c)});
    sec.appendChild(group);
    window.__oklaSliderFor(group,heading);
    sec.classList.remove('is-loading');
