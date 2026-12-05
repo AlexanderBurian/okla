@@ -132,3 +132,9 @@ html body.type-category #content #products.products-page>.product:nth-child(n+5)
 @media(min-width:992px){
   html body.type-category #content-wrapper .content-wrapper-in:not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x){box-shadow:0 3px 8px rgba(16,24,40,.08)!important}
 }
+/* under the last row of products ("Nahoru", the paging): the big shops' shade under the line, right where the
+   products end (the gap above the paging moved inside, so nothing shifts) */
+html body.type-category #content .category-content-wrapper>.listingControls:not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x){margin-top:0!important;padding-top:44px!important;background:linear-gradient(180deg,#f2f3f5 0,#fff 28px)!important}
+@media(max-width:767px){
+  html body.type-category #content .category-content-wrapper>.listingControls:not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x){padding-top:28px!important}
+}
