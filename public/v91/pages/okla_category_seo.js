@@ -350,8 +350,9 @@
  /* All the banner's products come out about as big as each other (the photos leave the product a different share of the
     picture: a coil of cable fills it, a small camera sits in a lot of white): each photo's product is measured (where it
     is not white), and every product is drawn so that its larger side is the same size - as large as the banner allows.
-    None of them ever reaches out of the banner or near its edges (EDGE px stay free), nor into its neighbour. */
- var EDGE=28,NEAR=10,ro=null;
+    None of them ever reaches out of the banner or near its edges (EDGE px stay free), nor into its neighbour (they are
+    laid out in a row by their measured edges, not by their pictures' boxes). */
+ var EDGE=28,ro=null;
  function measure(a){
   if(a.__box!==undefined)return;
   a.__box=null;
@@ -375,28 +376,31 @@
  function fit(){
   if(!banner||!banner.isConnected)return;
   edge();
-  var br=banner.getBoundingClientRect();if(!br.height)return;
+  var br=banner.getBoundingClientRect(),box=banner.querySelector('.okla-catban__pics');if(!br.height||!box)return;
   var pics=[].slice.call(banner.querySelectorAll('.okla-catban__pic')),rows=[];
-  pics.forEach(function(a,n){
+  pics.forEach(function(a){
    measure(a);
    var im=a.querySelector('img'),r=a.getBoundingClientRect();if(!im||!r.height||!r.width)return;
-   var b=a.__box||[0,0,1,1],cx=r.left+r.width/2,cy=r.top+r.height/2;
-   /* the largest scale this product can take: its measured height within the banner's height less EDGE px above and
-      under it (it is moved to the banner's middle line), its sides EDGE px inside the banner and NEAR px off the
-      middle of the gap to each neighbour */
-   var prev=pics[n-1]&&pics[n-1].getBoundingClientRect(),next=pics[n+1]&&pics[n+1].getBoundingClientRect();
-   var L=prev?(prev.right+r.left)/2+NEAR:br.left+EDGE,R=next?(r.right+next.left)/2-NEAR:br.right-EDGE;
-   var lim=[(br.height-2*EDGE)/((b[3]-b[1])*r.height),(cx-L)/((0.5-b[0])*r.width),(R-cx)/((b[2]-0.5)*r.width)];
-   var kmax=Infinity;lim.forEach(function(v){if(v>0&&v<kmax)kmax=v});
-   rows.push({im:im,b:b,r:r,cy:cy,size:Math.max((b[2]-b[0])*r.width,(b[3]-b[1])*r.height),kmax:kmax});
+   var b=a.__box||[0,0,1,1];
+   rows.push({im:im,b:b,r:r,w:(b[2]-b[0])*r.width,h:(b[3]-b[1])*r.height});
   });
   if(!rows.length)return;
-  /* one size for all: the product's larger side, as big as the most constrained one allows; each stands on the banner's
-     middle line */
-  var S=Infinity,mid=br.top+br.height/2;rows.forEach(function(o){S=Math.min(S,o.size*o.kmax)});
+  /* one size for all (each product's larger side), as large as the banner allows: the products stand in a row across
+     the pictures' area (from its left edge to EDGE px off the banner's right edge), GAP px apart, on the banner's middle
+     line, EDGE px free above and under them */
+  var pb=box.getBoundingClientRect(),left=pb.left,right=br.right-EDGE,span=right-left,GAP=Math.max(18,span*0.05);
+  var tw=0,th=0;rows.forEach(function(o){var u=1/Math.max(o.w,o.h);tw+=o.w*u;th=Math.max(th,o.h*u)});
+  var S=Math.min((span-GAP*(rows.length-1))/tw,(br.height-2*EDGE)/th);
+  var x=left+(span-(tw*S+GAP*(rows.length-1)))/2,mid=br.top+br.height/2;
   rows.forEach(function(o){
-   var k=Math.max(0.4,S/o.size),pcy=o.r.top+o.r.height*(o.b[1]+o.b[3])/2,dy=mid-o.cy-(pcy-o.cy)*k;
-   o.im.style.setProperty('transform','translateY('+dy.toFixed(1)+'px) scale('+k.toFixed(3)+')','important');
+   var k=Math.max(0.4,S/Math.max(o.w,o.h)),cx=o.r.left+o.r.width/2,cy=o.r.top+o.r.height/2;
+   var pcx=o.r.left+o.r.width*(o.b[0]+o.b[2])/2,pcy=o.r.top+o.r.height*(o.b[1]+o.b[3])/2,w=o.w*k;
+   var dx=(x+w/2)-cx-(pcx-cx)*k,dy=mid-cy-(pcy-cy)*k;x+=w+GAP;
+   o.im.style.setProperty('transform','translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+k.toFixed(3)+')','important');
+   /* the picture's white beyond the product is cut away, so the enlarged picture never covers the text or "Kup teď"
+      (nor takes their clicks) */
+   var P=1.5,c=o.b.map(function(v){return Math.max(0,Math.min(100,v*100))});
+   o.im.style.setProperty('clip-path','inset('+Math.max(0,c[1]-P).toFixed(1)+'% '+Math.max(0,100-c[2]-P).toFixed(1)+'% '+Math.max(0,100-c[3]-P).toFixed(1)+'% '+Math.max(0,c[0]-P).toFixed(1)+'%)','important');
   });
  }
  /* the banner reaches the content's right edge over its border, its top right corner rounded with the content's own
