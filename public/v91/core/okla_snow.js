@@ -3,8 +3,8 @@
    dots, four-pointed stars), barely there, a detail only. Homepage, categories and product pages; never in the cart
    and checkout, on phones, or for visitors who ask the system for less motion. Late November to February
    (#okla-snow shows it at any time).
-   On the homepage, whose margins are white, the pictograms are a soft icy blue (white would not show there) and fainter,
-   and they fall behind the products on its side stages, never in front of them.
+   On the homepage, whose margins are white, the pictograms are icy blue (white would not show there), a little more of
+   them and more of them crystals, and they fall behind the products on its side stages, never in front of them.
    The motion is that of real snow: each flake has its depth (0 far .. 1 near); the nearer it is, the larger, brighter
    and faster it falls (a constant terminal speed - snow does not accelerate), it sways a little as it flutters down,
    each on its own rhythm, and all of them drift together in a slow wind that changes direction now and then; the
@@ -19,7 +19,7 @@
  var m=new Date().getMonth(),day=new Date().getDate();
  if(!forced&&!(m===11||m===0||m===1||(m===10&&day>=20)))return;
  if(!/(^|\s)type-(index|category|detail)(\s|$)/.test(b.className)||/(^|\s)ordering-process(\s|$)/.test(b.className))return;
- var HOME=/(^|\s)type-index(\s|$)/.test(b.className),INK=HOME?'#8fb1e3':'#fff',DIM=HOME?.6:1;
+ var HOME=/(^|\s)type-index(\s|$)/.test(b.className),INK=HOME?'#6f9be0':'#fff',DIM=1;
  var mqPc=window.matchMedia('(min-width:992px)'),mqCalm=window.matchMedia('(prefers-reduced-motion: reduce)');
 
  var cv=null,g=null,dpr=1,W=0,H=0,flakes=[],stars=[],sprites=null,raf=0,last=0,t=0,nextStar=0,on=false;
@@ -28,7 +28,7 @@
 
  /* the pictograms, drawn once into small canvases and then only placed: white with a faint icy-blue rim, so they show on
     the blue stages and, barely, on the white page too */
- function sprite(size,draw){var c=d.createElement('canvas'),s=Math.ceil(size*dpr);c.width=c.height=s;var x=c.getContext('2d');x.scale(dpr,dpr);x.shadowColor=HOME?'rgba(40,85,170,.25)':'rgba(40,85,170,.62)';x.shadowBlur=HOME?1:2;draw(x,size);return c}
+ function sprite(size,draw){var c=d.createElement('canvas'),s=Math.ceil(size*dpr);c.width=c.height=s;var x=c.getContext('2d');x.scale(dpr,dpr);x.shadowColor=HOME?'rgba(30,70,150,.35)':'rgba(40,85,170,.62)';x.shadowBlur=HOME?1.5:2;draw(x,size);return c}
  function crystal(x,s){
   var r=s/2-2.5;x.translate(s/2,s/2);x.strokeStyle=INK;x.lineCap='round';x.lineWidth=Math.max(1,s/13);
   for(var i=0;i<6;i++){
@@ -38,7 +38,7 @@
    x.stroke();x.restore();
   }
  }
- function rgba(a){return HOME?'rgba(143,177,227,'+a+')':'rgba(255,255,255,'+a+')'}
+ function rgba(a){return HOME?'rgba(111,155,224,'+a+')':'rgba(255,255,255,'+a+')'}
  function dot(x,s){var gr=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);gr.addColorStop(0,rgba(1));gr.addColorStop(.45,rgba(.85));gr.addColorStop(1,rgba(0));x.fillStyle=gr;x.fillRect(0,0,s,s)}
  function star(x,s){
   var c=s/2,r=s/2,w=s*.07;
@@ -67,14 +67,14 @@
 
  /* a flake: depth z; a crystal for some of the nearer ones, a soft dot otherwise */
  function flake(top){
-  var z=Math.pow(R(),1.6),cr=z>.35&&R()<.32;
+  var z=Math.pow(R(),1.6),cr=HOME?z>.2&&R()<.55:z>.35&&R()<.32;
   return {x:marginX(10),y:top?rnd(-40,H):rnd(-60,-10),z:z,cr:cr,
-   s:cr?rnd(8,13)*(.7+z*.5):rnd(2.6,5.2)*(.6+z*.7),
+   s:cr?rnd(8,13)*(.7+z*.5)*(HOME?1.2:1):rnd(2.6,5.2)*(.6+z*.7),
    v:(cr?16:14)+z*30+rnd(-3,3),           /* px/s, constant (terminal speed) */
    a:rnd(4,14)*(.5+z),f:rnd(.18,.45),p:R()*6.283,   /* the sway: amplitude, rhythm, phase */
    o:(cr?.5:.45)+z*.4,rot:R()*6.283,vr:rnd(-.35,.35)};
  }
- function count(){var area=(box.l+(W-box.r))*Math.max(0,box.bot-box.top);return Math.max(8,Math.min(90,Math.round(area/11000)))}
+ function count(){var area=(box.l+(W-box.r))*Math.max(0,box.bot-box.top);return Math.max(8,Math.min(HOME?140:90,Math.round(area/(HOME?6500:11000))))}
  /* the wind: a few slow waves of their own lengths, so it never repeats - now a breath to the left, now to the right */
  function wind(t){return 6*Math.sin(t*.07+1.3)+4*Math.sin(t*.161+.4)+2.5*Math.sin(t*.37)}
 
@@ -102,7 +102,7 @@
    else g.drawImage(img,x-f.s/2,f.y-f.s/2,f.s,f.s);
   }
   /* the stars: one lights up somewhere every second or two, swells and fades within two to four seconds */
-  if(t>=nextStar){if(stars.length<5)stars.push({x:marginX(30),y:rnd(box.top+20,Math.max(box.top+40,box.bot-20)),s:rnd(9,17),life:rnd(2.2,3.8),age:0,o:rnd(.55,.9)});nextStar=t+rnd(.7,1.9)}
+  if(t>=nextStar){if(stars.length<(HOME?8:5))stars.push({x:marginX(30),y:rnd(box.top+20,Math.max(box.top+40,box.bot-20)),s:HOME?rnd(11,20):rnd(9,17),life:rnd(2.2,3.8),age:0,o:rnd(.55,.9)});nextStar=t+(HOME?rnd(.4,1.1):rnd(.7,1.9))}
   for(var j=stars.length-1;j>=0;j--){
    var st=stars[j];st.age+=dt;var k=st.age/st.life;if(k>=1){stars.splice(j,1);continue}
    var e=Math.sin(Math.PI*k),sz=st.s*(.6+.4*e);g.globalAlpha=st.o*e*e*DIM;
