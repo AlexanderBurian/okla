@@ -36,6 +36,12 @@ html body #okla-cat-band a.okla-catband__btn:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#
 html body #okla-cat-band a.okla-catband__btn:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j):focus{background:#fff!important;color:#0a3d9c!important;text-decoration:none!important}
 html body #okla-cat-band a.okla-catband__btn:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j):focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
 
+/* PC: the island's outline is an overlay over the whole content (okla_islands.css, .content-wrapper-in::after, z-index 6):
+   its right line ran down through the band's right end, a light 1 px line before the stage. The band is lifted over it,
+   so it runs whole into the stage beside the content */
+@media(min-width:768px){
+  #okla-cat-band:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){position:relative;z-index:7}
+}
 /* tablets: the points under the text, the button beside them */
 @media(min-width:768px) and (max-width:1199px){
   #okla-cat-band:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){grid-template-columns:minmax(0,1fr) auto;row-gap:20px}

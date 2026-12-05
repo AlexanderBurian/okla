@@ -436,13 +436,15 @@
    if(STAGE.xmas)big=Math.max(1,Math.min(2.2,(space+UNDER-4)/(0.6*pw)));
    else{
     /* the category stages larger, growing away from the content (the inner edge stays where it is): on a PC into the
-       empty margin outside the picture, up to 1.45x, as far as its outermost product (the hot areas) stays 24 px inside
-       the window; on a laptop, where the picture already reaches the window's edge, a little (1.15x). The pictures are
-       1024 px wide, drawn at most about 450 px, so they stay sharp. */
-    var out=0;
+       empty margin outside the picture, up to 1.45x; on a laptop up to 1.15x more - but never so far that the outermost
+       product (the hot areas) comes closer than 32 px to the window's edge (on a narrow laptop margin the picture is drawn
+       smaller instead, so no product is ever cut). The pictures are 1024 px wide, drawn at most about 450 px, so they
+       stay sharp. */
+    var out=0,EDGE=32;
     ((STAGE.hot||[])[0]||[]).forEach(function(h){out=Math.max(out,1-h[0]/100)});
     ((STAGE.hot||[])[1]||[]).forEach(function(h){out=Math.max(out,(h[0]+h[2])/100)});
-    big=z<0.95?big*1.15:Math.max(1,Math.min(1.45,(space+UNDER-24)/((out||0.8)*pw)));
+    var fit=(space+UNDER-EDGE)/((out||0.8)*pw);
+    big=Math.max(0.8,Math.min(z<0.95?big*1.15:1.45,fit));
    }
    left.style.setProperty('--okla-pod-k',big.toFixed(3));right.style.setProperty('--okla-pod-k',big.toFixed(3));
    left.style.width=pw+'px';right.style.width=pw+'px';

@@ -1,12 +1,12 @@
-/* OKLA – the two cards at the end of a category's listing (okla_cat_duo.js): a white band across the content (to its
-   edges, --okla-bleed-l / --okla-bleed-r from okla_cat_band.js) under a line and the big shops' grey shade, on it a
+/* OKLA – the two cards at the end of a category's listing (okla_cat_duo.js): white, right under the paging (the shade
+   from the last row of products above flows down into it uncut), across the content (--okla-bleed-l / -r), on it a
    white card with the products and a photo card, rounded, with a soft shadow. On the white card the marked words on our yellow; on the photo the marked
    words in our yellow. The product photos' white melts into the card (multiply). PC: side by side; tablets and
    phones: one under the other. No hover effects. */
 #okla-cat-duo:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){
   display:grid;grid-template-columns:minmax(0,1fr);gap:18px;box-sizing:border-box;
   margin:0 calc(-1 * var(--okla-bleed-r,21px)) 0 calc(-1 * var(--okla-bleed-l,20px));
-  padding:30px var(--okla-bleed-r,21px) 30px var(--okla-bleed-l,20px);border-top:1px solid #e6e8eb;background:linear-gradient(180deg,#f2f3f5 0,#fff 28px);
+  padding:22px var(--okla-bleed-r,21px) 30px var(--okla-bleed-l,20px);background:none;
 }
 @media(min-width:992px){#okla-cat-duo:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}}
 #okla-cat-duo .okla-duo__card:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){
@@ -50,7 +50,7 @@ html body #okla-cat-duo a:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#o
 
 /* phones */
 @media(max-width:767px){
-  #okla-cat-duo:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){gap:14px;margin:0 -10px;padding:22px 10px 22px}
+  #okla-cat-duo:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){gap:14px;margin:0 -10px;padding:16px 10px 22px}
   #okla-cat-duo .okla-duo__card:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){min-height:0;border-radius:14px}
   #okla-cat-duo .okla-duo__card--white:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){grid-template-columns:minmax(0,1fr) minmax(0,36%);column-gap:6px;padding:22px 12px 20px 18px}
   #okla-cat-duo :is(.okla-duo__q,.okla-duo__a,.okla-duo__can,.okla-duo__h):not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){font-size:18px!important}

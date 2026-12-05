@@ -197,9 +197,10 @@ html.okla-spot-page body:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f),html.okla-spo
    faded or cut; the text above it sits higher than that */
 html body .okla-side-art--pod.okla-side-art--pod-xmas.okla-side-art--left .okla-side-pod__img:not(#osx-a#osx-b#osx-c){-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 12%,#000 16.5%,#000 95%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(180deg,transparent 0,transparent 12%,#000 16.5%,#000 95%,transparent 100%),linear-gradient(90deg,transparent 0,#000 14%)!important;mask-composite:intersect!important}
 html body .okla-side-art--pod.okla-side-art--pod-xmas.okla-side-art--right .okla-side-pod__img:not(#osx-a#osx-b#osx-c){-webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 12%,#000 16.5%,#000 95%,transparent 100%),linear-gradient(270deg,transparent 0,#000 14%)!important;-webkit-mask-composite:source-in!important;mask-image:linear-gradient(180deg,transparent 0,transparent 12%,#000 16.5%,#000 95%,transparent 100%),linear-gradient(270deg,transparent 0,#000 14%)!important;mask-composite:intersect!important}
-/* the Christmas stages: the picture reaches past the block on the window's side - the islands' "hand ends at the content's
-   edge" (okla_islands.css, overflow:hidden on the left art) must not cut it there (it made a hard vertical edge through the arch) */
-html body .okla-side-art.okla-side-art--pod.okla-side-art--pod-xmas:not(#osx-a#osx-b#osx-c){overflow:visible!important}
+/* every stage: the picture reaches past the block on the window's side - the islands' "hand ends at the content's
+   edge" (okla_islands.css, overflow:hidden on the left art) must not cut it there (it made a hard vertical edge through the
+   arch, and cut the outer products off the category stages) */
+html body .okla-side-art.okla-side-art--pod:not(#osx-a#osx-b#osx-c){overflow:visible!important}
 /* the Christmas stages: a larger headline, line and "Kup teď" */
 .okla-side-art--pod.okla-side-art--pod-xmas .okla-side-pod__text{max-width:min(86%,420px);gap:min(3cqw,12px)}
 .okla-side-art--pod.okla-side-art--pod-xmas .okla-side-pod__title{font-size:min(11cqw,42px);line-height:1.12}
