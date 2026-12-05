@@ -77,15 +77,25 @@
   sec.append(text,list,btn);
   return sec;
  }
+ /* PC: the band reaches the content's right edge over its border, as the category banner above it does (the border's
+    width changes with the page's zoom, so it is read, not written in the CSS) */
+ function edge(sec){
+  var c=document.getElementById('content');
+  if(!c||!window.matchMedia('(min-width:768px)').matches||sec.parentNode!==c){sec.style.removeProperty('margin-right');return}
+  var cs=getComputedStyle(c);
+  sec.style.setProperty('margin-right',(-(parseFloat(cs.paddingRight)||0)-(parseFloat(cs.borderRightWidth)||0))+'px','important');
+ }
  function place(sec){
   var top=document.querySelector('#content .category-top');if(!top)return false;
   if(top.nextSibling!==sec)top.parentNode.insertBefore(sec,top.nextSibling);
+  edge(sec);
   return true;
  }
  function run(){
   if(document.getElementById('okla-cat-band'))return true;
   if(!document.querySelector('#content .category-top'))return false;
   var sec=make();place(sec);
+  window.addEventListener('resize',function(){edge(sec)});
   /* the shop now and then writes the whole content anew (jQuery .html() on #content): the band goes back under the
      new category head */
   var content=document.getElementById('content');
