@@ -113,3 +113,21 @@ html body.type-category #content #products.products-page>.product>.p .p-code:not
 }
 /* the price sits on the same middle line as "Do košíku" beside it (its box is as tall as the button; the number was at its top) */
 html body.type-category #content #products.products-page>.product>.p .prices .price-final:not(#ocx-0#ocx-1#ocx-2#ocx-3#ocx-4#ocx-5#ocx-6#ocx-7#ocx-8#ocx-9#ocx-10#ocx-11#ocx-12#ocx-13#ocx-14#ocx-15#ocx-16#ocx-17#ocx-18#ocx-19#ocx-20#ocx-21){display:flex!important;align-items:center!important;align-self:center!important;height:auto!important;position:relative!important;top:2px!important}
+
+/* --- the page's layers as the big shops have them (measured on their category pages): the section with the title,
+   text and subcategory tiles starts in a light grey right under the banner and turns into white; every row of
+   products after the first starts with a 20 px grey shade under the line above it (#f5f5f5 into white); the white
+   island of the content lifts off the grey page with a soft shadow. The grey reaches the content's edges (the widths
+   are read by okla_cat_band.js: --okla-bleed-l / --okla-bleed-r). --- */
+html body.type-category #content .category-top:not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x){position:relative!important;isolation:isolate!important}
+html body.type-category #content .category-top:not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x)::before{content:""!important;position:absolute!important;z-index:-1!important;top:-8px!important;bottom:0!important;left:calc(-1 * var(--okla-bleed-l,20px))!important;right:calc(-1 * var(--okla-bleed-r,21px))!important;display:block!important;background:linear-gradient(180deg,#f4f5f7 0,#fff 170px)!important;pointer-events:none!important}
+html body.type-category #content #products.products-page>.product:nth-child(n+5):not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x){background:linear-gradient(180deg,#f5f5f5 0,#fff 20px)!important}
+@media(min-width:768px) and (max-width:991px){
+  html body.type-category #content #products.products-page>.product:nth-child(n+4):not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x){background:linear-gradient(180deg,#f5f5f5 0,#fff 20px)!important}
+}
+@media(max-width:767px){
+  html body.type-category #content #products.products-page>.product:nth-child(n+3):not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x){background:linear-gradient(180deg,#f5f5f5 0,#fff 20px)!important}
+}
+@media(min-width:992px){
+  html body.type-category #content-wrapper .content-wrapper-in:not(#ocl-a#ocl-b#ocl-c#ocl-d#ocl-e#ocl-f#ocl-g#ocl-h#ocl-i#ocl-j#ocl-k#ocl-l#ocl-m#ocl-n#ocl-o#ocl-p#ocl-q#ocl-r#ocl-s#ocl-t#ocl-u#ocl-v#ocl-w#ocl-x){box-shadow:0 3px 8px rgba(16,24,40,.08)!important}
+}

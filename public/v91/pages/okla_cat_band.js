@@ -85,17 +85,24 @@
   var cs=getComputedStyle(c);
   sec.style.setProperty('margin-right',(-(parseFloat(cs.paddingRight)||0)-(parseFloat(cs.borderRightWidth)||0))+'px','important');
  }
+ /* the content's inner edges for the page's layers (okla_category.css: the grey under the category's head reaches them) */
+ function bleed(){
+  var c=document.getElementById('content');if(!c)return;
+  var cs=getComputedStyle(c),pc=window.matchMedia('(min-width:768px)').matches;
+  c.style.setProperty('--okla-bleed-l',(parseFloat(cs.paddingLeft)||0)+'px');
+  c.style.setProperty('--okla-bleed-r',((parseFloat(cs.paddingRight)||0)+(pc?(parseFloat(cs.borderRightWidth)||0):0))+'px');
+ }
  function place(sec){
   var top=document.querySelector('#content .category-top');if(!top)return false;
   if(top.nextSibling!==sec)top.parentNode.insertBefore(sec,top.nextSibling);
-  edge(sec);
+  edge(sec);bleed();
   return true;
  }
  function run(){
   if(document.getElementById('okla-cat-band'))return true;
   if(!document.querySelector('#content .category-top'))return false;
   var sec=make();place(sec);
-  window.addEventListener('resize',function(){edge(sec)});
+  window.addEventListener('resize',function(){edge(sec);bleed()});
   /* the shop now and then writes the whole content anew (jQuery .html() on #content): the band goes back under the
      new category head */
   var content=document.getElementById('content');
