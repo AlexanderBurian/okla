@@ -82,3 +82,17 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   html body #okla-facets button:is(.okla-fac__head,.okla-fac__more):not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n):is(:hover,:active){background:none!important;filter:none!important}
   html body #okla-facets button.okla-fac-price__go:not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n):is(:hover,:active){background:#0094e7!important;filter:none!important}
 }
+/* the price slider: a grey track, the chosen range in blue, two dark navy handles (the big shops' colours); no hover */
+@media(min-width:992px){
+  #okla-facets .okla-fac-range{position:relative;height:18px;margin:2px 9px 16px}
+  #okla-facets .okla-fac-range__track,#okla-facets .okla-fac-range__fill{position:absolute;top:7px;height:4px;border-radius:2px}
+  #okla-facets .okla-fac-range__track{left:0;right:0;background:#e0e0e0}
+  #okla-facets .okla-fac-range__fill{background:#2f8dcd}
+  html body #okla-facets input.okla-fac-range__in:not(#ofr-a#ofr-b#ofr-c#ofr-d#ofr-e#ofr-f#ofr-g#ofr-h#ofr-i#ofr-j#ofr-k#ofr-l#ofr-m#ofr-n){position:absolute!important;top:0!important;left:-9px!important;width:calc(100% + 18px)!important;height:18px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;-webkit-appearance:none!important;appearance:none!important;pointer-events:none!important}
+  #okla-facets input.okla-fac-range__in::-webkit-slider-runnable-track{height:18px;background:none;border:0}
+  #okla-facets input.okla-fac-range__in::-moz-range-track{height:18px;background:none;border:0}
+  #okla-facets input.okla-fac-range__in::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border:0;border-radius:50%;background:#00275a;box-shadow:none;cursor:pointer;pointer-events:auto}
+  #okla-facets input.okla-fac-range__in::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#00275a;box-shadow:none;cursor:pointer;pointer-events:auto}
+  #okla-facets input.okla-fac-range__in:focus-visible::-webkit-slider-thumb{outline:2px solid #0094e7;outline-offset:2px}
+  #okla-facets input.okla-fac-range__in:focus-visible::-moz-range-thumb{outline:2px solid #0094e7;outline-offset:2px}
+}

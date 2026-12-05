@@ -434,6 +434,16 @@
    /* the Christmas stages much larger: the arch and its products fill the margin by the content (they take the
       picture's inner 57 %, kept inside the window), the rest of the picture runs out past the window's edge */
    if(STAGE.xmas)big=Math.max(1,Math.min(2.2,(space+UNDER-4)/(0.6*pw)));
+   else{
+    /* the category stages larger, growing away from the content (the inner edge stays where it is): on a PC into the
+       empty margin outside the picture, up to 1.45x, as far as its outermost product (the hot areas) stays 24 px inside
+       the window; on a laptop, where the picture already reaches the window's edge, a little (1.15x). The pictures are
+       1024 px wide, drawn at most about 450 px, so they stay sharp. */
+    var out=0;
+    ((STAGE.hot||[])[0]||[]).forEach(function(h){out=Math.max(out,1-h[0]/100)});
+    ((STAGE.hot||[])[1]||[]).forEach(function(h){out=Math.max(out,(h[0]+h[2])/100)});
+    big=z<0.95?big*1.15:Math.max(1,Math.min(1.45,(space+UNDER-24)/((out||0.8)*pw)));
+   }
    left.style.setProperty('--okla-pod-k',big.toFixed(3));right.style.setProperty('--okla-pod-k',big.toFixed(3));
    left.style.width=pw+'px';right.style.width=pw+'px';
    left.style.top=right.style.top=(c.top+sy+DROP)+'px';
