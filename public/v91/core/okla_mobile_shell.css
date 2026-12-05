@@ -263,3 +263,7 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
   html body #header #okla-v61-header .okla-m-sbar:not(#okmh-a#okmh-b#okmh-c#okmh-d#okmh-e#okmh-f#okmh-g#okmh-h#okmh-i#okmh-j#okmh-k#okmh-l#okmh-m#okmh-n#okmh-o){height:46px!important;min-height:46px!important}
   html body #header #okla-v61-header .okla-m-sbar .okla-m-sbar__input:not(#okmh-a#okmh-b#okmh-c#okmh-d#okmh-e#okmh-f#okmh-g#okmh-h#okmh-i#okmh-j#okmh-k#okmh-l#okmh-m#okmh-n#okmh-o){height:44px!important}
 }
+/* phones: while a panel is over the page (Katalog, Menu, cart, AI chat) the pop-up search bar never shows (okla_mobile_shell.js) */
+@media (max-width:767px){
+  html.okla-m-popup body #header #okla-v61-header .okla-m-sbar-wrap:not(#okmp-a#okmp-b#okmp-c#okmp-d#okmp-e#okmp-f#okmp-g#okmp-h#okmp-i#okmp-j#okmp-k#okmp-l#okmp-m#okmp-n#okmp-o#okmp-p){display:none!important}
+}

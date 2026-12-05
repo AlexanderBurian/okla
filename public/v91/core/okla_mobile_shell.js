@@ -382,6 +382,26 @@
   if (yes && !document.documentElement.classList.contains('okla-m-detail-no-sticky')) document.documentElement.classList.add('okla-m-detail-no-sticky');
   return yes;
  }
+ /* a panel over the page: Katalog / Menu (body.okla-v61-locked), the cart or a header panel (okla-cpn-lock), the AI chat
+    full-screen (okla-ai-open) */
+ var popupHold = 0, popupWas = false;
+ function popupOpen() {
+  var r = document.documentElement, b = document.body;
+  return !!((b && b.classList.contains('okla-v61-locked')) || r.classList.contains('okla-cpn-lock') || r.classList.contains('okla-ai-open'));
+ }
+ function popupWatch() {
+  var on = popupOpen();
+  if (on === popupWas) return;
+  popupWas = on;
+  document.documentElement.classList.toggle('okla-m-popup', on);
+  if (on) searchBar(false);
+  popupHold = Date.now() + 700;
+ }
+ if (window.MutationObserver) {
+  new MutationObserver(popupWatch).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  var popupBody = function () { if (document.body) new MutationObserver(popupWatch).observe(document.body, { attributes: true, attributeFilter: ['class'] }); };
+  if (document.body) popupBody(); else document.addEventListener('DOMContentLoaded', popupBody, { once: true });
+ }
  function onScroll() {
   if (!measured) measureStickyAfter();
   ticking = false;
@@ -393,6 +413,19 @@
   if (anchorJump && Math.abs(dy - anchorJump) <= 6) { anchorJump = 0; return; }
   anchorJump = 0;
   if (!narrow.matches || document.documentElement.classList.contains('okla-m-lock') || document.documentElement.classList.contains('okla-m-sdrop-on')) return;
+  /* while the Katalog / Menu panel, the cart panel or the AI chat is open, and a moment after it closes, the pop-up
+     search bar stays away: the page is pinned and put back then (its scroll position jumps), which is not the visitor
+     scrolling - it made the bar slide in over / under the panel */
+  if (popupOpen() || Date.now() < popupHold) {
+   searchBar(false);
+   dir = 0; upAcc = downAcc = 0; upSince = 0; upSwipes = 0;
+   if (!popupOpen() && !inCheckout() && !onProduct()) {
+    document.documentElement.classList.toggle('okla-m-attop', y <= 2);
+    if (!stuck && y > 0) setSticky(true, false);
+    else if (stuck && y <= 0) setSticky(false, false);
+   }
+   return;
+  }
   /* the cart / checkout steps and product pages never get the floating header */
   if (inCheckout() || onProduct()) {
    if (stuck) setSticky(false, false);
