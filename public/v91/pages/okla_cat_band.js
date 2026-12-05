@@ -66,7 +66,12 @@
    li.append(ic,el('span','okla-catband__label',t));list.appendChild(li);
   });
   var btn=el('a','okla-catband__btn',w.btn);btn.href='/kontakt/';
-  btn.addEventListener('click',function(e){if(openChat())e.preventDefault()});
+  /* the assistant loads a moment after the page: a click before that waits for it (up to 4 s), then the contact page */
+  btn.addEventListener('click',function(e){
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+   e.preventDefault();if(openChat())return;
+   var t0=Date.now();(function wait(){if(openChat())return;if(Date.now()-t0<4000)setTimeout(wait,150);else location.href=btn.href})();
+  });
   sec.append(text,list,btn);
   return sec;
  }
