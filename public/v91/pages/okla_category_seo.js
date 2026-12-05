@@ -329,6 +329,7 @@
       product ends (the share of the picture's height, measured on the photos) */
    var cut=null;FLOOR.forEach(function(f){if(f[0].test(p.src))cut=f[1]});
    if(cut){var g='linear-gradient(180deg,#000 0,#000 '+cut+'%,transparent '+(cut+0.8)+'%)';im.style.setProperty('-webkit-mask-image',g,'important');im.style.setProperty('mask-image',g,'important')}
+   im.addEventListener('load',fit);
    a.appendChild(im);pics.appendChild(a);
   });
   sec.appendChild(pics);
@@ -343,7 +344,24 @@
   if(banner&&banner.isConnected&&banner.nextElementSibling===top)return;
   if(!banner)banner=build();
   top.parentNode.insertBefore(banner,top);
+  if(!ro&&window.ResizeObserver){ro=new ResizeObserver(function(){fit()});ro.observe(banner)}
+  fit();
  }
+ /* the products are shown larger than their box (up to 1.5x), but never so large that they reach out of the banner or
+    near its edges: at least EDGE px of the banner stays free above, under and beside each picture */
+ var EDGE=28,ro=null;
+ function fit(){
+  if(!banner||!banner.isConnected)return;
+  var br=banner.getBoundingClientRect();if(!br.height)return;
+  banner.querySelectorAll('.okla-catban__pic').forEach(function(a){
+   var im=a.querySelector('img'),r=a.getBoundingClientRect();if(!im||!r.height||!r.width)return;
+   var cy=r.top+r.height/2,cx=r.left+r.width/2;
+   var sv=2*Math.min(cy-br.top-EDGE,br.bottom-EDGE-cy)/r.height,sh=2*Math.min(cx-br.left-EDGE,br.right-EDGE-cx)/r.width;
+   var k=Math.max(0.5,Math.min(1.5,sv,sh));
+   im.style.setProperty('transform','scale('+k.toFixed(3)+')','important');
+  });
+ }
+ window.addEventListener('resize',function(){fit()});
  load().then(function(d){
   if(!d||!d.picks.length)return;
   data=d;place();
