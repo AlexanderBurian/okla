@@ -35,6 +35,12 @@
   return null;
  }
  function measurePage(){STAGE=stageFor();return !!STAGE}
+ function onProduct(){var b=document.body;return !!b&&(/(^|\s)type-(product|detail)(\s|$)/.test(b.className)||!!document.querySelector('#content .p-detail'))}
+ function xmasFor(){
+  var xs=STAGES.filter(function(s){return s.xmas});if(!xs.length)return null;
+  for(var i=0;i<xs.length;i++){var p=xs[i].path;if(location.pathname.indexOf(p)===0||document.querySelector('.breadcrumbs a[href*="'+p+'"],#navigation-breadcrumbs a[href*="'+p+'"]'))return xs[i]}
+  return xs[Math.floor(Math.random()*xs.length)];
+ }
  function podBlock(id,side,img,kicker,title,sub){
   var base=window.__oklaAssetBase||'',href=STAGE.path+'?order=bestseller';
   var d=block(id,side,
@@ -164,6 +170,9 @@
  function build(){
   if(document.getElementById('okla-side-left'))return;
   if(measurePage()){buildPod();return}
+  /* the Christmas stages come in the rotation too: on a product page (the stage of the product's own category when it has
+     one, otherwise one of them) 60 % of the time, on the other pages (not the homepage) 40 % */
+  if(!isHome()&&(location.hash==='#okla-xmas'||Math.random()<(onProduct()?0.6:0.4))){STAGE=xmasFor();if(STAGE){buildPod();return}}
   /* Every page without its own category stage rotates the remaining side-art treatments. */
   var pick=shuffled(RIGHT.slice());
   var r=Math.random();
