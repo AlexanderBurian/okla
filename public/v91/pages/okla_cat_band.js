@@ -78,12 +78,13 @@
   return sec;
  }
  /* PC: the band reaches the content's right edge over its border, as the category banner above it does (the border's
-    width changes with the page's zoom, so it is read, not written in the CSS) */
+    width changes with the page's zoom, so it is read, not written in the CSS); 2 px further, over the stage beside
+    the content - its edge falls between pixels, and right on the island's edge the island's white showed through it */
  function edge(sec){
   var c=document.getElementById('content');
   if(!c||!window.matchMedia('(min-width:768px)').matches||sec.parentNode!==c){sec.style.removeProperty('margin-right');return}
   var cs=getComputedStyle(c);
-  sec.style.setProperty('margin-right',(-(parseFloat(cs.paddingRight)||0)-(parseFloat(cs.borderRightWidth)||0))+'px','important');
+  sec.style.setProperty('margin-right',(-(parseFloat(cs.paddingRight)||0)-(parseFloat(cs.borderRightWidth)||0)-2)+'px','important');
  }
  /* the content's inner edges for the page's layers (okla_category.css: the grey under the category's head reaches them) */
  function bleed(){
