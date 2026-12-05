@@ -280,7 +280,7 @@
    if(!cards.length)return null;
    var seen={},picks=[];
    cards.forEach(function(c){
-    if(picks.length>=3)return;
+    if(picks.length>=6)return;
     var a=c.querySelector('a.image'),im=a&&a.querySelector('img'),nm=c.querySelector('a.name');
     if(!a||!im)return;
     var src=im.getAttribute('data-src')||im.getAttribute('data-lazy-src')||im.getAttribute('src')||'';
@@ -292,7 +292,10 @@
    var min=Number(((doc.getElementById('categoryMinValue')||{}).textContent||'').replace(/\D+/g,''));
    if(!min){min=Infinity;cards.forEach(function(c){var v=c.querySelector('[data-micro-price]');var n=v?Math.round(parseFloat(v.getAttribute('data-micro-price'))):0;if(n&&n<min)min=n});if(min===Infinity)min=0}
    var total=Number(((doc.querySelector('#content .listItemsTotal')||{}).textContent||'').replace(/\D+/g,''))||cards.length;
-   return {picks:picks,min:min,cur:cur,total:total};
+   /* the best sellers after the third are kept apart (the banner shows three): the cards at the end of the listing
+      show them (okla_cat_duo.js) */
+   var more=picks.splice(3);
+   return {picks:picks,more:more,min:min,cur:cur,total:total};
   }).catch(function(){return null});
  }
 
@@ -419,6 +422,7 @@
  }
  window.addEventListener('resize',function(){fit()});
  load().then(function(d){
+  if(d){window.__oklaCatData=d;try{document.dispatchEvent(new CustomEvent('okla:catdata'))}catch(e){}}
   if(!d||!d.picks.length)return;
   data=d;place();
   var queued=false;
