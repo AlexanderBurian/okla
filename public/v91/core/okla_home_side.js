@@ -43,6 +43,8 @@
  }
  function podBlock(id,side,img,kicker,title,sub){
   var base=window.__oklaAssetBase||'',href=STAGE.path+'?order=bestseller';
+  /* a Christmas side with one product: its button goes straight to that product (it may come from another category) */
+  var one=STAGE.xmas&&(STAGE.hot||[])[side==='left'?0:1];if(one&&one.length===1)href=one[0][4];
   var d=block(id,side,
    '<div class="okla-side-pod">'+
    '<div class="okla-side-pod__text"><strong class="okla-side-pod__title">'+title+'</strong>'+
@@ -81,12 +83,12 @@
   {path:'/endoskopy-a-inspekcni-kamery/',xmas:true,hot:[[[49.9,36.98,47.56,46.55,"/p80-prumyslovy-endoskop-4-3-5-m/"]],[[15.72,51.56,33.3,30.47,"/f220-wi-fi-endoskop-5-5-mm-5-m/"],[2.44,63.15,29.79,21.16,"/b313-inspekcni-kamera-se-dvema-objektivy-5-m/"]]],img:['okla-xmas-endo-left.webp','okla-xmas-endo-right.webp'],w:1024,h:1536,from:184,page:'#cfd3fb',
    bg:[[0,"#3243c4"],[64,"#3244c5"],[128,"#3345c6"],[192,"#3547c8"],[256,"#3649cb"],[320,"#384ccd"],[384,"#394ed0"],[448,"#3b4fd1"],[512,"#3b50d2"],[576,"#3b51d2"],[640,"#3d53d4"],[704,"#3f56d6"],[768,"#425ad8"],[832,"#445ddb"],[896,"#4660dd"],[960,"#4862de"],[1024,"#4862de"],[1088,"#4a64df"],[1152,"#4d67e0"],[1216,"#506ae2"],[1280,"#556ee3"],[1344,"#5972e5"],[1408,"#5c76e7"],[1472,"#5f78e8"],[1535,"#6079e8"]],
    text:[['Endoskop pod stromeček','Průmyslový endoskop P80'],['Podívejte se, kam nevidíte','Wi-Fi endoskop F220 a kamera B313']]},
-  {path:'/designove-gadgety/',xmas:true,hot:[[[46.0,50.0,51.46,33.53,"/id32-pixelovy-displej-a-stolni-budik/"]],[[2.54,50.0,51.46,33.53,"/id32-pixelovy-displej-a-stolni-budik/"]]],img:['okla-xmas-gadget-left.webp','okla-xmas-gadget-right.webp'],w:1024,h:1536,from:184,page:'#cfd3fb',
+  {path:'/designove-gadgety/',xmas:true,hot:[[[46.0,50.0,51.46,33.53,"/id32-pixelovy-displej-a-stolni-budik/"]],[[7.52,71.03,40.72,11.2,"/flipper-one-otevreny-linuxovy-sitovy-multitool/"]]],img:['okla-xmas-gadget-left.webp','okla-xmas-gadget-right.webp'],w:1024,h:1536,from:184,page:'#cfd3fb',
    bg:[[0,"#3243c4"],[64,"#3244c5"],[128,"#3345c6"],[192,"#3547c8"],[256,"#3649cb"],[320,"#384ccd"],[384,"#394ed0"],[448,"#3b4fd1"],[512,"#3b50d2"],[576,"#3b51d2"],[640,"#3d53d4"],[704,"#3f56d6"],[768,"#425ad8"],[832,"#445ddb"],[896,"#4660dd"],[960,"#4862de"],[1024,"#4862de"],[1088,"#4a64df"],[1152,"#4d67e0"],[1216,"#506ae2"],[1280,"#556ee3"],[1344,"#5972e5"],[1408,"#5c76e7"],[1472,"#5f78e8"],[1535,"#6079e8"]],
-   text:[['Pixelový dárek na stůl','Displej a budík ID32'],['Retro, které baví','Čas, animace i vlastní pixel art']]},
-  {path:'/projektory-a-obraz/',xmas:true,hot:[[[52.54,52.08,44.92,31.64,"/yesido-tv15-bezdratovy-hdmi-adapter/"]],[[2.54,52.08,44.92,31.64,"/yesido-tv15-bezdratovy-hdmi-adapter/"]]],img:['okla-xmas-proj-left.webp','okla-xmas-proj-right.webp'],w:1024,h:1536,from:184,page:'#cfd3fb',
+   text:[['Pixelový dárek na stůl','Displej a budík ID32'],['Dárek pro kutily','Flipper ONE, otevřený linuxový multitool']]},
+  {path:'/projektory-a-obraz/',xmas:true,hot:[[[52.54,52.08,44.92,31.64,"/yesido-tv15-bezdratovy-hdmi-adapter/"]],[[2.54,50.0,51.46,33.53,"/id32-pixelovy-displej-a-stolni-budik/"]]],img:['okla-xmas-proj-left.webp','okla-xmas-proj-right.webp'],w:1024,h:1536,from:184,page:'#cfd3fb',
    bg:[[0,"#3243c4"],[64,"#3244c5"],[128,"#3345c6"],[192,"#3547c8"],[256,"#3649cb"],[320,"#384ccd"],[384,"#394ed0"],[448,"#3b4fd1"],[512,"#3b50d2"],[576,"#3b51d2"],[640,"#3d53d4"],[704,"#3f56d6"],[768,"#425ad8"],[832,"#445ddb"],[896,"#4660dd"],[960,"#4862de"],[1024,"#4862de"],[1088,"#4a64df"],[1152,"#4d67e0"],[1216,"#506ae2"],[1280,"#556ee3"],[1344,"#5972e5"],[1408,"#5c76e7"],[1472,"#5f78e8"],[1535,"#6079e8"]],
-   text:[['Z telefonu na televizi','Bezdrátový HDMI adaptér YESIDO TV15'],['Vánoční fotky na velké obrazovce','Stačí zapojit do HDMI']]},
+   text:[['Z telefonu na televizi','Bezdrátový HDMI adaptér YESIDO TV15'],['Obraz i na stole','Pixelový displej a budík ID32']]},
   {path:'/prislusenstvi/',xmas:true,hot:[[[54.2,67.38,38.28,15.04,"/flipper-zero-wi-fi-devboard/"]],[[7.52,71.03,40.72,11.2,"/flipper-one-otevreny-linuxovy-sitovy-multitool/"]]],img:['okla-xmas-prisl-left.webp','okla-xmas-prisl-right.webp'],w:1024,h:1536,from:184,page:'#cfd3fb',
    bg:[[0,"#3243c4"],[64,"#3244c5"],[128,"#3345c6"],[192,"#3547c8"],[256,"#3649cb"],[320,"#384ccd"],[384,"#394ed0"],[448,"#3b4fd1"],[512,"#3b50d2"],[576,"#3b51d2"],[640,"#3d53d4"],[704,"#3f56d6"],[768,"#425ad8"],[832,"#445ddb"],[896,"#4660dd"],[960,"#4862de"],[1024,"#4862de"],[1088,"#4a64df"],[1152,"#4d67e0"],[1216,"#506ae2"],[1280,"#556ee3"],[1344,"#5972e5"],[1408,"#5c76e7"],[1472,"#5f78e8"],[1535,"#6079e8"]],
    text:[['Wi-Fi pro Flipper Zero','Wi-Fi devboard pro vývoj a ladění'],['Flipper ONE pod stromeček','Otevřený linuxový multitool']]}
