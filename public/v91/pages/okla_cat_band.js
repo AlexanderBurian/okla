@@ -30,13 +30,15 @@
   ['/projektory-a-obraz/','Bude to fungovat s vaší televizí?'],
   ['/prislusenstvi/','Hodí se to k vašemu zařízení?']
  ];
+ /* line pictograms on a 48 grid, white with a light fill; the badges are filled with the band's middle colour, so the
+    lines under them do not show through */
  var ICON=[
-  /* a speech bubble with a clock */
-  '<path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/><circle cx="12" cy="11.5" r="3.6"/><path d="M12 9.6v2l1.3.9"/>',
-  /* a spec sheet */
-  '<rect x="4.5" y="2.5" width="15" height="19" rx="2"/><path d="M8 7.5h8M8 11.5h8M8 15.5h5"/>',
-  /* two things weighed against each other */
-  '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6.5a3.2 3.2 0 0 0 6 0z"/><path d="M19 7l-3 6.5a3.2 3.2 0 0 0 6 0z"/>'
+  /* a speech bubble (answers at once) with a clock badge (evenings, weekends) */
+  "<path d='M9 9h23a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H20l-7.5 6.2V30H9a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z' fill='currentColor' fill-opacity='.13'/><circle cx='13.5' cy='19.5' r='1.7' fill='currentColor' stroke='none'/><circle cx='20.5' cy='19.5' r='1.7' fill='currentColor' stroke='none'/><circle cx='27.5' cy='19.5' r='1.7' fill='currentColor' stroke='none'/><circle cx='36' cy='34' r='8.2' fill='#3a2f8e' /><circle cx='36' cy='34' r='8.2' fill='currentColor' fill-opacity='.16'/><path d='M36 29.6V34l3 2'/>",
+  /* a tester with its screen and readings, a magnifier (specifications) */
+  "<rect x='9' y='4.5' width='21' height='34' rx='3.5' fill='currentColor' fill-opacity='.13'/><rect x='12.5' y='8.5' width='14' height='10' rx='1.5'/><path d='M15 15.5l2.5-3 2.5 2 3-3.5'/><path d='M13 23.5h13M13 27.5h9M13 31.5h11'/><circle cx='34' cy='32' r='6.8' fill='#3a2f8e'/><circle cx='34' cy='32' r='6.8' fill='currentColor' fill-opacity='.16'/><path d='M39 37l4.5 4.5'/>",
+  /* two devices of different size, arrows between them and a tick (comparison) */
+  "<rect x='4.5' y='15' width='15' height='24' rx='3' fill='currentColor' fill-opacity='.13'/><rect x='7.5' y='18.5' width='9' height='6.5' rx='1'/><path d='M8 29.5h8M8 33h5.5'/><rect x='28.5' y='9' width='15' height='30' rx='3' fill='currentColor' fill-opacity='.13'/><rect x='31.5' y='12.5' width='9' height='8' rx='1'/><path d='M32 25h8M32 28.5h5.5'/><path d='M21.5 21h5M24.5 18.5l2.5 2.5-2.5 2.5M26.5 30h-5M23.5 27.5L21 30l2.5 2.5'/><circle cx='40.5' cy='8.5' r='6' fill='#3a2f8e'/><circle cx='40.5' cy='8.5' r='6' fill='currentColor' fill-opacity='.18'/><path d='M37.8 8.6l1.9 1.9 3.6-3.7'/>"
  ];
  function lang(){var l=(window.oklaLang&&window.oklaLang.current)||window.OKLA_LANG||document.documentElement.getAttribute('data-okla-lang')||'cs';return TEXT[l]?l:'cs'}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -62,7 +64,7 @@
   w.p.forEach(function(t,i){
    var li=el('li','okla-catband__point');
    var ic=el('span','okla-catband__icon');ic.setAttribute('aria-hidden','true');
-   ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ICON[i]+'</svg>';
+   ic.innerHTML='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+ICON[i]+'</svg>';
    li.append(ic,el('span','okla-catband__label',t));list.appendChild(li);
   });
   var btn=el('a','okla-catband__btn',w.btn);btn.href='/kontakt/';
