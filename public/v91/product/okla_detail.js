@@ -98,10 +98,10 @@
  /* Right column under the buy row: four short facts (all linked pages exist on the shop) in two columns, each with a
     solid pictogram in our blue - the look of the big shops' benefit lists (okla_detail_alza.css). */
  var SOLID={
-  shield:'<path d="M12 1.8 3.8 4.9v6.4c0 5.3 3.5 9.6 8.2 10.9 4.7-1.3 8.2-5.6 8.2-10.9V4.9z" fill="currentColor"/><path d="m8.4 12 2.5 2.5 4.8-4.9" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
-  truck:'<path d="M1.5 5.5A1.5 1.5 0 0 1 3 4h10.5A1.5 1.5 0 0 1 15 5.5V8h3.3a1.5 1.5 0 0 1 1.2.6l2.7 3.6c.2.3.3.6.3.9v3.4a1.5 1.5 0 0 1-1.5 1.5H3a1.5 1.5 0 0 1-1.5-1.5z" fill="currentColor"/><path d="M15.6 9.6h2.6l2.1 2.9h-4.7z" fill="#fff"/><circle cx="6.5" cy="18" r="2.7" fill="currentColor" stroke="#fff" stroke-width="1.6"/><circle cx="17.5" cy="18" r="2.7" fill="currentColor" stroke="#fff" stroke-width="1.6"/>',
-  back:'<path d="M19.6 9.8A8 8 0 0 0 5.6 7.2M4.4 14.2a8 8 0 0 0 14 2.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M3.4 3.6v5.8h5.8z M20.6 20.4v-5.8h-5.8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
-  mail:'<rect x="2" y="4.5" width="20" height="15" rx="2.2" fill="currentColor"/><path d="m4 7 8 6.2L20 7" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+  shield:'<path d="M12 1.2c.3 0 .6.1.9.2l7.6 3.1c.9.4 1.5 1.2 1.5 2.2 0 7.3-3.7 13.2-9.1 15.9-.6.3-1.2.3-1.8 0C5.7 19.9 2 14 2 6.7c0-1 .6-1.8 1.5-2.2l7.6-3.1c.3-.1.6-.2.9-.2z" fill="currentColor"/>',
+  truck:'<path d="M2.6 4h10.8c.9 0 1.6.7 1.6 1.6V7.5h3.2c.6 0 1.1.3 1.4.7l2.6 3.5c.2.3.3.7.3 1v3.7c0 .9-.7 1.6-1.6 1.6H2.6c-.9 0-1.6-.7-1.6-1.6V5.6C1 4.7 1.7 4 2.6 4z" fill="currentColor"/><path d="M16.4 9.4h1.9l2 2.8h-3.9z" fill="#fff"/><circle cx="6.2" cy="18.2" r="3.4" fill="currentColor" stroke="#fff" stroke-width="1.8"/><circle cx="17.6" cy="18.2" r="3.4" fill="currentColor" stroke="#fff" stroke-width="1.8"/>',
+  back:'<path d="M19.4 9.4A7.9 7.9 0 0 0 6.1 6.6M4.6 14.6a7.9 7.9 0 0 0 13.3 2.8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M2.6 2.9c0-.7.8-1 1.3-.5l5.7 5.7c.5.5.2 1.3-.5 1.3H3.4c-.4 0-.8-.4-.8-.8zM21.4 21.1c0 .7-.8 1-1.3.5l-5.7-5.7c-.5-.5-.2-1.3.5-1.3h5.7c.4 0 .8.4.8.8z" fill="currentColor"/>',
+  mail:'<path d="M3.4 4h17.2C21.9 4 23 5.1 23 6.4v.4l-11 6.9L1 6.8v-.4C1 5.1 2.1 4 3.4 4zM1 9.2l10.4 6.5c.4.2.8.2 1.2 0L23 9.2v8.4c0 1.3-1.1 2.4-2.4 2.4H3.4C2.1 20 1 18.9 1 17.6z" fill="currentColor"/>'
  };
  function buyBenefits(buy){if(q('.ok86-benefits',buy))return;
   var list=el('ul','ok86-benefits ok86-benefits--solid');list.setAttribute('aria-label','Informace k nákupu');
