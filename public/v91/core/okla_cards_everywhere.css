@@ -68,8 +68,8 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-f
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .p-in{display:flex!important;flex:1!important;flex-direction:column!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .p-in-in{display:flex!important;flex:1!important;flex-direction:column!important;align-items:center!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .ratings-wrapper.okla-ratings{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;gap:5px!important;flex:none!important;width:100%!important;min-height:24px!important;margin:0 0 10px!important;padding:0!important;line-height:18px!important}
-#content .okla-cards:not(#okla-cards-a#okla-cards-b) .okla-empty-stars{display:inline-flex!important;align-items:center!important;gap:2px!important;color:#ffba00!important;white-space:nowrap!important}
-#content .okla-cards:not(#okla-cards-a#okla-cards-b) .okla-empty-stars svg{display:block;width:17px;height:17px;stroke:#ffba00;fill:#ffba00;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+#content .okla-cards:not(#okla-cards-a#okla-cards-b) .okla-empty-stars{display:inline-flex!important;align-items:center!important;gap:2px!important;color:#ffd538!important;white-space:nowrap!important}
+#content .okla-cards:not(#okla-cards-a#okla-cards-b) .okla-empty-stars svg{display:block;width:17px;height:17px;stroke:#ffd538;fill:#ffd538;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
 
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .okla-ratings .stars-placeholder{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:17px!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .okla-ratings .stars{display:inline-block!important;min-height:16px!important}
@@ -238,7 +238,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-f
   body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-caption{white-space:nowrap!important}
 }
 @media(max-width:767px){
-  body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-stars svg{fill:#f3b91d!important;stroke:#f3b91d!important;stroke-width:1.2!important;width:14px!important;height:14px!important;flex-basis:14px!important}
+  body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-stars svg{fill:#ffd538!important;stroke:#ffd538!important;stroke-width:1.2!important;width:14px!important;height:14px!important;flex-basis:14px!important}
   body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-stars{gap:1px!important}
   body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-placeholder{gap:5px!important}
   body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-caption{color:#7a8696!important;font-size:9px!important}
@@ -250,7 +250,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-f
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p>a.image{position: relative !important;display: flex !important;flex: 0 0 180px !important;align-items: center !important;justify-content: center !important;box-sizing: border-box !important;width: 100% !important;min-width: 0 !important;height: 180px !important;min-height: 180px !important;max-height: 180px !important;margin: 0 0 18px !important;padding: 0 !important;border: 0 !important;border-radius: 0 !important;background: #FFFFFF !important;box-shadow: none !important;overflow: hidden !important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p>a.image img{position: static !important;display: block !important;width: 100% !important;height: 100% !important;max-width: 100% !important;max-height: 100% !important;margin: 0 !important;padding: 0 !important;object-fit: contain !important;object-position: center center !important;border: none !important;background: #FFFFFF !important;box-shadow: none !important;filter: none !important;transform: none !important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper{display: flex !important;flex-direction: row !important;flex: 0 0 22px !important;align-items: center !important;justify-content: center !important;gap: 4px !important;box-sizing: border-box !important;width: 100% !important;min-width: 0 !important;height: 22px !important;min-height: 22px !important;max-height: 22px !important;margin: 0 0 8px !important;padding: 0 !important;text-align: center !important;overflow: hidden !important}
-  html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-stars svg{fill: #F3B91D !important;stroke: #F3B91D !important}
+  html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-stars svg{fill: #ffd538 !important;stroke: #ffd538 !important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .rating-count,
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .votes-wrap,
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv73-rating-caption{color: #888888 !important;font-size: 10px !important;font-weight: 400 !important;line-height: 15px !important;white-space: nowrap !important}
@@ -294,7 +294,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-f
 @media(min-width:992px){
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p>*{position:relative!important;z-index:1!important}
 }
-html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:1px!important;color:#F4B526!important}
+html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:1px!important;color:#ffd538!important}
 html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .ok89-decor-stars svg{display:block!important;width:13px!important;height:13px!important;fill:currentColor!important;stroke:currentColor!important}
 
 @media (min-width:992px){
@@ -320,14 +320,14 @@ html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-card
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product:hover .p::after,
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product:focus-within .p::after{border-color:#E5E5E5!important;box-shadow:0 2px 10px rgba(0,0,0,.10)!important}
 }
-html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ok89-decor-stars svg{fill:#F4B526!important;stroke:#F4B526!important}
+html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ok89-decor-stars svg{fill:#ffd538!important;stroke:#ffd538!important}
 @media(min-width:992px){
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b)+#okla-news-v55{margin-top:0!important}
 }
 html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .stars-wrapper{display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:none!important;flex:0 0 auto!important;height:18px!important;margin:0!important;vertical-align:middle!important}
 html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .stars.star-list{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;width:auto!important;height:14px!important;gap:1px!important}
-html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .star{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#F3B91D!important}
-html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .star::before{display:inline-block!important;width:14px!important;font-size:14px!important;line-height:1!important;color:#F3B91D!important}
+html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .star{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#ffd538!important}
+html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .star::before{display:inline-block!important;width:14px!important;font-size:14px!important;line-height:1!important;color:#ffd538!important}
 html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .stars-wrapper::after{content:attr(data-micro-rating-count) " recenzí";display:inline-block!important;margin-left:4px!important;font:400 10px/1 "Open Sans",Arial,sans-serif!important;color:#888!important}
 html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .stars-wrapper[data-micro-rating-count="1"]::after{content:"1 recenze"!important}
 html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .stars-wrapper[data-micro-rating-count="2"]::after,

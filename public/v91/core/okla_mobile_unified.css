@@ -254,7 +254,7 @@ background:linear-gradient(103deg,rgba(210,234,247,.43) 0%,rgba(231,245,251,.23)
 box-shadow:none!important}
 /* The five stars are decorative placeholders, not product review ratings. */
 body.type-index #content .product .okv73-rating-stars svg{
-fill:#f3b91d!important;stroke:#f3b91d!important;stroke-width:1.2!important;
+fill:#ffd538!important;stroke:#ffd538!important;stroke-width:1.2!important;
 width:14px!important;height:14px!important;flex-basis:14px!important}
 body.type-index #content .product .okv73-rating-stars{gap:1px!important}
 body.type-index #content .product .okv73-rating-placeholder{gap:5px!important}
@@ -405,8 +405,8 @@ html body #okla-v69-floating{background:#fff!important;}
     overflow: hidden !important;
   }
   html body.type-index #content .okla-slider-shell .product .okv73-rating-stars svg {
-    fill: #F3B91D !important;
-    stroke: #F3B91D !important;
+    fill: #ffd538 !important;
+    stroke: #ffd538 !important;
   }
   html body.type-index #content .okla-slider-shell .product .rating-count,
   html body.type-index #content .okla-slider-shell .product .votes-wrap,

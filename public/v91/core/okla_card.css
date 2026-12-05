@@ -16,7 +16,7 @@
   --okc-x:6px;                   /* the texts' inset under the box */
   --okc-gap:12px;--okc-label-size:12px;--okc-label-lh:16px;--okc-old:#6b7280;--okc-old-size:13px;
   --okc-name:#1d252c;--okc-name-size:14px;--okc-name-lh:20px;--okc-name-w:400;
-  --okc-star:#f5a623;--okc-star-off:#d5dbe3;--okc-rate-size:13px;
+  --okc-star:#ffd538;--okc-star-off:#e0e0e0;--okc-rate-size:13px;
   --okc-price:#0b2540;--okc-price-size:22px;--okc-price-lh:28px;--okc-price-w:var(--okla-price-bold);
   /* the sale tag, 1:1 the Alza one: yellow, near black and white only */
   --okc-sale-bg:#212121;--okc-sale-now:#fff;--okc-sale-was:#bcbcbc;--okc-sale-bar:#fee956;--okc-sale-bar-fg:#212121;

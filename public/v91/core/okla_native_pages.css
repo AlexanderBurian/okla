@@ -137,7 +137,7 @@ html body.type-search #products:not(.okla-cards) .product .ratings-wrapper{
   min-height:19px!important;margin:0 0 7px!important;padding:0!important;gap:5px!important;color:#888!important;font-size:12px!important;overflow:hidden!important;
 }
 html body.type-category #products:not(.okla-cards) .product .ok89-decor-stars,
-html body.type-search #products:not(.okla-cards) .product .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:1px!important;color:#F4B526!important}
+html body.type-search #products:not(.okla-cards) .product .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:1px!important;color:#ffd538!important}
 html body.type-category #products:not(.okla-cards) .product .ok89-decor-stars svg,
 html body.type-search #products:not(.okla-cards) .product .ok89-decor-stars svg{width:13px!important;height:13px!important;display:block!important;fill:currentColor!important;stroke:currentColor!important}
 /* On a reviewed product show only the real stars (hide the decorative ones) and
@@ -151,9 +151,9 @@ html body.type-search #products:not(.okla-cards) .product .ratings-wrapper .star
 html body.type-category #products:not(.okla-cards) .product .ratings-wrapper .stars.star-list,
 html body.type-search #products:not(.okla-cards) .product .ratings-wrapper .stars.star-list{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;width:auto!important;height:14px!important;gap:1px!important}
 html body.type-category #products:not(.okla-cards) .product .ratings-wrapper .star,
-html body.type-search #products:not(.okla-cards) .product .ratings-wrapper .star{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#F3B91D!important}
+html body.type-search #products:not(.okla-cards) .product .ratings-wrapper .star{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#ffd538!important}
 html body.type-category #products:not(.okla-cards) .product .ratings-wrapper .star::before,
-html body.type-search #products:not(.okla-cards) .product .ratings-wrapper .star::before{display:inline-block!important;width:14px!important;font-size:14px!important;line-height:1!important;color:#F3B91D!important}
+html body.type-search #products:not(.okla-cards) .product .ratings-wrapper .star::before{display:inline-block!important;width:14px!important;font-size:14px!important;line-height:1!important;color:#ffd538!important}
 html body.type-category #products:not(.okla-cards) .product .ratings-wrapper .availability,
 html body.type-search #products:not(.okla-cards) .product .ratings-wrapper .availability{flex:0 0 100%!important;width:100%!important;text-align:center!important}
 /* name: centred, two-line clamp */

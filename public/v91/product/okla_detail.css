@@ -109,8 +109,8 @@ html body.ok89-detail #content .ok97-review-score>strong{margin:0 0 8px!importan
 html body.ok89-detail #content .ok97-review-score>strong.is-empty{font-size:22px!important;line-height:1.25!important;letter-spacing:0!important}
 html body.ok89-detail #content .ok97-review-score>span{margin-top:10px!important;color:#56657a!important;font:500 14px/1.4 var(--okd-font)!important}
 html body.ok89-detail #content .ok97-review-stars{display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;line-height:1!important}
-html body.ok89-detail #content .ok97-review-stars svg.ok99-star{display:block!important;flex:0 0 27px!important;width:27px!important;height:27px!important;fill:#fff!important;stroke:#F3B91D!important;stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-html body.ok89-detail #content .ok97-review-stars svg.ok99-star.is-filled{fill:#F3B91D!important;stroke:#F3B91D!important}
+html body.ok89-detail #content .ok97-review-stars svg.ok99-star{display:block!important;flex:0 0 27px!important;width:27px!important;height:27px!important;fill:#fff!important;stroke:#ffd538!important;stroke-width:1.65!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body.ok89-detail #content .ok97-review-stars svg.ok99-star.is-filled{fill:#ffd538!important;stroke:#ffd538!important}
 html body.ok89-detail #content .ok97-review-action{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;min-height:190px!important;padding:32px 40px!important;background:#fff!important}
 html body.ok89-detail #content .ok97-review-action>strong{margin:0 0 6px!important;color:#102A54!important;font:700 20px/1.35 var(--okd-font)!important}
 html body.ok89-detail #content .ok97-review-action>span{color:#56657a!important;font:400 15px/1.5 var(--okd-font)!important}
@@ -122,7 +122,7 @@ html body.ok89-detail #content .ok97-native-reviews{margin:28px 0 0!important;pa
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-wrap,.vote-item,.vote){box-sizing:border-box!important;margin:0!important;padding:24px 0!important;border:0!important;border-top:1px solid #e6ebf2!important;background:#fff!important;box-shadow:none!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-header,.vote-summary){color:#102A54!important;font-family:var(--okd-font)!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-content,.vote-text){color:#26384A!important;font:400 15px/1.65 var(--okd-font)!important}
-html body.ok89-detail #content .ok97-native-reviews :is(.star,.star::before){color:#F3B91D!important}
+html body.ok89-detail #content .ok97-native-reviews :is(.star,.star::before){color:#ffd538!important}
 @media(max-width:767px){
  html body.ok89-detail #content .ok97-review-block{padding:4px 16px 28px!important}
  html body.ok89-detail #content .ok97-review-title{font-size:22px!important;margin-bottom:18px!important}
@@ -197,7 +197,7 @@ html body.ok89-detail #content ul.p-detail-tabs>li:not(.active)>a{background:#F5
 html body.ok89-detail #content .ok86-trust{display:none!important}
 /* 8g. Product slider card = homepage card: padding, radius and gold decorative stars. */
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .p{padding:12px 13px 24px!important;border-radius:10px!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:2px!important;color:#F4B526!important}
+html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:2px!important;color:#ffd538!important}
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .ok89-decor-stars svg{display:block!important;width:13px!important;height:13px!important;fill:currentColor!important;stroke:none!important}
 /* 8h. Tabs: the blue bar is an inset shadow, not a border, so its ends are square (no mitred corners); unselected tabs have no top line. */
 html body.ok89-detail #content ul.p-detail-tabs>li.active{border-top:0!important;}

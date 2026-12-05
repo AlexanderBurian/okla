@@ -59,7 +59,7 @@ html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p 
 }
 
 /* Five decorative stars across screen sizes; numeric reviews remain native. */
-html body.type-index #content .okla-slider-shell .product .ratings-wrapper .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:1px!important;color:#F4B526!important}
+html body.type-index #content .okla-slider-shell .product .ratings-wrapper .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:1px!important;color:#ffd538!important}
 html body.type-index #content .okla-slider-shell .product .ratings-wrapper .ok89-decor-stars svg{display:block!important;width:13px!important;height:13px!important;fill:currentColor!important;stroke:currentColor!important}
 
 /* V91 canonical desktop product visuals. Only one active home stylesheet. */
@@ -146,7 +146,7 @@ html body.type-index #content .okla-slider-shell .product .ratings-wrapper .ok89
   html body #okla-m-header{display:none!important}
 }
 /* The default product-row stars are decorative; actual review score is unchanged. */
-html body.type-index #content .okla-slider-shell .product .ok89-decor-stars svg{fill:#F4B526!important;stroke:#F4B526!important}
+html body.type-index #content .okla-slider-shell .product .ok89-decor-stars svg{fill:#ffd538!important;stroke:#ffd538!important}
 /* Homepage sections, desktop: the gap from the last card of one section to the next section title is about 42 px (was about 91 px).
    Card-hover ring keeps its 28 px room below the card. */
 @media(min-width:992px){
@@ -175,8 +175,8 @@ html body.type-index #content #okla-warranty .okla-warranty-button{width:100%!im
    block-level in Shoptet's markup, which stacked the stars vertically and left only the first one visible. */
 html body.type-index #content .okla-slider-shell .product .ratings-wrapper .stars-wrapper{display:inline-flex!important;align-items:center!important;width:max-content!important;max-width:none!important;flex:0 0 auto!important;height:18px!important;margin:0!important;vertical-align:middle!important}
 html body.type-index #content .okla-slider-shell .product .ratings-wrapper .stars.star-list{display:inline-flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;width:auto!important;height:14px!important;gap:1px!important}
-html body.type-index #content .okla-slider-shell .product .ratings-wrapper .star{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#F3B91D!important}
-html body.type-index #content .okla-slider-shell .product .ratings-wrapper .star::before{display:inline-block!important;width:14px!important;font-size:14px!important;line-height:1!important;color:#F3B91D!important}
+html body.type-index #content .okla-slider-shell .product .ratings-wrapper .star{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#ffd538!important}
+html body.type-index #content .okla-slider-shell .product .ratings-wrapper .star::before{display:inline-block!important;width:14px!important;font-size:14px!important;line-height:1!important;color:#ffd538!important}
 /* Caption after the stars, in the same grey and size as the placeholder caption on the other cards. Czech plural by count. */
 html body.type-index #content .okla-slider-shell .product .ratings-wrapper .stars-wrapper::after{content:attr(data-micro-rating-count) " recenzí";display:inline-block!important;margin-left:4px!important;font:400 10px/1 "Open Sans",Arial,sans-serif!important;color:#888!important}
 html body.type-index #content .okla-slider-shell .product .ratings-wrapper .stars-wrapper[data-micro-rating-count="1"]::after{content:"1 recenze"!important}
