@@ -200,8 +200,8 @@ html body .okla-side-art--pod.okla-side-art--pod-xmas.okla-side-art--right .okla
 /* the Christmas stages: the picture reaches past the block on the window's side - the islands' "hand ends at the content's
    edge" (okla_islands.css, overflow:hidden on the left art) must not cut it there (it made a hard vertical edge through the arch) */
 html body .okla-side-art.okla-side-art--pod.okla-side-art--pod-xmas:not(#osx-a#osx-b#osx-c){overflow:visible!important}
-/* the Christmas stages' two small products by the text (above "Kup teď"), on the stage's own blue, no frame, no hover */
-.okla-side-art--pod .okla-side-pod__minis{display:flex;flex:none;gap:min(3cqw,12px);width:calc(90cqw - 16px);margin:min(2.4cqw,10px) 0 min(1.2cqw,4px);pointer-events:auto}
-.okla-side-art--pod.okla-side-art--left .okla-side-pod__minis{justify-content:flex-end}
-.okla-side-art--pod a.okla-side-pod__mini{display:block;flex:none;width:calc(50% - min(1.5cqw,6px));max-width:170px;aspect-ratio:4/3;margin:0;padding:0;border:0;background:none;line-height:0}
-.okla-side-art--pod a.okla-side-pod__mini img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(10,20,80,.35))}
+/* the Christmas stages: a larger headline, line and "Kup teď" */
+.okla-side-art--pod.okla-side-art--pod-xmas .okla-side-pod__text{max-width:min(86%,420px);gap:min(3cqw,12px)}
+.okla-side-art--pod.okla-side-art--pod-xmas .okla-side-pod__title{font-size:min(11cqw,42px);line-height:1.12}
+.okla-side-art--pod.okla-side-art--pod-xmas .okla-side-pod__sub{font-size:min(6cqw,22px);line-height:1.32}
+.okla-side-art--pod.okla-side-art--pod-xmas a.okla-side-pod__btn{margin-top:min(2.6cqw,12px);height:min(15cqw,58px);padding:0 min(10cqw,38px);border-radius:min(2.6cqw,10px);font-size:min(6.6cqw,22px)}
