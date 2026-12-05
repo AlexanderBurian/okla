@@ -32,9 +32,10 @@
   if(!root)return null;
   var target=root.querySelector('.price-final-holder')||root.querySelector('strong')||root;
   var original=(target.textContent||'').replace(/\s+/g,' ').trim();
-  var base=numberFromPrice(original);
+  /* a set chosen in "Vyberte variantu" (okla_variants.js) shows its total here; the product's own price is kept on the element */
+  var base=target.dataset.oklaBase?Number(target.dataset.oklaBase):numberFromPrice(original);
   if(!base)return null;
-  mainPrice={root:root,target:target,base:base,usesCrown:/Kč/i.test(original)};
+  mainPrice={root:root,target:target,base:base,usesCrown:/Kč/i.test(target.dataset.oklaBaseText||original)};
   return mainPrice;
  }
  function mainFmt(view,n){
@@ -51,7 +52,7 @@
   var total=view.base+extra,formatted=mainFmt(view,total);
   /* the product's own price stays its price; only the buy bars (sticky / phone) show the total of the purchase, and
      the product price gets a small "(+N)" telling how many companion products are added */
-  var baseText=mainFmt(view,view.base);
+  var baseText=mainFmt(view,view.base+(window.__oklaBundleExtra||0));
   if((view.target.textContent||'').trim()!==baseText)view.target.textContent=baseText;
   var plus=view.root.querySelector('.okla-xsell-plus');
   /* the count of companions is shown only in the added-to-cart panel, never at the product's price */

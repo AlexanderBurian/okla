@@ -209,6 +209,9 @@
   state={product:main,amount:amount||1};
   refs.items.textContent='';
   var row=itemRow(main,state.amount,!!main.url);refs.items.appendChild(row);
+  /* a set chosen on the product page (okla_variants.js): its other products came into the cart with it, one row each */
+  var parts=[];try{var sf=window.__oklaSetSelected;parts=document.querySelector('.p-detail')&&typeof sf==='function'?sf()||[]:[]}catch(e){parts=[]}
+  parts.forEach(function(x){refs.items.appendChild(itemRow(x,x.amount||state.amount,false))});
   /* companions added together with it: just a small "+N" beside the product's name */
   var extra=selectedCrossSell().filter(function(x){return !(x.name&&x.name===main.name)}).length;
   if(extra>0){var nm=row.querySelector('.okla-cm__name');if(nm){var tag=el('span','okla-cm__plus','+'+extra);tag.title=extra===1?'a 1 doporučený produkt':'a '+extra+' doporučené produkty';nm.after(tag);var wrap=el('div','okla-cm__namewrap');nm.before(wrap);wrap.append(nm,tag)}}
