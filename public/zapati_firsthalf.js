@@ -387,7 +387,7 @@ function preload(href,as,priority){
       only on a fast (4G / broadband) connection without data saving.
    2. Chrome / Edge (Speculation Rules): resting on a shop link (or touching it on a phone) prepares that page in the
       background, so it appears at once on the click - its curtain has already lifted. Never for the cart, the order
-      process, the account or any /action/ address. Other browsers ignore it. */
+      process, the sign-in or any /action/ address; the customer centre only for its plain pages. Other browsers ignore it. */
 function warmNext(){
  if(document.body&&document.body.classList.contains('ordering-process'))return;
  try{
@@ -412,7 +412,12 @@ function warmNext(){
    /* never the sign-out: preparing /logout/ in the background (the pointer resting on "Odhlásit" in the account menu)
       signed the customer out without a click */
    {not:{href_matches:['/action/*','/kosik*','/objednavka*','/login*','/logout*','/registrace*','/klient*','/odhlasit*','/zapomenute-heslo*','/stav-objednavky*']}},
-   {not:{selector_matches:'[rel~=nofollow],[target=_blank],[download],[href*=logout],[href*=Logout],[href*=odhlas]'}}]},eagerness:'moderate'}]});
+   {not:{selector_matches:'[rel~=nofollow],[target=_blank],[download],[href*=logout],[href*=Logout],[href*=odhlas]'}}]},eagerness:'moderate'},
+   /* the customer centre's own pages (only plain addresses: no sign-out, no query - nothing there that changes anything)
+      so moving between "Moje objednávky", "Moje platby", ... is as instant as anywhere else in the shop */
+   {source:'document',where:{and:[{href_matches:'/klient/*'},
+   {not:{href_matches:['/klient/zapomenute-heslo*']}},
+   {not:{selector_matches:'[href*="?"],[href*="#"],[rel~=nofollow],[target=_blank],[download],[href*=logout],[href*=Logout],[href*=odhlas],[href*=storno],[href*=cancel],[href*=zrus],[href*=smaz],[href*=delete],[href*=remove]'}}]},eagerness:'moderate'}]});
   head.appendChild(rules);
  }catch(e){}
 }

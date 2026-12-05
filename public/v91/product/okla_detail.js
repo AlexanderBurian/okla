@@ -384,6 +384,8 @@
   }).catch(()=>[]);
  }
  function relatedCarousel(p,detail){
+  /* no product carousels on the site any more (the owner's wish, 2026-12) */
+  return;
   if(q('.ok86-related:not(.okla-bt)')||!window.fetch||!window.DOMParser)return;
   var cat=breadcrumbCategory(),catHref=(cat&&cat.href)||p.categoryHref||categoryHref(p.defaultCategory)||'';
   var here=location.pathname,seen={},records=[];

@@ -173,3 +173,11 @@ html body #okla-acc-pop{display:none}
     border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;
   }
 }
+
+/* the menu higher and further left: its heading on the line of the page's own heading, no extra indent from the card's
+   edge (2026-12) */
+@media(min-width:768px){
+  html.okla-acc-polished body .okla-acc-shell>.okla-acc-shell__nav .sidebar-inner:not(#oan-a#oan-b#oan-c#oan-d){padding-top:0!important;padding-left:0!important}
+  html.okla-acc-polished body .okla-acc-nav:not(#oan-a#oan-b#oan-c#oan-d){padding-top:0!important}
+  html.okla-acc-polished body .okla-acc-nav__head:not(#oan-a#oan-b#oan-c#oan-d){min-height:0!important;margin:0 0 14px!important}
+}

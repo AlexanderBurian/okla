@@ -87,6 +87,8 @@
 
  /* 3. products from other categories */
  function products(sec){
+  /* no product carousels on the site any more (the owner's wish, 2026-12) */
+  return;
   if(typeof window.__oklaSliderFor!=='function'||typeof window.oklaCatCards!=='function')return;
   var from=shuffle(tops()).slice(0,3);if(!from.length)return;
   Promise.all(from.map(function(h){return window.oklaCatCards(h)})).then(function(lists){

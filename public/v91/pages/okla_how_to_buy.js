@@ -86,7 +86,6 @@
    '<div class="ohb-help__text"><h2>Nevíte si rady?</h2><p>Napište nám a poradíme s výběrem i s objednávkou.</p></div>'+
    '<a class="ohb-btn" href="mailto:podpora@okla.cz">'+ic(I.mail)+'<span>podpora@okla.cz</span></a>'+
   '</div></div></div>'+
-  '<div class="ohb-sec ohb-sec--white ohb-news"><div class="ohb-wrap" id="ohb-news"></div></div>'+
  '</section>';
 
  /* the homepage "Novinky" section: heading + its product group, made a slider by the shared slider code */
@@ -117,7 +116,6 @@
   var box=document.createElement('div');box.innerHTML=HTML;
   if(art){art.classList.add('okla-htb-replaced');art.parentNode.insertBefore(box.firstChild,art)}else main.prepend(box.firstChild);
   document.documentElement.classList.add('okla-htb-page');
-  news();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();

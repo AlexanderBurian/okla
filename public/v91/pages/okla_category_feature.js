@@ -64,5 +64,6 @@
   });
   return true;
  }
- var n=0;(function tick(){if(run())return;if(++n<60)setTimeout(tick,150)})();
+ /* no product carousels on the site any more (the owner's wish, 2026-12) */
+ void run;
 })();
