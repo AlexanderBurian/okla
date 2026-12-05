@@ -21,7 +21,7 @@
   [['/benetech-gm610-vlhkomer-dreva/'],['/benetech-gm620-vlhkomer-s-externi-sondou/']]
  ];
 
- var TICK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.2 8.4 3 3 6.6-6.8"/></svg>';
+ var TICK='<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="m2 7 3 3 7-7"/></svg>';
  function q(s,r){return (r||document).querySelector(s)}
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return ''}}

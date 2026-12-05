@@ -29,8 +29,9 @@
   --okc-btn-h:35px;--okc-btn-bg:#fff;--okc-btn-line:#d9e4f9;--okc-btn-fg:#164194;--okc-btn-size:14px;--okc-btn-radius:6px;
   --okc-btn-hover-bg:#d9e4f9;--okc-btn-hover-line:#d9e4f9;--okc-btn-hover-fg:#063f99;--okc-btn-card-hover:#d9e4f9;
   --okc-font:'Open Sans',system-ui,sans-serif;
-  /* the few heavier places (the build caps plain weights at 600, not these): prices and big promo headings, the menu */
-  --okla-bold:700;--okla-semi:650;--okla-price-bold:800;
+  /* the few heavier places (the build caps plain weights at 600, not these): prices and big promo headings, the menu.
+     Prices one calm step above the text (700, not 800: extra bold closed up the counters of 6, 8, 9 on ordinary screens) */
+  --okla-bold:700;--okla-semi:650;--okla-price-bold:700;
   /* the arrows of every row of cards: white, round, a navy chevron; no grey on hover */
   --okc-arrow:40px;--okc-arrow-bg:#fff;--okc-arrow-icon:#0b2540;--okc-arrow-hover:#0859d8;--okc-arrow-top:30%;
   --okc-arrow-shadow:0 2px 10px rgba(11,37,64,.24);--okc-arrow-shadow-hover:0 3px 14px rgba(11,37,64,.32);

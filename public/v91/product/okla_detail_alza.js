@@ -7,8 +7,8 @@
  if(window.__oklaDetailAlzaV1)return;window.__oklaDetailAlzaV1=true;
  function q(s,r){return (r||document).querySelector(s)}
  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
- var TRUCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h11v9H3zM14 9.5h3.6l3.4 3.4v2.6h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>';
- var RETURN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 5 11l4 4"/><path d="M5 11h9.5a4.5 4.5 0 0 1 0 9H11"/></svg>';
+ var TRUCK='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2h6a1 1 0 0 1 1 1v6H1V3a1 1 0 0 1 1-1zM9 4h3.3a1 1 0 0 1 .8.4l1.7 2.3a1 1 0 0 1 .2.6V8a1 1 0 0 1-1 1H9zM10 5v2h3.2l-1.4-2z" fill="currentColor" fill-rule="evenodd"/><circle cx="4.5" cy="11.5" r="1.5" fill="currentColor"/><circle cx="11.5" cy="11.5" r="1.5" fill="currentColor"/></svg>';
+ var RETURN='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3 1 7l5 4V8h4a2 2 0 0 1 0 4H4v2h6a4 4 0 0 0 0-8H6z" fill="currentColor"/></svg>';
  var SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
 
  function money(n){n=Math.round(n);return n>0?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+',-':''}

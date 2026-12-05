@@ -96,12 +96,14 @@
   detailEnd.after(strip);
  }
  /* Right column under the buy row: four short facts (all linked pages exist on the shop) in two columns, each with a
-    solid pictogram in our blue - the look of the big shops' benefit lists (okla_detail_alza.css). */
+    solid pictogram in our blue - the look of the big shops' benefit lists (okla_detail_alza.css). The pictograms are
+    drawn on their own 20 px grid: shown at 20 px every straight edge lies on a pixel edge, so they are as sharp as the
+    text (the truck's window is a hole, so it works on any background). */
  var SOLID={
-  shield:'<path d="M12 1.2c.3 0 .6.1.9.2l7.6 3.1c.9.4 1.5 1.2 1.5 2.2 0 7.3-3.7 13.2-9.1 15.9-.6.3-1.2.3-1.8 0C5.7 19.9 2 14 2 6.7c0-1 .6-1.8 1.5-2.2l7.6-3.1c.3-.1.6-.2.9-.2z" fill="currentColor"/>',
-  truck:'<path d="M2.6 4h10.8c.9 0 1.6.7 1.6 1.6V7.5h3.2c.6 0 1.1.3 1.4.7l2.6 3.5c.2.3.3.7.3 1v3.7c0 .9-.7 1.6-1.6 1.6H2.6c-.9 0-1.6-.7-1.6-1.6V5.6C1 4.7 1.7 4 2.6 4z" fill="currentColor"/><path d="M16.4 9.4h1.9l2 2.8h-3.9z" fill="#fff"/><circle cx="6.2" cy="18.2" r="3.4" fill="currentColor" stroke="#fff" stroke-width="1.8"/><circle cx="17.6" cy="18.2" r="3.4" fill="currentColor" stroke="#fff" stroke-width="1.8"/>',
-  back:'<path d="M19.4 9.4A7.9 7.9 0 0 0 6.1 6.6M4.6 14.6a7.9 7.9 0 0 0 13.3 2.8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><path d="M2.6 2.9c0-.7.8-1 1.3-.5l5.7 5.7c.5.5.2 1.3-.5 1.3H3.4c-.4 0-.8-.4-.8-.8zM21.4 21.1c0 .7-.8 1-1.3.5l-5.7-5.7c-.5-.5-.2-1.3.5-1.3h5.7c.4 0 .8.4.8.8z" fill="currentColor"/>',
-  mail:'<path d="M3.4 4h17.2C21.9 4 23 5.1 23 6.4v.4l-11 6.9L1 6.8v-.4C1 5.1 2.1 4 3.4 4zM1 9.2l10.4 6.5c.4.2.8.2 1.2 0L23 9.2v8.4c0 1.3-1.1 2.4-2.4 2.4H3.4C2.1 20 1 18.9 1 17.6z" fill="currentColor"/>'
+  shield:'<path d="M10 1 17 3.5V9c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V3.5z" fill="currentColor"/>',
+  truck:'<path d="M2 3h9a1 1 0 0 1 1 1v8H1V4a1 1 0 0 1 1-1zM12 6h4.2a1 1 0 0 1 .8.4l2.8 3.5a1 1 0 0 1 .2.6V11a1 1 0 0 1-1 1h-7zM13 7v3h4.3l-2.2-3z" fill="currentColor" fill-rule="evenodd"/><circle cx="5" cy="15" r="2" fill="currentColor"/><circle cx="16" cy="15" r="2" fill="currentColor"/>',
+  back:'<path d="M7 3 1 8l6 5V9h6a3 3 0 0 1 0 6H5v2h8a5 5 0 0 0 0-10H7z" fill="currentColor"/>',
+  mail:'<rect x="1" y="4" width="18" height="12" rx="2" fill="currentColor"/><path d="m3 6 7 5 7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
  };
  function buyBenefits(buy){if(q('.ok86-benefits',buy))return;
   var list=el('ul','ok86-benefits ok86-benefits--solid');list.setAttribute('aria-label','Informace k nákupu');
@@ -110,7 +112,7 @@
    ['truck','Dopravu vyberete v košíku','/doprava-a-platba/'],
    ['back','Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
    ['mail','Poradíme: podpora@okla.cz','mailto:podpora@okla.cz']
-  ].forEach(([ic,title,href])=>{var li=el('li');li.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true">'+SOLID[ic]+'</svg>');var a=el('a',null,title);a.href=href;li.append(a);list.append(li)});
+  ].forEach(([ic,title,href])=>{var li=el('li');li.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">'+SOLID[ic]+'</svg>');var a=el('a',null,title);a.href=href;li.append(a);list.append(li)});
   var anchor=q('.add-to-cart',buy)||q('.p-final-price-wrapper',buy);
   if(anchor)anchor.after(list);
  }
