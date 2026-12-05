@@ -5,6 +5,7 @@
  attrRules:[[/^Do košíku (.+)$/,'Kosárba: '],[/^Přidat do košíku (.+)$/,'Kosárba: '],[/^Zobrazit kategorii (.+)$/,'Kategória megnyitása: '],[/^(.+) hlavní obrázek$/,'',' – fő kép']],
  cardMore:'...',
  dict:{
+  'Záruka 24 měsíců':'24 hónap garancia','Dopravu vyberete v košíku':'A szállítást a kosárban választja',
   'Vyberte variantu':'Válasszon változatot','Momentálně nedostupné':'Jelenleg nem elérhető',
   'Váš nákupní košík je prázdný':'Az Ön kosara üres','Podívejte se na naši nabídku':'Nézze meg kínálatunkat',
   'Přejít na obsah':'Ugrás a tartalomra','Přihlášení k vašemu účtu':'Bejelentkezés a fiókjába','E-mail':'E-mail','Heslo':'Jelszó',

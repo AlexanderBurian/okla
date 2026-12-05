@@ -5,6 +5,7 @@
  attrRules:[[/^Do košíku (.+)$/,'Add to cart '],[/^Přidat do košíku (.+)$/,'Add to cart '],[/^Zobrazit kategorii (.+)$/,'Show the category '],[/^(.+) hlavní obrázek$/,'',' – main image']],
  cardMore:'...',
  dict:{
+  'Záruka 24 měsíců':'24-month warranty','Dopravu vyberete v košíku':'Choose shipping in the cart',
   'Vyberte variantu':'Choose a variant','Momentálně nedostupné':'Currently unavailable',
   'Váš nákupní košík je prázdný':'Your shopping cart is empty','Podívejte se na naši nabídku':'Have a look at our range',
   'Přejít na obsah':'Skip to content','Přihlášení k vašemu účtu':'Sign in to your account','E-mail':'Email','Heslo':'Password',

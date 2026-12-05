@@ -95,15 +95,22 @@
   var related=q('.ok86-related:not(.okla-bt)');var detailEnd=related||q('.p-detail-tabs-wrapper,.p-details-tabs-wrapper')||detail;
   detailEnd.after(strip);
  }
- /* Right column under the buy row: the same four facts as the trust strip (all linked pages exist on the shop), next to the buyer's decision. */
+ /* Right column under the buy row: four short facts (all linked pages exist on the shop) in two columns, each with a
+    solid pictogram in our blue - the look of the big shops' benefit lists (okla_detail_alza.css). */
+ var SOLID={
+  shield:'<path d="M12 1.8 3.8 4.9v6.4c0 5.3 3.5 9.6 8.2 10.9 4.7-1.3 8.2-5.6 8.2-10.9V4.9z" fill="currentColor"/><path d="m8.4 12 2.5 2.5 4.8-4.9" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>',
+  truck:'<path d="M1.5 5.5A1.5 1.5 0 0 1 3 4h10.5A1.5 1.5 0 0 1 15 5.5V8h3.3a1.5 1.5 0 0 1 1.2.6l2.7 3.6c.2.3.3.6.3.9v3.4a1.5 1.5 0 0 1-1.5 1.5H3a1.5 1.5 0 0 1-1.5-1.5z" fill="currentColor"/><path d="M15.6 9.6h2.6l2.1 2.9h-4.7z" fill="#fff"/><circle cx="6.5" cy="18" r="2.7" fill="currentColor" stroke="#fff" stroke-width="1.6"/><circle cx="17.5" cy="18" r="2.7" fill="currentColor" stroke="#fff" stroke-width="1.6"/>',
+  back:'<path d="M19.6 9.8A8 8 0 0 0 5.6 7.2M4.4 14.2a8 8 0 0 0 14 2.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M3.4 3.6v5.8h5.8z M20.6 20.4v-5.8h-5.8z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>',
+  mail:'<rect x="2" y="4.5" width="20" height="15" rx="2.2" fill="currentColor"/><path d="m4 7 8 6.2L20 7" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+ };
  function buyBenefits(buy){if(q('.ok86-benefits',buy))return;
-  var list=el('ul','ok86-benefits');list.setAttribute('aria-label','Informace k nákupu');
+  var list=el('ul','ok86-benefits ok86-benefits--solid');list.setAttribute('aria-label','Informace k nákupu');
   [
-   ['M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8 M3 3v5h5','Odstoupení od smlouvy do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
-   ['M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4','Zákonná odpovědnost za vady 24 měsíců','/reklamacni-rad/'],
-   ['M1 3h15v13H1z M16 8h4l3 3v5h-7V8z M5.5 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z M18.5 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z','Doprava a platba si vyberete v košíku','/doprava-a-platba/'],
-   ['M3 5h18v14H3z M3 6l9 7 9-7','Poradíme: podpora@okla.cz','mailto:podpora@okla.cz']
-  ].forEach(([path,title,href])=>{var li=el('li');li.append(svgIcon(path));var a=el('a',null,title);a.href=href;li.append(a);list.append(li)});
+   ['shield','Záruka 24 měsíců','/reklamacni-rad/'],
+   ['truck','Dopravu vyberete v košíku','/doprava-a-platba/'],
+   ['back','Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
+   ['mail','Poradíme: podpora@okla.cz','mailto:podpora@okla.cz']
+  ].forEach(([ic,title,href])=>{var li=el('li');li.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" aria-hidden="true">'+SOLID[ic]+'</svg>');var a=el('a',null,title);a.href=href;li.append(a);list.append(li)});
   var anchor=q('.add-to-cart',buy)||q('.p-final-price-wrapper',buy);
   if(anchor)anchor.after(list);
  }

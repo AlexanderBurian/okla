@@ -1,6 +1,6 @@
 /* Okla product page, Alza-like order of the buying column (PC and phones), in Okla's own look:
    brand link, title with a share button beside it, short description and "show full description",
-   "Doporučujeme přidat k nákupu" box, a stock card (stock, delivery, returns), the price, then the buying row and the benefits. Only moves the existing native elements (the purchase form
+   "Doporučujeme přidat k nákupu" box, a stock card under a blue "Dostupnost" ribbon (stock, delivery, returns), the price, then the buying row and the benefits. Only moves the existing native elements (the purchase form
    and its listeners stay the same) and adds two small pieces of text. */
 (function(){
  'use strict';
@@ -37,6 +37,8 @@
   var box=el('div','okla-dalza__stock');
   after.after(box);
   var tries=0;(function slot(){var s=xsell||q('.okla-xsell',w);if(s){if(s.nextElementSibling!==box)box.before(s);return}if(++tries<40)setTimeout(slot,150)})();
+  /* a ribbon over the panel's top left corner, folded round its edge */
+  box.appendChild(el('span','okla-dalza__tag','Dostupnost'));
   var r1=el('div','okla-dalza__stockline');r1.appendChild(avail);box.appendChild(r1);
   var links=el('div','okla-dalza__links');
   links.appendChild(el('a','okla-dalza__link',TRUCK+'<span>Doprava a platba</span>'));links.lastChild.href='/doprava-a-platba/';
