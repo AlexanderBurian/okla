@@ -115,3 +115,9 @@ html body.type-index #content #okla-tech.olg-band:not(#olg-a#olg-b#olg-c#olg-d) 
     background:linear-gradient(180deg,rgba(5,22,43,0) 0,rgba(5,22,43,0) 55%,rgba(5,22,43,.2) 68%,rgba(5,22,43,.5) 80%,rgba(5,22,43,.82) 92%,#05162b 100%),
                linear-gradient(90deg,rgba(0,0,0,.68) 0,rgba(0,0,0,.58) 18%,rgba(0,0,0,.42) 38%,rgba(0,0,0,.24) 58%,rgba(0,0,0,.09) 78%,rgba(0,0,0,0) 100%)!important}
 }
+
+/* PC and tablets: the band 10 % taller - 18 px (5 % of its 360 px) of its own colour above and below; the photo, the
+   text and the cards stay exactly as they were */
+@media(min-width:768px){
+  html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c#olg-d){padding-top:18px!important;padding-bottom:18px!important}
+}
