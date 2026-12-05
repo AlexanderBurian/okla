@@ -86,6 +86,7 @@
    '<div class="ohb-help__text"><h2>Nevíte si rady?</h2><p>Napište nám a poradíme s výběrem i s objednávkou.</p></div>'+
    '<a class="ohb-btn" href="mailto:podpora@okla.cz">'+ic(I.mail)+'<span>podpora@okla.cz</span></a>'+
   '</div></div></div>'+
+  '<div class="ohb-sec ohb-sec--white ohb-news"><div class="ohb-wrap" id="ohb-news"></div></div>'+
  '</section>';
 
  /* the homepage "Novinky" section: heading + its product group, made a slider by the shared slider code */
@@ -102,12 +103,12 @@
    [].slice.call(group.querySelectorAll(':scope > .product')).forEach(function(p){
     var c=p.cloneNode(true);c.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')});g.appendChild(c);
    });
-   if(!g.children.length)return;
+   /* only as a static row of up to five on PC - never a product carousel (the owner's wish, 2026-12); on phones and
+      tablets, where it could only be a carousel, the section is left out */
+   while(g.children.length>5)g.lastChild.remove();
+   if(!g.children.length||window.innerWidth<992){host.parentNode.remove();return}
    host.append(heading,g);
-   /* desktop with five or fewer products: all of them in one static row (a slider would keep one hidden and rotate);
-      otherwise, and on phones/tablets, the homepage slider */
-   if(window.innerWidth>=992&&g.children.length<=5){host.classList.add('ohb-news--all');g.classList.add('ohb-news__row')}
-   else if(window.__oklaSliderFor)window.__oklaSliderFor(g,heading);
+   host.classList.add('ohb-news--all');g.classList.add('ohb-news__row');
   }).catch(function(){});
  }
  function start(){
@@ -116,6 +117,7 @@
   var box=document.createElement('div');box.innerHTML=HTML;
   if(art){art.classList.add('okla-htb-replaced');art.parentNode.insertBefore(box.firstChild,art)}else main.prepend(box.firstChild);
   document.documentElement.classList.add('okla-htb-page');
+  news();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
