@@ -1,13 +1,12 @@
 /* OKLA – two cards at the end of a category's listing (okla_cat_duo.css), in the manner of the big shops' campaign
-   cards: on a light grey band, on the left a white card (a question, its answer marked, "… to dokáže.", "Více
-   informací" to a best seller, two small lines about the warranty and returns; that best seller and one more stand
-   on the right of it, one before the other) and on the right a photo card (a photo of the category's products in use,
-   darkened towards the bottom; a slogan with marked words and "Prohlédnout vše" back up to the listing).
-   The products: of the category's best sellers after the banner's three (okla_category_seo.js), the ones whose photo
-   is best for it - one bold device filling a square frame, read from the photo itself (score()); never one product
-   twice. The photos are bright, professional free stock photos (Unsplash licence: free for commercial use, no credit
-   needed), served by Unsplash's own image CDN in the size the card needs. Czech shop only; the category's own texts
-   and photo by its top category. Kept in place when the shop draws the content anew. */
+   cards: on the left a white card (a question, its answer marked, "… to dokáže.", "Více informací" to the first
+   product, two small lines about the warranty and returns; the category's two picked products stand on the right of
+   it, one before the other) and on the right a photo card (a professional technology photo - a lab, a data centre, a
+   chip - darkened towards the bottom; a slogan with marked words and "Prohlédnout vše" back up to the listing).
+   The products are picked by eye per top category (PICKS): the shop's boldest devices filling a square frame. The
+   photos are free stock photos (Unsplash licence: free for commercial use, no credit needed), served by Unsplash's
+   own image CDN in the size the card needs. Czech shop only; the category's own texts, products and photo by its
+   top category. Kept in place when the shop draws the content anew. */
 (function(){
  'use strict';
  if(window.__oklaCatDuo)return;window.__oklaCatDuo=true;
@@ -18,14 +17,28 @@
     the photo [Unsplash id, the crop's focus]; [ ] marks words */
  var CATS=[
   ['/merici-technika-a-naradi/',['Měříte od oka?','[Změřte to přesně.]','Měřák to [dokáže.]'],['Měřák umí [hodně.]','Přesně. Rychle. [Bez dohadů.]'],['photo-1580983230786-ce385a434707','50% 40%']],
-  ['/elektronicke-multitooly/',['Baví vás elektronika?','[Hrajte si s ní naplno.]','Multitool to [dokáže.]'],['Multitool umí [hodně.]','Rádio. NFC. [Vlastní kód.]'],['photo-1596496181848-3091d4878b24','50% 45%']],
+  ['/elektronicke-multitooly/',['Baví vás elektronika?','[Hrajte si s ní naplno.]','Multitool to [dokáže.]'],['Multitool umí [hodně.]','Rádio. NFC. [Vlastní kód.]'],['photo-1578410169170-021c8c9c1554','50% 50%']],
   ['/endoskopy-a-inspekcni-kamery/',['Nevidíte dovnitř?','[Podívejte se kamerou.]','Endoskop to [dokáže.]'],['Endoskop vidí [všude.]','Motor. Potrubí. [Za zdí.]'],['photo-1771340012319-0b4fca008b54','50% 55%']],
   ['/chytra-elektronika/',['Mluvíte s cizinci?','[Rozumějte jim hned.]','Chytré brýle to [dokážou.]'],['Brýle umí [hodně.]','Hudba. Hovory. [Překlad.]'],['photo-1783697458697-48abdba3061d','35% 30%']],
   ['/prakticke-vychytavky/',['Chybí vám port v autě?','[Malá věc to vyřeší.]','Vychytávka to [dokáže.]'],['Maličkost, která [pomůže.]','Auto. Stůl. [Cesty.]'],['photo-1615563164538-89e1da13fcc4','50% 50%']],
   ['/designove-gadgety/',['Hledáte dárek?','[Takový, co potěší.]','Gadget to [dokáže.]'],['Gadget, který [baví.]','Čas. Animace. [Pixel art.]'],['photo-1595303526913-c7037797ebe7','50% 55%']],
   ['/projektory-a-obraz/',['Video jen na mobilu?','[Pusťte si ho na televizi.]','Adaptér to [dokáže.]'],['Obraz [bez kabelů.]','Fotky. Videa. [Prezentace.]'],['photo-1758691736490-03d39c292d7a','50% 40%']],
-  ['/prislusenstvi/',['Chcete ze zařízení víc?','[Rozšiřte jeho možnosti.]','Příslušenství to [dokáže.]'],['Doplněk, který [se hodí.]','Moduly. Papír. [Rozšíření.]'],['photo-1555664424-778a1e5e1b48','50% 50%']]
+  ['/prislusenstvi/',['Chcete ze zařízení víc?','[Rozšiřte jeho možnosti.]','Příslušenství to [dokáže.]'],['Doplněk, který [se hodí.]','Moduly. Papír. [Rozšíření.]'],['photo-1782330136047-e9bbeed68a10','50% 50%']]
  ];
+ /* per top category: the white card's products, chosen by eye from the whole shop - the boldest, sharpest devices that
+    fill a square frame, not the banner's own three (okla_category_seo.js) where the category has others; [product
+    page, photo file (the shop's 423 px "detail" size), name]. The first stands in front and "Více informací" leads to it. */
+ var PICKS={
+  '/merici-technika-a-naradi/':[['/aneng-616-digitalni-multimetr-6000-counts/','175_aneng-616-digitalni-multimetr-6000-counts---pohled-1.jpg','ANENG 616 digitální multimetr'],['/aneng-th06-bezkontaktni-ir-teplomer/','172_aneng-th06-bezkontaktni-ir-teplomer---pohled-1.jpg','ANENG TH06 bezkontaktní IR teploměr']],
+  '/elektronicke-multitooly/':[['/fnirsi-2c23t-osciloskop-multimetr-a-generator-3v1/','422-8_fnirsi-2c23t-osciloskop--multimetr-a-generator-3v1---pohled-1.jpg','FNIRSI 2C23T osciloskop, multimetr a generátor'],['/lilygo-t-deck-plus-868-mhz-gps-u-blox-s-externi-antenou/','428-8_lilygo-t-deck-plus-868-mhz--gps-u-blox--s-externi-antenou---pohled-1.jpg','LILYGO T-Deck Plus']],
+  '/endoskopy-a-inspekcni-kamery/':[['/p80-prumyslovy-endoskop-4-3-5-m/','184_p80-prumyslovy-endoskop-4-3----5-m---pohled-1.jpg','P80 průmyslový endoskop'],['/b313-inspekcni-kamera-se-dvema-objektivy-5-m/','181_b313-inspekcni-kamera-se-dvema-objektivy-5-m---pohled-1.jpg','B313 inspekční kamera']],
+  '/chytra-elektronika/':[['/a2-chytre-bryle-s-kamerou-a-ai-prekladem/','226_a2-chytre-bryle-s-kamerou-a-ai-prekladem---pohled-1.jpg','A2 chytré brýle s kamerou a AI překladem']],
+  '/prakticke-vychytavky/':[['/kingbolen-ediag-bluetooth-obd2-diagnostika-pro-android-a-ios/','392_kingbolen-ediag-bluetooth-obd2-diagnostika-pro-android-a-ios---pohled-1.jpg','KINGBOLEN Ediag OBD2 diagnostika'],['/ec02-a-mini-bezdratovy-adapter-carplay-a-android-auto/','386_ec02-a-mini-bezdratovy-adapter-carplay-a-android-auto---pohled-1.jpg','EC02-A adaptér CarPlay a Android Auto']],
+  '/designove-gadgety/':[['/id32-pixelovy-displej-a-stolni-budik/','217_id32-pixelovy-displej-a-stolni-budik---pohled-1.jpg','ID32 pixelový displej a stolní budík']],
+  '/projektory-a-obraz/':[['/yesido-tv15-bezdratovy-hdmi-adapter/','223_yesido-tv15-bezdratovy-hdmi-adapter---pohled-1.jpg','YESIDO TV15 bezdrátový HDMI adaptér']],
+  '/prislusenstvi/':[['/flipper-zero-wi-fi-devboard/','440-4_flipper-zero-wi-fi-devboard---pohled-1.jpg','Flipper Zero Wi-Fi Devboard']]
+ };
+ var SHOP_IMG='https://cdn.myshoptet.com/usr/www.okla.cz/user/shop/detail/';
  var SMALL=['Záruka 24 měsíců na veškeré zboží.','Vrácení do 14 dnů bez udání důvodu.'];
  /* Unsplash's image CDN: in the width asked for, in the browser's best format; the card crops it (object-fit) */
  function photo(id,w){return 'https://images.unsplash.com/'+id+'?auto=format&w='+w+'&q=70'}
@@ -92,59 +105,8 @@
   if(ctl.nextElementSibling!==sec)ctl.parentNode.insertBefore(sec,ctl.nextSibling);
   return true;
  }
- /* how good a product photo is for the card: one bold device that fills a square frame (the shop's photos are on
-    white). Read from the small thumbnail (a few kB) on a 64 px canvas: the share of the frame its outline takes, how
-    square the outline is, how much of the outline is the device (a thin caliper or a cable set is mostly white
-    inside it) and how dark/strong the device is. 0-1; null if the photo cannot be read. */
- function score(src){
-  return new Promise(function(res){
-   var i=new Image();i.crossOrigin='anonymous';i.decoding='async';
-   i.onerror=function(){res(null)};
-   i.onload=function(){
-    try{
-     var N=64,c=document.createElement('canvas');c.width=c.height=N;
-     var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);
-     var s=Math.min(N/i.naturalWidth,N/i.naturalHeight),w=i.naturalWidth*s,h=i.naturalHeight*s;
-     g.drawImage(i,(N-w)/2,(N-h)/2,w,h);
-     var d=g.getImageData(0,0,N,N).data,x0=N,y0=N,x1=-1,y1=-1,cnt=0,dark=0;
-     for(var y=0;y<N;y++)for(var x=0;x<N;x++){
-      var k=(y*N+x)*4,r=d[k],gg=d[k+1],bb=d[k+2];
-      if(Math.min(r,gg,bb)<232){cnt++;dark+=1-(r+gg+bb)/765;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
-     }
-     if(x1<0)return res(null);
-     var bw=x1-x0+1,bh=y1-y0+1;
-     var dk=dark/cnt;
-     /* a white or pale device melts into the white card: a fifth less */
-     res((bw*bh/(N*N)*.28+Math.min(bw,bh)/Math.max(bw,bh)*.22+cnt/(bw*bh)*.3+dk*.2)*(dk<0.3?0.8:1));
-    }catch(e){res(null)}
-   };
-   i.src=src.replace(/\/shop\/(detail|big|orig)\//,'/shop/related/');
-  });
- }
- /* the category's best sellers (its first page sorted so, as the banner reads them, okla_category_seo.js) */
- function bestSellers(){
-  var base=location.pathname.replace(/strana-\d+\/?$/,'');if(!/\/$/.test(base))base+='/';
-  return fetch(base+'?order=bestseller',{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
-   var doc=new DOMParser().parseFromString(html||'','text/html'),seen={},list=[];
-   [].forEach.call(doc.querySelectorAll('#products > .product'),function(c){
-    var a=c.querySelector('a.image'),im=a&&a.querySelector('img'),nm=c.querySelector('a.name');if(!a||!im)return;
-    var src=(im.getAttribute('data-src')||im.getAttribute('data-lazy-src')||im.getAttribute('src')||'').trim();
-    if(!src||/^data:/.test(src)||seen[src])return;seen[src]=1;
-    list.push({href:a.getAttribute('href'),src:src,name:(nm?nm.textContent:im.getAttribute('alt')||'').replace(/\s+/g,' ').trim()});
-   });
-   return list;
-  }).catch(function(){return []});
- }
- /* the white card's products: of the best sellers after the banner's three, the ones with the best photos (two if
-    both are good, else the best one alone); the banner's own only in a category that has no others */
- function choose(list){
-  var rest=list.length>3?list.slice(3,12):list.slice(0,1);
-  return Promise.all(rest.map(function(p){return score(p.src).then(function(s){p.score=s;return p})})).then(function(ps){
-   ps=ps.filter(function(p){return p.score!=null}).sort(function(a,b){return b.score-a.score});
-   var good=ps.filter(function(p){return p.score>=0.56});
-   return (good.length?good:ps).slice(0,good.length>=2?2:1);
-  });
- }
+ /* the white card's products: the category's picks (PICKS) */
+ function picks(c){return (PICKS[c[0]]||[]).map(function(p){return {href:p[0],src:SHOP_IMG+p[1],name:p[2]}})}
  var sec=null,busy=false;
  function keep(){
   var content=document.getElementById('content');
@@ -153,11 +115,9 @@
  function run(){
   if(busy)return;busy=true;
   var c=cat();if(!c||lang()!=='cs')return;
-  bestSellers().then(choose).then(function(picked){
-   if(!picked.length)return;
-   sec=make(c,picked);
-   var n=0;(function tick(){if(place(sec)){keep();return}if(++n<50)setTimeout(tick,200)})();
-  });
+  var picked=picks(c);if(!picked.length)return;
+  sec=make(c,picked);
+  var n=0;(function tick(){if(place(sec)){keep();return}if(++n<50)setTimeout(tick,200)})();
  }
  /* after the page has loaded, so the listing's own photos come first */
  if(document.readyState==='complete')setTimeout(run,300);else window.addEventListener('load',function(){setTimeout(run,300)});
