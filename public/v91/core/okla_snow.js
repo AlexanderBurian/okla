@@ -3,6 +3,8 @@
    dots, four-pointed stars), barely there, a detail only. Homepage, categories and product pages; never in the cart
    and checkout, on phones, or for visitors who ask the system for less motion. Late November to February
    (#okla-snow shows it at any time).
+   On the homepage, whose margins are white, the pictograms are a soft icy blue (white would not show there) and fainter,
+   and they fall behind the products on its side stages, never in front of them.
    The motion is that of real snow: each flake has its depth (0 far .. 1 near); the nearer it is, the larger, brighter
    and faster it falls (a constant terminal speed - snow does not accelerate), it sways a little as it flutters down,
    each on its own rhythm, and all of them drift together in a slow wind that changes direction now and then; the
@@ -17,6 +19,7 @@
  var m=new Date().getMonth(),day=new Date().getDate();
  if(!forced&&!(m===11||m===0||m===1||(m===10&&day>=20)))return;
  if(!/(^|\s)type-(index|category|detail)(\s|$)/.test(b.className)||/(^|\s)ordering-process(\s|$)/.test(b.className))return;
+ var HOME=/(^|\s)type-index(\s|$)/.test(b.className),INK=HOME?'#8fb1e3':'#fff',DIM=HOME?.6:1;
  var mqPc=window.matchMedia('(min-width:992px)'),mqCalm=window.matchMedia('(prefers-reduced-motion: reduce)');
 
  var cv=null,g=null,dpr=1,W=0,H=0,flakes=[],stars=[],sprites=null,raf=0,last=0,t=0,nextStar=0,on=false;
@@ -25,9 +28,9 @@
 
  /* the pictograms, drawn once into small canvases and then only placed: white with a faint icy-blue rim, so they show on
     the blue stages and, barely, on the white page too */
- function sprite(size,draw){var c=d.createElement('canvas'),s=Math.ceil(size*dpr);c.width=c.height=s;var x=c.getContext('2d');x.scale(dpr,dpr);x.shadowColor='rgba(40,85,170,.62)';x.shadowBlur=2;draw(x,size);return c}
+ function sprite(size,draw){var c=d.createElement('canvas'),s=Math.ceil(size*dpr);c.width=c.height=s;var x=c.getContext('2d');x.scale(dpr,dpr);x.shadowColor=HOME?'rgba(40,85,170,.25)':'rgba(40,85,170,.62)';x.shadowBlur=HOME?1:2;draw(x,size);return c}
  function crystal(x,s){
-  var r=s/2-2.5;x.translate(s/2,s/2);x.strokeStyle='#fff';x.lineCap='round';x.lineWidth=Math.max(1,s/13);
+  var r=s/2-2.5;x.translate(s/2,s/2);x.strokeStyle=INK;x.lineCap='round';x.lineWidth=Math.max(1,s/13);
   for(var i=0;i<6;i++){
    x.save();x.rotate(i*Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);
    var k=r*.55,l=r*.3;x.moveTo(0,-k);x.lineTo(-l*.8,-k-l*.75);x.moveTo(0,-k);x.lineTo(l*.8,-k-l*.75);
@@ -35,12 +38,13 @@
    x.stroke();x.restore();
   }
  }
- function dot(x,s){var gr=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,s,s)}
+ function rgba(a){return HOME?'rgba(143,177,227,'+a+')':'rgba(255,255,255,'+a+')'}
+ function dot(x,s){var gr=x.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);gr.addColorStop(0,rgba(1));gr.addColorStop(.45,rgba(.85));gr.addColorStop(1,rgba(0));x.fillStyle=gr;x.fillRect(0,0,s,s)}
  function star(x,s){
   var c=s/2,r=s/2,w=s*.07;
-  var gr=x.createRadialGradient(c,c,0,c,c,r*.55);gr.addColorStop(0,'rgba(255,255,255,.55)');gr.addColorStop(1,'rgba(255,255,255,0)');
+  var gr=x.createRadialGradient(c,c,0,c,c,r*.55);gr.addColorStop(0,rgba(.55));gr.addColorStop(1,rgba(0));
   x.fillStyle=gr;x.fillRect(0,0,s,s);
-  x.fillStyle='#fff';x.beginPath();x.moveTo(c,c-r);
+  x.fillStyle=INK;x.beginPath();x.moveTo(c,c-r);
   x.quadraticCurveTo(c+w,c-w,c+r,c);x.quadraticCurveTo(c+w,c+w,c,c+r);x.quadraticCurveTo(c-w,c+w,c-r,c);x.quadraticCurveTo(c-w,c-w,c,c-r);x.fill();
  }
  function makeSprites(){sprites={crystal:sprite(32,crystal),dot:sprite(16,dot),star:sprite(40,star)}}
@@ -93,7 +97,7 @@
    /* gone below the window, out of it, or blown well under the island: a new one falls from the top */
    if(f.y>H+20||f.x<-30||f.x>W+30||(f.x>box.l+30&&f.x<box.r-30)){flakes[i]=flake(false);continue}
    var x=f.x+Math.sin(t*f.f*6.283+f.p)*f.a,img=f.cr?sprites.crystal:sprites.dot;
-   g.globalAlpha=f.o;
+   g.globalAlpha=f.o*DIM;
    if(f.cr){g.save();g.translate(x,f.y);g.rotate(f.rot);g.drawImage(img,-f.s/2,-f.s/2,f.s,f.s);g.restore()}
    else g.drawImage(img,x-f.s/2,f.y-f.s/2,f.s,f.s);
   }
@@ -101,7 +105,7 @@
   if(t>=nextStar){if(stars.length<5)stars.push({x:marginX(30),y:rnd(box.top+20,Math.max(box.top+40,box.bot-20)),s:rnd(9,17),life:rnd(2.2,3.8),age:0,o:rnd(.55,.9)});nextStar=t+rnd(.7,1.9)}
   for(var j=stars.length-1;j>=0;j--){
    var st=stars[j];st.age+=dt;var k=st.age/st.life;if(k>=1){stars.splice(j,1);continue}
-   var e=Math.sin(Math.PI*k),sz=st.s*(.6+.4*e);g.globalAlpha=st.o*e*e;
+   var e=Math.sin(Math.PI*k),sz=st.s*(.6+.4*e);g.globalAlpha=st.o*e*e*DIM;
    g.drawImage(sprites.star,st.x-sz/2,st.y-sz/2,sz,sz);
   }
   g.restore();g.globalAlpha=1;
@@ -110,7 +114,8 @@
   if(on)return;on=true;
   cv=d.createElement('canvas');cv.id='okla-snow';cv.setAttribute('aria-hidden','true');
   cv.style.cssText='position:fixed;left:0;top:0;z-index:0;pointer-events:none;display:block';
-  b.appendChild(cv);g=cv.getContext('2d');resize();last=0;raf=requestAnimationFrame(frame);
+  /* homepage: first in the body, so the side stages (also z-index 0, later in the page) are drawn over it */
+  if(HOME)b.insertBefore(cv,b.firstChild);else b.appendChild(cv);g=cv.getContext('2d');resize();last=0;raf=requestAnimationFrame(frame);
  }
  function stop(){if(!on)return;on=false;cancelAnimationFrame(raf);if(cv)cv.remove();cv=null;flakes=[];stars=[]}
  function check(){if(mqPc.matches&&!mqCalm.matches)start();else stop()}

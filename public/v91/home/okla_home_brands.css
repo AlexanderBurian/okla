@@ -54,3 +54,14 @@ html body #content #okla-brands-v1 .okla-brands__viewport.is-dragging a{pointer-
 
 /* no arrows on the brands strip (PC and tablets too): it moves by dragging and by the wheel, like on a phone */
 html body.type-index #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls:not(#okb1#okb2#okb3#okb4#okb5#okb6#okb7#okb8#okb9#okb10#okb11#okb12#okb13#okb14#okb15#okb16#okb17#okb18){display:none!important}
+
+/* category pages: the same strip inside the content's island, right under the category's long description - no island
+   of its own; a line across the whole island above it (as between the listing's rows), the heading like the
+   description's; no arrows (dragged and wheeled, as on the homepage) */
+html body.type-category #content #okla-brands-v1:not(#okbc-a#okbc-b#okbc-c#okbc-d#okbc-e#okbc-f#okbc-g#okbc-h#okbc-i#okbc-j#okbc-k#okbc-l#okbc-m#okbc-n#okbc-o#okbc-p#okbc-q#okbc-r#okbc-s#okbc-t){clear:both!important;box-sizing:border-box!important;position:relative!important;width:auto!important;margin:28px calc(-1 * var(--okla-bleed-r,21px)) 6px calc(-1 * var(--okla-bleed-l,20px))!important;padding:24px var(--okla-bleed-r,21px) 0 var(--okla-bleed-l,20px)!important;border:0!important;border-top:1px solid #e6e8eb!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:0!important;overflow:visible!important}
+html body.type-category #content #okla-brands-v1 .okla-brands__title:not(#okbc-a#okbc-b#okbc-c#okbc-d#okbc-e#okbc-f#okbc-g#okbc-h#okbc-i#okbc-j#okbc-k#okbc-l#okbc-m#okbc-n#okbc-o#okbc-p#okbc-q#okbc-r#okbc-s#okbc-t){margin:0 0 6px!important;color:#0b2540!important;font:600 21px/1.3 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important}
+html body.type-category #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls:not(#okbc-a#okbc-b#okbc-c#okbc-d#okbc-e#okbc-f#okbc-g#okbc-h#okbc-i#okbc-j#okbc-k#okbc-l#okbc-m#okbc-n#okbc-o#okbc-p#okbc-q#okbc-r#okbc-s#okbc-t){display:none!important}
+@media(max-width:767px){
+  html body.type-category #content #okla-brands-v1:not(#okbc-a#okbc-b#okbc-c#okbc-d#okbc-e#okbc-f#okbc-g#okbc-h#okbc-i#okbc-j#okbc-k#okbc-l#okbc-m#okbc-n#okbc-o#okbc-p#okbc-q#okbc-r#okbc-s#okbc-t){margin:22px -10px 4px!important;padding:18px 10px 0!important}
+  html body.type-category #content #okla-brands-v1 .okla-brands__title:not(#okbc-a#okbc-b#okbc-c#okbc-d#okbc-e#okbc-f#okbc-g#okbc-h#okbc-i#okbc-j#okbc-k#okbc-l#okbc-m#okbc-n#okbc-o#okbc-p#okbc-q#okbc-r#okbc-s#okbc-t){font-size:18px!important}
+}

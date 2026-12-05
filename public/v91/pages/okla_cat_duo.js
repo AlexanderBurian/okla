@@ -16,7 +16,7 @@
  /* per top category: the white card [question, answer, "… to dokáže" with the marked word], the photo card [two lines],
     the photo [Unsplash id, the crop's focus]; [ ] marks words */
  var CATS=[
-  ['/merici-technika-a-naradi/',['Měříte od oka?','[Změřte to přesně.]','Měřák to [dokáže.]'],['Měřák umí [hodně.]','Přesně. Rychle. [Bez dohadů.]'],['photo-1682561477064-44fb2dfd82bf','50% 45%']],
+  ['/merici-technika-a-naradi/',['Měříte od oka?','[Změřte to přesně.]','Měřák to [dokáže.]'],['Měřák umí [hodně.]','Přesně. Rychle. [Bez dohadů.]'],['photo-1606206873764-fd15e242df52','50% 50%']],
   ['/elektronicke-multitooly/',['Baví vás elektronika?','[Hrajte si s ní naplno.]','Multitool to [dokáže.]'],['Multitool umí [hodně.]','Rádio. NFC. [Vlastní kód.]'],['photo-1762163516269-3c143e04175c','50% 50%']],
   ['/endoskopy-a-inspekcni-kamery/',['Nevidíte dovnitř?','[Podívejte se kamerou.]','Endoskop to [dokáže.]'],['Endoskop vidí [všude.]','Motor. Potrubí. [Za zdí.]'],['photo-1771340012319-0b4fca008b54','50% 55%']],
   ['/chytra-elektronika/',['Mluvíte s cizinci?','[Rozumějte jim hned.]','Chytré brýle to [dokážou.]'],['Brýle umí [hodně.]','Hudba. Hovory. [Překlad.]'],['photo-1783697458697-48abdba3061d','35% 30%']],

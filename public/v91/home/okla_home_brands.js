@@ -5,7 +5,11 @@
 (function(){
  'use strict';
  if(window.__oklaHomeBrandsV3)return;window.__oklaHomeBrandsV3=true;
- if(location.pathname!=='/'&&location.pathname!=='')return;
+ /* the homepage (its own island, after the news) and every category page (inside the content's island, right under the
+    category's long description at its end, okla_category_seo.js - kept there when the shop draws the listing anew) */
+ var HOME=location.pathname==='/'||location.pathname==='';
+ var CAT=!HOME&&/(^|\s)type-category(\s|$)/.test(document.body&&document.body.className||'');
+ if(!HOME&&!CAT)return;
  var brands=[
   ['ANENG','aneng.svg'],['Benetech','benetech.png'],['Flipper Devices','flipper.svg'],
   ['HABOTEST','habotest.svg'],['LAFVIN','lafvin.png'],['LILYGO','lilygo-wordmark.webp'],
@@ -14,14 +18,19 @@
  ];
  var NS='http://www.w3.org/2000/svg';
  function chevron(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p);return s}
+ var strip=null;
+ function anchorOf(){return HOME?document.getElementById('okla-news-v55'):document.querySelector('#content .okla-cat-about')}
  function mount(){
-  var news=document.getElementById('okla-news-v55');
+  var news=anchorOf();
   if(!news||!news.parentNode)return false;
-  var heading=news.querySelector('.okn-heading');if(heading)heading.textContent='Novinky';
-  var button=news.querySelector('.okn-button');if(button&&button.firstChild)button.firstChild.nodeValue='Všechny novinky';
-  if(document.getElementById('okla-brands-v1'))return true;
+  if(HOME){
+   var heading=news.querySelector('.okn-heading');if(heading)heading.textContent='Novinky';
+   var button=news.querySelector('.okn-button');if(button&&button.firstChild)button.firstChild.nodeValue='Všechny novinky';
+  }
+  var had=strip||document.getElementById('okla-brands-v1');
+  if(had){if(CAT&&news.nextElementSibling!==had)news.after(had);return true}
   var base=window.__oklaAssetBase||'';
-  var section=document.createElement('section');section.id='okla-brands-v1';section.setAttribute('aria-label','Značky v nabídce');
+  var section=document.createElement('section');section.id='okla-brands-v1';strip=section;section.setAttribute('aria-label','Značky v nabídce');
   var title=document.createElement('h2');title.className='okla-brands__title';title.textContent='Značky';section.appendChild(title);
   var shell=document.createElement('div');shell.className='okla-slider-shell okla-brands__shell';
   var viewport=document.createElement('div');viewport.className='okla-slider-viewport okla-brands__viewport';
@@ -119,6 +128,12 @@
  var tries=0;function retry(){if(mount())return;if(++tries<80)setTimeout(retry,125)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',retry,{once:true});else retry();
  window.addEventListener('load',mount,{once:true});
+ /* categories: the shop draws the listing anew (sorting, filters, paging) and the description with it - the same strip
+    goes back under it */
+ if(CAT&&window.MutationObserver){
+  var q=false,c=document.getElementById('content')||document.body;
+  new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;var a=anchorOf();if(a&&(!strip||a.nextElementSibling!==strip))mount()})}).observe(c,{childList:true,subtree:true});
+ }
 })();
 
 /* Phones: the brand row has no end - the logos are there three times and, once the finger lets go, the row is moved by
