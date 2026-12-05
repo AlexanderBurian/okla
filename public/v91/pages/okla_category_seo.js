@@ -388,10 +388,13 @@
   /* one size for all (each product's larger side), as large as the banner allows: the products stand in a row across
      the pictures' area (from its left edge to EDGE px off the banner's right edge), GAP px apart, on the banner's middle
      line, EDGE px free above and under them */
-  var pb=box.getBoundingClientRect(),left=pb.left,right=br.right-EDGE,span=right-left,GAP=Math.max(24,span*0.05);
+  /* (phones: the pictures stand above the text, so their own area is the frame, with a narrower margin) */
+  var pb=box.getBoundingClientRect(),phone=!window.matchMedia('(min-width:768px)').matches,M=phone?10:EDGE;
+  var left=phone?pb.left+M:pb.left,right=phone?pb.right-M:br.right-M,span=right-left,GAP=Math.max(phone?14:24,span*0.05);
+  var top=phone?pb.top:br.top,height=phone?pb.height:br.height;
   var tw=0,th=0;rows.forEach(function(o){var u=1/Math.max(o.w,o.h);tw+=o.w*u;th=Math.max(th,o.h*u)});
-  var S=Math.min((span-GAP*(rows.length-1))/tw,(br.height-2*EDGE)/th);
-  var x=left+(span-(tw*S+GAP*(rows.length-1)))/2,mid=br.top+br.height/2;
+  var S=Math.min((span-GAP*(rows.length-1))/tw,(height-2*(phone?4:M))/th);
+  var x=left+(span-(tw*S+GAP*(rows.length-1)))/2,mid=top+height/2;
   rows.forEach(function(o){
    var k=Math.max(0.4,S/Math.max(o.w,o.h)),cx=o.r.left+o.r.width/2,cy=o.r.top+o.r.height/2;
    var pcx=o.r.left+o.r.width*(o.b[0]+o.b[2])/2,pcy=o.r.top+o.r.height*(o.b[1]+o.b[3])/2,w=o.w*k;
