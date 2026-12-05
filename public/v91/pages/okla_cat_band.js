@@ -11,7 +11,7 @@
 
  var TEXT={
   cs:{title:'Nevíte si rady s výběrem?',sub:'Zeptejte se našeho AI poradce. Zná parametry všech produktů v obchodě.',
-      p:['Odpoví hned, i večer a o víkendu','Zná parametry všech produktů','Porovná modely podle vašich potřeb'],btn:'Zeptat se poradce'},
+      p:['Odpoví hned, i večer a o víkendu','Zná parametry všech produktů','Porovná modely za vás'],btn:'Zeptat se poradce'},
   sk:{title:'Neviete si rady s výberom?',sub:'Opýtajte sa nášho AI poradcu. Pozná parametre všetkých produktov v obchode.',
       p:['Odpovie hneď, aj večer a cez víkend','Pozná parametre všetkých produktov','Porovná modely podľa vašich potrieb'],btn:'Opýtať sa poradcu'},
   en:{title:'Not sure which one to choose?',sub:'Ask our AI adviser. It knows the specifications of every product in the shop.',
