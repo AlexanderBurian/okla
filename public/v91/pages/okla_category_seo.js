@@ -327,7 +327,7 @@
    var im=el('img');im.src=p.src;im.alt='';im.width=423;im.height=318;im.decoding='async';
    /* a few shop photos have a mirror reflection on the floor under the product: the picture is cut where the
       product ends (the share of the picture's height, measured on the photos) */
-   var cut=null;FLOOR.forEach(function(f){if(f[0].test(p.src))cut=f[1]});
+   var cut=null;FLOOR.forEach(function(f){if(f[0].test(p.src))cut=f[1]});a.__cut=cut;
    if(cut){var g='linear-gradient(180deg,#000 0,#000 '+cut+'%,transparent '+(cut+0.8)+'%)';im.style.setProperty('-webkit-mask-image',g,'important');im.style.setProperty('mask-image',g,'important')}
    im.addEventListener('load',fit);
    a.appendChild(im);pics.appendChild(a);
@@ -347,19 +347,68 @@
   if(!ro&&window.ResizeObserver){ro=new ResizeObserver(function(){fit()});ro.observe(banner)}
   fit();
  }
- /* the products are shown larger than their box (up to 1.5x), but never so large that they reach out of the banner or
-    near its edges: at least EDGE px of the banner stays free above, under and beside each picture */
- var EDGE=28,ro=null;
+ /* All the banner's products come out about as big as each other (the photos leave the product a different share of the
+    picture: a coil of cable fills it, a small camera sits in a lot of white): each photo's product is measured (where it
+    is not white), and every product is drawn so that its larger side is the same size - as large as the banner allows.
+    None of them ever reaches out of the banner or near its edges (EDGE px stay free), nor into its neighbour. */
+ var EDGE=28,NEAR=10,ro=null;
+ function measure(a){
+  if(a.__box!==undefined)return;
+  a.__box=null;
+  var im=a.querySelector('img');if(!im)return;
+  var t=new Image();t.crossOrigin='anonymous';
+  t.onload=function(){
+   try{
+    var W=160,H=Math.max(1,Math.round(W*t.naturalHeight/t.naturalWidth)),c=document.createElement('canvas');c.width=W;c.height=H;
+    var g=c.getContext('2d');g.drawImage(t,0,0,W,H);var d=g.getImageData(0,0,W,H).data;
+    var x0=W,y0=H,x1=-1,y1=-1,ylim=a.__cut?Math.floor(H*a.__cut/100):H;
+    for(var y=0;y<ylim;y++)for(var x=0;x<W;x++){var i=(y*W+x)*4;if(Math.min(d[i],d[i+1],d[i+2])<236&&d[i+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+    /* the photo is drawn with object-fit:contain in a 4:3 box: its place in the box */
+    var bw=1,bh=1,ar=t.naturalWidth/t.naturalHeight;if(ar>4/3)bh=(4/3)/ar;else bw=ar/(4/3);
+    if(x1>x0&&y1>y0)a.__box=[(1-bw)/2+bw*x0/W,(1-bh)/2+bh*y0/H,(1-bw)/2+bw*(x1+1)/W,(1-bh)/2+bh*(y1+1)/H];
+   }catch(e){}
+   fit();
+  };
+  t.onerror=function(){fit()};
+  t.src=im.currentSrc||im.src;
+ }
  function fit(){
   if(!banner||!banner.isConnected)return;
+  edge();
   var br=banner.getBoundingClientRect();if(!br.height)return;
-  banner.querySelectorAll('.okla-catban__pic').forEach(function(a){
+  var pics=[].slice.call(banner.querySelectorAll('.okla-catban__pic')),rows=[];
+  pics.forEach(function(a,n){
+   measure(a);
    var im=a.querySelector('img'),r=a.getBoundingClientRect();if(!im||!r.height||!r.width)return;
-   var cy=r.top+r.height/2,cx=r.left+r.width/2;
-   var sv=2*Math.min(cy-br.top-EDGE,br.bottom-EDGE-cy)/r.height,sh=2*Math.min(cx-br.left-EDGE,br.right-EDGE-cx)/r.width;
-   var k=Math.max(0.5,Math.min(1.5,sv,sh));
-   im.style.setProperty('transform','scale('+k.toFixed(3)+')','important');
+   var b=a.__box||[0,0,1,1],cx=r.left+r.width/2,cy=r.top+r.height/2;
+   /* the largest scale this product can take: its measured height within the banner's height less EDGE px above and
+      under it (it is moved to the banner's middle line), its sides EDGE px inside the banner and NEAR px off the
+      middle of the gap to each neighbour */
+   var prev=pics[n-1]&&pics[n-1].getBoundingClientRect(),next=pics[n+1]&&pics[n+1].getBoundingClientRect();
+   var L=prev?(prev.right+r.left)/2+NEAR:br.left+EDGE,R=next?(r.right+next.left)/2-NEAR:br.right-EDGE;
+   var lim=[(br.height-2*EDGE)/((b[3]-b[1])*r.height),(cx-L)/((0.5-b[0])*r.width),(R-cx)/((b[2]-0.5)*r.width)];
+   var kmax=Infinity;lim.forEach(function(v){if(v>0&&v<kmax)kmax=v});
+   rows.push({im:im,b:b,r:r,cy:cy,size:Math.max((b[2]-b[0])*r.width,(b[3]-b[1])*r.height),kmax:kmax});
   });
+  if(!rows.length)return;
+  /* one size for all: the product's larger side, as big as the most constrained one allows; each stands on the banner's
+     middle line */
+  var S=Infinity,mid=br.top+br.height/2;rows.forEach(function(o){S=Math.min(S,o.size*o.kmax)});
+  rows.forEach(function(o){
+   var k=Math.max(0.4,S/o.size),pcy=o.r.top+o.r.height*(o.b[1]+o.b[3])/2,dy=mid-o.cy-(pcy-o.cy)*k;
+   o.im.style.setProperty('transform','translateY('+dy.toFixed(1)+'px) scale('+k.toFixed(3)+')','important');
+  });
+ }
+ /* the banner reaches the content's right edge over its border, its top right corner rounded with the content's own
+    (the border's width changes with the page's zoom, so it is read, not written in the CSS) */
+ function edge(){
+  var c=document.getElementById('content');
+  if(!c||!window.matchMedia('(min-width:768px)').matches){['margin-right','margin-top','border-top-right-radius'].forEach(function(p){banner.style.removeProperty(p)});return}
+  var cs=getComputedStyle(c),m=(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderRightWidth)||0),rad=parseFloat(cs.borderTopRightRadius)||0;
+  banner.style.setProperty('margin-right',(-m)+'px','important');
+  /* over the top border too, so its rounded corner lies exactly on the content's */
+  if(!banner.previousElementSibling)banner.style.setProperty('margin-top',(-(parseFloat(cs.borderTopWidth)||0)-(parseFloat(cs.paddingTop)||0))+'px','important');
+  banner.style.setProperty('border-top-right-radius',rad+'px','important');
  }
  window.addEventListener('resize',function(){fit()});
  load().then(function(d){
