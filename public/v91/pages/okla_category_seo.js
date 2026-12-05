@@ -523,7 +523,7 @@
      the row must fit between the pod's ends (and EDGE px off the banner's right edge), neighbours apart */
   var S=Infinity;
   lay.forEach(function(l){S=Math.min(S,(l.foot-(topY+E))/(l.o.h*l.k))});
-  var GAP=phone?12:18,span=Math.min(2*rx*.94,(rightX-E)-(cx-rx*1.04)),tw=0;
+  var GAP=phone?6:6,span=Math.min(2*rx*.84,(rightX-E)-(cx-rx*1.04)),tw=0;
   lay.forEach(function(l){tw+=l.o.w*l.k});
   S=Math.min(S,(span-GAP*(n-1))/tw,phone?220:300);
   /* alone, it stands a little smaller - the light around it shows */

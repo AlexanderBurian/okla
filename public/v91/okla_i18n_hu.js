@@ -5,6 +5,7 @@
  attrRules:[[/^Do košíku (.+)$/,'Kosárba: '],[/^Přidat do košíku (.+)$/,'Kosárba: '],[/^Zobrazit kategorii (.+)$/,'Kategória megnyitása: '],[/^(.+) hlavní obrázek$/,'',' – fő kép']],
  cardMore:'...',
  dict:{
+  'Vyberte variantu':'Válasszon változatot','Momentálně nedostupné':'Jelenleg nem elérhető',
   'Váš nákupní košík je prázdný':'Az Ön kosara üres','Podívejte se na naši nabídku':'Nézze meg kínálatunkat',
   'Přejít na obsah':'Ugrás a tartalomra','Přihlášení k vašemu účtu':'Bejelentkezés a fiókjába','E-mail':'E-mail','Heslo':'Jelszó',
   'Nevyplňujte toto pole':'Ezt a mezőt ne töltse ki','Přihlásit se':'Bejelentkezés','Nová registrace':'Új regisztráció',
