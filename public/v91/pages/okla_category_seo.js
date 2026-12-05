@@ -216,8 +216,9 @@
 })();
 
 /* Okla category pages - a banner at the top of every category and subcategory, as on the big shops: a short headline,
-   two lines with the category's real starting price and a "Kup teď" button on the left; on the right the category's
-   own best-selling products (their shop photos, each a link to the product). The products and the price come from the
+   two lines with the category's real starting price and a "Kup teď" button on the left, white on a deep blue-violet
+   night with a few snowflakes; on the right a lilac pod in a Christmas garland under a column of light, and on it the
+   category's own best-selling products (their shop photos freed of their white, each a link to the product). The products and the price come from the
    shop itself (the category sorted by "Nejprodávanější"), so the banner never shows anything the category does not sell.
    Czech texts are written for each category; the other languages get the category's name and the starting price.
    A category without products gets no banner. */
@@ -270,7 +271,20 @@
 
  /* shop photos with a reflection under the product: [the photo, where the product ends (% of the height)] */
  var FLOOR=[[/lcr-p1-tester-soucastek---pohled-1\./,91.5],[/gm1010-digitalni-luxmetr---pohled-1\./,92.4],[/gm1351-digitalni-hlukomer---pohled-1\./,94.6]];
- function money(n,cur){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+cur}
+ /* the stage: a lilac pod in a Christmas garland (its picture's size; the ellipse of its top - centre and radii as
+    shares of the picture, measured on it) */
+ var POD={src:'v91/img/catban/okla-pod-xmas.webp',w:1400,h:467,cx:.488,cy:.3643,rx:.372,ry:.1979};
+ /* categories where one product says it all: it stands on the pod alone (when the category has it) */
+ var HERO=[[/^\/(elektronicke-multitooly|kapesni-platformy)\/$/,/flipper-one/],[/^\/endoskopy-a-inspekcni-kamery\/$/,/b313-/]];
+ var SVGNS='http://www.w3.org/2000/svg';
+ /* a six-armed crystal (a line drawing on a 48 grid) */
+ var CRYSTAL='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+
+  [0,60,120,180,240,300].map(function(a){return '<g transform="rotate('+a+' 24 24)"><path d="M24 24V3.5M24 10.5l-4.6-4.2M24 10.5l4.6-4.2M24 16.5l-3.4-3M24 16.5l3.4-3"/><circle cx="24" cy="3.5" r=".9" fill="currentColor" stroke="none"/></g>'}).join('')+
+  '<path d="M24 19.6l3.8 2.2v4.4L24 28.4l-3.8-2.2v-4.4z"/></g>';
+ /* where the banner's few snowflakes lie (left %, top %, size px, opacity) - in its free places: the corners, the gap
+    between the text and the stage, over the stage */
+ var FLAKES=[[3.2,10,15,.5],[27,7,12,.4],[41.5,14,20,.62],[47,62,14,.45],[52.5,8,13,.5],[58,30,24,.55],[90.5,9,18,.6],[95.5,46,13,.45],[85.5,30,11,.38],[35.5,80,16,.42],[63.5,74,12,.4]];
+ function money(n,cur){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+cur}
  /* the category's best sellers and its whole price range, from the shop's own listing */
  function load(){
   return fetch(base+'?order=bestseller',{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
@@ -299,12 +313,105 @@
   }).catch(function(){return null});
  }
 
+ /* A product photo without its white: the shop's photos stand on white, the banner is dark. All the white goes: the
+    white that reaches the photo's edges (with the product's soft shadow on it), and the white enclosed by the product -
+    inside a coil of cable, between two parts - wherever it is the photo's own white (as white as the background, or
+    walled in by the product's dark outline). The white of the product itself (a white case, a display's glare: lit,
+    shaded, framed by a light outline) stays. Along every cut the half-white pixels become half-transparent and lose
+    their white, so no light rim is left on the dark. The product is cut to its own outline. The larger photo the shop
+    has is used (sharp in the banner), the listing's one if that fails.
+    The cut-out is also measured, so the banner can leave out the products that do not stand well on the pod: a photo of
+    several loose pieces (two views of a board, a kit spread out) or a tangle of cables (a cable fills little of its own
+    outline). */
+ function big(src){return src.replace(/\/user\/shop\/[a-z_]+\//,'/user/shop/big/').replace(/\?.*$/,'')}
+ function cutout(src,cut,done){
+  var t=new Image();t.crossOrigin='anonymous';t.decoding='async';
+  var tried=false;
+  t.onerror=function(){if(tried){done(null);return}tried=true;t.src=src};
+  t.onload=function(){
+   try{
+    var M=720,s=Math.min(1,M/Math.max(t.naturalWidth,t.naturalHeight)),W=Math.max(1,Math.round(t.naturalWidth*s)),H=Math.max(1,Math.round(t.naturalHeight*s));
+    var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');g.drawImage(t,0,0,W,H);
+    var img=g.getImageData(0,0,W,H),d=img.data,N=W*H,bg=new Uint8Array(N),q=new Int32Array(N),qh=0,qt=0,i,x,y,p,o;
+    var ylim=cut?Math.floor(H*cut/100):H;
+    function mn(p){var o=p*4;return Math.min(d[o],d[o+1],d[o+2])}
+    function sat(p){var o=p*4;return Math.max(d[o],d[o+1],d[o+2])-Math.min(d[o],d[o+1],d[o+2])}
+    /* the background: white-ish (light and grey - the shadow under a product is light grey) reaching the edges */
+    function soft(p){return mn(p)>=214&&sat(p)<=16}
+    function push(p){if(!bg[p]&&soft(p)){bg[p]=1;q[qt++]=p}}
+    for(x=0;x<W;x++){push(x);push((H-1)*W+x)}
+    for(y=0;y<H;y++){push(y*W);push(y*W+W-1)}
+    while(qh<qt){p=q[qh++];x=p%W;y=(p-x)/W;if(x>0)push(p-1);if(x<W-1)push(p+1);if(y>0)push(p-W);if(y<H-1)push(p+W)}
+    for(y=ylim;y<H;y++)for(x=0;x<W;x++)bg[y*W+x]=1;
+    /* the enclosed white: each patch of white not reached from the edges, with what walls it in */
+    var seen=new Uint8Array(N);
+    function white(p){return mn(p)>=214&&sat(p)<=16}
+    for(i=0;i<N;i++){
+     if(bg[i]||seen[i]||!white(i))continue;
+     qh=0;qt=0;q[qt++]=i;seen[i]=1;var cs=0,bs=0,bn=0;
+     while(qh<qt){
+      p=q[qh++];x=p%W;y=(p-x)/W;cs+=mn(p);
+      var nb=[x>0?p-1:-1,x<W-1?p+1:-1,y>0?p-W:-1,y<H-1?p+W:-1];
+      for(var k=0;k<4;k++){var n=nb[k];if(n<0)continue;if(seen[n])continue;if(!bg[n]&&white(n)){seen[n]=1;q[qt++]=n}else if(!bg[n]){bs+=mn(n);bn++}}
+     }
+     if(qt<4)continue;
+     var cm=cs/qt,bm=bn?bs/bn:255;
+     /* the photo's white seen through the product: walled in by dark (a coil, a frame - a clear lens), or as white as
+        the background itself */
+     if((bm<150&&cm>=228)||(bm<165&&cm>=236)||(cm>=250.5&&bm<205)||(cm>=252&&bm<215))for(k=0;k<qt;k++)bg[q[k]]=1;
+    }
+    var x0=W,y0=H,x1=-1,y1=-1;
+    for(y=0;y<H;y++)for(x=0;x<W;x++){
+     i=y*W+x;o=i*4;
+     if(bg[i]){d[o+3]=0;continue}
+     /* on a cut (white next to it): as transparent as it is light, its colour freed of the white */
+     var edge=(x>0&&bg[i-1])||(x<W-1&&bg[i+1])||(y>0&&bg[i-W])||(y<H-1&&bg[i+W]);
+     if(edge){
+      var a=Math.max(0,Math.min(1,(250-mn(i))/70));
+      if(a<.04){d[o+3]=0;continue}
+      for(k=0;k<3;k++)d[o+k]=Math.max(0,Math.min(255,Math.round((d[o+k]-(1-a)*255)/a)));
+      d[o+3]=Math.round(a*255);
+     }
+     if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+    }
+    if(x1<x0||y1<y0){done(null);return}
+    /* the measure: the solid pieces (8-connected) and how much of its own outline's box the product fills */
+    var lab=new Uint8Array(N),sizes=[],tot=0;
+    for(i=0;i<N;i++){
+     if(lab[i]||d[i*4+3]<128)continue;
+     qh=0;qt=0;q[qt++]=i;lab[i]=1;
+     while(qh<qt){p=q[qh++];x=p%W;y=(p-x)/W;
+      for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){var xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;var n2=yy*W+xx;if(!lab[n2]&&d[n2*4+3]>=128){lab[n2]=1;q[qt++]=n2}}}
+     sizes.push(qt);tot+=qt;
+    }
+    var bigs=sizes.filter(function(v){return v>=tot*.1}).length,bits=sizes.filter(function(v){return v<tot*.1&&v>=tot*.0025}).length;
+    var fill=tot/((x1-x0+1)*(y1-y0+1)),rim=0;
+    /* cut off by the photo's edge (a cable running out of the picture): not whole */
+    for(x=0;x<W;x++){if(d[x*4+3]>=128)rim++;if(ylim>=H&&d[((H-1)*W+x)*4+3]>=128)rim++}
+    for(y=0;y<Math.min(H,ylim);y++){if(d[(y*W)*4+3]>=128)rim++;if(d[(y*W+W-1)*4+3]>=128)rim++}
+    g.putImageData(img,0,0);
+    var cw=x1-x0+1,ch=y1-y0+1,o2=document.createElement('canvas');o2.width=cw;o2.height=ch;
+    o2.getContext('2d').drawImage(c,x0,y0,cw,ch,0,0,cw,ch);
+    done({cv:o2,fill:fill,bigs:bigs,bits:bits,whole:bigs===1&&bits<=2&&fill>=.34&&rim<=3,rim:rim,score:fill-.15*(bigs-1)-.03*bits});
+   }catch(e){done(null)}
+  };
+  t.src=big(src);
+ }
+
  function build(){
   var lg=lang(),S=L[lg]||L.cs,t=T[base];
   var h1=document.querySelector('#content h1');
   var price=data.min?money(data.min,data.cur):'';
-  var sec=el('section','okla-catban');sec.id='okla-catban';
+  var sec=el('section','okla-catban okla-catban--xmas');sec.id='okla-catban';
   sec.setAttribute('aria-label',(h1?h1.textContent.trim():'')||'Kategorie');
+  /* the snowflakes */
+  var fx=el('div','okla-catban__fx');fx.setAttribute('aria-hidden','true');
+  FLAKES.forEach(function(f){
+   var s=document.createElementNS(SVGNS,'svg');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('class','okla-catban__flake');
+   s.style.cssText='left:'+f[0]+'%;top:'+f[1]+'%;width:'+f[2]+'px;height:'+f[2]+'px;opacity:'+f[3]+';stroke-width:'+(48/f[2]*1.15).toFixed(2);
+   s.innerHTML=CRYSTAL;fx.appendChild(s);
+  });
+  sec.appendChild(fx);
   var tx=el('div','okla-catban__tx');
   if(lg==='cs'&&t){
    tx.appendChild(el('p','okla-catban__h',t[0]));
@@ -324,18 +431,42 @@
   });
   tx.appendChild(btn);
   sec.appendChild(tx);
-  var pics=el('div','okla-catban__pics okla-catban__pics--'+data.picks.length);
-  data.picks.forEach(function(p){
-   var a=el('a','okla-catban__pic');a.href=p.href;a.setAttribute('aria-label',p.name);
-   var im=el('img');im.src=p.src;im.alt='';im.width=423;im.height=318;im.decoding='async';
-   /* a few shop photos have a mirror reflection on the floor under the product: the picture is cut where the
-      product ends (the share of the picture's height, measured on the photos) */
-   var cut=null;FLOOR.forEach(function(f){if(f[0].test(p.src))cut=f[1]});a.__cut=cut;
-   if(cut){var g='linear-gradient(180deg,#000 0,#000 '+cut+'%,transparent '+(cut+0.8)+'%)';im.style.setProperty('-webkit-mask-image',g,'important');im.style.setProperty('mask-image',g,'important')}
-   im.addEventListener('load',fit);
-   a.appendChild(im);pics.appendChild(a);
+  /* the stage: a glow behind the pod, the column of light rising from its top (with a few motes floating up in it),
+     the pod, the light on its top, the products standing on it */
+  var st=el('div','okla-catban__stage');
+  var halo=el('div','okla-catban__halo'),beam=el('div','okla-catban__beam'),pod=el('img','okla-catban__pod'),lit=el('div','okla-catban__lit');
+  [halo,beam,lit].forEach(function(n){n.setAttribute('aria-hidden','true')});
+  for(var m=0;m<14;m++){
+   var mo=el('i','okla-catban__mote');
+   mo.style.cssText='left:'+(6+Math.random()*88).toFixed(1)+'%;width:'+(1.6+Math.random()*1.8).toFixed(1)+'px;height:'+(1.6+Math.random()*1.8).toFixed(1)+'px;animation-duration:'+(7+Math.random()*7).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s';
+   beam.appendChild(mo);
+  }
+  pod.src=(window.__oklaAssetBase||'')+POD.src;pod.alt='';pod.width=POD.w;pod.height=POD.h;pod.decoding='async';
+  pod.addEventListener('load',fit);
+  st.append(halo,beam,pod,lit);
+  /* the products: the best sellers in their order, those that stand well on the pod (whole, compact - not a tangle of
+     cables or a set of loose pieces), three at most; the next best sellers take the place of those left out. If none
+     of them is whole, the most compact one stands there alone. */
+  var cands=data.picks.concat(data.more||[]),res=[],left=cands.length;
+  sec.__cands=res;
+  cands.forEach(function(p,ix){
+   var cut=null;FLOOR.forEach(function(f){if(f[0].test(p.src))cut=f[1]});
+   cutout(p.src,cut,function(r){res[ix]=r&&{src:p.src,fill:+r.fill.toFixed(3),bigs:r.bigs,bits:r.bits,rim:r.rim,whole:r.whole,cv:r.cv,score:r.score};if(--left===0)choose()});
   });
-  sec.appendChild(pics);
+  function choose(){
+   var ok=[],hero=null;HERO.forEach(function(h){if(h[0].test(base))hero=h[1]});
+   if(hero)res.forEach(function(r,ix){if(r&&!ok.length&&hero.test(r.src))ok.push([cands[ix],r])});
+   if(!ok.length)res.forEach(function(r,ix){if(r&&r.whole&&ok.length<3)ok.push([cands[ix],r])});
+   if(!ok.length){var best=null;res.forEach(function(r,ix){if(r&&(!best||r.score>best[1].score))best=[cands[ix],r]});if(best)ok=[best]}
+   ok.forEach(function(o){
+    var p=o[0],a=el('a','okla-catban__pic is-ready');a.href=p.href;a.setAttribute('aria-label',p.name);
+    var sh=el('span','okla-catban__shadow');sh.setAttribute('aria-hidden','true');
+    var cv=o[1].cv;cv.className='okla-catban__img';cv.setAttribute('role','presentation');
+    a.append(sh,cv);a.__cv=cv;st.appendChild(a);
+   });
+   fit();
+  }
+  sec.appendChild(st);
   return sec;
  }
 
@@ -350,63 +481,62 @@
   if(!ro&&window.ResizeObserver){ro=new ResizeObserver(function(){fit()});ro.observe(banner)}
   fit();
  }
- /* All the banner's products come out about as big as each other (the photos leave the product a different share of the
-    picture: a coil of cable fills it, a small camera sits in a lot of white): each photo's product is measured (where it
-    is not white), and every product is drawn so that its larger side is the same size - as large as the banner allows.
-    None of them ever reaches out of the banner or near its edges (EDGE px stay free), nor into its neighbour (they are
-    laid out in a row by their measured edges, not by their pictures' boxes). */
- var EDGE=32,ro=null;
- function measure(a){
-  if(a.__box!==undefined)return;
-  a.__box=null;
-  var im=a.querySelector('img');if(!im)return;
-  var t=new Image();t.crossOrigin='anonymous';
-  t.onload=function(){
-   try{
-    var W=160,H=Math.max(1,Math.round(W*t.naturalHeight/t.naturalWidth)),c=document.createElement('canvas');c.width=W;c.height=H;
-    var g=c.getContext('2d');g.drawImage(t,0,0,W,H);var d=g.getImageData(0,0,W,H).data;
-    var x0=W,y0=H,x1=-1,y1=-1,ylim=a.__cut?Math.floor(H*a.__cut/100):H;
-    for(var y=0;y<ylim;y++)for(var x=0;x<W;x++){var i=(y*W+x)*4;if(Math.min(d[i],d[i+1],d[i+2])<236&&d[i+3]>40){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
-    /* the photo is drawn with object-fit:contain in a 4:3 box: its place in the box */
-    var bw=1,bh=1,ar=t.naturalWidth/t.naturalHeight;if(ar>4/3)bh=(4/3)/ar;else bw=ar/(4/3);
-    if(x1>x0&&y1>y0)a.__box=[(1-bw)/2+bw*x0/W,(1-bh)/2+bh*y0/H,(1-bw)/2+bw*(x1+1)/W,(1-bh)/2+bh*(y1+1)/H];
-   }catch(e){}
-   fit();
-  };
-  t.onerror=function(){fit()};
-  t.src=im.currentSrc||im.src;
- }
+ /* The stage, measured: the pod is laid out by the CSS; from its picture the ellipse of its top is known, and on it
+    the rest is placed - the column of light exactly as wide as the top and rising from it to the banner's top edge, the
+    light on the top, and the products standing on it: the best seller in the middle, a little further back, the others
+    in front of it on either side, a little smaller. All products come out about as big as each other (each one's larger
+    side the same), as large as the banner allows: none ever reaches its top edge or the banner's right one (EDGE px
+    stay free) nor out over the pod's ends. */
+ var EDGE=26,ro=null;
+ function px(n,v){n.style.setProperty(v[0],v[1].toFixed(1)+'px','important')}
  function fit(){
   if(!banner||!banner.isConnected)return;
   edge();
-  var br=banner.getBoundingClientRect(),box=banner.querySelector('.okla-catban__pics');if(!br.height||!box)return;
-  var pics=[].slice.call(banner.querySelectorAll('.okla-catban__pic')),rows=[];
-  pics.forEach(function(a){
-   measure(a);
-   var im=a.querySelector('img'),r=a.getBoundingClientRect();if(!im||!r.height||!r.width)return;
-   var b=a.__box||[0,0,1,1];
-   rows.push({im:im,b:b,r:r,w:(b[2]-b[0])*r.width,h:(b[3]-b[1])*r.height});
-  });
-  if(!rows.length)return;
-  /* one size for all (each product's larger side), as large as the banner allows: the products stand in a row across
-     the pictures' area (from its left edge to EDGE px off the banner's right edge), GAP px apart, on the banner's middle
-     line, EDGE px free above and under them */
-  /* (phones: the pictures stand above the text, so their own area is the frame, with a narrower margin) */
-  var pb=box.getBoundingClientRect(),phone=!window.matchMedia('(min-width:768px)').matches,M=phone?10:EDGE;
-  var left=phone?pb.left+M:pb.left,right=phone?pb.right-M:br.right-M,span=right-left,GAP=Math.max(phone?14:24,span*0.05);
-  var top=phone?pb.top:br.top,height=phone?pb.height:br.height;
-  var tw=0,th=0;rows.forEach(function(o){var u=1/Math.max(o.w,o.h);tw+=o.w*u;th=Math.max(th,o.h*u)});
-  var S=Math.min((span-GAP*(rows.length-1))/tw,(height-2*(phone?4:M))/th);
-  var x=left+(span-(tw*S+GAP*(rows.length-1)))/2,mid=top+height/2;
-  rows.forEach(function(o){
-   var k=Math.max(0.4,S/Math.max(o.w,o.h)),cx=o.r.left+o.r.width/2,cy=o.r.top+o.r.height/2;
-   var pcx=o.r.left+o.r.width*(o.b[0]+o.b[2])/2,pcy=o.r.top+o.r.height*(o.b[1]+o.b[3])/2,w=o.w*k;
-   var dx=(x+w/2)-cx-(pcx-cx)*k,dy=mid-cy-(pcy-cy)*k;x+=w+GAP;
-   o.im.style.setProperty('transform','translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale('+k.toFixed(3)+')','important');
-   /* the picture's white beyond the product is cut away, so the enlarged picture never covers the text or "Kup teď"
-      (nor takes their clicks) */
-   var P=1.5,c=o.b.map(function(v){return Math.max(0,Math.min(100,v*100))});
-   o.im.style.setProperty('clip-path','inset('+Math.max(0,c[1]-P).toFixed(1)+'% '+Math.max(0,100-c[2]-P).toFixed(1)+'% '+Math.max(0,100-c[3]-P).toFixed(1)+'% '+Math.max(0,c[0]-P).toFixed(1)+'%)','important');
+  var st=banner.querySelector('.okla-catban__stage'),pod=banner.querySelector('.okla-catban__pod');if(!st||!pod)return;
+  var sr=st.getBoundingClientRect(),pr=pod.getBoundingClientRect(),br=banner.getBoundingClientRect();
+  if(!pr.width||!sr.width)return;
+  /* the CSS zoom of the page: lengths are set in the stage's own pixels */
+  var z=sr.width/(st.offsetWidth||sr.width);
+  var L0=(pr.left-sr.left)/z,T0=(pr.top-sr.top)/z,PW=pr.width/z,PH=pr.height/z;
+  var cx=L0+PW*POD.cx,cy=T0+PH*POD.cy,rx=PW*POD.rx,ry=PH*POD.ry;
+  var topY=(br.top-sr.top)/z,rightX=(br.right-sr.left)/z;
+  var phone=!window.matchMedia('(min-width:768px)').matches,E=phone?12:EDGE;
+  /* the column of light: from the banner's top (or a little above the stage on phones) down to the front edge of the
+     pod's top, its bottom rounded like the ellipse */
+  var beam=banner.querySelector('.okla-catban__beam'),lit=banner.querySelector('.okla-catban__lit'),halo=banner.querySelector('.okla-catban__halo');
+  var bTop=phone?Math.max(topY,cy-rx*1.05):topY;
+  [['left',cx-rx],['top',bTop],['width',2*rx],['height',cy+ry-bTop]].forEach(function(v){px(beam,v)});
+  beam.style.setProperty('border-radius','0 0 50% 50% / 0 0 '+ry.toFixed(1)+'px '+ry.toFixed(1)+'px','important');
+  [['left',cx-rx],['top',cy-ry],['width',2*rx],['height',2*ry]].forEach(function(v){px(lit,v)});
+  [['left',cx-rx*1.45],['top',cy-rx*.95],['width',rx*2.9],['height',rx*1.6]].forEach(function(v){px(halo,v)});
+  /* the products: the best seller in the middle (back), the second on the left, the third on the right (front) */
+  var pics=[].slice.call(banner.querySelectorAll('.okla-catban__pic.is-ready'));
+  [].slice.call(banner.querySelectorAll('.okla-catban__pic:not(.is-ready)')).forEach(function(a){a.style.setProperty('display','none','important')});
+  if(!pics.length)return;
+  var n=pics.length,items=pics.map(function(a){var w=a.__cv.width,h=a.__cv.height,m=Math.max(w,h);return {a:a,w:w/m,h:h/m}});
+  /* where each stands: [its centre's x as a share of the radius, its foot's depth (-1 the back edge .. 1 the front),
+     its size] */
+  var spots=n===1?[[0,.02,1]]:n===2?[[-.4,.12,1],[.4,.12,1]]:[[0,-.28,1],[-.6,.32,.8],[.6,.32,.8]];
+  var order=n===3?[1,0,2]:n===2?[0,1]:[0];  /* left to right: which product stands where */
+  var lay=order.map(function(k){var o=items[k],sp=spots[k];return {o:o,sx:sp[0],foot:cy+ry*sp[1],k:sp[2]}});
+  /* one size S (a product's larger side, before its spot's own share): the tallest must stay EDGE px under the top,
+     the row must fit between the pod's ends (and EDGE px off the banner's right edge), neighbours apart */
+  var S=Infinity;
+  lay.forEach(function(l){S=Math.min(S,(l.foot-(topY+E))/(l.o.h*l.k))});
+  var GAP=phone?12:18,span=Math.min(2*rx*.94,(rightX-E)-(cx-rx*1.04)),tw=0;
+  lay.forEach(function(l){tw+=l.o.w*l.k});
+  S=Math.min(S,(span-GAP*(n-1))/tw,phone?220:300);
+  /* alone, it stands a little smaller - the light around it shows */
+  if(n===1)S*=.82;
+  /* across: the row is centred on the pod; each product as wide as it is, GAP apart */
+  var x=cx-(tw*S+GAP*(n-1))/2;
+  if(x+tw*S+GAP*(n-1)>rightX-E)x=rightX-E-(tw*S+GAP*(n-1));
+  lay.forEach(function(l,i){
+   var w=l.o.w*l.k*S,h=l.o.h*l.k*S,a=l.o.a;
+   a.style.removeProperty('display');
+   [['left',x],['top',l.foot-h],['width',w],['height',h]].forEach(function(v){px(a,v)});
+   a.style.setProperty('z-index',String(n===3&&i===1?6:7),'important');
+   x+=w+GAP;
   });
  }
  /* the banner reaches the content's right edge over its border, its top right corner rounded with the content's own
