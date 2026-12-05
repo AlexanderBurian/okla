@@ -23,9 +23,9 @@
  var ASK=[
   ['/merici-technika-a-naradi/','Který měřák je ten pravý?'],
   ['/elektronicke-multitooly/','Který multitool se vám hodí?'],
-  ['/endoskopy-a-inspekcni-kamery/','Jakou sondu a délku kabelu zvolit?'],
+  ['/endoskopy-a-inspekcni-kamery/','Jakou sondu a kabel zvolit?'],
   ['/chytra-elektronika/','Co všechno zvládnou chytré brýle?'],
-  ['/prakticke-vychytavky/','Hledáte pomocníka do auta nebo domácnosti?'],
+  ['/prakticke-vychytavky/','Pomocník do auta i domácnosti?'],
   ['/designove-gadgety/','Hledáte dárek, který potěší?'],
   ['/projektory-a-obraz/','Bude to fungovat s vaší televizí?'],
   ['/prislusenstvi/','Hodí se to k vašemu zařízení?']
