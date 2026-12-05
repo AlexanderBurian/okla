@@ -19,7 +19,7 @@
  var forced=/(^|#|&)okla-snow\b/.test(location.hash);
  var m=new Date().getMonth(),day=new Date().getDate();
  if(!forced&&!(m===11||m===0||m===1||(m===10&&day>=20)))return;
- if(!/(^|\s)type-(index|category|detail)(\s|$)/.test(b.className)||/(^|\s)ordering-process(\s|$)/.test(b.className))return;
+ if(!/(^|\s)type-(index|category|detail)(\s|$)/.test(b.className)||/(^|\s)ordering-process(\s|$)/.test(b.className)||d.querySelector('#content .empty-content-category'))return;
  var HOME=/(^|\s)type-index(\s|$)/.test(b.className),INK=HOME?'#6f9be0':'#fff',DIM=1;
  var mqPc=window.matchMedia('(min-width:992px)'),mqCalm=window.matchMedia('(prefers-reduced-motion: reduce)');
 

@@ -34,7 +34,10 @@
    if(location.pathname.indexOf(p)===0||document.querySelector('.breadcrumbs a[href*="'+p+'"],#navigation-breadcrumbs a[href*="'+p+'"]'))return STAGES[i]}
   return null;
  }
- function measurePage(){STAGE=stageFor();return !!STAGE}
+ /* a category without products yet is a short page: no stage (it would stand far below the page) - the plain look of
+    the text pages (white turning into the light grey-blue, the side pictures) */
+ function emptyCategory(){return !!document.querySelector('#content .empty-content-category')}
+ function measurePage(){STAGE=emptyCategory()?null:stageFor();return !!STAGE}
  function onProduct(){var b=document.body;return !!b&&(/(^|\s)type-(product|detail)(\s|$)/.test(b.className)||!!document.querySelector('#content .p-detail'))}
  function xmasFor(){
   var xs=STAGES.filter(function(s){return s.xmas});if(!xs.length)return null;
@@ -174,12 +177,14 @@
   if(measurePage()){buildPod();return}
   /* the Christmas stages come in the rotation too: on a product page (the stage of the product's own category when it has
      one, otherwise one of them) 60 % of the time, on the other pages (not the homepage) 40 % */
-  if(!isHome()&&(location.hash==='#okla-xmas'||Math.random()<(onProduct()?0.6:0.4))){STAGE=xmasFor();if(STAGE){buildPod();return}}
+  if(!isHome()&&!emptyCategory()&&(location.hash==='#okla-xmas'||Math.random()<(onProduct()?0.6:0.4))){STAGE=xmasFor();if(STAGE){buildPod();return}}
   /* Every page without its own category stage rotates the remaining side-art treatments. */
   var pick=shuffled(RIGHT.slice());
   var r=Math.random();
-  if(location.hash==='#okla-spot'||(location.hash!=='#okla-promo'&&r<0.25)){buildSpot();return}
-  if(r<0.5||location.hash==='#okla-promo'){buildPromo();return}
+  if(!emptyCategory()){
+   if(location.hash==='#okla-spot'||(location.hash!=='#okla-promo'&&r<0.25)){buildSpot();return}
+   if(r<0.5||location.hash==='#okla-promo'){buildPromo();return}
+  }
   block('okla-side-left','left',
    '<a class="okla-side-art__link" href="/obchodni-podminky/">'+
    '<div class="okla-side-art__img okla-side-art__img--phone" role="img" aria-label="Ruka s telefonem Okla"></div>'+

@@ -553,7 +553,7 @@ html body #content-wrapper aside.sidebar.sidebar-left .box-onlinePayments img{
 
 /* ---------- Empty category ("Produkty teprve připravujeme") ----------
    The same look as the empty cart (okla_empty_states.css): a blue line drawing of a parcel on a light blue circle
-   instead of Shoptet's grey icon-font box, the dark headline, one grey line and the blue button, in the page's own
+   instead of Shoptet's grey icon-font box, the dark headline and the blue button, in the page's own
    white island (no card of its own). */
 html body #content .empty-content-category{
   max-width:560px!important;margin:24px auto 40px!important;padding:24px 20px 8px!important;box-sizing:border-box!important;
@@ -562,8 +562,8 @@ html body #content .empty-content-category{
 }
 html body #content .empty-content-category::before{
   content:""!important;display:block!important;width:150px!important;height:150px!important;margin:0 auto 26px!important;
-  /* the same picture style as the empty cart: a blue line drawing (a parcel) on a light blue circle */
-  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%23eaf1fd%22%2F%3E%3Cpath%20d%3D%22M36%2045%2060%2033l24%2012v30L60%2087%2036%2075z%22%20stroke%3D%22%230859d8%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M36%2045l24%2012%2024-12M60%2057v30%22%20stroke%3D%22%230859d8%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22m48%2039%2024%2012%22%20stroke%3D%22%23a9c4ef%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important;
+  /* a parcel (taped, its faces in light blues) with a small clock in front: products on the way; on a light blue circle */
+  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%20120%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%23eaf1fd%22%2F%3E%3Cpath%20d%3D%22M34%2044%2060%2057v31L34%2075z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M86%2044%2060%2057v31l26-13z%22%20fill%3D%22%23dce8fc%22%2F%3E%3Cpath%20d%3D%22M60%2031%2086%2044%2060%2057%2034%2044z%22%20fill%3D%22%23c4d8fa%22%2F%3E%3Cpath%20d%3D%22M47%2037.5%2073%2050.5v12%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M60%2031%2086%2044v31L60%2088%2034%2075V44z%22%20stroke%3D%22%230859d8%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M34%2044%2060%2057%2086%2044M60%2057v31%22%20stroke%3D%22%230859d8%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2285%22%20cy%3D%2281%22%20r%3D%2214%22%20fill%3D%22%23fff%22%20stroke%3D%22%230859d8%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M85%2074v7.5l5%203%22%20stroke%3D%22%230859d8%22%20stroke-width%3D%223.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important;
 }
 html body #content .empty-content-category h2{
   margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;
@@ -575,6 +575,9 @@ html body #content .empty-content-category p{
   margin:0 0 26px!important;padding:0!important;font:400 15px/1.5 "Open Sans",Arial,sans-serif!important;color:#46556a!important;
 }
 html body #content .empty-content-category p:last-child{margin:0!important}
+/* one line only: the headline and the button (the shop's "Můžete se ale podívat na ostatní kategorie." goes) */
+html body #content .empty-content-category h2{margin-bottom:26px!important}
+html body #content .empty-content-category h2+p:not(:last-child){display:none!important}
 html body #content .empty-content-category .btn{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   min-width:210px!important;height:50px!important;margin:0!important;padding:0 28px!important;box-sizing:border-box!important;
