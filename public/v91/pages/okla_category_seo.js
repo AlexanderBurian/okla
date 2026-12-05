@@ -352,7 +352,7 @@
     is not white), and every product is drawn so that its larger side is the same size - as large as the banner allows.
     None of them ever reaches out of the banner or near its edges (EDGE px stay free), nor into its neighbour (they are
     laid out in a row by their measured edges, not by their pictures' boxes). */
- var EDGE=28,ro=null;
+ var EDGE=32,ro=null;
  function measure(a){
   if(a.__box!==undefined)return;
   a.__box=null;
@@ -388,7 +388,7 @@
   /* one size for all (each product's larger side), as large as the banner allows: the products stand in a row across
      the pictures' area (from its left edge to EDGE px off the banner's right edge), GAP px apart, on the banner's middle
      line, EDGE px free above and under them */
-  var pb=box.getBoundingClientRect(),left=pb.left,right=br.right-EDGE,span=right-left,GAP=Math.max(18,span*0.05);
+  var pb=box.getBoundingClientRect(),left=pb.left,right=br.right-EDGE,span=right-left,GAP=Math.max(24,span*0.05);
   var tw=0,th=0;rows.forEach(function(o){var u=1/Math.max(o.w,o.h);tw+=o.w*u;th=Math.max(th,o.h*u)});
   var S=Math.min((span-GAP*(rows.length-1))/tw,(br.height-2*EDGE)/th);
   var x=left+(span-(tw*S+GAP*(rows.length-1)))/2,mid=br.top+br.height/2;
