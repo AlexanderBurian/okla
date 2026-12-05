@@ -288,7 +288,7 @@ var BUNDLES=[
  /* Homepage: the articles from Shoptet's list, layout, banners, search, the category circles (and no left sidebar on PC) */
  ['02-home','home',['v91/core/okla_articles.js','v91/home/okla_news_native_images.js','v91/home/okla_home.css','v91/home/okla_home.js','v91/home/okla_home_banners.css','v91/home/okla_home_banners.js','v91/home/okla_home_search.js','v91/home/okla_home_categories.css','v91/home/okla_home_categories.js','v91/home/okla_home_deals.css','v91/home/okla_home_deals.js','v91/home/okla_home_promo.css','v91/home/okla_home_promo.js','v91/home/okla_home_bands.css','v91/home/okla_home_bands.js','v91/home/okla_home_chips.js']],
  /* Side banners and the product catalogue (prices, stock, names) */
- ['03-catalog','all',['v91/core/okla_home_side.css','v91/core/okla_home_side.js','okla_v86_catalog.js','v91/core/okla_live_catalog.js']],
+ ['03-catalog','all',['v91/core/okla_home_side.css','v91/core/okla_home_side.js','v91/core/okla_snow.js','okla_v86_catalog.js','v91/core/okla_live_catalog.js']],
  /* Product page: the description's own styles (product texts imported into Shoptet), layout, cross-sell */
  ['04-product','product',['content-v91/layout.css','v91/product/okla_detail.css','v91/product/okla_detail.js','v91/product/okla_cross_sell.css','v91/core/okla_addons.js','v91/product/okla_cross_sell.js']],
  /* Navigation, phone shell, product cards, native pages, sidebar */
