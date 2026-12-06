@@ -86,12 +86,12 @@
  function trustBar(detail){if(q('.ok86-trust'))return;
   var strip=el('section','ok86-trust');strip.setAttribute('aria-label','Informace k nákupu');
   var facts=[
-   ['M3 7h18 M7 3v8 M17 3v8 M5 21h14', 'Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
-   ['M12 3 4 7v6c0 5 4 8 8 9 4-1 8-4 8-9V7z','Zákonná odpovědnost za vady 24 měsíců','/reklamacni-rad/'],
-   ['M3 7h18v12H3z M3 11h18','Doprava a platba v košíku před objednávkou','/doprava-a-platba/'],
-   ['M3 5h18v14H3z M3 6l9 7 9-7','Kontakt: podpora@okla.cz','mailto:podpora@okla.cz']
+   ['return','Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
+   ['shield','Zákonná odpovědnost za vady 24 měsíců','/reklamacni-rad/'],
+   ['card','Doprava a platba v košíku před objednávkou','/doprava-a-platba/'],
+   ['mail','Kontakt: podpora@okla.cz','mailto:podpora@okla.cz']
   ];
-  facts.forEach(([path,title,href])=>{var box=el('div');box.append(svgIcon(path));var a=el('a',null,title);a.href=href;box.append(a);strip.append(box)});
+  facts.forEach(([icon,title,href])=>{var box=el('div');box.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(icon,'ok86-trust__icon'))||'');var a=el('a',null,title);a.href=href;box.append(a);strip.append(box)});
   var related=q('.ok86-related:not(.okla-bt)');var detailEnd=related||q('.p-detail-tabs-wrapper,.p-details-tabs-wrapper')||detail;
   detailEnd.after(strip);
  }
@@ -99,12 +99,6 @@
     solid pictogram in our blue - the look of the big shops' benefit lists (okla_detail_alza.css). The pictograms are
     drawn on their own 20 px grid: shown at 20 px every straight edge lies on a pixel edge, so they are as sharp as the
     text (the truck's window is a hole, so it works on any background). */
- var SOLID={
-  shield:'<path d="M10 1 17 3.5V9c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V3.5z" fill="currentColor"/>',
-  truck:'<path d="M2 3h9a1 1 0 0 1 1 1v8H1V4a1 1 0 0 1 1-1zM12 6h4.2a1 1 0 0 1 .8.4l2.8 3.5a1 1 0 0 1 .2.6V11a1 1 0 0 1-1 1h-7zM13 7v3h4.3l-2.2-3z" fill="currentColor" fill-rule="evenodd"/><circle cx="5" cy="15" r="2" fill="currentColor"/><circle cx="16" cy="15" r="2" fill="currentColor"/>',
-  back:'<path d="M7 3 1 8l6 5V9h6a3 3 0 0 1 0 6H5v2h8a5 5 0 0 0 0-10H7z" fill="currentColor"/>',
-  mail:'<rect x="1" y="4" width="18" height="12" rx="2" fill="currentColor"/><path d="m3 6 7 5 7-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
- };
  function buyBenefits(buy){if(q('.ok86-benefits',buy))return;
   var list=el('ul','ok86-benefits ok86-benefits--solid');list.setAttribute('aria-label','Informace k nákupu');
   [
@@ -112,7 +106,7 @@
    ['truck','Dopravu vyberete v košíku','/doprava-a-platba/'],
    ['back','Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
    ['mail','Poradíme: podpora@okla.cz','mailto:podpora@okla.cz']
-  ].forEach(([ic,title,href])=>{var li=el('li');li.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">'+SOLID[ic]+'</svg>');var a=el('a',null,title);a.href=href;li.append(a);list.append(li)});
+  ].forEach(([ic,title,href])=>{var li=el('li');var pic=ic==='back'?'return':ic;li.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(pic,'ok86-benefit__icon'))||'');var a=el('a',null,title);a.href=href;li.append(a);list.append(li)});
   var anchor=q('.add-to-cart',buy)||q('.p-final-price-wrapper',buy);
   if(anchor)anchor.after(list);
  }
