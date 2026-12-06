@@ -382,23 +382,6 @@ html body.type-product #content .p-detail .availability-value{
 #ok86-parameters table.detail-parameters th{width:32%;color:#6b6b6b;font-weight:400}
 #ok86-parameters table.detail-parameters td{color:#1d1d1d;font-weight:400}
 #ok86-parameters table.detail-parameters .row-header-label-colon{display:none}
-/* Product-detail-only quality marker. The main gallery clips the square that
-   carries the diagonal strip, leaving a clean green corner ribbon. */
-html body:is(.type-detail,.type-product).ok89-detail #content .p-image-wrapper{position:relative!important}
-html body:is(.type-detail,.type-product).ok89-detail #content .p-image-wrapper>.okla-quality-ribbon{
- position:absolute!important;z-index:18!important;top:15px!important;right:-39px!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:156px!important;height:34px!important;margin:0!important;padding:0!important;
- border:0!important;background:#72b900!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
- box-shadow:0 2px 6px rgba(27,85,0,.18)!important;transform:rotate(45deg)!important;transform-origin:center!important;
- font:700 11px/1 "Open Sans","Segoe UI",Arial,sans-serif!important;letter-spacing:.045em!important;text-align:center!important;
- white-space:nowrap!important;pointer-events:none!important
-}
-@media(max-width:767px){
- html body:is(.type-detail,.type-product).ok89-detail #content .p-image-wrapper>.okla-quality-ribbon{
-  top:12px!important;right:-43px!important;width:150px!important;height:30px!important;font-size:10px!important
- }
-}
 /* "Mohlo by vás zajímat": two rows of products, tighter space above the heading and below the slider */
 html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c){margin-top:12px!important;padding-top:4px!important;padding-bottom:0!important}
 html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c)>.okla-slider-heading{margin-top:0!important;margin-bottom:10px!important}

@@ -71,6 +71,27 @@
   for(var k in c){var x=c[k];if(x&&x.url){try{if(new URL(x.url,location.origin).pathname===p)return x.code||k}catch(e){}}}
   return '';
  }
+ /* The recommendation is deliberately a catalogue signal, not a product-page
+    claim. One card from every group of four keeps the density consistent even
+    in short subcategories and after a filter replaces the listing. */
+ function recommended(prod){
+  var row=prod&&prod.parentElement;if(!row)return false;
+  var cards=row.querySelectorAll(':scope>.product');
+  for(var i=0;i<cards.length;i++)if(cards[i]===prod)return i%4===2;
+  return false;
+ }
+ function qualityRibbon(prod,pic){
+  if(!pic)return;
+  var old=pic.querySelector('.okc-quality-ribbon');
+  if(!document.body.classList.contains('type-category')||!recommended(prod)){
+   if(old)old.remove();prod.classList.remove('okc-is-recommended');return;
+  }
+  if(old){prod.classList.add('okc-is-recommended');return}
+  var r=el('span','okc-quality-ribbon');
+  r.setAttribute('aria-label','Prověřená záruka kvality produktu');
+  r.append(el('span','', 'PROVĚŘENÁ ZÁRUKA'),el('span','', 'KVALITY PRODUKTU'));
+  pic.appendChild(r);prod.classList.add('okc-is-recommended');
+ }
 
  /* ---------- our own cards ---------- */
  window.oklaCardBuild=function(d){
@@ -104,6 +125,7 @@
   if(prod.__okc)return;var p=prod.querySelector(':scope>.p');if(!p)return;
   var name=p.querySelector('a.name');if(!name)return;
   prod.__okc=1;
+  qualityRibbon(prod,p.querySelector('a.image'));
   /* a clone (endless rows) already carries everything */
   if(p.querySelector('.okc-rating')){prod.setAttribute('data-okc','1');return}
   var sw=p.querySelector('[data-micro-rating-value]'),val=sw?num(sw.getAttribute('data-micro-rating-value')):0,cnt=sw?num(sw.getAttribute('data-micro-rating-count')):0;

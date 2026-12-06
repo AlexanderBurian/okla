@@ -382,23 +382,6 @@ function productActions(buy,micro){
   var name=h1?(h1.textContent||'').replace(/\s+/g,' ').trim():'';
   return {fromPage:true,code:sku,name:name,brand:brand,parameters:{},defaultCategory:cat?cat.name:'',categoryHref:cat?cat.href:'',url:location.pathname,imageDesc:name};
  }
- /* A restrained Alza-like corner recommendation, but only on the hand-picked
-    flagship product pages. It never leaks to listing cards, search or home. */
- function qualityRibbon(gallery){
-  if(!gallery||gallery.querySelector('.okla-quality-ribbon'))return;
-  var path=location.pathname.replace(/\/+$/,'')+'/';
-  var flagships={
-   '/fnirsi-fnb58-usb-tester-rychleho-nabijeni/':1,
-   '/fnirsi-lcr-p1-tester-soucastek/':1,
-   '/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/':1,
-   '/p80-prumyslovy-endoskop-4-3-5-m/':1,
-   '/flipper-zero-kapesni-multitool-pro-elektroniku/':1
-  };
-  if(!flagships[path])return;
-  var ribbon=el('span','okla-quality-ribbon','TOP KVALITA');
-  ribbon.setAttribute('aria-label','Doporučený produkt – top kvalita');
-  gallery.appendChild(ribbon);
- }
  /* "Mohlo by vás zajímat": real product cards from the shop (the product's category first, then the homepage
     sections), so links, images, prices, stock and the cart button are always current. Cached per category for
     10 minutes. Nothing is shown when the shop cannot be read (never stale catalogue products). */
@@ -493,7 +476,6 @@ function productActions(buy,micro){
    var micro=el('div','ok86-micro');buy.append(micro);productActions(buy,micro);
    var img=q('.p-main-image img',gallery);if(img)img.alt=p.imageDesc;
    var zoom=q('.p-main-image',gallery);if(zoom)zoom.setAttribute('data-alt',p.imageDesc);
-   qualityRibbon(gallery);
    /* Keep exactly one native Shoptet submit button; no injected SVG or duplicated CTA. */
    btn.classList.add('ok99-native-primary');
    qa('.add-to-cart button.add-to-cart-button',buy).forEach(function(b){
