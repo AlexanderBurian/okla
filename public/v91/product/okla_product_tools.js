@@ -19,6 +19,7 @@
  function arrangeProductTools(){
   var buy=document.querySelector('#content .p-detail .p-info-wrapper');
   if(!buy)return false;
+  if(buy.querySelector('.okla-product-actions'))return true;
   var wrap=buy.querySelector('.social-buttons-wrapper');
   var links=wrap&&wrap.querySelector('.link-icons');
   var micro=buy.querySelector('.ok86-micro');

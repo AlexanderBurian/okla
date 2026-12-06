@@ -115,6 +115,20 @@
  function wireBuyLinks(buy){
   var pr=q('.link-icon.print',buy);if(pr)pr.addEventListener('click',function(e){e.preventDefault();window.print()});
  }
+function productActions(buy,micro){
+ if(!buy||!micro||q('.okla-product-actions',buy))return;
+ var nativeWrap=q('.social-buttons-wrapper',buy),nativeLinks=nativeWrap&&q('.link-icons',nativeWrap);
+ var chat=nativeLinks&&q('.link-icon.chat',nativeLinks),watch=nativeLinks&&q('.link-icon.watchdog',nativeLinks);
+ var row=el('div','okla-product-actions');row.setAttribute('aria-label','Akce produktu');
+ var print=el('button','okla-product-action okla-product-action--print');print.type='button';print.append(el('span','okla-product-action__icon'),el('span',null,'Tisk'));
+ print.addEventListener('click',function(){window.print()});row.append(print);
+ [[chat,'ask','Zeptat se'],[watch,'watch','Hlídat']].forEach(function(x){
+  var a=x[0];if(!a)return;a.className='okla-product-action okla-product-action--'+x[1];
+  var label=q('span',a);if(label)label.textContent=x[2];else a.append(el('span',null,x[2]));
+  a.insertBefore(el('span','okla-product-action__icon'),a.firstChild);row.append(a);
+ });
+ if(nativeWrap)nativeWrap.remove();micro.parentNode.insertBefore(row,micro);
+}
  /* Switches the review panel in place without scrolling. Native Shoptet tab
     handlers remain attached to their original links and panels. */
  function showTabPanel(name){
@@ -461,7 +475,7 @@
     }
    }
    if(link){link.classList.add('ok86-description-link');var al=q('a',link);if(al){al.textContent='Zobrazit celý popis';al.href='#description'}}
-   var micro=el('div','ok86-micro');micro.append(el('span',null,'Kód: '+p.code),el('span',null,'Zákonná odpovědnost za vady 24 měsíců'));buy.append(micro);
+   var micro=el('div','ok86-micro');micro.append(el('span',null,'Kód: '+p.code),el('span',null,'Zákonná odpovědnost za vady 24 měsíců'));buy.append(micro);productActions(buy,micro);
    var img=q('.p-main-image img',gallery);if(img)img.alt=p.imageDesc;
    var zoom=q('.p-main-image',gallery);if(zoom)zoom.setAttribute('data-alt',p.imageDesc);
    /* Keep exactly one native Shoptet submit button; no injected SVG or duplicated CTA. */

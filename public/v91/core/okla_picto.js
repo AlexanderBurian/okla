@@ -4,6 +4,10 @@
    window.oklaPicto(name, className) -> '<svg ...>' or '' for an unknown name. */
 (function(){
  'use strict';
+ var A={
+  clipboard:'picto-clipboard.png',truck:'picto-truck.png',return:'picto-return.png',shield:'picto-shield.png',
+  card:'picto-card.png',chat:'product-tool-ask.png',mail:'picto-mail.png'
+ };
  var P={
   "clipboard": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16\" rx=\"2.5\"/><path d=\"M9 5V3.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3V5M9 10h6M9 14h6M9 18h3.5\"/></g>",
   "truck": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 5.5h11v10H3zM14 9h3.8l3.2 3.6v2.9h-7zM5 18.5h.01M17.5 18.5h.01\"/><circle cx=\"5\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"17.5\" cy=\"18.5\" r=\"1.8\"/></g>",
@@ -16,6 +20,15 @@
   "person": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.5 21c.7-4.1 3.4-6.2 7.5-6.2s6.8 2.1 7.5 6.2\"/></g>",
   "star": "<path d=\"m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
 };
+ var base=window.__oklaAssetBase||'';
+ if(!document.getElementById('okla-generated-picto-style')){
+  var style=document.createElement('style');style.id='okla-generated-picto-style';
+  style.textContent='.okla-picto--generated{display:inline-block;flex:none;width:1em;height:1em;background:currentColor;-webkit-mask:var(--okla-picto-image) center/contain no-repeat;mask:var(--okla-picto-image) center/contain no-repeat}';
+  (document.head||document.documentElement).appendChild(style);
+ }
  window.OKLA_PICTO=P;
- window.oklaPicto=function(n,cls){return P[n]?'<svg class="okla-picto '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+P[n]+'</svg>':''};
+ window.oklaPicto=function(n,cls){
+  if(A[n])return '<span class="okla-picto okla-picto--generated '+(cls||'')+'" aria-hidden="true" style="--okla-picto-image:url(&quot;'+base+'v91/img/icons/'+A[n]+'&quot;)"></span>';
+  return P[n]?'<svg class="okla-picto '+(cls||'')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+P[n]+'</svg>':'';
+ };
 })();
