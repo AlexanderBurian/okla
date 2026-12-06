@@ -392,7 +392,7 @@ function productActions(buy,micro){
    '/fnirsi-lcr-p1-tester-soucastek/':1,
    '/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/':1,
    '/p80-prumyslovy-endoskop-4-3-5-m/':1,
-   '/flipper-zero/':1
+   '/flipper-zero-kapesni-multitool-pro-elektroniku/':1
   };
   if(!flagships[path])return;
   var ribbon=el('span','okla-quality-ribbon','TOP KVALITA');
