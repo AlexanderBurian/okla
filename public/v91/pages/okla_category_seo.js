@@ -337,7 +337,7 @@
     function mn(p){var o=p*4;return Math.min(d[o],d[o+1],d[o+2])}
     function sat(p){var o=p*4;return Math.max(d[o],d[o+1],d[o+2])-Math.min(d[o],d[o+1],d[o+2])}
     /* the background: white-ish (light and grey - the shadow under a product is light grey) reaching the edges */
-    function soft(p){return mn(p)>=214&&sat(p)<=16}
+    function soft(p){return mn(p)>=190&&sat(p)<=22}
     function push(p){if(!bg[p]&&soft(p)){bg[p]=1;q[qt++]=p}}
     for(x=0;x<W;x++){push(x);push((H-1)*W+x)}
     for(y=0;y<H;y++){push(y*W);push(y*W+W-1)}
@@ -372,8 +372,14 @@
       for(k=0;k<3;k++)d[o+k]=Math.max(0,Math.min(255,Math.round((d[o+k]-(1-a)*255)/a)));
       d[o+3]=Math.round(a*255);
      }
-     if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
     }
+     /* Measure only visible product pixels after the background and its soft grey shadow have been removed. Tiny
+        semi-transparent remnants must not make the crop wider or taller than the product itself. */
+     x0=W;y0=H;x1=-1;y1=-1;
+     for(y=0;y<H;y++)for(x=0;x<W;x++){
+      o=(y*W+x)*4;if(d[o+3]<24)continue;
+      if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+     }
     if(x1<x0||y1<y0){done(null);return}
     /* the measure: the solid pieces (8-connected) and how much of its own outline's box the product fills */
     var lab=new Uint8Array(N),sizes=[],tot=0;
@@ -431,16 +437,11 @@
   });
   tx.appendChild(btn);
   sec.appendChild(tx);
-  /* the stage: a glow behind the pod, the column of light rising from its top (with a few motes floating up in it),
-     the pod, the light on its top, the products standing on it */
+  /* the stage: a glow behind the pod, a completely static column of light rising from its top, the pod, the light on
+     its top, and the products standing on it */
   var st=el('div','okla-catban__stage');
   var halo=el('div','okla-catban__halo'),beam=el('div','okla-catban__beam'),pod=el('img','okla-catban__pod'),lit=el('div','okla-catban__lit');
   [halo,beam,lit].forEach(function(n){n.setAttribute('aria-hidden','true')});
-  for(var m=0;m<14;m++){
-   var mo=el('i','okla-catban__mote');
-   mo.style.cssText='left:'+(6+Math.random()*88).toFixed(1)+'%;width:'+(1.6+Math.random()*1.8).toFixed(1)+'px;height:'+(1.6+Math.random()*1.8).toFixed(1)+'px;animation-duration:'+(7+Math.random()*7).toFixed(1)+'s;animation-delay:-'+(Math.random()*14).toFixed(1)+'s';
-   beam.appendChild(mo);
-  }
   pod.src=(window.__oklaAssetBase||'')+POD.src;pod.alt='';pod.width=POD.w;pod.height=POD.h;pod.decoding='async';
   pod.addEventListener('load',fit);
   st.append(halo,beam,pod,lit);
@@ -504,8 +505,8 @@
   /* the column of light: from the banner's top (or a little above the stage on phones) down to the front edge of the
      pod's top, its bottom rounded like the ellipse */
   var beam=banner.querySelector('.okla-catban__beam'),lit=banner.querySelector('.okla-catban__lit'),halo=banner.querySelector('.okla-catban__halo');
-  var bTop=phone?Math.max(topY,cy-rx*1.05):topY;
-  [['left',cx-rx],['top',bTop],['width',2*rx],['height',cy+ry-bTop]].forEach(function(v){px(beam,v)});
+  var bTop=phone?Math.max(topY,cy-rx*1.05):topY,beamRx=rx*1.14;
+  [['left',cx-beamRx],['top',bTop],['width',2*beamRx],['height',cy+ry-bTop]].forEach(function(v){px(beam,v)});
   beam.style.setProperty('border-radius','0 0 50% 50% / 0 0 '+ry.toFixed(1)+'px '+ry.toFixed(1)+'px','important');
   [['left',cx-rx],['top',cy-ry],['width',2*rx],['height',2*ry]].forEach(function(v){px(lit,v)});
   [['left',cx-rx*1.45],['top',cy-rx*.95],['width',rx*2.9],['height',rx*1.6]].forEach(function(v){px(halo,v)});
