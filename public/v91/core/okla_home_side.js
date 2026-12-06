@@ -363,6 +363,8 @@
     the customer account) and the "page not found" page have no side art. */
  var OFF_PAGE_CLASSES=['in-vyhledavani','in-kontakty','ordering-process','in-login','in-registrace','in-zapomenute-heslo','in-404'];
  function offPage(){
+  if(/^\/(kosik|objednavka|stav-objednavky|reklamace|klient|login|registrace|zapomenute-heslo)(\/|$)/i.test(location.pathname))return true;
+  if(/^\/(obchodni-podminky|podminky-ochrany-osobnich-udaju|reklamacni-rad|vraceni-zbozi-a-odstoupeni|podminky-reklamnich-akci|prohlaseni-o-pristupnosti|doprava-a-platba)(\/|$)/i.test(location.pathname))return true;
   for(var i=0;i<OFF_PAGE_CLASSES.length;i++){if(document.body.classList.contains(OFF_PAGE_CLASSES[i]))return true}
   return /(^|\s)in-klient/.test(document.body.className);
  }
