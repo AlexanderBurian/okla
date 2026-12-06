@@ -16,6 +16,31 @@
  };
  function svg(name){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',ICONS[name]);s.appendChild(p);return s}
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+ function arrangeProductTools(){
+  var buy=document.querySelector('#content .p-detail .p-info-wrapper');
+  if(!buy)return false;
+  var wrap=buy.querySelector('.social-buttons-wrapper');
+  var links=wrap&&wrap.querySelector('.link-icons');
+  var micro=buy.querySelector('.ok86-micro');
+  if(!wrap||!links||!micro)return false;
+  links.querySelectorAll('.link-icon.share,.js-share-buttons-trigger').forEach(function(n){n.remove()});
+  var print=links.querySelector('.link-icon.print');
+  if(!print){
+   print=el('a','link-icon print');print.href='#';print.appendChild(el('span',null,'Tisk'));
+   print.addEventListener('click',function(e){e.preventDefault();window.print()});
+   links.insertBefore(print,links.firstChild);
+  }
+  var chat=links.querySelector('.link-icon.chat');
+  var watch=links.querySelector('.link-icon.watchdog');
+  if(chat){var cs=chat.querySelector('span');if(cs)cs.textContent='Zeptat se'}
+  if(watch){var ws=watch.querySelector('span');if(ws)ws.textContent='Hlídat'}
+  [print,chat,watch].forEach(function(n){if(n)links.appendChild(n)});
+  links.querySelectorAll('.link-icon').forEach(function(n){if(n!==print&&n!==chat&&n!==watch)n.remove()});
+  micro.parentNode.insertBefore(wrap,micro);
+  wrap.classList.add('okla-product-tools-ready');
+  return true;
+ }
+ (function readyTools(i){if(arrangeProductTools()||i>50)return;setTimeout(function(){readyTools(i+1)},120)})(0);
  var panel=null,anchor=null;
  function close(){if(panel){panel.hidden=true;if(anchor)anchor.setAttribute('aria-expanded','false')}}
  function build(){

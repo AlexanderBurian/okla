@@ -5,21 +5,20 @@
    3. Our share panel. */
 
 /* ---------- 1. tool row ---------- */
-html body #content .p-info-wrapper .social-buttons-wrapper:not(#okla-tl-a#okla-tl-b#okla-tl-c){margin:28px 0 0!important;padding:0!important;border:0!important}
-/* the tiles are 78px wide with the icon centred: pull the row left so the first icon lines up with the icons above */
-html body #content .p-info-wrapper .social-buttons-wrapper:not(#okla-tl-a#okla-tl-b#okla-tl-c) .link-icons{margin-left:-26px!important}
+html body #content .p-info-wrapper .social-buttons-wrapper:not(#okla-tl-a#okla-tl-b#okla-tl-c){margin:16px 0 18px!important;padding:0!important;border:0!important}
+html body #content .p-info-wrapper .social-buttons-wrapper:not(#okla-tl-a#okla-tl-b#okla-tl-c) .link-icons{margin-left:0!important}
 html body #content .p-info-wrapper .link-icons{display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:6px!important;margin:0!important;padding:0!important;border:0!important}
 html body #content .p-info-wrapper .link-icons .link-icon{
   display:inline-flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;
-  width:78px!important;min-width:78px!important;margin:0!important;padding:10px 4px 9px!important;box-sizing:border-box!important;border:0!important;border-radius:14px!important;
+  width:92px!important;min-width:92px!important;margin:0!important;padding:10px 4px 9px!important;box-sizing:border-box!important;border:0!important;border-radius:14px!important;
   background:transparent!important;color:#0b2540!important;text-decoration:none!important;cursor:pointer!important;
   font:600 13px/1.2 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;transition:background-color .15s ease,color .15s ease!important;
 }
 html body #content .p-info-wrapper .link-icons .link-icon:is(:hover,:focus-visible){background:#eef0f3!important;color:#0642a1!important}
 html body #content .p-info-wrapper .link-icons .link-icon span{display:block!important;color:inherit!important;font:inherit!important}
 html body #content .p-info-wrapper .link-icons .link-icon::before{
-  content:""!important;display:block!important;width:26px!important;height:26px!important;margin:0!important;font-family:inherit!important;font-size:0!important;
-  background:currentColor!important;-webkit-mask:var(--okla-tool-icon) center/26px 26px no-repeat!important;mask:var(--okla-tool-icon) center/26px 26px no-repeat!important;
+  content:""!important;display:block!important;width:28px!important;height:28px!important;margin:0!important;font-family:inherit!important;font-size:0!important;
+  background:currentColor!important;-webkit-mask:var(--okla-tool-icon) center/28px 28px no-repeat!important;mask:var(--okla-tool-icon) center/28px 28px no-repeat!important;
 }
 html body #content .p-info-wrapper .link-icons .link-icon::after{content:none!important;display:none!important}
 html body #content .p-info-wrapper .link-icons .link-icon.print{--okla-tool-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M7%209V3.5h10V9%22%2F%3E%3Cpath%20d%3D%22M7%2017H5a2%202%200%200%201-2-2v-4a2%202%200%200%201%202-2h14a2%202%200%200%201%202%202v4a2%202%200%200%201-2%202h-2%22%2F%3E%3Cpath%20d%3D%22M7%2014h10v6.5H7z%22%2F%3E%3Cpath%20d%3D%22M17.5%2012h.01%22%2F%3E%3C%2Fsvg%3E")}
@@ -31,12 +30,10 @@ html body #content .p-info-wrapper .social-buttons-wrapper .social-buttons,
 html body #content .p-info-wrapper .social-buttons-wrapper .social-buttons-close,
 html body #content .p-info-wrapper .social-buttons-wrapper [class*="close"]{display:none!important}
 html body #content .p-info-wrapper .social-buttons-wrapper .link-icons{display:flex!important;visibility:visible!important;opacity:1!important}
-/* Phones: keep all four tools (Tisk / Zeptat se / Hlídat / Sdílet) on ONE row — a
-   full-width four-column grid where each tile shares the width, so the fourth
-   never wraps to a second line. */
+/* Phones: the three product tools share one full-width row. */
 @media(max-width:767px){
   html body #content .p-info-wrapper .social-buttons-wrapper:not(#okla-tl-a#okla-tl-b#okla-tl-c) .link-icons{margin-left:0!important}
-  html body #content .p-info-wrapper .link-icons{display:grid!important;grid-template-columns:repeat(4,1fr)!important;flex-wrap:nowrap!important;gap:4px!important;width:100%!important;box-sizing:border-box!important}
+  html body #content .p-info-wrapper .link-icons{display:grid!important;grid-template-columns:repeat(3,1fr)!important;flex-wrap:nowrap!important;gap:4px!important;width:100%!important;box-sizing:border-box!important}
   html body #content .p-info-wrapper .link-icons .link-icon{width:auto!important;min-width:0!important;padding:10px 2px 9px!important;font-size:12px!important}
 }
 
