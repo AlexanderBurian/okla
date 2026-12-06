@@ -12,15 +12,18 @@
   orders:'<path d="M8.4 4.2H5.6c-1 0-1.85.82-1.85 1.85v14.1c0 1.02.83 1.85 1.85 1.85h12.8c1.02 0 1.85-.83 1.85-1.85V6.05c0-1.03-.83-1.85-1.85-1.85h-2.8" '+S+' stroke-width="1.9"/><rect x="8.4" y="2.2" width="7.2" height="3.9" rx="1.1" '+S+' stroke-width="1.9"/><path d="m8.2 13.4 2.6 2.6 5-5.1" '+S+' stroke-width="2"/>',
   menu:'<circle cx="8.6" cy="7.6" r="3.9"/><path d="M1.9 19.3c0-3.75 3-6.15 6.7-6.15s6.7 2.4 6.7 6.15c0 .75-.6 1.35-1.35 1.35H3.25c-.75 0-1.35-.6-1.35-1.35Z"/><path d="M17.3 8.6h4.2M17.3 13h4.2M18.6 17.4h2.9" '+S+' stroke-width="2.2"/>'
  };
- function draw(){
-  var bar=document.getElementById('okla-v61-bottom');if(!bar)return false;
+ function draw(bar){
   [].forEach.call(bar.querySelectorAll('.okm61-bottom-action'),function(a){
    var k=a.getAttribute('data-okm61-kind'),svg=a.querySelector('svg');
    if(!svg||!ICON[k]||svg.getAttribute('data-okla-solid')===k)return;
    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('data-okla-solid',k);svg.innerHTML=ICON[k];
   });
+ }
+ function attach(){
+  var bar=document.getElementById('okla-v61-bottom');if(!bar)return false;
+  draw(bar);
+  try{new MutationObserver(function(){draw(bar)}).observe(bar,{childList:true,subtree:true})}catch(e){}
   return true;
  }
- var n=0;(function tick(){if(draw()&&n>3)return;if(++n<40)setTimeout(tick,250)})();
- try{new MutationObserver(function(){draw()}).observe(document.body,{childList:true})}catch(e){}
+ var n=0;(function tick(){if(attach())return;if(++n<40)setTimeout(tick,250)})();
 })();

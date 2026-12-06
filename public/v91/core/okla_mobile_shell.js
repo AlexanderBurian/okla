@@ -216,9 +216,9 @@
   }
  }
 
- /* the search bar under the floating header: the first move up brings the header, the third one (counted as separate
-    swipes) the search bar; both go on the way down; a tap opens the search, ready to type */
- var upSince = 0, BAR_AFTER = 200, downTicks = 0, newSwipe = false, holdHeader = 0, anchorJump = 0, dir = 0, upAcc = 0, downAcc = 0, upSwipes = 0, lastT = 0, MOVE = 60;
+ /* the search bar under the floating header appears after a steady move up and
+    leaves again on the way down; a tap opens the search, ready to type */
+ var downTicks = 0, holdHeader = 0, dir = 0, upAcc = 0, downAcc = 0, MOVE = 60;
  /* the band is a real search field (as the homepage's top search): a tap puts the cursor in it right there (16 px
     text, so the phone does not zoom in), and the suggestions drop down under it as on the PC - quick picks first,
     then products from the catalogue as you type; "Hledat" or Enter run the shop's search. The page under the
@@ -358,8 +358,7 @@
   }
   if (on && !stuck) spacer.style.height = h.offsetHeight + 'px';
   if (!on && stuck) spacer.style.height = '0px';
-  anchorJump = 0;
-  if (!on || hidden) { searchBar(false); upSwipes = 0; upSince = 0; }
+  if (!on || hidden) searchBar(false);
   stuck = on;
   /* Switching between the header in the page and the fixed one happens without
      animation: otherwise the fixed white bar would flash over the page-top
@@ -379,8 +378,17 @@
  function onProduct() {
   var b = document.body;
   var yes = !!(b && b.classList.contains('type-product')) || !!document.querySelector('#content .p-detail');
-  if (yes && !document.documentElement.classList.contains('okla-m-detail-no-sticky')) document.documentElement.classList.add('okla-m-detail-no-sticky');
   return yes;
+ }
+ /* The floating header is useful on long editorial pages, but not in shopping
+    flows where the persistent bottom navigation already supplies the primary
+    actions. Keeping one policy here prevents page-specific rules from racing. */
+ function noFloatingHeader() {
+  var b = document.body, path = location.pathname;
+  var no = inCheckout() || onProduct() || !!(b && b.classList.contains('type-category')) ||
+   /^\/(?:stav-objednavky|klient\/objednavky)(?:\/|$)/.test(path);
+  document.documentElement.classList.toggle('okla-m-no-sticky', no);
+  return no;
  }
  /* a panel over the page: Katalog / Menu (body.okla-v61-locked), the cart or a header panel (okla-cpn-lock), the AI chat
     full-screen (okla-ai-open) */
@@ -408,18 +416,14 @@
   var y = window.pageYOffset || document.documentElement.scrollTop || 0;
   var dy = y - lastY;
   lastY = y;
-  /* the browser keeps the content in place when the spacer comes or goes (it moves the page by the header's height):
-     that move is not the visitor's scrolling */
-  if (anchorJump && Math.abs(dy - anchorJump) <= 6) { anchorJump = 0; return; }
-  anchorJump = 0;
   if (!narrow.matches || document.documentElement.classList.contains('okla-m-lock') || document.documentElement.classList.contains('okla-m-sdrop-on')) return;
   /* while the Katalog / Menu panel, the cart panel or the AI chat is open, and a moment after it closes, the pop-up
      search bar stays away: the page is pinned and put back then (its scroll position jumps), which is not the visitor
      scrolling - it made the bar slide in over / under the panel */
   if (popupOpen() || Date.now() < popupHold) {
    searchBar(false);
-   dir = 0; upAcc = downAcc = 0; upSince = 0; upSwipes = 0;
-   if (!popupOpen() && !inCheckout() && !onProduct()) {
+   dir = 0; upAcc = downAcc = 0;
+   if (!popupOpen() && !noFloatingHeader()) {
     document.documentElement.classList.toggle('okla-m-attop', y <= 2);
     if (!stuck && y > 0) setSticky(true, false);
     else if (stuck && y <= 0) setSticky(false, false);
@@ -427,7 +431,7 @@
    return;
   }
   /* the cart / checkout steps and product pages never get the floating header */
-  if (inCheckout() || onProduct()) {
+  if (noFloatingHeader()) {
    if (stuck) setSticky(false, false);
    return;
   }
@@ -439,7 +443,7 @@
   else if (stuck && y <= 0) setSticky(false, false);
   if (y <= stickyAfter) {
    searchBar(false);
-   dir = 0; upAcc = downAcc = 0; upSince = 0; upSwipes = 0;
+   dir = 0; upAcc = downAcc = 0;
    return;
   }
   if (dy < 0) {
@@ -531,6 +535,7 @@
  }
 
  function init() {
+  noFloatingHeader();
   addHeaderButton();
   addSearchBar();
   buildBuyBar();
@@ -543,7 +548,6 @@
    closeSearch();
    if (stuck) setSticky(false, false);
   });
-  window.addEventListener('touchstart', function () { newSwipe = true; }, { passive: true });
   window.addEventListener('scroll', function () {
    if (!ticking) {
     ticking = true;

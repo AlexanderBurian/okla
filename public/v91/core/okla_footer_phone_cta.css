@@ -41,7 +41,7 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__re
 
 /* phones: the footer's lowest part (under the line: the copyright) on our grey, a step darker than the footer */
 @media(max-width:991px){
-  html body #footer #okla-footer-shell .footer-bottom:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){background:#e6e8ec!important;background-image:none!important;border-top-color:#d5d9df!important}
+  html body #footer #okla-footer-shell .footer-bottom:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){background:#dfe3e8!important;background-image:none!important;border-top-color:#cdd3db!important}
   /* the room under the footer (kept free for the bottom bar) in the same grey */
-  html body footer#footer:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8){box-shadow:0 120px 0 0 #e6e8ec!important}
+  html body footer#footer:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8){box-shadow:0 120px 0 0 #dfe3e8!important}
 }

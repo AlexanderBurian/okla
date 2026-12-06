@@ -412,12 +412,6 @@ html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .ok
 /* phones: the two rows are real sliders too (the site turns sliders into a 2-column grid on phones; not here) -
    two cards in view per row, swipe or the arrows move them */
 @media (max-width:767px){
-  /* Product pages intentionally have no persistent mobile navbar. Their native
-     buy controls remain in the product content and the removed bar reserves no space. */
-  html.okla-tb-on body:is(.type-detail,.type-product),
-  html.okla-tb-on body:is(.type-detail,.type-product).ok89-detail{padding-bottom:0!important}
-  html.okla-tb-on body:is(.type-detail,.type-product) #okla-v61-bottom,
-  html.okla-tb-on body:is(.type-detail,.type-product).ok89-detail #okla-v61-bottom{display:none!important}
   html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell{position:relative!important}
   html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell .okla-slider-viewport{overflow:hidden!important;padding:14px 6px 14px!important}
   html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell .products.products-block.okla-slider-track{

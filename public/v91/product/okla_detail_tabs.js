@@ -3,8 +3,8 @@
    parameters – keep their content and look; only the switching changes:
    - desktop: three equal tabs, the active one is a white tab joined to the
      white content panel below it;
-   - phone: three blue rows under each other (description, parameters, reviews), each opens and closes on its own,
-     all closed at first.
+   - phone: three blue rows under each other (description, parameters, reviews), each opens and closes on its own;
+     the product description is open at first.
    Discussion is not offered. This module owns the switching: its capture-phase
    listener handles the tab clicks before the older native/okla_detail handlers,
    and a pane is shown only by the .okla-ptab-open class. */
@@ -95,8 +95,11 @@
   /* start: the tab Shoptet marked active, a matching #hash, else the description */
   var hash=(location.hash||'').slice(1);
   var start=items.find(function(x){return hash&&x.id===hash})||items.find(function(x){return x.li.classList.contains('active')})||items[0];
-  /* phones: all three rows closed (the visitor sees all three at once), unless the address points at one */
-  if(PHONE.matches){items.forEach(function(x){setOpen(x,!!hash&&x.id===hash)})}
+  /* phones: open the addressed section, otherwise start with the product description */
+  if(PHONE.matches){
+   var phoneStart=items.find(function(x){return hash&&x.id===hash})||items.find(function(x){return x.desc})||items[0];
+   items.forEach(function(x){setOpen(x,x===phoneStart)});
+  }
   else activate(start);
   function onChange(){
    if(PHONE.matches)return;
