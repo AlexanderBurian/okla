@@ -4,7 +4,7 @@
    Okla navy text, the shop's blue button. */
 #okla-fpc{display:none}
 /* Praha on the footer's map in the same white as the other regions */
-html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path.is-prague:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){fill:#f3f4f6!important}
+html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path.is-prague:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){fill:#e6e8ec!important}
 /* "Jazyk webu" moved under the first column (PC): room above it */
 @media(min-width:992px){html body #okla-footer-links .okla-lang-head.okla-lang-head--left:not(#ofl-a#ofl-b#ofl-c){margin-top:26px!important}}
 #okla-fpc .okla-fpc__title{display:block;margin:0 0 6px;color:#0b2540;font:700 18px/1.25 "Open Sans",Arial,sans-serif}
@@ -41,7 +41,7 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__re
 
 /* phones: the footer's lowest part (under the line: the copyright) on our grey, a step darker than the footer */
 @media(max-width:991px){
-  html body #footer #okla-footer-shell .footer-bottom:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){background:#eef0f3!important;background-image:none!important;border-top-color:#dfe3e8!important}
+  html body #footer #okla-footer-shell .footer-bottom:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){background:#e6e8ec!important;background-image:none!important;border-top-color:#d5d9df!important}
   /* the room under the footer (kept free for the bottom bar) in the same grey */
-  html body footer#footer:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8){box-shadow:0 120px 0 0 #eef0f3!important}
+  html body footer#footer:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8){box-shadow:0 120px 0 0 #e6e8ec!important}
 }
