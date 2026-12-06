@@ -15,6 +15,7 @@ html body #content .okla-cards .product .price-final *{
  color:var(--okla-commerce-price)!important;
  -webkit-text-fill-color:var(--okla-commerce-price)!important;
  font-weight:800!important;
+ font-variation-settings:"wght" 700!important;
 }
 
 /* Product-card CTAs: one solid green treatment on desktop and mobile. */
@@ -29,6 +30,7 @@ html body.ok89-detail #content .p-detail .price-final *{
  color:var(--okla-commerce-price)!important;
  -webkit-text-fill-color:var(--okla-commerce-price)!important;
  font-weight:800!important;
+ font-variation-settings:"wght" 700!important;
 }
 
 
@@ -78,12 +80,14 @@ html body:not(.okla-cards-none) #content#content .okla-cards.okla-cards:not(#okl
  color:var(--okla-commerce-price)!important;
  -webkit-text-fill-color:var(--okla-commerce-price)!important;
  font-weight:800!important;
+ font-variation-settings:"wght" 700!important;
 }
 html body #content#content .products .product .price-final *,
 html body:not(.okla-cards-none) #content#content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-final *{
  color:var(--okla-commerce-price)!important;
  -webkit-text-fill-color:var(--okla-commerce-price)!important;
  font-weight:800!important;
+ font-variation-settings:"wght" 700!important;
 }
 
 /* High-specificity final CTA pass. Older desktop/mobile card rules deliberately
@@ -272,7 +276,7 @@ html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools
 }
 /* the same colours as the reference: red price, amber stars, dark navy name */
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .price-final,
-html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .price-final *{color:var(--okla-commerce-price)!important;-webkit-text-fill-color:var(--okla-commerce-price)!important;font-weight:800!important}
+html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .price-final *{color:var(--okla-commerce-price)!important;-webkit-text-fill-color:var(--okla-commerce-price)!important;font-weight:800!important;font-variation-settings:"wght" 700!important}
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) :is([class*="rating-stars"],.ok89-decor-stars) svg,
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) :is([class*="rating-stars"],.ok89-decor-stars) svg :is(path,polygon){fill:#ffd538!important;stroke:#ffd538!important}
 /* real customer ratings (Shoptet's icon stars) look the same as the decorative ones beside them: same size, same amber */
