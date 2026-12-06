@@ -7,8 +7,8 @@
  if(window.__oklaDetailAlzaV1)return;window.__oklaDetailAlzaV1=true;
  function q(s,r){return (r||document).querySelector(s)}
  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
- var TRUCK=(window.oklaPicto&&window.oklaPicto('truck','okla-dalza__link-icon'))||'';
- var RETURN=(window.oklaPicto&&window.oklaPicto('return','okla-dalza__link-icon'))||'';
+ var TRUCK='<svg class="okla-dalza__link-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2h6a1 1 0 0 1 1 1v6H1V3a1 1 0 0 1 1-1zM9 4h3.3a1 1 0 0 1 .8.4l1.7 2.3a1 1 0 0 1 .2.6V8a1 1 0 0 1-1 1H9zM10 5v2h3.2l-1.4-2z" fill="currentColor" fill-rule="evenodd"/><circle cx="4.5" cy="11.5" r="1.5" fill="currentColor"/><circle cx="11.5" cy="11.5" r="1.5" fill="currentColor"/></svg>';
+ var RETURN='<svg class="okla-dalza__link-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3 1 7l5 4V8h4a2 2 0 0 1 0 4H4v2h6a4 4 0 0 0 0-8H6z" fill="currentColor"/></svg>';
  var SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
 
  function money(n){n=Math.round(n);return n>0?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+',-':''}
