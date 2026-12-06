@@ -22,7 +22,7 @@ function patch(host){
   +'.assistant-avatar{overflow:visible!important;border-radius:0!important;background:transparent!important}'
   +'.assistant-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}'
   +'textarea{font-size:16px!important}'
-  +'@media(max-width:767px){.panel:not(.open)+.launcher{bottom:calc(var(--okla-mobile-bottom-clearance,68px) + 8px)!important}.panel.open{max-height:var(--okla-vv-height,100dvh)!important}}';
+  +'@media(max-width:767px){.panel:not(.open)+.launcher{bottom:calc(var(--okla-mobile-bottom-clearance,68px) + 8px)!important}.panel.open{max-height:var(--okla-vv-height,100dvh)!important}:host(.okla-ai-product-mobile) .panel:not(.open)+.launcher{display:none!important}}';
  root.appendChild(style);
 
  function apply(){
@@ -42,12 +42,26 @@ function patch(host){
 
 function scan(){
  var host=document.querySelector('okla-ai-chat');
+ if(!host)return false;
+ host.classList.toggle('okla-ai-product-mobile',matchMedia('(max-width:767px)').matches&&!!document.body&&document.body.matches('.type-detail,.type-product'));
  return patch(host);
 }
 if(!scan()&&window.MutationObserver){
  var observer=new MutationObserver(function(){if(scan())observer.disconnect()});
  observer.observe(document.documentElement,{childList:true,subtree:true});
 }
+/* A hidden launcher remains the widget's single source of truth. Explicit AI
+   triggers can still open it on a phone product page without showing the
+   floating bot pictogram. */
+document.addEventListener('click',function(e){
+ var trigger=e.target&&e.target.closest&&e.target.closest('[data-okla-ai-open],.okla-ai-trigger,a[href="#okla-ai-chat"],a[href="#okla-ai"]');
+ if(!trigger)return;
+ var host=document.querySelector('okla-ai-chat'),root=host&&host.shadowRoot,launcher=root&&root.querySelector('.launcher'),panel=root&&root.querySelector('.panel');
+ if(!launcher)return;
+ e.preventDefault();
+ if(!(panel&&panel.classList.contains('open')))launcher.click();
+});
+window.addEventListener('resize',scan,{passive:true});
 })();
 
 /* The chat button steps aside (an open chat stays open):
