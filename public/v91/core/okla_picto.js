@@ -6,7 +6,7 @@
  'use strict';
  var A={
   clipboard:'picto-clipboard.png',truck:'picto-truck.png',return:'picto-return.png',shield:'picto-shield.png',
-  card:'picto-card.png',chat:'product-tool-ask.png',mail:'picto-mail.png'
+  card:'picto-card.png',chat:'picto-chat.png',mail:'picto-mail.png'
  };
  var P={
   "clipboard": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16\" rx=\"2.5\"/><path d=\"M9 5V3.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3V5M9 10h6M9 14h6M9 18h3.5\"/></g>",
