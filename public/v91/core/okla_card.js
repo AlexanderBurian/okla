@@ -90,7 +90,7 @@
  }
  function qualityRibbon(prod,pic){
   if(!pic)return;
-  var old=pic.querySelector('.okc-quality-ribbon');
+  var old=prod.querySelector('.okc-quality-ribbon');
   if(!document.body.classList.contains('type-category')||!recommended(prod)){
    if(old)old.remove();prod.classList.remove('okc-is-recommended');return;
   }
@@ -98,7 +98,7 @@
   var r=el('span','okc-quality-ribbon');
   r.setAttribute('aria-label','Prověřená záruka kvality produktu');
   r.append(el('span','', 'PROVĚŘENÁ ZÁRUKA'),el('span','', 'KVALITY PRODUKTU'));
-  pic.appendChild(r);prod.classList.add('okc-is-recommended');
+  prod.appendChild(r);prod.classList.add('okc-is-recommended');
  }
 
  /* ---------- our own cards ---------- */
