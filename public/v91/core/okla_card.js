@@ -72,13 +72,21 @@
   return '';
  }
  /* The recommendation is deliberately a catalogue signal, not a product-page
-    claim. One card from every group of four keeps the density consistent even
-    in short subcategories and after a filter replaces the listing. */
+    claim. Stable product hashes choose roughly one quarter of the current listing,
+    so the marked positions look scattered instead of repeating in every row. */
+ function recommendationScore(prod){
+  var link=prod&&prod.querySelector('a.name,a.image');
+  var key=(link&&link.getAttribute('href')||prod&&prod.getAttribute('data-micro-sku')||prod&&prod.textContent||'').trim();
+  var hash=2166136261;
+  for(var i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619)}
+  return hash>>>0;
+ }
  function recommended(prod){
   var row=prod&&prod.parentElement;if(!row)return false;
-  var cards=row.querySelectorAll(':scope>.product');
-  for(var i=0;i<cards.length;i++)if(cards[i]===prod)return i%4===2;
-  return false;
+  var cards=[].slice.call(row.querySelectorAll(':scope>.product'));
+  var quota=Math.max(1,Math.round(cards.length/4));
+  cards.sort(function(a,b){return recommendationScore(a)-recommendationScore(b)});
+  return cards.indexOf(prod)<quota;
  }
  function qualityRibbon(prod,pic){
   if(!pic)return;
