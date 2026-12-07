@@ -1,12 +1,8 @@
 /* Okla homepage retail refresh. Presentation only; navbar and native actions stay untouched. */
-html body.type-index #content .okla-hero,
-html body.type-index #content .okla-tile{border-radius:4px!important;box-shadow:0 2px 8px rgba(9,39,69,.12)!important}
-html body.type-index #content .okla-hero__slide::before,
-html body.type-index #content .okla-tile::before{background:linear-gradient(270deg,rgba(4,18,40,.24) 0%,rgba(4,18,40,0) 44%)!important}
-html body.type-index #content .okla-hero__slide::after,
-html body.type-index #content .okla-tile::after{background:linear-gradient(90deg,rgba(4,18,40,.86) 0%,rgba(4,18,40,.52) 43%,rgba(4,18,40,0) 76%)!important}
-html body.type-index #content .okla-hero__cta,
-html body.type-index #content .okla-tile__cta{border-radius:4px!important;box-shadow:none!important}
+html body.type-index #content .okla-hero{border-radius:4px!important;box-shadow:0 2px 8px rgba(9,39,69,.12)!important}
+html body.type-index #content .okla-hero__slide::before{background:linear-gradient(270deg,rgba(4,18,40,.24) 0%,rgba(4,18,40,0) 44%)!important}
+html body.type-index #content .okla-hero__slide::after{background:linear-gradient(90deg,rgba(4,18,40,.86) 0%,rgba(4,18,40,.52) 43%,rgba(4,18,40,0) 76%)!important}
+html body.type-index #content .okla-hero__cta{border-radius:4px!important;box-shadow:none!important}
 
 @media(min-width:768px){
  html.okla-home-retail body.type-index #content-wrapper main#content,
@@ -14,7 +10,7 @@ html body.type-index #content .okla-tile__cta{border-radius:4px!important;box-sh
  html body.type-index #content .okla-hero__text{width:49%!important;padding-left:4.2%!important}
  html body.type-index #content .okla-hero__title{font-size:32px!important;letter-spacing:-.35px!important}
  html body.type-index #content .okla-hero__lead{max-width:430px!important;font-size:16px!important}
- html body.type-index #content .okla-tile{aspect-ratio:450/175!important}
+ 
  html body.type-index #content .okla-slider-shell .okla-slider-viewport{overflow:hidden!important}
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product{zoom:1!important}
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p,

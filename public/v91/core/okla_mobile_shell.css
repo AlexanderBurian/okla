@@ -83,17 +83,16 @@ html body #header #okla-v61-header .okla-m-sbar-wrap{display:none!important}
 @media(max-width:767px){
   html body #header #okla-v61-header.okla-m-instant{transition:none!important}
 
-  /* the support headset in the logo row (where the magnifier was) and its panel */
-  html body #header #okla-v61-header .okla-m-support svg{fill:currentColor!important;stroke:none!important}
-  html body #header #okla-v61-header .okla-m-support svg path{stroke:currentColor!important;fill:none!important}
-  html body .okla-m-support-menu{position:fixed;left:10px;right:10px;top:56px;z-index:1200;display:flex;flex-direction:column;padding:16px 16px 8px;border-radius:14px;background:#fff;box-shadow:0 14px 34px rgba(6,14,28,.2);
-    opacity:0;visibility:hidden;transform:translate3d(0,-8px,0);transition:opacity .18s ease,transform .24s cubic-bezier(.22,1,.36,1),visibility 0s linear .24s;font-family:"Open Sans",Arial,sans-serif}
-  html body .okla-m-support-menu.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .24s cubic-bezier(.22,1,.36,1),visibility 0s}
-  html body .okla-m-support-menu__head{color:#0b2540;font:700 16px/1.3 "Open Sans",Arial,sans-serif}
-  html body .okla-m-support-menu__lead{margin:4px 0 8px;color:#5a6473;font:400 13px/1.45 "Open Sans",Arial,sans-serif}
-  html body .okla-m-support-menu__link,html body .okla-m-support-menu__mail{display:flex;align-items:center;justify-content:space-between;padding:12px 2px;border-top:1px solid #eef0f3;color:#0b2540;-webkit-text-fill-color:#0b2540;font:600 15px/1.2 "Open Sans",Arial,sans-serif;text-decoration:none}
-  html body .okla-m-support-menu__link::after{content:"";width:7px;height:7px;border:solid #8995a5;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
-  html body .okla-m-support-menu__mail{color:#0859d8;-webkit-text-fill-color:#0859d8}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* the search over the whole screen (opaque, so the page under it never shows), the sheet as tall as
      the visible screen, the suggestions scrolling inside it, above everything (the bottom bar too) */

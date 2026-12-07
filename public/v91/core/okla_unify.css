@@ -78,12 +78,10 @@ html body #content .okc-stock--in::before:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl
    removes a line, the crosses that close a window): they stay as they are, only the sign turns our blue */
 html body #content#content :is(.okla-qty,.remove-item):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active),
 html body.in-kosik #content#content .quantity>button:is(.increase,.decrease):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active),
-html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active),
-html body .okla-ro__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active){background-color:transparent!important;background-image:none!important;box-shadow:none!important}
+html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active){background-color:transparent!important;background-image:none!important;box-shadow:none!important}
 html body #content#content :is(.okla-qty,.remove-item):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover,
 html body.in-kosik #content#content .quantity>button:is(.increase,.decrease):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover,
-html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover,
-html body .okla-ro__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover{color:#0859d8!important}
+html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover{color:#0859d8!important}
 
 /* phones: the product's quick-buy bar may slide down from the top, while the
    persistent site navigation remains available at the bottom like elsewhere */

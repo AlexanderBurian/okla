@@ -93,7 +93,6 @@
   html body.in-kosik #content .cart-table tr.okla-ci-offers{display:none!important}
 }
 
-
 /* the product lines the Alza way (PC): a smaller picture, the name with the product's code under it, round - and +
    (no edge, no shadow - a light grey circle on hover) with the amount in a box between them, the stock after the amount, the price, the cross */
 @media (min-width:1024px){
@@ -158,7 +157,6 @@
   html body.in-krok-1 #content#content .cart-inner>.okla-step-nav:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){grid-column:2!important;grid-row:2!important;align-self:start!important;margin:0!important;padding:8px 32px 32px!important;
     background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
   html body.in-krok-1 #content#content .cart-inner>.okla-step-help:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
-}
 }
 
 /* the order steps' islands on PC (the cart, its suggestions, step 2): a firm outline - the light one was lost on the blue */

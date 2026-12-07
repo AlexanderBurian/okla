@@ -79,11 +79,9 @@ html body.ok89-detail #content .p-detail .okla-product-compact-actions{display:f
 html body.ok89-detail #content .p-detail .okla-product-compact-actions .okla-product-action{display:inline-flex!important;align-items:center!important;gap:6px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#747b89!important;font:600 12px/1.25 var(--okd-font)!important;text-decoration:underline!important;text-underline-offset:2px!important;box-shadow:none!important;cursor:pointer!important}
 html body.ok89-detail #content .p-detail .okla-product-compact-actions .okla-product-action:hover{color:#0642a1!important}
 html body.ok89-detail #content .p-detail .okla-product-compact-actions .okla-product-action__icon{display:block!important;width:18px!important;height:18px!important;background:currentColor!important;-webkit-mask:center/contain no-repeat!important;mask:center/contain no-repeat!important}
-html body.ok89-detail #content .p-detail .okla-product-action--ask .okla-product-action__icon{-webkit-mask-image:url("../img/icons/product-tool-ask-reference.png"),url("../v91/img/icons/product-tool-ask-reference.png")!important;mask-image:url("../img/icons/product-tool-ask-reference.png"),url("../v91/img/icons/product-tool-ask-reference.png")!important}
-html body.ok89-detail #content .p-detail .okla-product-action--watch .okla-product-action__icon{-webkit-mask-image:url("../img/icons/product-tool-watch-reference.png"),url("../v91/img/icons/product-tool-watch-reference.png")!important;mask-image:url("../img/icons/product-tool-watch-reference.png"),url("../v91/img/icons/product-tool-watch-reference.png")!important}
-/* 6b. Favourites: plain link with heart icon, no bordered button (Alza secondary action). */
-html body.ok89-detail #content .p-detail .p-info-wrapper .okla-detail-favorite{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:24px!important;margin:12px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--okd-blue)!important;font:400 14px/1.4 var(--okd-font)!important;cursor:pointer!important}
-html body.ok89-detail #content .p-detail .p-info-wrapper .okla-detail-favorite svg{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
+html body.ok89-detail #content .p-detail .okla-product-action--ask .okla-product-action__icon{-webkit-mask-image:url("../img/icons/product-tool-ask-reference.png")!important;mask-image:url("../img/icons/product-tool-ask-reference.png")!important}
+html body.ok89-detail #content .p-detail .okla-product-action--watch .okla-product-action__icon{-webkit-mask-image:url("../img/icons/product-tool-watch-reference.png")!important;mask-image:url("../img/icons/product-tool-watch-reference.png")!important}
+
 /* 6c. Product-page slider cards use the homepage slider classes; unavailable button is grey and disabled. */
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart.ok97-unavailable,html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart:disabled{background:#c3cbd5!important;border-color:#c3cbd5!important;color:#6B7280!important;cursor:not-allowed!important;opacity:1!important}
 /* 6g. Cart button in the product slider: same as homepage (icon comes from the button background; the inline SVG stays hidden). */
@@ -302,8 +300,7 @@ html body.ok89-detail #content .p-detail .p-info-wrapper :is(.link-icons,.social
 html body.ok89-detail #content .p-detail .ok86-micro{padding:32px 0 20px!important}
 /* 8au. Share panel: the closed state really hides it (the native no-display class had no effect here), so Sdílet and Zavřít both work. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .social-buttons.no-display{display:none!important}
-/* 8av. Favourites are not shown (this shop has no favourites function). Hidden in CSS as well, because the button is created after the script's own removal step. */
-html body.ok89-detail #content .p-detail .okla-detail-favorite{display:none!important}
+
 /* 8aw. Print / Ask / Share row: more air between the icons and between icon and label. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .link-icons{gap:40px!important;}
 html body.ok89-detail #content .p-detail .p-info-wrapper .link-icons .link-icon{display:flex!important;flex-direction:column!important;align-items:center!important;}
@@ -350,8 +347,7 @@ html body.ok89-detail #content .p-detail .ok86-benefits li{display:flex!importan
 html body.ok89-detail #content .p-detail .ok86-benefits :is(svg,.okla-picto){flex:0 0 20px!important;width:20px!important;height:20px!important;color:#0b5ed7!important;stroke:#0b5ed7!important;fill:none!important}
 html body.ok89-detail #content .p-detail .ok86-benefits a{color:#607a9c!important;text-decoration:none!important}
 html body.ok89-detail #content .p-detail .ok86-benefits a:hover{text-decoration:underline!important}
-/* 8bf. Favourites are not offered on this shop. The button was still visible on some pages, so the rule no longer depends on the .p-detail wrapper. */
-html body.ok89-detail .okla-detail-favorite{display:none!important}
+
 /* 8bg. No rating row under the product title (stars, "Zatím bez hodnocení", "Podrobnosti hodnocení"). Reviews stay in their own tab.
    The row's only other item is "Značka: …", which repeats the "Vše od …" link above the title, so the whole row goes. */
 html body.ok89-detail #content .p-detail .p-info-wrapper>.p-detail-info{display:none!important}

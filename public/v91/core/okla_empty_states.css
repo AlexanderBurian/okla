@@ -113,7 +113,6 @@ html body.type-search:not(#okla-sr-a#okla-sr-b) main#content{padding-bottom:64px
   html body.type-search:not(#okla-sr-a#okla-sr-b) main#content{padding-top:13px!important}
 }
 
-
 /* Empty cart (okla_empty_states.js), on phones and PC alike, as on Alza: the order steps on top (Košík current), in the
    middle a picture, "Váš košík je prázdný" and "Začít nakupovat", at the bottom left "Využít slevový / dárkový
    poukaz" and the "Zpět k nákupu" button - no category list, no search, no help box, no recommendations. */
@@ -133,10 +132,10 @@ html body .okla-cart-empty{display:none}
   html body .okla-ce-step.is-current:not(#okce-a#okce-b#okce-c){color:#0859d8}
   html body .okla-ce-step.is-current .okla-ce-step__dot:not(#okce-a#okce-b#okce-c){border-color:#0859d8;background:#0859d8;color:#fff}
   html body .okla-ce-short:not(#okce-a#okce-b#okce-c){display:none}
-  /* the bottom: the discount-code line and the way back */
-  html body a.okla-ce-back:not(#okce-a#okce-b#okce-c){display:inline-flex;align-items:center;gap:6px;height:44px;margin:0;padding:0 18px 0 14px;border:1px solid #d5dbe3;border-radius:8px;background:#fff;color:#0b2540;-webkit-text-fill-color:#0b2540;font:600 14px/1 "Open Sans",Arial,sans-serif;text-decoration:none}
-  html body a.okla-ce-back:not(#okce-a#okce-b#okce-c):hover{border-color:#b9c4d2}
-  html body a.okla-ce-back svg:not(#okce-a#okce-b#okce-c){display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  
+  
+  
+  
   /* the picture: a shopping cart (a cut-out) in a light grey circle */
   html body .okla-cart-empty__pic{display:flex;align-items:center;justify-content:center;width:184px;height:184px;margin:0 0 24px;padding:30px;box-sizing:border-box;overflow:hidden;border:0;border-radius:50%;background:#eef0f3;box-shadow:none;-webkit-user-select:none;user-select:none}
   html body .okla-cart-empty__pic img{-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important;-webkit-touch-callout:none!important;pointer-events:none!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;object-fit:contain!important;transform:none!important;filter:none!important}

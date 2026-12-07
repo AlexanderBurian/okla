@@ -16,8 +16,6 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__re
 }
 #okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d):hover{background:#0751c6!important}
 #okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d):focus-visible{outline:2px solid #0b2540!important;outline-offset:2px!important}
-#okla-fpc .okla-fpc__mail{margin:10px 0 0;color:#56657a;font:400 13px/1.4 "Open Sans",Arial,sans-serif}
-#okla-fpc .okla-fpc__mail a{color:#0859d8;text-decoration:underline;text-underline-offset:2px}
 
 @media(min-width:992px){
   /* the phone: from under the map to the right end of the content, leaving room for the call to action after it */
@@ -36,7 +34,7 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__re
   #okla-fpc .okla-fpc__title{font-size:16.5px}
   #okla-fpc .okla-fpc__text{font-size:13px;margin-bottom:12px}
   #okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d){height:40px!important;padding:0 14px!important;font-size:13.5px!important;white-space:normal!important;text-align:center!important}
-  #okla-fpc .okla-fpc__mail{font-size:12px}
+  
 }
 
 /* phones: the footer's lowest part (under the line: the copyright) on our grey, a step darker than the footer */

@@ -63,15 +63,6 @@ html.okla-cpn-lock:not(#ocpn-a#ocpn-b),html.okla-cm-lock:not(#ocpn-a#ocpn-b){scr
 .okla-cpn__acc{margin:20px 0 0}
 .okla-cpn__acc[hidden]{display:none}
 .okla-cpn__acc-title{margin:0 0 8px;color:#0b2540;font:500 17px/1.3 "Open Sans",Arial,sans-serif}
-.okla-cpn__acc-item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 0}
-.okla-cpn__acc-item.is-busy{opacity:.6}
-.okla-cpn__acc-item .okla-cpn__pic--small{grid-area:auto;width:56px;height:56px;border-radius:10px}
-.okla-cpn__acc-body{display:flex;flex-direction:column;gap:2px;min-width:0}
-.okla-cpn__acc-name{color:#0b2540;font:500 14px/1.3 "Open Sans",Arial,sans-serif;text-decoration:none}
-.okla-cpn__acc-name:hover{color:#0859d8}
-.okla-cpn__acc-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#5b6b80;font:400 12px/1.35 "Open Sans",Arial,sans-serif}
-.okla-cpn__acc-price{color:#0b2540;font:var(--okla-price-bold,800) 13px/1.3 "Open Sans",Arial,sans-serif}
-.okla-cpn .okla-cpn__acc-add{height:40px;margin:0;padding:0 18px;border:0;border-radius:10px;background:#eef0f3;color:#0859d8;font:500 14px/1 "Open Sans",Arial,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:none}
 
 /* foot: the total and the two ways on - set apart by one fine line on top */
 .okla-cpn__foot{flex:none;display:flex;flex-direction:column;gap:10px;padding:18px 28px 22px;background:#fff;border-top:1px solid #e5e8ec;box-shadow:none}
@@ -88,7 +79,7 @@ html.okla-cpn-lock:not(#ocpn-a#ocpn-b),html.okla-cm-lock:not(#ocpn-a#ocpn-b){scr
 @media (max-width:991px){.okla-cpn{display:none!important}}
 
 /* the prices in the weight of every price on the site (a strong elsewhere on the page must not thin them) */
-#okla-cart-panel .okla-cpn__price,#okla-cart-panel .okla-cpn__total strong,#okla-cart-panel .okla-cpn__acc-price,#okla-cart-panel .okla-cpn__ship-text strong{font-weight:var(--okla-price-bold,800)!important}
+#okla-cart-panel .okla-cpn__price,#okla-cart-panel .okla-cpn__total strong,#okla-cart-panel .okla-cpn__ship-text strong{font-weight:var(--okla-price-bold,800)!important}
 
 /* "Doplňte si k nákupu" as cards, three in a row: a light grey card (no edge), the picture, the name on two lines, the
    price and "Přidat" across the card's foot */
@@ -107,7 +98,7 @@ html.okla-cpn-lock:not(#ocpn-a#ocpn-b),html.okla-cm-lock:not(#ocpn-a#ocpn-b){scr
    steps aside while the panel is open */
 .okla-cpn__cards.okc-on-grey{padding:12px;border-radius:12px;background:#f5f6f8}
 .okla-cpn__cards .okc-card.is-busy{opacity:.6;pointer-events:none}
-html.okla-cpn-lock okla-ai-chat,html.okla-cpn-lock #okla-ai-chat,html.okla-cpn-lock .okla-ai-launcher{display:none!important}
+html.okla-cpn-lock okla-ai-chat,html.okla-cpn-lock #okla-ai-chat{display:none!important}
 
 /* the two ways on, side by side as in "Zboží přidáno do košíku": "Pokračovat v nákupu" white with a light edge and a
    chevron back, "Pokračovat do košíku" our blue with a chevron on */
