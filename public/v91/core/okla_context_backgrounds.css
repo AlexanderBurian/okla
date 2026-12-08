@@ -1,9 +1,12 @@
-/* Legal, checkout and service pages: one clean light-blue gradient around the white content islands. */
+/* Legal, checkout and service pages: the homepage's own backdrop around the white content islands - white under the
+   header, turning softly into the light blue (#bbe0f9) that then runs on down the page; it scrolls with the page, as on
+   the homepage (the same stops as okla_home_side.js / okla_cart_island.js, counted from under the header) */
 html.okla-softblue-page:not(#okbg-a#okbg-b#okbg-c#okbg-d#okbg-e#okbg-f){
-  background-color:#dcecff!important;
-  background-image:linear-gradient(180deg,#f8fbff 0%,#edf6ff 30%,#dcecff 100%)!important;
+  background-color:#bbe0f9!important;
+  background-image:linear-gradient(180deg,#ffffff 0px,#ffffff 150px,#f3f9fe 230px,#e3f1fd 310px,#cfe7fb 400px,#c2e3fa 490px,#bbe0f9 580px)!important;
   background-repeat:no-repeat!important;
-  background-attachment:fixed!important;
+  background-size:100% 580px!important;
+  background-attachment:scroll!important;
 }
 html.okla-softblue-page body:not(#okbg-a#okbg-b#okbg-c#okbg-d#okbg-e#okbg-f),
 html.okla-softblue-page body .overall-wrapper:not(#okbg-a#okbg-b#okbg-c#okbg-d#okbg-e#okbg-f){

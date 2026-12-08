@@ -81,24 +81,35 @@
   for(var i=0;i<key.length;i++){hash^=key.charCodeAt(i);hash=Math.imul(hash,16777619)}
   return hash>>>0;
  }
- function recommended(prod){
-  var row=prod&&prod.parentElement;if(!row)return false;
-  var cards=[].slice.call(row.querySelectorAll(':scope>.product'));
-  var quota=Math.max(1,Math.round(cards.length/4));
-  cards.sort(function(a,b){return recommendationScore(a)-recommendationScore(b)});
-  return cards.indexOf(prod)<quota;
- }
- function qualityRibbon(prod,pic){
-  if(!pic)return;
-  var old=prod.querySelector('.okc-quality-ribbon');
-  if(!document.body.classList.contains('type-category')||!recommended(prod)){
-   if(old)old.remove();prod.classList.remove('okc-is-recommended');return;
-  }
-  if(old){prod.classList.add('okc-is-recommended');return}
-  var r=el('span','okc-quality-ribbon');
-  r.setAttribute('aria-label','Prověřená záruka kvality produktu');
-  r.append(el('span','', 'PROVĚŘENÁ ZÁRUKA'),el('span','', 'KVALITY PRODUKTU'));
-  prod.appendChild(r);prod.classList.add('okc-is-recommended');
+ /* Roughly a quarter of a listing's cards, never one in the row's last column: there the ribbon ran into the
+    listing's right edge. Which column a card is in is read from the page as it is laid out (4, 3 or 2 in a row), so it
+    is decided again when the width changes. All rows read first, then the ribbons put in or taken away. */
+ var RIB='#content :is(.products-block,.products-page,.okla-cards)';
+ function ribbons(){
+  if(!document.body||!document.body.classList.contains('type-category'))return;
+  var plan=[].map.call(document.querySelectorAll(RIB),function(row){
+   var cards=[].slice.call(row.querySelectorAll(':scope>.product')).filter(function(c){return c.querySelector(':scope>.p>a.image')});
+   if(!cards.length)return null;
+   var top0=cards[0].offsetTop,cols=0;
+   while(cols<cards.length&&Math.abs(cards[cols].offsetTop-top0)<2)cols++;
+   cols=Math.max(1,cols);
+   var quota=Math.max(1,Math.round(cards.length/4));
+   var ok=cards.filter(function(c,i){return cols<2||i%cols!==cols-1});
+   ok.sort(function(a,b){return recommendationScore(a)-recommendationScore(b)});
+   return {cards:cards,on:ok.slice(0,quota)};
+  });
+  plan.forEach(function(x){
+   if(!x)return;
+   x.cards.forEach(function(prod){
+    var want=x.on.indexOf(prod)>-1,old=prod.querySelector(':scope>.okc-quality-ribbon');
+    if(!want){if(old)old.remove();prod.classList.remove('okc-is-recommended');return}
+    prod.classList.add('okc-is-recommended');if(old)return;
+    var r=el('span','okc-quality-ribbon');
+    r.setAttribute('aria-label','Prověřená záruka kvality produktu');
+    r.append(el('span','', 'PROVĚŘENÁ ZÁRUKA'),el('span','', 'KVALITY PRODUKTU'));
+    prod.appendChild(r);
+   });
+  });
  }
 
  /* ---------- our own cards ---------- */
@@ -133,7 +144,6 @@
   if(prod.__okc)return;var p=prod.querySelector(':scope>.p');if(!p)return;
   var name=p.querySelector('a.name');if(!name)return;
   prod.__okc=1;
-  qualityRibbon(prod,p.querySelector('a.image'));
   /* a clone (endless rows) already carries everything */
   if(p.querySelector('.okc-rating')){prod.setAttribute('data-okc','1');return}
   var sw=p.querySelector('[data-micro-rating-value]'),val=sw?num(sw.getAttribute('data-micro-rating-value')):0,cnt=sw?num(sw.getAttribute('data-micro-rating-count')):0;
@@ -178,7 +188,9 @@
  /* the grounds are read (getComputedStyle) together with the other passes just before the page is shown, not while
     the scripts are still changing it (every read in between made the browser restyle the whole page) */
  function markSoon(){var q=window.__oklaBeforeReveal;if(q&&q.push){if(q.indexOf(mark)<0)q.push(mark);return}mark()}
- function run(){enhanceAll();markSoon()}
+ function ribbonsSoon(){var q=window.__oklaBeforeReveal;if(q&&q.push){if(q.indexOf(ribbons)<0)q.push(ribbons);return}ribbons()}
+ function run(){enhanceAll();markSoon();ribbonsSoon()}
+ var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(ribbons,200)});
  var t=0;function later(){clearTimeout(t);t=setTimeout(run,200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
  /* a filtered listing put in place without a page load (okla_cat_facets.js): its cards at once, before they are painted */

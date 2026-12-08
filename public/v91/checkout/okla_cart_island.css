@@ -8,8 +8,8 @@
    okla_cart_simple.css style the same boxes with long id-based selectors. */
 @media (min-width:1024px){
   /* the whole page the homepage's light blue (the class comes from okla_cart_island.js while the cart has products);
-     everything over it transparent, so the white-to-blue layer under the header (#okla-pod-backdrop) shows */
-  html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){background:#bbe0f9!important;background-image:none!important}
+     everything over it transparent, so the page's white-to-blue gradient shows */
+  /* (the page itself: okla_context_backgrounds.css, white under the header into the light blue, as the homepage) */
   html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) body,
   html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) .overall-wrapper,
   html.okla-ci-page:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l) #content-wrapper,
