@@ -274,8 +274,9 @@
  /* the stage: a lilac pod in a Christmas garland (its picture's size; the ellipse of its top - centre and radii as
     shares of the picture, measured on it) */
  var POD={src:'v91/img/catban/okla-pod-xmas.webp',w:1400,h:467,cx:.488,cy:.3643,rx:.372,ry:.1979};
- /* categories where one product says it all: it stands on the pod alone (when the category has it) */
- var HERO=[[/^\/(elektronicke-multitooly|kapesni-platformy)\/$/,/flipper-one/],[/^\/endoskopy-a-inspekcni-kamery\/$/,/b313-/]];
+ /* categories where one product says it all: it stands on the pod alone (when the category has it). Endoscopes: the
+    P80 - the B313's first photo shows its back, the circuit board, not the camera */
+ var HERO=[[/^\/(elektronicke-multitooly|kapesni-platformy)\/$/,/flipper-one/],[/^\/(endoskopy-a-inspekcni-kamery|endoskopy-s-displejem)\/$/,/p80-/]];
  var SVGNS='http://www.w3.org/2000/svg';
  /* a six-armed crystal (a line drawing on a 48 grid) */
  var CRYSTAL='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+

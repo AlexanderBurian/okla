@@ -51,7 +51,7 @@ html body #okla-cat-band a.okla-catband__btn:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#
    button across and lower */
 @media(max-width:767px){
   #okla-cat-band:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){grid-template-columns:minmax(0,1fr);row-gap:12px;margin:18px -10px 0;padding:14px 14px 14px}
-  #okla-cat-band .okla-catband__title:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){font-size:18px!important;margin-bottom:2px!important}
+  #okla-cat-band .okla-catband__title:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){font-size:18px!important;margin-bottom:2px!important;text-align:center!important}
   #okla-cat-band .okla-catband__sub:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){font-size:13.5px!important;line-height:1.4!important}
   #okla-cat-band .okla-catband__points:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
   #okla-cat-band .okla-catband__point:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){flex-direction:column;gap:4px;text-align:center}
