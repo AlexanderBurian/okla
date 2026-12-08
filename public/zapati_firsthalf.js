@@ -264,7 +264,7 @@ var PAGE={
  about:/^\/o-nas(\/|$)/.test(path),
  howToBuy:/^\/jak-nakupovat(\/|$)/.test(path),
  contact:bodyIs(/(^|\s)in-kontakt(\s|$)/)||/^\/kontakt(y)?(\/|$)/.test(path),
- account:bodyIs(/(^|\s)in-(login|registrace|zapomenute-heslo|klient|objednavky|platby|osobni-udaje|danove-doklady|zalohove-faktury|dobropisy|dodaci-listy|slevy|hodnoceni|diskuze|doklady|muj-ucet|zakaznik)/)||(function(){try{var a=document.querySelectorAll('#content-wrapper a,#content a,.sidebar a');for(var i=0;i<a.length;i++){if(/^\s*odhl[aá]sit/i.test(a[i].textContent))return true}}catch(e){}return false})(),
+ account:bodyIs(/(^|\s)in-(affiliate-login|affiliate-registrace|affiliate-zapomenute-heslo|moje-objednavka|login|registrace|zapomenute-heslo|klient|objednavky|platby|osobni-udaje|danove-doklady|zalohove-faktury|dobropisy|dodaci-listy|slevy|hodnoceni|diskuze|doklady|muj-ucet|zakaznik)/)||(function(){try{var a=document.querySelectorAll('#content-wrapper a,#content a,.sidebar a');for(var i=0;i<a.length;i++){if(/^\s*odhl[aá]sit/i.test(a[i].textContent))return true}}catch(e){}return false})(),
  signIn:bodyIs(/(^|\s)in-(login|registrace)(\s|$)/),
  notFound:!!(body&&body.classList.contains('in-404')),
  category:bodyIs(/(^|\s)type-category(\s|$)/),

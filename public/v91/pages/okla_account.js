@@ -29,7 +29,7 @@
  }
 
  function isFormPage(){
-  return document.body&&/(^|\s)in-(login|registrace|zapomenute-heslo)(\b|-)/.test(document.body.className);
+  return document.body&&/(^|\s)in-(affiliate-)?(login|registrace|zapomenute-heslo)(\b|-)/.test(document.body.className);
  }
  /* Only the client-centre menu counts – the header account dropdown also has a
     logout link, so we deliberately exclude #header to avoid tagging normal pages. */
@@ -108,4 +108,34 @@
   mo.observe(document.documentElement,{childList:true,subtree:true});
   setTimeout(function(){mo.disconnect()},8000);
  }
+})();
+
+/* "Zobrazit detail objednávky" (/klient/moje-objednavka/) is a Shoptet widget in an open shadow root, out of reach
+   of the page's stylesheets. The widget resets its adopted sheets when it mounts, so a <style> goes into the root
+   instead; :host in front of every rule outranks the widget's own sheet. It adds the sign-in card's outline,
+   padding, centred heading and the 52px blue button. Colours and radii come from custom properties in
+   okla_account.css. */
+(function(){
+ 'use strict';
+ if(!document.body||!/(^|\s)in-moje-objednavka(\s|$)/.test(document.body.className))return;
+ var CSS=':host .reactWidget-orderWithdraw__wrapper{padding:32px 16px 56px}'+
+  ':host .layout__login{padding:36px 36px 32px;border:1px solid #e6ebf2;box-shadow:none}'+
+  ':host .layout__login h1{margin:0 0 12px;text-align:center;font-weight:700;line-height:1.2;color:#0b2540}'+
+  ':host .layout__login>p{margin:0 0 24px;text-align:center;font-size:15px;line-height:1.5;color:#6b7280}'+
+  ':host .form-label{font-size:12px;font-weight:700;color:#0b2540}'+
+  ':host .form-input{height:46px;font-size:15px;transition:border-color .15s ease,box-shadow .15s ease}'+
+  ':host .form-input:focus{border-color:#0859d8;box-shadow:inset 0 0 0 1px #0859d8}'+
+  ':host .form-description{font-size:12px;color:#6b7280}'+
+  ':host .button__primary{height:52px;min-height:52px;border-radius:10px;font-weight:700;font-size:15px;box-shadow:none}'+
+  ':host .button__primary:hover{background-color:#0859d8;border-color:#0859d8}'+
+  '@media(max-width:767px){:host .reactWidget-orderWithdraw__wrapper{padding:24px 16px 40px}:host .layout__login{padding:28px 31px 24px;border:0;border-radius:0}:host .layout__login h1{font-size:24px}}';
+ var tries=0;
+ function apply(){
+  var host=document.getElementById('order-withdraw'),sr=host&&host.shadowRoot;
+  if(!sr)return false;
+  if(!sr.querySelector('style[data-okla]')){var st=document.createElement('style');st.setAttribute('data-okla','');st.textContent=CSS;sr.insertBefore(st,sr.firstChild)}
+  return true;
+ }
+ /* keeps checking for a while: the widget re-renders its root once its data arrives */
+ var t=setInterval(function(){apply();if(++tries>40)clearInterval(t)},150);apply();
 })();

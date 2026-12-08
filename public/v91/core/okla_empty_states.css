@@ -75,8 +75,8 @@ html body .cart-empty .empty-cart-boxes .search-form button[type="submit"]{heigh
 
 /* ---------- forgotten password: just the form, no sidebar ---------- */
 @media(min-width:768px){
-  html body.in-zapomenute-heslo aside.sidebar{display:none!important}
-  html body.in-zapomenute-heslo #content-wrapper main#content{float:none!important;width:100%!important;max-width:none!important;margin-left:0!important;border-left:0!important}
+  html body:is(.in-zapomenute-heslo,.in-affiliate-zapomenute-heslo,.in-affiliate-login,.in-affiliate-registrace) aside.sidebar{display:none!important}
+  html body:is(.in-zapomenute-heslo,.in-affiliate-zapomenute-heslo,.in-affiliate-login,.in-affiliate-registrace) #content-wrapper main#content{float:none!important;width:100%!important;max-width:none!important;margin-left:0!important;border-left:0!important}
 }
 
 /* ---------- phones ---------- */
