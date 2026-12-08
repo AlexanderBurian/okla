@@ -1,0 +1,9 @@
+[
+ ["Smím T-LoRa C6 v Česku používat?", "Pásmo 868 MHz je v Evropě určené pro zařízení krátkého dosahu, včetně LoRa. Vysílat se smí jen v povolených částech pásma a v mezích povoleného výkonu a doby vysílání – ty si musíte ohlídat ve vlastním firmwaru."],
+ ["Dá se deska použít jako Zigbee nebo Thread zařízení?", "Hardwarově ano – ESP32-C6 má rádio IEEE 802.15.4 pro Zigbee a Thread. Hotový firmware ale není součástí, funkci si naprogramujete sami, např. v ESP-IDF."],
+ ["Funguje Wi-Fi i na 5 GHz?", "Ne. Modul ESP32-C6 podporuje Wi-Fi 6 jen v pásmu 2,4 GHz. K tomu má Bluetooth 5 LE."],
+ ["Můžu desku napájet z baterie?", "Ano, ale ne napřímo. Standardně se napájí 5 V přes USB-C, externí baterii lze připojit přes rozšiřující rozhraní, ale potřebujete k tomu další obvod pro správu napájení."],
+ ["V čem se T-LoRa C6 programuje?", "V Arduino IDE, ESP-IDF nebo VS Code – v C/C++, MicroPythonu nebo Lua. Program nahrajete přes USB-C."],
+ ["Musím pájet?", "Pro zasunutí do nepájivého pole ano – přiložené kolíkové lišty je potřeba připájet do dvou desetipinových rozhraní po stranách desky."],
+ ["Vydrží deska v autě nebo na slunci?", "Pozor na kryt. Výrobce upozorňuje, že 3D tištěný kryt, který drží plošnou FPC anténu, není odolný vůči vysokým teplotám. Do rozpáleného auta ho proto nedávejte."]
+]

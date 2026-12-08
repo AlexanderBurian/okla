@@ -1,0 +1,9 @@
+[
+ ["Na jaké signály osciloskop FNIRSI 2C23T stačí?","Šířka pásma je 10 MHz na kanál a vzorkování 50 MS/s. To stačí na audio, PWM, signály ze senzorů nebo pomalejší sběrnice jako UART a I²C. Na rychlé digitální signály v řádu desítek MHz už je pomalý."],
+ ["Změřím multimetrem napětí v zásuvce?","Ano. Střídavé napětí měří do 750 V a stejnosměrné do 1000 V, umí i detekci fázového vodiče. Při práci se sítí ale dodržujte bezpečnost a používejte neporušené měřicí kabely."],
+ ["Vygeneruje generátor 5V signál pro logiku?","Ne. Amplituda generátoru je 0,1–3,3 V, takže 5V logiku přímo nebudí. Frekvence sahá od 1 Hz do 2 MHz a k dispozici je sedm průběhů včetně obdélníku s nastavitelnou střídou."],
+ ["Má přístroj české menu?","Ne. Menu je v angličtině, ruštině, portugalštině, japonštině a němčině. Ovládání je ale přímočaré a značky veličin jsou mezinárodní."],
+ ["Jak dlouho vydrží na baterii?","Lithiový akumulátor 3000 mAh vydrží podle výrobce až 6 hodin provozu. Nabíjí se přes USB-C 5 V / 1 A a při nečinnosti se přístroj sám vypne."],
+ ["Dají se průběhy uložit do počítače?","Ano. Snímek průběhu lze uložit a exportovat do počítače, hodí se to třeba do protokolu z opravy nebo do výuky."],
+ ["Jaký proud multimetr změří?","Stejnosměrný i střídavý proud až do 10 A. Multimetrová část je jištěná ochranným obvodem se dvěma keramickými pojistkami."]
+]

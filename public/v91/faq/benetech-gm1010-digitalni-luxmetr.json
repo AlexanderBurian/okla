@@ -1,0 +1,8 @@
+[
+ ["Změřím luxmetrem GM1010 i přímé slunce?","Ano. Rozsah je 0–200 000 lx, což pokryje i přímé letní slunce kolem 100 000 lx. Snímač při tom držte kolmo ke světlu a nezastiňujte ho."],
+ ["Zjistím s ním, jestli mám v kanceláři dost světla?","Ano, pro orientační kontrolu. Norma ČSN EN 12464-1 uvádí pro psaní a práci s počítačem 500 lx na pracovní ploše. Na oficiální měření pro hygienu je ale potřeba kalibrovaný přístroj s protokolem."],
+ ["Hodí se luxmetr na pěstební LED světla pro rostliny?","Jen orientačně. Lux vyjadřuje světlo tak, jak ho vnímá lidské oko, kdežto rostliny využívají hlavně jinou část spektra (PAR). Na porovnání vzdálenosti lampy nebo rozložení světla nad záhonem ale poslouží."],
+ ["Proč má luxmetr oddělený snímač?","Snímač na kabelu položíte přesně na měřené místo, zatímco displej držíte stranou. Vaše ruka ani tělo tak nevrhají na snímač stín a neovlivní výsledek."],
+ ["Umí GM1010 ukázat rozdíl mezi dvěma místy?","Ano. Kromě funkce HOLD ukládá MIN a MAX a umí zobrazit rozdíl hodnot. Měřit lze v luxech i ve foot-candle."],
+ ["Na jakou baterii luxmetr funguje?","Napájí ho 9V baterie. Při nečinnosti se sám vypne, což baterii šetří."]
+]

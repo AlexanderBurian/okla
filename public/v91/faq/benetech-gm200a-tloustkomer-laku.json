@@ -1,0 +1,9 @@
+[
+ ["Poznám tloušťkoměrem GM200A přelakovaný nebo tmelený díl na ojetém autě?","Ano, to je jeho hlavní použití. Měří celkovou tloušťku nemagnetických vrstev, tedy laku, plniče i tmelu. Díl s výrazně vyšší hodnotou než zbytek karoserie byl nejspíš opravován – měřte proto na více místech každého dílu a porovnávejte."],
+ ["Změří lak i na hliníkové kapotě nebo dveřích?","Ano. GM200A měří nemagnetické povlaky na oceli i na hliníku, takže zvládne ocelové i hliníkové díly karoserie."],
+ ["Změřím lak na plastovém nárazníku nebo karbonu?","Ne. Přístroj potřebuje kovový podklad z oceli nebo hliníku. Na plastu, karbonu nebo laminátu tloušťku laku neurčí."],
+ ["Jakou největší vrstvu změří?","Rozsah je 0–1,80 mm s rozlišením 0,01 mm. To pokryje lak i běžné opravy, u silných vrstev tmelu ale může být hodnota mimo rozsah – i to je jasný signál opravovaného místa."],
+ ["Musím tloušťkoměr před měřením kalibrovat?","Pro přesné výsledky ano. GM200A umožňuje jednobodovou i dvoubodovou kalibraci. Nulování dělejte na holém kovu ze stejného materiálu, jaký budete měřit."],
+ ["Změřím tím tloušťku plechu nebo jak je prorezlý?","Ne. GM200A měří jen vrstvu povlaku nad kovem, ne tloušťku samotného plechu – na to se používají ultrazvukové tloušťkoměry."],
+ ["Jaký je rozdíl mezi GM200A a HW-300?","GM200A měří do 1,80 mm s rozlišením 0,01 mm. HW-300 má rozsah 0–2000 µm, podklad (ocel, nebo hliník a měď) pozná sám a zobrazí maximum, minimum i průměr. Přesnost HW-300 je uvedena ±(3 % + 1 µm)."]
+]

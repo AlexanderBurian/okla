@@ -1,0 +1,8 @@
+[
+ ["Změřím anemometrem GM8902 výkon rekuperace nebo vzduchotechniky?","Ano. Kromě rychlosti proudění měří i objemový průtok, který se počítá z rychlosti a plochy průřezu vyústky nebo potrubí. Lopatkovou sondu přiložte rovně k mřížce a měření zopakujte na více místech."],
+ ["K čemu je oddělená sonda na kabelu?","Sondu můžete strčit k výústce pod stropem nebo do potrubí a displej mít přitom v ruce před sebou. Tělo přístroje i ruka navíc nestojí proudu vzduchu v cestě."],
+ ["Jakou nejvyšší rychlost větru změří?","Podle výrobce až 45 m/s. Rychlost zobrazí v m/s, km/h, ft/min, uzlech nebo mph."],
+ ["Dají se naměřené hodnoty přenést do počítače?","Ano, přes USB. Přístroj se připojí k počítači, kde můžete sledovat měření v reálném čase nebo stáhnout zaznamenaná data."],
+ ["Měří GM8902 i teplotu vzduchu?","Ano, zobrazuje i teplotu proudícího vzduchu. Hodí se tak třeba k porovnání přiváděného a odváděného vzduchu u vzduchotechniky."],
+ ["Jaký je rozdíl mezi GM8902 a kapesním anemometrem WT87A?","WT87A je kapesní lopatkový model s rozsahem 0–30 m/s, který měří rychlost a teplotu. GM8902 má oddělenou sondu na kabelu, měří i objemový průtok a data přenese přes USB do počítače."]
+]

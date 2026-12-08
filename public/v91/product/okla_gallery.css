@@ -28,7 +28,10 @@ html.okla-gal-open okla-ai-chat{display:none!important}
 .okla-gal__thumbs::-webkit-scrollbar{display:none}
 .okla-gal__thumbs[hidden]{display:none}
 .okla-gal .okla-gal__thumb{flex:none;display:grid;place-items:center;width:76px;height:64px;margin:0;padding:4px;border:1px solid transparent;border-radius:6px;background:#fff;cursor:pointer;box-shadow:none}
-.okla-gal .okla-gal__thumb img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+/* the picture fills the frame's inside and is scaled down into it whole (a grid cell's percentage height did not
+   hold it: a tall picture came out taller than the frame and was cut at its top and bottom) */
+.okla-gal .okla-gal__thumb{box-sizing:border-box;overflow:hidden}
+.okla-gal .okla-gal__thumb img{display:block;width:100%!important;height:100%!important;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain}
 .okla-gal .okla-gal__thumb.is-active{border-color:#d5dbe3;box-shadow:0 1px 3px rgba(16,24,40,.10),0 1px 2px rgba(16,24,40,.06)}
 .okla-gal .okla-gal__thumb:focus-visible{outline:2px solid #0859d8;outline-offset:2px}
 @media(hover:hover){.okla-gal .okla-gal__thumb:not(.is-active):hover{border-color:#e6ebf2}}

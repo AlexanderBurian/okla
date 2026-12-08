@@ -1,0 +1,10 @@
+[
+ ["Poškodí měření nábytek nebo parkety?", "Ne. WMT-10 nemá hroty – indukční snímač 40,5 × 40,5 mm se jen přiloží k povrchu a nezůstanou po něm vpichy. Měřená plocha by měla být větší než snímač."],
+ ["Změřím vlhkost zdi po vytopení?", "Ano, má režimy pro cihlové zdivo (0–43 %) a omítku (0–25 %). Měří ale jen do hloubky 17 mm, takže ukáže vlhkost povrchové vrstvy, ne celé tloušťky zdi. Měřte opakovaně a sledujte, jak hodnoty klesají."],
+ ["Poznám, jestli je palivové dřevo suché?", "Ano, v režimu pro měkké nebo tvrdé dřevo. Za suché palivové dřevo se obvykle považuje vlhkost pod 20 %. Měřte na rovné ploše, ideálně na čerstvě rozštípnutém polenu."],
+ ["Jak přesný WMT-10 je?", "Výrobce uvádí rozlišení 0,1 % a chybu ±1,5 %. Výsledek ovlivní i správně zvolený režim materiálu, proto ho před měřením vždy nastavte."],
+ ["Jaký je rozdíl oproti hrotovému Benetech GM610?", "WMT-10 měří bez vpichů a zvládne i zdivo a omítku. Hrotový GM610 je určený pro dřevo se čtyřmi skupinami dřevin a navíc ukazuje vlhkost okolního vzduchu."],
+ ["Jak se vlhkoměr nabíjí?", "Přes USB-C, uvnitř je lithiový akumulátor 1000 mAh. Automatické vypnutí po 5, 10 nebo 15 minutách šetří baterii."],
+ ["Dá se měřit v nevytápěné stavbě v zimě?", "Jen omezeně. Výrobce uvádí provozní teplotu 0–40 °C, v mrazu tedy přístroj používat nedoporučuje."],
+ ["Upozorní na vysokou vlhkost?", "Ano. Při překročení meze pípne a barevně označí stav suchý, střední nebo mokrý. Až 30 měření uloží do paměti."]
+]

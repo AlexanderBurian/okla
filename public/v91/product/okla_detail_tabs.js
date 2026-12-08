@@ -1,9 +1,10 @@
 /* Okla – product detail content switcher (like kratas.cz).
-   The three existing sections under the product – description, reviews and
-   parameters – keep their content and look; only the switching changes:
-   - desktop: three equal tabs, the active one is a white tab joined to the
+   The existing sections under the product – description, reviews and
+   parameters – keep their content and look, and a product with its own questions gets a fourth, "Časté dotazy"
+   (okla_faq.js); only the switching changes:
+   - desktop: equal tabs, the active one is a white tab joined to the
      white content panel below it;
-   - phone: three blue rows under each other (description, parameters, reviews), each opens and closes on its own;
+   - phone: blue rows under each other (description, parameters, reviews, questions), each opens and closes on its own;
      the product description is open at first.
    Discussion is not offered. This module owns the switching: its capture-phase
    listener handles the tab clicks before the older native/okla_detail handlers,
@@ -40,6 +41,18 @@
   /* okla_detail.js adds the review/parameters tabs first; wait for it */
   if(tabs.dataset.ok97Formatted!=='1')return false;
   var wrapper=tabs.closest('.shp-tabs-wrapper')||content.parentElement;
+  /* "Časté dotazy" (okla_faq.js), the fourth, for a product that has its questions; gone again if they do not come */
+  if(window.oklaFaqHas&&window.oklaFaqHas()&&!document.getElementById('okla-faq-pane')){
+   var fli=document.createElement('li');fli.className='shp-tab okla-faq-tab';fli.setAttribute('role','none');
+   var fa=document.createElement('a');fa.className='shp-tab-link';fa.href='#okla-faq-pane';fa.setAttribute('role','tab');fa.setAttribute('aria-selected','false');fa.textContent='Časté dotazy';
+   fli.appendChild(fa);tabs.appendChild(fli);
+   var fp=document.createElement('div');fp.className='tab-pane fade okla-faq-pane';fp.id='okla-faq-pane';content.appendChild(fp);
+   window.oklaFaqMount(fp).then(function(list){
+    if(list&&list.length)return;
+    fli.style.display='none';fp.classList.add('okla-ptab-hidden');
+    var h=fp.previousElementSibling;if(h&&h.classList.contains('okla-ptab-head'))h.style.display='none';
+   });
+  }
   var items=[];
   [].slice.call(tabs.children).forEach(function(li){
    var a=li.querySelector('a');if(!a)return;

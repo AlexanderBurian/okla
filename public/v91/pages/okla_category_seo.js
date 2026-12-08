@@ -361,13 +361,20 @@
      if((bm<150&&cm>=228)||(bm<165&&cm>=236)||(cm>=250.5&&bm<205)||(cm>=252&&bm<215))for(k=0;k<qt;k++)bg[q[k]]=1;
     }
     var x0=W,y0=H,x1=-1,y1=-1;
+    /* the second ring in from a cut: a light, colourless pixel there is still the photo's white blended into the
+       product's edge (a light rim on the dark) - it fades with how light it is; the product's own colours stay whole */
+    var ring=new Uint8Array(N);
+    for(y=0;y<H;y++)for(x=0;x<W;x++){i=y*W+x;if(bg[i])continue;
+     if((x>0&&bg[i-1])||(x<W-1&&bg[i+1])||(y>0&&bg[i-W])||(y<H-1&&bg[i+W]))ring[i]=1}
+    for(y=0;y<H;y++)for(x=0;x<W;x++){i=y*W+x;if(bg[i]||ring[i])continue;
+     if(((x>0&&ring[i-1])||(x<W-1&&ring[i+1])||(y>0&&ring[i-W])||(y<H-1&&ring[i+W]))&&sat(i)<=18&&mn(i)>=226)ring[i]=2}
     for(y=0;y<H;y++)for(x=0;x<W;x++){
      i=y*W+x;o=i*4;
      if(bg[i]){d[o+3]=0;continue}
      /* on a cut (white next to it): as transparent as it is light, its colour freed of the white */
-     var edge=(x>0&&bg[i-1])||(x<W-1&&bg[i+1])||(y>0&&bg[i-W])||(y<H-1&&bg[i+W]);
+     var edge=ring[i];
      if(edge){
-      var a=Math.max(0,Math.min(1,(250-mn(i))/70));
+      var a=edge===1?Math.max(0,Math.min(1,(250-mn(i))/70)):Math.max(0,Math.min(1,(255-mn(i))/34));
       if(a<.04){d[o+3]=0;continue}
       for(k=0;k<3;k++)d[o+k]=Math.max(0,Math.min(255,Math.round((d[o+k]-(1-a)*255)/a)));
       d[o+3]=Math.round(a*255);

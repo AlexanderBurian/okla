@@ -1,0 +1,9 @@
+[
+ ["Najdu multimetrem ANENG 616 fázi v zásuvce nebo ve zdi?","Ano. Má bezkontaktní detekci napětí (NCV) a detekci živého vodiče, takže fázi poznáte i bez rozebírání. Bezkontaktní detekce je ale jen orientační – před prací na vedení vždy vypněte jistič a napětí ověřte měřením."],
+ ["Co znamená True RMS a proč ho chci?","True RMS měří skutečnou efektivní hodnotu i u zkresleného průběhu, třeba za stmívačem, měničem nebo spínaným zdrojem. Běžné multimetry bez True RMS v takových obvodech ukazují zkreslené hodnoty."],
+ ["Změřím tím kondenzátor?","Ano, multimetr měří kapacitu a kromě toho i frekvenci, diody a vodivost. Kondenzátor před měřením vybijte a ideálně ho vyjměte z obvodu."],
+ ["Musím ručně přepínat rozsahy?","Ne. ANENG 616 má automatickou volbu rozsahu, stačí zvolit měřenou veličinu a výsledek odečíst po ustálení údaje na displeji."],
+ ["Jde s ním změřit, kolik odebírá spotřebič v zásuvce?","Jen zapojením multimetru do série s obvodem, ne strčením hrotů do zásuvky – to by způsobilo zkrat. Pro měření odběru síťových spotřebičů je bezpečnější klešťový ampérmetr nebo zásuvkový měřič spotřeby."],
+ ["Prozvoním tím kabel nebo pojistku?","Ano. Test vodivosti pípne, když je obvod spojený, takže přerušený kabel nebo spálenou pojistku najdete rychle. Měřte vždy bez napětí."],
+ ["Má multimetr světlo na práci ve tmě?","Ano, má integrované LED osvětlení, které posvítí na místo měření. Při nečinnosti se přístroj sám vypne a šetří baterii."]
+]

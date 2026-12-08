@@ -1,0 +1,10 @@
+[
+ ["Pozná tester LCR-P1 sám, jakou součástku jsem do něj dal?","Ano. Po vložení do patice a stisku TEST určí, zda jde o tranzistor NPN či PNP, MOSFET, JFET, IGBT, tyristor, diodu, kondenzátor, rezistor nebo cívku, označí vývody a vypíše hodnoty. Hodí se na třídění neoznačených součástek z šuplíku."],
+ ["Změřím tím ESR elektrolytických kondenzátorů?","Ano. Kondenzátory měří v rozsahu 25 pF – 100 mF včetně ESR, takže odhalíte vysušené elektrolyty třeba ze zdroje nebo monitoru. Kondenzátor ale vždy měřte vypájený z desky."],
+ ["Můžu měřit součástky přímo na desce?","Spolehlivě ne. Ostatní součástky v obvodu měření zkreslí a tester pak může určit typ i hodnoty špatně. Součástku vypájejte nebo alespoň odpojte jeden vývod."],
+ ["Zničí mi tester nabitý kondenzátor?","Tester nevybité kondenzátory po vložení automaticky vybije, aby chránil sebe i součástku. U velkých kondenzátorů s vysokým napětím, například ze zdrojů, je ale bezpečnější je vybít předem ručně."],
+ ["Změří Zenerovu diodu na 12 V nebo 24 V?","Ano. Samostatný kanál s předběžným napájením měří Zenerovy diody v rozsahu 0,01–32 V. Diody do 4,5 V změříte i v běžné testovací oblasti."],
+ ["Zjistím s ním, jestli funguje dálkový ovladač?","Ano. Vestavěný infračervený přijímač přečte signál ovladače v protokolu NEC a zobrazí uživatelský kód, datový kód i průběh. Ovladače s jinými protokoly ale nedekóduje."],
+ ["Jak se nabíjí a co ještě změří?","Má vestavěný akumulátor 300 mAh, který se nabíjí přes USB-C 5 V / 1 A. Kromě součástek změří i napětí a polaritu článku v rozsahu 0,1–4,5 V a jeho firmware lze aktualizovat."],
+ ["Jaký je rozdíl oproti LCR pinzetě ANENG GN702?","LCR-P1 pozná a změří i polovodiče – tranzistory, diody, tyristory nebo MOSFETy – a určí jejich vývody. Pinzeta GN702 měří odpor, kapacitu a indukčnost, zato přímo na drobných SMD součástkách bez patice."]
+]

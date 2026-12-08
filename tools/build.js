@@ -22,6 +22,24 @@ const PUBLIC=path.join(__dirname,'..','public');
 const DIST=path.join(PUBLIC,'dist');
 const LOADER=path.join(PUBLIC,'zapati_firsthalf.js');
 
+/* the product FAQ (okla_faq.js): the products that have a question file, public/v91/faq/<the product's address>.json,
+   are listed in okla_faq.js between its @faq-index and @end markers; each file must be a list of [question, answer] */
+(function faqIndex(){
+ const dir=path.join(PUBLIC,'v91','faq'),js=path.join(PUBLIC,'v91','product','okla_faq.js');
+ if(!fs.existsSync(dir)||!fs.existsSync(js))return;
+ const names=fs.readdirSync(dir).filter(f=>/^[a-z0-9-]+\.json$/.test(f)).sort();
+ names.forEach(f=>{
+  const d=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));
+  const ok=Array.isArray(d)&&d.length&&d.every(q=>Array.isArray(q)&&q.length===2&&typeof q[0]==='string'&&typeof q[1]==='string'&&q[0].trim()&&q[1].trim());
+  if(!ok)throw new Error('v91/faq/'+f+': not a list of [question, answer]');
+ });
+ const src=fs.readFileSync(js,'utf8'),a=src.indexOf('/* @faq-index */'),b=src.indexOf('/* @end */',a);
+ if(a<0||b<0)throw new Error('the @faq-index markers are missing in okla_faq.js');
+ const out=src.slice(0,a)+'/* @faq-index */\n var FAQ=['+names.map(f=>"'"+f.slice(0,-5)+"'").join(',')+'];\n '+src.slice(b);
+ if(out!==src)fs.writeFileSync(js,out);
+ console.log('faq: '+names.length+' products');
+})();
+
 /* the bundle table, exactly as the loader has it */
 function readTable(){
  const src=fs.readFileSync(LOADER,'utf8');

@@ -1,0 +1,10 @@
+[
+ ["Jaký je rozdíl mezi T-Embed CC1101 Plus a obyčejným T-Embed CC1101?","Verze Plus navíc obsahuje 2,4GHz modul nRF24L01. Tato varianta má také konektory pro externí antény a v balení tři prutové antény, takže při příjmu i vysílání dosáhne většího dosahu. Obě verze máme v nabídce."],
+ ["Funguje na 433 MHz a 868 MHz?","Ano. Transceiver CC1101 podle výrobce pracuje v pásmech 300–348 MHz, 387–464 MHz a 779–928 MHz, do kterých 433 i 868 MHz spadají. Vysílat se ale smí jen v povolených pásmech a s povoleným výkonem."],
+ ["Otevřu tím vrata nebo auto?","Vlastní vrata s pevným kódem často ano – podle firmwaru jde signál ovladače zachytit a znovu vyslat. Auta a novější vrata ale používají plovoucí (rolling) kód, který se mění při každém stisku. Funkce používejte jen na zařízeních, která vlastníte nebo k jejichž testování máte souhlas."],
+ ["Přečte čip od vchodových dveří na 125 kHz?","Ne. Čtečka PN532 pracuje jen s kartami 13,56 MHz, například Mifare Classic a NTAG, karty 125 kHz nepodporuje. Pro 125kHz čipy je vhodnější Flipper Zero, který máme také v nabídce."],
+ ["Jaký firmware na tom běží?","Zařízení podporuje open-source firmware Bruce, Launcher nebo CapibaraZero, seznam je na GitHubu LILYGO. Vlastní programy můžete psát v Arduino IDE, PlatformIO nebo ESP-IDF a nahrát je přes USB-C."],
+ ["Dá se s tím ovládat televize?","Ano. Zařízení má infračervený vysílač i přijímač pro práci s dálkovými ovladači. Co přesně půjde, určuje nahraný firmware, a výrobce upozorňuje, že výměna krytu může funkci IR ovlivnit."],
+ ["Jakou má baterii a jak se nabíjí?","Vestavěný Li-Pol akumulátor 3,7 V s kapacitou 1300 mAh se nabíjí přes USB-C. Stejný konektor slouží i k programování."],
+ ["Jak velké zařízení je a co je v balení?","Tělo v průhledném krytu měří 98 × 39 × 31 mm. V balení je T-Embed CC1101 Plus, NFC štítek na vyzkoušení čtečky, čtyři šroubky a tři antény."]
+]

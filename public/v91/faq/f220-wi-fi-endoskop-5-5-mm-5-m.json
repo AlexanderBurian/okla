@@ -1,0 +1,9 @@
+[
+ ["Podívám se endoskopem F220 do válce motoru otvorem po svíčce?","Ano. Kamera má průměr jen 5,5 mm, takže se otvorem po zapalovací svíčce běžně protáhne. Kontrolujte jen vychladlý motor a kabel veďte pomalu, aby se o hrany nepoškodil."],
+ ["Funguje endoskop s iPhonem i Androidem?","Ano, obraz se přenáší přes Wi-Fi do telefonu nebo tabletu v aplikaci, podle dodavatele s iOS i Androidem. Do telefonu se nic nezapojuje, takže nezáleží na konektoru."],
+ ["Budu mít během používání internet?","Přes Wi-Fi ne. Telefon se připojí přímo k Wi-Fi síti endoskopu, takže internet může jít jen přes mobilní data. Po skončení se vraťte na svou domácí síť."],
+ ["Prostrčím kameru odpadem nebo do dutiny ve zdi?","Ano. Kabel je 5 m dlouhý a polotuhý, takže drží tvar a dá se tlačit dopředu. Hlavu kamery ale nejde na dálku natáčet – v ostrých kolenech odpadu se může zaseknout."],
+ ["Můžu kameru ponořit do vody?","Do vody nebo vlhka patří jen části k tomu určené, tedy kamera na konci kabelu. Wi-Fi jednotka a telefon musí zůstat v suchu a po práci očistěte jen části, které byly ve vlhku."],
+ ["Uvidím něco v úplné tmě?","Ano. Kamera má LED přísvit s nastavitelným jasem. U lesklých povrchů jas snižte, aby se obraz nepřepaloval."],
+ ["Jaký je rozdíl mezi F220 a NK-5001 Pro?","F220 posílá obraz bezdrátově přes Wi-Fi a má 5m polotuhý kabel. NK-5001 Pro, který máme také v nabídce, se připojuje kabelem přes konektor USB, USB-C nebo Lightning a má rozlišení 1080p."]
+]

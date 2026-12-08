@@ -1,0 +1,8 @@
+[
+ ["Můžu hlukoměrem GM1351 doložit hluk od sousedů nebo z ulice na úřadě?","Jako orientační podklad ano, jako úřední důkaz ne. GM1351 je kompaktní decibelmetr pro orientační měření. Pro úřední řízení se obvykle vyžaduje měření autorizovanou osobou s ověřeným přístrojem."],
+ ["Jak tichý zvuk hlukoměr změří?","Měří od 30 dB(A) do 130 dB(A) s rozlišením 0,1 dB. Velmi tichá ložnice v noci může být pod spodní hranicí, takže přesné hodnoty pod 30 dB(A) nečekejte."],
+ ["Změřím s ním hlasitost na koncertě nebo v dílně u stroje?","Ano. Horní hranice je 130 dB(A), takže pokryje koncerty, diskotéky, dílenské stroje i sekačku. Pro představu si můžete porovnat hodnoty na různých místech a v různých vzdálenostech."],
+ ["Co znamená dB(A)?","Údaj v dB(A) je hladina zvuku vážená filtrem A, který napodobuje citlivost lidského ucha. Velmi nízké tóny proto započítává slaběji, než jak je změří fyzikálně."],
+ ["Zachytí hlukoměr hučení tepelného čerpadla nebo basy?","Jen částečně. Frekvenční rozsah je 31,5 Hz–8,5 kHz a váhový filtr A nízké frekvence potlačuje. Velmi hluboké hučení a infrazvuk tedy hodnota v dB(A) nevystihne."],
+ ["Na co hlukoměr běží a vypíná se sám?","Napájí ho baterie, takže měříte bez kabelu kdekoli. Při nečinnosti se automaticky vypne a šetří energii."]
+]

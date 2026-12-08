@@ -1,0 +1,10 @@
+[
+ ["Bude adaptér EC02-A fungovat v autě, které CarPlay ani Android Auto nemá?","Ne. Adaptér jen převádí tovární kabelové Apple CarPlay nebo Android Auto na bezdrátové. Pokud vůz při připojení telefonu kabelem CarPlay ani Android Auto nespustí, adaptér to nezmění."],
+ ["S jakými telefony adaptér funguje?","CarPlay funguje s iPhonem 6 a novějším s iOS 10 a vyšším, Android Auto s telefony s Androidem 11 a novějším. Podmínkou je, aby vůz továrně podporoval kabelovou verzi daného systému."],
+ ["Mám v autě jen USB-C port. Půjde adaptér zapojit?","Ano. Adaptér má konektor USB-A a v balení je redukce USB-C/USB-A právě pro vozy, které mají ve středovém panelu jen USB-C."],
+ ["Zůstane ovládání z volantu a mikrofon auta funkční?","Ano. Ovládání z volantu, otočný ovladač, dotykový displej i původní mikrofon a reproduktory vozu fungují dál. Hlasem tak přes asistenta telefonu zavoláte nebo spustíte navigaci."],
+ ["Musím telefon pokaždé znovu párovat?","Ne. Po prvním spárování se telefon při nastoupení připojí sám přes Bluetooth a data pak běží přes Wi-Fi 2,4 nebo 5 GHz. Telefon může zůstat v kapse nebo v tašce."],
+ ["Můžu adaptér nechat v autě v zimě i v létě?","Ano. Výrobce uvádí provozní teplotu −20 až 70 °C, takže zvládne mráz i auto rozpálené na slunci. Příkon je jen 0,75 W."],
+ ["Bude se telefon při bezdrátovém připojení nabíjet?","Přes adaptér ne, protože telefon už není připojený kabelem. Pro nabíjení použijte bezdrátovou nabíječku ve voze nebo jiný USB port."],
+ ["Dá se firmware adaptéru aktualizovat?","Ano. Adaptér podporuje aktualizace přes internet (OTA), takže se firmware dá vylepšovat bez výměny hardwaru."]
+]

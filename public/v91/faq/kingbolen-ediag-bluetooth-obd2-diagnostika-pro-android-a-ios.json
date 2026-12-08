@@ -1,0 +1,10 @@
+[
+ ["Funguje Ediag i na starší Škodě nebo jiném evropském autě?","Většinou ano, pokud má auto zásuvku OBD2. Ediag podporuje přes 115 značek vozů vyrobených od roku 1996. V Evropě ale bylo EOBD povinné u benzínových aut až od roku 2001 a u dieselů od roku 2004, takže u starších vozů může komunikace chybět."],
+ ["Funguje to s iPhonem?","Ano. Modul se ovládá z aplikace Ediag, která je pro Android i iOS a je ji potřeba stáhnout. S telefonem komunikuje přes Bluetooth."],
+ ["Dá se Ediag připojit k notebooku s Windows?","Ne. Je určený pro telefon nebo tablet s Androidem či iOS a veškerá obsluha probíhá v mobilní aplikaci Ediag."],
+ ["Zhasnu tím kontrolku motoru (check engine)?","Ano. Ediag přečte chybové kódy, vyhledá jejich význam a umí je smazat i zhasnout kontrolku MIL. Pokud ale závada trvá, řídicí jednotka chybu po čase znovu zapíše a kontrolka se rozsvítí."],
+ ["Umí vynulovat servisní interval oleje nebo spustit regeneraci DPF?","Ano, patří mezi 16 servisních funkcí, spolu s kalibrací úhlu natočení volantu, resetem elektronické parkovací brzdy, registrací baterie a odvzdušněním ABS. Co přesně půjde použít, vždy záleží na značce, modelu a řídicí jednotce konkrétního auta."],
+ ["Musím za aplikaci platit?","První rok je používání softwaru zdarma. Jaké funkce zůstanou dostupné po roce a za jakých podmínek, určuje výrobce v aplikaci."],
+ ["Je aplikace Ediag v češtině?","Aplikace nabízí 16 jazyků, mezi jmenovanými jsou polština, němčina a angličtina. Češtinu výslovně neuvádíme, počítejte proto spíš s některým z těchto jazyků."],
+ ["Co Ediag zobrazí kromě chybových kódů?","Živá data v grafech, freeze frame, test lambda sond, test systému EVAP, test palubních monitorů a připravenost I/M. Do 10 sekund po připojení také sám načte VIN, rok výroby, model a typ motoru."]
+]

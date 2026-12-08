@@ -1,0 +1,9 @@
+[
+ ["Dá se Flipper One už koupit?", "Zatím ne. Výrobce ho představil, ale prodej ještě nezahájil, a uvedené parametry se do začátku prodeje mohou změnit."],
+ ["Jaký je rozdíl mezi Flipper One a Flipper Zero?", "Flipper Zero je kapesní nástroj s mikrokontrolérem pro Sub-GHz, NFC, RFID a infračervené ovládání. Flipper One je podle oznámených parametrů plnohodnotný linuxový počítač zaměřený na sítě – Ethernet, Wi-Fi 6E a slot M.2. Sub-GHz, NFC ani RFID mezi jeho parametry nejsou."],
+ ["Půjde Flipper One použít jako počítač s monitorem?", "Ano. Přes USB-C s DisplayPort Alt Mode přenese jeden kabel obraz, napájení i data pro klávesnici a myš. K dispozici je i HDMI 2.1 s podporou až 4K při 120 Hz."],
+ ["Půjde do něj dát 5G modem nebo SSD?", "Ano, má slot M.2 Key B pro moduly 2242, 3042 a 3052, velikost 2230 přes redukci. Kromě modemu nebo SSD do něj lze osadit třeba SDR nebo akcelerátor AI. Má i slot nano SIM a eSIM."],
+ ["Jaký operační systém Flipper One poběží?", "Otevřený Linux s mainline jádrem. Pohání ho osmijádrový Rockchip RK3576 s NPU a 8 GB RAM, displej, tlačítka a napájení řídí samostatný mikrokontrolér RP2350."],
+ ["Jak se bude nabíjet a jakou má baterii?", "Nabíjí se přes USB-C s podporou USB Power Delivery. Oznámená baterie má 24 Wh, kapacita 7000 mAh zatím není konečná."],
+ ["Smím s Flipper One skenovat cizí sítě?", "Jen ty, které vlastníte nebo k jejichž testování máte svolení. Je určený jako síťový nástroj a skener pro správce a vývojáře – skenování cizích sítí bez souhlasu může být protiprávní."]
+]

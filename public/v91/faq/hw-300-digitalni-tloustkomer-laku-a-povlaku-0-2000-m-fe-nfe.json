@@ -1,0 +1,10 @@
+[
+ ["Poznám tloušťkoměrem HW-300, jestli je ojeté auto přelakované nebo tmelené?","Ano, nepřímo. Přístroj ukáže tloušťku vrstvy nad kovem a místa s výrazně silnější vrstvou obvykle znamenají opravu, přelakování nebo tmel. Nejlépe je přeměřit všechny díly karoserie a porovnat je mezi sebou – jedno samotné číslo bez srovnání moc neřekne."],
+ ["Změří lak i na hliníkové kapotě nebo dveřích?","Ano. Sonda pracuje magnetickou indukcí na oceli (Fe) a vířivými proudy na hliníku a mědi (NFe). V režimu AUTO podklad rozpozná sama, režim lze přepnout i ručně."],
+ ["Změřím tím lak na plastovém nárazníku?","Ne. HW-300 měří povlaky jen na kovovém podkladu – oceli nebo neželezných kovech, jako je hliník a měď. Na plastu, sklolaminátu nebo karbonu nic smysluplného nenaměří."],
+ ["Poškodí měření lak?","Ne. Měření je nedestruktivní, sonda se jen přiloží kolmo k povrchu a za okamžik se zobrazí tloušťka vrstvy. Povrch by měl být čistý, aby nečistoty výsledek nezkreslily."],
+ ["Jaký je rozsah a přesnost měření?","Rozsah je 0–2000 µm s přesností ±(3 % + 1 µm). Jednotky lze přepnout mezi µm a mil a přístroj ukazuje i maximum, minimum, průměr a počet měření."],
+ ["Na jaké baterie HW-300 funguje?","Na dvě baterie AAA 1,5 V, které nejsou součástí balení. Při nečinnosti se přístroj sám vypne."],
+ ["Dá se tloušťkoměr používat venku v zimě?","Ano, v rozsahu provozních teplot -10 až 50 °C. Automatická teplotní kompenzace zlepšuje přesnost při různých teplotách, při silném mrazu pod -10 °C ale měřit nedoporučujeme."],
+ ["Jaký je rozdíl mezi HW-300 a Benetech GM200A?","HW-300 měří do 2000 µm, sám rozpozná ocel i neželezné kovy a počítá statistiku měření. Benetech GM200A, který máme také v nabídce, má rozsah 0–1,80 mm, rozlišení 0,01 mm a jednobodovou i dvoubodovou kalibraci."]
+]

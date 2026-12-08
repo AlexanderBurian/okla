@@ -1,0 +1,8 @@
+[
+ ["Funguje YESIDO TV15 s iPhonem a iPadem?","Ano. Podporuje AirPlay, takže obrazovku iPhonu nebo iPadu zrcadlíte přes Ovládací centrum. Některé aplikace s chráněným obsahem, typicky placené streamovací služby, ale zrcadlení blokují a místo videa ukážou černou obrazovku."],
+ ["Funguje s telefonem s Androidem?","Většinou ano, přes Miracast. Záleží ale na výrobci telefonu – některé telefony, například Google Pixel, Miracast nemají a s adaptérem se přímo nespojí."],
+ ["Promítnu tím obraz z notebooku s Windows?","Ano. Windows mají Miracast vestavěný, obrazovku pošlete přes nabídku Promítání (Win + K). Notebook musí mít Wi-Fi, která bezdrátové zobrazení podporuje."],
+ ["Funguje i s projektorem nebo monitorem?","Ano. Adaptér se připojí k jakémukoli zařízení se vstupem HDMI – k televizi, projektoru i monitoru. Napájí se přes USB-C."],
+ ["Je vhodný na hraní her?","Na rychlé hry spíš ne. Bezdrátové zrcadlení má vždy malé zpoždění, které u fotek, prezentací nebo videa nevadí, ale u akčních her je znát. Na hraní je lepší kabel HDMI."],
+ ["Proč používat pásmo 5 GHz?","Adaptér je dvoupásmový 2,4/5 GHz. Pásmo 5 GHz bývá méně rušené a pro přenos videa stabilnější, 2,4 GHz má zase lepší dosah přes zdi. Při trhání obrazu zkuste přepnout pásmo."]
+]

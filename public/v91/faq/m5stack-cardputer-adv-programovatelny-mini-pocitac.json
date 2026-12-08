@@ -1,0 +1,10 @@
+[
+ ["Je Cardputer ADV počítač, na kterém poběží Windows nebo Linux?","Ne. Nejde o náhradu notebooku s desktopovým systémem, ale o embedded platformu s ESP32-S3 pro cílené aplikace. Hodí se na vlastní terminály, jednoduché ovládací aplikace, výuku a pokusy s elektronikou."],
+ ["V čem se Cardputer ADV programuje?","Výrobce dokumentuje Arduino, UiFlow2, ESP-IDF a PlatformIO. Programy nahrajete přes USB-C a jednotlivé prvky je dobré nejdřív vyzkoušet na ukázkových programech."],
+ ["Dají se k němu připojit sluchátka?","Ano. Verze ADV má audio kodek, mikrofon, reproduktor a podle výrobce i 3,5mm výstup na sluchátka. Po zasunutí sluchátek se reproduktor vypne."],
+ ["Ovládne Cardputer ADV televizi přes infračervený port?","Vysílat IR kódy může – podle výrobce má infračervený vysílač. Přijímač ale nemá, takže kódy z původního ovladače nenačte a musí je obsahovat program."],
+ ["Jak k němu připojím senzory?","Přes Grove konektor nebo rozšiřující sběrnici, data se dají ukládat i na kartu microSD. U příslušenství vždy používejte schéma právě verze ADV, protože jiné Cardputery se mohou v rozložení pinů lišit."],
+ ["Funguje bez kabelu?","Ano. Má vestavěný akumulátor, který se nabíjí přes USB-C. Stejný konektor slouží i k napájení a nahrávání programů."],
+ ["Jakou má klávesnici a displej?","Fyzickou klávesnici s 56 klávesami a barevný 1,14″ LCD s rozlišením 240 × 135 px a nastavitelným podsvícením. Na delší texty je displej malý, na menu, hodnoty a krátké příkazy stačí."],
+ ["Připojí se Cardputer k Wi-Fi 5 GHz?","Ne. Čip ESP32-S3 podporuje jen Wi-Fi 2,4 GHz a Bluetooth LE. U routeru proto musí být zapnuté pásmo 2,4 GHz."]
+]

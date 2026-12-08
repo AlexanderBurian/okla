@@ -1,0 +1,8 @@
+[
+ ["Musím umět programovat, abych se sadou začal?","Ne. Sada je výuková a návody vás krok za krokem provedou od blikání LED po Wi-Fi a Bluetooth. Programuje se v C/C++ nebo v MicroPythonu, oba jazyky mají vlastní řadu lekcí."],
+ ["Musím pájet?","Ne. Součástky se zapojují do nepájivého pole propojovacími vodiči. Zapojení měňte vždy při odpojeném napájení."],
+ ["Je v sadě kamera a dá se z ní udělat jednoduchá webkamera?","Ano. Deska ESP32-S3 má kameru a návod obsahuje projekty kamerového webového serveru a přenosu obrazu přes TCP. Tyto lekce jsou ale jen v části pro C/C++, v MicroPythonu kamera v návodu není."],
+ ["Jaké projekty v sadě najdu?","Návod obsahuje lekce například s LED a RGB LED, tlačítky, bzučákem, joystickem, potenciometrem, fotorezistorem, termistorem, sedmisegmentovým displejem, LCD displejem 1602, servem, relé s motorem a ultrazvukovým měřením vzdálenosti. Nechybí projekty s Wi-Fi a Bluetooth."],
+ ["Přehraje deska hudbu z paměťové karty?","Ano. Deska má slot pro paměťovou kartu a v části návodu pro C/C++ je projekt na čtení a zápis karty i přehrávání hudby z ní."],
+ ["Jak se deska napájí a připojuje k počítači?","Přes USB-C, které slouží k napájení i nahrávání programů. Před prvním spuštěním si podle návodu připravte vývojové prostředí a ovladače."]
+]

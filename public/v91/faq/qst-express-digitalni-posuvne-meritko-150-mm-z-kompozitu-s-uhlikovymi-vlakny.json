@@ -1,0 +1,9 @@
+[
+ ["Změřím tím průměr filamentu pro 3D tisk?","Ano, ale jen orientačně. Rozlišení i přesnost jsou 0,1 mm, takže snadno rozeznáte 1,75 mm od 2,85 mm. Na kontrolu tolerancí v setinách milimetru je potřeba kovové měřítko nebo mikrometr."],
+ ["Jak přesné měřítko je?","Rozlišení je 0,1 mm (0,01 palce) a přesnost 0,1 mm. Na dílnu, autoservis, modelářství a domácí opravy to stačí, na přesné strojírenské díly ne."],
+ ["Změří i hloubku díry nebo vnitřní průměr trubky?","Ano. Měří čtyřmi způsoby: vnější průměr, vnitřní průměr, hloubku a osazení. Hloubku změří hloubkoměr na konci posuvné části."],
+ ["Dá se přepnout na palce?","Ano. Tlačítkem mm/inch přepnete mezi milimetry a palci. Tlačítkem ZERO nastavíte nulu v libovolné poloze čelistí, takže rovnou odečtete rozdíl, třeba vůli mezi díly."],
+ ["Na jakou baterii měřítko jede a je v balení?","Na jednu knoflíkovou baterii LR44/SR44 1,5 V a ta je součástí balení. Když displej začne ukazovat nesmyslné hodnoty, dodavatel doporučuje baterii vyměnit – měřítko pak opět funguje normálně."],
+ ["Proč je měřítko z kompozitu a ne z kovu?","Kompozit s uhlíkovými vlákny je lehký a přitom pevný – měřítko váží i s obalem jen 104 g a dobře se drží i při delší práci. Měří ale s rozlišením 0,1 mm, takže tam, kde potřebujete setiny milimetru, sáhněte po kovovém měřítku."],
+ ["Jak velké měřítko je?","Měřicí rozsah je 0–150 mm a celková délka 238 mm. Vejde se do zásuvky i do brašny s nářadím, dodává se v plastové krabičce."]
+]

@@ -1,0 +1,9 @@
+[
+ ["Otevře T-Embed CC1101 garážová vrata nebo auto?","U vlastního ovladače s pevným kódem to s vhodným firmwarem jde – CC1101 pracuje podle výrobce v pásmech 300–348 MHz, 387–464 MHz a 779–928 MHz. Většina aut a novějších vrat ale používá plovoucí (rolling) kód, který se mění při každém stisku. Používejte ho jen na vlastních zařízeních a vysílejte jen v pásmech povolených v ČR."],
+ ["Přečte nebo napodobí 125kHz čip od vchodu do domu?","Ne. NFC čtečka PN532 pracuje jen s kartami 13,56 MHz, například Mifare Classic nebo NTAG. Na 125kHz přístupové čipy potřebujete jiné zařízení, třeba Flipper Zero, který RFID 125 kHz má."],
+ ["Dá se s ním vypnout televize nebo projektor?","Ano, pokud to umí nahraný firmware. Zařízení má infračervený vysílač i přijímač, takže povely z ovladače umí načíst, uložit a znovu vyslat. Funguje to jen u přístrojů s IR přijímačem a na přímou viditelnost."],
+ ["Jaký firmware na T-Embed CC1101 funguje?","Chování určuje nahraný firmware. Výrobce uvádí mezi podporovanými projekty open-source firmware Bruce a Launcher a na GitHubu má vlastní ukázky. Vlastní program napíšete v běžných nástrojích pro ESP32, například v Arduino IDE."],
+ ["Jaký je rozdíl mezi T-Embed CC1101 a verzí Plus?","Verze Plus má navíc 2,4GHz rádiový modul nRF24L01. Model s externími anténami, který máme v nabídce, má i konektory pro šroubovací antény. Funkce Plus proto na základní model nepřenášejte."],
+ ["Je to lepší než Flipper Zero?","Záleží na použití. T-Embed má navíc Wi-Fi, větší barevný displej a otevřený firmware pro vlastní programy. Flipper Zero zase umí RFID 125 kHz a iButton a má vyladěný oficiální firmware s aplikací pro telefon."],
+ ["Jak dlouho vydrží na baterii a jak se nabíjí?","Uvnitř je Li-Pol akumulátor s kapacitou 1300 mAh podle výrobce. Nabíjí se přes USB-C, přes který se nahrává i firmware. Skutečná výdrž závisí na jasu displeje a na tom, jak často vysíláte."]
+]

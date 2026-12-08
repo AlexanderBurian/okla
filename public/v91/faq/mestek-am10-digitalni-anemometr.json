@@ -1,0 +1,10 @@
+[
+ ["Změřím anemometrem AM10, kolik fouká výdech klimatizace nebo větrací mřížka?","Ano. Vrtulku natočíte o 180° podle směru proudění, takže měříte pohodlně i u stropní mřížky nebo výdechu klimatizace. Ukáže rychlost i teplotu proudícího vzduchu, objemový průtok ale nepočítá."],
+ ["Ukáže objemový průtok v m³/h?","Ne. AM10 měří rychlost proudění a teplotu vzduchu. Na výpočet průtoku vzduchotechnikou se hodí Benetech GM8902 nebo Wintact WT87B s měřením průtoku."],
+ ["V jakých jednotkách měří rychlost větru?","V m/s, MPH, FPM, KNT (uzlech) a KPH. Displej navíc ukazuje maximální hodnotu a stupeň síly větru (LEVEL), což se hodí jachtařům, modelářům i rybářům."],
+ ["Dá se odečíst i potmě?","Ano. LCD displej se při měření automaticky podsvítí, takže hodnoty přečtete i ve strojovně, na půdě nebo za soumraku."],
+ ["Na jaké baterie funguje a vydrží dlouho?","Na dvě baterie 1,5 V AAA, které nejsou součástí balení. Odběr při měření je jen 5 mA a po zhruba 10 minutách se přístroj sám vypne, takže baterie vydrží dlouho."],
+ ["Jak rychle reaguje na změny větru?","Vzorkuje přibližně každých 0,4 s, takže displej sleduje změny proudění téměř okamžitě – poryvy zachytí i funkce maxima."],
+ ["Můžu s ním měřit v mrazu?","Raději ne. Uvedené provozní podmínky jsou 0–50 °C a vlhkost do 85 % RV, mráz je tedy mimo ně a hodnoty mohou být nespolehlivé."],
+ ["Jak se přepíná mezi °C a °F?","Kombinací tlačítek ve vypnutém stavu. Tlačítko UNITS přepíná režim a jednotky rychlosti, MAX/LEVEL přepíná mezi rychlostí a teplotou vzduchu."]
+]

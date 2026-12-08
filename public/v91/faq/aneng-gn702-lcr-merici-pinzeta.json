@@ -1,0 +1,8 @@
+[
+ ["Změřím pinzetou GN702 SMD součástky přímo na desce?","Ano, hroty pinzety se přiloží přímo na vývody drobné součástky. Při měření na osazené desce ale údaj ovlivní okolní součástky zapojené paralelně, takže přesnou hodnotu získáte jen u vyletované součástky."],
+ ["Co všechno GN702 měří?","Odpor, kapacitu a indukčnost, tedy hodnoty R, C a L. Rozsah volí automaticky, takže ho nemusíte přepínat ručně, a výsledek ukazuje na OLED displeji."],
+ ["K čemu jsou testovací frekvence 100 Hz, 1 kHz a 10 kHz?","Kondenzátory a cívky se při různé frekvenci chovají různě. Malé kapacity a indukčnosti se obvykle přesněji měří na vyšší frekvenci, velké elektrolytické kondenzátory na nižší."],
+ ["Můžu s ní měřit v zapojeném obvodu pod napětím?","Ne. LCR pinzeta je určená pro součástky bez napětí. Před měřením odpojte napájení a kondenzátory nejdřív vybijte, jinak hrozí chybný údaj nebo poškození přístroje."],
+ ["Na co je pinzeta napájená?","Má vestavěný Li-ion akumulátor, který se nabíjí přes USB-C. Baterie ani výměnné články proto kupovat nemusíte."],
+ ["Jaký je rozdíl mezi GN702 a testerem FNIRSI LCR-P1?","GN702 je pinzeta na rychlé měření R, C a L na drobných SMD součástkách. FNIRSI LCR-P1 má patici a háčky a sám rozpozná i tranzistory, MOSFETy, tyristory a diody včetně zapojení vývodů."]
+]

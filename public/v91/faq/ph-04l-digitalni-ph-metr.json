@@ -1,0 +1,8 @@
+[
+ ["Změřím pH-metrem PH-04L vodu v bazénu?","Ano, bazény patří k určenému použití stejně jako akvária a hydroponie. Měří ale jen pH – chlor ani další chemii bazénu neurčí, na ty potřebujete tester nebo sadu přímo na chlor."],
+ ["Změří PH-04L i TDS, vodivost nebo teplotu vody?","Ne, PH-04L měří pouze pH. Pokud chcete v jednom přístroji pH, TDS, vodivost i teplotu, máme v nabídce tester kvality vody MF-X41 4v1."],
+ ["Jak se pH metr kalibruje?","Podporuje automatickou kalibraci, takže hodnotu kalibračního roztoku rozpozná sám. Kalibraci opakujte pravidelně, protože elektroda se časem posouvá – postup a doporučené roztoky najdete v návodu."],
+ ["Hodí se na živný roztok v hydroponii?","Ano, hydroponie je jedno z uváděných použití. Elektrodu po každém měření opláchněte čistou vodou, ať se zbytky hnojiva nepřenášejí do dalšího vzorku a nezkreslují údaj."],
+ ["Poznám tím, jestli je voda pitná?","Ne. pH je jen jeden z ukazatelů kvality vody a o bakteriích, dusičnanech nebo kovech nic neřekne. Pro posouzení pitnosti je potřeba laboratorní rozbor."],
+ ["Proč se hodnota na displeji chvíli mění?","Elektroda potřebuje čas, než se ustálí. Výsledek odečtěte až po ustálení údaje a pro jistotu měření zopakujte."]
+]

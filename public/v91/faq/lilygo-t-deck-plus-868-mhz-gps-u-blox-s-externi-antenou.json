@@ -1,0 +1,10 @@
+[
+ ["Funguje T-Deck Plus 868 MHz s Meshtasticem a MeshCore?","Ano. LILYGO nabízí T-Deck Plus s firmwarem Meshtastic a podporuje také síť MeshCore. Domluvíte se ale jen s uzly na stejném pásmu 868 MHz a vysílat smíte jen v povoleném pásmu a v mezích daných pro 868 MHz."],
+ ["Je verze 868 MHz ta správná pro Česko?","Ano. Pásmo 868 MHz odpovídá evropskému pásmu, které používají i místní sítě Meshtastic a MeshCore. Verze pro jiná pásma by se s evropskými uzly nedomluvily."],
+ ["Napíšu a přečtu zprávu bez telefonu?","Ano. Fyzická klávesnice QWERTY, trackball a 2,8″ dotykový displej umožňují psát i číst zprávy přímo na zařízení. Telefon můžete volitelně připojit přes Bluetooth LE."],
+ ["K čemu je konektor pro externí anténu a jaký bude dosah?","Na konektor připojíte externí anténu pro pásmo 868 MHz, která zlepší dosah spojení. Pevné číslo dosahu slíbit nejde – záleží na terénu, výšce antény a okolních uzlech. Rádio nikdy neprovozujte bez připojené antény, může se poškodit."],
+ ["Posílá T-Deck Plus se zprávami i polohu?","Ano, umí to. Vestavěný GNSS modul u-blox MIA-M10Q přidává k odesílaným zprávám polohu nebo slouží k vlastním navigačním projektům. Konektor Grove je proto u verze Plus vyhrazen pro GPS a pro jiné příslušenství volný není."],
+ ["Jakou má baterii a jak se nabíjí?","Vestavěný Li-Pol akumulátor 2000 mAh, který se nabíjí přes USB-C. Stejný konektor slouží i k nahrávání firmwaru a programování."],
+ ["Proč je v T-Decku ještě čip ESP32-C3?","Obsluhuje klávesnici QWERTY. Hlavní aplikace běží na ESP32-S3 (16 MB Flash, 8 MB PSRAM), klávesnice má vlastní mikrokontrolér s vlastním firmwarem."],
+ ["Dá se T-Deck Plus připevnit na stativ nebo do držáku?","Ano. Na zadní straně krytu je závit 1/4″, takže ho uchytíte na běžný fotografický stativ nebo držák – hodí se to třeba pro stacionární uzel s lepším výhledem antény."]
+]

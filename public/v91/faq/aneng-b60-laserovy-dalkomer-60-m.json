@@ -1,0 +1,30 @@
+[
+ [
+  "Změřím s ANENG B60 výšku domu nebo stromu, když nahoru nedosáhnu?",
+  "Ano, nepřímo. Pythagorova funkce dopočítá výšku z několika změřených vzdáleností, např. k patě a k vrcholu. Výsledek je ale jen tak přesný, jak přesně zamíříte – každou chybu v zaměření výpočet ještě zvětší."
+ ],
+ [
+  "Spočítá dálkoměr rovnou plochu místnosti a objem?",
+  "Ano. Kromě délky umí plochu a objem – změříte délku, šířku a případně výšku a přístroj hodnotu dopočítá. Hodí se např. při objednávce podlahy, malování nebo dimenzování topení."
+ ],
+ [
+  "Opravdu změřím 60 metrů i venku na slunci?",
+  "Dosah 60 m platí za dobrých podmínek. Na přímém slunci je laserový bod na delší vzdálenost špatně vidět a dálkoměr může hlásit chybu. Venku pomůže mířit na světlý matný cíl nebo měřit v šeru."
+ ],
+ [
+  "Měří přes sklo, na zrcadlo nebo na hladinu vody?",
+  "Ne spolehlivě. Laser projde sklem nebo se od lesklé plochy odrazí jinam a výsledek je chybný. Mířte na matný neprůhledný povrch – u okna třeba na přiložený kus kartonu."
+ ],
+ [
+  "Ukládá B60 naměřené hodnoty?",
+  "Ano, má paměť měření, takže se k předchozím výsledkům vrátíte bez zapisování. Displej je podsvícený, čitelný i ve tmavém sklepě nebo na půdě."
+ ],
+ [
+  "Jaký je rozdíl mezi ANENG B60 a zeleným ANENG G50?",
+  "B60 má dosah 60 m a Pythagorovu funkci pro nepřímé měření. G50 měří do 50 m, ale zelený paprsek je pro oko lépe viditelný, takže se s ním snáz míří na světlých plochách a venku."
+ ],
+ [
+  "Je laser bezpečný pro oči?",
+  "Při běžném použití ano, ale do paprsku se nikdy nedívejte a nemiřte jím lidem ani zvířatům do očí. Přístroj nepatří dětem na hraní."
+ ]
+]

@@ -1,0 +1,30 @@
+[
+ [
+  "Jaký hluk TASI TA8151 změří?",
+  "Hladinu zvuku v dB s váhovým filtrem A, tedy v dB(A), jak hlasitost vnímá lidské ucho. Hodí se na orientační měření doma, v dílně i venku."
+ ],
+ [
+  "Platí měření tímto hlukoměrem jako důkaz, třeba na hlučného souseda?",
+  "Ne. TA8151 slouží k orientační kontrole hluku. Pro úřední nebo soudní účely je potřeba měření kalibrovaným hlukoměrem s certifikací, které provádí akreditovaná laboratoř."
+ ],
+ [
+  "Změřím tím hluk tepelného čerpadla nebo klimatizace?",
+  "Orientačně ano. Měřte ve stejné vzdálenosti a výšce, několikrát po sobě a porovnejte s hlukem pozadí při vypnutém zařízení – jinak ukáže i provoz na ulici nebo vítr."
+ ],
+ [
+  "Poznám jím dunění basů nebo infrazvuk?",
+  "Ne. Filtr A potlačuje nízké kmitočty podobně jako lidské ucho, takže dunivý hluk ukáže nižší hodnotou a infrazvuk nezachytí vůbec. Na posouzení nízkofrekvenčního hluku je potřeba jiné měření."
+ ],
+ [
+  "Ukáže nejvyšší hodnotu, třeba při nastartování motoru?",
+  "Ano. Hlukoměr umí zobrazit maximum i minimum a podržet naměřenou hodnotu, takže krátkou špičku nemusíte zachytit pohledem na displej."
+ ],
+ [
+  "Poznám tím, jestli je hluk v dílně škodlivý pro sluch?",
+  "Orientačně ano. Při dlouhodobém hluku kolem 85 dB(A) a výš je rozumné nosit chrániče sluchu. Pro hodnocení pracoviště podle předpisů je ale nutné měření akreditovanou laboratoří."
+ ],
+ [
+  "Vypíná se hlukoměr sám?",
+  "Ano, při nečinnosti se automaticky vypne, aby šetřil baterii. Při delším sledování hluku proto kontrolujte, jestli přístroj ještě měří."
+ ]
+]

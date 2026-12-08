@@ -1,0 +1,9 @@
+[
+ ["Půjde T-Dongle S3 Plus zapojit do notebooku jen s USB-C?","Přímo ne, dongle má konektor USB-A. K notebooku s USB-C ho připojíte přes redukci USB-C na USB-A. Napájí se a programuje přes stejný port."],
+ ["Jaký je rozdíl mezi T-Dongle S3 Plus a základním T-Dongle S3?","Verze Plus přidává šifrovací čip ATECC508A, infračervený vysílač a PDM mikrofon. Základ s ESP32-S3, 0,96″ displejem, slotem microSD a Wi-Fi s Bluetooth 5 LE mají obě verze."],
+ ["Naučí se dongle kódy z dálkového ovladače?","Ne, má jen infračervený vysílač, ne přijímač. Povely tedy umí vysílat, ale kódy z ovladače nenačte – ty je potřeba mít z knihovny nebo z jiného zařízení."],
+ ["Umí se v počítači chovat jako klávesnice nebo USB disk?","S vlastním firmwarem ano. ESP32-S3 má nativní USB a v režimu USB-OTG (TinyUSB) ho s příklady výrobce můžete použít jako USB zařízení. Z výroby se ale jako klávesnice ani disk nechová."],
+ ["Je šifrovací čip ATECC508A připravený k použití?","Ne. Výrobce ho z výroby nekonfiguruje, aby nedošlo k jeho trvalému uzamčení, a ověřuje jen, že odpovídá na sběrnici I²C. Konfiguraci si provedete sami podle své aplikace."],
+ ["V čem se dongle programuje?","V Arduino IDE, PlatformIO nebo MicroPythonu. Příklady a návod jsou na GitHubu LILYGO; když se program nedaří nahrát, podržte při zasunutí do USB tlačítko BOOT."],
+ ["Připojí se dongle k 5GHz Wi-Fi?","Ne. ESP32-S3 podporuje Wi-Fi 802.11 b/g/n jen v pásmu 2,4 GHz. Na routeru proto musí běžet síť 2,4 GHz."]
+]

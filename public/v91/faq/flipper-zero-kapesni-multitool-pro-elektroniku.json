@@ -1,0 +1,34 @@
+[
+ [
+  "Dá se Flipperem Zero vypnout televize nebo projektor?",
+  "Ano. Flipper má v sobě knihovnu infračervených kódů a jako univerzální ovladač postupně zkouší vypínací signály běžných značek televizí, projektorů, klimatizací a audio sestav. Funguje ale jen u zařízení s infračerveným přijímačem a na přímou viditelnost do pár metrů – televizi, kterou ovládáte jen přes Bluetooth nebo Wi-Fi, nevypne."
+ ],
+ [
+  "Umí si zapamatovat tlačítka z mého ovladače?",
+  "Ano. Původní ovladač namíříte na Flipper, stisknete tlačítko a signál se uloží pod vlastním názvem. Z uložených tlačítek si pak poskládáte vlastní ovladač, třeba pro starší televizi, LED pásek nebo projektor bez originálního ovladače."
+ ],
+ [
+  "Otevře Flipper vrata nebo auto?",
+  "Vrata s pevným kódem u vlastního ovladače často ano – signál podporovaného ovladače si uloží a umí ho znovu vyslat. Většina aut a novějších vrat ale používá plovoucí (rolling) kód, který se mění při každém stisku, a ten oficiální firmware neuloží ani nevyšle. U cizích zařízení to navíc není legální."
+ ],
+ [
+  "Dá se s ním zkopírovat platební karta?",
+  "Ne. Z bankovní karty přečte jen veřejné údaje, které karta ukáže každé čtečce, a platit s ní nejde. Napodobit umí jednoduché čipy bez šifrování – typicky 125kHz přístupové čipy nebo některé NFC štítky."
+ ],
+ [
+  "Zkopíruje čip od vchodu do domu?",
+  "Často ano. Běžné 125kHz čipy (třeba EM4100) přečte, umí je napodobit a zapsat do prázdného čipu T5577; přečte i iButton klíče u domovních zvonků. Šifrované čipy ale nezkopíruje – a dělejte to jen se svým čipem a se souhlasem správce domu."
+ ],
+ [
+  "Má Flipper Zero Wi-Fi?",
+  "Ne, Wi-Fi sám nemá. S telefonem se spojuje přes Bluetooth LE a s počítačem přes USB-C. Pro Wi-Fi a ladění přes síť slouží rozšiřující Wi-Fi Devboard, který máme v nabídce i jako sadu s Flipperem."
+ ],
+ [
+  "Funguje aplikace na iPhonu i Androidu?",
+  "Ano, oficiální aplikace Flipper Mobile je pro iOS i Android. Přes ni aktualizujete firmware, instalujete aplikace z katalogu a sdílíte uložené ovladače a klíče. Na počítači totéž umí program qFlipper pro Windows, macOS i Linux."
+ ],
+ [
+  "Je legální ho v Česku mít a používat?",
+  "Vlastnit ho je legální. Používat ho smíte na svých zařízeních nebo se souhlasem majitele a vysílat jen v pásmech, která u nás pravidla pro rádiová zařízení povolují – firmware vysílání podle regionu omezuje sám."
+ ]
+]

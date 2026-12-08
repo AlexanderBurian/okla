@@ -1,12 +1,12 @@
-/* OKLA – smooth pictograms on one 24-unit grid: rounded 1.8px strokes, generous negative space and currentColor.
+/* OKLA – pictograms on one 24-unit grid, all vector (the solid ones as svg masks, never a scaled-down picture): rounded 1.8px strokes, generous negative space and currentColor.
    Shared by the PC category
    column's helpful links (okla_cat_facets.js) and the phone menu (okla_mobile_menu.js).
    window.oklaPicto(name, className) -> '<svg ...>' or '' for an unknown name. */
 (function(){
  'use strict';
  var A={
-  clipboard:'picto-clipboard.png',truck:'picto-truck.png',return:'picto-return.png',shield:'picto-shield.png',
-  card:'picto-card.png',chat:'picto-chat.png',mail:'picto-mail.png'
+  clipboard:'picto-clipboard.svg',truck:'picto-truck.svg',return:'picto-return.svg',shield:'picto-shield.svg',
+  card:'picto-card.svg',chat:'picto-chat.svg',mail:'picto-mail.svg'
  };
  var P={
   "clipboard": "<g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"4.5\" width=\"14\" height=\"16\" rx=\"2.5\"/><path d=\"M9 5V3.8c0-.7.6-1.3 1.3-1.3h3.4c.7 0 1.3.6 1.3 1.3V5M9 10h6M9 14h6M9 18h3.5\"/></g>",

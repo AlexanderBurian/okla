@@ -1,0 +1,9 @@
+[
+ ["K čemu se LILYGO T-Encoder Pro hodí?", "Jako programovatelný otočný ovladač s displejem – třeba pro vlastní ovládání světel, hlasitosti nebo menu zařízení. Je to vývojová deska: hotová aplikace není součástí, funkci si naprogramujete sami."],
+ ["Jak velký displej má?", "Kulatý dotykový AMOLED s úhlopříčkou 2,04″ a rozlišením 390 × 390 px. Kromě dotyku se ovládá otočením a stiskem enkodéru."],
+ ["V čem se T-Encoder Pro programuje?", "Výrobce dává příklady pro Arduino IDE a PlatformIO, grafika běží na knihovnách Arduino_GFX a LVGL. Wiki výrobce uvádí i MicroPython."],
+ ["Má Wi-Fi na 5 GHz?", "Ne. ESP32-S3 podporuje Wi-Fi jen v pásmu 2,4 GHz a Bluetooth 5 LE. Pro chytrou domácnost to obvykle stačí."],
+ ["Dají se k němu připojit senzory?", "Ano, přes dva čtyřpinové konektory QWIIC, takže kompatibilní moduly připojíte bez pájení. Změny zapojení dělejte při odpojeném napájení."],
+ ["Dává při otáčení zpětnou vazbu?", "Ano. Má vibrační motorek pro haptickou odezvu a bzučák pro zvuk. Obojí ovládáte ve svém programu."],
+ ["Co když se do desky nedaří nahrát program?", "Podržte tlačítko BOOT a nahrávání zkuste znovu. Výrobce také doporučuje používat verze knihoven z příkladů, novější verze nemusí být kompatibilní."]
+]

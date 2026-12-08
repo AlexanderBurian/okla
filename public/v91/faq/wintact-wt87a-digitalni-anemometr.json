@@ -1,0 +1,30 @@
+[
+ [
+  "Změřím anemometrem WT87A průtok vzduchu v m³/h?",
+  "Ne. WT87A měří rychlost proudění a teplotu vzduchu, objemový průtok nepočítá. Pro průtok z vyústky nebo potrubí je v nabídce Wintact WT87B, který po zadání průřezu dopočítá objem vzduchu."
+ ],
+ [
+  "Zachytí i slabý průvan z větrací mřížky?",
+  "Jen od určité rychlosti. Lopatková vrtulka se musí roztočit, takže velmi slabé proudění kolem oken nebo pod dveřmi nemusí zachytit. Na hledání netěsností se lépe hodí kouřová tyčinka nebo termokamera."
+ ],
+ [
+  "Do jaké rychlosti větru měří?",
+  "Do 30 m/s, tedy zhruba 108 km/h. Hodí se na kontrolu ventilace, klimatizace i větru venku, třeba před létáním s dronem nebo prací ve výškách."
+ ],
+ [
+  "V jakých jednotkách ukazuje rychlost?",
+  "Podle výrobce lze přepínat m/s, km/h, ft/min, uzly a mph. Teplotu ukazuje ve °C nebo °F."
+ ],
+ [
+  "Měří i teplotu vzduchu?",
+  "Ano, teplotu proudícího vzduchu, podle výrobce v rozsahu −10 až +45 °C. Hodí se např. ke kontrole, jak studený vzduch fouká z klimatizace."
+ ],
+ [
+  "Dá se podržet nebo zaznamenat nejvyšší hodnotu?",
+  "Ano. Funkce HOLD zastaví údaj na displeji a přístroj ukáže maximum i minimum. To se hodí u nárazového větru, kdy se hodnota rychle mění."
+ ],
+ [
+  "Na jakou baterii WT87A funguje?",
+  "Podle výrobce na jednu 9V baterii. Při nečinnosti se sám vypne, aby baterii zbytečně nevybíjel."
+ ]
+]

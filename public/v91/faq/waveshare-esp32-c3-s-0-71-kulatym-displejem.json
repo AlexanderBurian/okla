@@ -1,0 +1,8 @@
+[
+ ["Je kulatý displej dotykový?","Ne. Jde o 0,71″ IPS displej s rozlišením 160 × 160 px a řadičem GC9D01, bez dotykové vrstvy. Ovládání si proto řešíte vlastními tlačítky nebo senzory připojenými na vývody desky."],
+ ["Je u desky baterie?","Ne, deska baterii nemá. Má ale nabíjecí obvod pro Li-ion článek a pájecí plošky VBAT, na které si externí lithiový článek připojíte – hodí se to třeba pro nositelné projekty."],
+ ["Připojí se deska k 5GHz Wi-Fi?","Ne. ESP32-C3 podporuje jen Wi-Fi 2,4 GHz a Bluetooth 5 LE. U dvoupásmového routeru proto musí být zapnutá síť 2,4 GHz."],
+ ["V čem se deska programuje?","Výrobce ji podporuje v Arduino IDE s knihovnami TFT_eSPI a LVGL a na své wiki má ukázky. Deska má 4 MB flash paměti a připojuje se přes USB-C."],
+ ["K čemu se tak malá deska s kulatým displejem hodí?","Na nositelnou elektroniku a malé ovládací panely – třeba mini hodinky, ukazatel teploty nebo animované oči pro model či robota. Část GPIO je vyvedená na pájecí plošky pro senzory a další moduly."],
+ ["Jaký procesor deska má?","ESP32-C3FH4 s jádrem RISC-V a taktem 160 MHz. Je jednojádrový a úsporný, na malý displej a jednoduché rozhraní stačí. Pro náročnější grafiku nebo více úloh najednou jsou vhodnější dvoujádrové desky s ESP32-S3."]
+]

@@ -1,0 +1,18 @@
+[
+ [
+  "Je ANENG AOS03 plnohodnotný osciloskop, nebo jen multimetr s grafem?",
+  "Je to ruční přístroj, který spojuje digitální multimetr, osciloskop a generátor signálu. Na servis, audio a běžnou elektroniku stačí, rychlé číslicové sběrnice ale patří na stolní osciloskop."
+ ],
+ [
+  "Změřím s ním napětí v zásuvce 230 V?",
+  "Multimetrovou částí ano. Měřicí hroty zapojujte do správných vstupů a s osciloskopovou sondou síťové napětí neměřte bez ověření jejích limitů."
+ ],
+ [
+  "Co umí generátor signálu?",
+  "Vytváří průběhy jako sinus, obdélník a trojúhelník a další. Hodí se na rychlé oživení zesilovače, test vstupu nebo kontrolu filtru bez samostatného generátoru."
+ ],
+ [
+  "Jak se přístroj napájí a nabíjí?",
+  "Má vestavěný dobíjecí akumulátor, který se nabíjí přes USB-C. Jas barevného displeje lze přizpůsobit okolnímu světlu."
+ ]
+]

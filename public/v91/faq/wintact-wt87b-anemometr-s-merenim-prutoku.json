@@ -1,0 +1,8 @@
+[
+ ["Spočítá WT87B, kolik vzduchu proudí z vyústky?", "Ano. Kromě rychlosti měří objemový průtok – zadáte plochu průřezu vyústky nebo potrubí a přístroj z rychlosti dopočítá objem vzduchu. Výsledek je jen tak přesný, jak přesně zadáte průřez."],
+ ["Jaký je rozdíl mezi WT87B a WT87A?", "WT87A měří rychlost proudění a teplotu. WT87B navíc počítá objemový průtok, má paměť hodnot a podle verze umí přenášet data přes USB nebo Bluetooth."],
+ ["Ukáže průměrnou rychlost?", "Ano, tlačítkem VEL/AVG přepnete mezi aktuální a průměrnou rychlostí. Průměr se hodí u nárazového větru nebo při přejíždění vyústky po celé ploše."],
+ ["Měří i teplotu vzduchu?", "Ano, na displeji ukazuje teplotu proudícího vzduchu spolu s rychlostí. Hodí se při kontrole klimatizace nebo rekuperace."],
+ ["Jak se přenášejí naměřená data?", "Podle verze přístroje přes USB nebo Bluetooth. Hodnoty si zároveň můžete uložit do paměti přímo v anemometru."],
+ ["Dá se odečítat i ve tmě?", "Ano, displej je podsvícený. Hodí se v podhledech, technických místnostech a šachtách."]
+]

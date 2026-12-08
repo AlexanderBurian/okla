@@ -1,0 +1,10 @@
+[
+ ["Je T-Deck Plus hotový komunikátor, nebo vývojová deska?","Je to vývojová platforma s ESP32-S3, klávesnicí, trackballem a dotykovým displejem. Co zařízení umí, určuje nahraný firmware – konkrétní bezdrátové funkce závisejí na variantě a firmwaru, takže počítejte s tím, že si software vyberete nebo napíšete sami."],
+ ["Funguje T-Deck Plus s Meshtasticem?","Jen varianta osazená LoRa modulem – Meshtastic bez LoRa rádia nefunguje a osazení i pásmo je potřeba ověřit podle zvolené varianty. Pro Meshtastic a MeshCore v Evropě máme verzi T-Deck Plus 868 MHz s GPS u-blox a konektorem pro externí anténu."],
+ ["Dá se na něm psát text bez připojeného telefonu?","Ano. Má fyzickou klávesnici, trackball a barevný 2,8″ dotykový displej 320 × 240 px, takže text, stav aplikace i ovládání máte přímo na zařízení. S telefonem se volitelně spojí přes Bluetooth LE, k síti přes Wi-Fi."],
+ ["Můžu na konektor Grove připojit vlastní senzor?","Ne. U verze Plus jsou piny rozhraní Grove vyhrazené pro vestavěný GPS modul, takže pro další příslušenství volné nejsou. Počítejte s tím při návrhu rozšíření a zkontrolujte zapojení v dokumentaci LILYGO."],
+ ["Jak se T-Deck Plus nabíjí a jak do něj nahraju firmware?","Obojí přes USB-C – slouží k napájení, nabíjení vestavěného akumulátoru i nahrávání firmwaru. Díky baterii můžete pracovat v terénu bez kabelu."],
+ ["V čem se T-Deck Plus programuje?","V Arduino IDE nebo PlatformIO, na zařízení lze provozovat i MicroPython. Příklady, knihovny a schémata zveřejňuje LILYGO na GitHubu."],
+ ["Umí přehrávat a nahrávat zvuk?","Ano. Má vestavěný mikrofon i reproduktor, které můžete využít ve vlastních aplikacích. Hotovou funkci, třeba hlasové poznámky, ale musí obsahovat firmware, který do zařízení nahrajete."],
+ ["K čemu je slot na microSD kartu?","Na soubory a data projektů – například záznamy, konfiguraci nebo obrázky pro vlastní aplikaci. Jak firmware kartu využije, záleží na tom, který do zařízení nahrajete."]
+]

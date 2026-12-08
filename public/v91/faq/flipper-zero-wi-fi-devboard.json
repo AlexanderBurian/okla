@@ -1,0 +1,10 @@
+[
+ ["Připojí Wi-Fi Devboard Flipper Zero k internetu?","S dodávaným firmwarem ne. Deska slouží jako ladicí sonda – funkce jako připojení Flipperu k internetu dodávaný firmware neobsahuje a je nutné je doprogramovat. Vyvedené piny ESP32-S2 a otevřený kód k tomu dávají prostor."],
+ ["K čemu tedy deska je?","K ladění firmwaru a aplikací pro Flipper Zero i jiné mikrokontroléry připojené přes SWD. Můžete zastavit program, krokovat kód, nastavovat body přerušení a sledovat proměnné a paměť, třeba z VS Code – přes Wi-Fi nebo kabel USB-C."],
+ ["Funguje deska s Wi-Fi 5 GHz?","Ne. Podporuje jen Wi-Fi 2,4 GHz, a to jako vlastní přístupový bod i jako klient vaší domácí sítě. Sítě 5 GHz podporovány nejsou."],
+ ["Jak se na desku připojím poprvé?","Ve výchozím stavu deska vytvoří vlastní Wi-Fi síť a webové rozhraní najdete na adrese 192.168.4.1. Tam nastavíte připojení k domácí síti 2,4 GHz a režim USB."],
+ ["Jak desku vrátím do továrního nastavení?","Podržte tlačítko BOOT na 10 sekund. Deska obnoví výchozí nastavení a znovu vytvoří vlastní Wi-Fi síť."],
+ ["Přečtu přes desku logy Flipperu?","Ano. Přes USB deska čte logy Flipper Zero z UART rychlostí 230 400 Bd, takže je uvidíte v sériovém terminálu počítače."],
+ ["Jaké ladicí režimy deska podporuje?","Přes USB lze přepínat mezi Black Magic a DAPLink (CMSIS-DAP), přes Wi-Fi je dostupný režim Black Magic. Režim Black Magic nepodporuje vlákna RTOS."],
+ ["Jak se aktualizuje firmware desky?","Přes USB nástrojem uFBT. Firmware je postavený na ESP-IDF a jeho zdrojový kód je otevřený, schémata desky Flipper zveřejňuje v dokumentaci."]
+]

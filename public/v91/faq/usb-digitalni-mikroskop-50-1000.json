@@ -1,0 +1,8 @@
+[
+ ["Funguje USB mikroskop s iPhonem?","S iPhonem nepočítejte. U mikroskopu je uvedena podpora Windows, macOS a Androidu, iPhone mezi nimi není."],
+ ["Připojím mikroskop k telefonu s Androidem?","Ano, Android je podporovaný. Telefon ale musí umět připojit USB zařízení (OTG) a obraz zobrazíte v aplikaci pro USB kamery."],
+ ["Je 1000× opravdu tisícinásobné zvětšení jako u laboratorního mikroskopu?","Ne tak úplně. U USB mikroskopů je 50–1000× celkové zvětšení na obrazovce, které závisí i na velikosti monitoru a digitálním přiblížení. Na pájené spoje, SMD součástky, mince nebo textil stačí, buňky a bakterie jím ale neuvidíte."],
+ ["Hodí se na kontrolu pájení a drobných součástek na desce?","Ano, to je typické použití. Osm LED osvětlí místo kontroly a obraz na velkém monitoru odhalí studené spoje, můstky cínu nebo popisky na čipech, které pouhým okem nepřečtete."],
+ ["Potřebuje mikroskop baterii nebo nabíječku?","Napájí se přes USB z připojeného počítače nebo telefonu, s kterým zároveň přenáší obraz. Pokud chcete mikroskop bez počítače s vlastním displejem a baterií, podívejte se na HM020."],
+ ["Jaký je rozdíl oproti mikroskopu HM020?","USB mikroskop zobrazuje obraz na počítači nebo telefonu, takže máte velký obraz na monitoru. HM020 má vlastní 2″ IPS displej, baterii a kromě bílého i UV osvětlení – hodí se tam, kde počítač po ruce není."]
+]

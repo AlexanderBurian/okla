@@ -1,0 +1,8 @@
+[
+ ["Zjistím vlhkoměrem GM605, jestli je palivové dřevo dost suché na topení?","Ano. Dřevo měří ve čtyřech skupinách dřevin s rozlišením 0,1 %. Měřte uprostřed čerstvě rozštípnutého polena, protože povrch vysychá rychleji než jádro – za suché na topení se obvykle považuje dřevo pod 20 %."],
+ ["Změřím vlhkost zdi po vytopení nebo zatečení?","Ano, orientačně. GM605 má čtyři skupiny stavebních materiálů a měří omítku, cementovou maltu, cihly a další materiály. Nejlépe je porovnat hodnoty z mokrého místa a ze suchého místa na stejné zdi a sledovat, jak postupně klesají."],
+ ["Stačí to na kontrolu potěru před pokládkou podlahy?","Jen orientačně. Rychle ukáže, kde je potěr výrazně vlhčí. Pro závazné posouzení před pokládkou se obvykle používá karbidová (CM) metoda, kterou podlaháři vyžadují."],
+ ["Nechají hroty v materiálu díry?","Ano, GM605 je hrotový vlhkoměr a hroty se musí zapíchnout do materiálu, takže zanechají drobné vpichy. Pokud měříte nábytek nebo hotové podlahy, hodí se spíš bezkontaktní FNIRSI WMT-10, který máme také v nabídce."],
+ ["Jaký je rozdíl mezi Benetech GM605 a GM610?","GM605 měří dřevo i stavební materiály – má čtyři skupiny dřevin a čtyři skupiny materiálů. GM610 je vlhkoměr dřeva doplněný o teplotu a relativní vlhkost okolního vzduchu."],
+ ["Umí si vlhkoměr zapamatovat hodnotu?","Ano. Má funkce MIN, MAX a HOLD, takže si podržíte naměřenou hodnotu nebo zjistíte nejvyšší a nejnižší vlhkost. Při nečinnosti se sám vypne."]
+]

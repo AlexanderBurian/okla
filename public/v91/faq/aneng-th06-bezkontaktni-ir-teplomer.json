@@ -1,0 +1,9 @@
+[
+ ["Jakou nejvyšší teplotu ANENG TH06 změří?","Až 750 °C, celý rozsah je −20 až 750 °C. Zvládne tak výfuk, topné těleso, gril i pec na pizzu. Vždy ale jde o teplotu povrchu, na který míříte, ne o teplotu uvnitř předmětu."],
+ ["Změřím tím tělesnou teplotu nebo horečku?","Ne. TH06 je technický teploměr pro povrchy v dílně, servisu a domácnosti, ne lékařský přístroj. Na tělesnou teplotu použijte zdravotnický teploměr."],
+ ["Změří teplotu přes sklo, třeba v troubě nebo akváriu?","Ne. Infračervený teploměr přes sklo nevidí – změří teplotu povrchu skla. Pro teplotu uvnitř trouby musíte otevřít dvířka a mířit přímo na plech nebo stěnu."],
+ ["Proč na lesklém kovu ukazuje nesmyslně nízkou teplotu?","Lesklé a leštěné kovy vyzařují málo a odrážejí okolí, takže infračervené měření podhodnocuje. Pomůže na měřené místo nalepit kousek matné izolační pásky nebo měřit na zoxidované či natřené ploše."],
+ ["Měří teploměr v místě laserového bodu?","Laser slouží k zaměření a ukazuje, kam míříte. Teploměr ale průměruje celou plochu kolem bodu, která se se vzdáleností zvětšuje – na malé součástky proto měřte zblízka. Laserem nemiřte nikomu do očí."],
+ ["Jde s ním hledat únik tepla kolem oken nebo zatékání studeného vzduchu?","Orientačně ano. Při přejíždění po rámu okna, ostění nebo podlahových lištách najdete chladnější místa. Jde o bodové měření, takže plošný obraz jako termokamera nedá."],
+ ["Jaký je rozdíl mezi ANENG TH06 a ANENG TH104?","TH06 měří ve větším rozsahu −20 až 750 °C, hodí se tedy i na velmi horké povrchy. TH104 měří −50 až 550 °C, takže je lepší do mrazáků a chladicích boxů, a má barevný displej a alarm horní a dolní meze."]
+]

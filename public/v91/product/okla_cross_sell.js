@@ -131,16 +131,21 @@
     return {name:it.name,image:it.img,price:it.price,href:it.href,amount:1};
    }).filter(Boolean);
   };
+  /* a press shows at once ("Přidáno", the blue edge, the total): the cart is told in the background, one request after
+     the other for the same tile, and only a failed one puts the tile back as it was */
+  function show(row,on){
+   row.classList.toggle('is-added',on);
+   var b=row.querySelector('.okla-xsell__add');
+   if(b){b.setAttribute('aria-pressed',String(on));var t=b.querySelector('.okla-xsell__add-t');if(t)t.textContent=on?'Přidáno':'Přidat';try{b.blur()}catch(x){}}
+   updateTotal(sec,list);
+  }
   function toggle(row){
-   if(row.classList.contains('is-busy'))return;
    var it=list[+row.getAttribute('data-i')];
    var adding=!row.classList.contains('is-added');
-   row.classList.add('is-busy');
-   var done=function(ok){
-    row.classList.remove('is-busy');
-    if(ok){row.classList.toggle('is-added',adding);var b=row.querySelector('.okla-xsell__add');if(b){b.setAttribute('aria-pressed',String(adding));var t=b.querySelector('.okla-xsell__add-t');if(t)t.textContent=adding?'Přidáno':'Přidat';try{b.blur()}catch(x){}}updateTotal(sec,list);refreshCart();}
-   };
-   (adding?addToCart(it):removeFromCart(it)).then(function(){done(true)}).catch(function(){done(false);});
+   show(row,adding);
+   row.__oklaQ=(row.__oklaQ||Promise.resolve()).then(function(){
+    return (adding?addToCart(it):removeFromCart(it)).then(refreshCart,function(){show(row,!adding)});
+   });
   }
   Array.prototype.forEach.call(sec.querySelectorAll('.okla-xsell__add'),function(b){
    b.addEventListener('click',function(e){e.preventDefault();toggle(b.closest('.okla-xsell__item'));});

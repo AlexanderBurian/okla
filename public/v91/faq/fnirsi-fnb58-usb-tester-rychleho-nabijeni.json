@@ -1,0 +1,10 @@
+[
+ ["Zjistím s FNB58, jestli nabíječka opravdu dá slibovaných 65 W?","Ano. Tester projde nabíječku, ukáže podporované protokoly (PD, PPS, QC a další) a umí si o vyšší napětí sám požádat. Skutečný výkon ale uvidíte jen pod zátěží – tester se zapojí mezi nabíječku a notebook, telefon nebo elektronickou zátěž a měří, co opravdu teče."],
+ ["Jaký nejvyšší výkon a napětí FNB58 změří?","Napětí 4–28 V, proud 0–7 A a výkon do 140 W. Na nabíječky USB-C do 140 W tedy stačí, výkonnější profily nad 28 V nebo nad 140 W už ne."],
+ ["Pozná tester, jestli je kabel USB-C na 5 A?","Ano, pokud má kabel čip E-Marker. Tester z něj přečte výrobce, maximální napětí a proud i podporovanou rychlost přenosu a umí změřit vnitřní odpor kabelu. Levné kabely bez E-Markeru nic nenahlásí, u nich zjistíte aspoň odpor."],
+ ["Dá se tím změřit skutečná kapacita powerbanky?","Ano. Tester zapojený mezi powerbanku a spotřebič počítá přenesenou kapacitu v Ah a energii ve Wh a do paměti uloží 10 skupin záznamů. Powerbanku je potřeba vybít až do konce a počítat s tím, že naměřená hodnota na výstupu 5 V bude nižší než kapacita článků uvedená na obalu."],
+ ["Jaké konektory FNB58 má?","USB-C, USB-A a Micro-USB, každý jako vstup i výstup, a navíc samostatný port pro připojení k počítači. Lightning přímo nemá, iPhone tedy připojíte přes vlastní kabel do výstupu USB-C nebo USB-A."],
+ ["Rozpozná rychlé nabíjení Samsung, Huawei nebo OnePlus?","Ano. Mezi podporovanými protokoly jsou Samsung AFC, Huawei FCP a SCP, PE i VOOC, SuperVOOC a DASH, vedle běžných PD 2.0/3.0, PPS a QC 2.0/3.0. Tester je umí rozpoznat i vyvolat, takže zjistíte, který režim nabíječka opravdu nabízí."],
+ ["Dá se měření nahrávat a prohlížet v počítači?","Ano. Křivky napětí a proudu tester zobrazí v reálném čase i v offline záznamu, který může běžet až 99 dní. Data se do počítače přenášejí přes samostatný port pro PC."],
+ ["Jak velký FNB58 je, vejde se do brašny?","Ano. Kovové tělo měří 82 × 42 × 13 mm a má 2,0″ barevný IPS displej, takže se vejde do kapsy i do brašny k nabíječkám a kabelům."]
+]

@@ -1,0 +1,9 @@
+[
+ ["Poznám testerem MF-X41, jestli je voda pitná?", "Ne. Změří pH, TDS, vodivost a teplotu, ale nezjistí bakterie, dusičnany, těžké kovy ani chlór. Nízké TDS neznamená, že je voda nezávadná – na rozbor pitné vody je potřeba laboratoř."],
+ ["Změřím s ním chlór v bazénu?", "Ne, chlór neměří. V bazénu ale pohlídáte pH, které ovlivňuje účinnost chlóru – obvykle se doporučuje držet ho zhruba mezi 7,2 a 7,6. Na chlór použijte testovací proužky nebo kapkový test."],
+ ["Co znamenají hodnoty TDS a EC?", "EC je elektrická vodivost vody v µS/cm, TDS je z ní odvozené množství rozpuštěných látek v ppm. Obě hodnoty ukážou, kolik je ve vodě solí a minerálů, ale ne o jaké látky jde."],
+ ["Musím tester kalibrovat?", "Ano, hlavně kvůli pH. Elektroda se časem posouvá, proto ji občas kalibrujte v kalibračních pufrech přes tlačítko MODE/CAL. Bez kalibrace může pH ukazovat odchylku."],
+ ["Ovlivní měření teplota vody?", "Teplota vodivost i pH ovlivňuje, proto má tester automatickou teplotní kompenzaci. Teplotu vody zároveň ukazuje na displeji, což se hodí třeba u akvária."],
+ ["Můžu tester ponořit celý do vody?", "Ne. Do vzorku ponořujte jen spodní měřicí část se sondou, tělo s displejem a tlačítky do vody nepatří. Po měření sondu opláchněte čistou vodou."],
+ ["Jak tester skladovat, aby vydržel?", "pH elektroda by neměla vyschnout. Po měření ji opláchněte, nasaďte ochrannou krytku a skladujte tester v suchu při pokojové teplotě."]
+]

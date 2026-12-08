@@ -1,0 +1,9 @@
+[
+ ["Potřebuje hub ONTEN 8108 ovladače?","Ne. Je plug and play – po připojení k portu USB-A počítače funguje hned, bez instalace ovladačů."],
+ ["Utáhne najednou několik externích disků?","Porty lze používat současně, ale proud pro všechna zařízení jde z jednoho portu počítače. Pro více externích disků nebo náročnějších zařízení připojte do konektoru DC 5 V samostatný napájecí zdroj, který není součástí balení."],
+ ["Připojím ho k notebooku, který má jen USB-C?","Přímo ne. Hub má pevný kabel s konektorem USB-A, k portu USB-C byste potřebovali redukci. Pro notebooky s USB-C máme v nabídce USB-C hub 5v1 se čtečkou karet a nabíjecím portem."],
+ ["Jak dlouhý je kabel hubu?","Krátký, přibližně 80 mm. Hub tak leží těsně u počítače, na připojení k počítači pod stolem ale délka stačit nebude."],
+ ["Kde jsou porty umístěné?","Šest portů USB 3.0 je na horní ploše a jeden na čelní straně. Na čelní straně vedle kabelu je i konektor DC 5 V pro samostatné napájení."],
+ ["Jak je hub velký a z čeho je?","Měří 95 × 45 × 15 mm a má tělo z hliníkové slitiny v barvě vesmírně šedé, které dobře odvádí teplo. Na stole zabere málo místa."],
+ ["Dá se přes hub nabíjet telefon?","Telefon do portu připojíte, ale počítejte s tím, že hub nemá samostatný nabíjecí port a rychlé nabíjení neslibuje. Výkon pro všechna zařízení se dělí z portu počítače, případně ze samostatného zdroje 5 V."]
+]

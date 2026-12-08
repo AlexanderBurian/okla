@@ -1,0 +1,31 @@
+/* Okla product page - "Časté dotazy" (okla_faq.js): the questions one under the other, each in its own smooth light
+   grey box with rounded corners (the grey of the checkout's choices), the question in the page's dark blue, a thin
+   chevron on the right that turns when the answer opens; the answer unfolds smoothly inside the same box. No icons
+   before the questions, no lines, no hover effect. */
+html body #content .okla-faq:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){display:flex;flex-direction:column;gap:8px;max-width:900px;margin:6px 0 8px;padding:0;font-family:"Open Sans",Arial,sans-serif}
+html body #content .okla-faq .okla-faq__item:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){margin:0;padding:0;border:0;border-radius:12px;background:#f2f3f5;box-shadow:none}
+html body #content .okla-faq .okla-faq__h:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){margin:0!important;padding:0!important;border:0!important;background:none!important;font:inherit!important;line-height:inherit!important;text-transform:none!important;letter-spacing:0!important}
+html body #content .okla-faq button.okla-faq__q:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;width:100%!important;min-height:58px!important;height:auto!important;margin:0!important;padding:16px 20px!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:600 15.5px/1.4 "Open Sans",Arial,sans-serif!important;text-align:left!important;text-transform:none!important;letter-spacing:0!important;white-space:normal!important;cursor:pointer!important;transition:none!important;transform:none!important}
+html body #content .okla-faq button.okla-faq__q:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f):hover,
+html body #content .okla-faq button.okla-faq__q:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f):focus{background:transparent!important;color:#0b2540!important;box-shadow:none!important}
+html body #content .okla-faq button.okla-faq__q:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f):focus-visible{outline:2px solid #0859d8!important;outline-offset:2px!important}
+html body #content .okla-faq .okla-faq__qt:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){flex:1 1 auto;min-width:0}
+html body #content .okla-faq .okla-faq__chev:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){flex:none;display:block;width:20px;height:20px;fill:none;stroke:#5b6778;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+html body #content .okla-faq .okla-faq__item.is-open .okla-faq__chev:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){transform:rotate(180deg)}
+/* the answer: folded to no height, unfolding smoothly to its own (rows 0fr -> 1fr) */
+html body #content .okla-faq .okla-faq__a:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+html body #content .okla-faq .okla-faq__item.is-open .okla-faq__a:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){grid-template-rows:1fr}
+html body #content .okla-faq .okla-faq__ai:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){min-height:0;overflow:hidden;padding:0 56px 0 20px;visibility:hidden;transition:visibility 0s linear .25s}
+html body #content .okla-faq .okla-faq__item.is-open .okla-faq__ai:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){visibility:visible;transition:visibility 0s}
+html body #content .okla-faq .okla-faq__ai p:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){margin:0 0 10px!important;padding:0!important;color:#3a4557!important;font:400 15px/1.6 "Open Sans",Arial,sans-serif!important}
+html body #content .okla-faq .okla-faq__ai p:last-child:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){margin-bottom:18px!important}
+@media(prefers-reduced-motion:reduce){
+  html body #content .okla-faq .okla-faq__a,html body #content .okla-faq .okla-faq__chev{transition:none!important}
+}
+@media(max-width:767px){
+  html body #content .okla-faq:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){gap:6px;margin:4px 0 6px}
+  html body #content .okla-faq button.okla-faq__q:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){min-height:52px!important;padding:14px 14px 14px 16px!important;font-size:14.5px!important}
+  html body #content .okla-faq .okla-faq__ai:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){padding:0 16px}
+  html body #content .okla-faq .okla-faq__ai p:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){font-size:14.5px!important}
+  html body #content .okla-faq .okla-faq__ai p:last-child:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){margin-bottom:14px!important}
+}

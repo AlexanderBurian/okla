@@ -1,0 +1,9 @@
+[
+ ["Změřím teploměrem TH104 horečku u dítěte?", "Ne. TH104 je technický teploměr pro povrchy a neslouží k měření tělesné teploty. Na lidi použijte lékařský teploměr."],
+ ["Jak velkou plochu měří z dálky?", "Poměr D:S je 12:1 – ze 12 cm měří plochu o průměru asi 1 cm, z 1,2 m už zhruba 10 cm. Výsledek je průměr celé plochy, proto u malých předmětů měřte zblízka."],
+ ["Změřím teplotu oleje na smažení nebo grilu?", "Ano, rozsah je −50 až 550 °C. Nad vroucí kapalinou miřte šikmo pod úhlem 45–60°, aby výsledek neovlivnila pára."],
+ ["Proč ukazuje u lesklého nerezu nebo hliníku nesmysl?", "Lesklé kovy málo vyzařují a odrážejí teplo okolí. Pomůže nastavit emisivitu (0,1–1,00) podle materiálu, nebo místo přelepit matnou páskou a měřit na ní."],
+ ["Změřím teplotu vody přes sklo nebo okno?", "Ne. Infračervený teploměr měří jen povrch, na který míří – přes sklo změří teplotu skla, ne toho, co je za ním."],
+ ["Dá se nastavit hlídání teploty mrazáku?", "Ano. Nastavíte horní a dolní mez a při jejich překročení teploměr pípne a bliká ikona alarmu. Funkce MAX a MIN ukážou nejvyšší a nejnižší naměřenou hodnotu."],
+ ["Jakou baterii TH104 potřebuje?", "Jednu baterii AA. Po 20 s nečinnosti se sám vypne a upozorní na slabou baterii. Po vložení baterie ho nechte 25–30 minut temperovat."]
+]

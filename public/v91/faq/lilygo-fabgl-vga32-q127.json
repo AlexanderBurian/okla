@@ -1,0 +1,8 @@
+[
+ ["Co se na desce FabGL VGA32 dá spustit?","Knihovna FabGL obsahuje hotové příklady, mimo jiné emulátor IBM PC, emulátor Altair 8800 s CP/M, emulátor Commodore VIC-20, terminál ANSI/VT a hry jako Space Invaders. Nahrajete je z počítače, deska sama o sobě systém nemá."],
+ ["Rozběhne se na ní emulátor PC s DOSem?","Ano. Příklad PCEmulator z knihovny FabGL počítá právě s deskou typu VGA32 – potřebuje ESP32 s PSRAM, kterou deska má, a slot na paměťovou kartu, na které jsou obrazy disků."],
+ ["Připojím ji k monitoru, který má jen HDMI?","Přímo ne, deska má analogový výstup VGA. K monitoru nebo televizi jen s HDMI potřebujete aktivní převodník z VGA na HDMI."],
+ ["Jakou klávesnici a myš k ní připojím?","Klávesnici a myš s konektorem PS/2. USB klávesnice fungují jen přes pasivní redukci a jen tehdy, pokud samy podporují i protokol PS/2 – to běžné USB klávesnice často neumí."],
+ ["V čem se deska programuje?","V Arduino IDE s knihovnou FabGL, která obsluhuje výstup VGA, klávesnici a myš PS/2, zvuk i grafické rozhraní. Příklady stačí otevřít, nahrát a upravit."],
+ ["Dá se z ní udělat sériový terminál k jinému počítači?","Ano. FabGL obsahuje terminál ANSI/VT a příklady pro terminál přes sériovou linku i přes síť, takže s monitorem VGA a klávesnicí PS/2 vznikne samostatný terminál třeba pro Raspberry Pi."]
+]

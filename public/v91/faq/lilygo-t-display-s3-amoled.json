@@ -1,0 +1,9 @@
+[
+ ["Jaký displej T-Display S3 AMOLED má?","AMOLED s úhlopříčkou 1,91″ a rozlišením 536 × 240 px. Oproti běžným LCD deskám má AMOLED sytou černou a vysoký kontrast, takže se hodí na grafická rozhraní a malé informační panely."],
+ ["Kolik má paměti?","Deska má ESP32-S3R8 s 16 MB Flash a 8 MB PSRAM. PSRAM se hodí pro grafiku a knihovny jako LVGL, které potřebují velký obrazový buffer."],
+ ["Dá se programovat v Arduino IDE?","Ano. Výrobce má na GitHubu příklady a návod pro Arduino IDE i PlatformIO a odkazuje také na ukázky pro ESP-IDF. Programy se nahrávají přes USB-C."],
+ ["Jde deska napájet z baterie?","Ano. Podle výrobce má konektor pro Li-Pol akumulátor (JST 1,25 mm) a nabíjí ho přes USB-C. Před připojením akumulátoru si ověřte polaritu konektoru podle schématu výrobce."],
+ ["Připojí se k Wi-Fi 5 GHz?","Ne. ESP32-S3 podporuje jen Wi-Fi 2,4 GHz a Bluetooth 5 LE. U routeru musí být zapnuté pásmo 2,4 GHz."],
+ ["Můžu k ní připojit Bluetooth sluchátka?","Ne. ESP32-S3 umí jen Bluetooth Low Energy, klasický Bluetooth pro přehrávání hudby do sluchátek nepodporuje. Bluetooth LE se hodí pro senzory, telefon nebo ovladače."],
+ ["Jak připojím senzory?","Podle výrobce přes 4pinový konektor Qwiic (STEMMA QT) nebo přes piny na okrajích desky. Změny zapojení dělejte při vypnutém napájení a dodržujte logickou úroveň 3,3 V."]
+]
