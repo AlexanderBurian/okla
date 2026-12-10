@@ -2,8 +2,8 @@
    - Roboto (400 / 500 / 700) instead of Open Sans on the product page and its buy bars;
    - text: #222 body, #212121 headline (24/32 px, 700), grey short description, stock green #398000 bold and
      underlined, links in navy #00275a;
-   - the attention blue: Alza's light blue (#0094e7, never used on its own) mixed with Okla's logo blue (#0859d8),
-     40 : 60 -> #0571de (white text on it 4.75 : 1, WCAG AA), for what should catch the eye: the buy buttons (page,
+   - the attention blue: Alza's light blue (#0094e7, never used on its own) mixed with Okla's logo blue (var(--oks-blue,#0859d8)),
+     40 : 60 -> var(--oks-attn,#0571de) (white text on it 4.75 : 1, WCAG AA), for what should catch the eye: the buy buttons (page,
      desktop and phone bars), the quantity buttons, the "Dostupnost" ribbon, the active tab of the buy bar;
    - Alza's price boxes, set only where the shop says so (okla_detail_alza.js): "NOVINKA" (navy line, pale blue block)
      and "SUPER CENA" (yellow line, red block);
@@ -77,9 +77,9 @@ html body.ok89-detail #content .okla-pb--super .p-final-price-wrapper :is(.price
   html body .okla-dbb .okla-dbb__tabs{flex:1 1 auto;min-width:0;display:flex;align-items:stretch;align-self:stretch;gap:4px;overflow:hidden}
   html body .okla-dbb .okla-dbb__spacer{flex:1 1 auto}
   html body .okla-dbb .okla-dbb__tab{position:relative;display:flex;align-items:center;flex:0 0 auto;padding:0 14px;color:#222;font:500 14px/20px var(--okla-alza-font,Roboto,Arial,sans-serif);text-decoration:none;white-space:nowrap}
-  html body .okla-dbb .okla-dbb__tab:hover{color:var(--okla-attn,#0571de)}
-  html body .okla-dbb .okla-dbb__tab.is-active{color:var(--okla-attn,#0571de)}
-  html body .okla-dbb .okla-dbb__tab.is-active::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--okla-attn,#0571de)}
+  html body .okla-dbb .okla-dbb__tab:hover{color:var(--okla-attn,var(--oks-attn,#0571de))}
+  html body .okla-dbb .okla-dbb__tab.is-active{color:var(--okla-attn,var(--oks-attn,#0571de))}
+  html body .okla-dbb .okla-dbb__tab.is-active::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--okla-attn,var(--oks-attn,#0571de))}
   html body .okla-dbb .okla-dbb__info{flex:0 1 260px;max-width:260px}
   html body .okla-dbb .okla-dbb__tab[hidden]{display:none}
   html body .okla-dbb .okla-dbb__pic{flex-basis:48px;width:48px;height:48px}

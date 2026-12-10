@@ -3,8 +3,8 @@
    steppers, filters, forms and the rest of the button system remain untouched. */
 :root{
  --okla-commerce-price:#e73b49;
- --okla-commerce-cart:#0859d8;
- --okla-commerce-cart-hover:#0751c6; /* a subtle darkening of the cart green on hover */
+ --okla-commerce-cart:var(--oks-blue,#0859d8);
+ --okla-commerce-cart-hover:var(--oks-blue-hover,#0751c6); /* a subtle darkening of the cart green on hover */
 }
 
 /* Product cards: the selling price is red in every listing and carousel. */
@@ -205,9 +205,9 @@ html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(.is-watch):not(:disa
 }
 html body.ok89-detail.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary:not(:disabled):is(:hover,:focus-visible,:active),
 html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled):is(:hover,:focus-visible,:active){
- border-color:#0859d8!important;
- background:#0859d8!important;
- background-color:#0859d8!important;
+ border-color:var(--oks-blue,#0859d8)!important;
+ background:var(--oks-blue,#0859d8)!important;
+ background-color:var(--oks-blue,#0859d8)!important;
 }
 
 /* ===== Product previews (listing / carousel cards) - "Do košíku" =====
@@ -253,7 +253,7 @@ html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools
 :root{
  --okla-card-btn-h:35px;--okla-card-btn-pad:0 14px;--okla-card-btn-fs:14px;--okla-card-btn-fw:700;--okla-card-btn-radius:6px;
  --okla-card-btn-icon:20px;--okla-card-btn-gap:8px;
- --okla-card-btn-bg:#fff;--okla-card-btn-edge:#d9e4f9;--okla-card-btn-ink:#164194;--okla-card-btn-bg-hover:#c8d2e5;
+ --okla-card-btn-bg:#fff;--okla-card-btn-edge:var(--oks-soft,#d9e4f9);--okla-card-btn-ink:#164194;--okla-card-btn-bg-hover:#c8d2e5;
  --okla-card-btn-cart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z'/%3E%3Ccircle cx='9.1' cy='20.2' r='1.75'/%3E%3Ccircle cx='17.4' cy='20.2' r='1.75'/%3E%3C/svg%3E");
 }
 @media(max-width:767px){
@@ -301,7 +301,7 @@ html body .product .p-in-in:not(#okla-pc-a#okla-pc-b#okla-pc-c)>.availability{or
    "Do košíku" with the cart, centred under the price (no more green strip along the card's bottom). */
 @media(max-width:767px){
  :root{--okla-card-btn-h:38px;--okla-card-btn-pad:0 14px;--okla-card-btn-fs:14px;--okla-card-btn-fw:700;--okla-card-btn-radius:6px;--okla-card-btn-icon:20px;--okla-card-btn-gap:8px;
-  --okla-card-btn-bg:#fff;--okla-card-btn-edge:#d9e4f9;--okla-card-btn-ink:#164194;--okla-card-btn-bg-hover:#fff}
+  --okla-card-btn-bg:#fff;--okla-card-btn-edge:var(--oks-soft,#d9e4f9);--okla-card-btn-ink:#164194;--okla-card-btn-bg-hover:#fff}
  html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c)>.p{padding-bottom:14px!important}
  html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools{height:auto!important;margin:10px 0 0!important;padding:0!important;text-align:center!important}
  html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button),

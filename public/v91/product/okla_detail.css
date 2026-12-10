@@ -2,8 +2,8 @@
    Deliberately scoped: homepage and categories are never modified. */
 :root{
  --okd-blue:#1D54AA;--okd-darkblue:#0642A1;--okd-page:#bbe0f9;
- --okd-ink:#1A1A1A;--okd-muted:#707070;--okd-line:#dfe3e8;
- --okd-price:#E30613;--okd-green:#0859d8;--okd-green-hover:#0751c6;--okd-green-ink:#111;
+ --okd-ink:#1A1A1A;--okd-muted:#707070;--okd-line:var(--oks-line,#dfe3e8);
+ --okd-price:#E30613;--okd-green:var(--oks-blue,#0859d8);--okd-green-hover:var(--oks-blue-hover,#0751c6);--okd-green-ink:#111;
  --okd-disabled:#c3cbd5;--okd-disabled-ink:#6B7280;
  --okd-gap:16px;--okd-card-gap:24px;--okd-width:1114px;
  --okd-font:"Open Sans","Segoe UI",Arial,sans-serif;
@@ -120,8 +120,8 @@ html body.ok89-detail #content .ok97-review-stars svg.ok99-star.is-filled{fill:#
 html body.ok89-detail #content .ok97-review-action{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;min-height:190px!important;padding:32px 40px!important;background:#fff!important}
 html body.ok89-detail #content .ok97-review-action>strong{margin:0 0 6px!important;color:#102A54!important;font:700 20px/1.35 var(--okd-font)!important}
 html body.ok89-detail #content .ok97-review-action>span{color:#56657a!important;font:400 15px/1.5 var(--okd-font)!important}
-html body.ok89-detail #content .ok97-write-review{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:44px!important;margin:20px 0 0!important;padding:10px 18px!important;border:1px solid #0859d8!important;border-radius:8px!important;background:#0859d8!important;color:#fff!important;font:700 15px/1.3 var(--okd-font)!important;text-decoration:none!important;box-shadow:none!important}
-html body.ok89-detail #content .ok97-write-review:hover{border-color:#0751c6!important;background:#0751c6!important;color:#fff!important}
+html body.ok89-detail #content .ok97-write-review{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:44px!important;margin:20px 0 0!important;padding:10px 18px!important;border:1px solid var(--oks-blue,#0859d8)!important;border-radius:8px!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;font:700 15px/1.3 var(--okd-font)!important;text-decoration:none!important;box-shadow:none!important}
+html body.ok89-detail #content .ok97-write-review:hover{border-color:var(--oks-blue-hover,#0751c6)!important;background:var(--oks-blue-hover,#0751c6)!important;color:#fff!important}
 html body.ok89-detail #content .ok97-write-review svg{display:block!important;width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 html body.ok89-detail #content .ok97-review-empty{margin:24px 0 0!important;padding:24px!important;border:1px solid #e6ebf2!important;border-radius:8px!important;background:#FAFCFE!important;color:#56657a!important;font:500 15px/1.5 var(--okd-font)!important;text-align:center!important}
 html body.ok89-detail #content .ok97-native-reviews{margin:28px 0 0!important;padding:0!important;background:#fff!important}
@@ -191,13 +191,13 @@ html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .ratings-wrapper{font:400 12px/1.4 var(--okd-font)!important;color:#888!important}
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .price-final,html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .price-final *{color:#073571!important;font:800 20px/1.2 var(--okd-font)!important}
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .price-final{width:144px!important;height:46px!important;margin:0 auto!important;padding:0 4px!important;background:transparent!important;text-align:center!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .btn-cart{font:600 14px/1.2 var(--okd-font)!important;color:#0642A1!important;border:1px solid #0859d8!important;border-radius:6px!important;padding:6px 12px!important;background-color:#fff!important}
+html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .btn-cart{font:600 14px/1.2 var(--okd-font)!important;color:#0642A1!important;border:1px solid var(--oks-blue,#0859d8)!important;border-radius:6px!important;padding:6px 12px!important;background-color:#fff!important}
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product :is(.p-desc,.p-code){display:none!important}
 /* 8c. Cart button border and label colour exactly as the homepage button (#0642A1), stronger selector than the homepage hover/focus rules. */
 /* 8d. One separator between the rating block and the carousel: the review block no longer draws its own bottom line (the carousel draws its top line). */
 html body.ok89-detail #content .ok97-review-block{border-bottom:0!important}
 /* 8e. Tabs as on Alza: unselected tabs sit on a light grey box, the selected one stays white with the blue top bar. */
-html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:#F5F6F8!important;border-color:#dfe3e8!important}
+html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:#F5F6F8!important;border-color:var(--oks-line,#dfe3e8)!important}
 html body.ok89-detail #content ul.p-detail-tabs>li:not(.active)>a{background:#F5F6F8!important;color:#4A4A4A!important}
 /* 8f. Trust bar is not shown on product pages (the legal facts stay in the cart and on the legal pages). */
 html body.ok89-detail #content .ok86-trust{display:none!important}
@@ -230,7 +230,7 @@ html body.ok89-detail #content .p-detail-inner-header [class*="close-after"]::af
 @media(min-width:992px){
 html body.ok89-detail #content .p-detail-tabs-wrapper,html body.ok89-detail #content .p-details-tabs-wrapper{margin-left:-44px!important;margin-right:-44px!important;width:calc(100% + 88px)!important}
 }
-html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){border-top:1px solid #dfe3e8!important;box-shadow:none!important}
+html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){border-top:1px solid var(--oks-line,#dfe3e8)!important;box-shadow:none!important}
 /* 8r. Product slider, option B: full width of the product sheet, card size exactly as homepage (186 px), six cards spread evenly across the row. */
 @media(min-width:992px){
 html body.ok89-detail #content .ok86-related{max-width:none!important}
@@ -259,7 +259,7 @@ html body.ok89-detail #content ul.p-detail-tabs{gap:4px!important}
 /* 8w. Blue cap on the selected tab: drawn on the tab link (the link covers the list item, so a shadow on the item was hidden). Inset, so the tab does not get taller. */
 html body.ok89-detail #content ul.p-detail-tabs>li.active{box-shadow:none!important}
 html body.ok89-detail #content ul.p-detail-tabs>li.active>a{background:#fff!important;}
-/* 8y. Cart button hover in the product slider: background #d9e4f9, outline and text the same colour #063f99 (identical outline and content), label included. background-color only, so the cart icon image stays. */
+/* 8y. Cart button hover in the product slider: background var(--oks-soft,#d9e4f9), outline and text the same colour var(--oks-soft-ink,#063f99) (identical outline and content), label included. background-color only, so the cart icon image stays. */
 /* 8aa. Selected tab: blue cap 1 px wider on each side than the tab, shown at once (no transition). */
 html body.ok89-detail #content ul.p-detail-tabs>li,html body.ok89-detail #content ul.p-detail-tabs>li>a{transition:none!important}
 html body.ok89-detail #content ul.p-detail-tabs>li.active{position:relative!important}
@@ -331,9 +331,9 @@ html body.ok89-detail #content .p-detail .p-info-wrapper .link-icons .link-icon{
 html body.ok89-detail #content .ok86-related .okla-slider-track{gap:24px!important}
 html body.ok89-detail #content .ok86-related .okla-slider-track>.product{flex:0 0 calc((100% - 96px)/5)!important;width:calc((100% - 96px)/5)!important;max-width:none!important;min-width:0!important}
 }
-/* 8bc. The product sheet has the same top bar and corners as the homepage: a 6 px #063F99 bar, radius 6 px and the same shadow.
+/* 8bc. The product sheet has the same top bar and corners as the homepage: a 6 px var(--oks-soft-ink,#063f99) bar, radius 6 px and the same shadow.
    The bar is an inset shadow, not a border: a 6 px top border with a 6 px radius leaves square inner corners, so the bar stuck out past the white. */
-html body.ok89-detail #content-wrapper{border-top:6px solid #063F99!important;border-radius:6px!important;overflow:hidden!important;background-color:#fff!important;background-image:none!important;box-shadow:rgba(0,25,65,.11) 0px 0px 10px 0px!important}
+html body.ok89-detail #content-wrapper{border-top:6px solid var(--oks-soft-ink,#063f99)!important;border-radius:6px!important;overflow:hidden!important;background-color:#fff!important;background-image:none!important;box-shadow:rgba(0,25,65,.11) 0px 0px 10px 0px!important}
 html body.ok89-detail #content-wrapper::before{display:none!important}
 /* 8bd. The breadcrumb row has a 1 px grey bottom border that ran across the top of the sheet. The homepage has no breadcrumb, so the line goes on this page. */
 /* 8bd. Buy button: the shop's green with black text (like the other green buttons) and about 240 px wide instead of stretched across the buy box. */

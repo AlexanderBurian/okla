@@ -8,7 +8,7 @@
 /* ---------- shared card look ---------- */
 html body.type-index #content :is(#okla-gifts .okg-card,#okla-explore .oke-card,#okla-trust):not(#oks-a#oks-b#oks-c){
   box-sizing:border-box!important;background:#fff!important;border:0!important;border-radius:8px!important;
-  outline:1.333px solid #dfe3e8!important;outline-offset:0!important;
+  outline:1.333px solid var(--oks-line,#dfe3e8)!important;outline-offset:0!important;
   box-shadow:0 1px 3px rgba(16,24,40,.09),0 1px 2px rgba(16,24,40,.05)!important;color:#0b2540!important;
 }
 html body.type-index #content :is(#okla-gifts .okg-title,#okla-explore .oke-title,#okla-trust .okt-title):not(#oks-a#oks-b#oks-c){
@@ -29,7 +29,7 @@ html body.type-index #content #okla-gifts .okg-pic{display:block;aspect-ratio:76
 html body.type-index #content #okla-gifts .okg-pic img{display:block;width:100%;height:100%;object-fit:cover}
 html body.type-index #content #okla-gifts .okg-label{display:block;margin:14px 0 0;color:#0b2540;font:700 16px/1.3 "Open Sans",Arial,sans-serif}
 html body.type-index #content #okla-gifts .okg-tile:is(:hover,:focus-visible) .okg-label{text-decoration:underline;text-underline-offset:3px}
-html body.type-index #content #okla-gifts .okg-tile:focus-visible{outline:2px solid #0859d8!important;outline-offset:3px!important;border-radius:8px}
+html body.type-index #content #okla-gifts .okg-tile:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:3px!important;border-radius:8px}
 
 /* ---------- 2. explore by field ---------- */
 html body.type-index #content #okla-explore:not(#oks-a#oks-b#oks-c){
@@ -74,7 +74,7 @@ html body.type-index #content #okla-explore .okcc-name{
   display:-webkit-box;max-width:116px;overflow:hidden;color:#081d3a;font:700 14px/1.3 "Open Sans",Arial,sans-serif;letter-spacing:0;-webkit-line-clamp:2;-webkit-box-orient:vertical
 }
 html body.type-index #content #okla-explore .okcc-item:hover .okcc-name{text-decoration:underline;text-underline-offset:3px}
-html body.type-index #content #okla-explore .okcc-item:focus-visible{outline:2px solid #0859d8!important;outline-offset:2px!important;border-radius:12px}
+html body.type-index #content #okla-explore .okcc-item:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px!important;border-radius:12px}
 /* the arrows: a white round button with a dark chevron and a soft shadow, over the tiles' right (and left) end */
 html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c){
   position:absolute!important;top:50%!important;z-index:2!important;display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-height:0!important;
@@ -85,7 +85,7 @@ html body.type-index #content #okla-explore .oke-arrow::before{content:"";width:
 html body.type-index #content #okla-explore .oke-arrow--prev::before{transform:rotate(135deg);margin-left:3px}
 html body.type-index #content #okla-explore .oke-arrow[hidden]:not(#oks-a#oks-b#oks-c){display:none!important}
 html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):hover{box-shadow:0 3px 12px rgba(16,24,40,.24)!important}
-html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid #0859d8!important;outline-offset:2px!important}
+html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px!important}
 html body.type-index #content #okla-explore .oke-arrow--prev:not(#oks-a#oks-b#oks-c){left:-16px!important}
 html body.type-index #content #okla-explore .oke-arrow--next:not(#oks-a#oks-b#oks-c){right:6px!important}
 
@@ -143,7 +143,7 @@ html body.type-index #content #okla-trust .okt-item__text{display:block;color:#3
 /* ---------- phones ---------- */
 @media(max-width:767px){
   /* phones: the outline as a 1 px border like the other homepage cards (older iPhones draw outlines square) */
-  html body.type-index #content :is(#okla-gifts .okg-card,#okla-explore .oke-card,#okla-trust):not(#oks-a#oks-b#oks-c#oks-d){outline:0!important;border:1px solid #dfe3e8!important}
+  html body.type-index #content :is(#okla-gifts .okg-card,#okla-explore .oke-card,#okla-trust):not(#oks-a#oks-b#oks-c#oks-d){outline:0!important;border:1px solid var(--oks-line,#dfe3e8)!important}
   html body.type-index #content #okla-gifts:not(#oks-a#oks-b#oks-c){grid-template-columns:1fr!important;gap:16px!important;margin:24px 0 0!important}
   html body.type-index #content #okla-gifts .okg-card:not(#oks-a#oks-b#oks-c){padding:18px 16px 20px!important}
   html body.type-index #content :is(#okla-gifts .okg-title,#okla-explore .oke-title,#okla-trust .okt-title):not(#oks-a#oks-b#oks-c){font-size:20px!important;font-weight:700!important}
@@ -233,7 +233,7 @@ html body.type-index #content #okla-trust .okt-item__text{display:block;color:#3
 /* phones: "Nakupujte s klidem" as a card like "Značky" (inside the page's margins, light outline, soft shadow) */
 @media(max-width:767px){
   html body.type-index #content #okla-trust:not(#osn1#osn2#osn3#osn4#osn5#osn6#osn7){
-    width:auto!important;max-width:none!important;margin:30px 0 0!important;border:1px solid #dfe3e8!important;outline:0!important;border-radius:8px!important;
+    width:auto!important;max-width:none!important;margin:30px 0 0!important;border:1px solid var(--oks-line,#dfe3e8)!important;outline:0!important;border-radius:8px!important;
     box-shadow:0 1px 3px rgba(16,24,40,.09),0 1px 2px rgba(16,24,40,.05)!important
   }
 }

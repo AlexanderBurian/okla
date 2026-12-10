@@ -8,8 +8,8 @@ html body.ordering-process{
   --okla-line:#e6ebf2;
   --okla-ink:#081d3a;
   --okla-muted:#5b6b80;
-  --okla-blue:#0859d8;
-  --okla-blue-hover:#074dbb;
+  --okla-blue:var(--oks-blue,#0859d8);
+  --okla-blue-hover:var(--oks-blue-hover,#0751c6);
   --okla-radius:8px;
   --okla-shadow:0 1px 3px rgba(16,24,40,.10),0 1px 2px rgba(16,24,40,.06);
   background:var(--okla-page)!important;

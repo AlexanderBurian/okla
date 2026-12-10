@@ -13,7 +13,7 @@ html body.ordering-process:not(.in-kosik) .radio-wrapper{position:relative!impor
 html body.ordering-process:not(.in-kosik) .radio-wrapper input[type=radio]{position:absolute!important;left:0;top:0;width:100%!important;height:100%!important;margin:0!important;cursor:pointer;z-index:1}
 html body.ordering-process:not(.in-kosik) .radio-wrapper::before{content:"";position:absolute;left:20px;width:24px;height:24px;border-radius:50%;border:2px solid #cdd2da;background:#fff;box-sizing:border-box}
 
-html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:checked)::before{background:#0751c6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.3 4.3L19 7.2' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat;border-color:#0751c6}
+html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:checked)::before{background:var(--oks-blue-hover,#0751c6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.3 4.3L19 7.2' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat;border-color:var(--oks-blue-hover,#0751c6)}
 html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:disabled){background:#f5f6f8!important;border-color:#e6ebf2!important;color:#6b7280}
 html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:disabled)::before{border-color:#cdd2da}
 html body.ordering-process:not(.in-kosik) .radio-wrapper .payment-shipping-price,html body.ordering-process:not(.in-kosik) .radio-wrapper .for-free,html body.ordering-process:not(.in-kosik) .radio-wrapper .price{margin-left:auto;font-weight:700;color:#0b2540;white-space:nowrap}
@@ -23,7 +23,7 @@ html body.ordering-process:not(.in-kosik) .order-summary .checkout-box>h2{border
 html body.ordering-process:not(.in-kosik) .order-summary .cart-item-name{text-transform:none}
 
 
-html body.in-krok-2 .co-contact-information .btn,html body.in-krok-2 .co-contact-information a.btn{background:#0859d8!important;border:0!important;color:#fff!important;border-radius:999px!important;height:44px!important;padding:0 22px!important;font-size:14px!important;font-weight:500!important;box-shadow:none!important}
+html body.in-krok-2 .co-contact-information .btn,html body.in-krok-2 .co-contact-information a.btn{background:var(--oks-blue,#0859d8)!important;border:0!important;color:#fff!important;border-radius:999px!important;height:44px!important;padding:0 22px!important;font-size:14px!important;font-weight:500!important;box-shadow:none!important}
 html body.in-krok-2 #order-form label{text-transform:none;font-size:12px;letter-spacing:0;font-weight:700;color:#0b2540;margin:0 0 8px}
 html body.in-krok-2 #order-form .required-asterisk{color:#e0112b}
 html body.in-krok-2 .form-control,html body.in-krok-2 input.form-control,html body.in-krok-2 select.form-control{height:46px!important;border:1px solid #cdd2da!important;border-radius:6px!important;background:#fff}
@@ -152,10 +152,10 @@ html body.ordering-process:not(.in-kosik) .okla-pay-icon svg{width:30px!importan
 /* The visible box of each form checkbox is the label's round box; the input stays clickable but invisible. */
 html body.in-krok-2 #order-form input[type=checkbox]{opacity:0!important}
 html body.in-krok-2 #order-form input[type=checkbox]+label::before{content:""!important;width:18px!important;height:18px!important;top:0!important;left:0!important;border:1.5px solid #9aa6b5!important;border-radius:5px!important;background:#fff!important;box-sizing:border-box!important}
-html body.in-krok-2 #order-form input[type=checkbox]:checked+label::before{background:#0859d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat!important;border-color:#0859d8!important}
+html body.in-krok-2 #order-form input[type=checkbox]:checked+label::before{background:var(--oks-blue,#0859d8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat!important;border-color:var(--oks-blue,#0859d8)!important}
 /* The form checkboxes are round; a ticked one is blue with a white check. */
 html body.in-krok-2 #order-form input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;width:18px!important;height:18px!important;margin:0 12px 0 0!important;border:1.5px solid #9aa6b5!important;border-radius:5px!important;background:#fff!important;flex:none!important;vertical-align:middle!important}
-html body.in-krok-2 #order-form input[type=checkbox]:checked{background:#0859d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat!important;border-color:#0859d8!important}
+html body.in-krok-2 #order-form input[type=checkbox]:checked{background:var(--oks-blue,#0859d8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat!important;border-color:var(--oks-blue,#0859d8)!important}
 html body.ordering-process .co-box label,html body.ordering-process .co-box .required-asterisk,html body.ordering-process .form-legend,html body.ordering-process .required-asterisk{color:#0b2540!important}
 /* Step buttons, as on Alza: one row under the whole page content; the way back is a white button at the bottom left,
    the way on a green button at the bottom right, on the same line. */
@@ -215,7 +215,7 @@ html body.in-kosik .extras-wrapper>.extras-col{width:100%!important;max-width:no
 /* Cart: the remove button sits a little further right; plus and minus have no circle behind them, only the sign. */
 html body.in-kosik tr.removeable .remove-item{margin-right:-22px!important}
 html body.in-kosik .quantity-form .okla-qty,html body.in-kosik .quantity-form .okla-qty:hover,html body.in-kosik .quantity-form .okla-qty:focus{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
-html body.in-kosik .quantity-form .okla-qty:hover{color:#0859d8!important}
+html body.in-kosik .quantity-form .okla-qty:hover{color:var(--oks-blue,#0859d8)!important}
 /* Cart on phones: each product is a small card that fits the screen: the picture on the left, the name and availability beside it,
    then the amount, with the total and the remove button on the right. Nothing runs past the edge. */
 @media(max-width:767px){
@@ -275,7 +275,7 @@ html body.in-krok-2 #order-form .co-billing-address>.form-group{margin-top:16px!
 
 /* Focus: a thin blue outline, the same on every field (the coupon field included), no glow. */
 html body.ordering-process input:focus,html body.ordering-process select:focus,html body.ordering-process textarea:focus,html body.ordering-process input:focus-visible,html body.ordering-process textarea:focus-visible{outline:0!important}
-html body.ordering-process .form-control:focus,html body.ordering-process textarea:focus,html body.in-kosik .okla-coupon .okla-coupon__input:focus{border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important}
+html body.ordering-process .form-control:focus,html body.ordering-process textarea:focus,html body.in-kosik .okla-coupon .okla-coupon__input:focus{border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important}
 /* The note field has no resize grip. */
 html body.ordering-process textarea{resize:none!important}
 /* The coupon card's answer from Shoptet. */

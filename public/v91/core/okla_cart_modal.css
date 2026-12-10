@@ -1,7 +1,7 @@
 /* Okla "added to cart" dialog (okla_cart_modal.js), Alza style: centred dialog on PC, full screen on phones.
    Everything is scoped under #okla-cart-modal and guarded, so the site's global button and text rules stay out. */
 html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
-#okla-cart-modal{--cm-green:#0859d8;--cm-green-dark:#0751c6;--cm-navy:#0b2540;--cm-ink:#164194;--cm-red:#d0102b;--cm-grey:#66758a;
+#okla-cart-modal{--cm-green:var(--oks-blue,#0859d8);--cm-green-dark:var(--oks-blue-hover,#0751c6);--cm-navy:#0b2540;--cm-ink:#164194;--cm-red:#d0102b;--cm-grey:#66758a;
   position:fixed;inset:0;z-index:10000;display:none;font-family:"Open Sans",Arial,sans-serif;color:var(--cm-navy);-webkit-font-smoothing:antialiased}
 #okla-cart-modal.is-open{align-items:center;justify-content:center}
 #okla-cart-modal *{box-sizing:border-box}
@@ -95,7 +95,7 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
   #okla-cart-modal .okla-cm__btn svg{width:16px;height:16px}
 }
 /* the stepper's green ends stay green in every state (a shade darker on hover / press) */
-#okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):is(:focus,:focus-visible){background:#0859d8;outline:0}
+#okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):is(:focus,:focus-visible){background:var(--oks-blue,#0859d8);outline:0}
 
 #okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):focus-visible{box-shadow:inset 0 0 0 2px #fff}
 
@@ -117,13 +117,13 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 /* the stepper: one rounded unit, both buttons and the middle exactly the same height */
 #okla-cart-modal#okla-cart-modal .okla-cm__qty:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){display:inline-flex;align-items:stretch;gap:0;height:42px;border-radius:8px;overflow:hidden;background:#eaf3fc}
 #okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j),
-#okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):is(:hover,:focus,:active,:focus-visible){flex:0 0 42px!important;width:42px!important;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#0859d8!important;background-image:none!important;color:#fff!important;box-shadow:none!important;outline:0!important;transform:none!important;opacity:1!important}
-#okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):hover{background:#0859d8!important}
+#okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):is(:hover,:focus,:active,:focus-visible){flex:0 0 42px!important;width:42px!important;height:42px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--oks-blue,#0859d8)!important;background-image:none!important;color:#fff!important;box-shadow:none!important;outline:0!important;transform:none!important;opacity:1!important}
+#okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):hover{background:var(--oks-blue,#0859d8)!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):active{background:#0646ab!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__step:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):disabled{background:#b7cdf2!important;cursor:default!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__qty-val:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){height:42px;min-width:70px;margin:0;padding:0 10px;background:#eaf3fc;line-height:42px}
 /* card button: rest white with a light blue edge; hover a grey-blue fill with the edge in the same colour */
-#okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){background:#fff!important;border:1px solid #d9e4f9!important;color:#164194!important;-webkit-text-fill-color:#164194!important;box-shadow:none!important}
+#okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){background:#fff!important;border:1px solid var(--oks-soft,#d9e4f9)!important;color:#164194!important;-webkit-text-fill-color:#164194!important;box-shadow:none!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):is(:hover,:focus-visible,:active){background:#c8d2e5!important;border-color:#c8d2e5!important}
 @media(max-width:860px){#okla-cart-modal .okla-cm__cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){
@@ -158,7 +158,7 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 }
 /* touch screens: no hover states (a tap would leave them showing) */
 @media(hover:none){
-  #okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):is(:hover,:focus-visible){background:#fff!important;border-color:#d9e4f9!important}
+  #okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):is(:hover,:focus-visible){background:#fff!important;border-color:var(--oks-soft,#d9e4f9)!important}
 }
 
 /* the cross scrolls with the content (okla_cart_modal.js puts it into the top part); no focus ring after a tap */

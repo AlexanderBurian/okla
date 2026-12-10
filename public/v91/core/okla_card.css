@@ -24,16 +24,16 @@
   --okc-tag:15px;                 /* the sale tag's scale: its top line's text size */
   --okc-disc-bg:#fee956;--okc-disc-fg:#212121;--okc-disc:48px;
   --okc-stock-size:12px;--okc-stock-lh:17px;--okc-stock-w:600;--okc-in:#2f800a;--okc-soon:#b35c00;
-  --okc-badge-bg:#0859d8;--okc-badge-fg:#fff;--okc-badge-size:12px;
+  --okc-badge-bg:var(--oks-blue,#0859d8);--okc-badge-fg:#fff;--okc-badge-size:12px;
   /* the shop's own "Do košíku" button, exactly as it was */
-  --okc-btn-h:35px;--okc-btn-bg:#fff;--okc-btn-line:#d9e4f9;--okc-btn-fg:#164194;--okc-btn-size:14px;--okc-btn-radius:6px;
-  --okc-btn-hover-bg:#d9e4f9;--okc-btn-hover-line:#d9e4f9;--okc-btn-hover-fg:#063f99;--okc-btn-card-hover:#d9e4f9;
+  --okc-btn-h:35px;--okc-btn-bg:#fff;--okc-btn-line:var(--oks-soft,#d9e4f9);--okc-btn-fg:#164194;--okc-btn-size:14px;--okc-btn-radius:6px;
+  --okc-btn-hover-bg:var(--oks-soft,#d9e4f9);--okc-btn-hover-line:var(--oks-soft,#d9e4f9);--okc-btn-hover-fg:var(--oks-soft-ink,#063f99);--okc-btn-card-hover:var(--oks-soft,#d9e4f9);
   --okc-font:'Open Sans',system-ui,sans-serif;
   /* the few heavier places (the build caps plain weights at 600, not these): prices and big promo headings, the menu.
      Prices one calm step above the text (700, not 800: extra bold closed up the counters of 6, 8, 9 on ordinary screens) */
   --okla-bold:700;--okla-semi:650;--okla-price-bold:700;
   /* the arrows of every row of cards: white, round, a navy chevron; no grey on hover */
-  --okc-arrow:40px;--okc-arrow-bg:#fff;--okc-arrow-icon:#0b2540;--okc-arrow-hover:#0859d8;--okc-arrow-top:30%;
+  --okc-arrow:40px;--okc-arrow-bg:#fff;--okc-arrow-icon:#0b2540;--okc-arrow-hover:var(--oks-blue,#0859d8);--okc-arrow-top:30%;
   --okc-arrow-shadow:0 2px 10px rgba(11,37,64,.24);--okc-arrow-shadow-hover:0 3px 14px rgba(11,37,64,.32);
 }
 @font-face{font-family:'Okla Roboto';font-style:normal;font-weight:700;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.1.1/files/roboto-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}

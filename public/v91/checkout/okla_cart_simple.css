@@ -1,7 +1,7 @@
 /* Okla clean checkout. Loaded last on ordering pages. */
 html body.ordering-process #content-wrapper{
   border:1px solid #e6ebf2!important;
-  border-top:4px solid #074dbb!important;
+  border-top:4px solid var(--oks-blue-hover,#0751c6)!important;
   border-radius:6px!important;
   box-shadow:none!important;
   background:#fff!important;
@@ -13,19 +13,19 @@ html body.ordering-process #content-wrapper{min-height:calc(100vh - 94px)!import
 /* Calm, brand-blue progress instead of pulses, gradients and moving parcels. */
 html body.ordering-process .okla-parcel{display:none!important;animation:none!important;filter:none!important}
 html body.ordering-process .cart-header::before{height:3px!important;background:#e6ebf2!important}
-html body.ordering-process .cart-header::after{height:3px!important;background:#074dbb!important;transition:none!important}
+html body.ordering-process .cart-header::after{height:3px!important;background:var(--oks-blue-hover,#0751c6)!important;transition:none!important}
 html body.ordering-process .cart-header .step::before{
   animation:none!important
 }
 html body.in-kosik .cart-header .step-1::before,
 html body.in-krok-1 .cart-header .step-2::before,
 html body.in-krok-2 .cart-header .step-3::before{
-  border-color:#074dbb!important;color:#074dbb!important;box-shadow:none!important
+  border-color:var(--oks-blue-hover,#0751c6)!important;color:var(--oks-blue-hover,#0751c6)!important;box-shadow:none!important
 }
 html body.in-krok-1 .cart-header .step-1::before,
 html body.in-krok-2 .cart-header .step-1::before,
 html body.in-krok-2 .cart-header .step-2::before{
-  border-color:#074dbb!important;background-color:#074dbb!important
+  border-color:var(--oks-blue-hover,#0751c6)!important;background-color:var(--oks-blue-hover,#0751c6)!important
 }
 
 /* Cart lines are rows, not floating cards. */
@@ -75,11 +75,11 @@ html body.ordering-process:not(.in-kosik) .co-payment-method .radio-wrapper{
 html body.ordering-process:not(.in-kosik) .radio-wrapper.active,
 html body.ordering-process:not(.in-kosik) .radio-wrapper.checked,
 html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:checked){
-  border-color:#074dbb!important;background:#f5f6f8!important;box-shadow:none!important
+  border-color:var(--oks-blue-hover,#0751c6)!important;background:#f5f6f8!important;box-shadow:none!important
 }
 html body.ordering-process:not(.in-kosik) .radio-wrapper :is(.payment-shipping-price,.payment-shipping-price *),
 html body.ordering-process:not(.in-kosik) .shipping-billing-summary :is(.price,strong){
-  color:#074dbb!important;-webkit-text-fill-color:#074dbb!important
+  color:var(--oks-blue-hover,#0751c6)!important;-webkit-text-fill-color:var(--oks-blue-hover,#0751c6)!important
 }
 
 html body.ordering-process .form-control,
@@ -155,7 +155,7 @@ html body.ordering-process .cart-header .step>span{
   margin:0!important;padding:0!important;color:inherit!important;text-align:left!important
 }
 
-html body.ordering-process .cart-header .step.active::before{background:#0859d8!important;color:#fff!important}
+html body.ordering-process .cart-header .step.active::before{background:var(--oks-blue,#0859d8)!important;color:#fff!important}
 
 html body.ordering-process .cart-header .step.completed::before{
   content:"✓"!important;background:#c3cbd5!important;color:#fff!important
@@ -217,7 +217,7 @@ html body.ordering-process:not(.in-kosik) .order-summary .price-wrapper{
   margin-top:12px!important;padding:12px!important;border:1px solid #d5dbe3!important;border-radius:3px!important;background:#fff!important
 }
 html body.ordering-process:not(.in-kosik) .order-summary .price-primary{
-  color:#0859d8!important;font-size:20px!important;font-weight:800!important
+  color:var(--oks-blue,#0859d8)!important;font-size:20px!important;font-weight:800!important
 }
 
 @media(max-width:767px){
@@ -266,10 +266,10 @@ html body.ordering-process .cart-header .step>strong{
 html body.ordering-process .cart-header .step::before,
 html body.ordering-process .cart-header .step::after{display:none!important;content:none!important}
 html body.ordering-process .cart-header .step.active{
-  background:#0859d8!important;color:#fff!important
+  background:var(--oks-blue,#0859d8)!important;color:#fff!important
 }
 html body.ordering-process .cart-header .step.completed{
-  background:#eaf3fc!important;color:#063f99!important
+  background:#eaf3fc!important;color:var(--oks-soft-ink,#063f99)!important
 }
 
 /* Cart: one full-width product list and one restrained bottom action bar. */
@@ -288,7 +288,7 @@ html body.in-kosik .okla-alza-total{
 }
 html body.in-kosik .okla-alza-total__label{font-size:12px!important;font-weight:400!important;color:#657184!important}
 html body.in-kosik .okla-alza-total__value{
-  margin:0!important;font-size:22px!important;font-weight:700!important;line-height:1.1!important;color:#0859d8!important
+  margin:0!important;font-size:22px!important;font-weight:700!important;line-height:1.1!important;color:var(--oks-blue,#0859d8)!important
 }
 html body.in-kosik #content#content .okla-step-nav{
   position:sticky!important;bottom:0!important;z-index:40!important;width:calc(100% + 48px)!important;
@@ -339,7 +339,7 @@ html body.ordering-process:not(.in-kosik) .radio-wrapper+ .radio-wrapper{border-
 html body.ordering-process:not(.in-kosik) .radio-wrapper.active,
 html body.ordering-process:not(.in-kosik) .radio-wrapper.checked,
 html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:checked){
-  border-color:#0859d8!important;background:#eaf3fc!important
+  border-color:var(--oks-blue,#0859d8)!important;background:#eaf3fc!important
 }
 html body.in-krok-2 #order-form :is(.co-contact-information,.co-billing-address,.co-shipping-address){
   max-width:640px!important
@@ -351,7 +351,7 @@ html body.in-krok-2 #order-form :is(.co-contact-information>h2,.co-billing-addre
   font-size:18px!important;text-transform:none!important
 }
 html body.ordering-process #content#content .okla-step-nav .next-step .btn:is(.next-step-forward,.next-step-finish){
-  border-color:#0859d8!important;
+  border-color:var(--oks-blue,#0859d8)!important;
   }
 html body.ordering-process #content#content .okla-step-nav .next-step .btn:is(.next-step-forward,.next-step-finish):is(:hover,:focus,:active){
   border-color:#0856d1!important;background:#0856d1!important;color:#fff!important;
@@ -431,14 +431,14 @@ html body.ordering-process #content#content ol.cart-header>li.step-3::before{bac
 
 /* finished steps: filled blue with a white check */
 html body.ordering-process #content#content ol.cart-header>li.step.completed{color:#46556a!important}
-html body.ordering-process #content#content ol.cart-header>li.step.completed::before{border-color:#0859d8!important;background:#0859d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px 15px no-repeat!important}
+html body.ordering-process #content#content ol.cart-header>li.step.completed::before{border-color:var(--oks-blue,#0859d8)!important;background:var(--oks-blue,#0859d8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px 15px no-repeat!important}
 /* connector between steps */
 html body.ordering-process #content#content ol.cart-header>li.step:not(:last-child)::after{
   content:""!important;display:block!important;position:static!important;flex:none!important;
   padding:0!important;border:0!important;
   clip-path:none!important;transform:none!important;
 }
-html body.ordering-process #content#content ol.cart-header>li.step.completed:not(:last-child)::after{background:#0859d8!important}
+html body.ordering-process #content#content ol.cart-header>li.step.completed:not(:last-child)::after{background:var(--oks-blue,#0859d8)!important}
 
 /* --- Cart: Alza summary under the items ------------------------------- */
 html body.in-kosik #content#content .okla-cart-summary{
@@ -448,11 +448,11 @@ html body.in-kosik #content#content .okla-cart-summary{
 html body.in-kosik #content#content .okla-cart-summary__toggle{
   display:inline-flex!important;align-items:center!important;gap:7px!important;margin:6px 0 0!important;padding:0!important;
   border:0!important;background:none!important;box-shadow:none!important;cursor:pointer!important;
-  -webkit-text-fill-color:#0751c6!important;font:500 14px/1.3 "Open Sans",Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;
+  -webkit-text-fill-color:var(--oks-blue-hover,#0751c6)!important;font:500 14px/1.3 "Open Sans",Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;
 }
 html body.in-kosik #content#content .okla-cart-summary__toggle::before{
   content:""!important;width:15px!important;height:15px!important;flex:none!important;border-radius:50%!important;
-  background:#0751c6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/11px 11px no-repeat!important;transition:transform .15s ease!important;
+  background:var(--oks-blue-hover,#0751c6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") center/11px 11px no-repeat!important;transition:transform .15s ease!important;
 }
 html body.in-kosik #content#content .okla-cart-summary.is-coupon-open .okla-cart-summary__toggle::before{transform:rotate(90deg)!important}
 html body.in-kosik #content#content .okla-cart-summary__toggle:hover{text-decoration:underline!important;background:none!important}
@@ -478,14 +478,14 @@ html body.in-kosik #content#content .cart-inner>.okla-step-nav{
   position:sticky!important;bottom:0!important;z-index:30!important;background:#fff!important;
   margin:0!important;padding:14px 24px!important;border-top:1px solid #e6ebf2!important;
 }
-html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck{box-shadow:0 -6px 18px rgba(11,37,64,.10)!important;border-top-color:#dfe3e8!important}
+html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck{box-shadow:0 -6px 18px rgba(11,37,64,.10)!important;border-top-color:var(--oks-line,#dfe3e8)!important}
 html body.in-kosik #content#content .cart-inner>.okla-step-nav .okla-alza-total{display:none!important}
 html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-alza-total{
   justify-items:end!important;row-gap:1px!important;margin:0 18px 0 auto!important;padding:0!important;
 }
 html body.in-kosik #content#content .okla-step-nav .okla-alza-total :is(.okla-alza-total__net-label,.okla-alza-total__net-value){display:none!important}
 html body.in-kosik #content#content .okla-step-nav .okla-alza-total__label{color:#46556a!important;font:400 13px/1.2 "Open Sans",Arial,sans-serif!important}
-html body.in-kosik #content#content .okla-step-nav .okla-alza-total__value{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font:800 22px/1.1 "Open Sans",Arial,sans-serif!important}
+html body.in-kosik #content#content .okla-step-nav .okla-alza-total__value{color:var(--oks-blue,#0859d8)!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;font:800 22px/1.1 "Open Sans",Arial,sans-serif!important}
 html body.in-kosik #content#content .okla-step-nav .next-step{display:flex!important;align-items:center!important;justify-content:space-between!important}
 html body.in-kosik #content#content .okla-step-nav .next-step .next-step-forward{margin-left:0!important}
 
@@ -500,7 +500,7 @@ html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-
 }
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .okla-sum-thumb{
   grid-column:1!important;grid-row:1!important;width:60px!important;height:60px!important;padding:5px!important;box-sizing:border-box!important;
-  object-fit:contain!important;background:#fff!important;border:1px solid #dfe3e8!important;border-radius:4px!important;margin:0!important;
+  object-fit:contain!important;background:#fff!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:4px!important;margin:0!important;
 }
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-item-name{grid-column:2!important;grid-row:1!important;margin:0!important;padding:0!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-item-name::before{content:attr(data-qty) "x "!important;color:#46556a!important;font:400 13px/1.45 "Open Sans",Arial,sans-serif!important}
@@ -509,7 +509,7 @@ html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-item-price{grid-column:3!important;grid-row:1!important;margin:0!important;color:#0b2540!important;font:500 13px/1.3 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.helper{display:none!important}
 /* shipping and payment lines with an icon, price in green */
-html body.ordering-process:not(.in-kosik) #content#content .order-summary #shipping-billing-summary{margin:4px 0 0!important;padding:12px 0 2px!important;border-top:1px solid #dfe3e8!important;background:none!important}
+html body.ordering-process:not(.in-kosik) #content#content .order-summary #shipping-billing-summary{margin:4px 0 0!important;padding:12px 0 2px!important;border-top:1px solid var(--oks-line,#dfe3e8)!important;background:none!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .recapitulation-single{
   display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 12px!important;padding:0!important;background:none!important;border:0!important;
 }
@@ -524,12 +524,12 @@ html body.ordering-process:not(.in-kosik) #content#content .order-summary .recap
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .recapitulation-shipping-billing-info span:last-child{color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font-weight:600!important;text-transform:lowercase!important;white-space:nowrap!important}
 /* the total box */
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.price{
-  margin:14px 0 0!important;padding:12px 14px!important;background:#fff!important;border:1px solid #dfe3e8!important;border-radius:4px!important;
+  margin:14px 0 0!important;padding:12px 14px!important;background:#fff!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:4px!important;
 }
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.price .price-wrapper{display:flex!important;justify-content:space-between!important;align-items:baseline!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.price .price-label{color:#0b2540!important;font:700 13px/1.3 "Open Sans",Arial,sans-serif!important;text-transform:none!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.price strong.price,
-html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.price strong.price span{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font:800 20px/1.2 "Open Sans",Arial,sans-serif!important}
+html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.price strong.price span{color:var(--oks-blue,#0859d8)!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;font:800 20px/1.2 "Open Sans",Arial,sans-serif!important}
 
 /* --- Steps 1/2: option cards (Alza colours) --------------------------- */
 html body.ordering-process:not(.in-kosik) #content#content .radio-wrapper:has(input:checked){background:#eaf3fc!important;border-color:#0961ed!important}
@@ -537,7 +537,7 @@ html body.ordering-process:not(.in-kosik) #content#content .radio-wrapper::befor
   content:""!important;border-radius:4px!important;width:18px!important;height:18px!important;box-sizing:border-box!important;
   border:1.5px solid #9aa6b5!important;background:#fff!important;
 }
-html body.ordering-process:not(.in-kosik) #content#content .radio-wrapper:has(input:checked)::before{border-color:#0859d8!important;background:#0859d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px 15px no-repeat!important}
+html body.ordering-process:not(.in-kosik) #content#content .radio-wrapper:has(input:checked)::before{border-color:var(--oks-blue,#0859d8)!important;background:var(--oks-blue,#0859d8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/15px 15px no-repeat!important}
 html body.ordering-process:not(.in-kosik) #content#content .payment-shipping-price{color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font-weight:600!important;text-transform:lowercase!important}
 
 /* --- Phones ------------------------------------------------------------ */
@@ -576,7 +576,7 @@ html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-item-name::before{float:none!important;margin:0!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-item-name a{display:inline!important}
 /* step 3 recap: shipping and payment as "icon  name  price" without the label */
-html body.ordering-process:not(.in-kosik) #content#content .order-summary-inner>.cart-items:not(.okla-goods-total-price){margin:4px 0 0!important;padding:12px 0 2px!important;border-top:1px solid #dfe3e8!important}
+html body.ordering-process:not(.in-kosik) #content#content .order-summary-inner>.cart-items:not(.okla-goods-total-price){margin:4px 0 0!important;padding:12px 0 2px!important;border-top:1px solid var(--oks-line,#dfe3e8)!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .recapitulation-single>span:first-child{display:none!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .recapitulation-single>strong{
   flex:1 1 auto!important;min-width:0!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;
@@ -617,12 +617,12 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
 
 /* ===== desktop: Alza bottom bar, recap flush right, clean blue cap ===== */
 @media(min-width:768px){
-  /* one blue cap over the whole card (no second border under it, no notch at the corners); the same 6px #063f99
+  /* one blue cap over the whole card (no second border under it, no notch at the corners); the same 6px var(--oks-soft-ink,#063f99)
      cap, as long as the card, as on every other page */
   html body.ordering-process #content-wrapper#content-wrapper{position:relative!important;border-top:1px solid #e6ebf2!important;border-radius:6px!important}
   html body.ordering-process #content-wrapper#content-wrapper::before{
     display:block!important;content:""!important;position:absolute!important;left:-1px!important;right:-1px!important;top:-1px!important;
-    height:6px!important;background:#063f99!important;border-radius:6px 6px 0 0!important;z-index:5!important;pointer-events:none!important;
+    height:6px!important;background:var(--oks-soft-ink,#063f99)!important;border-radius:6px 6px 0 0!important;z-index:5!important;pointer-events:none!important;
   }
   /* cart: summary line and the button bar run across the whole card */
   html body.in-kosik #content#content .okla-cart-summary{margin:4px -20px 0!important;padding:22px 44px 18px!important}
@@ -631,7 +631,7 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
     border-top:1px solid transparent!important;box-shadow:none!important;
   }
   html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck{
-    padding-bottom:14px!important;border-top-color:#dfe3e8!important;box-shadow:0 -6px 18px rgba(11,37,64,.10)!important;
+    padding-bottom:14px!important;border-top-color:var(--oks-line,#dfe3e8)!important;box-shadow:0 -6px 18px rgba(11,37,64,.10)!important;
   }
   /* steps 2 and 3: the grey recap reaches the right edge of the card */
 }
@@ -642,7 +642,7 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
 }
 
 /* the current step is drawn complete: filled blue circle, white icon */
-html body.ordering-process #content#content ol.cart-header>li.step.active::before{background-color:#0859d8!important;border-color:#0859d8!important}
+html body.ordering-process #content#content ol.cart-header>li.step.active::before{background-color:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important}
 html body.ordering-process #content#content ol.cart-header>li.step-1.active::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2l2.4 10.2a1.5 1.5 0 0 0 1.5 1.1h7.7a1.5 1.5 0 0 0 1.5-1.1L20 8H6.2'/%3E%3Ccircle cx='9.5' cy='19' r='1.3'/%3E%3Ccircle cx='17' cy='19' r='1.3'/%3E%3C/svg%3E")!important}
 html body.ordering-process #content#content ol.cart-header>li.step-2.active::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5h11v9.5h-11z'/%3E%3Cpath d='M13.5 9.5h4l3 3.4V16h-7'/%3E%3Ccircle cx='6.5' cy='17.5' r='1.6'/%3E%3Ccircle cx='17' cy='17.5' r='1.6'/%3E%3C/svg%3E")!important}
 html body.ordering-process #content#content ol.cart-header>li.step-3.active::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6'/%3E%3C/svg%3E")!important}

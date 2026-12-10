@@ -47,7 +47,7 @@ html body.in-kosik input.okla-coupon__input{
  background:#fff!important;
 }
 html body.in-kosik input.okla-coupon__input:focus{
- border-color:#0859d8!important;
+ border-color:var(--oks-blue,#0859d8)!important;
  outline:0!important;
  box-shadow:none!important;
 }
@@ -57,14 +57,14 @@ html body.in-kosik input.okla-coupon__input:focus{
 /* Checkout actions with dark text use the brighter Okla green. */
 html body.ordering-process #content#content .okla-step-nav .next-step .btn.next-step-forward,
 html body.ordering-process #content#content .okla-step-nav .next-step .btn.next-step-finish{
- border-color:#0859d8!important;
- background-color:#0859d8!important;
+ border-color:var(--oks-blue,#0859d8)!important;
+ background-color:var(--oks-blue,#0859d8)!important;
 }
 html body.ordering-process #content#content .okla-step-nav .next-step .btn.next-step-forward:is(:hover,:focus,:focus-visible,:active),
 html body.ordering-process #content#content .okla-step-nav .next-step .btn.next-step-finish:is(:hover,:focus,:focus-visible,:active){
- border-color:#0859d8!important;
- background:#0859d8!important;
- background-color:#0859d8!important;
+ border-color:var(--oks-blue,#0859d8)!important;
+ background:var(--oks-blue,#0859d8)!important;
+ background-color:var(--oks-blue,#0859d8)!important;
  color:#fff!important;
  -webkit-text-fill-color:#fff!important;
  filter:none!important;

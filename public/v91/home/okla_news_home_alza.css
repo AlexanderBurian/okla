@@ -16,7 +16,7 @@ html body.type-index #content #okla-news-v55 .okn-card:nth-child(-n+2) .okn-titl
 
 html body.type-index #content #okla-news-v55 .okn-bottom{justify-content:center!important;align-items:center!important;}
 
-html body.type-index #content #okla-news-v55 .okn-button:hover{background:#0859d8!important;color:#fff!important;text-decoration:none!important}
+html body.type-index #content #okla-news-v55 .okn-button:hover{background:var(--oks-blue,#0859d8)!important;color:#fff!important;text-decoration:none!important}
 @media(max-width:991px){
   html body.type-index #content #okla-news-v55 .okn-card:last-child{grid-column:1/-1!important;max-width:calc(50% - 9px)!important}
 }
@@ -67,9 +67,9 @@ html body.type-index #content #okla-news-v55 .okn-button:hover{background:#0859d
 }
 
 /* "Všechny novinky": a solid blue button with white text on every screen (Alza style), over the older outlined one. */
-html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button{box-sizing:border-box!important;display:inline-flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:max-content!important;min-width:184px!important;max-width:none!important;height:43px!important;min-height:43px!important;padding:0 20px!important;border:0!important;border-radius:5px!important;background:#0859d8!important;box-shadow:0 2px 5px rgba(0,65,125,.2)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 14px/1 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-decoration:none!important}
+html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button{box-sizing:border-box!important;display:inline-flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:max-content!important;min-width:184px!important;max-width:none!important;height:43px!important;min-height:43px!important;padding:0 20px!important;border:0!important;border-radius:5px!important;background:var(--oks-blue,#0859d8)!important;box-shadow:0 2px 5px rgba(0,65,125,.2)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 14px/1 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-decoration:none!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button svg{stroke:#fff!important;color:#fff!important}
-@media(hover:hover){html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button:hover{border:0!important;background:#0859d8!important;color:#fff!important;text-decoration:none!important}}
+@media(hover:hover){html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button:hover{border:0!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;text-decoration:none!important}}
 
 /* PC: under the two big articles an endless row of the others, three in view (okla_news_native_images.js); the arrows
    are the shared row arrows (the Datart tab in our blue, okla_card.css) */

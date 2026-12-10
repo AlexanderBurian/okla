@@ -9,15 +9,15 @@ html body .okla-green-cta:is(:hover,:focus,:focus-visible,:active) :is(span,stro
  text-shadow:none!important;
 }
 html body .okla-green-cta{
- border-color:#0859d8!important;
- background:#0859d8!important;
- background-color:#0859d8!important;
+ border-color:var(--oks-blue,#0859d8)!important;
+ background:var(--oks-blue,#0859d8)!important;
+ background-color:var(--oks-blue,#0859d8)!important;
  background-image:none!important;
 }
 html body .okla-green-cta:is(:hover,:focus,:focus-visible,:active){
- border-color:#0859d8!important;
- background:#0859d8!important;
- background-color:#0859d8!important;
+ border-color:var(--oks-blue,#0859d8)!important;
+ background:var(--oks-blue,#0859d8)!important;
+ background-color:var(--oks-blue,#0859d8)!important;
  background-image:none!important;
  filter:none!important;
 }

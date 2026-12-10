@@ -1,28 +1,28 @@
-/* Okla logo blue (#0859d8): the parts that still came in Shoptet's own template blue (#1076b7) - links, the sort tabs,
+/* Okla logo blue (var(--oks-blue,#0859d8)): the parts that still came in Shoptet's own template blue (#1076b7) - links, the sort tabs,
    the active photo thumbnail, "Načíst další", pagination, "Nahoru". Our own files carry the logo blue at the source. */
-html body a{color:#0859d8}
+html body a{color:var(--oks-blue,#0859d8)}
 html body a:hover{color:#0646ab}
-html body .listSorting__control--current:not(#okb-a){color:#0859d8!important;border-color:#0859d8!important}
-html body .p-thumbnail.highlighted::before{background-color:#0859d8!important}
-html body .loadMore__button:not(#okb-a){color:#0859d8!important;border-color:#0859d8!important}
-html body .loadMore__button:not(#okb-a):hover{background:#0859d8!important;color:#fff!important}
-html body :is(.pagination__link,.pagination a):not(#okb-a){color:#0859d8!important}
-html body :is(.pagination__link--current,.pagination .current,.pagination strong):not(#okb-a){background:#0859d8!important;border-color:#0859d8!important;color:#fff!important}
-html body .goToTop__button:not(#okb-a){color:#0859d8!important;border-color:#0859d8!important}
-html body .goToTop__button:not(#okb-a):hover{background:#0859d8!important;color:#fff!important}
-html{accent-color:#0859d8}
+html body .listSorting__control--current:not(#okb-a){color:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important}
+html body .p-thumbnail.highlighted::before{background-color:var(--oks-blue,#0859d8)!important}
+html body .loadMore__button:not(#okb-a){color:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important}
+html body .loadMore__button:not(#okb-a):hover{background:var(--oks-blue,#0859d8)!important;color:#fff!important}
+html body :is(.pagination__link,.pagination a):not(#okb-a){color:var(--oks-blue,#0859d8)!important}
+html body :is(.pagination__link--current,.pagination .current,.pagination strong):not(#okb-a){background:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important;color:#fff!important}
+html body .goToTop__button:not(#okb-a){color:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important}
+html body .goToTop__button:not(#okb-a):hover{background:var(--oks-blue,#0859d8)!important;color:#fff!important}
+html{accent-color:var(--oks-blue,#0859d8)}
 /* the cart's forward / order buttons were dark text on lime; on the logo blue the text is white */
 html body .okla-step-nav :is(.next-step-forward,.next-step-finish,button[type=submit],#orderFormButton):not(#okb-a#okb-b#okb-c#okb-d#okb-e),
 html body .okla-step-nav :is(.next-step-forward,.next-step-finish,button[type=submit],#orderFormButton):not(#okb-a#okb-b#okb-c#okb-d#okb-e) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 
-/* The one exception to the blue: every "Do košíku" button stays the DATART-like green (#0859d8, white text) -
+/* The one exception to the blue: every "Do košíku" button stays the DATART-like green (var(--oks-blue,#0859d8), white text) -
    product cards, the product page, the desktop and phone buy bars, the cards in the added-to-cart panel.
    ("Pokračovat do košíku" and the checkout buttons are navigation and stay blue.) */
 html body :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn:not(.is-watch),.okla-m-buybar__btn,.okla-xsell__add):not(:disabled):not(#okg-a#okg-b#okg-c#okg-d#okg-e#okg-f#okg-g#okg-h){
-  background:#0859d8!important;background-color:#0859d8!important;background-image:none!important;border-color:#0859d8!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:var(--oks-blue,#0859d8)!important;background-color:var(--oks-blue,#0859d8)!important;background-image:none!important;border-color:var(--oks-blue,#0859d8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
 html body :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn:not(.is-watch),.okla-m-buybar__btn,.okla-xsell__add):not(:disabled):not(#okg-a#okg-b#okg-c#okg-d#okg-e#okg-f#okg-g#okg-h):is(:hover,:focus-visible,:active){
-  background:#0859d8!important;background-color:#0859d8!important;border-color:#0859d8!important;
+  background:var(--oks-blue,#0859d8)!important;background-color:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important;
 }
 html body :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn:not(.is-watch),.okla-m-buybar__btn,.okla-xsell__add):not(:disabled):not(#okg-a#okg-b#okg-c#okg-d#okg-e#okg-f#okg-g#okg-h) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 

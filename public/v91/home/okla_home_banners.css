@@ -36,9 +36,9 @@ html body.type-index #content #okla-v61-dots{display:none!important}
 /* Left scrim for the text */
 .okla-hero__slide::after{background:linear-gradient(90deg,rgba(4,18,40,.8) 0%,rgba(4,18,40,.38) 45%,rgba(4,18,40,0) 75%)}
 
-html body .okla-hero .okla-hero__cta{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 20px;margin-top:6px;border-radius:19px;background:#0859d8;color:#fff!important;font-size:14px;font-weight:700;text-decoration:none!important}
+html body .okla-hero .okla-hero__cta{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 20px;margin-top:6px;border-radius:19px;background:var(--oks-blue,#0859d8);color:#fff!important;font-size:14px;font-weight:700;text-decoration:none!important}
 
-html body .okla-hero .okla-hero__cta:hover{background:#0859d8!important;color:#fff!important}
+html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!important;color:#fff!important}
 .okla-hero__cta:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
 
 @media (max-width:767px){

@@ -139,7 +139,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-f
 }
 @media(hover:hover) and (pointer:fine){
   #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product:hover .p,
-  #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p:hover{border-color:#dfe3e8!important;border-radius:9px!important;box-shadow:0 3px 14px rgba(18,36,56,.16)!important;transform:none!important}
+  #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p:hover{border-color:var(--oks-line,#dfe3e8)!important;border-radius:9px!important;box-shadow:0 3px 14px rgba(18,36,56,.16)!important;transform:none!important}
 }
 
 /* ===== from v91/okla_mobile_unified.css ===== */
@@ -198,7 +198,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-f
   #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p-bottom>.p-tools{border-top:1px solid #eef0f3!important;margin:9px -9px -10px!important;padding:7px 7px 8px!important;width:calc(100% + 18px)!important;max-width:none!important;box-sizing:border-box!important;background:#fff!important}
 }
 @media(max-width:767px){
-  #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;margin:0!important;padding:9px 8px 0!important;border:1px solid #dfe3e8!important;border-radius:9px!important;background:#fff!important;box-shadow:0 1px 5px rgba(18,46,70,.05)!important}
+  #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p{display:flex!important;flex-direction:column!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:100%!important;margin:0!important;padding:9px 8px 0!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:9px!important;background:#fff!important;box-shadow:0 1px 5px rgba(18,46,70,.05)!important}
   #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p>a.image{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:132px!important;min-height:132px!important;max-height:132px!important;margin:0 0 5px!important;overflow:hidden!important}
   #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p>a.image img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important}
   #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p-in,

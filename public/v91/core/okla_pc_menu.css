@@ -16,12 +16,12 @@
   }
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-chev{display:block!important;flex:none!important;width:12px!important;height:8px!important;margin:2px 0 0 1px!important;color:#66758a!important;transition:transform .2s ease,color .15s ease!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-li.is-open .okcb-link,
-  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-link.is-current{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important}
-  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-li.is-open .okcb-chev{color:#0859d8!important;transform:rotate(180deg)!important}
-  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-link.is-current .okcb-chev{color:#0859d8!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-link.is-current{color:var(--oks-blue)!important;-webkit-text-fill-color:var(--oks-blue)!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-li.is-open .okcb-chev{color:var(--oks-blue)!important;transform:rotate(180deg)!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-link.is-current .okcb-chev{color:var(--oks-blue)!important}
   @media(hover:hover){
     html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-link:hover,
-    html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-link:hover .okcb-chev{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important}
+    html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-link:hover .okcb-chev{color:var(--oks-blue)!important;-webkit-text-fill-color:var(--oks-blue)!important}
   }
 
   /* the panel: white, the subcategories as plain rows - photo and name - in four columns, no heading over them */
@@ -32,13 +32,16 @@
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub__img{width:64px!important;height:64px!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub__title{font:700 15px/1.3 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub__desc{font-size:12.5px!important}
+  /* a category without subcategories shows its best sellers in these same tiles (okla_catbar.js): the name on two lines at most, the price under it in bold */
+  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub--product .okcb-sub__title{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub--product .okcb-sub__price{display:block!important;margin:4px 0 0!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:700 14px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
   /* "Zobrazit vše": a light grey rounded square with three lines */
-  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub__img--all{display:grid!important;place-items:center!important;border-radius:12px!important;background:#eef0f3!important;color:#46556a!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub__img--all{display:grid!important;place-items:center!important;border-radius:12px!important;background:var(--oks-tile)!important;color:#46556a!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub__img--all svg{display:block!important;width:28px!important;height:28px!important}
   @media(hover:hover){
     html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub:hover{background:transparent!important}
-    html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub:hover .okcb-sub__title{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important}
-    html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub--all:hover .okcb-sub__img--all{color:#0859d8!important}
+    html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub:hover .okcb-sub__title{color:var(--oks-blue)!important;-webkit-text-fill-color:var(--oks-blue)!important}
+    html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-sub--all:hover .okcb-sub__img--all{color:var(--oks-blue)!important}
   }
 }
 

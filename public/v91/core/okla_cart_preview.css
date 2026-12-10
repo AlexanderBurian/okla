@@ -71,7 +71,7 @@
 #okla-cart-preview .okla-cp__item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f3}
 #okla-cart-preview .okla-cp__item:last-child{border-bottom:0}
 #okla-cart-preview .okla-cp__thumb{display:block;width:44px;height:44px;object-fit:contain;background:#fff}
-#okla-cart-preview .okla-cp__name{display:block;color:#0859d8;text-decoration:none;font:400 13px/1.35 "Open Sans",Arial,sans-serif;overflow-wrap:anywhere}
+#okla-cart-preview .okla-cp__name{display:block;color:var(--oks-blue,#0859d8);text-decoration:none;font:400 13px/1.35 "Open Sans",Arial,sans-serif;overflow-wrap:anywhere}
 #okla-cart-preview .okla-cp__name:hover{text-decoration:underline}
 #okla-cart-preview .okla-cp__qty{margin-top:4px;font:400 12px/1.4 "Open Sans",Arial,sans-serif;color:#7a8696}
 #okla-cart-preview .okla-cp__price{max-width:130px;text-align:right;white-space:nowrap;font:400 13px/1.4 "Open Sans",Arial,sans-serif;color:#e3262f}

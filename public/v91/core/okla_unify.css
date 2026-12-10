@@ -16,8 +16,8 @@ html body #okla-footer-news button:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-
    typing, our blue edge 2 px strong (drawn inside, nothing moves) - no browser ring, no halo. Fields whose edge is drawn
    by their box (the header search) get it on that box. */
 html body :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=range]):not([type=file]):not([type=image]):not([name=surname]):not(.amount):not(.query-input):not(.okla-hsearch__in):not(.okla-m-sbar__input),textarea,select):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){outline:0!important;transition:border-color .12s ease,box-shadow .12s ease!important}
-html body :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=range]):not([type=file]):not([type=image]):not([name=surname]):not(.amount):not(.query-input):not(.okla-hsearch__in):not(.okla-m-sbar__input),textarea,select):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important;outline:0!important}
-html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important;outline:0!important}
+html body :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=range]):not([type=file]):not([type=image]):not([name=surname]):not(.amount):not(.query-input):not(.okla-hsearch__in):not(.okla-m-sbar__input),textarea,select):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important;outline:0!important}
+html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important;outline:0!important}
 html body :is(.query-input,.okla-hsearch__in,.okla-m-sbar__input):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){outline:0!important;box-shadow:none!important}
 
 /* product cards: the card clips its content, and its 'Do košíku' button ends exactly at the card's bottom - at some zooms
@@ -37,7 +37,7 @@ html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#o
 /* (the newsletter field's own hover drew a 2 px border - now the same 1 px edge + 1 px inside as every field; the
    newsroom's borderless search fields get the 2 px inside) */
 html body #okla-footer-news form :is(input[type=email],input[name=email]):is(:hover,:focus):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m){border-width:1px!important}
-html body .okla-newsroom :is(input,select):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m){box-shadow:inset 0 0 0 2px #0859d8!important}
+html body .okla-newsroom :is(input,select):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m){box-shadow:inset 0 0 0 2px var(--oks-blue,#0859d8)!important}
 @media(max-width:991px){html body #footer #okla-footer-shell :is(#okla-footer-links,.okla-footer-col,#okla-footer-news,#okla-footer-payrow,.footer-rows,.container,.footer-links-icons,.custom-footer):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:transparent!important;box-shadow:none!important}
   html body #footer:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fdfdfe!important}}
 
@@ -55,7 +55,7 @@ html body #content :is(.ok97-review-form,.oka-c-form__inner,.okla-rk__step,.okla
 
 /* the add-on tiles on the product page: an added tile keeps our blue edge also while the pointer is over it */
 html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n),
-html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:hover:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important}
+html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:hover:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important}
 
 /* Okla's green (#2f800a, the shop owner's choice) for every green thing: stock, "added to cart", success marks */
 html body :is(.okc-stock--in,.olg-stock--in,.okla-dbb__stock.is-in,.availability-label,.availability-amount,.okla-cm__title):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){color:#2f800a!important;-webkit-text-fill-color:#2f800a!important}
@@ -81,7 +81,7 @@ html body.in-kosik #content#content .quantity>button:is(.increase,.decrease):not
 html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):is(:hover,:focus-visible,:active){background-color:transparent!important;background-image:none!important;box-shadow:none!important}
 html body #content#content :is(.okla-qty,.remove-item):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover,
 html body.in-kosik #content#content .quantity>button:is(.increase,.decrease):not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover,
-html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover{color:#0859d8!important}
+html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-c#ofh-d#ofh-e#ofh-f#ofh-g#ofh-h#ofh-i#ofh-j#ofh-k#ofh-l#ofh-m#ofh-n#ofh-o#ofh-p):hover{color:var(--oks-blue,#0859d8)!important}
 
 /* phones: the product's quick-buy bar may slide down from the top, while the
    persistent site navigation remains available at the bottom like elsewhere */
@@ -99,7 +99,7 @@ html body :is(.okla-ci__price,.okla-alza-total__value,.okla-cart-summary__val,.o
 html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p),
 html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p):hover{border-color:#b7cdf1!important;box-shadow:none!important}
 html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p),
-html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p):hover{border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important}
+html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p):hover{border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important}
 
 /* the product's photos under the big one ("Více fotek produktu"): rounded light grey tiles side by side with the photo
    whole inside, a little room between them; the photo shown above gets a calm dark edge (no blue line over it) */
@@ -112,7 +112,7 @@ html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#
 
 /* the header's search field: the one field with no blue edge - under the pointer and while typing it keeps its own
    light grey edge */
-html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oug-a#oug-b#oug-c#oug-d#oug-e#oug-f#oug-g#oug-h#oug-i#oug-j#oug-k#oug-l#oug-m#oug-n#oug-o#oug-p){border-color:#dfe3e8!important;box-shadow:none!important;outline:0!important}
+html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oug-a#oug-b#oug-c#oug-d#oug-e#oug-f#oug-g#oug-h#oug-i#oug-j#oug-k#oug-l#oug-m#oug-n#oug-o#oug-p){border-color:var(--oks-line,#dfe3e8)!important;box-shadow:none!important;outline:0!important}
 /* phones and tablets: the product's photo strip is 100 px high, so each tile is exactly that (it was 116 px and its
    bottom was cut off) */
 @media(max-width:991px){

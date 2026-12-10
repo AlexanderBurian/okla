@@ -15,11 +15,11 @@ html body.type-index #content .okla-hero__cta{border-radius:4px!important;box-sh
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product{zoom:1!important}
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p,
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product:hover .p{
-  min-height:400px!important;padding:11px 12px 18px!important;border:1px solid #dfe3e8!important;border-radius:5px!important;overflow:hidden!important;box-shadow:none!important
+  min-height:400px!important;padding:11px 12px 18px!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:5px!important;overflow:hidden!important;box-shadow:none!important
  }
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p::after{display:none!important;content:none!important}
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product:hover .p,
- html body.type-index #content .okla-slider-shell .okla-slider-track>.product:focus-within .p{border-color:#dfe3e8!important;box-shadow:none!important}
+ html body.type-index #content .okla-slider-shell .okla-slider-track>.product:focus-within .p{border-color:var(--oks-line,#dfe3e8)!important;box-shadow:none!important}
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product .prices,
  html body.type-index #content .okla-slider-shell .okla-slider-track>.product:hover .prices{
   height:55px!important;min-height:55px!important;max-height:55px!important;margin-top:7px!important;background:transparent!important
@@ -59,7 +59,7 @@ html body.type-index #content #okla-promo-deals .okla-campaign__card--lilygo:not
  html body.type-index #okla-v61-categories .okm61-category-grid{gap:10px!important}
  html body.type-index #okla-v61-categories .okm61-category{
   flex-direction:column!important;justify-content:center!important;gap:7px!important;min-height:92px!important;padding:12px 8px!important;
-  border-color:#dfe3e8!important;border-radius:5px!important;box-shadow:0 1px 4px rgba(12,42,70,.05)!important;text-align:center!important
+  border-color:var(--oks-line,#dfe3e8)!important;border-radius:5px!important;box-shadow:0 1px 4px rgba(12,42,70,.05)!important;text-align:center!important
  }
  html body.type-index #okla-v61-categories .okm61-category-icon{width:38px!important;height:38px!important;flex-basis:38px!important}
  html body.type-index #okla-v61-categories .okm61-category-icon img,

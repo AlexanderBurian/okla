@@ -11,10 +11,10 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__re
 #okla-fpc .okla-fpc__text{display:block;margin:0 0 14px;color:#3f4b59;font:400 14px/1.45 "Open Sans",Arial,sans-serif}
 #okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d){
   display:inline-flex!important;align-items:center!important;justify-content:center!important;height:42px!important;padding:0 18px!important;margin:0!important;
-  border:0!important;border-radius:8px!important;background:#0859d8!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  border:0!important;border-radius:8px!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
   font:600 14.5px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;text-transform:none!important;box-shadow:none!important;white-space:nowrap!important;transition:background-color .15s ease!important
 }
-#okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d):hover{background:#0751c6!important}
+#okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d):hover{background:var(--oks-blue-hover,#0751c6)!important}
 #okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d):focus-visible{outline:2px solid #0b2540!important;outline-offset:2px!important}
 
 @media(min-width:992px){

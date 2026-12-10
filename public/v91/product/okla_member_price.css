@@ -2,7 +2,7 @@
    a small person-with-tick icon in the shop's blue, the usual price struck through after it. */
 html body #content .p-detail .okla-member-price:not(#omp-a#omp-b#omp-c){display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin:8px 0 0!important;padding:0!important;
  font:400 14px/1.4 "Open Sans",Arial,sans-serif!important;color:#0b2540!important}
-html body #content .p-detail .okla-member-price svg{flex:none;width:18px;height:18px;fill:none;stroke:#0859d8;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html body #content .p-detail .okla-member-price svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--oks-blue,#0859d8);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html body #content .p-detail .okla-member-price__usual:not(#omp-a#omp-b#omp-c){color:#66758a!important}
 html body #content .p-detail .okla-member-price__usual s{color:#66758a!important}
 html body #content .p-detail .okla-member-price__usual::before{content:"·";margin:0 6px 0 0;color:#9aa6b5}

@@ -114,8 +114,8 @@ html body .okla-side-art--pod:not(#osp-a#osp-b#osp-c#osp-d){transform:none!impor
 .okla-side-art--pod.okla-side-art--pod-dark .okla-side-pod{color:#0b2540}
 .okla-side-art--pod.okla-side-art--pod-dark .okla-side-pod__title{color:#0b2540;text-shadow:0 1px 10px rgba(255,255,255,.25)}
 .okla-side-art--pod.okla-side-art--pod-dark .okla-side-pod__sub{color:#3b2a1a}
-.okla-side-art--pod.okla-side-art--pod-dark a.okla-side-pod__btn{background:#0859d8;color:#fff;-webkit-text-fill-color:#fff;box-shadow:0 6px 18px rgba(60,30,0,.22)}
-.okla-side-art--pod.okla-side-art--pod-dark a.okla-side-pod__btn:hover{background:#0751c6;box-shadow:0 8px 22px rgba(60,30,0,.28)}
+.okla-side-art--pod.okla-side-art--pod-dark a.okla-side-pod__btn{background:var(--oks-blue,#0859d8);color:#fff;-webkit-text-fill-color:#fff;box-shadow:0 6px 18px rgba(60,30,0,.22)}
+.okla-side-art--pod.okla-side-art--pod-dark a.okla-side-pod__btn:hover{background:var(--oks-blue-hover,#0751c6);box-shadow:0 8px 22px rgba(60,30,0,.28)}
 .okla-side-art--pod.okla-side-art--pod-dark a.okla-side-pod__btn:active{box-shadow:0 3px 10px rgba(60,30,0,.24)}
 .okla-side-art--pod.okla-side-art--pod-dark a.okla-side-pod__btn:focus-visible{outline-color:#0b2540}
 .okla-side-art--pod.okla-side-art--pod-short .okla-side-pod__pic{margin-top:-32cqw}
@@ -154,7 +154,7 @@ html.okla-measure-pod:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f#osp-g),html.okla-
   .okla-side-art--promo a.okla-promo__btn{position:absolute;left:10%;right:10%;top:87%;height:7%;display:flex;align-items:center;justify-content:center;border-radius:2.5cqw;background:#ffd400;color:#0b2540;-webkit-text-fill-color:#0b2540;font:800 8.6cqw/1 "Open Sans",Arial,sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 4px 12px rgba(11,37,64,.16);pointer-events:auto;cursor:pointer;transition:background-color .15s ease,transform .1s ease}
   .okla-side-art--promo a.okla-promo__btn:hover{background:#ffe033}
   .okla-side-art--promo a.okla-promo__btn:active{transform:translateY(1px)}
-  .okla-side-art--promo a:focus-visible{outline:2px solid #0859d8;outline-offset:2px;border-radius:6px}
+  .okla-side-art--promo a:focus-visible{outline:2px solid var(--oks-blue,#0859d8);outline-offset:2px;border-radius:6px}
 }
 
 /* The PC page is scaled as a whole on narrower screens (zapati_firsthalf.js: .overall-wrapper zoom). The backdrop
@@ -166,7 +166,7 @@ html.okla-measure-pod:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f#osp-g),html.okla-
 /* the stage picture is no link of its own; each product standing on it is (okla_home_side.js: STAGES hot) */
 html body .okla-side-art--pod .okla-side-pod__pic:not(#osp-a#osp-b){position:relative;pointer-events:none;cursor:default}
 html body .okla-side-art--pod .okla-side-pod__hot:not(#osp-a#osp-b){position:absolute;z-index:2;display:block;pointer-events:auto;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
-html body .okla-side-art--pod .okla-side-pod__hot:focus-visible{outline:2px solid #0859d8;outline-offset:2px}
+html body .okla-side-art--pod .okla-side-pod__hot:focus-visible{outline:2px solid var(--oks-blue,#0859d8);outline-offset:2px}
 
 /* the spotlight banner (okla_home_side.js): white at the top, our blue towards the bottom; heading, three facts, the
    product's picture, "Více zde »" - everything in units of the banner's own width, so it keeps its proportions */
@@ -190,8 +190,8 @@ html.okla-spot-page body:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f),html.okla-spo
 .okla-side-art--spot .okla-spot__pic{flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin:5cqw 0}
 .okla-side-art--spot .okla-spot__img{display:block;max-width:96%;max-height:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 10px 14px rgba(6,40,90,.28));transform:none;transition:none}
 .okla-side-art--spot .okla-spot__pic--turn .okla-spot__img{flex:none;max-width:none;max-height:none;width:auto;height:44cqw;transform:rotate(90deg)}
-.okla-side-art--spot .okla-spot__btn{flex:none;display:flex;align-items:center;justify-content:center;width:100%;height:16cqw;border-radius:2.6cqw;background:#0859d8;box-shadow:0 2px 8px rgba(0,20,60,.3);color:#fff;font:600 7.4cqw/1 "Open Sans",Arial,sans-serif;transition:background-color .2s ease}
-.okla-side-art--spot .okla-spot:hover .okla-spot__btn{background:#0751c6}
+.okla-side-art--spot .okla-spot__btn{flex:none;display:flex;align-items:center;justify-content:center;width:100%;height:16cqw;border-radius:2.6cqw;background:var(--oks-blue,#0859d8);box-shadow:0 2px 8px rgba(0,20,60,.3);color:#fff;font:600 7.4cqw/1 "Open Sans",Arial,sans-serif;transition:background-color .2s ease}
+.okla-side-art--spot .okla-spot:hover .okla-spot__btn{background:var(--oks-blue-hover,#0751c6)}
 
 /* the Christmas stages: the picture shows from 12 % of its height (fully from 16.5 %), so the arch's top (at 17 %) is never
    faded or cut; the text above it sits higher than that */

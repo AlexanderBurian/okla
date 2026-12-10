@@ -30,10 +30,10 @@
   flex:none!important;display:inline!important;min-height:0!important;padding:0!important;box-sizing:border-box!important;
   border:0!important;border-radius:0!important;background:transparent!important;color:#111!important;font:700 15px/1.4 "Open Sans",Arial,sans-serif!important;text-decoration:underline!important;text-underline-offset:3px!important;text-align:left!important;
 }
-#okla-v61-drawer .okla-mm-btn:active{color:#074dbb!important}
+#okla-v61-drawer .okla-mm-btn:active{color:var(--oks-blue-hover,#0751c6)!important}
 #okla-v61-drawer .okla-mm-account-card{
   display:grid!important;grid-template-columns:42px minmax(0,1fr) 20px!important;align-items:center!important;gap:10px!important;
-  min-height:64px!important;margin:16px!important;padding:11px 16px!important;border:1px solid #dfe3e8!important;border-radius:6px!important;
+  min-height:64px!important;margin:16px!important;padding:11px 16px!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:6px!important;
   background:#fff!important;box-shadow:0 2px 7px rgba(14,35,58,.09)!important;color:#111!important;text-decoration:none!important;
 }
 #okla-v61-drawer .okla-mm-account-card .okm61-cat-row-label{font-size:16px!important;font-weight:700!important}
@@ -41,7 +41,7 @@
 #okla-v61-drawer .okla-mm-title{margin:0!important;padding:14px 20px 10px!important;font:800 20px/1.25 "Open Sans",Arial,sans-serif!important;color:#0642a1!important;text-transform:none!important;letter-spacing:-.2px!important;border:0!important}
 #okla-v61-drawer .okla-mm-list{display:flex!important;flex-direction:column!important;gap:10px!important;padding:0 16px 8px!important;border:0!important;background:transparent!important}
 #okla-v61-drawer .okla-mm-list .okla-mm-row{
-  min-height:62px!important;padding:11px 15px!important;border:1px solid #dfe3e8!important;border-radius:6px!important;
+  min-height:62px!important;padding:11px 15px!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:6px!important;
   background:#fff!important;box-shadow:0 2px 7px rgba(14,35,58,.08)!important;color:#111!important;
 }
 #okla-v61-drawer .okla-mm-list .okla-mm-row:active{background:#f5f6f8!important}

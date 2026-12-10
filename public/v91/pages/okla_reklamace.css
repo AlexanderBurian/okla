@@ -1,7 +1,7 @@
 /* Okla V123 – "Reklamace a vrácení zboží". A dedicated, high-quality complaint /
    return form. Takes over /reklamace/ (a CMS page the shop has not created, so
    Shoptet renders a 404 behind us). Submits to Shoptet's native MailForm action,
-   so the shop receives it by e-mail with no extra backend. Brand blue #0859d8,
+   so the shop receives it by e-mail with no extra backend. Brand blue var(--oks-blue,#0859d8),
    with stable radio cards and button styling, same language as account pages. */
 
 html.okla-rk-takeover #content .content-inner > *:not(.okla-rk){display:none!important}
@@ -24,7 +24,7 @@ html body .okla-rk__title{
 html body .okla-rk__lead{
   text-align:center;font-size:15px;line-height:1.6;color:#56657a;max-width:600px;margin:0 auto 26px;
 }
-html body .okla-rk__lead a{color:#0859d8;font-weight:600;text-decoration:underline}
+html body .okla-rk__lead a{color:var(--oks-blue,#0859d8);font-weight:600;text-decoration:underline}
 
 /* The reference chip under the lead */
 html body .okla-rk__ref{
@@ -48,7 +48,7 @@ html body .okla-rk__legend{
 }
 html body .okla-rk__num{
   flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
-  background:#0859d8;color:#fff;font-size:14px;font-weight:800;font-family:"Open Sans",Arial,sans-serif;
+  background:var(--oks-blue,#0859d8);color:#fff;font-size:14px;font-weight:800;font-family:"Open Sans",Arial,sans-serif;
 }
 
 /* Grid of fields */
@@ -74,7 +74,7 @@ html body .okla-rk textarea{height:auto;min-height:120px;padding:12px 14px;line-
 html body .okla-rk select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%236b7686' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
 html body .okla-rk input:focus,
 html body .okla-rk textarea:focus,
-html body .okla-rk select:focus{outline:none;border-color:#0859d8;box-shadow:0 0 0 3px rgba(8,85,208,.14)}
+html body .okla-rk select:focus{outline:none;border-color:var(--oks-blue,#0859d8);box-shadow:0 0 0 3px rgba(8,85,208,.14)}
 
 /* Invalid state */
 html body .okla-rk .okla-rk__field.is-invalid input,
@@ -93,7 +93,7 @@ html body .okla-rk__choice input[type=radio]{
 }
 html body .okla-rk__choice label{
   position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;min-height:78px;padding:13px 14px 13px 44px;cursor:pointer;
-  border:1.5px solid #dfe3e8;border-radius:13px;background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
+  border:1.5px solid var(--oks-line,#dfe3e8);border-radius:13px;background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
 }
 html body .okla-rk__choice label:before{
  content:"";position:absolute;left:15px;top:50%;width:17px;height:17px;border-radius:50%;
@@ -101,12 +101,12 @@ html body .okla-rk__choice label:before{
 }
 html body .okla-rk__choice label:after{
  content:"";position:absolute;left:20px;top:50%;width:7px;height:7px;border-radius:50%;
- background:#0859d8;transform:translateY(-50%) scale(0);transition:transform .12s ease;
+ background:var(--oks-blue,#0859d8);transform:translateY(-50%) scale(0);transition:transform .12s ease;
 }
 html body .okla-rk__choice label b{font-size:14px;font-weight:700;color:#0b2540}
 html body .okla-rk__choice label span{font-size:12px;line-height:1.4;color:#66758a}
 
-html body .okla-rk__choice input:checked+label:before{border-color:#0859d8}
+html body .okla-rk__choice input:checked+label:before{border-color:var(--oks-blue,#0859d8)}
 html body .okla-rk__choice input:checked+label:after{transform:translateY(-50%) scale(1)}
 
 html body .okla-rk__choice input[name=resolution]+label{min-height:54px;padding-top:11px;padding-bottom:11px}
@@ -117,20 +117,20 @@ html body .okla-rk__cond.is-on{display:block}
 
 /* Consent row */
 html body .okla-rk__consent{display:flex;align-items:flex-start;gap:11px;margin:4px 0 0}
-html body .okla-rk__consent input[type=checkbox]{flex:none!important;width:20px!important;height:20px!important;margin:1px 0 0!important;padding:0!important;accent-color:#0859d8;cursor:pointer;appearance:auto!important;-webkit-appearance:checkbox!important}
+html body .okla-rk__consent input[type=checkbox]{flex:none!important;width:20px!important;height:20px!important;margin:1px 0 0!important;padding:0!important;accent-color:var(--oks-blue,#0859d8);cursor:pointer;appearance:auto!important;-webkit-appearance:checkbox!important}
 html body .okla-rk__consent label{font-size:13px;line-height:1.5;color:#56657a;cursor:pointer}
-html body .okla-rk__consent a{color:#0859d8;font-weight:600;text-decoration:underline}
+html body .okla-rk__consent a{color:var(--oks-blue,#0859d8);font-weight:600;text-decoration:underline}
 html body .okla-rk__consent.is-invalid label{color:#c0344a}
 
 /* Submit */
 html body .okla-rk__actions{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:26px 0 0}
 html body .okla-rk__submit{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;
-  border:1px solid #0859d8;border-radius:12px;cursor:pointer;
+  border:1px solid var(--oks-blue,#0859d8);border-radius:12px;cursor:pointer;
   font-family:"Open Sans",Arial,sans-serif;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;
   transition:background-color .15s ease,border-color .15s ease,opacity .15s ease;
 }
-html body .okla-rk__submit:hover{background:#0859d8;border-color:#0859d8}
+html body .okla-rk__submit:hover{background:var(--oks-blue,#0859d8);border-color:var(--oks-blue,#0859d8)}
 html body .okla-rk__submit svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 html body .okla-rk__submit[disabled]{opacity:.6;cursor:default}
 html body .okla-rk__submit.is-loading{color:transparent;position:relative}
@@ -165,8 +165,8 @@ html body .okla-rk__done-links a{
   display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:10px;
   font-size:14px;font-weight:700;text-decoration:none;
 }
-html body .okla-rk__done-links .is-primary{border:1px solid #0859d8}
-html body .okla-rk__done-links .is-primary:hover{background:#0859d8;border-color:#0859d8}
+html body .okla-rk__done-links .is-primary{border:1px solid var(--oks-blue,#0859d8)}
+html body .okla-rk__done-links .is-primary:hover{background:var(--oks-blue,#0859d8);border-color:var(--oks-blue,#0859d8)}
 html body .okla-rk__done-links .is-ghost{border:1px solid #d7deea}
 html body .okla-rk__done-links .is-ghost:hover{background:#f5f6f8}
 
@@ -224,10 +224,10 @@ html body .okla-rk .okla-rk__choice label::before{
 }
 html body .okla-rk .okla-rk__choice label::after{
   left:21px!important;top:calc(50% - 5px)!important;width:10px!important;height:10px!important;
-  border-radius:50%!important;background:#0859d8!important;background-image:none!important;
+  border-radius:50%!important;background:var(--oks-blue,#0859d8)!important;background-image:none!important;
   transform:scale(0)!important;transform-origin:50% 50%!important;
 }
-html body .okla-rk .okla-rk__choice input:checked+label::before{border-color:#0859d8!important}
+html body .okla-rk .okla-rk__choice input:checked+label::before{border-color:var(--oks-blue,#0859d8)!important}
 html body .okla-rk .okla-rk__choice input:checked+label::after{transform:scale(1)!important}
 
 /* consent: one round checkbox only, aligned with the first text line */
@@ -247,7 +247,7 @@ html body .okla-rk .okla-rk__consent input[type="checkbox"]::after{
   inset:3px auto auto 3px!important;width:10px!important;height:10px!important;
   transform:scale(0)!important;transform-origin:50% 50%!important;
 }
-html body .okla-rk .okla-rk__consent input[type="checkbox"]:checked{border-color:#0859d8!important}
+html body .okla-rk .okla-rk__consent input[type="checkbox"]:checked{border-color:var(--oks-blue,#0859d8)!important}
 html body .okla-rk .okla-rk__consent input[type="checkbox"]:checked::after{transform:scale(1)!important}
 html body .okla-rk .okla-rk__consent.is-invalid{border-color:#f5c6ce;background:#fff7f8}
 
