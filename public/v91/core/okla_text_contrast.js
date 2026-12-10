@@ -27,7 +27,9 @@
   return e.closest('input,textarea,select,option,button,.btn,.unveil-button,[contenteditable],svg,'
    +'okla-ai-chat,#okla-cart-modal,#okla-cart-preview,#okla-v61-bottom,.slider-wrapper h4,[class*="placeholder"],'
    /* subcategories (sidebar, tiles, header panel) have their own colours */
-   +'#categories .categories>ul,ul.subcategories,.okcb-panel')!=null;
+   +'#categories .categories>ul,ul.subcategories,.okcb-panel,'
+   /* the product page's short description keeps Alza's grey (#6e6e6e, 5.1 : 1 - okla_alza_look.css) */
+   +'.ok89-detail .p-detail .p-short-description')!=null;
  }
 
  /* Same pass as before, element by element in page order, but without forcing the browser to recompute the page's
