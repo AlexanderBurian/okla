@@ -27,7 +27,8 @@
   for(var i=1;i<=5;i++){var s=el('span','okla-dbb__star'+(v>=i-.25?' is-on':''));w.appendChild(s)}
   return w;
  }
- function tabLabel(a){return text(a).replace(/^[^0-9A-Za-zÀ-ž]+/,'')}
+ /* the tab's name as the page shows it, without its pictogram; "Značka Flipper Devices" short as "Značka" */
+ function tabLabel(a){return text(a).replace(/^[^0-9A-Za-zÀ-ž]+/,'').replace(/^(Značka)\s.+$/,'$1')}
  function tabsNav(){
   var links=[].slice.call(document.querySelectorAll('#p-detail-tabs > li > a.shp-tab-link')).filter(function(a){var li=a.parentNode;return a.getAttribute('href')&&a.getAttribute('href').charAt(0)==='#'&&!li.hidden&&getComputedStyle(li).display!=='none'&&tabLabel(a)});
   var seen={};links=links.filter(function(a){var t=tabLabel(a).toLowerCase();if(seen[t])return false;seen[t]=1;return true});

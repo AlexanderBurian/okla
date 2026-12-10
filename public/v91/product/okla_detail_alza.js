@@ -56,9 +56,11 @@
      block) for the shop's "Novinka" flag. Anything else keeps the plain price. Kept true when a variant changes the
      price. */
   var detail=q('.p-detail')||document;
+  /* the product's own flags only - not those of the cards in the related row or the recommended box on the same page */
+  function ownFlag(sel){return [].some.call(detail.querySelectorAll(sel),function(f){return !f.closest('.product,.products,.okla-xsell,.okla-slider-shell,.ok86-related')})}
   function priceBox(){
    var now=num((q('.price-final',price)||{}).textContent),was=num((q('.price-standard',price)||q('.price-standard',w)||{}).textContent);
-   var sale=(was>now&&now>0)||!!q('.flags .flag-action, .flags .flag-discount',detail),fresh=!sale&&!!q('.flags .flag-new',detail);
+   var sale=(was>now&&now>0)||ownFlag('.flag-action, .flag-discount'),fresh=!sale&&ownFlag('.flag-new');
    var kind=sale?'super':fresh?'new':'';
    if(pb.dataset.kind===kind)return;pb.dataset.kind=kind;
    pb.classList.toggle('okla-pb',!!kind);pb.classList.toggle('okla-pb--super',kind==='super');pb.classList.toggle('okla-pb--new',kind==='new');
