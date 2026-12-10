@@ -50,6 +50,12 @@
   mark();var ul=q('#p-detail-tabs');if(ul&&window.MutationObserver)new MutationObserver(mark).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});
   return nav;
  }
+ /* tabs that do not fit whole are left out (from the end), never cut in the middle of a word */
+ function fitTabs(){
+  var nav=bar&&q('.okla-dbb__tabs',bar);if(!nav)return;
+  var ts=[].slice.call(nav.children);ts.forEach(function(t){t.hidden=false});
+  for(var i=ts.length-1;i>0&&nav.scrollWidth>nav.clientWidth+1;i--)ts[i].hidden=true;
+ }
  function build(){
   native=q('#product-detail-form .add-to-cart button.add-to-cart-button')||q('.p-detail .add-to-cart button.add-to-cart-button');
   var h1=q('#content .p-detail h1')||q('#content h1');
@@ -101,7 +107,7 @@
  function show(on){
   on=on&&DESKTOP.matches;
   if(on===shown)return;shown=on;
-  if(on){place();bar.hidden=false;void bar.offsetWidth;bar.classList.add('is-on');root.classList.add('okla-dbb-on')}
+  if(on){place();bar.hidden=false;void bar.offsetWidth;fitTabs();bar.classList.add('is-on');root.classList.add('okla-dbb-on')}
   else{bar.classList.remove('is-on');root.classList.remove('okla-dbb-on');bar.hidden=true}
  }
  function start(){
@@ -123,7 +129,7 @@
     new MutationObserver(function(){var st=root.classList.contains('okla-desktop-sticky');if(st!==lastSticky){lastSticky=st;sync()}}).observe(root,{attributes:true,attributeFilter:['class']});
     addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(sync)}},{passive:true});
     sync();
-    addEventListener('resize',function(){if(shown)place()});
+    addEventListener('resize',function(){if(shown){place();fitTabs()}});
     if(DESKTOP.addEventListener)DESKTOP.addEventListener('change',function(){if(!DESKTOP.matches)show(false)});
    }else if(++tries<40)setTimeout(wait,250);
   })();

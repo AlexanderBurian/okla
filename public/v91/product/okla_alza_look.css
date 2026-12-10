@@ -80,7 +80,8 @@ html body.ok89-detail #content .okla-pb--super .p-final-price-wrapper :is(.price
   html body .okla-dbb .okla-dbb__tab:hover{color:var(--okla-attn,#0571de)}
   html body .okla-dbb .okla-dbb__tab.is-active{color:var(--okla-attn,#0571de)}
   html body .okla-dbb .okla-dbb__tab.is-active::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--okla-attn,#0571de)}
-  html body .okla-dbb .okla-dbb__info{flex:0 1 300px;max-width:300px}
+  html body .okla-dbb .okla-dbb__info{flex:0 1 260px;max-width:260px}
+  html body .okla-dbb .okla-dbb__tab[hidden]{display:none}
   html body .okla-dbb .okla-dbb__pic{flex-basis:48px;width:48px;height:48px}
   html body .okla-dbb .okla-dbb__name{font:500 14px/20px var(--okla-alza-font,Roboto,Arial,sans-serif);color:#212121}
   html body .okla-dbb .okla-dbb__meta{font:400 12px/16px var(--okla-alza-font,Roboto,Arial,sans-serif);color:#6e6e6e}
