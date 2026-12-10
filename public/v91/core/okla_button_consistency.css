@@ -86,6 +86,18 @@ html.okla-ord-ready body .okla-ord-head:is(:hover,:active){
     background-image:none!important;
     filter:none!important;
   }
+  /* an empty button with blue text: the one soft blue hover (okla_tokens.css), as the cross-sell "Přidat" */
+  html body #content :is(
+    button,input[type="button"],input[type="submit"],input[type="reset"],
+    .btn,a.btn,.button,a.button,[role="button"]
+  ).okla-button--empty.okla-button--soft:not(.okla-xsell__item):not(.btn-cart):not(.add-to-cart-button):not(#__okla_button_soft_a#__okla_button_soft_b#__okla_button_soft_c#__okla_button_soft_d#__okla_button_soft_e):not(.ordering-process *):not([disabled]):not([aria-disabled="true"]):hover{
+    background-color:var(--oks-soft)!important;
+    background-image:none!important;
+    border-color:var(--oks-soft)!important;
+    color:var(--oks-soft-ink)!important;
+    -webkit-text-fill-color:var(--oks-soft-ink)!important;
+    filter:none!important;
+  }
 }
 
 html body .oka-c-tab:is(:hover,:focus,:active){

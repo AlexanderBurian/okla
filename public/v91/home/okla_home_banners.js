@@ -16,7 +16,7 @@
  var SLIDES=[
   {n:'storewide',storewide:true,title:'Velké dny plné objevů',strong:'Spousta inspirace na jednom místě',when:'Právě teď',cta:'Prozkoumat',fine:'Objevujte novinky a inspiraci napříč celým e-shopem.',alt:'Velké dny plné objevů',href:'/'},
   {n:'storewide',storewide:true,title:'Dárky, které potěší',strong:'Vychytávky pro kutily i hračičky',when:'Na každou příležitost',cta:'Vybrat dárek',fine:'Chytré brýle, pixelové displeje a gadgety pro každého, kdo rád objevuje.',alt:'Dárky, které potěší',href:'/chytra-elektronika/'},
-  {n:'storewide',storewide:true,title:'Technologie do kapsy',strong:'Flipper Zero, ESP32 a kapesní počítače',when:'Pro tvůrce a vývojáře',cta:'Prozkoumat',fine:'Flipper Zero, LilyGO, M5Stack a další kapesní zařízení.',alt:'Technologie do kapsy',href:'/vyvojove-desky-a-moduly/'},
+  {n:'storewide',storewide:true,title:'Technologie do kapsy',strong:'Flipper Zero, ESP32 a kapesní počítače',when:'Pro tvůrce a vývojáře',cta:'Prozkoumat',fine:'Flipper Zero, LilyGO, M5Stack a další kapesní zařízení.',alt:'Technologie do kapsy',href:'/vyvojove-desky/'},
   {n:'storewide',storewide:true,title:'Měřte s přehledem',strong:'Měřicí přístroje pro dílnu i domov',when:'Teploty, vlhkost i vzdálenosti',cta:'Nakupovat',fine:'Multimetry, teploměry, vlhkoměry, dálkoměry a další přístroje.',alt:'Měřte s přehledem',href:'/merici-pristroje/'}
  ];
  // each banner's CTA leads to its product

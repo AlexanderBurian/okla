@@ -4,7 +4,7 @@
 #okla-cat-band:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){
   display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.6fr) auto;align-items:center;column-gap:36px;
   margin:32px -20px 0;padding:11px 40px;box-sizing:border-box;
-  background:linear-gradient(172deg,#1f3f95 0%,#2c3891 45%,#4a2a8a 78%,#5a2384 100%);color:#fff;
+  background:var(--oks-grad);color:#fff;
 }
 #okla-cat-band .okla-catband__text:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){min-width:0}
 #okla-cat-band .okla-catband__title:not(#ocb-a#ocb-b#ocb-c#ocb-d#ocb-e#ocb-f#ocb-g#ocb-h#ocb-i#ocb-j){

@@ -75,7 +75,7 @@ html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b)::after{content
    the name on the right */
 @media(min-width:992px){
   html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-grid--subs{grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:12px!important;row-gap:12px!important;min-height:0!important}
-  html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;column-gap:14px!important;align-items:center!important;padding:8px 14px 8px 8px!important;border-radius:10px!important;background:#eef0f3!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub{display:grid!important;grid-template-columns:56px minmax(0,1fr)!important;column-gap:14px!important;align-items:center!important;padding:8px 14px 8px 8px!important;border-radius:var(--oks-radius-tile)!important;background:var(--oks-tile)!important}
   html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub__img img{mix-blend-mode:multiply!important}
   html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub__img{display:grid!important;place-items:center!important;width:56px!important;height:56px!important;margin:0!important;padding:0!important;border:0!important;background:none!important}
   html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub__img img{display:block!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;opacity:0!important}
@@ -92,7 +92,7 @@ html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b)::after{content
 /* hover, the same as the category page's tiles: the tile a shade darker and the name in the shop blue, never underlined
    (the line under it stays grey) */
 @media(min-width:992px) and (hover:hover){
-  html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub:hover .okcb-sub__title{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;text-decoration:none!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub:hover .okcb-sub__title{color:var(--oks-blue)!important;-webkit-text-fill-color:var(--oks-blue)!important;text-decoration:none!important}
 }
 /* the whole tile opens the subcategory */
 @media(min-width:992px){
@@ -100,5 +100,8 @@ html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b)::after{content
   html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub__title::after{content:""!important;position:absolute!important;inset:0!important;border-radius:10px!important}
 }
 @media(min-width:992px) and (hover:hover){
-  html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub:hover{background:#e6ebf2!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub:hover{background:var(--oks-tile-hover)!important}
+  /* a product in a subcategory's tile (categories without subcategories): its name on two lines at most, the price under it */
+  html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub--product .okcb-sub__title{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;font-size:14px!important;line-height:1.3!important}
+  html.okla-catbar-on body #header #okla-catbar:not(#okcb-a#okcb-b) .okcb-sub--product .okcb-sub__price{display:block!important;margin:4px 0 0!important;color:#081d3a!important;-webkit-text-fill-color:#081d3a!important;font:700 14px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
 }

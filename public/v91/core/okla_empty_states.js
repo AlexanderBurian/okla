@@ -10,9 +10,9 @@
  'use strict';
  if(window.__oklaEmptyStatesV1)return;window.__oklaEmptyStatesV1=true;
  var FALLBACK=[
-  ['Flipper Zero a příslušenství','/flipper-zero-a-prislusenstvi/'],['Měřicí přístroje','/merici-pristroje/'],
-  ['Mikroskopy','/mikroskopy/'],['Endoskopy a inspekční kamery','/endoskopy-a-inspekcni-kamery/'],
-  ['Vývojové desky a moduly','/vyvojove-desky-a-moduly/'],['Počítačové příslušenství','/pocitacove-prislusenstvi/'],
+  ['Flipper Zero a příslušenství','/flipper-zero/'],['Měřicí přístroje','/merici-pristroje/'],
+  ['Mikroskopy','/mikroskopy/'],['Endoskopy a inspekční kamery','/endoskopy/'],
+  ['Vývojové desky a moduly','/vyvojove-desky/'],['Počítačové příslušenství','/pocitacove-prislusenstvi/'],
   ['Chytrá elektronika','/chytra-elektronika/'],['Autoelektronika','/autoelektronika/']
  ];
  /* information pages that share the top menu with the categories */

@@ -12,7 +12,7 @@
  function nice(t){t=t.replace(/\s+/g,' ').trim();if(t===t.toUpperCase())t=t.charAt(0)+t.slice(1).toLowerCase();return t.replace(/ a nářadí$/i,'')}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  /* the menu's short names (one row, as on the reference shops); the full name stays as the link's label and tooltip */
- var SHORT={'/flipper-zero-a-prislusenstvi/':'Flipper Zero','/merici-pristroje/':'Měřicí přístroje','/mikroskopy/':'Mikroskopy','/endoskopy-a-inspekcni-kamery/':'Endoskopy','/vyvojove-desky-a-moduly/':'Vývojové desky','/pocitacove-prislusenstvi/':'PC příslušenství','/chytra-elektronika/':'Chytrá elektronika','/autoelektronika/':'Autoelektronika'};
+ var SHORT={'/flipper-zero/':'Flipper Zero','/merici-pristroje/':'Měřicí přístroje','/mikroskopy/':'Mikroskopy','/endoskopy/':'Endoskopy','/vyvojove-desky/':'Vývojové desky','/pocitacove-prislusenstvi/':'PC příslušenství','/chytra-elektronika/':'Chytrá elektronika','/autoelektronika/':'Autoelektronika'};
  function path(h){try{return new URL(h,location.href).pathname}catch(e){return h}}
  var CHEV='<svg class="okcb-chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  var ALL_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
@@ -45,7 +45,7 @@
     if(!a)return false;
     var src=img&&(img.getAttribute('data-src')||img.getAttribute('src'))||'';if(/^data:/.test(src))src='';
     list.push({href:a.getAttribute('href'),name:(a.textContent||'').replace(/\s+/g,' ').trim(),img:src,price:price?(price.textContent||'').replace(/\s+/g,' ').trim():''});
-    return list.length>=6;
+    return list.length>=7;
    });
    return list;
   }).catch(function(){return []});
@@ -92,15 +92,18 @@
    }
    load(c.href).then(function(items){
     if(openIdx!==i)return;grid.innerHTML='';
-    /* the products spread across the whole width of the bar (at least four columns, so one product stays small) */
-    grid.style.setProperty('grid-template-columns','repeat('+Math.max(items.length,4)+',minmax(0,1fr))','important');
-    if(!items.length){grid.appendChild(el('p','okcb-loading',''));return}
-    items.forEach(function(it){
-     var a=el('a','okcb-item');a.href=it.href;
-     var f=el('span','okcb-img');if(it.img){var im=el('img');im.src=it.img;im.alt='';im.loading='lazy';f.appendChild(im)}
-     var n=el('span','okcb-name',it.name),p=el('span','okcb-price',it.price);
-     a.append(f,n,p);grid.appendChild(a);
+    /* a category without subcategories: its best sellers in the very tiles of the subcategories above (the one look of
+       the menu: a grey tile, the photo on the left, the name and the price on the right), seven of them and "Zobrazit vše" */
+    grid.classList.add('okcb-grid--subs');grid.style.removeProperty('grid-template-columns');
+    items.slice(0,7).forEach(function(it){
+     var box=el('div','okcb-sub okcb-sub--product');
+     var pic=el('a','okcb-sub__img');pic.href=it.href;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');
+     if(it.img){var im=el('img','is-photo');im.src=it.img;im.alt='';im.loading='lazy';pic.appendChild(im)}else pic.classList.add('is-empty');
+     var body=el('div','okcb-sub__body');var t=el('a','okcb-sub__title',it.name);t.href=it.href;body.appendChild(t);
+     if(it.price){var pr=el('span','okcb-sub__desc okcb-sub__price',it.price);pr.setAttribute('data-okla-i18n-skip','');body.appendChild(pr)}
+     box.append(pic,body);grid.appendChild(box);
     });
+    grid.appendChild(allTile(c));
    });
   }
   function open(i){

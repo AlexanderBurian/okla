@@ -21,6 +21,15 @@
   try{return button.matches('.unveil-button,.filter-toggle,.js-filter-toggle')}catch(e){return false}
  }
 
+ /* Text in a blue (the logo blue, the attention blue, a deep blue): an empty button of that colour takes the one soft
+    blue hover of the shop (okla_tokens.css --oks-soft / --oks-soft-ink), not the grey one. */
+ function isBlueInk(value){
+  var n=(value||'').match(/[0-9.]+/g);
+  if(!n||n.length<3)return false;
+  var r=+n[0],g=+n[1],b=+n[2];
+  return b>=120&&b>r+60&&b>g;
+ }
+
  function isFilled(value){
   var numbers=(value.match(/[\d.]+/g)||[]).map(Number);
   if(numbers.length<3)return false;
@@ -35,7 +44,7 @@
  function wants(button,force){
   if(!button||button.nodeType!==1||!button.matches(selector))return false;
   if(button.classList.contains('okla-xsell__item')){
-   button.classList.remove('okla-button--filled','okla-button--empty');
+   button.classList.remove('okla-button--filled','okla-button--empty','okla-button--soft');
    button.removeAttribute('data-okla-button-rest');
    button.style.removeProperty('--okla-button-rest-background');
    button.style.removeProperty('--okla-button-rest-image');
@@ -60,6 +69,7 @@
   var filled=isFilled(bg)||img!=='none';
   button.classList.toggle('okla-button--filled',filled);
   button.classList.toggle('okla-button--empty',!filled);
+  button.classList.toggle('okla-button--soft',!filled&&isBlueInk(col)&&!!button.closest('#content'));
   /* Green buttons share one hover colour (see okla_button_consistency.css). */
   button.classList.toggle('okla-button--green',filled&&!forceBlue(button)&&isGreen(bg));
   button.dataset.oklaButtonRest='1';

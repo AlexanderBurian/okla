@@ -28,13 +28,13 @@
  /* ---------- 1. gift cards ---------- */
  var GIFTS=[
   {title:{cs:'Vánoční dárky, které potěší',sk:'Vianočné darčeky, ktoré potešia',en:'Christmas gifts they will love',hu:'Karácsonyi ajándékok, amelyek örömet szereznek'},tiles:[
-   {img:'tech',url:'/vyvojove-desky-a-moduly/',label:{cs:'Pro technické nadšence',sk:'Pre technických nadšencov',en:'For tech enthusiasts',hu:'Technikarajongóknak'}},
+   {img:'tech',url:'/vyvojove-desky/',label:{cs:'Pro technické nadšence',sk:'Pre technických nadšencov',en:'For tech enthusiasts',hu:'Technikarajongóknak'}},
    {img:'dilna',url:'/merici-pristroje/',label:{cs:'Pro kutily a dílnu',sk:'Pre kutilov a dielňu',en:'For DIY and the workshop',hu:'Barkácsolóknak és a műhelybe'}},
-   {img:'bastl',url:'/vyvojove-desky-esp32/',label:{cs:'Pro bastlíře a programátory',sk:'Pre bastličov a programátorov',en:'For makers and coders',hu:'Makereknek és programozóknak'}},
+   {img:'bastl',url:'/esp32/',label:{cs:'Pro bastlíře a programátory',sk:'Pre bastličov a programátorov',en:'For makers and coders',hu:'Makereknek és programozóknak'}},
    {img:'rodina',url:'/chytra-elektronika/',label:{cs:'Pro celou rodinu',sk:'Pre celú rodinu',en:'For the whole family',hu:'Az egész családnak'}}
   ]},
   {title:{cs:'Dárky pro každého na seznamu',sk:'Darčeky pre každého na zozname',en:'Gifts for everyone on your list',hu:'Ajándék mindenkinek a listán'},tiles:[
-   {img:'nej',url:'/kapesni-pocitace-a-multitooly/',label:{cs:'Pro něj',sk:'Pre neho',en:'For him',hu:'Férfiaknak'}},
+   {img:'nej',url:'/multitooly/',label:{cs:'Pro něj',sk:'Pre neho',en:'For him',hu:'Férfiaknak'}},
    {img:'ni',url:'/chytra-elektronika/',label:{cs:'Pro ni',sk:'Pre ňu',en:'For her',hu:'Nőknek'}},
    {img:'deti',url:'/mikroskopy/',label:{cs:'Pro děti',sk:'Pre deti',en:'For kids',hu:'Gyerekeknek'}},
    {img:'prarodice',url:'/pocitacove-prislusenstvi/',label:{cs:'Pro prarodiče',sk:'Pre starých rodičov',en:'For grandparents',hu:'Nagyszülőknek'}}
@@ -58,9 +58,9 @@
  /* ---------- 2. explore by field + inspiration panel ---------- */
  var FIELDS=[
   {cat:'/merici-pristroje/',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
-  {cat:'/vyvojove-desky-a-moduly/',chip:{cs:'Vývojové desky',sk:'Vývojové dosky',en:'Dev boards',hu:'Fejlesztői lapok'}},
-  {cat:'/pocitacove-prislusenstvi/',more:['/mikroskopy/','/chytra-elektronika/','/autoelektronika/','/endoskopy-a-inspekcni-kamery/','/vyvojove-desky-a-moduly/','/merici-pristroje/'],chip:{cs:'PC příslušenství',sk:'PC príslušenstvo',en:'PC accessories',hu:'PC-kiegészítők'}},
-  {cat:'/flipper-zero-a-prislusenstvi/',more:['/chytra-elektronika/','/pocitacove-prislusenstvi/','/mikroskopy/','/vyvojove-desky-a-moduly/','/endoskopy-a-inspekcni-kamery/','/autoelektronika/','/merici-pristroje/'],chip:{cs:'Flipper Zero',sk:'Flipper Zero',en:'Flipper Zero',hu:'Flipper Zero'}}
+  {cat:'/vyvojove-desky/',chip:{cs:'Vývojové desky',sk:'Vývojové dosky',en:'Dev boards',hu:'Fejlesztői lapok'}},
+  {cat:'/pocitacove-prislusenstvi/',more:['/mikroskopy/','/chytra-elektronika/','/autoelektronika/','/endoskopy/','/vyvojove-desky/','/merici-pristroje/'],chip:{cs:'PC příslušenství',sk:'PC príslušenstvo',en:'PC accessories',hu:'PC-kiegészítők'}},
+  {cat:'/flipper-zero/',more:['/chytra-elektronika/','/pocitacove-prislusenstvi/','/mikroskopy/','/vyvojove-desky/','/endoskopy/','/autoelektronika/','/merici-pristroje/'],chip:{cs:'Flipper Zero',sk:'Flipper Zero',en:'Flipper Zero',hu:'Flipper Zero'}}
  ];
  var TILE_COUNT=16;  /* up to 16 tiles: the subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}

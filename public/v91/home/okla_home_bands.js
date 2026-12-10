@@ -15,7 +15,7 @@
  var BANDS=[
   {id:'okla-lilygo',label:'Kapesní zařízení s ESP32',photo:'v91/img/promo/okla-lilygo-band.webp',pos:'32% 60%',
    title:'Elektronika do kapsy',sub:'Zařízení s ESP32 od LilyGO, M5Stack a Waveshare pro tvůrce a vývojáře',
-   cta:'Nakupovat',href:'/vyvojove-desky-a-moduly/',mark:'ESP32',where:'row2',
+   cta:'Nakupovat',href:'/vyvojove-desky/',mark:'ESP32',where:'row2',
    items:[
     ['/lilygo-t-deck-plus-kapesni-esp32-komunikator/','tdeck','LILYGO T-Deck Plus – kapesní komunikátor ESP32',2890],
     ['/lilygo-t-embed-cc1101-multifunkcni-esp32-s3/','tembed','LILYGO T-Embed CC1101 – ESP32-S3 multitool',2590],

@@ -1,0 +1,30 @@
+/* OKLA – the design tokens: one value for one thing. Every component takes its colours, gradient and hover from here
+   (var(--oks-…)), so a change made here reaches the whole shop and a new component starts from the same values.
+   Loaded first (bundle 01-core). The older component files keep their own --okla-… names; they point here. */
+:root{
+  /* blues */
+  --oks-blue:#0859d8;            /* the logo blue: links, arrows of the product rows, the menu's active item */
+  --oks-blue-hover:#0751c6;
+  --oks-attn:#0571de;            /* what should catch the eye (buy buttons, the Dostupnost ribbon): a mix of #0094e7 and the logo blue, white text 4.75:1 */
+  --oks-attn-hover:#0461c4;
+  /* the one hover of empty (outlined) buttons and tiles: a soft blue field with deep blue text */
+  --oks-soft:#d9e4f9;
+  --oks-soft-ink:#063f99;
+  /* the one background of the shop's coloured bands and banners (category banner, adviser band, hero cut-outs):
+     navy on the left, the bright blue, a fresh teal in the far corner */
+  --oks-grad:linear-gradient(131deg,#00227b 0%,#0440b7 35%,#285af0 68%,#06bbc2 100%);
+  --oks-grad-flat:#0440b7;       /* the same band where a gradient cannot be drawn */
+  /* text (as on Alza) */
+  --oks-ink:#212121;
+  --oks-ink-2:#6e6e6e;
+  --oks-navy:#00275a;
+  --oks-red:#c51718;
+  --oks-green:#398000;
+  --oks-amber:#b35400;
+  /* surfaces */
+  --oks-line:#dfe3e8;            /* the 1 px frame of the white islands */
+  --oks-tile:#eef0f3;            /* a grey tile (the menu's subcategories and products) */
+  --oks-tile-hover:#e6ebf2;
+  --oks-radius:8px;
+  --oks-radius-tile:10px;
+}

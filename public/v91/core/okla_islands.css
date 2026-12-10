@@ -265,3 +265,5 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l) .okla-warranty-button{width:auto!important;min-width:210px!important;margin:0 auto!important}
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l) .okla-warranty-button::before{right:auto!important;left:50%!important;transform:translateX(-50%)!important;width:118px!important;height:114px!important}
 }
+/* the frame above is drawn 1 px outside the row (::before at -1px): the row's tab arrows cover it, no light line beside them (okla_card.css) */
+html body #content#content>.homepage-group-title+.okla-slider-shell{--oks-edge:1px}

@@ -22,14 +22,14 @@
  /* the category's own question (Czech shop only; the path of the top category, also on its subcategories) */
  var ASK=[
   ['/merici-pristroje/','Který měřák je ten pravý?'],
-  ['/vyvojove-desky-a-moduly/','Kterou desku zvolit pro váš projekt?'],
-  ['/endoskopy-a-inspekcni-kamery/','Jakou sondu a kabel zvolit?'],
+  ['/vyvojove-desky/','Kterou desku zvolit pro váš projekt?'],
+  ['/endoskopy/','Jakou sondu a kabel zvolit?'],
   ['/chytra-elektronika/','Co všechno zvládnou chytré brýle?'],
   ['/pocitacove-prislusenstvi/','Kolik portů a jaké připojení potřebujete?'],
   ['/designove-gadgety/','Hledáte dárek, který potěší?'],
   ['/autoelektronika/','Bude to fungovat ve vašem autě?'],
   ['/mikroskopy/','Jaké zvětšení opravdu potřebujete?'],
-  ['/flipper-zero-a-prislusenstvi/','Co všechno Flipper Zero zvládne?']
+  ['/flipper-zero/','Co všechno Flipper Zero zvládne?']
  ];
  /* line pictograms on a 48 grid, white with a light fill; the badges are filled with the band's middle colour, so the
     lines under them do not show through */
