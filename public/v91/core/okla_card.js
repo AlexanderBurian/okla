@@ -13,7 +13,10 @@
  'use strict';
  if(window.__oklaCardV2)return;window.__oklaCardV2=1;
  /* the sale box's line: the occasion, then the saving */
- var SALE_LABEL='BLACK FRIDAY';
+ /* the sale tag's occasion: "BLACK FRIDAY" only in its own days (20 November - 1 December, the dark tag), the rest of
+    the year "SUPER CENA" in Alza's red variant (a yellow line over a red block) */
+ var SALE_NOW=new Date(),SALE_BF=(SALE_NOW.getMonth()===10&&SALE_NOW.getDate()>=20)||(SALE_NOW.getMonth()===11&&SALE_NOW.getDate()<=1);
+ var SALE_LABEL=SALE_BF?'BLACK FRIDAY':'SUPER CENA',SALE_CLS=SALE_BF?'':' okc-sale--super';
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  /* the sale tag's prices the Alza way: '2 590,-' */
@@ -30,14 +33,14 @@
  function pct(now,was){return was>now&&now>0?Math.round((was-now)/was*100):0}
  /* the sale box: the price big, the former price struck through, the occasion and the saving */
  function saleBox(now,was){
-  var p=pct(now,was),box=el('div','okc-sale');
+  var p=pct(now,was),box=el('div','okc-sale'+SALE_CLS);
   var top=el('div','okc-sale__prices');top.append(el('span','okc-sale__now',kd(now)),el('span','okc-sale__was',kd(was)));
   box.append(top,el('div','okc-sale__bar',SALE_LABEL+' -'+p+' %'));
   return box;
  }
  /* the shop's "Akční zboží" without a real former price: the same box, the price and the occasion only (no struck
     price, no saving - none is claimed) */
- function plainBox(now){var box=el('div','okc-sale okc-sale--plain'),top=el('div','okc-sale__prices');top.appendChild(el('span','okc-sale__now',kd(now)));box.append(top,el('div','okc-sale__bar',SALE_LABEL));return box}
+ function plainBox(now){var box=el('div','okc-sale okc-sale--plain'+SALE_CLS),top=el('div','okc-sale__prices');top.appendChild(el('span','okc-sale__now',kd(now)));box.append(top,el('div','okc-sale__bar',SALE_LABEL));return box}
  /* the shop's new products (a "Novinka" flag, or a product row under the "Novinky" heading - products, not the
     articles): the same tag, "NOVINKA", in light cyan over dark navy */
  function newBox(now){var box=el('div','okc-sale okc-sale--plain okc-sale--new'),top=el('div','okc-sale__prices');top.appendChild(el('span','okc-sale__now',kd(now)));box.append(top,el('div','okc-sale__bar','NOVINKA'));return box}

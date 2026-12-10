@@ -13,6 +13,7 @@
   'Zapomenuté heslo':'Elfelejtett jelszó','Pokračovat do košíku':'Tovább a kosárhoz','Zákaznická podpora:':'Ügyfélszolgálat:',
   'Jak nakupovat':'Hogyan vásároljon','Obchodní podmínky':'Általános szerződési feltételek','Podmínky ochrany osobních údajů':'Adatvédelmi tájékoztató',
   'Přihlášení':'Bejelentkezés','Hledat':'Keresés','Můj účet':'Fiókom','Nákupní košík':'Kosár',
+  'Flipper Zero a příslušenství':'Flipper Zero és kiegészítők','Měřicí přístroje':'Mérőműszerek','Mikroskopy':'Mikroszkópok','Vývojové desky a moduly':'Fejlesztői lapok és modulok','Počítačové příslušenství':'Számítógép-kiegészítők','Autoelektronika':'Autóelektronika',
   'Elektronické multitooly':'Elektronikai multitoolok','Chytrá elektronika':'Okoselektronika','Měřicí technika a nářadí':'Mérőeszközök és szerszámok',
   'Endoskopy a inspekční kamery':'Endoszkópok és ellenőrző kamerák','Praktické vychytávky':'Praktikus kütyük','Designové gadgety':'Design kütyük',
   'Projektory a obraz':'Projektorok és kép','Kontakty':'Kapcsolat','Více':'Több','Postranní panel':'Oldalsáv','Přeskočit kategorie':'Kategóriák kihagyása',

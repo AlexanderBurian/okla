@@ -15,7 +15,7 @@
  var BANDS=[
   {id:'okla-lilygo',label:'Kapesní zařízení s ESP32',photo:'v91/img/promo/okla-lilygo-band.webp',pos:'32% 60%',
    title:'Elektronika do kapsy',sub:'Zařízení s ESP32 od LilyGO, M5Stack a Waveshare pro tvůrce a vývojáře',
-   cta:'Nakupovat',href:'/elektronicke-multitooly/',mark:'ESP32',where:'row2',
+   cta:'Nakupovat',href:'/vyvojove-desky-a-moduly/',mark:'ESP32',where:'row2',
    items:[
     ['/lilygo-t-deck-plus-kapesni-esp32-komunikator/','tdeck','LILYGO T-Deck Plus – kapesní komunikátor ESP32',2890],
     ['/lilygo-t-embed-cc1101-multifunkcni-esp32-s3/','tembed','LILYGO T-Embed CC1101 – ESP32-S3 multitool',2590],
@@ -33,7 +33,7 @@
    ]},
   {id:'okla-tech',label:'Měřicí technika a endoskopy',photo:'v91/img/promo/okla-measure-band.webp',pos:'45% 52%',
    title:'Měřicí technika a endoskopy',sub:'Přesné přístroje pro dílnu, stavbu i domov',
-   cta:'Nakupovat',href:'/merici-technika-a-naradi/',mark:'Měření a inspekce',where:'row4',
+   cta:'Nakupovat',href:'/merici-pristroje/',mark:'Měření a inspekce',where:'row4',
    items:[
     ['/p80-prumyslovy-endoskop-4-3-5-m/','p80','P80 průmyslový endoskop 4,3″ – 5 m',789],
     ['/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/','wmt10','FNIRSI WMT-10 bezkontaktní vlhkoměr',1189],

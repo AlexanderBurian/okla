@@ -27,6 +27,28 @@
   for(var i=1;i<=5;i++){var s=el('span','okla-dbb__star'+(v>=i-.25?' is-on':''));w.appendChild(s)}
   return w;
  }
+ function tabLabel(a){return text(a).replace(/^[^0-9A-Za-zÀ-ž]+/,'')}
+ function tabsNav(){
+  var links=[].slice.call(document.querySelectorAll('#p-detail-tabs > li > a.shp-tab-link')).filter(function(a){var li=a.parentNode;return a.getAttribute('href')&&a.getAttribute('href').charAt(0)==='#'&&!li.hidden&&getComputedStyle(li).display!=='none'&&tabLabel(a)});
+  var seen={};links=links.filter(function(a){var t=tabLabel(a).toLowerCase();if(seen[t])return false;seen[t]=1;return true});
+  if(!links.length)return null;
+  var nav=el('nav','okla-dbb__tabs');nav.setAttribute('aria-label','Části stránky produktu');
+  var wrap=q('.p-detail-tabs-wrapper')||q('#p-detail-tabs');
+  links.forEach(function(a){
+   var t=el('a','okla-dbb__tab',tabLabel(a));t.href=a.getAttribute('href');
+   t.addEventListener('click',function(e){
+    e.preventDefault();
+    try{a.click()}catch(x){}
+    nav.querySelectorAll('.okla-dbb__tab').forEach(function(n){n.classList.toggle('is-active',n===t)});
+    if(wrap)wrap.scrollIntoView({behavior:'smooth',block:'start'});
+   });
+   nav.appendChild(t);
+  });
+  /* the tab open on the page is marked in the bar too */
+  function mark(){var on=q('#p-detail-tabs > li.active > a');var h=on&&on.getAttribute('href');nav.querySelectorAll('.okla-dbb__tab').forEach(function(n){n.classList.toggle('is-active',!!h&&n.getAttribute('href')===h)})}
+  mark();var ul=q('#p-detail-tabs');if(ul&&window.MutationObserver)new MutationObserver(mark).observe(ul,{subtree:true,attributes:true,attributeFilter:['class']});
+  return nav;
+ }
  function build(){
   native=q('#product-detail-form .add-to-cart button.add-to-cart-button')||q('.p-detail .add-to-cart button.add-to-cart-button');
   var h1=q('#content .p-detail h1')||q('#content h1');
@@ -50,7 +72,10 @@
    if(btn.classList.contains('is-watch')){var w=q('.p-info-wrapper a.link-icon.watchdog');if(w)w.click();return}
    if(!native.disabled)native.click();
   });
-  inner.append(pic,info,priceEl,btn);bar.appendChild(inner);document.body.appendChild(bar);
+  /* Alza's bar: the product page's own tabs on the left (Popis, Parametry, Hodnocení, ...), each opening its tab and
+     scrolling to it; the product, its price and the button on the right */
+  var tabs=tabsNav();
+  inner.append(tabs||el('span','okla-dbb__spacer'),pic,info,priceEl,btn);bar.appendChild(inner);document.body.appendChild(bar);
   sync();
   var src=q('#product-detail-form .p-final-price-wrapper .price-final')||q('.p-info-wrapper .price-final');
   if(src)new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true});

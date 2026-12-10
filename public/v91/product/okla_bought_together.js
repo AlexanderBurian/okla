@@ -18,7 +18,7 @@
   return hit||slug(name);
  }
  /* short chip labels, so all chips fit on one line */
- var SHORT={'Měřicí technika a nářadí':'Měřicí technika','Elektronické multitooly':'Multitooly','Chytrá elektronika':'Chytrá elektronika','Designové gadgety':'Gadgety','Endoskopy a inspekční kamery':'Endoskopy','Praktické vychytávky':'Vychytávky','Projektory a obraz':'Projektory'};
+ var SHORT={'Flipper Zero a příslušenství':'Flipper Zero','Měřicí přístroje':'Měřicí přístroje','Vývojové desky a moduly':'Vývojové desky','Počítačové příslušenství':'PC příslušenství','Měřicí technika a nářadí':'Měřicí technika','Elektronické multitooly':'Multitooly','Chytrá elektronika':'Chytrá elektronika','Designové gadgety':'Gadgety','Endoskopy a inspekční kamery':'Endoskopy','Praktické vychytávky':'Vychytávky','Projektory a obraz':'Projektory'};
  function label(c){return SHORT[c]||c}
 
  /* real product cards of a shop page, cached 10 minutes (same key and format as okla_detail.js) */

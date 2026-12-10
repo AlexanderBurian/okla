@@ -6,25 +6,25 @@
  'use strict';
  if(window.__oklaCategorySeoV1)return;window.__oklaCategorySeoV1=true;
  var T={
-  '/elektronicke-multitooly/':{
+  '/vyvojove-desky-a-moduly/':{
    intro:'Elektronické multitooly jsou kapesní zařízení a vývojové desky pro práci s digitálními protokoly, rádiovými signály a vlastními projekty – od Flipperu Zero po desky ESP32 s displejem. Hodí se pro kutily, vývojáře, studenty i technické nadšence, kteří chtějí zkoumat elektroniku kolem sebe nebo stavět vlastní zařízení. Vyberte si hotový multitool připravený k použití, nebo programovatelnou desku pro vlastní firmware.',
    title:'Co jsou elektronické multitooly',
    about:['Elektronický multitool spojuje v jednom zařízení několik nástrojů, které by jinak vyžadovaly samostatné přístroje: čtení a emulaci NFC a RFID, infračervený ovladač, práci se Sub-GHz rádiem nebo s piny GPIO. Typickým zástupcem je Flipper Zero, který je připravený k použití hned po vybalení.',
     'Druhou skupinu tvoří programovatelné desky a kapesní počítače s čipem ESP32 – LILYGO, M5Stack, Waveshare nebo výukové sady LAFVIN. Mají Wi-Fi a Bluetooth, často vlastní displej, klávesnici či otočný ovladač a hodí se pro vlastní firmware, IoT projekty a výuku programování v Arduino IDE nebo MicroPythonu.']
   },
-  '/kapesni-platformy/':{
+  '/kapesni-pocitace-a-multitooly/':{
    intro:'Kapesní platformy jsou hotová přenosná zařízení s vlastním displejem, baterií a ovládáním, která zvládnou víc úloh najednou bez nutnosti programování. Patří sem například Flipper Zero pro práci s NFC, RFID a rádiovými signály nebo osciloskopický multimetr pro měření v terénu.',
    title:'Kapesní platformy',
    about:['Do této skupiny patří zařízení, která nosíte v kapse a používáte rovnou: Flipper Zero pro práci s NFC, RFID, infračerveným přenosem a Sub-GHz signály, nebo osciloskopický multimetr, který spojuje měření napětí a proudu se zobrazením průběhu signálu.',
     'Oproti vývojovým deskám mají kapesní platformy vlastní baterii, obal a ovládání, takže jsou vhodné pro diagnostiku v terénu, servis i experimenty bez stavění vlastního hardwaru.']
   },
-  '/esp32-a-vyvojove-desky/':{
+  '/vyvojove-desky-esp32/':{
    intro:'Vývojové desky s čipem ESP32 jsou základ pro vlastní elektroniku, IoT projekty a výuku programování – s Wi-Fi, Bluetooth a často i s displejem, klávesnicí nebo otočným ovladačem. Programujete je v Arduino IDE, ESP-IDF nebo MicroPythonu a najdete tu desky pro začátečníky i hotové kapesní počítače pro pokročilé.',
    title:'ESP32 a vývojové desky',
    about:['ESP32 je oblíbený mikrokontrolér s Wi-Fi a Bluetooth, který programujete v Arduino IDE, ESP-IDF nebo MicroPythonu. Desky LILYGO, M5Stack a Waveshare k němu přidávají barevné AMOLED displeje, klávesnici, otočný ovladač nebo VGA výstup, takže z nich rychle postavíte ovladač, měřák, hodiny či kapesní počítač.',
     'Pro začátečníky jsou určené výukové sady jako LAFVIN ESP32-S3 Super Starter Kit s nepájivým polem, senzory a součástkami; zkušení vývojáři ocení hotové kapesní platformy typu T-Deck nebo Cardputer pro vlastní firmware.']
   },
-  '/radiove-a-iot-moduly/':{
+  '/lora-a-radiove-moduly/':{
    intro:'Rádiové a IoT moduly propojují elektroniku bezdrátově a rozšiřují vlastní projekty o komunikaci na krátkou i delší vzdálenost. Připojují se k vývojovým deskám, jako je ESP32, a slouží k přenosu dat ze senzorů, k dálkovému ovládání nebo k zapojení zařízení do chytré domácnosti.',
    title:'Rádiové a IoT moduly',
    about:['IoT moduly slouží k bezdrátovému přenosu dat mezi zařízeními a k připojení senzorů, spínačů nebo vlastních desek do sítě. Podle použití se liší frekvencí, dosahem a spotřebou – od Wi-Fi a Bluetooth pro domácnost po Sub-GHz rádio pro větší vzdálenosti.',
@@ -42,43 +42,43 @@
    about:['Chytré brýle se k telefonu připojují přes Bluetooth. Zvuk vychází z malých reproduktorů v nožičkách, takže slyšíte hudbu i okolí zároveň, a vestavěný mikrofon slouží k hovorům a hlasovým pokynům.',
     'Některé modely umí s aplikací v telefonu překládat rozhovor nebo mají kameru pro fotografie z pohledu nositele. Při výběru sledujte výdrž baterie, typ skel a funkce, které skutečně využijete.']
   },
-  '/merici-technika-a-naradi/':{
+  '/merici-pristroje/':{
    intro:'Měřicí technika a nářadí pro dílnu, stavbu i domácnost – multimetry, vlhkoměry, hlukoměry, anemometry, teploměry, dálkoměry a další přístroje. Pomohou vám zkontrolovat elektroinstalaci, vlhkost zdiva, úniky tepla nebo rozměry místnosti a najít problém dřív, než se zvětší. Nabízíme přístroje značek ANENG, Benetech, HABOTEST, Wintact a TASI.',
    title:'Měřicí technika pro dílnu i domácnost',
    about:['Správně zvolený měřicí přístroj ušetří čas a odhalí problém dřív, než se zvětší. Multimetr a LCR pinzeta poslouží u elektroniky, vlhkoměr při kontrole dřeva a zdiva, IR teploměr a termokamera při hledání úniků tepla, laserový dálkoměr při zaměřování místností.',
     'Nabízíme přístroje značek ANENG, Benetech, HABOTEST, Wintact a TASI. Při výběru porovnejte rozsah a přesnost měření, typ sondy a způsob zobrazení – pro občasné domácí použití stačí jednodušší model, pro řemeslo se vyplatí přístroj s funkcí HOLD, podsvícením a vyšší přesností.']
   },
-  '/elektricka-mereni/':{
+  '/multimetry-a-elektricka-mereni/':{
    intro:'Přístroje pro elektrická měření – digitální multimetry a LCR pinzety pro kontrolu napětí, proudu, odporu i drobných součástek. Využijete je při opravách elektroniky, kontrole baterií a zdrojů i při stavbě vlastních obvodů.',
    title:'Elektrická měření',
    about:['Digitální multimetr je základní nástroj každého elektrikáře i kutila: měří stejnosměrné i střídavé napětí, proud, odpor, spojitost obvodu a často i kapacitu nebo frekvenci. Modely s funkcí True RMS měří správně i nesinusové průběhy.',
     'LCR měřicí pinzeta usnadní práci s SMD součástkami – stačí se dotknout a přístroj sám rozpozná, zda jde o rezistor, kondenzátor nebo cívku, a zobrazí hodnotu.']
   },
-  '/vzdalenost--svetlo-a-zvuk/':{
+  '/dalkomery-luxmetry-a-hlukomery/':{
    intro:'Laserové dálkoměry, luxmetry a hlukoměry pro rychlé měření vzdálenosti, intenzity osvětlení a hladiny hluku. Hodí se při rekonstrukci a plánování interiéru, při kontrole osvětlení pracoviště i při měření hluku v bytě nebo v provozu.',
    title:'Měření vzdálenosti, světla a zvuku',
    about:['Laserový dálkoměr změří vzdálenost na desítky metrů jedním stisknutím a umí dopočítat plochu či objem místnosti. Luxmetr ukáže, zda je pracoviště nebo učebna dostatečně osvětlená, a hlukoměr změří hladinu hluku v decibelech.',
     'Tyto přístroje využijete při rekonstrukci, plánování interiéru i při kontrole pracovního prostředí. Pro venkovní použití se hodí dálkoměr se zeleným laserem, který je na světle lépe vidět.']
   },
-  '/teplota-a-termokamery/':{
+  '/infracervene-teplomery/':{
    intro:'Bezkontaktní teploměry a termokamery pro měření teploty povrchů na dálku – od kontroly topení po hledání úniků tepla. Teplotu změříte během okamžiku a bez dotyku, i u horkých nebo těžko přístupných míst.',
    title:'Teplota a termokamery',
    about:['Infračervený teploměr změří teplotu povrchu během okamžiku a bez dotyku – hodí se pro kontrolu radiátorů, motorů, elektroinstalace nebo potravin. Termokamera zobrazí rozložení teploty na celé ploše, takže snadno najdete tepelné mosty a vlhká místa.',
     'Při výběru sledujte rozsah teplot, rozlišení snímače a nastavitelnou emisivitu, která zpřesní měření na různých materiálech.']
   },
-  '/dilenske-naradi/':{
+  '/tloustkomery-a-posuvna-meritka/':{
    intro:'Dílenské nářadí a přístroje pro servis a kontrolu – například tloušťkoměr laku pro posouzení karoserie. Pomohou při údržbě, opravách i při kontrole ojetého auta před koupí.',
    title:'Dílenské nářadí',
    about:['Tloušťkoměr laku změří vrstvu barvy na kovové karoserii a odhalí přelakované nebo tmelené díly. Je proto užitečný při koupi ojetého auta i v autoservisu.',
     'Do dílny se hodí přístroje, které jsou odolné, rychle ukáží výsledek a dají se nosit s sebou.']
   },
-  '/vlhkost-a-kvalita-vody/':{
+  '/vlhkomery/':{
    intro:'Vlhkoměry dřeva a stavebních materiálů, testery kvality vody a pH metry pro stavbu, dílnu, zahradu i akvárium. Zjistíte, zda je dřevo dost suché, kde se ve zdi drží vlhkost nebo jakou kvalitu a kyselost má voda.',
    title:'Vlhkost a kvalita vody',
    about:['Vlhkoměr změří obsah vody ve dřevě, zdivu nebo omítce – poznáte, zda je palivové dřevo suché, zda lze stěnu malovat nebo kde se ve zdi drží vlhkost. Modely s externí sondou dosáhnou i do hloubky materiálu.',
     'Tester kvality vody ukáže hodnoty TDS, vodivost, salinitu a teplotu, pH metr kyselost vody v bazénu, akváriu nebo na zahradě. Pro přesné výsledky je dobré přístroj občas kalibrovat.']
   },
-  '/proudeni-vzduchu/':{
+  '/anemometry/':{
    intro:'Digitální anemometry pro měření rychlosti a průtoku vzduchu – u větrání, klimatizace, rekuperace i venku. Většina modelů měří zároveň teplotu vzduchu a modely s oddělenou sondou dosáhnou i do potrubí.',
    title:'Proudění vzduchu',
    about:['Anemometr měří rychlost proudění vzduchu pomocí vrtulky, modely s výpočtem průtoku ukážou i množství vzduchu, které projde potrubím nebo vyústkou. Využijete jej při seřizování rekuperace, klimatizace a ventilátorů.',
@@ -108,19 +108,19 @@
    about:['Tyto endoskopy nemají vlastní displej, obraz zobrazí v aplikaci v telefonu nebo v počítači. Díky tomu jsou lehké a skladné a obraz můžete rovnou uložit nebo poslat.',
     'Wi-Fi model se k telefonu připojí bezdrátově přes aplikaci, USB model se zapojí kabelem. Tenká sonda se hodí do úzkých otvorů a odpadů.']
   },
-  '/prakticke-vychytavky/':{
+  '/pocitacove-prislusenstvi/':{
    intro:'Praktické vychytávky, které usnadní běžné úkoly doma, v kanceláři i na cestách – od kapesní tiskárny po bezdrátový přenos obrazu. Vybíráme malá zařízení, která se snadno ovládají a v praxi se opravdu používají.',
    title:'Praktické vychytávky',
    about:['V této kategorii jsou drobnosti, které ušetří čas: kapesní termotiskárna vytiskne štítky, poznámky nebo seznamy přímo z telefonu bez inkoustu, bezdrátový HDMI adaptér přenese obraz z telefonu či notebooku na televizi nebo projektor.',
     'Vybíráme zařízení, která jsou malá, snadno se ovládají a skutečně se v praxi používají.']
   },
-  '/tisk-a-stitky/':{
+  '/termotiskarny-a-termopapir/':{
    intro:'Kapesní termotiskárny pro tisk štítků, poznámek a seznamů přímo z telefonu – bez inkoustu a tonerů. Tisknou teplem na speciální papír a hodí se do domácnosti, kanceláře, školy i k organizaci skladu.',
    title:'Tisk a štítky',
    about:['Termotiskárna tiskne teplem na speciální papír, takže nepotřebuje inkoust ani toner. Připojí se k telefonu přes Bluetooth a tiskne z aplikace štítky na krabice, poznámky, seznamy nebo jednoduché obrázky.',
     'Je malá a lehká, proto ji využijete doma, v kanceláři, ve škole i při organizaci skladu.']
   },
-  '/usb-rozbocovace-a-adaptery/':{
+  '/usb-huby-a-adaptery/':{
    intro:'USB rozbočovače a adaptéry rozšíří počet portů a propojí zařízení s různými konektory. Přidají k notebooku nebo tabletu další USB, HDMI či čtečku karet a propojí například USB-C s USB-A.',
    title:'USB rozbočovače a adaptéry',
    about:['Rozbočovač přidá k notebooku nebo tabletu další porty USB, HDMI či čtečku karet, adaptér propojí zařízení s rozdílnými konektory, například USB-C a USB-A.',
@@ -156,7 +156,7 @@
    about:['Bezdrátový HDMI adaptér zapojíte do televize nebo projektoru a obraz z telefonu, tabletu či notebooku na něj pošlete bez kabelu. Využijete ho pro prezentace, sdílení fotek nebo sledování videa na velké obrazovce.',
     'Při výběru zkontrolujte kompatibilitu s vaším telefonem a podporované rozlišení.']
   },
-  '/prislusenstvi/':{
+  '/flipper-zero-a-prislusenstvi/':{
    intro:'Příslušenství k elektronice z naší nabídky – spotřební materiál, moduly, adaptéry, baterie a napájení. Doplníte jím multitooly, vývojové desky i měřicí přístroje tak, aby vám dlouho sloužily.',
    title:'Příslušenství',
    about:['V příslušenství najdete věci, které k elektronice a měřicím přístrojům doplníte: spotřební materiál, rozšiřující moduly a adaptéry i baterie a zdroje napájení.',
@@ -199,7 +199,10 @@
    var intro=document.createElement('p');intro.className='okla-cat-intro';intro.textContent=t.intro;
    var top=h1.closest('.category-top')||h1.parentNode;top.insertBefore(intro,h1.nextSibling);
   }
-  if(!document.querySelector('.okla-cat-about')){
+  /* the category's own longer text written in Shoptet (under the products) wins too: no second "about" block */
+  var second=document.querySelector('#content .category__secondDescription');
+  var hasOwnAbout=second&&(second.textContent||'').replace(/\s+/g,'').length>40;
+  if(!hasOwnAbout&&!document.querySelector('.okla-cat-about')){
    var anchor=document.querySelector('#content .listingControls')||document.querySelector('#content .pagination-wrapper')||document.querySelector('#content #products')||document.querySelector('#content .products-block');
    if(!anchor)return false;
    var sec=document.createElement('section');sec.className='okla-cat-about';
@@ -229,32 +232,33 @@
  if(!b||!/(^|\s)type-category(\s|$)/.test(b.className))return;
  /* headline, first line ({p} = the starting price), second line */
  var T={
-  '/elektronicke-multitooly/':['Elektronické multitooly. Pro zvědavé hlavy.','Flipper, LILYGO a další multitooly již od {p}.','Od hotových zařízení po desky pro vlastní projekty.'],
-  '/kapesni-platformy/':['Kapesní platformy. Laboratoř do kapsy.','Flipper Zero, Flipper ONE a LILYGO již od {p}.','Rádio, NFC, osciloskop i Linux v jednom zařízení.'],
-  '/esp32-a-vyvojove-desky/':['ESP32 a vývojové desky. Postavte si vlastní.','Desky LILYGO, M5Stack a Waveshare již od {p}.','S displejem, klávesnicí nebo jako startovací sada.'],
-  '/radiove-a-iot-moduly/':['Rádiové a IoT moduly. Ať si zařízení povídají.','LoRa moduly LILYGO již od {p}.','Pro senzory, měření na dálku i vlastní IoT projekty.'],
+  '/vyvojove-desky-a-moduly/':['Vývojové desky a moduly. Postavte si vlastní.','ESP32 desky, kapesní počítače a LoRa již od {p}.','Od startovací sady po hotový kapesní počítač.'],
+  '/kapesni-pocitace-a-multitooly/':['Kapesní počítače a multitooly. Laboratoř do kapsy.','T-Deck, Cardputer, T-Embed i Flipper již od {p}.','Rádio, NFC, klávesnice i displej v jednom zařízení.'],
+  '/vyvojove-desky-esp32/':['ESP32 a vývojové desky. Postavte si vlastní.','Desky LILYGO, M5Stack a Waveshare již od {p}.','S displejem, klávesnicí nebo jako startovací sada.'],
+  '/lora-a-radiove-moduly/':['LoRa a rádiové moduly. Ať si zařízení povídají.','LoRa moduly LILYGO již od {p}.','Pro senzory, měření na dálku i vlastní IoT projekty.'],
   '/chytra-elektronika/':['Chytrá elektronika. Pomocník na každý den.','Chytré brýle s překladem již od {p}.','Brýle, které hrají, překládají i fotí.'],
   '/chytre-bryle/':['Chytré brýle. Překladatel na nose.','Brýle s překladem a kamerou již od {p}.','Hudba, hovory a překlad přímo v obroučkách.'],
-  '/merici-technika-a-naradi/':['Měřicí technika. Přesně na každou práci.','Multimetry, vlhkoměry a teploměry již od {p}.','Pro dílnu, stavbu i domácnost.'],
-  '/elektricka-mereni/':['Elektrická měření. Bez dohadů.','Multimetry a testery součástek již od {p}.','Napětí, proud, součástky i USB nabíjení pod kontrolou.'],
-  '/vzdalenost--svetlo-a-zvuk/':['Vzdálenost, světlo a zvuk. V číslech.','Dálkoměry, luxmetry a hlukoměry již od {p}.','Laserem na desítky metrů, světlo i hluk na displeji.'],
-  '/teplota-a-termokamery/':['Teplota. Na dálku a hned.','Bezkontaktní teploměry již od {p}.','Radiátor, motor i jídlo změříte bez dotyku.'],
-  '/dilenske-naradi/':['Dílenské nářadí. Na desetinu milimetru.','Posuvná měřítka a tloušťkoměry již od {p}.','Pro dílnu, modeláře i kontrolu laku auta.'],
-  '/vlhkost-a-kvalita-vody/':['Vlhkost a voda. Víte, na čem jste.','Vlhkoměry a testery vody již od {p}.','Dřevo, zdivo, pH i kvalita vody.'],
-  '/proudeni-vzduchu/':['Proudění vzduchu. Změřte vítr i průvan.','Digitální anemometry již od {p}.','Pro větrání, klimatizace i venkovní měření.'],
+  '/merici-pristroje/':['Měřicí přístroje. Přesně na každou práci.','Multimetry, vlhkoměry a teploměry již od {p}.','Pro dílnu, stavbu i domácnost.'],
+  '/multimetry-a-elektricka-mereni/':['Multimetry a elektrická měření. Bez dohadů.','Multimetry, osciloskopy a testery již od {p}.','Napětí, proud, součástky i USB nabíjení pod kontrolou.'],
+  '/dalkomery-luxmetry-a-hlukomery/':['Dálkoměry, luxmetry a hlukoměry. V číslech.','Dálkoměry, luxmetry a hlukoměry již od {p}.','Laserem na desítky metrů, světlo i hluk na displeji.'],
+  '/infracervene-teplomery/':['Infračervené teploměry. Na dálku a hned.','Bezkontaktní teploměry již od {p}.','Radiátor, motor i jídlo změříte bez dotyku.'],
+  '/tloustkomery-a-posuvna-meritka/':['Tloušťkoměry a měřítka. Na desetinu milimetru.','Posuvná měřítka a tloušťkoměry již od {p}.','Pro dílnu, modeláře i kontrolu laku auta.'],
+  '/vlhkomery/':['Vlhkoměry. Víte, na čem jste.','Vlhkoměry dřeva a zdiva již od {p}.','Palivové dřevo, podlahy, omítky i zdivo.'],
+  '/mereni-kvality-vody/':['Kvalita vody. V číslech.','pH metry a testery vody již od {p}.','Akvária, bazény, pitná voda i hydroponie.'],
+  '/anemometry/':['Anemometry. Změřte vítr i průvan.','Digitální anemometry již od {p}.','Pro větrání, klimatizace i venkovní měření.'],
   '/mikroskopy/':['Mikroskopy. Svět zblízka.','Digitální mikroskopy již od {p}.','Pro děti, sběratele i opravy elektroniky.'],
   '/endoskopy-a-inspekcni-kamery/':['Endoskopy. Podívejte se, kam nevidíte.','Inspekční kamery s displejem i Wi-Fi již od {p}.','Do motoru, potrubí i za zeď.'],
   '/endoskopy-s-displejem/':['Endoskopy s displejem. Obraz hned v ruce.','Inspekční kamery s vlastním displejem již od {p}.','Bez telefonu, s kabelem až 5 m.'],
   '/wi-fi-a-usb-endoskopy/':['Wi-Fi endoskopy. Obraz v telefonu.','Endoskopy pro telefon již od {p}.','Kamera 5,5 mm na 5 m kabelu.'],
-  '/prakticke-vychytavky/':['Praktické vychytávky. Malé věci, velká pomoc.','Huby, adaptéry a tiskárny již od {p}.','Do auta, k počítači i na cesty.'],
-  '/tisk-a-stitky/':['Tisk a štítky. Kdykoli a kdekoli.','Kapesní termotiskárna již od {p}.','Štítky, poznámky i obrázky bez inkoustu.'],
-  '/usb-rozbocovace-a-adaptery/':['USB a adaptéry. Víc portů, méně starostí.','USB huby a adaptéry již od {p}.','Pro notebook, tablet i CarPlay v autě.'],
+  '/pocitacove-prislusenstvi/':['Počítačové příslušenství. Malé věci, velká pomoc.','Huby, adaptéry a tiskárny již od {p}.','K notebooku, k televizi i na cesty.'],
+  '/termotiskarny-a-termopapir/':['Termotiskárny a termopapír. Kdykoli a kdekoli.','Kapesní termotiskárna a papír již od {p}.','Štítky, poznámky i obrázky bez inkoustu.'],
+  '/usb-huby-a-adaptery/':['USB huby a adaptéry. Víc portů, méně starostí.','USB huby a adaptéry již od {p}.','Pro notebook, tablet i síťové připojení.'],
   '/auto-diagnostika/':['Diagnostika auta. V telefonu.','OBD2 diagnostika již od {p}.','Chybové kódy a data z motoru přes Bluetooth.'],
   '/designove-gadgety/':['Designové gadgety. Na stůl i do pokoje.','Pixelové displeje a hodiny již od {p}.','Čas, animace i vlastní pixel art.'],
   '/pixelove-displeje-a-hodiny/':['Pixelové displeje. Retro, které baví.','Pixelové hodiny a displeje již od {p}.','Budík, animace i vlastní obrázky.'],
-  '/projektory-a-obraz/':['Obraz bez kabelů. Z telefonu na televizi.','Bezdrátové HDMI adaptéry již od {p}.','Fotky, videa i prezentace na velké obrazovce.'],
+  '/autoelektronika/':['Autoelektronika. Chytřejší auto.','CarPlay adaptéry a OBD2 diagnostika již od {p}.','Bezdrátové CarPlay i chybové kódy motoru v telefonu.'],
   '/bezdratovy-prenos-obrazu/':['Bezdrátový přenos obrazu. Jednoduše.','Bezdrátové HDMI adaptéry již od {p}.','Zapojíte do HDMI a promítáte z telefonu.'],
-  '/prislusenstvi/':['Příslušenství. Ať vše funguje naplno.','Moduly a spotřební materiál již od {p}.','Wi-Fi deska pro Flipper Zero i papír do tiskáren.'],
+  '/flipper-zero-a-prislusenstvi/':['Flipper Zero a příslušenství. Ať zvládne víc.','Flipper Zero, sady a doplňky již od {p}.','Wi-Fi Devboard, pouzdro i prototypovací desky.'],
   '/spotrebni-material/':['Spotřební materiál. Vždy po ruce.','Termální papír již od {p}.','Role 57 × 25 mm pro kapesní tiskárny a dětské fotoaparáty.'],
   '/moduly-a-adaptery/':['Moduly a adaptéry. Víc možností.','Rozšíření pro Flipper Zero již od {p}.','Wi-Fi deska pro vývoj a ladění.']
  };
@@ -276,7 +280,7 @@
  var POD={src:'v91/img/catban/okla-pod-xmas.webp',w:1400,h:467,cx:.488,cy:.3643,rx:.372,ry:.1979};
  /* categories where one product says it all: it stands on the pod alone (when the category has it). Endoscopes: the
     P80 - the B313's first photo shows its back, the circuit board, not the camera */
- var HERO=[[/^\/(elektronicke-multitooly|kapesni-platformy)\/$/,/flipper-one/],[/^\/(endoskopy-a-inspekcni-kamery|endoskopy-s-displejem)\/$/,/p80-/]];
+ var HERO=[[/^\/(flipper-zero-a-prislusenstvi|kapesni-pocitace-a-multitooly)\/$/,/flipper-one/],[/^\/(endoskopy-a-inspekcni-kamery|endoskopy-s-displejem)\/$/,/p80-/]];
  var SVGNS='http://www.w3.org/2000/svg';
  /* a six-armed crystal (a line drawing on a 48 grid) */
  var CRYSTAL='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+

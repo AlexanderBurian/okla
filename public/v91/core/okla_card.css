@@ -67,6 +67,12 @@ html body .okc-sale--plain .okc-sale__prices:not(#okc1#okc2#okc3#okc4#okc5#okc6#
 /* the same tag for the shop's new products: "NOVINKA", calm colours - a pale blue line on top (#eaf3fc, navy text), the deep navy block under it (#00275b) */
 html body .okc-sale--new .okc-sale__bar:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){background:#eaf3fc!important;color:#00275b!important}
 html body .okc-sale--new .okc-sale__prices:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){background:#00275b!important}
+/* "SUPER CENA" (Alza's variant): the yellow line (#fce649, dark text) over a red block (#c51718), the price white and
+   the former price a light pink, struck through in the same colour */
+html body .okc-sale--super .okc-sale__bar:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){background:#fce649!important;color:#212121!important}
+html body .okc-sale--super .okc-sale__prices:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){background:#c51718!important}
+html body .okc-sale--super .okc-sale__was:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){color:#f6c9cb!important}
+html body .okc-sale--super .okc-sale__was:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16)::after{background:#f6c9cb!important}
 /* the NOVINKA tag always the same proportions: as wide as the widest usual price needs, so every card's tag matches */
 html body .okc-sale--new:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){min-width:8em!important}
 html body .okc-disc:not(#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9#okc10#okc11#okc12#okc13#okc14#okc15#okc16){position:absolute!important;top:8px!important;right:8px!important;left:auto!important;z-index:3!important;display:grid!important;place-items:center!important;width:var(--okc-disc)!important;height:var(--okc-disc)!important;border-radius:50%!important;background:var(--okc-disc-bg)!important;color:var(--okc-disc-fg)!important;-webkit-text-fill-color:currentColor!important;font:600 13px/1 var(--okc-font)!important;letter-spacing:-.02em!important;box-shadow:none!important;border:0!important}

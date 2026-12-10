@@ -10,10 +10,10 @@
  'use strict';
  if(window.__oklaEmptyStatesV1)return;window.__oklaEmptyStatesV1=true;
  var FALLBACK=[
-  ['Elektronické multitooly','/elektronicke-multitooly/'],['Chytrá elektronika','/chytra-elektronika/'],
-  ['Měřicí technika a nářadí','/merici-technika-a-naradi/'],['Endoskopy a inspekční kamery','/endoskopy-a-inspekcni-kamery/'],
-  ['Praktické vychytávky','/prakticke-vychytavky/'],['Designové gadgety','/designove-gadgety/'],
-  ['Projektory a obraz','/projektory-a-obraz/'],['Příslušenství','/prislusenstvi/']
+  ['Flipper Zero a příslušenství','/flipper-zero-a-prislusenstvi/'],['Měřicí přístroje','/merici-pristroje/'],
+  ['Mikroskopy','/mikroskopy/'],['Endoskopy a inspekční kamery','/endoskopy-a-inspekcni-kamery/'],
+  ['Vývojové desky a moduly','/vyvojove-desky-a-moduly/'],['Počítačové příslušenství','/pocitacove-prislusenstvi/'],
+  ['Chytrá elektronika','/chytra-elektronika/'],['Autoelektronika','/autoelektronika/']
  ];
  /* information pages that share the top menu with the categories */
  var NOT_CATEGORY=/(podminky|kontakt|o-nas|doprava|reklama|vraceni|jak-nakupovat|newsroom|novinky|blog|stav-objednavky|klient|login|registrace)/i;

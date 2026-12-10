@@ -12,7 +12,7 @@
  function nice(t){t=t.replace(/\s+/g,' ').trim();if(t===t.toUpperCase())t=t.charAt(0)+t.slice(1).toLowerCase();return t.replace(/ a nářadí$/i,'')}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  /* the menu's short names (one row, as on the reference shops); the full name stays as the link's label and tooltip */
- var SHORT={'/elektronicke-multitooly/':'Multitooly','/chytra-elektronika/':'Chytrá elektronika','/merici-technika-a-naradi/':'Měřicí technika','/endoskopy-a-inspekcni-kamery/':'Endoskopy','/prakticke-vychytavky/':'Vychytávky','/designove-gadgety/':'Gadgety','/projektory-a-obraz/':'Projektory','/prislusenstvi/':'Příslušenství'};
+ var SHORT={'/flipper-zero-a-prislusenstvi/':'Flipper Zero','/merici-pristroje/':'Měřicí přístroje','/mikroskopy/':'Mikroskopy','/endoskopy-a-inspekcni-kamery/':'Endoskopy','/vyvojove-desky-a-moduly/':'Vývojové desky','/pocitacove-prislusenstvi/':'PC příslušenství','/chytra-elektronika/':'Chytrá elektronika','/autoelektronika/':'Autoelektronika'};
  function path(h){try{return new URL(h,location.href).pathname}catch(e){return h}}
  var CHEV='<svg class="okcb-chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.75 6 6.25l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  var ALL_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';

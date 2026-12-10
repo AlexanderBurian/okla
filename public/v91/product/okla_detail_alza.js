@@ -51,6 +51,27 @@
 
   /* price block */
   var pb=el('div','okla-dalza__price');box.after(pb);pb.appendChild(price);
+  /* Alza's price box, only where the shop itself says so: "SUPER CENA" (a yellow line over a red block) for a real
+     sale - a former price higher than today's, or the shop's "Akce" flag; "NOVINKA" (a navy line over a pale blue
+     block) for the shop's "Novinka" flag. Anything else keeps the plain price. Kept true when a variant changes the
+     price. */
+  var detail=q('.p-detail')||document;
+  function priceBox(){
+   var now=num((q('.price-final',price)||{}).textContent),was=num((q('.price-standard',price)||q('.price-standard',w)||{}).textContent);
+   var sale=(was>now&&now>0)||!!q('.flags .flag-action, .flags .flag-discount',detail),fresh=!sale&&!!q('.flags .flag-new',detail);
+   var kind=sale?'super':fresh?'new':'';
+   if(pb.dataset.kind===kind)return;pb.dataset.kind=kind;
+   pb.classList.toggle('okla-pb',!!kind);pb.classList.toggle('okla-pb--super',kind==='super');pb.classList.toggle('okla-pb--new',kind==='new');
+   var head=q(':scope>.okla-pb__head',pb);
+   if(!kind){if(head)head.remove();return}
+   if(!head){head=el('span','okla-pb__head');pb.insertBefore(head,pb.firstChild)}
+   head.textContent=kind==='super'?'SUPER CENA':'NOVINKA';
+  }
+  priceBox();
+  if(window.MutationObserver)new MutationObserver(priceBox).observe(price,{childList:true,characterData:true,subtree:true});
+  /* the stock line in Alza's colours: green in stock, amber while it is coming, red when it cannot be ordered */
+  function stockState(){var t=(avail.textContent||'').toLowerCase();var soon=/připravujeme|očekáváme|na cestě/.test(t),out=!soon&&/nedostupn|vyprodán|není skladem/.test(t);box.classList.toggle('is-soon',soon);box.classList.toggle('is-out',out);box.classList.toggle('is-in',!soon&&!out&&/skladem/.test(t))}
+  stockState();if(window.MutationObserver)new MutationObserver(stockState).observe(avail,{childList:true,characterData:true,subtree:true});
 
   pb.after(cart);
   var benefits=q('.ok86-benefits',w);if(benefits)cart.after(benefits);

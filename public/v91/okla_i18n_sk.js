@@ -13,6 +13,7 @@
   'Zapomenuté heslo':'Zabudnuté heslo','Pokračovat do košíku':'Pokračovať do košíka','Zákaznická podpora:':'Zákaznícka podpora:',
   'Jak nakupovat':'Ako nakupovať','Obchodní podmínky':'Obchodné podmienky','Podmínky ochrany osobních údajů':'Podmienky ochrany osobných údajov',
   'Přihlášení':'Prihlásenie','Hledat':'Hľadať','Můj účet':'Môj účet','Nákupní košík':'Nákupný košík',
+  'Flipper Zero a příslušenství':'Flipper Zero a príslušenstvo','Měřicí přístroje':'Meracie prístroje','Mikroskopy':'Mikroskopy','Vývojové desky a moduly':'Vývojové dosky a moduly','Počítačové příslušenství':'Počítačové príslušenstvo','Autoelektronika':'Autoelektronika',
   'Elektronické multitooly':'Elektronické multitooly','Chytrá elektronika':'Inteligentná elektronika','Měřicí technika a nářadí':'Meracia technika a náradie',
   'Endoskopy a inspekční kamery':'Endoskopy a inšpekčné kamery','Praktické vychytávky':'Praktické vychytávky','Designové gadgety':'Dizajnové gadgety',
   'Projektory a obraz':'Projektory a obraz','Kontakty':'Kontakty','Více':'Viac','Postranní panel':'Bočný panel','Přeskočit kategorie':'Preskočiť kategórie',

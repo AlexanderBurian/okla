@@ -16,27 +16,29 @@
  /* per top category: the white card [question, answer, "… to dokáže" with the marked word], the photo card [two lines],
     the photo [Unsplash id, the crop's focus]; [ ] marks words */
  var CATS=[
-  ['/merici-technika-a-naradi/',['Měříte od oka?','[Změřte to přesně.]','Měřák to [dokáže.]'],['Měřák umí [hodně.]','Přesně. Rychle. [Bez dohadů.]'],['photo-1606206873764-fd15e242df52','50% 50%']],
-  ['/elektronicke-multitooly/',['Baví vás elektronika?','[Hrajte si s ní naplno.]','Multitool to [dokáže.]'],['Multitool umí [hodně.]','Rádio. NFC. [Vlastní kód.]'],['photo-1762163516269-3c143e04175c','50% 50%']],
+  ['/merici-pristroje/',['Měříte od oka?','[Změřte to přesně.]','Měřák to [dokáže.]'],['Měřák umí [hodně.]','Přesně. Rychle. [Bez dohadů.]'],['photo-1606206873764-fd15e242df52','50% 50%']],
+  ['/vyvojove-desky-a-moduly/',['Baví vás elektronika?','[Postavte si vlastní.]','Deska to [dokáže.]'],['Deska umí [hodně.]','Wi-Fi. LoRa. [Vlastní kód.]'],['photo-1782330136047-e9bbeed68a10','50% 50%']],
   ['/endoskopy-a-inspekcni-kamery/',['Nevidíte dovnitř?','[Podívejte se kamerou.]','Endoskop to [dokáže.]'],['Endoskop vidí [všude.]','Motor. Potrubí. [Za zdí.]'],['photo-1771340012319-0b4fca008b54','50% 55%']],
   ['/chytra-elektronika/',['Mluvíte s cizinci?','[Rozumějte jim hned.]','Chytré brýle to [dokážou.]'],['Brýle umí [hodně.]','Hudba. Hovory. [Překlad.]'],['photo-1783697458697-48abdba3061d','35% 30%']],
-  ['/prakticke-vychytavky/',['Chybí vám port v autě?','[Malá věc to vyřeší.]','Vychytávka to [dokáže.]'],['Maličkost, která [pomůže.]','Auto. Stůl. [Cesty.]'],['photo-1615563164538-89e1da13fcc4','50% 50%']],
+  ['/pocitacove-prislusenstvi/',['Chybí vám port v notebooku?','[Malá věc to vyřeší.]','Hub to [dokáže.]'],['Maličkost, která [pomůže.]','USB. Tisk. [Obraz.]'],['photo-1595303526913-c7037797ebe7','50% 55%']],
   ['/designove-gadgety/',['Hledáte dárek?','[Takový, co potěší.]','Gadget to [dokáže.]'],['Gadget, který [baví.]','Čas. Animace. [Pixel art.]'],['photo-1595303526913-c7037797ebe7','50% 55%']],
-  ['/projektory-a-obraz/',['Video jen na mobilu?','[Pusťte si ho na televizi.]','Adaptér to [dokáže.]'],['Obraz [bez kabelů.]','Fotky. Videa. [Prezentace.]'],['photo-1758691736490-03d39c292d7a','50% 40%']],
-  ['/prislusenstvi/',['Chcete ze zařízení víc?','[Rozšiřte jeho možnosti.]','Příslušenství to [dokáže.]'],['Doplněk, který [se hodí.]','Moduly. Papír. [Rozšíření.]'],['photo-1782330136047-e9bbeed68a10','50% 50%']]
+  ['/autoelektronika/',['Kabel k CarPlay?','[Už ho nepotřebujete.]','Adaptér to [dokáže.]'],['Auto [bez kabelů.]','CarPlay. OBD2. [Diagnostika.]'],['photo-1615563164538-89e1da13fcc4','50% 50%']],
+  ['/mikroskopy/',['Nevidíte detail?','[Přibližte si ho.]','Mikroskop to [dokáže.]'],['Mikroskop ukáže [víc.]','Mince. Hmyz. [Pájení.]'],['photo-1606206873764-fd15e242df52','50% 50%']],
+  ['/flipper-zero-a-prislusenstvi/',['Chcete z Flipperu víc?','[Rozšiřte jeho možnosti.]','Flipper to [dokáže.]'],['Flipper umí [hodně.]','NFC. Rádio. [Wi-Fi deska.]'],['photo-1762163516269-3c143e04175c','50% 50%']]
  ];
  /* per top category: the white card's products, chosen by eye from the whole shop - the boldest, sharpest devices that
     fill a square frame, each shown whole (nothing cut off at the photo's edge, no loose parts around it), not the banner's own three (okla_category_seo.js) where the category has others; [product
     page, photo file (the shop's 423 px "detail" size), name]. The first stands in front and "Více informací" leads to it. */
  var PICKS={
-  '/merici-technika-a-naradi/':[['/aneng-616-digitalni-multimetr-6000-counts/','175_aneng-616-digitalni-multimetr-6000-counts---pohled-1.jpg','ANENG 616 digitální multimetr'],['/aneng-th06-bezkontaktni-ir-teplomer/','172_aneng-th06-bezkontaktni-ir-teplomer---pohled-1.jpg','ANENG TH06 bezkontaktní IR teploměr']],
-  '/elektronicke-multitooly/':[['/fnirsi-2c23t-osciloskop-multimetr-a-generator-3v1/','422-8_fnirsi-2c23t-osciloskop--multimetr-a-generator-3v1---pohled-1.jpg','FNIRSI 2C23T osciloskop, multimetr a generátor'],['/lilygo-t-deck-plus-868-mhz-gps-u-blox-s-externi-antenou/','428-8_lilygo-t-deck-plus-868-mhz--gps-u-blox--s-externi-antenou---pohled-1.jpg','LILYGO T-Deck Plus']],
+  '/merici-pristroje/':[['/aneng-616-digitalni-multimetr-6000-counts/','175_aneng-616-digitalni-multimetr-6000-counts---pohled-1.jpg','ANENG 616 digitální multimetr'],['/aneng-th06-bezkontaktni-ir-teplomer/','172_aneng-th06-bezkontaktni-ir-teplomer---pohled-1.jpg','ANENG TH06 bezkontaktní IR teploměr']],
+  '/vyvojove-desky-a-moduly/':[['/lilygo-t-display-s3-amoled/','271_lilygo-t-display-s3-amoled---pohled-1.jpg','LILYGO T-Display S3 AMOLED'],['/lilygo-t-deck-plus-868-mhz-gps-u-blox-s-externi-antenou/','428-8_lilygo-t-deck-plus-868-mhz--gps-u-blox--s-externi-antenou---pohled-1.jpg','LILYGO T-Deck Plus']],
   '/endoskopy-a-inspekcni-kamery/':[['/p80-prumyslovy-endoskop-4-3-5-m/','184_p80-prumyslovy-endoskop-4-3----5-m---pohled-1.jpg','P80 průmyslový endoskop'],['/f220-wi-fi-endoskop-5-5-mm-5-m/','187_f220-wi-fi-endoskop-5-5-mm---5-m---pohled-1.jpg','F220 Wi-Fi endoskop']],
   '/chytra-elektronika/':[['/f62-prekladove-chytre-bryle-cerne/','238-1_f62-prekladove-chytre-bryle---cerne---pohled-2.jpg','F62 překladové chytré brýle']],
-  '/prakticke-vychytavky/':[['/kingbolen-ediag-bluetooth-obd2-diagnostika-pro-android-a-ios/','392_kingbolen-ediag-bluetooth-obd2-diagnostika-pro-android-a-ios---pohled-1.jpg','KINGBOLEN Ediag OBD2 diagnostika'],['/ec02-a-mini-bezdratovy-adapter-carplay-a-android-auto/','386_ec02-a-mini-bezdratovy-adapter-carplay-a-android-auto---pohled-1.jpg','EC02-A adaptér CarPlay a Android Auto']],
+  '/pocitacove-prislusenstvi/':[['/onten-8108-usb-3-0-hub-se-7-porty/','383_onten-otn-8108---usb-3-0-hub-se-7-porty---fotografie-1.jpg','ONTEN OTN-8108 USB 3.0 hub se 7 porty'],['/x18-kapesni-termotiskarna-bila/','205_x18-kapesni-termotiskarna---bila---pohled-1.jpg','X18 kapesní termotiskárna']],
   '/designove-gadgety/':[['/id32-pixelovy-displej-a-stolni-budik/','217_id32-pixelovy-displej-a-stolni-budik---pohled-1.jpg','ID32 pixelový displej a stolní budík']],
-  '/projektory-a-obraz/':[['/yesido-tv15-bezdratovy-hdmi-adapter/','223_yesido-tv15-bezdratovy-hdmi-adapter---pohled-1.jpg','YESIDO TV15 bezdrátový HDMI adaptér']],
-  '/prislusenstvi/':[['/flipper-zero-wi-fi-devboard/','440-4_flipper-zero-wi-fi-devboard---pohled-1.jpg','Flipper Zero Wi-Fi Devboard']]
+  '/autoelektronika/':[['/ec10-c-bezdratovy-adapter-carplay-a-android-auto/','467_ec10-c---bezdratovy-adapter-carplay-a-android-auto---fotografie-1.jpg','EC10-C bezdrátový adaptér CarPlay a Android Auto'],['/kingbolen-ediag-bluetooth-obd2-diagnostika-pro-android-a-ios/','392_kingbolen-ediag-bluetooth-obd2-diagnostika-pro-android-a-ios---pohled-1.jpg','KINGBOLEN Ediag OBD2 diagnostika']],
+  '/mikroskopy/':[['/hm020-digitalni-mikroskop-s-2-displejem/','214_hm020-digitalni-mikroskop-s-2--displejem---pohled-1.jpg','HM020 digitální mikroskop s displejem'],['/usb-digitalni-mikroskop-50-1000/','208_usb-digitalni-mikroskop-50-1000---pohled-1.jpg','USB digitální mikroskop 50–1000×']],
+  '/flipper-zero-a-prislusenstvi/':[['/flipper-zero-kapesni-multitool-pro-elektroniku/','43_flipper-zero---kapesni-multitool-pro-digitalni-protokoly---pohled-1.jpg','Flipper Zero'],['/flipper-zero-wi-fi-devboard/','440-4_flipper-zero-wi-fi-devboard---pohled-1.jpg','Flipper Zero Wi-Fi Devboard']]
  };
  var SHOP_IMG='https://cdn.myshoptet.com/usr/www.okla.cz/user/shop/detail/';
  var SMALL=['Záruka 24 měsíců na veškeré zboží.','Vrácení do 14 dnů bez udání důvodu.'];

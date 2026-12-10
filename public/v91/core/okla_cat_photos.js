@@ -4,7 +4,7 @@
  'use strict';
  if(window.__oklaCatPhotosV1)return;window.__oklaCatPhotosV1=true;
  var base=window.__oklaAssetBase||'';
- var MAP={'multitooly.png':'multitooly','chytra-elektronika.png':'chytra','merici-technika.png':'merici','endoskopy.png':'endoskopy','prakticke-vychytavky.png':'vychytavky','designove-gadgety.png':'gadgety','projektory.png':'projektory','prislusenstvi.svg':'prislusenstvi'};
+ var MAP={'mikroskopy.png':'mikroskopy','desky.png':'desky','auto.png':'auto','multitooly.png':'multitooly','chytra-elektronika.png':'chytra','merici-technika.png':'merici','endoskopy.png':'endoskopy','prakticke-vychytavky.png':'vychytavky','designove-gadgety.png':'gadgety','projektory.png':'projektory','prislusenstvi.svg':'prislusenstvi'};
  function swap(root){
   (root||document).querySelectorAll('img[src*="/img/cat/"]').forEach(function(img){
    if(img.closest('#okla-cat-circles'))return;

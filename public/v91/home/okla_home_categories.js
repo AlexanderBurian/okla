@@ -10,13 +10,15 @@
  var base=window.__oklaAssetBase||'';
  function norm(t){return (t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[,+]/g,' ').replace(/\s+/g,' ').trim().toLowerCase()}
  /* a photo of a typical product of the category (cut out of the shop's own product photo) */
- var PHOTO={'elektronicke multitooly':'multitooly','chytra elektronika':'chytra','merici technika a naradi':'merici','merici technika':'merici','endoskopy a inspekcni kamery':'endoskopy','endoskopy':'endoskopy','prakticke vychytavky':'vychytavky','designove gadgety':'gadgety','projektory a obraz':'projektory','prislusenstvi':'prislusenstvi'};
+ var PHOTO={'flipper zero':'multitooly','flipper zero a prislusenstvi':'multitooly','merici pristroje':'merici','mikroskopy':'mikroskopy','vyvojove desky a moduly':'desky','vyvojove desky':'desky','pocitacove prislusenstvi':'prislusenstvi','pc prislusenstvi':'prislusenstvi','autoelektronika':'auto','elektronicke multitooly':'multitooly','chytra elektronika':'chytra','merici technika a naradi':'merici','merici technika':'merici','endoskopy a inspekcni kamery':'endoskopy','endoskopy':'endoskopy','prakticke vychytavky':'vychytavky','designove gadgety':'gadgety','projektory a obraz':'projektory','prislusenstvi':'prislusenstvi'};
  /* the pictograms of the categories (the same set as the category menus) */
- var ICON={'elektronicke multitooly':'multitooly.png','chytra elektronika':'chytra-elektronika.png','merici technika a naradi':'merici-technika.png','merici technika':'merici-technika.png','endoskopy a inspekcni kamery':'endoskopy.png','endoskopy':'endoskopy.png','prakticke vychytavky':'prakticke-vychytavky.png','designove gadgety':'designove-gadgety.png','projektory a obraz':'projektory.png','chytra domacnost':'chytra-domacnost.png','prislusenstvi':'prislusenstvi.svg'};
+ var ICON={'flipper zero':'multitooly.png','flipper zero a prislusenstvi':'multitooly.png','merici pristroje':'merici-technika.png','mikroskopy':'mikroskopy.png','vyvojove desky a moduly':'desky.png','vyvojove desky':'desky.png','pocitacove prislusenstvi':'prislusenstvi.svg','pc prislusenstvi':'prislusenstvi.svg','autoelektronika':'auto.png','elektronicke multitooly':'multitooly.png','chytra elektronika':'chytra-elektronika.png','merici technika a naradi':'merici-technika.png','merici technika':'merici-technika.png','endoskopy a inspekcni kamery':'endoskopy.png','endoskopy':'endoskopy.png','prakticke vychytavky':'prakticke-vychytavky.png','designove gadgety':'designove-gadgety.png','projektory a obraz':'projektory.png','chytra domacnost':'chytra-domacnost.png','prislusenstvi':'prislusenstvi.svg'};
  function nice(label){
   var t=label.replace(/\s+/g,' ').trim();
   if(/endoskop/i.test(t))return 'Endoskopy';
   if(/m[ěe][řr]ic[ií] technika/i.test(t))return 'Měřicí technika';
+  if(/^flipper zero a p/i.test(t))return 'Flipper Zero';
+  if(/^v[ýy]vojov[ée] desky/i.test(t))return 'Vývojové desky';
   if(t===t.toUpperCase())t=t.charAt(0)+t.slice(1).toLowerCase();
   return t;
  }

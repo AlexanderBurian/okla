@@ -9,7 +9,7 @@
  if(window.__oklaHomeChips)return;window.__oklaHomeChips=true;
  if(location.pathname!=='/'&&location.pathname!=='')return;
  var MAX=12,ROWS=2;
- var SHORT={'Měřicí technika a nářadí':'Měřicí technika','Elektronické multitooly':'Multitooly','Designové gadgety':'Gadgety','Endoskopy a inspekční kamery':'Endoskopy','Praktické vychytávky':'Vychytávky','Projektory a obraz':'Projektory'};
+ var SHORT={'Flipper Zero a příslušenství':'Flipper Zero','Měřicí přístroje':'Měřicí přístroje','Vývojové desky a moduly':'Vývojové desky','Počítačové příslušenství':'PC příslušenství','Měřicí technika a nářadí':'Měřicí technika','Elektronické multitooly':'Multitooly','Designové gadgety':'Gadgety','Endoskopy a inspekční kamery':'Endoskopy','Praktické vychytávky':'Vychytávky','Projektory a obraz':'Projektory'};
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function pathOf(u){try{return new URL(u,location.origin).pathname}catch(e){return ''}}
  function cats(){

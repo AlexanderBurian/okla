@@ -28,16 +28,16 @@
  /* ---------- 1. gift cards ---------- */
  var GIFTS=[
   {title:{cs:'Vánoční dárky, které potěší',sk:'Vianočné darčeky, ktoré potešia',en:'Christmas gifts they will love',hu:'Karácsonyi ajándékok, amelyek örömet szereznek'},tiles:[
-   {img:'tech',url:'/elektronicke-multitooly/',label:{cs:'Pro technické nadšence',sk:'Pre technických nadšencov',en:'For tech enthusiasts',hu:'Technikarajongóknak'}},
-   {img:'dilna',url:'/merici-technika-a-naradi/',label:{cs:'Pro kutily a dílnu',sk:'Pre kutilov a dielňu',en:'For DIY and the workshop',hu:'Barkácsolóknak és a műhelybe'}},
-   {img:'bastl',url:'/esp32-a-vyvojove-desky/',label:{cs:'Pro bastlíře a programátory',sk:'Pre bastličov a programátorov',en:'For makers and coders',hu:'Makereknek és programozóknak'}},
-   {img:'rodina',url:'/designove-gadgety/',label:{cs:'Pro celou rodinu',sk:'Pre celú rodinu',en:'For the whole family',hu:'Az egész családnak'}}
+   {img:'tech',url:'/vyvojove-desky-a-moduly/',label:{cs:'Pro technické nadšence',sk:'Pre technických nadšencov',en:'For tech enthusiasts',hu:'Technikarajongóknak'}},
+   {img:'dilna',url:'/merici-pristroje/',label:{cs:'Pro kutily a dílnu',sk:'Pre kutilov a dielňu',en:'For DIY and the workshop',hu:'Barkácsolóknak és a műhelybe'}},
+   {img:'bastl',url:'/vyvojove-desky-esp32/',label:{cs:'Pro bastlíře a programátory',sk:'Pre bastličov a programátorov',en:'For makers and coders',hu:'Makereknek és programozóknak'}},
+   {img:'rodina',url:'/chytra-elektronika/',label:{cs:'Pro celou rodinu',sk:'Pre celú rodinu',en:'For the whole family',hu:'Az egész családnak'}}
   ]},
   {title:{cs:'Dárky pro každého na seznamu',sk:'Darčeky pre každého na zozname',en:'Gifts for everyone on your list',hu:'Ajándék mindenkinek a listán'},tiles:[
-   {img:'nej',url:'/kapesni-platformy/',label:{cs:'Pro něj',sk:'Pre neho',en:'For him',hu:'Férfiaknak'}},
+   {img:'nej',url:'/kapesni-pocitace-a-multitooly/',label:{cs:'Pro něj',sk:'Pre neho',en:'For him',hu:'Férfiaknak'}},
    {img:'ni',url:'/chytra-elektronika/',label:{cs:'Pro ni',sk:'Pre ňu',en:'For her',hu:'Nőknek'}},
    {img:'deti',url:'/mikroskopy/',label:{cs:'Pro děti',sk:'Pre deti',en:'For kids',hu:'Gyerekeknek'}},
-   {img:'prarodice',url:'/prakticke-vychytavky/',label:{cs:'Pro prarodiče',sk:'Pre starých rodičov',en:'For grandparents',hu:'Nagyszülőknek'}}
+   {img:'prarodice',url:'/pocitacove-prislusenstvi/',label:{cs:'Pro prarodiče',sk:'Pre starých rodičov',en:'For grandparents',hu:'Nagyszülőknek'}}
   ]}
  ];
  function buildGifts(){
@@ -57,10 +57,10 @@
 
  /* ---------- 2. explore by field + inspiration panel ---------- */
  var FIELDS=[
-  {cat:'/merici-technika-a-naradi/',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
-  {cat:'/elektronicke-multitooly/',chip:{cs:'Multitooly',sk:'Multitooly',en:'Multitools',hu:'Multitoolok'}},
-  {cat:'/prakticke-vychytavky/',more:['/designove-gadgety/','/chytra-elektronika/','/projektory-a-obraz/','/endoskopy-a-inspekcni-kamery/','/elektronicke-multitooly/','/merici-technika-a-naradi/'],chip:{cs:'Vychytávky',sk:'Vychytávky',en:'Handy gadgets',hu:'Praktikus kütyük'}},
-  {cat:'/prislusenstvi/',more:['/chytra-elektronika/','/prakticke-vychytavky/','/designove-gadgety/','/elektronicke-multitooly/','/endoskopy-a-inspekcni-kamery/','/projektory-a-obraz/','/merici-technika-a-naradi/'],chip:{cs:'Příslušenství',sk:'Príslušenstvo',en:'Accessories',hu:'Kiegészítők'}}
+  {cat:'/merici-pristroje/',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
+  {cat:'/vyvojove-desky-a-moduly/',chip:{cs:'Vývojové desky',sk:'Vývojové dosky',en:'Dev boards',hu:'Fejlesztői lapok'}},
+  {cat:'/pocitacove-prislusenstvi/',more:['/mikroskopy/','/chytra-elektronika/','/autoelektronika/','/endoskopy-a-inspekcni-kamery/','/vyvojove-desky-a-moduly/','/merici-pristroje/'],chip:{cs:'PC příslušenství',sk:'PC príslušenstvo',en:'PC accessories',hu:'PC-kiegészítők'}},
+  {cat:'/flipper-zero-a-prislusenstvi/',more:['/chytra-elektronika/','/pocitacove-prislusenstvi/','/mikroskopy/','/vyvojove-desky-a-moduly/','/endoskopy-a-inspekcni-kamery/','/autoelektronika/','/merici-pristroje/'],chip:{cs:'Flipper Zero',sk:'Flipper Zero',en:'Flipper Zero',hu:'Flipper Zero'}}
  ];
  var TILE_COUNT=16;  /* up to 16 tiles: the subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}

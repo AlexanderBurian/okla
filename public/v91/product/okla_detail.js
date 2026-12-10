@@ -496,3 +496,21 @@ function productActions(buy,micro){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  /* Do not invoke init again on window.load; the native nodes have already moved. */
 })();
+/* Shoptet's own "Související produkty" (the products set as related in the admin): its native switcher (grey round
+   p-prev / p-next, all cards wrapped onto a second row) did not work with the theme's cards; the row becomes the
+   homepage's slider instead (the loader's sliderFor: the same blue tab arrows at the content's edges, one row). */
+(function(){
+ 'use strict';
+ if(window.__oklaNativeRelated)return;window.__oklaNativeRelated=true;
+ var tries=0;
+ function run(){
+  var group=document.querySelector('#content .p-detail>.products-related'),heading=group&&group.previousElementSibling;
+  if(!group)return;
+  if(group.closest('.okla-slider-shell'))return;
+  if(!window.__oklaSliderFor||!heading||!heading.classList.contains('products-related-header')){if(++tries<40)setTimeout(run,150);return}
+  group.classList.remove('p-switchable');
+  var browse=group.parentNode.querySelector(':scope>.browse-p');if(browse)browse.hidden=true;
+  try{window.__oklaSliderFor(group,heading)}catch(e){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+})();
