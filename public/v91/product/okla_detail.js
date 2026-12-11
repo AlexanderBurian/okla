@@ -338,6 +338,8 @@ function productActions(buy,micro){
    var barsBox=el('div','ok97-review-bars');barsBox.append(bars);summary.append(scoreBox,barsBox);summary.classList.add('has-bars');
   }
   else summary.append(scoreBox);
+  /* no rating yet: an invitation balances the empty right side instead of a lone column */
+  if(!data.count){var inv=el('div','ok97-review-invite');inv.append(el('strong',null,'Zatím tu nejsou žádné recenze'),el('span',null,'Máte s produktem zkušenost? Napište první recenzi a pomozte ostatním zákazníkům s výběrem.'));summary.append(inv)}
   section.append(summary);
   if(formBox){
    section.append(formBox);
