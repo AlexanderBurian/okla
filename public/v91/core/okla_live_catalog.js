@@ -149,7 +149,9 @@
   [].slice.call(document.querySelectorAll('#navigation .menu-level-1>li>a[href]')).forEach(function(a){
    var h=path(a.getAttribute('href'));
    if(!h||h==='/'||!/^\/[^/]+\/$/.test(h)||NOT_CATEGORY.test(h)||seen[h])return;seen[h]=1;
-   var label=text(a),full=a.getAttribute('title')||a.getAttribute('aria-label')||label,n;
+   /* the category bar's short name (Endoskopy), the menu's full one for the count */
+   var short=null;[].some.call(document.querySelectorAll('#okla-catbar a.okcb-link[href]'),function(b){if(path(b.getAttribute('href'))===h){short=text(b);return true}return false});
+   var full=text(a),label=short||full,n;
    if(stored){var f=normName(full),l=normName(label);Object.keys(counts).some(function(k){if(k===f||k===l||k.indexOf(l+' ')===0){n=counts[k];return true}return false})}
    if(n==null)n=CHIP_FALLBACK[h];
    if(n!=null&&n<(min||1))return;

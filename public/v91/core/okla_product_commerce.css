@@ -107,7 +107,7 @@ html body:not(.okla-cards-none) #content#content .okla-cards.okla-cards:not(#okl
 /* The same text-only green CTA on the detail, mobile and desktop buy bars. */
 html body.ok89-detail.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary:not(:disabled),
 html body .okla-m-buybar .okla-m-buybar__btn:not(:disabled),
-html body .okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled){
+html body .okla-dbb .okla-dbb__btn:not(:disabled){
  border:1px solid var(--okla-commerce-cart)!important;
  border-radius:8px!important;
  background:var(--okla-commerce-cart)!important;
@@ -118,7 +118,7 @@ html body .okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled){
 }
 html body.ok89-detail.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary:not(:disabled):is(:hover,:focus-visible),
 html body .okla-m-buybar .okla-m-buybar__btn:not(:disabled):is(:hover,:focus-visible,:active),
-html body .okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled):is(:hover,:focus-visible){
+html body .okla-dbb .okla-dbb__btn:not(:disabled):is(:hover,:focus-visible){
  border-color:var(--okla-commerce-cart-hover)!important;
  background:var(--okla-commerce-cart-hover)!important;
  background-color:var(--okla-commerce-cart-hover)!important;
@@ -127,7 +127,7 @@ html body .okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled):is(:hover,:focu
 }
 html body.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary .ok99-cart-graphic,
 html body .okla-m-buybar .okla-m-buybar__btn .okla-m-buybar__icon,
-html body .okla-dbb .okla-dbb__btn:not(.is-watch) svg{
+html body .okla-dbb .okla-dbb__btn svg{
  display:none!important;
 }
 
@@ -192,19 +192,19 @@ html body:not(.okla-cards-none) #content#content .okla-cards.okla-cards:not(#okl
    identical green. The detail module still exposes its older, brighter green,
    so pin both rendered controls to the commerce palette in this final pass. */
 html body.ok89-detail.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary:not(:disabled),
-html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled){
+html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(:disabled){
  border-color:#49a700!important;
  background:#49a700!important;
  background-color:#49a700!important;
 }
-html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled),
-html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled) :is(span,svg,i){
+html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(:disabled),
+html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(:disabled) :is(span,svg,i){
  color:#fff!important;
  -webkit-text-fill-color:#fff!important;
  stroke:currentColor!important;
 }
 html body.ok89-detail.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary:not(:disabled):is(:hover,:focus-visible,:active),
-html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(.is-watch):not(:disabled):is(:hover,:focus-visible,:active){
+html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(:disabled):is(:hover,:focus-visible,:active){
  border-color:var(--oks-blue,#0859d8)!important;
  background:var(--oks-blue,#0859d8)!important;
  background-color:var(--oks-blue,#0859d8)!important;
