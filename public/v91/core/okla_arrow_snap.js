@@ -1,15 +1,16 @@
 /* OKLA – the arrows of the product rows (the blue tabs at the content's edge) on whole screen pixels.
    The PC page is zoomed proportionally (--okla-dz, e.g. 0.8578 at 1647 px), so the 21 x 84 tab and its 9 x 15 triangle
    land on fractions of a pixel and their edges smear. Here each tab gets a size that is a whole number of screen
-   pixels, sits exactly 1 screen pixel inside the content's edge (the pixel gap: the island's outline, then one white
-   pixel, then the tab), and its triangle gets whole pixels too: as many free pixels above as below it, and across it
+   pixels, sits right against the content's edge (the island's outline, then the tab, no white
+   pixel between them), and its triangle gets whole pixels too: as many free pixels above as below it, and across it
    one pixel more on the side away from its tip (the optical middle). Measured again on resize and
    when rows appear. */
 (function(){
  'use strict';
  if(window.__oklaArrowSnap)return;window.__oklaArrowSnap=true;
  var SEL='.okla-slider-shell>.okla-slider-controls>.okla-slider-prev,.okla-slider-shell>.okla-slider-controls>.okla-slider-next,#okla-cart-recs .ocr-arrow';
- var GAP=1;
+ /* flush against the content's edge: the white pixel once left between the outline and the tab read as a gap */
+ var GAP=0;
  function set(el,k,v){el.style.setProperty(k,v,'important')}
  /* the tab's sizes from the page's zoom (read from its parent, so the tab's own zoom does not matter) */
  function prepare(b){
