@@ -31,7 +31,8 @@
   var hdr=document.getElementById('header');
   /* only at the top of the page: further down the first thing under the (pinned) header is mid-page */
   if(!hdr||(window.scrollY||0)>2)return;
-  if(!PHONE.matches){if(moved){moved.style.removeProperty('margin-top');moved=null}return}
+  /* the homepage under the blue navbar: its banner touches the bar, no gap */
+  if(!PHONE.matches||(document.body.classList.contains('type-index')&&document.documentElement.classList.contains('okla-bb-nav'))){if(moved){moved.style.removeProperty('margin-top');moved=null}return}
   var h=hdr.getBoundingClientRect();if(!h.height||h.bottom<=0)return;
   var f=first(hdr,h.bottom);if(!f)return;
   /* only the first thing right under the header is aligned, by a small step (never content further down, never
