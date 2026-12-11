@@ -27,4 +27,12 @@
   --oks-tile-hover:#e6ebf2;
   --oks-radius:8px;
   --oks-radius-tile:10px;
+  /* chips (row filters, category sorting, facets): Alza's filter chips - white pill, grey line, dark text; the picked
+     one pale blue with a navy line (the line drawn inside, so nothing moves) */
+  --oks-chip-h:34px;
+  --oks-chip-line:#c8cfd8;
+  --oks-chip-hover:#f3f5f8;
+  --oks-chip-on-bg:#e8f0fc;
+  --oks-chip-on-line:#1d3c78;
+  --oks-chip-font:500 13.5px/1 "Open Sans",Arial,sans-serif;
 }

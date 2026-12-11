@@ -496,21 +496,95 @@ function productActions(buy,micro){
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  /* Do not invoke init again on window.load; the native nodes have already moved. */
 })();
-/* Shoptet's own "Související produkty" (the products set as related in the admin): its native switcher (grey round
-   p-prev / p-next, all cards wrapped onto a second row) did not work with the theme's cards; the row becomes the
-   homepage's slider instead (the loader's sliderFor: the same blue tab arrows at the content's edges, one row). */
+/* Shoptet's own "Související produkty" (the products set as related in the admin) as the homepage's product row (the
+   loader's sliderFor: the same blue tab arrows at the content's edges, one row; Shoptet's own switcher did not work
+   with the theme's cards). On PC always six cards side by side (data-okla-six), with the category chips above it like
+   the homepage rows: "Doporučené" - the related products, then the product's own categories and the homepage's
+   products, twelve at most - and the shop's categories with at least four products (okla_live_catalog.js), each loaded
+   when picked: real cards read from the category page, cached 10 minutes (the same cache as the homepage chips). */
 (function(){
  'use strict';
  if(window.__oklaNativeRelated)return;window.__oklaNativeRelated=true;
- var tries=0;
+ var MAX=12,tries=0;
+ function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+ function pathOf(u){try{return new URL(u,location.origin).pathname}catch(e){return ''}}
+ function liveCards(path){
+  var key='okla-related:'+path,cached=null;
+  try{cached=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
+  if(cached&&cached.t>Date.now()-600000)return Promise.resolve(cached.cards);
+  return fetch(path,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
+   var doc=new DOMParser().parseFromString(html,'text/html');
+   var cards=[].slice.call(doc.querySelectorAll('.products .product')).filter(function(c){return c.querySelector('a.name, a.image')&&!c.closest('.products-inline,#productsTop')}).map(function(c){
+    var a=c.querySelector('a.name')||c.querySelector('a.image');return {url:pathOf(a.getAttribute('href')),html:c.outerHTML};
+   });
+   try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),cards:cards}))}catch(e){}
+   return cards;
+  }).catch(function(){return []});
+ }
+ function cardFrom(html){
+  var t=document.createElement('template');t.innerHTML=html.trim();var card=t.content.firstElementChild;
+  if(card){delete card.dataset.oklaCardsDone;card.removeAttribute('data-okla-clone');card.removeAttribute('data-okla-loop');card.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
+  return card;
+ }
+ /* the cards of several lists in order, each product once, never the product of this page */
+ function pick(lists){
+  var seen={},out=[];seen[location.pathname]=1;
+  lists.forEach(function(l){(l||[]).forEach(function(c){if(c&&c.url&&!seen[c.url]&&out.length<MAX){seen[c.url]=1;out.push(c)}})});
+  return out;
+ }
+ /* the product's categories from the breadcrumbs, the closest first */
+ function ownCats(){
+  var out=[];
+  document.querySelectorAll('.breadcrumbs a[href], #navigation-breadcrumbs a[href], [itemtype*="BreadcrumbList"] a[href]').forEach(function(a){
+   var p=pathOf(a.getAttribute('href'));if(p&&p!=='/'&&p!==location.pathname&&/^\/[^/]+\/$/.test(p)&&out.indexOf(p)<0)out.push(p);
+  });
+  return out.reverse();
+ }
+ function build(group,heading,list){
+  var g=el('div',group.className.replace(/\bokla-[\w-]+\b/g,'').replace(/\s+/g,' ').trim());
+  g.setAttribute('data-okla-six','');
+  list.forEach(function(c){var card=cardFrom(c.html);if(card)g.appendChild(card)});
+  return g;
+ }
+ function swap(heading,group,list){
+  var old=heading.nextElementSibling;if(!old||!old.classList.contains('okla-slider-shell')||!list.length)return;
+  old.querySelectorAll('.okla-slider-track').forEach(function(t){try{if(t.__oklaSlider&&t.__oklaSlider.destroy)t.__oklaSlider.destroy()}catch(e){}});
+  var g=build(group,heading,list);
+  old.parentNode.insertBefore(g,old);old.remove();
+  try{window.__oklaSliderFor(g,heading)}catch(e){}
+ }
  function run(){
   var group=document.querySelector('#content .p-detail>.products-related'),heading=group&&group.previousElementSibling;
   if(!group)return;
   if(group.closest('.okla-slider-shell'))return;
-  if(!window.__oklaSliderFor||!heading||!heading.classList.contains('products-related-header')){if(++tries<40)setTimeout(run,150);return}
+  if(!window.__oklaSliderFor||!heading||!heading.classList.contains('products-related-header')||(typeof window.__oklaChipCats!=='function'&&tries<20)){if(++tries<40)setTimeout(run,150);return}
   group.classList.remove('p-switchable');
   var browse=group.parentNode.querySelector(':scope>.browse-p');if(browse)browse.hidden=true;
+  var proto=group.cloneNode(false);
+  var related=[].filter.call(group.children,function(c){return c.classList.contains('product')}).map(function(c){var a=c.querySelector('a.name')||c.querySelector('a.image');return {url:a?pathOf(a.getAttribute('href')):'',html:c.outerHTML}});
+  group.setAttribute('data-okla-six','');
   try{window.__oklaSliderFor(group,heading)}catch(e){}
+  var full=null;
+  function recommended(){
+   if(!full)full=Promise.all(ownCats().map(liveCards).concat([liveCards('/')])).then(function(ls){return pick([related].concat(ls))});
+   return full;
+  }
+  var sources=[{label:'Doporučené',load:recommended}];
+  var cats=typeof window.__oklaChipCats==='function'?window.__oklaChipCats(4):[];
+  cats.forEach(function(c){sources.push({label:c.label,load:function(){return liveCards(c.href).then(function(l){return pick([l])})}})});
+  var current=0,token=0;
+  if(sources.length>1){
+   var chips=el('div','okla-row-chips okla-bt__chips');chips.setAttribute('role','tablist');chips.setAttribute('aria-label','Výběr kategorie');
+   sources.forEach(function(s,i){var ch=el('button','okla-bt__chip'+(i===0?' is-active':''),s.label);ch.type='button';ch.setAttribute('role','tab');ch.setAttribute('aria-selected',String(i===0));ch.addEventListener('click',function(){show(i)});chips.appendChild(ch)});
+   heading.classList.add('okla-has-chips');heading.appendChild(chips);
+  }
+  function show(i,force){
+   if(i===current&&!force)return;current=i;var my=++token;
+   if(chips)[].forEach.call(chips.children,function(ch,j){ch.classList.toggle('is-active',i===j);ch.setAttribute('aria-selected',String(i===j))});
+   sources[i].load().then(function(list){if(my===token&&list.length)swap(heading,proto,list)});
+  }
+  /* "Doporučené" filled up to twelve as soon as the lists are there (usually before the row is reached) */
+  recommended().then(function(list){if(current===0&&list.length>related.length)show(0,true)});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();

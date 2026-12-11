@@ -12,21 +12,9 @@
  var SHORT={'Flipper Zero a příslušenství':'Flipper Zero','Měřicí přístroje':'Měřicí přístroje','Vývojové desky a moduly':'Vývojové desky','Počítačové příslušenství':'PC příslušenství','Měřicí technika a nářadí':'Měřicí technika','Elektronické multitooly':'Multitooly','Designové gadgety':'Gadgety','Endoskopy a inspekční kamery':'Endoskopy','Praktické vychytávky':'Vychytávky','Projektory a obraz':'Projektory'};
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function pathOf(u){try{return new URL(u,location.origin).pathname}catch(e){return ''}}
- function cats(){
-  var out=[],seen={};
-  document.querySelectorAll('#okla-catbar a.okcb-link[href], #navigation .menu-level-1>li>a[href]').forEach(function(a){
-   var p=pathOf(a.getAttribute('href')),t=(a.textContent||'').replace(/\s+/g,' ').trim();
-   if(!p||p==='/'||!t||/^\/(kontakt|blog|nase-novinky|newsroom)/.test(p))return;
-   if(seen[p]){if(t.length>(seen[p].full||'').length)seen[p].full=t;return}
-   var c={label:SHORT[t]||t,href:p,full:t};seen[p]=c;out.push(c);
-  });
-  /* only categories with at least four products (a row of one or two would just repeat them): counted in the shop's
-     catalogue (okla_v86_catalog.js), the category's full name taken from the shop's menu */
-  var cat=window.OKLA_V86_CATALOG,count={};
-  if(cat){Object.keys(cat).forEach(function(k){var p=cat[k];if(p&&p.defaultCategory){var n=norm(p.defaultCategory);count[n]=(count[n]||0)+1}});
-   out=out.filter(function(c){var full=c.full||c.label;return (count[norm(full)]||0)>=4})}
-  return out.slice(0,8);
- }
+ /* the shop's categories with at least four products, from the shared list (okla_live_catalog.js: the menu's
+    categories with their current product counts) */
+ function cats(){return typeof window.__oklaChipCats==='function'?window.__oklaChipCats(4).slice(0,8):[]}
  function norm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
  /* real product cards of a shop page, cached 10 minutes (same key and format as the product page's rows) */
  function liveCards(path){

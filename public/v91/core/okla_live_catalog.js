@@ -137,6 +137,26 @@
   try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&c.items&&c.items.length)return c}catch(e){}
   return null;
  }
+ /* the shop's top categories for the category chips above the product rows (homepage, product page): the menu's
+    categories in its order with the menu's short names, each with its number of products from this index (every
+    product of every category listing; before the first reading, the numbers of 11 Dec 2026). Only those with at
+    least `min` products: a chip of one or two products would show a nearly empty row. One list for every row. */
+ var CHIP_FALLBACK={'/merici-pristroje/':28,'/vyvojove-desky/':14,'/pocitacove-prislusenstvi/':7,'/flipper-zero/':7,'/endoskopy/':4,'/autoelektronika/':4,'/chytra-elektronika/':3,'/mikroskopy/':3};
+ function normName(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+ window.__oklaChipCats=function(min){
+  var counts={},stored=load(),out=[],seen={};
+  if(stored)stored.items.forEach(function(it){var k=normName(it.defaultCategory);if(k)counts[k]=(counts[k]||0)+1});
+  [].slice.call(document.querySelectorAll('#navigation .menu-level-1>li>a[href]')).forEach(function(a){
+   var h=path(a.getAttribute('href'));
+   if(!h||h==='/'||!/^\/[^/]+\/$/.test(h)||NOT_CATEGORY.test(h)||seen[h])return;seen[h]=1;
+   var label=text(a),full=a.getAttribute('title')||a.getAttribute('aria-label')||label,n;
+   if(stored){var f=normName(full),l=normName(label);Object.keys(counts).some(function(k){if(k===f||k===l||k.indexOf(l+' ')===0){n=counts[k];return true}return false})}
+   if(n==null)n=CHIP_FALLBACK[h];
+   if(n!=null&&n<(min||1))return;
+   out.push({label:label,full:full,href:h,count:n});
+  });
+  return out;
+ };
  /* the index the Okla service builds from the same listings every 30 minutes (one small JSON, ~8 kB): a phone no
     longer downloads and parses every category page itself; when the service does not answer within 5 s (asleep,
     unreachable) the listings are read here as before */
