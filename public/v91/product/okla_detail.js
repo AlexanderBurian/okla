@@ -218,7 +218,7 @@ function productActions(buy,micro){
   for(var i=1;i<=5;i++){
    var filled=score!==null&&i<=Math.round(score),star=document.createElementNS(NS,'svg');
    star.classList.add('ok99-star');if(filled)star.classList.add('is-filled');
-   star.setAttribute('viewBox','0 0 24 24');star.setAttribute('aria-hidden','true');
+   star.setAttribute('viewBox','0 0 24 24');star.setAttribute('aria-hidden','true');star.setAttribute('data-okla-nogrid','');
    var path=document.createElementNS(NS,'path');path.setAttribute('d','M12 2.7 14.86 8.5l6.4.93-4.63 4.51 1.09 6.37L12 17.3l-5.72 3.01 1.09-6.37-4.63-4.51 6.4-.93L12 2.7Z');
    star.append(path);stars.append(star);
   }
@@ -254,6 +254,35 @@ function productActions(buy,micro){
   [['pros',pros],['cons',cons]].forEach(function(g){if(!g[1].length)return;var ul=el('ul','ok97-vote-'+g[0]);g[1].forEach(function(x){ul.append(el('li',null,x))});grid.append(ul)});
   body.append(grid);
  }
+ var REVIEW_ICONS={
+  pen:['M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Z','M20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z'],
+  thumb:['M2 10h3.6v11H2Z','M7.6 21h9.1c.95 0 1.77-.67 1.96-1.6l1.6-7.8A2 2 0 0 0 18.3 9.2h-5.1l.86-4.06A1.85 1.85 0 0 0 11 4.05L7.6 9.4Z'],
+  chat:['M4.5 3.5h15a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.6c-.5.4-1.2.04-1.2-.6v-3h.3A2.5 2.5 0 0 1 2 15V6a2.5 2.5 0 0 1 2.5-2.5Z'],
+  cal:['M7 2.5a1 1 0 0 1 2 0V4h6V2.5a1 1 0 1 1 2 0V4h1.5A2.5 2.5 0 0 1 21 6.5v12a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4H7V2.5ZM5 9.5v9c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5v-9H5Z'],
+  shield:['M12 2.2 4.2 5.1v5.8c0 4.9 3.3 9.3 7.8 10.9 4.5-1.6 7.8-6 7.8-10.9V5.1L12 2.2Zm-1.15 13.4-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z'],
+  star:['M12 2.7 14.86 8.5l6.4.93-4.63 4.51 1.09 6.37L12 17.3l-5.72 3.01 1.09-6.37-4.63-4.51 6.4-.93L12 2.7Z']
+ };
+ function reviewIcon(name){
+  var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('data-okla-nogrid','');
+  s.classList.add('ok97-ri','ok97-ri--'+name);
+  REVIEW_ICONS[name].forEach(function(d){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill-rule','evenodd');s.append(p)});
+  return s;
+ }
+ function reviewStats(summary,data,votes){
+  var tally={},total=0;
+  qa('.rate-list',summary).forEach(function(r){var k=Number(q('.rate-count',r)?.dataset.n)||0;tally[r.getAttribute('data-score')]=k;total+=k});
+  var written=votes?qa('.vote-wrap',votes).length:0,latest=null;
+  if(votes)qa('.vote-time',votes).forEach(function(t){var m=t.textContent.match(/(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})/);if(m){var d=new Date(+m[3],m[2]-1,+m[1]);if(!latest||d>latest)latest=d}});
+  var items=[];
+  if(total)items.push(['thumb',Math.round(((tally[5]||0)+(tally[4]||0))/total*100)+' %','hodnocení 4 a 5 hvězdiček']);
+  items.push(['chat',String(written),written===1?'slovní recenze':written>1&&written<5?'slovní recenze':'slovních recenzí']);
+  if(latest)items.push(['cal',latest.getDate()+'. '+(latest.getMonth()+1)+'. '+latest.getFullYear(),'poslední hodnocení']);
+  items.push(['shield','24 měsíců','záruka na produkt']);
+  items.push(['star',String(data.count),'hodnocení celkem']);
+  var box=el('div','ok97-review-stats');
+  items.slice(0,4).forEach(function(it){var st=el('div','ok97-review-stat ok97-review-stat--'+it[0]);st.append(reviewIcon(it[0]),el('strong',null,it[1]),el('span',null,it[2]));box.append(st)});
+  summary.append(box);summary.classList.add('has-stats');
+ }
  function reviewSection(detail){
   if(q('.ok97-review-block'))return;
   var content=q('#tab-content'),data=ratingData(detail);
@@ -265,13 +294,16 @@ function productActions(buy,micro){
   section.append(el('h2','ok97-review-title','Hodnocení zákazníků'));
   var summary=el('div','ok97-review-summary'),scoreBox=el('div','ok97-review-score');
   scoreBox.append(el('strong',data.score===null?'is-empty':null,data.score===null?'Bez hodnocení':data.score.toLocaleString('cs-CZ',{minimumFractionDigits:1,maximumFractionDigits:1})),reviewStars(data.score));
-  scoreBox.append(el('span',null,data.count?('Hodnotilo '+data.count+' '+(data.count===1?'zákazník':'zákazníků')):'Produkt zatím nikdo nehodnotil'));
+  var cnt=el('span','ok97-review-count'),n=data.count;
+  if(n)cnt.append(n===1?'Hodnotil ':n<5?'Hodnotili ':'Hodnotilo ',el('b',null,n+' '+(n===1?'zákazník':n<5?'zákazníci':'zákazníků')));
+  else cnt.textContent='Produkt zatím nikdo nehodnotil';
+  scoreBox.append(cnt);
+  /* Alza: the "Napsat recenzi" button sits under the average, in the same column */
   var action=el('div','ok97-review-action');
-  action.append(el('strong',null,'Máte s produktem zkušenost?'),el('span',null,'Pomozte ostatním zákazníkům s výběrem.'));
   var nativeReview=q('button.js-ratingDialogTrigger',data.wrap)||qa('a[href]',detail).find(a=>/napsat (recenzi|hodnocení)|přidat hodnocení/i.test(a.textContent||'')&&!a.getAttribute('href')?.startsWith('javascript:'));
   if(nativeReview){
    nativeReview.classList.add('ok97-write-review');nativeReview.textContent='Napsat recenzi';
-   var icon=document.createElementNS(NS,'svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');var pp=document.createElementNS(NS,'path');pp.setAttribute('d','M4 20h4l11-11-4-4L4 16v4z M13 7l4 4');icon.append(pp);nativeReview.prepend(icon);action.append(nativeReview);
+   nativeReview.prepend(reviewIcon('pen'));action.append(nativeReview);
   }
   /* written reviews: Shoptet's own form (#rate-form, name, e-mail, review, stars) opens under the summary with
      "Napsat recenzi"; it is the native form, so Shoptet's validation, consent and sending stay as they are */
@@ -284,8 +316,7 @@ function productActions(buy,micro){
    rateForm.classList.remove('js-hidden');rateForm.removeAttribute('hidden');formBox.append(rateForm);
    var writeBtn=el('button','btn btn--link ok97-write-review');writeBtn.type='button';
    writeBtn.setAttribute('aria-expanded','false');writeBtn.setAttribute('aria-controls','ok97-review-form');
-   var wIcon=document.createElementNS(NS,'svg');wIcon.setAttribute('viewBox','0 0 24 24');wIcon.setAttribute('aria-hidden','true');var wp=document.createElementNS(NS,'path');wp.setAttribute('d','M4 20h4l11-11-4-4L4 16v4z M13 7l4 4');wIcon.append(wp);
-   writeBtn.append(wIcon,document.createTextNode('Napsat recenzi'));
+   writeBtn.append(reviewIcon('pen'),document.createTextNode('Napsat recenzi'));
    writeBtn.addEventListener('click',function(){
     formBox.hidden=!formBox.hidden;writeBtn.setAttribute('aria-expanded',formBox.hidden?'false':'true');
     if(!formBox.hidden){formBox.scrollIntoView({block:'start',behavior:'smooth'});setTimeout(function(){var f=q('input[name="fullName"]',formBox);if(f)f.focus({preventScroll:true})},350)}
@@ -294,12 +325,16 @@ function productActions(buy,micro){
   }
   /* already rated from this device: Shoptet sends no form, so say thanks instead of an empty box */
   if(!rateForm&&!nativeReview&&/již jste hlasovali/i.test(q('#ratingTab .stars-label')?.textContent||'')){
-   action.replaceChildren(el('strong',null,'Děkujeme za vaše hodnocení'),el('span',null,'Tento produkt jste už ohodnotili. Recenze se zobrazí po kontrole.'));
+   action.replaceChildren(el('span','ok97-review-thanks','Děkujeme, tento produkt jste už ohodnotili. Recenze se zobrazí po kontrole.'));
   }
+  if(action.childNodes.length)scoreBox.append(action);
   /* the per-score bars (Shoptet's #ratingWrapper .votes) between the average and the call to action, as on Alza */
   var bars=q('#ratingTab .votes');
-  if(bars&&data.count){var barsBox=el('div','ok97-review-bars');barsBox.append(bars);summary.append(scoreBox,barsBox,action);summary.classList.add('has-bars')}
-  else summary.append(scoreBox,action);
+  if(bars&&data.count){
+   qa('.rate-list',bars).forEach(function(r){var c=q('.rate-count',r);if(!c)return;var k=parseInt(c.textContent,10)||0;c.dataset.n=k;c.textContent=k+' ×';r.append(c)});
+   var barsBox=el('div','ok97-review-bars');barsBox.append(bars);summary.append(scoreBox,barsBox);summary.classList.add('has-bars');
+  }
+  else summary.append(scoreBox);
   section.append(summary);
   if(formBox){
    section.append(formBox);
@@ -312,6 +347,7 @@ function productActions(buy,micro){
   var nativeTab=q('#ratingTab');
   if(nativeVotes&&nativeVotes.querySelector('.vote-wrap')){nativeVotes.classList.add('ok97-native-reviews');section.append(nativeVotes);qa('.vote-wrap',nativeVotes).forEach(alzaReview)}
   else nativeVotes=null;
+  if(data.count)reviewStats(summary,data,nativeVotes);
   if(nativeTab){nativeTab.classList.add('okla-ptab-hidden');var nl=q('ul.p-detail-tabs a[href$="#ratingTab"]');if(nl&&nl.closest('li'))nl.closest('li').classList.add('okla-ptab-hidden')}
   else section.append(el('div','ok97-review-empty',data.count?'Zatím tu nejsou žádné slovní recenze. Napište první.':'Buďte první, kdo tento produkt ohodnotí.'));
   content.append(section);
