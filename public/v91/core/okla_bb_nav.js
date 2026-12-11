@@ -112,8 +112,21 @@
    var st=d.createElement('style');st.setAttribute('data-okla-bb','');st.textContent=SHADOW;r.appendChild(st);
   });
  }
+ function crumbs(){
+  var bc=d.querySelector('.overall-wrapper>.breadcrumbs-wrapper'),c=d.getElementById('content');
+  if(!bc||!c||!d.body||/\b(in-kosik|in-krok-1|in-krok-2|type-index)\b/.test(d.body.className))return;
+  bc.classList.add('okla-bb-crumbs');c.insertBefore(bc,c.firstChild);
+ }
+ var TITLES={cs:'Váš košík',sk:'Váš košík',en:'Your cart',hu:'Az Ön kosara',pl:'Twój koszyk',de:'Ihr Warenkorb'};
+ function cartTitle(){
+  if(!d.body||!/\bin-kosik\b/.test(d.body.className)||d.querySelector('.okla-bbc-title'))return;
+  var ci=d.querySelector('.cart-inner:not(.cart-empty)');if(!ci||!ci.parentNode)return;
+  var l=(d.documentElement.lang||'cs').slice(0,2).toLowerCase();
+  ci.parentNode.insertBefore(el('h1','okla-bbc-title',TITLES[l]||TITLES.cs),ci);
+ }
  function run(){
   d.documentElement.classList.add('okla-bb-nav');
+  crumbs();cartTitle();
   whiteLogo();pcAccount();
   if(phone.matches){buildPhone();fillChips();updateBadge()}
   var bb=d.getElementById('okla-v61-bottom');
