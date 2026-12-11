@@ -13,6 +13,9 @@
  /* kept 3 hours: the shop's own pages show the current price and stock anyway; this index only feeds search, the cart
     drawer and suggestions, so reading every category again every 30 minutes cost phones more than it gave */
  var KEY='okla-live-catalog-v3',TTL=3*60*60*1000;
+ /* an index read before this moment is dropped at once, wherever it comes from: on 12 Dec 2026 00:05 every product
+    photo got a new address, and an older index kept showing the old photos for up to three hours */
+ var FRESH_AFTER=Date.UTC(2026,11,11,23,10);
  /* v3: the product addresses were shortened (an index read before that still had the long ones) */
  try{localStorage.removeItem('okla-live-catalog-v2')}catch(e){}
  var FALLBACK_CATS=['/vyvojove-desky/','/chytra-elektronika/','/merici-pristroje/','/endoskopy/','/pocitacove-prislusenstvi/','/mikroskopy/','/autoelektronika/','/flipper-zero/'];
@@ -136,7 +139,7 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
  }
  function load(){
-  try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&c.items&&c.items.length)return c}catch(e){}
+  try{var c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&c.items&&c.items.length&&c.t>FRESH_AFTER)return c}catch(e){}
   return null;
  }
  /* the shop's top categories for the category chips above the product rows (homepage, product page): the menu's
@@ -202,7 +205,7 @@
    clearTimeout(timer);if(!r.ok)throw new Error(r.status);return r.json();
   }).then(function(d){
    var items=d&&d.items;
-   if(!items||items.length<10||!(d.t>Date.now()-TTL))throw new Error('stale');
+   if(!items||items.length<10||!(d.t>Date.now()-TTL)||!(d.t>FRESH_AFTER))throw new Error('stale');
    items.forEach(function(it){it.url=location.origin+path(it.url)});
    /* kept as the guest prices; the customer's are worked out on every page */
    var mine=forCustomer(items,pct);merge(mine,true);
