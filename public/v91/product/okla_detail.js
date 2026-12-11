@@ -244,10 +244,13 @@ function productActions(buy,micro){
   if(stars){var row=el('div','ok97-vote-stars');row.append(stars);var hdr=q('.vote-header',v);if(hdr)hdr.after(row)}
   var body=q('.vote-content',v);if(!body)return;
   var tmp=document.createElement('div');tmp.innerHTML=body.innerHTML.replace(/<br\s*\/?>/gi,'\n');
-  var lines=(tmp.textContent||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  var all=(tmp.textContent||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  /* a line that is only "+" or "−" (an empty pro / con) says nothing: leave it out */
+  var lines=all.filter(function(l){return !/^[+＋\-−–.\s]+$/.test(l)});
+  if(!lines.length){body.remove();return}
   var pros=[],cons=[],rest=[];
   lines.forEach(function(l){var m=l.match(/^([+＋]|[-−–])\s*(.+)$/);if(m){(/[+＋]/.test(m[1])?pros:cons).push(m[2])}else rest.push(l)});
-  if(!pros.length&&!cons.length)return;
+  if(!pros.length&&!cons.length){if(lines.length!==all.length)body.textContent=rest.join(' ');return}
   body.replaceChildren();
   if(rest.length)body.append(el('p','ok97-vote-text',rest.join(' ')));
   var grid=el('div','ok97-vote-pc');
