@@ -15,10 +15,13 @@
  }
  function el(tag,cls,text){var e=d.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  var base=window.__oklaAssetBase||'';
- /* the logo on the blue: the same logo, white tag and blue letters */
+ /* the PC bar on white with black text and icons (an experiment): false gives the blue bar back */
+ var LIGHT=true;
+ if(LIGHT)d.documentElement.classList.add('okla-bb-light');
+ /* the logo on the blue: the same logo, white tag and blue letters (on the white PC bar the usual blue logo) */
  function whiteLogo(){
   d.querySelectorAll('#header .site-name img,#okla-bbm .okla-bbm__logo img').forEach(function(img){
-   if(img.getAttribute('data-okla-bb'))return;img.setAttribute('data-okla-bb','1');img.src=base+'v91/img/okla-logo-white.png';
+   if(img.getAttribute('data-okla-bb'))return;img.setAttribute('data-okla-bb','1');img.src=base+'v91/img/'+(LIGHT&&img.closest('#header')?'okla-logo.png':'okla-logo-white.png');
   });
  }
  /* the phone bar's buttons reuse the old bottom bar's panels (the bar itself is hidden) */
@@ -91,21 +94,21 @@
     "Přihlásit se"), the cart's count on a yellow dot */
  var F='"Open Sans",Arial,sans-serif';
  var SHADOW='@media (min-width:992px){'+
-  '.face{background:transparent!important;color:#fff!important}'+
+  '.face{background:transparent!important;color:var(--obb-ink,#fff)!important}'+
   /* no hover or focus plate behind the account and the cart */
   '.face,.face:hover,:host(:hover) .face,:host(:focus-within) .face,.face:focus-visible{background:transparent!important;background-color:transparent!important;box-shadow:none!important;outline:0!important}'+
-  '.avatar,.icon{color:#fff!important}'+
+  '.avatar,.icon{color:var(--obb-ink,#fff)!important}'+
   '.face:has(.avatar){padding:0 12px 0 8px!important;gap:9px!important}'+
   '.avatar,.avatar svg{width:26px!important;height:26px!important}'+
   '.copy{display:flex!important;flex-direction:column!important;gap:3px!important}'+
-  '.copy::before{content:"Účet";display:block;font:400 12px/1 '+F+';color:#fff}'+
-  '.sub,.sub.member{color:#fff!important;font:700 14px/1 '+F+'!important}'+
+  '.copy::before{content:"Účet";display:block;font:400 12px/1 '+F+';color:var(--obb-ink,#fff)}'+
+  '.sub,.sub.member{color:var(--obb-ink,#fff)!important;font:700 14px/1 '+F+'!important}'+
   '.count,.count *{color:#111!important;-webkit-text-fill-color:#111!important}.count text,.count tspan{fill:#111!important;color:#111!important}'+
   '.count{background:#ffd400!important;color:#111!important;box-shadow:none!important;top:-6px!important;right:-8px!important}'+
   /* line pictograms like the reference's: the cart, the person in a circle */
   '.icon svg,.avatar svg{opacity:0!important}'+
   '.icon,.avatar{position:relative!important}'+
-  '.icon::before,.avatar::before{content:"";position:absolute;inset:0;background:#fff;-webkit-mask:var(--bb-ic) center/100% 100% no-repeat;mask:var(--bb-ic) center/100% 100% no-repeat}'+
+  '.icon::before,.avatar::before{content:"";position:absolute;inset:0;background:var(--obb-ink,#fff);-webkit-mask:var(--bb-ic) center/100% 100% no-repeat;mask:var(--bb-ic) center/100% 100% no-repeat}'+
   ".icon{--bb-ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 3.4h2.4l2.5 11.3a1.6 1.6 0 0 0 1.6 1.25h8.6a1.6 1.6 0 0 0 1.55-1.2L20.9 7.2H5.4'/%3E%3Ccircle cx='9.6' cy='19.6' r='1.45'/%3E%3Ccircle cx='17' cy='19.6' r='1.45'/%3E%3C/svg%3E\")}"+
   ".avatar{--bb-ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Ccircle cx='12' cy='9.6' r='3.1'/%3E%3Cpath d='M6.3 18.4c1.2-2.4 3.3-3.6 5.7-3.6s4.5 1.2 5.7 3.6'/%3E%3C/svg%3E\")}"+
  '}';
