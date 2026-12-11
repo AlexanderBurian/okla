@@ -75,11 +75,25 @@
   var b=d.querySelector('#okla-bbm .okla-bbm__badge');if(!b)return;var n=cartCount();
   b.textContent=n>99?'99+':String(n);b.hidden=!n;
  }
- /* PC: the account button's two lines ("Účet" over "Přihlásit se") as on the reference */
+ /* PC: the account and the cart are drawn in their own shadow (okla_header_template103.js), out of reach of the page's
+    stylesheets: a small style of their own inside it - white on the blue, the account in two lines ("Účet" over
+    "Přihlásit se"), the cart's count on a yellow dot */
+ var F='"Open Sans",Arial,sans-serif';
+ var SHADOW='@media (min-width:992px){'+
+  '.face{background:transparent!important;color:#fff!important}'+
+  '.avatar,.icon{color:#fff!important}'+
+  '.face:has(.avatar){padding:0 12px 0 8px!important;gap:9px!important}'+
+  '.avatar,.avatar svg{width:26px!important;height:26px!important}'+
+  '.copy{display:flex!important;flex-direction:column!important;gap:3px!important}'+
+  '.copy::before{content:"Účet";display:block;font:400 12px/1 '+F+';color:#fff}'+
+  '.sub,.sub.member{color:#fff!important;font:700 14px/1 '+F+'!important}'+
+  '.count{background:#ffd400!important;color:#111!important;box-shadow:none!important}'+
+ '}';
  function pcAccount(){
-  var b=d.querySelector('#header .okla-header-account');if(!b||b.querySelector('.okla-bb-acc-kicker'))return;
-  var face=b.querySelector('okla-action-face')||b;
-  var k=el('span','okla-bb-acc-kicker','Účet');k.setAttribute('aria-hidden','true');face.insertBefore(k,face.firstChild);
+  d.querySelectorAll('#header okla-action-face').forEach(function(h){
+   var r=h.shadowRoot;if(!r||r.querySelector('style[data-okla-bb]'))return;
+   var st=d.createElement('style');st.setAttribute('data-okla-bb','');st.textContent=SHADOW;r.appendChild(st);
+  });
  }
  function run(){
   d.documentElement.classList.add('okla-bb-nav');
@@ -94,6 +108,6 @@
  if(phone.addEventListener)phone.addEventListener('change',run);
  /* the cart's count changes without a reload (adding to the cart): the badge follows the shop's own counters */
  var q=false;
- try{new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;updateBadge();whiteLogo()})}).observe(d.getElementById('header')||d.documentElement,{childList:true,subtree:true,characterData:true})}catch(e){}
+ try{new MutationObserver(function(){if(q)return;q=true;requestAnimationFrame(function(){q=false;updateBadge();whiteLogo();pcAccount()})}).observe(d.getElementById('header')||d.documentElement,{childList:true,subtree:true,characterData:true})}catch(e){}
  try{d.addEventListener('ShoptetCartUpdated',function(){setTimeout(updateBadge,50)})}catch(e){}
 })();
