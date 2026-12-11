@@ -594,3 +594,19 @@ function productActions(buy,micro){
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
 })();
+
+/* Product pages: the breadcrumbs move into the product zone (the white product card), as its first line. */
+(function(){
+ 'use strict';
+ function move(){
+  var b=document.body;if(!b||!b.classList.contains('type-detail'))return true;
+  var crumbs=document.querySelector('.overall-wrapper>.breadcrumbs-wrapper'),zone=document.querySelector('#content .p-detail');
+  if(document.querySelector('.p-detail>.breadcrumbs-wrapper'))return true;
+  if(!crumbs||!zone)return false;
+  crumbs.classList.add('okla-zone-crumbs');
+  zone.insertBefore(crumbs,zone.firstChild);
+  return true;
+ }
+ function start(){if(move())return;var n=0,t=setInterval(function(){if(move()||++n>20)clearInterval(t)},150)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
