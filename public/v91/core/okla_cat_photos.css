@@ -20,8 +20,9 @@ html body #content-wrapper aside.sidebar.sidebar-left #categories .topic>a.okla-
    name was squeezed into a 9px column, one letter under another) */
 html body #content-wrapper aside.sidebar.sidebar-left #categories .topic>a>:is(.okla-cat-svg,.okla-cat-label):not(#okcp-a#okcp-b#okcp-c){position:static!important;inset:auto!important;transform:none!important}
 html body #content-wrapper aside.sidebar.sidebar-left #categories .topic>a>.okla-cat-label:not(#okcp-a#okcp-b#okcp-c){flex:1 1 auto!important;width:auto!important;height:auto!important;min-width:0!important}
-/* no subcategories in the sidebar (they are on the category page and in the header's panel) */
-html body #content-wrapper aside.sidebar.sidebar-left #categories .categories>ul:not(#okcp-a#okcp-b#okcp-c){display:none!important}
+/* in the sidebar only the open category's subcategories, under it (okla_sidebar_clean.css); the closed ones stay
+   folded (they are on the category page and in the header's panel) */
+html body #content-wrapper aside.sidebar.sidebar-left #categories .categories>ul:not(.expanded):not(#okcp-a#okcp-b#okcp-c){display:none!important}
 /* ...and Shoptet's "+" icon (its font glyph) that comes with it on every span: not on the photo and the name */
 html body #content-wrapper aside.sidebar.sidebar-left #categories .topic>a>:is(.okla-cat-svg,.okla-cat-label)::before{content:none!important;display:none!important}
 html body #content-wrapper aside.sidebar.sidebar-left #categories .topic>a>.okla-cat-label:not(#okcp-a#okcp-b#okcp-c){text-align:left!important}
