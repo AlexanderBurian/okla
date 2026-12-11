@@ -12,7 +12,9 @@
  if(window.__oklaLiveCatalogV1)return;window.__oklaLiveCatalogV1=true;
  /* kept 3 hours: the shop's own pages show the current price and stock anyway; this index only feeds search, the cart
     drawer and suggestions, so reading every category again every 30 minutes cost phones more than it gave */
- var KEY='okla-live-catalog-v2',TTL=3*60*60*1000;
+ var KEY='okla-live-catalog-v3',TTL=3*60*60*1000;
+ /* v3: the product addresses were shortened (an index read before that still had the long ones) */
+ try{localStorage.removeItem('okla-live-catalog-v2')}catch(e){}
  var FALLBACK_CATS=['/vyvojove-desky/','/chytra-elektronika/','/merici-pristroje/','/endoskopy/','/pocitacove-prislusenstvi/','/mikroskopy/','/autoelektronika/','/flipper-zero/'];
  var NOT_CATEGORY=/(podminky|kontakt|o-nas|doprava|reklama|vraceni|jak-nakupovat|newsroom|novinky|blog|stav-objednavky|klient|login|registrace)/i;
  /* a product photo from the shop's own storage (not Shoptet's logo, a placeholder or an inline blank) */
