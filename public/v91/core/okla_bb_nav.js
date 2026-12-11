@@ -100,7 +100,7 @@
   '.copy{display:flex!important;flex-direction:column!important;gap:3px!important}'+
   '.copy::before{content:"Účet";display:block;font:400 12px/1 '+F+';color:#fff}'+
   '.sub,.sub.member{color:#fff!important;font:700 14px/1 '+F+'!important}'+
-  '.count text,.count tspan{fill:#111!important;color:#111!important}'+
+  '.count,.count *{color:#111!important;-webkit-text-fill-color:#111!important}.count text,.count tspan{fill:#111!important;color:#111!important}'+
   '.count{background:#ffd400!important;color:#111!important;box-shadow:none!important;top:-6px!important;right:-8px!important}'+
   /* line pictograms like the reference's: the cart, the person in a circle */
   '.icon svg,.avatar svg{opacity:0!important}'+
