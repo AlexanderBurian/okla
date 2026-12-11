@@ -28,3 +28,13 @@
 @media (max-width:991px){
   html body #content #okla-cat-circles .okla-cc-title:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){display:block!important;margin:0 0 12px!important;padding:0 2px!important;font:700 18px/1.25 "Open Sans",Arial,sans-serif!important;color:#1d252c!important}
 }
+
+/* phones: the big banner across the whole width, right under the blue bar; the black "Elektronika do kapsy" bands
+   (and the others of the same kind) across the whole width too */
+@media (max-width:991px){
+  html.okla-bb-nav body.type-index #content-wrapper:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){margin-top:0!important}
+  html.okla-bb-nav body.type-index #content>.row.banners-row:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){margin:-10px -10px 0!important;width:auto!important;max-width:none!important}
+  html.okla-bb-nav body.type-index #content>.row.banners-row :is(.col-sm-8,#carousel,.carousel-inner,.okla-hero-wrap,.okla-hero):not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){border-radius:0!important;margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important}
+  html.okla-bb-nav body.type-index #content>.row.banners-row .okla-hero:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){box-shadow:none!important}
+  html.okla-bb-nav body #content>section.olg-band:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){margin-left:-10px!important;margin-right:-10px!important;width:auto!important;max-width:none!important;border-radius:0!important}
+}
