@@ -49,12 +49,12 @@
   var logo=el('a','okla-bbm__logo');logo.href='/';logo.setAttribute('aria-label','Okla.cz');
   var li=d.createElement('img');li.alt='Okla.cz';li.width=96;li.height=38;li.src=base+'v91/img/okla-logo-white.png';li.setAttribute('data-okla-bb','1');logo.appendChild(li);
   var acc=el('button','okla-bbm__account');acc.type='button';
-  acc.appendChild(ico(['M12 12.2a4.1 4.1 0 1 0 0-8.2 4.1 4.1 0 0 0 0 8.2Z','M4.5 20.5c.9-4 4-6.2 7.5-6.2s6.6 2.2 7.5 6.2']));
+  acc.appendChild(ico(['M2.8 12a9.2 9.2 0 1 0 18.4 0 9.2 9.2 0 1 0-18.4 0','M8.9 9.6a3.1 3.1 0 1 0 6.2 0 3.1 3.1 0 1 0-6.2 0','M6.3 18.4c1.2-2.4 3.3-3.6 5.7-3.6s4.5 1.2 5.7 3.6']));
   var logged=d.body.classList.contains('logged-in')||!!d.querySelector('#header .okla-header-account.is-logged,#header [href*="klientske-centrum"]');
   acc.appendChild(el('span','okla-bbm__account-label',logged?'Účet':'Přihlásit'));
   acc.addEventListener('click',function(){var b=bottomAction('menu');if(b)b.click();else location.href='/login/'});
   var cart=el('a','okla-bbm__cart');cart.href='/kosik/';cart.setAttribute('aria-label','Košík');
-  cart.appendChild(ico(['M2.75 3.5h2.1l2.3 11.1a1.6 1.6 0 0 0 1.6 1.3h8.7a1.6 1.6 0 0 0 1.55-1.2l1.65-6.7H6.2','M9.5 20.2h.01','M17 20.2h.01']));
+  cart.appendChild(ico(['M2.2 3.4h2.4l2.5 11.3a1.6 1.6 0 0 0 1.6 1.25h8.6a1.6 1.6 0 0 0 1.55-1.2L20.9 7.2H5.4','M8.15 19.6a1.45 1.45 0 1 0 2.9 0 1.45 1.45 0 1 0-2.9 0','M15.55 19.6a1.45 1.45 0 1 0 2.9 0 1.45 1.45 0 1 0-2.9 0']));
   var badge=el('span','okla-bbm__badge');cart.appendChild(badge);
   top.append(menu,logo,el('span','okla-bbm__space'),acc,cart);
   var form=el('form','okla-bbm__search');form.action='/vyhledavani/';form.method='get';form.setAttribute('role','search');
@@ -98,7 +98,13 @@
   '.copy{display:flex!important;flex-direction:column!important;gap:3px!important}'+
   '.copy::before{content:"Účet";display:block;font:400 12px/1 '+F+';color:#fff}'+
   '.sub,.sub.member{color:#fff!important;font:700 14px/1 '+F+'!important}'+
-  '.count{background:#ffd400!important;color:#111!important;box-shadow:none!important}'+
+  '.count{background:#ffd400!important;color:#111!important;box-shadow:none!important;top:-6px!important;right:-8px!important}'+
+  /* line pictograms like the reference's: the cart, the person in a circle */
+  '.icon svg,.avatar svg{opacity:0!important}'+
+  '.icon,.avatar{position:relative!important}'+
+  '.icon::before,.avatar::before{content:"";position:absolute;inset:0;background:#fff;-webkit-mask:var(--bb-ic) center/100% 100% no-repeat;mask:var(--bb-ic) center/100% 100% no-repeat}'+
+  ".icon{--bb-ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.2 3.4h2.4l2.5 11.3a1.6 1.6 0 0 0 1.6 1.25h8.6a1.6 1.6 0 0 0 1.55-1.2L20.9 7.2H5.4'/%3E%3Ccircle cx='9.6' cy='19.6' r='1.45'/%3E%3Ccircle cx='17' cy='19.6' r='1.45'/%3E%3C/svg%3E\")}"+
+  ".avatar{--bb-ic:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.2'/%3E%3Ccircle cx='12' cy='9.6' r='3.1'/%3E%3Cpath d='M6.3 18.4c1.2-2.4 3.3-3.6 5.7-3.6s4.5 1.2 5.7 3.6'/%3E%3C/svg%3E\")}"+
  '}';
  function pcAccount(){
   d.querySelectorAll('#header okla-action-face').forEach(function(h){
