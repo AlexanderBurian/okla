@@ -87,7 +87,9 @@
  }
  function updateBadge(){
   var b=d.querySelector('#okla-bbm .okla-bbm__badge');if(!b)return;var n=cartCount();
-  b.textContent=n>99?'99+':String(n);b.hidden=!n;
+  /* written only when it changes: rewriting the same number was a change in the header, which the tab bar's count
+     answered by rewriting its own - the two kept each other busy every frame, for as long as the page was open */
+  var t=n>99?'99+':String(n);if(b.textContent!==t)b.textContent=t;if(b.hidden!==!n)b.hidden=!n;
  }
  /* PC: the account and the cart are drawn in their own shadow (okla_header_template103.js), out of reach of the page's
     stylesheets: a small style of their own inside it - white on the blue, the account in two lines ("Účet" over

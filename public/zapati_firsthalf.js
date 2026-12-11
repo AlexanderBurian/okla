@@ -21,6 +21,10 @@ window.__oklaBootstrapV91=true;
 window.__oklaCompleteV71=true;
 /* passes to run once just before the page is shown (see reveal()); null once it is shown */
 window.__oklaBeforeReveal=[];
+/* content that would push the page down if it arrived after the page is shown (the category banner) holds the curtain
+   until it is in place - at most 1.2 s longer */
+window.__oklaHolds=[];
+window.__oklaHold=function(p){if(window.__oklaHolds&&p&&p.then)window.__oklaHolds.push(p)};
 /* No-op writes are skipped. The modules re-apply their look whenever the page changes, often writing a style, a class
    or an attribute that already has that value. Each such write still counts as a change: it wakes every observer of the
    page (several dozen) and makes the browser work out the styles again - the main cause of the stutter while a page
@@ -254,10 +258,30 @@ var FONT_BASE='https://cdn.jsdelivr.net/npm/@fontsource-variable/open-sans@5.2.7
 });
 /* The page is shown only once the font is in place (at most 1.5 s of waiting): text - and every button sized by its text -
    swapping from the fallback font after the page is visible is what made buttons change size on their own. */
+/* Roboto (the sale tags everywhere there are product cards, the whole product page) starts downloading as soon as the
+   page's <body> says which kind of page it is - not only once its stylesheet asks for it, after the scripts have run */
+(function(){
+ var RB='https://cdn.jsdelivr.net/npm/@fontsource/roboto@5.1.1/files/roboto-';
+ function hint(){
+  var b=document.body;if(!b)return false;
+  var c=' '+b.className+' ',w=/ type-(detail|product) /.test(c)?['400','500','700']:/ type-(index|category|search|manufacturer-detail) /.test(c)||location.pathname==='/'?['700']:[];
+  w.forEach(function(wt){['latin','latin-ext'].forEach(function(sub){
+   var f=document.createElement('link');f.rel='preload';f.as='font';f.type='font/woff2';f.crossOrigin='anonymous';
+   f.href=RB+sub+'-'+wt+'-normal.woff2';head.appendChild(f);
+  })});
+  return true;
+ }
+ if(!hint()&&window.MutationObserver){var mo=new MutationObserver(function(){if(document.body){mo.disconnect();hint()}});mo.observe(document.documentElement,{childList:true})}
+})();
 function whenFontsReady(done){
  var fired=false;function go(){if(!fired){fired=true;done()}}
  setTimeout(go,1500);
- try{Promise.all([document.fonts.load('400 16px "Open Sans"','Aa\u010d\u0159'),document.fonts.load('700 16px "Open Sans"','Aa\u010d\u0159')]).then(go,go)}catch(e){go()}
+ try{var want=[document.fonts.load('400 16px "Open Sans"','Aa\u010d\u0159'),document.fonts.load('700 16px "Open Sans"','Aa\u010d\u0159')];
+  /* Roboto: the sale and NOVINKA tags (700) everywhere, the whole product page (400, 500, 700) - it used to arrive after the
+     page was shown, and those texts changed their font in front of the visitor */
+  if(document.querySelector('.okc-sale,.okc-new,.okla-dbb')||/(^|\s)type-(product|detail)(\s|$)/.test(document.body&&document.body.className||''))
+   ['400','500','700'].forEach(function(w){want.push(document.fonts.load(w+' 16px "Okla Roboto"','Aa\u010d\u0159'))});
+  Promise.all(want).then(go,go)}catch(e){go()}
 }
 function reveal(){
  if(revealed)return;
@@ -275,7 +299,14 @@ function reveal(){
  setTimeout(warmNext,1200);
 }
 /* The page fades in only after the translation layer has shown it, so a translated page appears in one step. */
-function revealWhenTranslated(){whenFontsReady(revealAfterTranslation)}
+function revealWhenTranslated(){whenFontsReady(function(){whenHeld(revealAfterTranslation)})}
+function whenHeld(done){
+ var holds=window.__oklaHolds||[];window.__oklaHolds=null;
+ if(!holds.length||!window.Promise){done();return}
+ var fired=false;function go(){if(!fired){fired=true;done()}}
+ setTimeout(go,1200);
+ Promise.all(holds.map(function(p){return p.then(null,function(){})})).then(go,go);
+}
 function revealAfterTranslation(){
  if(!root.classList.contains('okla-i18n-pending')){reveal();return}
  new MutationObserver(function(list,observer){

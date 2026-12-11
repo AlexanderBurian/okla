@@ -329,11 +329,12 @@
     several loose pieces (two views of a board, a kit spread out) or a tangle of cables (a cable fills little of its own
     outline). */
  function big(src){return src.replace(/\/user\/shop\/[a-z_]+\//,'/user/shop/big/').replace(/\?.*$/,'')}
- function cutout(src,cut,done){
+ function cutout(src,cut,done,queue){
   var t=new Image();t.crossOrigin='anonymous';t.decoding='async';
   var tried=false;
   t.onerror=function(){if(tried){done(null);return}tried=true;t.src=src};
-  t.onload=function(){
+  t.onload=function(){queue(work)};
+  function work(){
    try{
     var M=720,s=Math.min(1,M/Math.max(t.naturalWidth,t.naturalHeight)),W=Math.max(1,Math.round(t.naturalWidth*s)),H=Math.max(1,Math.round(t.naturalHeight*s));
     var c=document.createElement('canvas');c.width=W;c.height=H;var g=c.getContext('2d');g.drawImage(t,0,0,W,H);
@@ -462,9 +463,14 @@
      of them is whole, the most compact one stands there alone. */
   var cands=data.picks.concat(data.more||[]),res=[],left=cands.length;
   sec.__cands=res;
+  /* the photos are downloaded all at once, but cut out one at a time with a pause between them: six cut-outs in a row
+     held a phone's main thread for ~0.8 s, every tap waiting */
+  var cutQueue=[],cutting=false;
+  function nextCut(){var job=cutQueue.shift();if(!job){cutting=false;return}cutting=true;job();}
+  function queueCut(job){cutQueue.push(job);if(!cutting)nextCut()}
   cands.forEach(function(p,ix){
    var cut=null;FLOOR.forEach(function(f){if(f[0].test(p.src))cut=f[1]});
-   cutout(p.src,cut,function(r){res[ix]=r&&{src:p.src,fill:+r.fill.toFixed(3),bigs:r.bigs,bits:r.bits,rim:r.rim,whole:r.whole,cv:r.cv,score:r.score};if(--left===0)choose()});
+   cutout(p.src,cut,function(r){res[ix]=r&&{src:p.src,fill:+r.fill.toFixed(3),bigs:r.bigs,bits:r.bits,rim:r.rim,whole:r.whole,cv:r.cv,score:r.score};if(--left===0)choose();setTimeout(nextCut,0)},queueCut);
   });
   function choose(){
    var ok=[],hero=null;HERO.forEach(function(h){if(h[0].test(base))hero=h[1]});
@@ -567,11 +573,13 @@
   banner.style.setProperty('border-top-right-radius',rad+'px','important');
  }
  window.addEventListener('resize',function(){fit()});
- load().then(function(d){
+ var placed=load().then(function(d){
   if(d){window.__oklaCatData=d;try{document.dispatchEvent(new CustomEvent('okla:catdata'))}catch(e){}}
   if(!d||!d.picks.length)return;
   data=d;place();
   var queued=false;
   try{new MutationObserver(function(){if(queued)return;queued=true;setTimeout(function(){queued=false;place()},60)}).observe(document.getElementById('content')||document.body,{childList:true,subtree:true})}catch(e){}
  });
+ /* the page is shown with the banner already in place (it used to arrive after and push the whole listing down) */
+ if(window.__oklaHold)window.__oklaHold(placed);
 })();

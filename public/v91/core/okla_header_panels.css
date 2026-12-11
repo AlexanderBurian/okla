@@ -69,7 +69,6 @@
 .okla-hp:not(#ohu-a#ohu-b#ohu-c#ohu-d#ohu-e#ohu-f#ohu-g#ohu-h#ohu-i#ohu-j#ohu-k#ohu-l#ohu-m#ohu-n#ohu-o#ohu-p) .okla-hp__consent input[type=checkbox]:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px}
 /* ===== the header on PC: the headset's small drop-down gives way to the panel; the clipboard, the headset and the flag
    evenly apart, with as much room on a laptop (where the whole page is drawn smaller) as on a big screen ===== */
-html.okla-hp-on body #header .okla-header-support .okla-support-menu{display:none!important}
 @media(min-width:992px){
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohr-a#ohr-b#ohr-c#ohr-d#ohr-e#ohr-f#ohr-g#ohr-h#ohr-i#ohr-j#ohr-k#ohr-l)>.okla-header-orders{margin-left:14px!important}
   html.okla-header-template103 body #header#header#header .header-top .navigation-buttons>.okla-exact-header:not(#ohr-a#ohr-b#ohr-c#ohr-d#ohr-e#ohr-f#ohr-g#ohr-h#ohr-i#ohr-j#ohr-k#ohr-l)>.okla-header-support{margin-left:18px!important}

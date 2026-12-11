@@ -15,30 +15,35 @@
  }
  function snap(){
   timer=0;
-  var dpr=window.devicePixelRatio||1,els=list(),i,e;
-  /* back to where the page puts them, then measure all at once, then move all at once */
-  for(i=0;i<done.length;i++){done[i].style.removeProperty('translate');done[i].style.removeProperty('scale')}
-  done=[];
+  var dpr=window.devicePixelRatio||1,els=list(),i,e,seen=[];
+  /* measured where they are now, the move already made taken out of the measurement (it used to be undone first, every
+     pictogram on the page written twice after every scroll and every change of the page, then laid out again) */
   var m=[];
   for(i=0;i<els.length;i++){
    e=els[i];var r=e.getBoundingClientRect();
-   if(!r.width||!r.height||r.width>MAX||r.height>MAX)continue;
+   var cur=e.__oklaSnap||[0,0,1],s0=cur[2];
+   if(!r.width||!r.height||r.width/s0>MAX||r.height/s0>MAX)continue;
    var cs=getComputedStyle(e),w0=parseFloat(cs.width);if(!w0)continue;
-   var k=r.width/w0,o=cs.transformOrigin.split(' '),ox=(parseFloat(o[0])||0)*k*dpr,oy=(parseFloat(o[1])||0)*k*dpr;
-   var X=r.left*dpr,Y=r.top*dpr,W=r.width*dpr,H=r.height*dpr;
+   var k=r.width/s0/w0,o=cs.transformOrigin.split(' '),ox=(parseFloat(o[0])||0)*k*dpr,oy=(parseFloat(o[1])||0)*k*dpr;
+   var X=r.left*dpr-ox*(1-s0)-cur[0]*k*dpr,Y=r.top*dpr-oy*(1-s0)-cur[1]*k*dpr,W=r.width/s0*dpr;
    var s=Math.max(1,Math.round(W))/W;
    if(Math.abs(s-1)<.002)s=1;
    /* where its corner lands after the scale (round the origin), then onto the whole pixel */
    var lx=X+ox*(1-s),ly=Y+oy*(1-s),dx=(Math.round(lx)-lx)/dpr/k,dy=(Math.round(ly)-ly)/dpr/k;
-   if(s===1&&Math.abs(dx)<.005&&Math.abs(dy)<.005)continue;
-   m.push([e,dx,dy,s]);
+   if(s===1&&Math.abs(dx)<.005&&Math.abs(dy)<.005)dx=dy=0;
+   m.push([e,+dx.toFixed(3),+dy.toFixed(3),+s.toFixed(4)]);
   }
+  /* written only where something changes */
   for(i=0;i<m.length;i++){
-   e=m[i][0];
-   e.style.setProperty('translate',m[i][1].toFixed(3)+'px '+m[i][2].toFixed(3)+'px');
-   if(m[i][3]!==1)e.style.setProperty('scale',m[i][3].toFixed(4));
-   done.push(e);
+   e=m[i][0];var c=e.__oklaSnap||[0,0,1];seen.push(e);
+   if(c[0]===m[i][1]&&c[1]===m[i][2]&&c[2]===m[i][3])continue;
+   if(m[i][1]||m[i][2])e.style.setProperty('translate',m[i][1]+'px '+m[i][2]+'px');else e.style.removeProperty('translate');
+   if(m[i][3]!==1)e.style.setProperty('scale',String(m[i][3]));else e.style.removeProperty('scale');
+   e.__oklaSnap=[m[i][1],m[i][2],m[i][3]];
   }
+  /* those no longer measured (hidden, grown) go back to where the page puts them */
+  for(i=0;i<done.length;i++)if(seen.indexOf(done[i])<0&&done[i].__oklaSnap){done[i].style.removeProperty('translate');done[i].style.removeProperty('scale');done[i].__oklaSnap=null}
+  done=seen;
  }
  function later(ms){if(timer)clearTimeout(timer);timer=setTimeout(function(){requestAnimationFrame(snap)},ms||120)}
  window.oklaPixelSnap=function(){later(0)};
