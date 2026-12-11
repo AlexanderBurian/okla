@@ -15,6 +15,7 @@
  /* The two real login/cart links render artwork in open Shadow Roots.
     Provide a compact style only while sticky, preserving all existing actions. */
  function syncFaces(compact){
+  if(root.classList.contains('okla-bb-nav'))compact=false;
   if(!header||!header.isConnected)return;
   var faces=header.querySelectorAll('okla-action-face');
   for(var i=0;i<faces.length;i++){
@@ -88,6 +89,9 @@
   setGeometry(rect);
   enterAt=Math.max(150,originalTop+originalHeight+24);
   exitAt=Math.min(100,enterAt-48);
+  /* the blue navbar: the top row is pinned from the first scrolled pixel, so it never pops in (only the row of
+     categories under it scrolls away) */
+  if(root.classList.contains('okla-bb-nav')){enterAt=Math.max(1,Math.ceil(originalTop)+1);exitAt=enterAt-1}
  }
  function show(){
   if(active||!desktop.matches||!locate())return;
