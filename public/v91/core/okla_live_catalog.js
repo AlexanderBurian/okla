@@ -145,6 +145,7 @@
     least `min` products: a chip of one or two products would show a nearly empty row. One list for every row. */
  var CHIP_FALLBACK={'/merici-pristroje/':28,'/vyvojove-desky/':14,'/pocitacove-prislusenstvi/':7,'/flipper-zero/':7,'/endoskopy/':4,'/autoelektronika/':4,'/chytra-elektronika/':3,'/mikroskopy/':3};
  function normName(t){return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+ var CHIP_SHORT={'/endoskopy/':'Endoskopy','/vyvojove-desky/':'Vývojové desky','/pocitacove-prislusenstvi/':'PC příslušenství','/merici-pristroje/':'Měřicí přístroje','/flipper-zero/':'Flipper Zero','/mikroskopy/':'Mikroskopy','/chytra-elektronika/':'Chytrá elektronika','/autoelektronika/':'Autoelektronika'};
  window.__oklaChipCats=function(min){
   var counts={},stored=load(),out=[],seen={};
   if(stored)stored.items.forEach(function(it){var k=normName(it.defaultCategory);if(k)counts[k]=(counts[k]||0)+1});
@@ -153,7 +154,8 @@
    if(!h||h==='/'||!/^\/[^/]+\/$/.test(h)||NOT_CATEGORY.test(h)||seen[h])return;seen[h]=1;
    /* the category bar's short name (Endoskopy), the menu's full one for the count */
    var short=null;[].some.call(document.querySelectorAll('#okla-catbar a.okcb-link[href]'),function(b){if(path(b.getAttribute('href'))===h){short=text(b);return true}return false});
-   var full=text(a),label=short||full,n;
+   /* the bar is built a moment after the page: until then the same short names written out here */
+   var full=text(a),label=short||CHIP_SHORT[h]||full,n;
    if(stored){var f=normName(full),l=normName(label);Object.keys(counts).some(function(k){if(k===f||k===l||k.indexOf(l+' ')===0){n=counts[k];return true}return false})}
    if(n==null)n=CHIP_FALLBACK[h];
    if(n!=null&&n<(min||1))return;
