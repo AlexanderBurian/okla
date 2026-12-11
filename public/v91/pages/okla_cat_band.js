@@ -6,6 +6,8 @@
 (function(){
  'use strict';
  if(window.__oklaCatBand)return;window.__oklaCatBand=true;
+ /* removed everywhere (the owner's wish, 2026-12) */
+ return;
  var b=document.body;
  if(!b||!/(^|\s)type-category(\s|$)/.test(b.className))return;
 

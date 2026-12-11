@@ -217,6 +217,8 @@
    if(spans[0].textContent!==label)spans[0].textContent=label;
    if(spans[1].textContent!==value)spans[1].textContent=value;
   }
+  /* step 1 laid out like Alza: the list across the whole width, the summary under it - no right column (only steps 2 and 3 have one) */
+  return;
   if(inner.querySelector(':scope>.okla-cart-aside'))return;
   var aside=document.createElement('div');aside.className='okla-cart-aside';
   aside.innerHTML=

@@ -520,7 +520,7 @@ html body .okla-acc-confirm__logout:hover{background:#bd2f3e;border-color:#bd2f3
  html body .okla-acc-confirm__box{padding:24px 18px 20px}
 }
 
-/* PC: one frame only - the page's own white island (#content-wrapper: 1337 px, the fine grey outline and the soft shadow,
+/* PC: one frame only - the page's own white island (#content-wrapper: 1404 px, the fine grey outline and the soft shadow,
    as every other page and the footer) holds the customer centre; the account card inside it no longer draws a second,
    narrower card (its own border, shadow and 21 px margins) - it fills the island edge to edge */
 @media(min-width:992px){
