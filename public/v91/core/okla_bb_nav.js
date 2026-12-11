@@ -95,6 +95,7 @@
  var F='"Open Sans",Arial,sans-serif';
  var SHADOW='@media (min-width:992px){'+
   '.face{background:transparent!important;color:var(--obb-ink,#fff)!important}'+
+  '.face *:not(.count):not(.count *){-webkit-text-fill-color:currentColor!important}'+
   /* no hover or focus plate behind the account and the cart */
   '.face,.face:hover,:host(:hover) .face,:host(:focus-within) .face,.face:focus-visible{background:transparent!important;background-color:transparent!important;box-shadow:none!important;outline:0!important}'+
   '.avatar,.icon{color:var(--obb-ink,#fff)!important}'+
