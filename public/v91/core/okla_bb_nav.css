@@ -153,3 +153,10 @@ html.okla-bb-nav body .product :is(.btn-cart,.add-to-cart-button):not([disabled]
   /* the category row right under the top row (the old layout pulled it 12px up) */
   html.okla-bb-nav body #okla-catbar:not(#obb1#obb2#obb3#obb4#obb5#obb6#obb7#obb8#obb9#obb10#obb11#obb12#obb13#obb14#obb15#obb16#obb17#obb18#obb19#obb20#obb21#obb22#obb23#obb24#obb25#obb26#obb27#obb28#obb29#obb30#obb31#obb32#obb33#obb34#obb35#obb36#obb37#obb38#obb39#obb40){margin-top:0!important}
 }
+@media (min-width:992px){
+  /* the pinned row's own band across the window: blue, without the white bar's shadow */
+  html.okla-bb-nav.okla-desktop-sticky body #header .header-top:not(#obb1#obb2#obb3#obb4#obb5#obb6#obb7#obb8#obb9#obb10#obb11#obb12#obb13#obb14#obb15#obb16#obb17#obb18#obb19#obb20#obb21#obb22#obb23#obb24#obb25#obb26#obb27#obb28#obb29#obb30#obb31#obb32#obb33#obb34#obb35#obb36#obb37#obb38#obb39#obb40)::before{background:var(--obb-blue)!important;box-shadow:none!important}
+  /* the round buttons in the middle of their row */
+  html.okla-bb-nav body #okla-catbar .okcb-list:not(#obb1#obb2#obb3#obb4#obb5#obb6#obb7#obb8#obb9#obb10#obb11#obb12#obb13#obb14#obb15#obb16#obb17#obb18#obb19#obb20#obb21#obb22#obb23#obb24#obb25#obb26#obb27#obb28#obb29#obb30#obb31#obb32#obb33#obb34#obb35#obb36#obb37#obb38#obb39#obb40){margin:0!important;padding:0!important;height:51px!important;min-height:0!important;align-items:center!important}
+  html.okla-bb-nav body #okla-catbar .okcb-inner:not(#obb1#obb2#obb3#obb4#obb5#obb6#obb7#obb8#obb9#obb10#obb11#obb12#obb13#obb14#obb15#obb16#obb17#obb18#obb19#obb20#obb21#obb22#obb23#obb24#obb25#obb26#obb27#obb28#obb29#obb30#obb31#obb32#obb33#obb34#obb35#obb36#obb37#obb38#obb39#obb40){padding:0!important;margin:0!important;display:block!important}
+}
