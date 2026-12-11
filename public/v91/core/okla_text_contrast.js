@@ -39,7 +39,7 @@
  /* recheck: also the elements that were not grey when last read (a stylesheet that arrived later can make them grey) */
  var recheck=false;
  function paint(root){
-  var els=(root||document.body).querySelectorAll('*');
+  var els=root&&root.nodeType===1?[root].concat([].slice.call(root.querySelectorAll('*'))):(root||document.body).querySelectorAll('*');
   var todo=[];
   for(var i=0;i<els.length;i++){
    var e=els[i];
@@ -87,7 +87,18 @@
  /* while the page is still hidden under the loader's curtain, the pass waits and runs once just before it is shown */
  function oklaUntilShown(fn){var q=window.__oklaBeforeReveal;if(!q)return false;if(q.indexOf(fn)<0)q.push(fn);return true}
  function run(){if(!oklaUntilShown(run))paint(document);}
- function frame(){queued=false;paint(document);recheck=false;}
+ /* after a change, only the added content is read (a full pass read every element of the page again: ~0.3 s on a
+    phone each time); a stylesheet that arrived later (recheck) still reads the whole page */
+ var added=[];
+ function frame(){queued=false;
+  if(recheck||!added.length){added=[];paint(document);recheck=false;return}
+  var roots=added;added=[];
+  for(var i=0;i<roots.length;i++){var r=roots[i];if(!r.isConnected)continue;
+   var inside=false;for(var j=0;j<roots.length;j++)if(j!==i&&roots[j]!==r&&roots[j].contains(r)){inside=true;break}
+   if(inside)continue;
+   paint(r);
+  }
+ }
  /* after the page is shown, new content is read when the browser is idle (one pass for many changes): reading at every
     frame recomputed the styles of the whole page again and again while a big product page was still settling */
  var oklaIdle=window.requestIdleCallback?function(f){requestIdleCallback(f,{timeout:600})}:function(f){setTimeout(f,150)};
@@ -105,7 +116,10 @@
  document.addEventListener('load',function(e){var t=e.target;if(t&&t.tagName==='LINK'&&/stylesheet/i.test(t.rel||'')){recheck=true;schedule();}},true);
  try{
   new MutationObserver(function(recs){
-   for(var i=0;i<recs.length;i++){if(recs[i].addedNodes&&recs[i].addedNodes.length){schedule();return;}}
+   var any=false;
+   for(var i=0;i<recs.length;i++){var a=recs[i].addedNodes;for(var j=0;a&&j<a.length;j++){var n=a[j];
+    if(n.nodeType===1){added.push(n);any=true}else if(n.nodeType===3&&n.parentElement){added.push(n.parentElement);any=true}}}
+   if(any)schedule();
   }).observe(document.documentElement,{childList:true,subtree:true});
  }catch(e){}
 })();

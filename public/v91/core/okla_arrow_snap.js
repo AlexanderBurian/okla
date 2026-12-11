@@ -53,5 +53,10 @@
  window.addEventListener('resize',later);window.addEventListener('load',later);
  [300,1000,2500,5000].forEach(function(t){setTimeout(run,t)});
  var seen=0;
- try{new MutationObserver(function(){var n=document.querySelectorAll(SEL).length;if(n!==seen){seen=n;later()}}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+ /* new rows: counted once a frame at most, and only where the tabs are drawn (PC) - counting them at every change of the
+    page cost ~0.15 s of a phone's main thread while the page was being built */
+ var counting=false,pc=window.matchMedia?window.matchMedia('(min-width:992px)'):{matches:true};
+ function count(){counting=false;if(!pc.matches)return;var n=document.querySelectorAll(SEL).length;if(n!==seen){seen=n;later()}}
+ try{/* (window.innerWidth is not read here: on a phone each read laid the whole page out again - 5 s on an article) */
+ new MutationObserver(function(){if(counting||!pc.matches)return;counting=true;requestAnimationFrame(count)}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
 })();

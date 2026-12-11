@@ -83,8 +83,10 @@
   function read(){
    var i=document.querySelector('#header a.cart-count [data-testid="headerCartCount"]')||document.querySelector('#header a.cart-count i');
    var n=parseInt(((i&&i.textContent)||'').replace(/\D+/g,''),10)||0;
-   badge.textContent=n>99?'99+':String(n);badge.hidden=!n;
-   cart.setAttribute('aria-label',n?'Košík, '+n+' ks':'Košík');
+   /* only a real change is written (see okla_bb_nav.js updateBadge: the two counts kept rewriting each other) */
+   var t=n>99?'99+':String(n),lb=n?'Košík, '+n+' ks':'Košík';
+   if(badge.textContent!==t)badge.textContent=t;if(badge.hidden!==!n)badge.hidden=!n;
+   if(cart.getAttribute('aria-label')!==lb)cart.setAttribute('aria-label',lb);
   }
   read();
   var head=document.getElementById('header'),queued=false;

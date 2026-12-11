@@ -14,6 +14,9 @@
  'use strict';
  if(window.__oklaPixelGrid)return;window.__oklaPixelGrid=true;
  var d=document;if(!window.requestAnimationFrame||!d.querySelectorAll||!window.WeakMap||!window.WeakSet)return;
+ /* on dense screens (phones, retina) a line is already drawn on 2-3 device pixels: moving it by less than half of one
+    changes nothing visible, while measuring every pictogram cost ~0.3 s of a phone's main thread */
+ if((window.devicePixelRatio||1)>=2)return;
 
  var SKIP='defs,clipPath,mask,pattern,linearGradient,radialGradient,text,use,image,foreignObject,filter,symbol,ellipse,style,animate,animateTransform';
  var OK={path:1,circle:1,rect:1,line:1,polyline:1,polygon:1,g:1,title:1,desc:1};
@@ -177,7 +180,7 @@
   if(window.MutationObserver)new MutationObserver(function(){later()}).observe(d.body||d.documentElement,{childList:true,subtree:true});
   var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){later(true)},180)});
   /* menus and panels that open (their pictograms had no size while hidden) */
-  var last=0;['pointerover','focusin','click'].forEach(function(ev){d.addEventListener(ev,function(){var n=Date.now();if(n-last<350)return;last=n;later('retry')},{passive:true,capture:true})});
+  var last=0;['pointerover','focusin','click'].forEach(function(ev){d.addEventListener(ev,function(){var n=Date.now();if(n-last<800)return;last=n;later('retry')},{passive:true,capture:true})});
   window.addEventListener('load',function(){later(true)});
  }
  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();

@@ -68,40 +68,64 @@
   return s;
  }
 
+ /* roots: the whole document on the full passes, only the newly added elements otherwise (a full scan on every change
+    anywhere in the page cost ~0.8 s of a phone's main thread while the page was being built) */
+ function each(roots,sel,fn){
+  for(var r=0;r<roots.length;r++){var root=roots[r];
+   if(root.nodeType===1){if(root.matches(sel))fn(root);else{var up=root.parentElement&&root.parentElement.closest(sel);if(up)fn(up)}}
+   var list=root.querySelectorAll(sel);for(var i=0;i<list.length;i++)fn(list[i]);
+  }
+ }
+ function radius(b){
+  if(isCard(b)||b.closest('#okla-v61-bottom,#okla-v61-drawer .okm61-drawer-close'))return;
+  /* the quantity stepper's +/- are one rounded unit drawn by CSS: no corners of their own */
+  if(b.closest('.quantity')){b.style.removeProperty('border-radius');b.style.removeProperty('-webkit-border-radius');return}
+  b.style.setProperty('border-radius',RADIUS,'important');
+  b.style.setProperty('-webkit-border-radius',RADIUS,'important');
+ }
+ function icon(b){
+  if(isCard(b))return;
+  b.style.setProperty('display','inline-flex','important');
+  b.style.setProperty('align-items','center','important');
+  b.style.setProperty('justify-content','center','important');
+  /* the product's own big "Přidat do košíku": the words alone, no pictogram (the shop's wish) */
+  if(b.closest('#product-detail-form, .p-detail .p-info-wrapper')){
+   var own=b.querySelectorAll('svg');for(var j=0;j<own.length;j++){if(own[j].classList.contains('okla-cta-cart'))own[j].remove();else own[j].style.setProperty('display','none','important')}
+   return;
+  }
+  if(b.querySelector(':scope > svg.okla-cta-cart'))return; /* already has our icon */
+  var svgs=b.querySelectorAll('svg');                            /* hide the shop's own cart glyph */
+  for(var i=0;i<svgs.length;i++){if(!svgs[i].classList.contains('okla-cta-cart'))svgs[i].style.setProperty('display','none','important')}
+  b.insertBefore(cartSvg(),b.firstChild);
+ }
  var busy=false;
- function decorate(){
+ function decorate(roots){
   if(busy)return;busy=true;
+  roots=roots||[document];
   try{
-   filterBlue();
-   document.querySelectorAll(RADIUS_SEL).forEach(function(b){
-    if(isCard(b)||b.closest('#okla-v61-bottom,#okla-v61-drawer .okm61-drawer-close'))return;
-    /* the quantity stepper's +/- are one rounded unit drawn by CSS: no corners of their own */
-    if(b.closest('.quantity')){b.style.removeProperty('border-radius');b.style.removeProperty('-webkit-border-radius');return}
-    b.style.setProperty('border-radius',RADIUS,'important');
-    b.style.setProperty('-webkit-border-radius',RADIUS,'important');
-   });
-   document.querySelectorAll(ICON_SEL).forEach(function(b){
-    if(isCard(b))return;
-    b.style.setProperty('display','inline-flex','important');
-    b.style.setProperty('align-items','center','important');
-    b.style.setProperty('justify-content','center','important');
-    /* the product's own big "Přidat do košíku": the words alone, no pictogram (the shop's wish) */
-    if(b.closest('#product-detail-form, .p-detail .p-info-wrapper')){
-     var own=b.querySelectorAll('svg');for(var j=0;j<own.length;j++){if(own[j].classList.contains('okla-cta-cart'))own[j].remove();else own[j].style.setProperty('display','none','important')}
-     return;
-    }
-    if(b.querySelector(':scope > svg.okla-cta-cart'))return; /* already has our icon */
-    var svgs=b.querySelectorAll('svg');                            /* hide the shop's own cart glyph */
-    for(var i=0;i<svgs.length;i++){if(!svgs[i].classList.contains('okla-cta-cart'))svgs[i].style.setProperty('display','none','important')}
-    b.insertBefore(cartSvg(),b.firstChild);
-   });
+   if(roots[0]===document)filterBlue();else each(roots,'.unveil-button',function(){filterBlue()});
+   each(roots,RADIUS_SEL,radius);
+   each(roots,ICON_SEL,icon);
   }catch(e){}
   busy=false;
  }
- function schedule(){requestAnimationFrame(decorate)}
+ var queue=[],pending=false;
+ function flush(){pending=false;var roots=queue;queue=[];
+  /* drop roots inside other roots and roots no longer in the page */
+  roots=roots.filter(function(r){if(!r.isConnected)return false;for(var i=0;i<roots.length;i++)if(roots[i]!==r&&roots[i].contains(r))return false;return true});
+  if(roots.length)decorate(roots);
+ }
+ function full(){decorate([document])}
 
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',decorate);else decorate();
- window.addEventListener('load',decorate);
- try{var mo=new MutationObserver(function(){if(!busy)schedule()});(document.body||document.documentElement).appendChild&&mo.observe(document.body||document.documentElement,{childList:true,subtree:true});}catch(e){}
- [300,900,2000].forEach(function(t){setTimeout(decorate,t)});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',full);else full();
+ window.addEventListener('load',full);
+ try{var mo=new MutationObserver(function(list){
+  if(busy)return;
+  for(var i=0;i<list.length;i++){var add=list[i].addedNodes;for(var j=0;j<add.length;j++){var n=add[j];
+   if(n.nodeType!==1||n.namespaceURI===NS)continue;   /* our own pictogram, text */
+   queue.push(n);
+  }}
+  if(queue.length&&!pending){pending=true;requestAnimationFrame(flush)}
+ });mo.observe(document.body||document.documentElement,{childList:true,subtree:true});}catch(e){}
+ setTimeout(full,2000);
 })();

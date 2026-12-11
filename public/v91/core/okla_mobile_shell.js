@@ -493,7 +493,7 @@
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(syncBar); } }, { passive: true });
   window.addEventListener('resize', syncBar);
-  syncBar();
+  requestAnimationFrame(syncBar); /* read with the next frame's layout, not forcing one of its own */
  }
 
  /* the bar sits at the top of the window (CSS) */
