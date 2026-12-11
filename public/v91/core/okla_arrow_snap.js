@@ -3,7 +3,8 @@
    land on fractions of a pixel and their edges smear. Here each tab gets a size that is a whole number of screen
    pixels, sits exactly 1 screen pixel inside the content's edge (the pixel gap: the island's outline, then one white
    pixel, then the tab), and its triangle gets whole pixels too: as many free pixels above as below it, and across it
-   one pixel more on the side away from its tip (the optical middle). Measured again on resize and when rows appear. */
+   one pixel more on the side away from its tip (the optical middle). Measured again on resize and
+   when rows appear. */
 (function(){
  'use strict';
  if(window.__oklaArrowSnap)return;window.__oklaArrowSnap=true;
@@ -12,27 +13,29 @@
  function set(el,k,v){el.style.setProperty(k,v,'important')}
  function snap(b){
   if(!b.offsetWidth||!b.offsetHeight)return;
-  var z=b.currentCSSZoom||1;
   var next=b.classList.contains('okla-slider-next')||b.classList.contains('ocr-arrow--next')||(b.classList.contains('ocr-arrow')&&!b.previousElementSibling);
+  /* the page's zoom, cancelled on the tab itself: its own pixels are screen pixels again (a transform would be
+     painted between pixels; margins are laid out on them) */
+  set(b,'zoom','1');set(b,'translate','none');
+  var z=b.currentCSSZoom||1;
+  set(b,'zoom',String(1/z));
   var W=Math.max(14,Math.round(21*z)),TW=Math.max(6,Math.round(9*z)),TH=Math.max(11,Math.round(15*z));
   if(TH%2===0)TH+=1;                       /* odd: the tip on a pixel row of its own */
   var H=Math.round(84*z);if((H-TH)%2)H+=1;  /* as many pixels above the triangle as below it */
   var free=W-TW;
-  /* across: centred, then 1 px toward the tip (as before: calc(50% -/+ 1px)) on whole pixels */
-  var px=Math.floor(free/2)-1,tx=next?free-px:px;  /* the two tabs mirror each other exactly */
-  var ty=(H-TH)/2;
-  set(b,'translate','none');
-  set(b,'width',(W/z)+'px');set(b,'min-width',(W/z)+'px');set(b,'max-width',(W/z)+'px');
-  set(b,'height',(H/z)+'px');set(b,'min-height',(H/z)+'px');set(b,'max-height',(H/z)+'px');
-  set(b,'margin-top',(-Math.round(H/2)/z)+'px');
-  set(b,'background-size',(TW/z)+'px '+(TH/z)+'px');
-  set(b,'background-position',(tx/z)+'px '+(ty/z)+'px');
+  /* across: centred, then 1 px toward the tip (as before: calc(50% -/+ 1px)); the two tabs mirror each other exactly */
+  var px=Math.floor(free/2)-1,tx=next?free-px:px,ty=(H-TH)/2;
+  ['width','min-width','max-width'].forEach(function(k){set(b,k,W+'px')});
+  ['height','min-height','max-height'].forEach(function(k){set(b,k,H+'px')});
+  set(b,'background-size',TW+'px '+TH+'px');set(b,'background-position',tx+'px '+ty+'px');
+  var mt=-Math.round(H/2);set(b,'margin-top',mt+'px');set(b,'margin-left','0px');set(b,'margin-right','0px');
   /* the stylesheet puts the tab against the content's edge: that edge, on a whole pixel, then the gap */
   var r=b.getBoundingClientRect();
-  var want=next?Math.round(r.right)-GAP-W:Math.round(r.left)+GAP;
-  var dx=want-r.left,dy=Math.round(r.top)-r.top;
-  set(b,'translate',(dx/z)+'px '+(dy/z)+'px');
-  b.setAttribute('data-okla-nosnap','');b.setAttribute('data-okla-snapped',W+'x'+H+'@'+want);
+  if(next){var wr=Math.round(r.right)-GAP;set(b,'margin-right',(r.right-wr)+'px')}
+  else{var wl=Math.round(r.left)+GAP;set(b,'margin-left',(wl-r.left)+'px')}
+  r=b.getBoundingClientRect();set(b,'margin-top',(mt+Math.round(r.top)-r.top)+'px');
+  r=b.getBoundingClientRect();
+  b.setAttribute('data-okla-nosnap','');b.setAttribute('data-okla-snapped',[r.left,r.top,r.width,r.height].map(function(v){return +v.toFixed(2)}).join(','));
  }
  function run(){if(window.innerWidth<992)return;document.querySelectorAll(SEL).forEach(snap)}
  var queued=false;function later(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;run()})}
