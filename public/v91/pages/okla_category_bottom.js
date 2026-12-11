@@ -89,18 +89,6 @@
  function products(sec){
   /* no product carousels on the site any more (the owner's wish, 2026-12) */
   return;
-  if(typeof window.__oklaSliderFor!=='function'||typeof window.oklaCatCards!=='function')return;
-  var from=shuffle(tops()).slice(0,3);if(!from.length)return;
-  Promise.all(from.map(function(h){return window.oklaCatCards(h)})).then(function(lists){
-   var seen={},all=[];
-   [].concat.apply([],lists).forEach(function(c){var a=c.querySelector('a.name,a.image,a[href]'),h=a&&pathOf(a.getAttribute('href'));if(!h||seen[h])return;seen[h]=1;all.push(c)});
-   var pick=shuffle(all).slice(0,PRODUCTS);if(pick.length<4)return;
-   var slot=sec.querySelector('.okla-catmore__products-slot');
-   var heading=el('div','homepage-group-title h4 okla-catmore__title','Mohlo by vás zajímat');
-   var group=el('div','products products-block');pick.forEach(function(c){group.appendChild(c)});
-   slot.append(heading,group);
-   window.__oklaSliderFor(group,heading);
-  });
  }
 
  function place(sec){

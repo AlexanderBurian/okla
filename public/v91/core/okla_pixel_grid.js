@@ -13,7 +13,7 @@
 (function(){
  'use strict';
  if(window.__oklaPixelGrid)return;window.__oklaPixelGrid=true;
- var d=document;if(!window.requestAnimationFrame||!d.querySelectorAll||!window.WeakMap)return;
+ var d=document;if(!window.requestAnimationFrame||!d.querySelectorAll||!window.WeakMap||!window.WeakSet)return;
 
  var SKIP='defs,clipPath,mask,pattern,linearGradient,radialGradient,text,use,image,foreignObject,filter,symbol,ellipse,style,animate,animateTransform';
  var OK={path:1,circle:1,rect:1,line:1,polyline:1,polygon:1,g:1,title:1,desc:1};
@@ -148,7 +148,7 @@
   state.set(svg,{sig:g.sig,items:items});
  }
 
- var all=false;
+ var all=false,retry=false,waiting=new WeakSet();
  function run(){
   var list=d.querySelectorAll('svg[viewBox]'),todo=[];
   /* first every measurement (no writing in between, so the page is laid out only once) */
@@ -157,23 +157,27 @@
    if(st&&!all)continue;
    if(st===undefined&&!usable(svg)){state.set(svg,null);continue}
    if(st===null)continue;
-   var g=measure(svg);if(!g)continue;
+   /* one without a size yet (a closed menu, a hidden panel): measured again only when something opens or the window
+      changes, not on every change of the page (each of those measurements made the browser lay the page out again) */
+   if(waiting.has(svg)&&!all&&!retry)continue;
+   var g=measure(svg);if(!g){waiting.add(svg);continue}
+   waiting.delete(svg);
    if(st&&st.sig===g.sig)continue;
    todo.push([svg,g,plan(svg,g)]);
   }
-  all=false;
+  all=false;retry=false;
   for(var j=0;j<todo.length;j++)write(todo[j][0],todo[j][1],todo[j][2]);
  }
  var queued=false;
- function later(full){if(full)all=true;if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;try{run()}catch(e){}})}
+ function later(full){if(full===true)all=true;else if(full==='retry')retry=true;if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;try{run()}catch(e){}})}
 
  function start(){
   later();
-  [400,1500,4000].forEach(function(t){setTimeout(function(){later()},t)});
+  [400,1500,4000].forEach(function(t){setTimeout(function(){later('retry')},t)});
   if(window.MutationObserver)new MutationObserver(function(){later()}).observe(d.body||d.documentElement,{childList:true,subtree:true});
   var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){later(true)},180)});
   /* menus and panels that open (their pictograms had no size while hidden) */
-  var last=0;['pointerover','focusin','click'].forEach(function(ev){d.addEventListener(ev,function(){var n=Date.now();if(n-last<350)return;last=n;later()},{passive:true,capture:true})});
+  var last=0;['pointerover','focusin','click'].forEach(function(ev){d.addEventListener(ev,function(){var n=Date.now();if(n-last<350)return;last=n;later('retry')},{passive:true,capture:true})});
   window.addEventListener('load',function(){later(true)});
  }
  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();

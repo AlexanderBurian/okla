@@ -21,6 +21,47 @@ window.__oklaBootstrapV91=true;
 window.__oklaCompleteV71=true;
 /* passes to run once just before the page is shown (see reveal()); null once it is shown */
 window.__oklaBeforeReveal=[];
+/* No-op writes are skipped. The modules re-apply their look whenever the page changes, often writing a style, a class
+   or an attribute that already has that value. Each such write still counts as a change: it wakes every observer of the
+   page (several dozen) and makes the browser work out the styles again - the main cause of the stutter while a page
+   loads and when its sliders move. Here a write that would not change anything does nothing; every real change goes
+   through as before. (src/href/value and the like always go through: setting them again can mean "load again".) */
+(function(){
+ try{
+  var SD=window.CSSStyleDeclaration&&CSSStyleDeclaration.prototype;
+  if(SD&&!SD.__oklaSame){
+   var sp=SD.setProperty,rp=SD.removeProperty;
+   SD.setProperty=function(name,value,prio){
+    var v=value==null?'':String(value),pr=prio?String(prio).toLowerCase():'';
+    if(v!==''&&this.getPropertyValue(name)===v&&this.getPropertyPriority(name)===pr)return;
+    return sp.apply(this,arguments);
+   };
+   SD.removeProperty=function(name){if(this.getPropertyValue(name)==='')return '';return rp.apply(this,arguments)};
+   SD.__oklaSame=true;
+  }
+  var EP=window.Element&&Element.prototype,ALWAYS=/^(src|srcset|href|value|data|action|style)$/i;
+  if(EP&&!EP.__oklaSame){
+   var sa=EP.setAttribute,ra=EP.removeAttribute;
+   EP.setAttribute=function(name,value){
+    if(!ALWAYS.test(name)&&this.getAttribute(name)===String(value))return;
+    return sa.apply(this,arguments);
+   };
+   EP.removeAttribute=function(name){if(!this.hasAttribute(name))return;return ra.apply(this,arguments)};
+   EP.__oklaSame=true;
+  }
+  var TL=window.DOMTokenList&&DOMTokenList.prototype;
+  if(TL&&!TL.__oklaSame){
+   var ad=TL.add,rm=TL.remove,tg=TL.toggle;
+   TL.add=function(){for(var i=0;i<arguments.length;i++)if(!this.contains(arguments[i]))return ad.apply(this,arguments)};
+   TL.remove=function(){for(var i=0;i<arguments.length;i++)if(this.contains(arguments[i]))return rm.apply(this,arguments)};
+   TL.toggle=function(token,force){
+    if(arguments.length>1){var want=!!force;if(this.contains(token)===want)return want;return tg.call(this,token,want)}
+    return tg.call(this,token);
+   };
+   TL.__oklaSame=true;
+  }
+ }catch(e){}
+})();
 var current=document.currentScript;
 var base=current&&current.src?current.src.split(/[?#]/)[0].replace(/[^/]*$/,''):'';
 var aiApiUrl=current&&current.getAttribute('data-api-url');
@@ -330,7 +371,7 @@ var BUNDLES=[
  /* Homepage editorial blocks, the search field typing example searches */
  ['29-home-magazine','home',['v91/home/okla_news_home_datart.css','v91/home/okla_news_home_alza.css','v91/home/okla_home_brands.css','v91/home/okla_home_brands.js','v91/home/okla_home_showcase.css','v91/home/okla_home_showcase.js','v91/home/okla_home_retail_refresh.css','v91/home/okla_home_retail_refresh.js','v91/home/okla_search_typing.js','v91/home/okla_home_mobile.css']],
  /* Category pages: sorting as round chips, the category's definition and its about text */
- ['30-category','category',['v91/pages/okla_category.css','v91/home/okla_home_brands.css','v91/pages/okla_category_seo.js','v91/core/okla_articles.js','v91/pages/okla_category_feature.css','v91/pages/okla_category_feature.js','v91/pages/okla_cat_band.css','v91/pages/okla_cat_band.js','v91/pages/okla_cat_duo.css','v91/pages/okla_cat_duo.js','v91/pages/okla_category_bottom.css','v91/pages/okla_category_bottom.js','v91/pages/okla_cat_facets.css','v91/pages/okla_cat_facets.js','v91/home/okla_home_brands.js']],
+ ['30-category','category',['v91/pages/okla_category.css','v91/home/okla_home_brands.css','v91/pages/okla_category_seo.js','v91/core/okla_articles.js','v91/pages/okla_category_feature.css','v91/pages/okla_category_feature.js','v91/pages/okla_cat_duo.css','v91/pages/okla_cat_duo.js','v91/pages/okla_category_bottom.css','v91/pages/okla_category_bottom.js','v91/pages/okla_cat_facets.css','v91/pages/okla_cat_facets.js','v91/home/okla_home_brands.js']],
  /* The original storefront's own stylesheet (legacy v53): after every page's own bundles, where its <style> used to be added */
  ['31-legacy-css','all',['legacy/v53/zapati_firsthalf.css']],
  /* Not needed for the first view: search, login popup, cart drawer, footer (loaded after the page is shown) */

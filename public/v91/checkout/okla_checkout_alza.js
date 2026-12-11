@@ -219,12 +219,6 @@
   }
   /* step 1 laid out like Alza: the list across the whole width, the summary under it - no right column (only steps 2 and 3 have one) */
   return;
-  if(inner.querySelector(':scope>.okla-cart-aside'))return;
-  var aside=document.createElement('div');aside.className='okla-cart-aside';
-  aside.innerHTML=
-   '<section class="okla-cart-aside__card okla-cart-aside__card--coupon"><h2 class="okla-cart-aside__title">Slevový nebo dárkový kód</h2><div class="okla-cart-aside__coupon-slot"></div></section>'+HELP_HTML();
-  /* (no AI adviser in the order process: help is the contact form and the support e-mail) */
-  inner.insertBefore(aside,nav.nextSibling);
  }
  if(DESK.addEventListener)DESK.addEventListener('change',function(){run()});
 
