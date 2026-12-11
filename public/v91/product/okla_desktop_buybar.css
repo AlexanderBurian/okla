@@ -15,7 +15,7 @@
   .okla-dbb__meta{display:flex;align-items:center;gap:10px;min-width:0;font:500 13px/1.2 "Open Sans",Arial,sans-serif;color:#56657a;white-space:nowrap}
   .okla-dbb__stars{display:inline-flex;gap:2px}
   .okla-dbb__star{width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.6l2.9%205.9%206.5.95-4.7%204.6%201.1%206.5L12%2017.5l-5.8%203.05%201.1-6.5-4.7-4.6%206.5-.95z%22%20fill%3D%22%23dfe5ec%22%2F%3E%3C%2Fsvg%3E") center/15px 15px no-repeat}
-  .okla-dbb__star.is-on{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.6l2.9%205.9%206.5.95-4.7%204.6%201.1%206.5L12%2017.5l-5.8%203.05%201.1-6.5-4.7-4.6%206.5-.95z%22%20fill%3D%22%23f5b301%22%2F%3E%3C%2Fsvg%3E")}
+  .okla-dbb__star.is-on{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.6l2.9%205.9%206.5.95-4.7%204.6%201.1%206.5L12%2017.5l-5.8%203.05%201.1-6.5-4.7-4.6%206.5-.95z%22%20fill%3D%22%23ffd538%22%2F%3E%3C%2Fsvg%3E")}
   .okla-dbb__rating{color:#56657a}
   .okla-dbb__stock{font-weight:700}
   .okla-dbb__stock.is-in{color:#1b7a3d}

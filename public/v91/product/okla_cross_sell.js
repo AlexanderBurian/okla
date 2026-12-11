@@ -97,10 +97,18 @@
  function many(n,one,few,lots){return n===1?one:n>1&&n<5?few:lots}
  function money(n){var v=priceView();return v?mainFmt(v,Math.round(n)):fmt(n)}
  /* the catalogue's stock of a companion (okla_v86_catalog.js, kept current by okla_live_catalog.js) */
- function stockOf(href){
+ function catOf(href){
   var c=window.OKLA_V86_CATALOG||{},hit=null;
   Object.keys(c).some(function(k){var p=c[k];try{if(p&&p.url&&new URL(p.url,location.origin).pathname===href){hit=p;return true}}catch(e){}return false});
-  return hit?hit.available===true:null;
+  return hit;
+ }
+ function stockOf(href){var hit=catOf(href);return hit?hit.available===true:null}
+ /* the companion's picture: its own, or the catalogue's when the list has none */
+ function imgOf(it){if(it.img)return it.img;var hit=catOf(it.href);return hit&&hit.image||''}
+ function picNode(src){
+  var w=document.createElement('span');w.className='okla-dd__pic';
+  var img=document.createElement('img');img.src=src;img.alt='';img.width=40;img.height=40;img.decoding='async';
+  img.onerror=function(){w.style.visibility='hidden'};w.appendChild(img);return w;
  }
  /* Alza's drop-down card (okla_dropdown.js), the one the variants use: the card says what is added; opened, one row per
     companion - its picture, the name with what it adds to the price, its stock and a line about it, a tick box on the
@@ -116,10 +124,12 @@
   sec.className='okla-xsell okla-xsell--dd';
   sec.setAttribute('aria-label','Doporučujeme přidat k nákupu');
   if(typeof window.oklaDropdown!=='function')return null;
-  var icon=document.createElement('span');icon.className='okla-dd__glyph';icon.innerHTML=CART;
+  /* the card's picture: a product that can be picked right now (the first one not added yet) */
+  var first=imgOf(list[0]||{});
+  var icon=first?picNode(first):(function(){var g=document.createElement('span');g.className='okla-dd__glyph';g.innerHTML=CART;return g})();
   var dd=window.oklaDropdown({cls:'okla-xsell__dd',label:'Doporučujeme přidat k nákupu',value:headText(list,[]),multi:true,icon:icon,
    options:list.map(function(it,i){
-    var img=document.createElement('img');img.src=it.img||'';img.alt='';img.loading='lazy';img.width=44;img.height=44;
+    var img=document.createElement('img');img.src=imgOf(it);img.alt='';img.loading='lazy';img.width=44;img.height=44;
     img.onerror=function(){img.style.visibility='hidden'};
     var st=stockOf(it.href);
     return {key:String(i),name:it.name,diff:'+ '+money(it.price),thumb:img,note:it.note||'',
@@ -145,6 +155,10 @@
    var on=[];dd.options().forEach(function(o){if(o.classList.contains('is-added'))on.push(+o.getAttribute('data-xi'))});
    dd.setValue(headText(list,on));
    dd.el.classList.toggle('has-picks',on.length>0);
+   /* the picture: the first companion that can still be picked (all picked: the first one) */
+   var next=-1;list.some(function(it,i){if(on.indexOf(i)<0&&stockOf(it.href)!==false&&imgOf(it)){next=i;return true}return false});
+   if(next<0)list.some(function(it,i){if(imgOf(it)){next=i;return true}return false});
+   if(next>=0){var src=imgOf(list[next]),cur=dd.el.querySelector('.okla-dd__icon img');if(!cur||cur.getAttribute('src')!==src)dd.setIcon(picNode(src))}
   }
   /* a press shows at once (the tick, the frame, the card's line); the cart is told in the background, one request after
      the other for the same row, and only a failed one puts the row back as it was */
@@ -165,6 +179,7 @@
   dd.options().forEach(function(row){
    row.addEventListener('click',function(e){e.preventDefault();if(!row.classList.contains('is-disabled'))toggle(row)});
   });
+  head();
   updateTotal(sec,list);
  }
 

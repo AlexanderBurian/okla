@@ -165,7 +165,14 @@
    (bottom.querySelector(':scope>[data-micro="offer"]')||bottom).appendChild(tools);
   }else{
    var btn=p.querySelector('.p-tools button, .p-tools .btn');
-   if(btn&&!btn.querySelector('span')){btn.appendChild(el('span','','Do košíku'))}
+   /* Shoptet's listing link "Detail" (a product it does not let the listing put in the cart straight away): the same
+      "Do košíku" button as every other card (it adds by the product's code, or opens the product when it cannot) -
+      never "Detail" and "Do košíku" in one button */
+   if(btn&&btn.tagName==='A'&&/^\s*Detail\s*$/i.test(btn.textContent)){
+    var sku2=p.querySelector('[data-micro="sku"]');
+    btn.replaceWith(addButton(sku2?sku2.textContent.trim():'',name.getAttribute('href')));
+   }
+   else if(btn&&!btn.querySelector('span')){btn.appendChild(el('span','','Do košíku'))}
   }
   prod.setAttribute('data-okc','1');
  }

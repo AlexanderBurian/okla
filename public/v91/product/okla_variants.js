@@ -20,9 +20,11 @@
  if(window.__oklaVariantsV1)return;window.__oklaVariantsV1=true;
 
  var GROUPS=[
-  /* Flipper Zero alone or with the Wi-Fi Devboard; its editions go here as they come to the shop */
+  /* Flipper Zero alone, with the Wi-Fi Devboard and the Full Set (the shop's own set products); its editions go here as
+     they come to the shop */
   [['/flipper-zero-multitool/','Flipper Zero'],
-   ['/flipper-zero-multitool/','Flipper Zero + Wi-Fi Devboard',['/flipper-zero-wi-fi-devboard/']]],
+   ['/flipper-zero-wi-fi-sada/','Flipper Zero + Wi-Fi Devboard'],
+   ['/flipper-zero-full-set/','Flipper Zero Full Set']],
   [['/lilygo-t-deck-plus/'],['/lilygo-t-deck-plus-868/']],
   [['/lilygo-t-embed-cc1101/'],['/lilygo-t-embed-cc1101-plus/']],
   [['/wintact-wt87a/'],['/wintact-wt87b/']],
@@ -117,7 +119,9 @@
   var s=el('section','okla-var okla-var--dd'+(onPage?' okla-var--sets':''));s.setAttribute('aria-label','Varianta');
   dd=window.oklaDropdown({cls:'okla-var__dd',label:'Varianta',
    options:list.map(function(r){
-    return {key:r.set?'set:'+r.label:(r.self?'self':r.path),name:r.set?r.label:short(r.label),
+    /* every row with its picture (a set: its first product's) */
+    var src=r.set?r.images[0]:r.image,th=null;if(src){th=pic(src,44)}
+    return {key:r.set?'set:'+r.label:(r.self?'self':r.path),name:r.set?r.label:short(r.label),thumb:th,
      diff:r.price>0&&own.price>0?diff(r.price-own.price,sample):'',
      line:r.inStock?'Skladem':'Momentálně nedostupné',lineCls:r.inStock?'is-in':'is-out',
      disabled:!!(r.set&&!r.inStock),href:!r.self&&!r.set?r.path:null};
