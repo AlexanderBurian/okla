@@ -139,7 +139,7 @@
  /* under the description, above "Doporučujeme přidat k nákupu" and the stock panel (okla_detail_alza.js keeps those two
     together, so whichever comes first the picker stays above both) */
  function place(w,s){
-  var x=q('.okla-xsell',w),box=q('.okla-dalza__stock',w),link=q('.ok86-description-link',w)||q('.p-short-description',w);
+  var x=q('.okla-xsell',w),box=q('.okla-bbox',w)||q('.okla-dalza__stock',w),link=q('.ok86-description-link',w)||q('.p-short-description',w);
   if(x)x.before(s);else if(box)box.before(s);else if(link)link.after(s);else w.appendChild(s);
  }
 

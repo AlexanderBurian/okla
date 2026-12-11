@@ -1,6 +1,6 @@
 /* Okla product page, Alza-like order of the buying column (PC and phones), in Okla's own look:
    brand link, title with a share button beside it, short description and "show full description",
-   "Doporučujeme přidat k nákupu" box, a stock card under a blue "Dostupnost" ribbon (stock, delivery, returns), the price, then the buying row and the benefits. Only moves the existing native elements (the purchase form
+   "Doporučujeme přidat k nákupu" box, one buying card (stock, price, price without VAT, amount, delivery and returns), then the cart button and the benefits. Only moves the existing native elements (the purchase form
    and its listeners stay the same) and adds two small pieces of text. */
 (function(){
  'use strict';
@@ -11,7 +11,6 @@
  var RETURN='<svg class="okla-dalza__link-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3 1 7l5 4V8h4a2 2 0 0 1 0 4H4v2h6a4 4 0 0 0 0-8H6z" fill="currentColor"/></svg>';
  var SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
 
- function money(n){n=Math.round(n);return n>0?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+',-':''}
  function num(t){var n=Number(String(t||'').replace(/[^\d,]/g,'').replace(',','.'));return isFinite(n)?n:0}
 
  function arrange(){
@@ -33,49 +32,46 @@
 
   var after=link||q('.p-short-description',w)||(h&&w.contains(h)?h:null);
   if(!after){after=el('span','okla-dalza__anchor');w.insertBefore(after,w.firstChild)}
-  /* the stock panel: the stock in green, and one line with the delivery and returns links */
-  var box=el('div','okla-dalza__stock');
+  /* the buying card: one grey card with the stock (a dot in its colour), the price with the price without VAT under it and
+     the amount field beside it, then the delivery and returns lines. Only the shop's own data: Shoptet's stock line,
+     Shoptet's price (a former price only where Shoptet itself shows one), the price without VAT worked out from it at
+     the 21 % rate in whole crowns like every price here (Kratas Pro s.r.o. is a VAT payer, DIČ CZ23695340), Shoptet's own amount field (moved, so its
+     listeners stay), Shoptet's delivery date where the shop sets one up (Nastavení > Dostupnosti > Doručení v hodinách),
+     otherwise the shop's real delivery (pick-up points and boxes), and the 14 days to return. */
+  var box=el('div','okla-bbox');
   after.after(box);
   var tries=0;(function slot(){var s=xsell||q('.okla-xsell',w);if(s){if(s.nextElementSibling!==box)box.before(s);return}if(++tries<40)setTimeout(slot,150)})();
-  /* a ribbon over the panel's top left corner, folded round its edge */
-  box.appendChild(el('span','okla-dalza__tag','Dostupnost'));
-  var r1=el('div','okla-dalza__stockline');r1.appendChild(avail);box.appendChild(r1);
-  var links=el('div','okla-dalza__links');
-  links.appendChild(el('a','okla-dalza__link',TRUCK+'<span>Doprava a platba</span>'));links.lastChild.href='/doprava-a-platba/';
-  links.appendChild(el('a','okla-dalza__link',RETURN+'<span>14 dní na vrácení</span>'));links.lastChild.href='/vraceni-zbozi-a-odstoupeni/';
-  box.appendChild(links);
+  var r1=el('div','okla-bbox__stock');r1.appendChild(avail);box.appendChild(r1);
+  var buy=el('div','okla-bbox__buy'),pc=el('div','okla-bbox__price'),net=el('div','okla-bbox__net');
+  pc.appendChild(price);pc.appendChild(net);buy.appendChild(pc);
+  var qty=q('.quantity',cart);if(qty){[].forEach.call(qty.querySelectorAll('.ok86-qty-step'),function(n){n.remove()});qty.classList.remove('ok86-stepper-ready');buy.appendChild(qty)}
+  box.appendChild(buy);
+  var rows=el('ul','okla-bbox__rows');
+  function row(icon,text,href,label){var li=el('li','okla-bbox__row',icon+'<span class="okla-bbox__text">'+text+'</span>');if(href){var a=el('a','okla-bbox__link',label);a.href=href;li.appendChild(a)}rows.appendChild(li);return li}
+  var dt=q('.delivery-time',w)||q('.p-detail .delivery-time'),dtext=dt?(dt.textContent||'').replace(/\s+/g,' ').trim():'';
+  row(TRUCK,/\d/.test(dtext)?'Můžeme doručit do <strong>'+dtext.replace(/[<&]/g,'')+'</strong>':'Doručení na výdejní místo nebo do Z-BOXu','/doprava-a-platba/','Možnosti doručení');
+  row(RETURN,'Vrácení do 14 dnů bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
+  box.appendChild(rows);
   /* "(>5 ks)" reads as "> 5 ks" */
   var amt=q('.availability-amount',avail);
   function tidy(){if(!amt)return;var t=amt.textContent,n=t.replace(/^\s*\((.*)\)\s*$/,'$1').replace(/>\s*(\d)/,'> $1');if(n!==t)amt.textContent=n}
   tidy();if(amt&&window.MutationObserver)new MutationObserver(tidy).observe(amt,{childList:true,characterData:true,subtree:true});
 
-  /* price block */
-  var pb=el('div','okla-dalza__price');box.after(pb);pb.appendChild(price);
-  /* Alza's price box, only where the shop itself says so: "SUPER CENA" (a yellow line over a red block) for a real
-     sale - a former price higher than today's, or the shop's "Akce" flag; "NOVINKA" (a navy line over a pale blue
-     block) for the shop's "Novinka" flag. Anything else keeps the plain price. Kept true when a variant changes the
-     price. */
-  var detail=q('.p-detail')||document;
-  /* the product's own flags only - not those of the cards in the related row or the recommended box on the same page */
-  function ownFlag(sel){return [].some.call(detail.querySelectorAll(sel),function(f){return !f.closest('.product,.products,.okla-xsell,.okla-slider-shell,.ok86-related')})}
-  function priceBox(){
-   var now=num((q('.price-final',price)||{}).textContent),was=num((q('.price-standard',price)||q('.price-standard',w)||{}).textContent);
-   var sale=(was>now&&now>0)||ownFlag('.flag-action, .flag-discount'),fresh=!sale&&ownFlag('.flag-new');
-   var kind=sale?'super':fresh?'new':'';
-   if(pb.dataset.kind===kind)return;pb.dataset.kind=kind;
-   pb.classList.toggle('okla-pb',!!kind);pb.classList.toggle('okla-pb--super',kind==='super');pb.classList.toggle('okla-pb--new',kind==='new');
-   var head=q(':scope>.okla-pb__head',pb);
-   if(!kind){if(head)head.remove();return}
-   if(!head){head=el('span','okla-pb__head');pb.insertBefore(head,pb.firstChild)}
-   head.textContent=kind==='super'?'SUPER CENA':'NOVINKA';
+  /* the price without VAT, and the unit-price line only when it has a figure; kept true when a variant or a set changes the price */
+  function netPrice(){
+   var now=num((q('.price-final',price)||{}).textContent),t='';
+   if(now>0)t=String(Math.round(now/1.21)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč bez DPH'
+   if(net.textContent!==t)net.textContent=t;
+   var m=q('.price-measure',price);if(m){var hide=!/\d/.test(m.textContent||'');if(m.hidden!==hide)m.hidden=hide}
+   var was=num((q('.price-standard',price)||{}).textContent);box.classList.toggle('is-sale',was>now&&now>0);
   }
-  priceBox();
-  if(window.MutationObserver)new MutationObserver(priceBox).observe(price,{childList:true,characterData:true,subtree:true});
-  /* the stock line in Alza's colours: green in stock, amber while it is coming, red when it cannot be ordered */
+  netPrice();
+  if(window.MutationObserver)new MutationObserver(netPrice).observe(price,{childList:true,characterData:true,subtree:true});
+  /* the stock dot in the stock's colour: green in stock, amber while it is coming, red when it cannot be ordered */
   function stockState(){var t=(avail.textContent||'').toLowerCase();var soon=/připravujeme|očekáváme|na cestě/.test(t),out=!soon&&/nedostupn|vyprodán|není skladem/.test(t);box.classList.toggle('is-soon',soon);box.classList.toggle('is-out',out);box.classList.toggle('is-in',!soon&&!out&&/skladem/.test(t))}
   stockState();if(window.MutationObserver)new MutationObserver(stockState).observe(avail,{childList:true,characterData:true,subtree:true});
 
-  pb.after(cart);
+  box.after(cart);
   var benefits=q('.ok86-benefits',w);if(benefits)cart.after(benefits);
   return true;
  }
