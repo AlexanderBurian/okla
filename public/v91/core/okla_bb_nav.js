@@ -45,7 +45,7 @@
   var top=el('div','okla-bbm__top');
   var menu=el('button','okla-bbm__menu');menu.type='button';menu.setAttribute('aria-label','Menu');
   menu.appendChild(ico(['M4 7h16','M4 12h16','M4 17h16']));
-  menu.addEventListener('click',function(){var b=bottomAction('catalog');if(b)b.click()});
+  menu.addEventListener('click',function(){var b=bottomAction('catalog');if(b){b.click();drawerMore()}});
   var logo=el('a','okla-bbm__logo');logo.href='/';logo.setAttribute('aria-label','Okla.cz');
   var li=d.createElement('img');li.alt='Okla.cz';li.width=96;li.height=38;li.src=base+'v91/img/okla-logo-white.png';li.setAttribute('data-okla-bb','1');logo.appendChild(li);
   var acc=el('button','okla-bbm__account');acc.type='button';
@@ -65,6 +65,17 @@
   bar.append(top,form,chips);
   header.insertBefore(bar,header.firstChild);
   fillChips();updateBadge();
+ }
+ /* under the categories in the menu: a short line, then the account and the shop's service pages (as the reference
+    lists "Account, Order Status..." under its departments) */
+ function drawerMore(){
+  var body=d.querySelector('#okla-v61-drawer:not(.okla-mm-open) .okm61-drawer-body');if(!body||body.querySelector('.okla-bbm-more'))return;
+  var more=el('div','okla-bbm-more');more.appendChild(el('span','okla-bbm-more__rule'));
+  var acc=el('button','okla-bbm-more__link','Můj účet');acc.type='button';
+  acc.addEventListener('click',function(){var b=bottomAction('menu');if(b)b.click();else location.href='/login/'});
+  more.appendChild(acc);
+  [['Stav objednávky','/stav-objednavky/'],['Nákupní košík','/kosik/'],['Doprava a platba','/doprava-a-platba/'],['Jak nakupovat','/jak-nakupovat/'],['Kontakt','/kontakt/']].forEach(function(l){var a=el('a','okla-bbm-more__link',l[0]);a.href=l[1];more.appendChild(a)});
+  body.appendChild(more);
  }
  function fillChips(){
   var chips=d.querySelector('#okla-bbm .okla-bbm__chips');if(!chips||chips.children.length)return;
