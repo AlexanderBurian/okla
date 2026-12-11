@@ -92,6 +92,8 @@
  var F='"Open Sans",Arial,sans-serif';
  var SHADOW='@media (min-width:992px){'+
   '.face{background:transparent!important;color:#fff!important}'+
+  /* no hover or focus plate behind the account and the cart */
+  '.face,.face:hover,:host(:hover) .face,:host(:focus-within) .face,.face:focus-visible{background:transparent!important;background-color:transparent!important;box-shadow:none!important;outline:0!important}'+
   '.avatar,.icon{color:#fff!important}'+
   '.face:has(.avatar){padding:0 12px 0 8px!important;gap:9px!important}'+
   '.avatar,.avatar svg{width:26px!important;height:26px!important}'+
@@ -124,6 +126,22 @@
   var l=(d.documentElement.lang||'cs').slice(0,2).toLowerCase();
   ci.parentNode.insertBefore(el('h1','okla-bbc-title',TITLES[l]||TITLES.cs),ci);
  }
+ /* phones: the bar scrolls away going down; going up the logo row and the search slide back in (the category chips
+    only at the very top) */
+ var mY=0,mFixed=false,mShown=false,mTick=false;
+ function phoneScroll(){
+  mTick=false;var bar=d.getElementById('okla-bbm'),h=d.getElementById('header'),R=d.documentElement;
+  if(!bar||!h)return;
+  var y=window.scrollY||0,dy=y-mY;mY=y;
+  if(!phone.matches||y<=2||(!mFixed&&y<=bar.offsetHeight)){
+   if(mFixed){mFixed=false;mShown=false;R.classList.remove('okla-bbm-fixed','okla-bbm-shown');h.style.removeProperty('min-height')}
+   return;
+  }
+  if(!mFixed){h.style.setProperty('min-height',bar.offsetHeight+'px','important');R.classList.add('okla-bbm-fixed');mFixed=true;mShown=false}
+  if(dy<-3&&!mShown){mShown=true;R.classList.add('okla-bbm-shown')}
+  else if(dy>3&&mShown){mShown=false;R.classList.remove('okla-bbm-shown')}
+ }
+ window.addEventListener('scroll',function(){if(!mTick){mTick=true;requestAnimationFrame(phoneScroll)}},{passive:true});
  function run(){
   d.documentElement.classList.add('okla-bb-nav');
   crumbs();cartTitle();
