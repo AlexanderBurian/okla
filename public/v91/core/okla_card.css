@@ -222,3 +222,6 @@ html body #content :is(.homepage-group-title,.products-related-header).okla-has-
 /* no zoom of the product photo on hover anywhere: also the cards outside the rows above (the shop template zooms them);
    weaker than the cards' own photo size above (16 ids), so their resting size stays */
 html body .product:hover :is(.image,a.image,.p-image) img:not(#onz1#onz2),html body .p:hover :is(.image,a.image) img:not(#onz1#onz2){transform:none!important}
+
+/* text on yellow is always black: the "jen za" tag's price */
+html body .okla-side-price .okla-side-price__value:not(#oyb1#oyb2#oyb3#oyb4#oyb5#oyb6#oyb7#oyb8#oyb9#oyb10#oyb11#oyb12#oyb13#oyb14#oyb15#oyb16#oyb17#oyb18#oyb19#oyb20#oyb21#oyb22#oyb23#oyb24#oyb25#oyb26#oyb27#oyb28#oyb29#oyb30#oyb31#oyb32#oyb33#oyb34#oyb35#oyb36#oyb37#oyb38#oyb39#oyb40),html body .okla-side-price .okla-side-price__label:not(#oyb1#oyb2#oyb3#oyb4#oyb5#oyb6#oyb7#oyb8#oyb9#oyb10#oyb11#oyb12#oyb13#oyb14#oyb15#oyb16#oyb17#oyb18#oyb19#oyb20#oyb21#oyb22#oyb23#oyb24#oyb25#oyb26#oyb27#oyb28#oyb29#oyb30#oyb31#oyb32#oyb33#oyb34#oyb35#oyb36#oyb37#oyb38#oyb39#oyb40){color:#111!important;-webkit-text-fill-color:#111!important}
