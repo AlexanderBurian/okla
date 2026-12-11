@@ -12,7 +12,8 @@
  function q(s,r){return (r||document).querySelector(s)}
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function icon(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p);return s}
- var CART='M2.5 3.8h2.8l2.1 10.7a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1l1.9-7.3H6.1 M10 20.3h.01 M18 20.3h.01';
+ /* the shop's one cart pictogram (the product cards' --okla-card-btn-cart), filled in the button's text colour */
+ function cartIcon(){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('class','okla-ico-cart');[['path',{d:'M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z'}],['circle',{cx:'9.1',cy:'20.2',r:'1.75'}],['circle',{cx:'17.4',cy:'20.2',r:'1.75'}]].forEach(function(d){var n=document.createElementNS(NS,d[0]);for(var k in d[1])n.setAttribute(k,d[1][k]);n.style.setProperty('fill','currentColor','important');n.style.setProperty('stroke','none','important');s.appendChild(n)});return s}
  var BELL='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z M10 21a2.2 2.2 0 0 0 4 0';
  var bar,inner,btn,priceEl,stockEl,native,shown=false;
  function text(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
@@ -97,7 +98,7 @@
   var out=native.disabled||/nedostupn|vyprodán|není skladem/i.test(label);
   stockEl.textContent=label;stockEl.classList.toggle('is-out',out);stockEl.classList.toggle('is-in',!out&&/skladem/i.test(label));
   btn.replaceChildren();btn.classList.toggle('is-watch',out);
-  if(out){btn.append(icon(BELL),el('span',null,'Hlídat dostupnost'))}else{btn.append(icon(CART),el('span',null,'Do košíku'))}
+  if(out){btn.append(icon(BELL),el('span',null,'Hlídat dostupnost'))}else{btn.append(cartIcon(),el('span',null,'Do košíku'))}
  }
  function place(){
   var c=q('#header .header-top .container')||q('#header .container')||q('#content-wrapper');

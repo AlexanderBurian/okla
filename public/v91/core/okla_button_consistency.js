@@ -43,7 +43,7 @@
     hover class: its marks are cleared here instead. */
  function wants(button,force){
   if(!button||button.nodeType!==1||!button.matches(selector))return false;
-  if(button.classList.contains('okla-xsell__item')||button.classList.contains('okla-dbb__btn')||button.classList.contains('okla-xsell__check')||button.classList.contains('okla-m-buybar__btn')){
+  if(button.classList.contains('okla-xsell__item')||button.classList.contains('okla-dbb__btn')||button.classList.contains('okla-xsell__check')||button.classList.contains('okla-m-buybar__btn')||button.classList.contains('okla-dd__head')||button.classList.contains('okla-dd__opt')){
    button.classList.remove('okla-button--filled','okla-button--empty','okla-button--soft');
    button.removeAttribute('data-okla-button-rest');
    button.style.removeProperty('--okla-button-rest-background');

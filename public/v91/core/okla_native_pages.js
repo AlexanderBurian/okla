@@ -70,9 +70,7 @@
   if(window.__oklaListCardsV2) return; window.__oklaListCardsV2 = true;
   var NS='http://www.w3.org/2000/svg';
   function cart(){var s=document.createElementNS(NS,'svg');s.classList.add('ok89-cart');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
-    var body=document.createElementNS(NS,'path');body.setAttribute('d','M7 7h14l-2.2 9H9L7 7Z');s.appendChild(body);
-    var arm=document.createElementNS(NS,'path');arm.setAttribute('d','M2 3.8h3.6L8 16.2h11');arm.setAttribute('fill','none');arm.setAttribute('stroke','currentColor');arm.setAttribute('stroke-width','1.65');s.appendChild(arm);
-    for(var i=0,xs=[10,18];i<xs.length;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',xs[i]);c.setAttribute('cy',20.5);c.setAttribute('r',1.7);s.appendChild(c)}return s}
+    [['path',{d:'M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z'}],['circle',{cx:'9.1',cy:'20.2',r:'1.75'}],['circle',{cx:'17.4',cy:'20.2',r:'1.75'}]].forEach(function(d){var n=document.createElementNS(NS,d[0]);for(var k in d[1])n.setAttribute(k,d[1][k]);n.style.setProperty('fill','currentColor','important');n.style.setProperty('stroke','none','important');s.appendChild(n)});return s}
   function stars(){var g=document.createElement('span');g.className='ok89-decor-stars';g.setAttribute('aria-hidden','true');g.title='Dekorativní hvězdy, nejde o zákaznické hodnocení';
     for(var i=0;i<5;i++){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');var p=document.createElementNS(NS,'path');p.setAttribute('d','M12 2l3.09 6.26L22 9.27l-5 4.88 1.18 6.9L12 17.8l-6.18 3.25L7 14.15 2 9.27l6.91-1.01L12 2z');s.appendChild(p);g.appendChild(s)}return g}
   function isHome(){var b=document.body;return !!b&&b.classList.contains('type-index')}
@@ -127,8 +125,7 @@
      the CSS background glyph; desktop = decorative stars and the V89 glyph. */
   var PHONE=matchMedia('(max-width:767px)'),DESKTOP=matchMedia('(min-width:992px)');
   function phoneCart(){var s=document.createElementNS(NS,'svg');s.classList.add('okv74-cart');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
-    var p=document.createElementNS(NS,'path');p.setAttribute('d','M2.5 3.8h2.8l2.1 10.7a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1l1.9-7.3H6.1');s.appendChild(p);
-    for(var i=0,xs=[10,18];i<xs.length;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',String(xs[i]));c.setAttribute('cy','20.3');c.setAttribute('r','1.7');s.appendChild(c)}return s}
+    [['path',{d:'M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z'}],['circle',{cx:'9.1',cy:'20.2',r:'1.75'}],['circle',{cx:'17.4',cy:'20.2',r:'1.75'}]].forEach(function(d){var n=document.createElementNS(NS,d[0]);for(var k in d[1])n.setAttribute(k,d[1][k]);n.style.setProperty('fill','currentColor','important');n.style.setProperty('stroke','none','important');s.appendChild(n)});return s}
   function syncCard(card){
     var wrap=card.querySelector('.ratings-wrapper');
     if(wrap&&!PHONE.matches){

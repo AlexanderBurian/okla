@@ -17,7 +17,7 @@ html body :is(
   .button,
   a.button,
   [role="button"]
-):not(.listSorting__control):not(.okla-password-toggle):not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.okla-pnav):not(#__okla_button_shape_a#__okla_button_shape_b#__okla_button_shape_c#__okla_button_shape_d){
+):not(.listSorting__control):not(.okla-password-toggle):not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.okla-dd__head):not(.okla-dd__opt):not(.okla-pnav):not(#__okla_button_shape_a#__okla_button_shape_b#__okla_button_shape_c#__okla_button_shape_d){
   border-radius:var(--okla-button-radius)!important;
 }
 
@@ -57,7 +57,7 @@ html.okla-ord-ready body .okla-ord-head:is(:hover,:active){
     .button,
     a.button,
     [role="button"]
-  ):not(.okla-header-account):not(.okla-ord-head):not(.oka-c-tab):not(.okla-password-toggle):not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.btn-cart):not(.add-to-cart-button):not(#__okla_button_hover_a#__okla_button_hover_b#__okla_button_hover_c#__okla_button_hover_d):not([disabled]):not([aria-disabled="true"]):hover{
+  ):not(.okla-header-account):not(.okla-ord-head):not(.oka-c-tab):not(.okla-password-toggle):not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.okla-dd__head):not(.okla-dd__opt):not(.btn-cart):not(.add-to-cart-button):not(#__okla_button_hover_a#__okla_button_hover_b#__okla_button_hover_c#__okla_button_hover_d):not([disabled]):not([aria-disabled="true"]):hover{
     background-color:var(--okla-button-rest-background)!important;
     background-image:var(--okla-button-rest-image)!important;
     border-color:var(--okla-button-rest-border)!important;
@@ -71,7 +71,7 @@ html.okla-ord-ready body .okla-ord-head:is(:hover,:active){
   html body :is(
     button,input[type="button"],input[type="submit"],input[type="reset"],
     .btn,a.btn,.button,a.button,[role="button"]
-  ).okla-button--filled:not(.okla-header-account):not(.okla-ord-head):not(.oka-c-tab):not(.okla-password-toggle):not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.btn-cart):not(.add-to-cart-button):not(.unveil-button):not(#__okla_button_filled_a#__okla_button_filled_b#__okla_button_filled_c#__okla_button_filled_d):not([disabled]):not([aria-disabled="true"]):hover{
+  ).okla-button--filled:not(.okla-header-account):not(.okla-ord-head):not(.oka-c-tab):not(.okla-password-toggle):not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.okla-dd__head):not(.okla-dd__opt):not(.btn-cart):not(.add-to-cart-button):not(.unveil-button):not(#__okla_button_filled_a#__okla_button_filled_b#__okla_button_filled_c#__okla_button_filled_d):not([disabled]):not([aria-disabled="true"]):hover{
     filter:brightness(.96)!important;
   }
   /* "Otevřít / Zavřít filtr": one flat, deeper Okla blue — never the lighter
@@ -81,7 +81,7 @@ html.okla-ord-ready body .okla-ord-head:is(:hover,:active){
   html body :is(
     button,input[type="button"],input[type="submit"],input[type="reset"],
     .btn,a.btn,.button,a.button,[role="button"]
-  ).okla-button--empty:not(.okla-header-account):not(.okla-ord-head):not(.oka-c-tab):not(.okla-password-toggle):not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.btn-cart):not(.add-to-cart-button):not(#__okla_button_empty_a#__okla_button_empty_b#__okla_button_empty_c#__okla_button_empty_d):not(.ordering-process *):not([disabled]):not([aria-disabled="true"]):hover{
+  ).okla-button--empty:not(.okla-header-account):not(.okla-ord-head):not(.oka-c-tab):not(.okla-password-toggle):not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.okla-dd__head):not(.okla-dd__opt):not(.btn-cart):not(.add-to-cart-button):not(#__okla_button_empty_a#__okla_button_empty_b#__okla_button_empty_c#__okla_button_empty_d):not(.ordering-process *):not([disabled]):not([aria-disabled="true"]):hover{
     background-color:#f5f6f8!important;
     background-image:none!important;
     filter:none!important;
@@ -90,7 +90,7 @@ html.okla-ord-ready body .okla-ord-head:is(:hover,:active){
   html body #content :is(
     button,input[type="button"],input[type="submit"],input[type="reset"],
     .btn,a.btn,.button,a.button,[role="button"]
-  ).okla-button--empty.okla-button--soft:not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.btn-cart):not(.add-to-cart-button):not(#__okla_button_soft_a#__okla_button_soft_b#__okla_button_soft_c#__okla_button_soft_d#__okla_button_soft_e):not(.ordering-process *):not([disabled]):not([aria-disabled="true"]):hover{
+  ).okla-button--empty.okla-button--soft:not(.okla-xsell__item):not(.okla-dbb__btn):not(.okla-m-buybar__btn):not(.okla-dd__head):not(.okla-dd__opt):not(.btn-cart):not(.add-to-cart-button):not(#__okla_button_soft_a#__okla_button_soft_b#__okla_button_soft_c#__okla_button_soft_d#__okla_button_soft_e):not(.ordering-process *):not([disabled]):not([aria-disabled="true"]):hover{
     background-color:var(--oks-soft)!important;
     background-image:none!important;
     border-color:var(--oks-soft)!important;

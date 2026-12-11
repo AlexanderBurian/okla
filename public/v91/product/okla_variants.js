@@ -1,13 +1,14 @@
 /* Okla product page, "Vyberte variantu": the versions of one product that the shop sells as separate products (a
    Flipper Zero and its editions, a board with and without an antenna, a meter with and without a probe) are linked
-   together. On each of their pages the buying column lists them all - a picture, the name, the stock and the price - the
-   page's own product outlined; a click on another one opens its page. Only for products where a variant really is a
+   together. On each of their pages the buying column has Alza's drop-down card (okla_dropdown.js): the chosen variant's
+   picture and name; opened, every variant with its price difference and stock, the page's own one marked; a click on
+   another one opens its page. Only for products where a variant really is a
    variant: a group is written below by hand (product addresses), and a group shows only when at least two of its
    products are in the shop (a product taken out of the shop drops out of the list by itself). The pictures, names,
    prices and stock come from the shop's catalogue (okla_v86_catalog.js, kept current by okla_live_catalog.js); the page's
    own product takes its stock and price from the page itself.
    A set is a variant too: the page's own product together with other products the shop sells (Flipper Zero + Wi-Fi
-   Devboard, the big shops' "WiFi kit"). It is chosen on the page itself: its row gets the outline, the price above the
+   Devboard, the big shops' "WiFi kit"). It is chosen on the page itself: its row gets the mark, the price above the
    cart button becomes the set's total (and the "běžně" price under it the set's usual price), and the cart button then
    puts the other products in the cart first (quietly, the same amount) and the page's own product last, so the cart
    panel that opens shows the whole set. Nothing is invented: the set's price is the sum of what its products cost, each
@@ -97,42 +98,36 @@
   img.onerror=function(){if(img.src!==src)img.src=src};return img;
  }
 
- var sec=null,chosen=null; /* chosen: the set picked on this page (null = the product alone) */
+ var sec=null,chosen=null,dd=null,shown=[]; /* chosen: the set picked on this page (null = the product alone) */
+ /* the difference to the page's own price, the way Alza writes it: "+ 300,-", "− 6 000,-", "+ 0,-" */
+ function diff(d,sample){return (d<0?'− ':'+ ')+like(sample,Math.abs(d))}
+ /* Alza's drop-down card (okla_dropdown.js): the picture of the chosen variant, "Varianta" and its name; opened, every
+    variant with its price difference and stock. Another product opens its page; the product alone and its sets are
+    chosen right here. */
  function build(){
   var list=rows();
-  if(list.length<2||!list.some(function(r){return r.self})){if(sec){sec.remove();sec=null}chosen=null;apply();return}
+  if(list.length<2||!list.some(function(r){return r.self})||typeof window.oklaDropdown!=='function'){if(sec){sec.remove();sec=null}chosen=null;dd=null;apply();return}
   var w=q('.p-detail .p-info-wrapper');if(!w)return;
   /* the set keeps being chosen across a rebuild (fresher prices), as long as it is still offered and in stock */
   var keep=chosen&&list.filter(function(r){return r.set&&r.label===chosen.label&&r.inStock})[0];chosen=keep||null;
   var onPage=list.some(function(r){return r.set});
-  var s=el('section','okla-var'+(onPage?' okla-var--sets':''));s.setAttribute('aria-labelledby','okla-var-h');
-  var hd=el('h2','okla-var__title','Vyberte variantu');hd.id='okla-var-h';s.appendChild(hd);
-  var ul=el('ul','okla-var__list');
-  list.forEach(function(r){
-   var li=el('li','okla-var__item');
-   var a;
-   if(r.self&&!onPage){a=el('span','okla-var__row');a.setAttribute('aria-current','page')}
-   else if(r.self||r.set){
-    /* the product alone and its sets: chosen right here */
-    a=el('button','okla-var__row');a.type='button';
-    if(r.set&&!r.inStock)a.disabled=true;
-    a.addEventListener('click',function(){if(a.disabled)return;chosen=r.set?r:null;apply()});
-    li.dataset.set=r.set?r.label:'';
-   }
-   else{a=el('a','okla-var__row');a.href=r.path}
-   var tb=el('span','okla-var__thumb'+(r.set?' is-set':''));
-   if(r.set)r.images.slice(0,2).forEach(function(src){if(src)tb.appendChild(pic(src,52))});
-   else if(r.image)tb.appendChild(pic(r.image,52));
-   var tx=el('span','okla-var__text');
-   tx.appendChild(el('span','okla-var__name',r.set?r.label:short(r.label)));
-   var st=el('span','okla-var__stock'+(r.inStock?' is-in':' is-out'));
-   if(r.inStock){st.innerHTML=TICK;st.appendChild(el('span',null,'Skladem'))}else st.appendChild(el('span',null,'Momentálně nedostupné'));
-   tx.appendChild(st);
-   a.append(tb,tx);
-   if(r.price>0)a.appendChild(el('span','okla-var__price',money(r.price)));
-   li.appendChild(a);ul.appendChild(li);
-  });
-  s.appendChild(ul);
+  var own=list.filter(function(r){return r.self})[0];
+  var t=priceTarget(),sample=t?(t.dataset.oklaBaseText||t.textContent):'';
+  shown=list;
+  var s=el('section','okla-var okla-var--dd'+(onPage?' okla-var--sets':''));s.setAttribute('aria-label','Varianta');
+  dd=window.oklaDropdown({cls:'okla-var__dd',label:'Varianta',
+   options:list.map(function(r){
+    return {key:r.set?'set:'+r.label:(r.self?'self':r.path),name:r.set?r.label:short(r.label),
+     diff:r.price>0&&own.price>0?diff(r.price-own.price,sample):'',
+     line:r.inStock?'Skladem':'Momentálně nedostupné',lineCls:r.inStock?'is-in':'is-out',
+     disabled:!!(r.set&&!r.inStock),href:!r.self&&!r.set?r.path:null};
+   }),
+   onPick:function(op){
+    if(op.key==='self')chosen=null;
+    else if(op.key.indexOf('set:')===0)chosen=list.filter(function(r){return r.set&&'set:'+r.label===op.key})[0]||null;
+    apply();
+   }});
+  s.appendChild(dd.el);
   if(sec)sec.replaceWith(s);else place(w,s);
   sec=s;
   apply();
@@ -147,11 +142,17 @@
  /* the chosen row outlined; the price above the cart button (and the buy bars, which copy it) the chosen total.
     window.__oklaBundleExtra tells okla_cross_sell.js what the set adds, so its own price updates keep the total. */
  function apply(){
-  if(sec)[].forEach.call(sec.querySelectorAll('.okla-var__item'),function(li){
-   var b=q('.okla-var__row',li),on=li.dataset.set===undefined?b&&b.getAttribute('aria-current')==='page':(chosen?li.dataset.set===chosen.label:li.dataset.set==='');
-   li.classList.toggle('is-current',!!on);
-   if(b&&b.tagName==='BUTTON')b.setAttribute('aria-pressed',on?'true':'false');
-  });
+  if(dd){
+   var key=chosen?'set:'+chosen.label:'self',cur=null;
+   dd.options().forEach(function(o){var on=o.dataset.key===key;dd.mark(o,on);if(on)cur=o});
+   var r=chosen||shown.filter(function(x){return x.self})[0];
+   if(r){
+    dd.setValue(r.set?r.label:short(r.label));
+    var src=r.set?r.images[0]:r.image;
+    var ic=null;if(src){ic=el('span','okla-dd__pic');ic.appendChild(pic(src,40))}
+    dd.setIcon(ic);
+   }
+  }
   var extra=chosen?chosen.extra:0;
   window.__oklaBundleExtra=extra;
   var t=priceTarget();

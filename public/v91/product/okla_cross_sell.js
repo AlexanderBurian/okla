@@ -1,8 +1,7 @@
-/* Okla – "Doporučujeme přidat k nákupu": one unified cross-sell panel on chosen
-   product pages (see MAP). Each row has a "přidat"
-   checkbox (like Alza): ticking it adds the companion product to the cart,
-   unticking removes it again — both through Shoptet's own cart actions. A live
-   footer sums what is selected. Products are real items the shop sells. */
+/* Okla – "Doporučujeme přidat k nákupu": the companion products of the page's product (okla_addons.js) in Alza's
+   drop-down card, the same one the variants use (okla_dropdown.js). Picking a row adds the companion product to the
+   cart, picking it again removes it - both through Shoptet's own cart actions; the card's line says what is added.
+   Products are real items the shop sells. */
 (function(){
  'use strict';
  if(window.__oklaCrossSellV2)return;window.__oklaCrossSellV2=true;
@@ -46,7 +45,7 @@
   var view=priceView();if(!view)return;
   var extra=0,selected=0;
   list.forEach(function(it,i){
-   var row=sec.querySelector('.okla-xsell__item[data-i="'+i+'"]');
+   var row=sec.querySelector('[data-xi="'+i+'"]');
    if(row&&row.classList.contains('is-added')){extra+=Math.round(it.price);selected++;}
   });
   var total=view.base+extra,formatted=mainFmt(view,total);
@@ -93,62 +92,78 @@
   });
  }
 
- var CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
- var INFO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6h.01"/></svg>';
-
- var PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
- /* Alza's box: the title as a tab on the box's frame, one row per companion - a tick box, the picture, the name with a
-    line about it, the price on the right. A tick adds it to the cart (Shoptet's own cart action), taking it away removes
-    it; the picture and the name open the product */
- function rowHtml(it,i){
-  return '<div class="okla-xsell__item okla-xsell__row" data-i="'+i+'">'+
-   '<button type="button" class="okla-xsell__add okla-xsell__check" role="checkbox" aria-checked="false" aria-label="Přidat k nákupu: '+it.name+'">'+CHECK+'</button>'+
-   '<a class="okla-xsell__thumb" href="'+it.href+'" tabindex="-1" aria-hidden="true"><img src="'+it.img+'" alt="" loading="lazy" onerror="this.parentNode.style.visibility=\'hidden\'"></a>'+
-   '<span class="okla-xsell__body"><a class="okla-xsell__name" href="'+it.href+'">'+it.name+'</a><span class="okla-xsell__note">'+it.note+'</span></span>'+
-   '<span class="okla-xsell__price">'+fmt(it.price)+'</span>'+
-  '</div>';
+ var CART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z"/><circle cx="9.1" cy="20.2" r="1.75"/><circle cx="17.4" cy="20.2" r="1.75"/></svg>';
+ /* "2 produkty", "5 produktů" */
+ function many(n,one,few,lots){return n===1?one:n>1&&n<5?few:lots}
+ function money(n){var v=priceView();return v?mainFmt(v,Math.round(n)):fmt(n)}
+ /* the catalogue's stock of a companion (okla_v86_catalog.js, kept current by okla_live_catalog.js) */
+ function stockOf(href){
+  var c=window.OKLA_V86_CATALOG||{},hit=null;
+  Object.keys(c).some(function(k){var p=c[k];try{if(p&&p.url&&new URL(p.url,location.origin).pathname===href){hit=p;return true}}catch(e){}return false});
+  return hit?hit.available===true:null;
  }
- function frame(rows){
-  return '<h2 class="okla-xsell__title">Doporučujeme přidat k nákupu</h2><div class="okla-xsell__list">'+rows+'</div>';
+ /* Alza's drop-down card (okla_dropdown.js), the one the variants use: the card says what is added; opened, one row per
+    companion - its picture, the name with what it adds to the price, its stock and a line about it, a tick box on the
+    right. A click adds it to the cart (Shoptet's own cart action), another click takes it out again. */
+ function headText(list,on){
+  if(!on.length)return list.length+' '+many(list.length,'produkt','produkty','produktů')+' k přidání';
+  var sum=on.reduce(function(a,i){return a+Math.round(list[i].price)},0);
+  if(on.length===1)return 'Přidáno: '+list[on[0]].name+' (+ '+money(sum)+')';
+  return 'Přidáno '+on.length+' '+many(on.length,'produkt','produkty','produktů')+' (+ '+money(sum)+')';
  }
  function build(list){
   var sec=document.createElement('section');
-  sec.className='okla-xsell okla-xsell--rows';
+  sec.className='okla-xsell okla-xsell--dd';
   sec.setAttribute('aria-label','Doporučujeme přidat k nákupu');
-  sec.innerHTML=frame(list.map(rowHtml).join(''));
+  if(typeof window.oklaDropdown!=='function')return null;
+  var icon=document.createElement('span');icon.className='okla-dd__glyph';icon.innerHTML=CART;
+  var dd=window.oklaDropdown({cls:'okla-xsell__dd',label:'Doporučujeme přidat k nákupu',value:headText(list,[]),multi:true,icon:icon,
+   options:list.map(function(it,i){
+    var img=document.createElement('img');img.src=it.img||'';img.alt='';img.loading='lazy';img.width=44;img.height=44;
+    img.onerror=function(){img.style.visibility='hidden'};
+    var st=stockOf(it.href);
+    return {key:String(i),name:it.name,diff:'+ '+money(it.price),thumb:img,note:it.note||'',
+     line:st===null?'':st?'Skladem':'Momentálně nedostupné',lineCls:st?'is-in':'is-out',data:{xi:i}};
+   })});
+  sec.appendChild(dd.el);sec.__oklaDd=dd;
   return sec;
  }
 
  function wire(sec,list){
+  var dd=sec.__oklaDd;
   /* The cart drawer uses only successfully added rows. The actual cart remains
-     authoritative (every checkbox still calls Shoptet's add/remove endpoint),
+     authoritative (every row still calls Shoptet's add/remove endpoint),
      while this small read-only bridge lets the popup display the same items. */
   window.__oklaXsellSelected=function(){
    return list.map(function(it,i){
-    var row=sec.querySelector('.okla-xsell__item[data-i="'+i+'"]');
+    var row=sec.querySelector('[data-xi="'+i+'"]');
     if(!row||!row.classList.contains('is-added'))return null;
     return {name:it.name,image:it.img,price:it.price,href:it.href,amount:1};
    }).filter(Boolean);
   };
-  /* a press shows at once ("Přidáno", the blue edge, the total): the cart is told in the background, one request after
-     the other for the same tile, and only a failed one puts the tile back as it was */
+  function head(){
+   var on=[];dd.options().forEach(function(o){if(o.classList.contains('is-added'))on.push(+o.getAttribute('data-xi'))});
+   dd.setValue(headText(list,on));
+   dd.el.classList.toggle('has-picks',on.length>0);
+  }
+  /* a press shows at once (the tick, the frame, the card's line); the cart is told in the background, one request after
+     the other for the same row, and only a failed one puts the row back as it was */
   function show(row,on){
    row.classList.toggle('is-added',on);
-   var b=row.querySelector('.okla-xsell__add');
-   if(b)b.setAttribute('aria-checked',String(on));
+   dd.mark(row,on);
+   head();
    updateTotal(sec,list);
   }
   function toggle(row){
-   var it=list[+row.getAttribute('data-i')];
+   var it=list[+row.getAttribute('data-xi')];
    var adding=!row.classList.contains('is-added');
    show(row,adding);
    row.__oklaQ=(row.__oklaQ||Promise.resolve()).then(function(){
     return (adding?addToCart(it):removeFromCart(it)).then(refreshCart,function(){show(row,!adding)});
    });
   }
-  /* the whole row ticks (Alza): a click anywhere but on the picture or the name, or Space / Enter on the tick box */
-  Array.prototype.forEach.call(sec.querySelectorAll('.okla-xsell__item'),function(row){
-   row.addEventListener('click',function(e){if(e.target.closest('a'))return;e.preventDefault();toggle(row);});
+  dd.options().forEach(function(row){
+   row.addEventListener('click',function(e){e.preventDefault();if(!row.classList.contains('is-disabled'))toggle(row)});
   });
   updateTotal(sec,list);
  }
@@ -159,9 +174,9 @@
     (more than 8 s) too, and a later one is then left out. */
  function skeleton(){
   var sec=document.createElement('section');
-  sec.className='okla-xsell okla-xsell--rows okla-xsell--skeleton';
+  sec.className='okla-xsell okla-xsell--dd okla-xsell--skeleton';
   sec.setAttribute('aria-hidden','true');
-  sec.innerHTML=frame([0,1,2].map(function(){return '<div class="okla-xsell__item okla-xsell__row okla-xsell__ph"></div>'}).join(''));
+  sec.innerHTML='<div class="okla-dd okla-dd--ph"></div>';
   return sec;
  }
  function placeOn(host,sec){var anchor=host.querySelector('.social-buttons-wrapper');if(anchor)host.insertBefore(sec,anchor);else host.appendChild(sec)}
@@ -184,6 +199,7 @@
   var list=checked.list;
   if(!list){window.__oklaXsellSelected=null;dropSkeleton();return true;}
   var sec=build(list);
+  if(!sec){window.__oklaXsellSelected=null;dropSkeleton();return true;}
   var sk=host.querySelector('.okla-xsell--skeleton');
   if(sk)sk.replaceWith(sec);else placeOn(host,sec);
   wire(sec,list);
