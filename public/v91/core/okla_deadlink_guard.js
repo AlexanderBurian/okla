@@ -101,14 +101,14 @@
  /* Products of the old range that articles still link to: the link goes to the current product of the same kind;
     the ones without a successor are known to be gone (made plain text without asking the server). */
  var MOVED={
-  '/laserovy-dalkomer-rychle-digitalni-mereni/':'/aneng-b60-laserovy-dalkomer-60-m/',
-  '/digitalni-tloustkomer-presne-mereni-materialu/':'/hw-300-digitalni-tloustkomer-laku-a-povlaku-0-2000-m-fe-nfe/',
-  '/ai-chytre-bryle-wai4-bezdratova-elektronika/':'/a2-chytre-bryle-s-kamerou-a-ai-prekladem/',
-  '/usb-c-tester-digitalni-meric-napajeni/':'/fnirsi-fnb58-usb-tester-rychleho-nabijeni/',
-  '/kapesni-digitalni-osciloskop-mereni-signalu/':'/fnirsi-2c23t-osciloskop-multimetr-a-generator-3v1/',
-  '/wi-fi-endoskopicka-kamera-bezdratova-inspekce/':'/f220-wi-fi-endoskop-5-5-mm-5-m/',
-  '/usb-c-endoskopicka-kamera-inspekce-tezko-dostupnych-mist/':'/nk-5001-pro-3v1-endoskop-5-5-mm/',
-  '/usb-digitalni-mikroskop-detaily-na-displeji/':'/hm020-digitalni-mikroskop-s-2-displejem/'
+  '/laserovy-dalkomer-rychle-digitalni-mereni/':'/aneng-b60/',
+  '/digitalni-tloustkomer-presne-mereni-materialu/':'/tloustkomer-hw-300/',
+  '/ai-chytre-bryle-wai4-bezdratova-elektronika/':'/chytre-bryle-a2/',
+  '/usb-c-tester-digitalni-meric-napajeni/':'/fnirsi-fnb58/',
+  '/kapesni-digitalni-osciloskop-mereni-signalu/':'/fnirsi-2c23t/',
+  '/wi-fi-endoskopicka-kamera-bezdratova-inspekce/':'/endoskop-f220/',
+  '/usb-c-endoskopicka-kamera-inspekce-tezko-dostupnych-mist/':'/endoskop-nk-5001-pro/',
+  '/usb-digitalni-mikroskop-detaily-na-displeji/':'/mikroskop-hm020/'
  };
  var GONE={'/digitalni-kapesni-vaha-presnost-zobrazeni-0-01-g/':1,'/nfc-karta-pro-google-recenze-priloz-a-ohodnot/':1,'/r99-chytry-prsten/':1,'/usb-c-pajecka-kompaktni-pajeci-nastroj/':1};
  function remap(){

@@ -20,12 +20,12 @@
 
  var GROUPS=[
   /* Flipper Zero alone or with the Wi-Fi Devboard; its editions go here as they come to the shop */
-  [['/flipper-zero-kapesni-multitool-pro-elektroniku/','Flipper Zero'],
-   ['/flipper-zero-kapesni-multitool-pro-elektroniku/','Flipper Zero + Wi-Fi Devboard',['/flipper-zero-wi-fi-devboard/']]],
-  [['/lilygo-t-deck-plus-kapesni-esp32-komunikator/'],['/lilygo-t-deck-plus-868-mhz-gps-u-blox-s-externi-antenou/']],
-  [['/lilygo-t-embed-cc1101-multifunkcni-esp32-s3/'],['/lilygo-t-embed-cc1101-plus-s-externimi-antenami-pruhledny/']],
-  [['/wintact-wt87a-digitalni-anemometr/'],['/wintact-wt87b-anemometr-s-merenim-prutoku/']],
-  [['/benetech-gm610-vlhkomer-dreva/'],['/benetech-gm620-vlhkomer-s-externi-sondou/']]
+  [['/flipper-zero-multitool/','Flipper Zero'],
+   ['/flipper-zero-multitool/','Flipper Zero + Wi-Fi Devboard',['/flipper-zero-wi-fi-devboard/']]],
+  [['/lilygo-t-deck-plus/'],['/lilygo-t-deck-plus-868/']],
+  [['/lilygo-t-embed-cc1101/'],['/lilygo-t-embed-cc1101-plus/']],
+  [['/wintact-wt87a/'],['/wintact-wt87b/']],
+  [['/benetech-gm610/'],['/benetech-gm620/']]
  ];
 
  var TICK='<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="m2 7 3 3 7-7"/></svg>';

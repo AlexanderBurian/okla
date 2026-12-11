@@ -25,7 +25,7 @@
   cfKick.innerHTML='<span class="okla-campaign__kicker-hot">OPEN LINUX</span> <span class="okla-campaign__kicker-cool">· WI‑FI 6E · M.2</span>';
   var cfText=el('p','okla-campaign__text');cfText.innerHTML='Otevřený síťový multitool<br>pro vývojáře a nadšence.';
   /* the shop sells it now: the button leads to its page */
-  var cfCta=el('a','okla-campaign__cta okla-campaign__cta--soon');cfCta.href='/flipper-one-otevreny-linuxovy-sitovy-multitool/';cfCta.textContent='Zjistit více';
+  var cfCta=el('a','okla-campaign__cta okla-campaign__cta--soon');cfCta.href='/flipper-one/';cfCta.textContent='Zjistit více';
   cfCopy.append(cfBrand,cfKick,cfText,cfCta);
   var cfStage=el('div','okla-campaign__flipper-stage');
   var cfImg=el('img','okla-campaign__flipper');cfImg.src=base+'v91/img/promo/flipper-one-official-og.webp';cfImg.alt='Flipper ONE';cfImg.loading='lazy';cfImg.draggable=false;cfImg.decoding='async';
@@ -40,7 +40,7 @@
   var clBrand=el('p','okla-campaign__lilygo-brand');clBrand.innerHTML='LILYGO <em>T‑Embed</em>';
   var clTitle=el('h2','okla-campaign__lilygo-title');clTitle.innerHTML='Malý formát.<br>Velký prostor pro nápady.';
   var clText=el('p','okla-campaign__lilygo-text');clText.textContent='ESP32‑S3, CC1101, barevný displej a otočný enkodér v jedné otevřené platformě.';
-  var clCta=el('a','okla-campaign__cta');clCta.href='/lilygo-t-embed-cc1101-multifunkcni-esp32-s3/';clCta.textContent='Zjistit více';
+  var clCta=el('a','okla-campaign__cta');clCta.href='/lilygo-t-embed-cc1101/';clCta.textContent='Zjistit více';
   clCopy.append(clBrand,clTitle,clText,clCta);
   var clImg=el('img','okla-campaign__lilygo-hand');clImg.src=base+'v91/img/promo/lilygo-hand.webp';clImg.alt='Ruka držící LILYGO T-Embed CC1101';clImg.loading='lazy';clImg.decoding='async';
   var clTerms=el('p','okla-campaign__terms');clTerms.textContent='Vývojová platforma pro vlastní projekty. Funkce závisí na použitém firmwaru.';

@@ -17,32 +17,32 @@
    title:'Elektronika do kapsy',sub:'Zařízení s ESP32 od LilyGO, M5Stack a Waveshare pro tvůrce a vývojáře',
    cta:'Nakupovat',href:'/vyvojove-desky/',mark:'ESP32',where:'row2',
    items:[
-    ['/lilygo-t-deck-plus-kapesni-esp32-komunikator/','tdeck','LILYGO T-Deck Plus – kapesní komunikátor ESP32',2890],
-    ['/lilygo-t-embed-cc1101-multifunkcni-esp32-s3/','tembed','LILYGO T-Embed CC1101 – ESP32-S3 multitool',2590],
-    ['/m5stack-cardputer-adv-programovatelny-mini-pocitac/','cardputer','M5Stack Cardputer ADV – mini počítač s klávesnicí',990],
+    ['/lilygo-t-deck-plus/','tdeck','LILYGO T-Deck Plus – kapesní komunikátor ESP32',2890],
+    ['/lilygo-t-embed-cc1101/','tembed','LILYGO T-Embed CC1101 – ESP32-S3 multitool',2590],
+    ['/m5stack-cardputer-adv/','cardputer','M5Stack Cardputer ADV – mini počítač s klávesnicí',990],
     ['/lilygo-t-dongle-s3-plus/','tdongle','LILYGO T-Dongle S3 Plus',1089],
     ['/lilygo-t-display-s3-amoled/','tdisplay','LILYGO T-Display S3 AMOLED',2389],
-    ['/waveshare-esp32-c3-s-0-71-kulatym-displejem/','wsc3','Waveshare ESP32-C3 s 0,71″ kulatým displejem',789],
-    ['/lilygo-t-deck-plus-868-mhz-gps-u-blox-s-externi-antenou/','tdeck868','LILYGO T-Deck Plus 868 MHz s externí anténou',3189],
-    ['/lilygo-t-embed-cc1101-plus-s-externimi-antenami-pruhledny/','tembedplus','LILYGO T-Embed CC1101 Plus s externí anténou',3289],
-    ['/lilygo-t-encoder-pro-amoled/','tencoder','LILYGO T-Encoder Pro AMOLED',1989],
+    ['/waveshare-esp32-c3/','wsc3','Waveshare ESP32-C3 s 0,71″ kulatým displejem',789],
+    ['/lilygo-t-deck-plus-868/','tdeck868','LILYGO T-Deck Plus 868 MHz s externí anténou',3189],
+    ['/lilygo-t-embed-cc1101-plus/','tembedplus','LILYGO T-Embed CC1101 Plus s externí anténou',3289],
+    ['/lilygo-t-encoder-pro/','tencoder','LILYGO T-Encoder Pro AMOLED',1989],
     ['/flipper-zero-wi-fi-devboard/','fzwifi','Flipper Zero Wi-Fi Devboard',1489],
-    ['/lilygo-t-lora-c6-868-mhz/','tlora','LILYGO T-LoRa C6 868 MHz',1189],
-    ['/lafvin-esp32-s3-wroom-super-starter-kit/','lafvin','LAFVIN ESP32-S3-WROOM Super Starter Kit',1489],
-    ['/lilygo-fabgl-vga32-q127/','fabgl','LILYGO FabGL VGA32 Q127',789]
+    ['/lilygo-t-lora-c6/','tlora','LILYGO T-LoRa C6 868 MHz',1189],
+    ['/lafvin-esp32-s3-starter-kit/','lafvin','LAFVIN ESP32-S3-WROOM Super Starter Kit',1489],
+    ['/lilygo-fabgl-vga32/','fabgl','LILYGO FabGL VGA32 Q127',789]
    ]},
   {id:'okla-tech',label:'Měřicí technika a endoskopy',photo:'v91/img/promo/okla-measure-band.webp',pos:'45% 52%',
    title:'Měřicí technika a endoskopy',sub:'Přesné přístroje pro dílnu, stavbu i domov',
    cta:'Nakupovat',href:'/merici-pristroje/',mark:'Měření a inspekce',where:'row4',
    items:[
-    ['/p80-prumyslovy-endoskop-4-3-5-m/','p80','P80 průmyslový endoskop 4,3″ – 5 m',789],
-    ['/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/','wmt10','FNIRSI WMT-10 bezkontaktní vlhkoměr',1189],
-    ['/aneng-616-digitalni-multimetr-6000-counts/','a616','ANENG 616 digitální multimetr 6000 counts',589],
-    ['/b313-inspekcni-kamera-se-dvema-objektivy-5-m/','b313','B313 inspekční kamera se dvěma objektivy 5 m',1289],
-    ['/benetech-gm8902-anemometr-s-oddelenou-sondou/','gm8902','Benetech GM8902 anemometr s oddělenou sondou',1189],
-    ['/aneng-th104-bezkontaktni-infracerveny-teplomer-s-barevnym-displejem-50-az-550-c/','th104','ANENG barevný infračervený teploměr',489],
-    ['/fnirsi-lcr-p1-tester-soucastek/','lcrp1','FNIRSI LCR-P1 tester součástek',1289],
-    ['/aneng-g50-zeleny-laserovy-dalkomer-50-m/','g50','ANENG G50 zelený laserový dálkoměr 50 m',789]
+    ['/endoskop-p80/','p80','P80 průmyslový endoskop 4,3″ – 5 m',789],
+    ['/fnirsi-wmt-10/','wmt10','FNIRSI WMT-10 bezkontaktní vlhkoměr',1189],
+    ['/aneng-616/','a616','ANENG 616 digitální multimetr 6000 counts',589],
+    ['/inspekcni-kamera-b313/','b313','B313 inspekční kamera se dvěma objektivy 5 m',1289],
+    ['/benetech-gm8902/','gm8902','Benetech GM8902 anemometr s oddělenou sondou',1189],
+    ['/aneng-th104/','th104','ANENG barevný infračervený teploměr',489],
+    ['/fnirsi-lcr-p1/','lcrp1','FNIRSI LCR-P1 tester součástek',1289],
+    ['/aneng-g50/','g50','ANENG G50 zelený laserový dálkoměr 50 m',789]
    ]}
  ];
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}

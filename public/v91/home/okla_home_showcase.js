@@ -155,9 +155,9 @@
   h.append(em,document.createTextNode(t({cs:' Naše návody vám poradí.',sk:' Naše návody vám poradia.',en:' Our guides will help.',hu:' Útmutatóink segítenek.'})));
   var btn=own(el('a','oke-panel__btn',t({cs:'Přečíst návody',sk:'Prečítať návody',en:'Read the guides',hu:'Útmutatók olvasása'})));btn.href='/nase-novinky/';
   txt.append(h,btn);panel.appendChild(txt);
-  [['oke-shot oke-shot--a','v91/img/gifts/panel-tv15.webp','/yesido-tv15-bezdratovy-hdmi-adapter/',{cs:'YESIDO TV15 bezdrátový HDMI adaptér',sk:'YESIDO TV15 bezdrôtový HDMI adaptér',en:'YESIDO TV15 wireless HDMI adapter',hu:'YESIDO TV15 vezeték nélküli HDMI adapter'}],
-   ['oke-shot oke-shot--b','v91/img/gifts/panel-tdeckplus.webp','/lilygo-t-deck-plus-kapesni-esp32-komunikator/',{cs:'LILYGO T-Deck Plus',sk:'LILYGO T-Deck Plus',en:'LILYGO T-Deck Plus',hu:'LILYGO T-Deck Plus'}],
-   ['oke-shot oke-shot--c','v91/img/gifts/panel-g50.webp','/aneng-g50-zeleny-laserovy-dalkomer-50-m/',{cs:'ANENG G50 zelený laserový dálkoměr 50 m',sk:'ANENG G50 zelený laserový diaľkomer 50 m',en:'ANENG G50 green laser distance meter 50 m',hu:'ANENG G50 zöld lézeres távolságmérő 50 m'}]].forEach(function(s){
+  [['oke-shot oke-shot--a','v91/img/gifts/panel-tv15.webp','/yesido-tv15/',{cs:'YESIDO TV15 bezdrátový HDMI adaptér',sk:'YESIDO TV15 bezdrôtový HDMI adaptér',en:'YESIDO TV15 wireless HDMI adapter',hu:'YESIDO TV15 vezeték nélküli HDMI adapter'}],
+   ['oke-shot oke-shot--b','v91/img/gifts/panel-tdeckplus.webp','/lilygo-t-deck-plus/',{cs:'LILYGO T-Deck Plus',sk:'LILYGO T-Deck Plus',en:'LILYGO T-Deck Plus',hu:'LILYGO T-Deck Plus'}],
+   ['oke-shot oke-shot--c','v91/img/gifts/panel-g50.webp','/aneng-g50/',{cs:'ANENG G50 zelený laserový dálkoměr 50 m',sk:'ANENG G50 zelený laserový diaľkomer 50 m',en:'ANENG G50 green laser distance meter 50 m',hu:'ANENG G50 zöld lézeres távolságmérő 50 m'}]].forEach(function(s){
    var a=el('a',s[0]);a.href=s[2];a.setAttribute('aria-label',t(s[3]));a.appendChild(img(base+s[1],''));panel.appendChild(a);
   });
   sec.append(card,panel);

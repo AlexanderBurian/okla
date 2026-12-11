@@ -199,8 +199,8 @@
     - "Mohlo by se vám hodit": one product card at a time on a light blue card, arrows to go through five of our bold
       products, the visitor's price, "Přidat" (into the cart through the shop's own cart action, then the cart panel opens);
     - a light yellow card with our shopping cart picture: in Stav objednávky the 2-year warranty, in Podpora the chat assistant ---- */
- var REC=[['/fnirsi-fnb58-usb-tester-rychleho-nabijeni/','fnb58'],['/lilygo-t-deck-plus-kapesni-esp32-komunikator/','tdeckplus'],
-  ['/aneng-th104-bezkontaktni-infracerveny-teplomer-s-barevnym-displejem-50-az-550-c/','th104'],['/fnirsi-lcr-p1-tester-soucastek/','lcrp1'],['/fnirsi-wmt-10-bezkontaktni-vlhkomer-dreva-a-zdiva/','wmt10']];
+ var REC=[['/fnirsi-fnb58/','fnb58'],['/lilygo-t-deck-plus/','tdeckplus'],
+  ['/aneng-th104/','th104'],['/fnirsi-lcr-p1/','lcrp1'],['/fnirsi-wmt-10/','wmt10']];
  var XT={
   cs:{rec:'Mohlo by se vám hodit',add:'Přidat',adding:'Přidávám…',prev:'Předchozí',next:'Další',
    warrT:'2 roky záruka',warrL:'Na zboží pro spotřebitele. Reklamaci vyřídíte online.',warrB:'Reklamace',
