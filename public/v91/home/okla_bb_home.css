@@ -38,3 +38,10 @@
   html.okla-bb-nav body.type-index #content>.row.banners-row .okla-hero:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){box-shadow:none!important}
   html.okla-bb-nav body #content>section.olg-band:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){margin-left:-10px!important;margin-right:-10px!important;width:auto!important;max-width:none!important;border-radius:0!important}
 }
+/* "Nakupujte podle kategorie" like the reference: black, a touch bolder, a little further in, a calm gap to the circles;
+   the names under the circles black and bold */
+html body #content #okla-cat-circles .okla-cc-title:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){color:#000!important;-webkit-text-fill-color:#000!important;font-weight:800!important;padding-left:8px!important;margin-bottom:22px!important}
+html body #content #okla-cat-circles .okcc-name:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){color:#000!important;-webkit-text-fill-color:#000!important;font-weight:700!important}
+@media (max-width:991px){
+  html body #content #okla-cat-circles .okla-cc-title:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30#obh31#obh32#obh33#obh34#obh35#obh36#obh37#obh38#obh39#obh40){padding-left:16px!important;margin-top:18px!important;margin-bottom:16px!important;font-size:19px!important}
+}
