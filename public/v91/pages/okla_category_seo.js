@@ -499,8 +499,8 @@
     light on the top, and the products standing on it: the best seller in the middle, a little further back, the others
     in front of it on either side, a little smaller. All products come out about as big as each other (each one's larger
     side the same), as large as the banner allows: none ever reaches its top edge or the banner's right one (EDGE px
-    stay free) nor out over the pod's ends. */
- var EDGE=26,ro=null;
+    stay free) nor out over the pod's ends. A product standing alone takes all that room, a little forward on the top. */
+ var EDGE=14,ro=null;
  function px(n,v){n.style.setProperty(v[0],v[1].toFixed(1)+'px','important')}
  function fit(){
   if(!banner||!banner.isConnected)return;
@@ -529,7 +529,7 @@
   var n=pics.length,items=pics.map(function(a){var w=a.__cv.width,h=a.__cv.height,m=Math.max(w,h);return {a:a,w:w/m,h:h/m}});
   /* where each stands: [its centre's x as a share of the radius, its foot's depth (-1 the back edge .. 1 the front),
      its size] */
-  var spots=n===1?[[0,.02,1]]:n===2?[[-.4,.12,1],[.4,.12,1]]:[[0,-.28,1],[-.6,.32,.8],[.6,.32,.8]];
+  var spots=n===1?[[0,.16,1]]:n===2?[[-.4,.12,1],[.4,.12,1]]:[[0,-.28,1],[-.6,.32,.8],[.6,.32,.8]];
   var order=n===3?[1,0,2]:n===2?[0,1]:[0];  /* left to right: which product stands where */
   var lay=order.map(function(k){var o=items[k],sp=spots[k];return {o:o,sx:sp[0],foot:cy+ry*sp[1],k:sp[2]}});
   /* one size S (a product's larger side, before its spot's own share): the tallest must stay EDGE px under the top,
@@ -538,9 +538,7 @@
   lay.forEach(function(l){S=Math.min(S,(l.foot-(topY+E))/(l.o.h*l.k))});
   var GAP=phone?6:6,span=Math.min(2*rx*.84,(rightX-E)-(cx-rx*1.04)),tw=0;
   lay.forEach(function(l){tw+=l.o.w*l.k});
-  S=Math.min(S,(span-GAP*(n-1))/tw,phone?220:300);
-  /* alone, it stands a little smaller - the light around it shows */
-  if(n===1)S*=.82;
+  S=Math.min(S,(span-GAP*(n-1))/tw,phone?250:380);
   /* across: the row is centred on the pod; each product as wide as it is, GAP apart */
   var x=cx-(tw*S+GAP*(n-1))/2;
   if(x+tw*S+GAP*(n-1)>rightX-E)x=rightX-E-(tw*S+GAP*(n-1));
