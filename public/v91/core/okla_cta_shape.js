@@ -85,6 +85,11 @@
     b.style.setProperty('display','inline-flex','important');
     b.style.setProperty('align-items','center','important');
     b.style.setProperty('justify-content','center','important');
+    /* the product's own big "Přidat do košíku": the words alone, no pictogram (the shop's wish) */
+    if(b.closest('#product-detail-form, .p-detail .p-info-wrapper')){
+     var own=b.querySelectorAll('svg');for(var j=0;j<own.length;j++){if(own[j].classList.contains('okla-cta-cart'))own[j].remove();else own[j].style.setProperty('display','none','important')}
+     return;
+    }
     if(b.querySelector(':scope > svg.okla-cta-cart'))return; /* already has our icon */
     var svgs=b.querySelectorAll('svg');                            /* hide the shop's own cart glyph */
     for(var i=0;i<svgs.length;i++){if(!svgs[i].classList.contains('okla-cta-cart'))svgs[i].style.setProperty('display','none','important')}
