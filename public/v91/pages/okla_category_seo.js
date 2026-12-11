@@ -529,7 +529,7 @@
   var n=pics.length,items=pics.map(function(a){var w=a.__cv.width,h=a.__cv.height,m=Math.max(w,h);return {a:a,w:w/m,h:h/m}});
   /* where each stands: [its centre's x as a share of the radius, its foot's depth (-1 the back edge .. 1 the front),
      its size] */
-  var spots=n===1?[[0,.16,1]]:n===2?[[-.4,.12,1],[.4,.12,1]]:[[0,-.28,1],[-.6,.32,.8],[.6,.32,.8]];
+  var spots=n===1?[[0,.36,1]]:n===2?[[-.4,.12,1],[.4,.12,1]]:[[0,-.28,1],[-.6,.32,.8],[.6,.32,.8]];
   var order=n===3?[1,0,2]:n===2?[0,1]:[0];  /* left to right: which product stands where */
   var lay=order.map(function(k){var o=items[k],sp=spots[k];return {o:o,sx:sp[0],foot:cy+ry*sp[1],k:sp[2]}});
   /* one size S (a product's larger side, before its spot's own share): the tallest must stay EDGE px under the top,
