@@ -19,7 +19,9 @@
  var SELECTORS=[
   '#header .header-top .search input.search-input',
   '.cart-empty .search input.search-input',
-  '.empty-cart-boxes .search-form input[name="string"]'
+  '.empty-cart-boxes .search-form input[name="string"]',
+  /* the phone's blue bar (okla_bb_nav.js) */
+  '#okla-bbm .okla-bbm__search input'
  ];
 
  function catalog(){return window.OKLA_V86_CATALOG||{}}
@@ -135,7 +137,8 @@
  }
 
  function open(inst){
-  if(!desktop.matches||!inst.panel)return;
+  /* the phone bar's field works on phones, the others on PC */
+  if((inst.phone?desktop.matches:!desktop.matches)||!inst.panel)return;
   if(openInst&&openInst!==inst)close();
   openInst=inst;
   render(inst);
@@ -190,7 +193,7 @@
   panel.setAttribute('role','listbox');
   panel.setAttribute('aria-label','Návrhy vyhledávání');
   box.appendChild(panel);
-  var inst={input:input,form:form,box:box,panel:panel,items:[],active:-1,lite:!input.closest('#header')};
+  var inst={input:input,form:form,box:box,panel:panel,items:[],active:-1,lite:!input.closest('#header'),phone:!!input.closest('#okla-bbm')};
   instances.push(inst);
   input.__oklaSearchBound=true;
   input.setAttribute('aria-expanded','false');
