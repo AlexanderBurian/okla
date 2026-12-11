@@ -529,19 +529,24 @@
   var n=pics.length,items=pics.map(function(a){var w=a.__cv.width,h=a.__cv.height,m=Math.max(w,h);return {a:a,w:w/m,h:h/m}});
   /* where each stands: [its centre's x as a share of the radius, its foot's depth (-1 the back edge .. 1 the front),
      its size] */
-  var spots=n===1?[[0,.36,1]]:n===2?[[-.4,.12,1],[.4,.12,1]]:[[0,-.28,1],[-.6,.32,.8],[.6,.32,.8]];
+  var spots=n===1?[[0,.36,1]]:n===2?[[-.4,.2,1],[.4,.2,1]]:[[0,-.2,1],[-.6,.36,.86],[.6,.36,.86]];
   var order=n===3?[1,0,2]:n===2?[0,1]:[0];  /* left to right: which product stands where */
   var lay=order.map(function(k){var o=items[k],sp=spots[k];return {o:o,sx:sp[0],foot:cy+ry*sp[1],k:sp[2]}});
   /* one size S (a product's larger side, before its spot's own share): the tallest must stay EDGE px under the top,
      the row must fit between the pod's ends (and EDGE px off the banner's right edge), neighbours apart */
   var S=Infinity;
   lay.forEach(function(l){S=Math.min(S,(l.foot-(topY+E))/(l.o.h*l.k))});
-  var GAP=phone?6:6,span=Math.min(2*rx*.84,(rightX-E)-(cx-rx*1.04)),tw=0;
+  /* the group may reach a little past the pod's top and its products overlap a little (the middle one stands behind),
+     but never into the text (desktop: the text is beside the stage) nor past the right edge */
+  var tx=banner.querySelector('.okla-catban__tx'),leftX=-Infinity;
+  if(!phone&&tx){leftX=(tx.getBoundingClientRect().right-sr.left)/z+E}
+  var GAP=n>1?-Math.round(rx*.05):0,span=Math.min(2*rx*1.12,(rightX-E)-Math.max(leftX,cx-rx*1.25)),tw=0;
   lay.forEach(function(l){tw+=l.o.w*l.k});
   S=Math.min(S,(span-GAP*(n-1))/tw,phone?250:380);
   /* across: the row is centred on the pod; each product as wide as it is, GAP apart */
   var x=cx-(tw*S+GAP*(n-1))/2;
   if(x+tw*S+GAP*(n-1)>rightX-E)x=rightX-E-(tw*S+GAP*(n-1));
+  if(x<leftX)x=leftX;
   lay.forEach(function(l,i){
    var w=l.o.w*l.k*S,h=l.o.h*l.k*S,a=l.o.a;
    a.style.removeProperty('display');
