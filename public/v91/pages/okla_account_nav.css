@@ -181,3 +181,14 @@ html body #okla-acc-pop{display:none}
   html.okla-acc-polished body .okla-acc-nav:not(#oan-a#oan-b#oan-c#oan-d){padding-top:0!important}
   html.okla-acc-polished body .okla-acc-nav__head:not(#oan-a#oan-b#oan-c#oan-d){min-height:0!important;margin:0 0 14px!important}
 }
+
+/* 2026-12-12: one column for every row of the client-centre menu (PC) - the heading, each link and "Odhlásit" share
+   the same 12 px inset and 36 px icon column, so all icons and all labels line up under each other */
+@media(min-width:768px){
+html.okla-acc-polished body .okla-acc-nav .okla-acc-nav__head:not(#oan1#oan2#oan3#oan4#oan5#oan6#oan7#oan8#oan9#oan10#oan11#oan12#oan13#oan14#oan15#oan16#oan17#oan18#oan19#oan20#oan21#oan22#oan23#oan24#oan25#oan26#oan27#oan28#oan29#oan30){display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;column-gap:15px!important;align-items:center!important;padding:10px 12px!important;box-sizing:border-box!important}
+html.okla-acc-polished body .okla-acc-nav .okla-acc-nav__head > *:not(#oan1#oan2#oan3#oan4#oan5#oan6#oan7#oan8#oan9#oan10#oan11#oan12#oan13#oan14#oan15#oan16#oan17#oan18#oan19#oan20#oan21#oan22#oan23#oan24#oan25#oan26#oan27#oan28#oan29#oan30){margin:0!important}
+html.okla-acc-polished body .okla-acc-nav .okla-acc-nav__head .okla-acc-head-icon:not(#oan1#oan2#oan3#oan4#oan5#oan6#oan7#oan8#oan9#oan10#oan11#oan12#oan13#oan14#oan15#oan16#oan17#oan18#oan19#oan20#oan21#oan22#oan23#oan24#oan25#oan26#oan27#oan28#oan29#oan30){justify-self:center!important}
+html.okla-acc-polished body .okla-acc-nav .okla-acc-nav__link:not(#oan1#oan2#oan3#oan4#oan5#oan6#oan7#oan8#oan9#oan10#oan11#oan12#oan13#oan14#oan15#oan16#oan17#oan18#oan19#oan20#oan21#oan22#oan23#oan24#oan25#oan26#oan27#oan28#oan29#oan30){display:grid!important;grid-template-columns:36px minmax(0,1fr)!important;column-gap:15px!important;align-items:center!important;padding-left:12px!important;padding-right:12px!important;box-sizing:border-box!important}
+html.okla-acc-polished body .okla-acc-nav .okla-acc-nav__link > .okla-acc-menu-icon:not(#oan1#oan2#oan3#oan4#oan5#oan6#oan7#oan8#oan9#oan10#oan11#oan12#oan13#oan14#oan15#oan16#oan17#oan18#oan19#oan20#oan21#oan22#oan23#oan24#oan25#oan26#oan27#oan28#oan29#oan30){justify-self:center!important;margin:0!important}
+html.okla-acc-polished body .okla-acc-nav .okla-acc-nav__link.is-logout:not(#oan1#oan2#oan3#oan4#oan5#oan6#oan7#oan8#oan9#oan10#oan11#oan12#oan13#oan14#oan15#oan16#oan17#oan18#oan19#oan20#oan21#oan22#oan23#oan24#oan25#oan26#oan27#oan28#oan29#oan30){padding-left:12px!important;padding-right:12px!important}
+}

@@ -94,3 +94,27 @@
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
  else start();
 })();
+
+/* 2026-12-12: the client centre on PC has no shop header (okla_account_standalone.css), so its own top row carries the
+   Okla.cz logo and "Zpět do obchodu", and two small links sit at the bottom. The space for both is already kept by the
+   page's padding, so adding them moves nothing. */
+(function(){
+ 'use strict';
+ var K=/(^|\s)in-(klient|objednavky|platby|osobni-udaje|danove-doklady|zalohove-faktury|dobropisy|dodaci-listy|doklady|slevy|hodnoceni|diskuze|muj-ucet|zmena-hesla)(\s|$)/;
+ function add(){
+  var b=document.body,w=document.getElementById('content-wrapper');
+  if(!b||!w)return false;
+  if(!K.test(b.className)||w.querySelector('.okla-acc-top'))return true;
+  var src='',l=document.querySelector('#header .site-name img, #header .logo img, #header a[href="/"] img, .okla-auth-top img');
+  if(l)src=l.currentSrc||l.src;
+  var top=document.createElement('div');top.className='okla-acc-top';
+  top.innerHTML=(src?'<a class="okla-acc-top__logo" href="/" aria-label="Okla.cz"><img alt="Okla.cz" src="'+src.replace(/"/g,'&quot;')+'"></a>':'<a class="okla-acc-top__logo" href="/">Okla.cz</a>')+
+   '<a class="okla-acc-top__back" href="/">Zpět do obchodu</a>';
+  w.insertBefore(top,w.firstChild);
+  var foot=document.createElement('div');foot.className='okla-acc-foot';
+  foot.innerHTML='<a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a>';
+  w.appendChild(foot);
+  return true;
+ }
+ if(!add())document.addEventListener('DOMContentLoaded',add);
+})();
