@@ -41,7 +41,7 @@ body.in-registrace #content-wrapper::before,body.in-registrace #content-wrapper:
 /* Mobile: Alza-style full-width — the card goes edge-to-edge (no box) under a
    light logo band, instead of a floating card. */
 @media(max-width:767px){
-  .okla-auth-top{width:100%!important;background:linear-gradient(180deg,#eaf3fc 0%,#e3f1fd 100%)!important;margin:0!important}
+  .okla-auth-top{width:100%!important;background:transparent!important;margin:0!important}
   :where(html:not(.okla-os-login-combo)) body.in-login main#content,body.in-registrace main#content{padding:0!important}
   :where(html:not(.okla-os-login-combo)) body.in-login .content-inner,body.in-registrace .content-inner{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;padding:24px 18px 30px!important}
 }
@@ -152,3 +152,39 @@ html body.in-registrace #content#content .content-inner{margin-top:0!important;m
    regular shop page: none of the isolated sign-in look above applies there (all of it is scoped with a
    zero-specificity :where), and it has the normal header instead of the logo bar. */
 html.okla-os-login-combo .okla-auth-top{display:none!important}
+
+/* 2026-12-12: no gradients on the sign-in / sign-up screens - a plain white page (PC and phone) */
+html:where(:not(.okla-os-login-combo)) body:is(.in-login,.in-registrace):not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){background:#fff!important;background-image:none!important}
+html:where(:not(.okla-os-login-combo)) body:is(.in-login,.in-registrace) .okla-auth-top:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){background:transparent!important;background-image:none!important}
+
+/* PC login: white wall of drifting product columns on the left (okla_auth_pages.js), the card on the right */
+.okla-login-wall{display:none}
+@media(min-width:992px){
+html.okla-lw-on body.in-login:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){padding-left:52vw!important;box-sizing:border-box!important}
+html.okla-lw-on body.in-login .okla-login-wall:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:52vw!important;z-index:1!important;display:flex!important;gap:18px!important;padding:0 28px!important;box-sizing:border-box!important;overflow:hidden!important;background:#fff!important;opacity:0!important;transition:opacity .5s ease!important}
+html.okla-lw-on body.in-login .okla-login-wall.is-ready:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){opacity:1!important}
+html.okla-lw-on body.in-login .okla-lw-col:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){flex:1 1 0!important;min-width:0!important;overflow:hidden!important}
+html.okla-lw-on body.in-login .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:flex!important;flex-direction:column!important;gap:18px!important;padding-bottom:18px!important;animation:okla-lw-up 60s linear infinite!important;will-change:transform!important}
+html.okla-lw-on body.in-login .okla-lw-col--1 .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation-duration:74s!important;animation-delay:-22s!important}
+html.okla-lw-on body.in-login .okla-lw-col--2 .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation-duration:66s!important;animation-delay:-41s!important}
+html.okla-lw-on body.in-login .okla-lw-col--3 .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation-duration:80s!important;animation-delay:-12s!important}
+html.okla-lw-on body.in-login .okla-login-wall:hover .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation-play-state:paused!important}
+html.okla-lw-on body.in-login .okla-lw-tile:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:block!important;flex:none!important;aspect-ratio:1/1!important;border-radius:18px!important;background:#f2f3f5!important;overflow:hidden!important}
+html.okla-lw-on body.in-login .okla-lw-tile img:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;mix-blend-mode:multiply!important}
+@media(prefers-reduced-motion:reduce){html.okla-lw-on body.in-login .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation:none!important}}
+html.okla-lw-on body.in-login #content#content .content-inner:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){box-shadow:none!important}
+}
+@keyframes okla-lw-up{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
+
+/* the registration offer under the sign-in form */
+html.okla-lr-on body.in-login .alternative-links a[href*="/registrace/"]:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:none!important}
+html.okla-lr-on body.in-login .okla-login-reg:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){margin:22px 0 0!important;padding:20px 0 0!important;border-top:1px solid #e3e6ea!important;text-align:center!important}
+html.okla-lr-on body.in-login .okla-login-reg__title:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){margin:0 0 4px!important;font:600 16px/22px "Open Sans",Arial,sans-serif!important;color:#1d1d1f!important}
+html.okla-lr-on body.in-login .okla-login-reg__text:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){margin:0 0 14px!important;font:400 13px/19px "Open Sans",Arial,sans-serif!important;color:#5f6672!important}
+html.okla-lr-on body.in-login .okla-login-reg__btn:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:flex!important;align-items:center!important;justify-content:center!important;height:44px!important;border:1px solid #0859d8!important;border-radius:8px!important;background:#fff!important;color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font:600 15px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
+@media(min-width:992px){
+html.okla-lw-on body.in-login #content-wrapper#content-wrapper:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20),html.okla-lw-on body.in-login main#content#content:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
+html.okla-lw-on body.in-login #content#content .content-inner:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){margin-left:auto!important;margin-right:auto!important}
+html.okla-lw-on body.in-login .okla-auth-top:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){justify-content:center!important}
+html.okla-lw-on:has(>body.in-login):not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){overflow-x:hidden!important}
+}

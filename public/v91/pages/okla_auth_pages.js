@@ -59,12 +59,67 @@
   root.style.setProperty('--okla-auth-zoom',String(Math.max(z,0.8)));
  }
 
+
+ /* PC login: the left half is a white wall with columns of our products drifting up without end (photos taken
+    from the live home page, each product once, cached for the visit); the right half holds the sign-in card
+    with the registration offer under it. Phones keep the plain card. Motion stops for "reduce motion". */
+ function loginWall(){
+  if(!/(^|\s)in-login(\s|$)/.test(document.body.className))return;
+  if(document.documentElement.classList.contains('okla-os-login-combo'))return;
+  if(!matchMedia('(min-width:992px)').matches||document.querySelector('.okla-login-wall'))return;
+  var wall=document.createElement('div');wall.className='okla-login-wall';wall.setAttribute('aria-hidden','true');
+  document.body.appendChild(wall);document.documentElement.classList.add('okla-lw-on');
+  function build(items){
+   if(!items||items.length<6)return;
+   var cols=matchMedia('(min-width:1600px)').matches?4:3,frag=document.createDocumentFragment();
+   for(var c=0;c<cols;c++){
+    var col=document.createElement('div');col.className='okla-lw-col okla-lw-col--'+c;
+    var run=document.createElement('div');run.className='okla-lw-run';
+    var mine=items.filter(function(_,i){return i%cols===c});
+    if(mine.length<4)mine=mine.concat(items.slice(0,4-mine.length));
+    [0,1].forEach(function(){mine.forEach(function(it){
+     var a=document.createElement('a');a.className='okla-lw-tile';a.href=it.h;a.tabIndex=-1;
+     var img=document.createElement('img');img.src=it.s;img.alt='';img.decoding='async';img.loading='eager';
+     a.appendChild(img);run.appendChild(a);
+    })});
+    col.appendChild(run);frag.appendChild(col);
+   }
+   wall.appendChild(frag);requestAnimationFrame(function(){wall.classList.add('is-ready')});
+  }
+  try{var c=sessionStorage.getItem('oklaLoginWall');if(c){build(JSON.parse(c));return}}catch(e){}
+  fetch('/',{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(html){
+   var doc=new DOMParser().parseFromString(html,'text/html'),seen={},items=[];
+   [].slice.call(doc.querySelectorAll('.products .product')).forEach(function(p){
+    var m=p.querySelector('[data-micro-product-id]'),id=m&&m.getAttribute('data-micro-product-id');
+    var img=p.querySelector('a.image img'),a=p.querySelector('a.image');
+    var s=img&&(img.getAttribute('data-src')||img.getAttribute('src')||'').trim();
+    if(!id||seen[id]||!s||/^data:/.test(s)||!a)return;seen[id]=1;items.push({s:s,h:a.getAttribute('href')});
+   });
+   items=items.slice(0,28);
+   try{sessionStorage.setItem('oklaLoginWall',JSON.stringify(items))}catch(e){}
+   build(items);
+  }).catch(function(){});
+ }
+ /* the registration offer under the sign-in card (the plain "Nová registrace" link goes) */
+ function loginRegister(){
+  if(!/(^|\s)in-login(\s|$)/.test(document.body.className))return;
+  if(document.documentElement.classList.contains('okla-os-login-combo')||document.querySelector('.okla-login-reg'))return;
+  var inner=document.querySelector('main#content .content-inner');if(!inner||!inner.querySelector('#formLogin'))return;
+  var box=document.createElement('div');box.className='okla-login-reg';
+  var h=document.createElement('p');h.className='okla-login-reg__title';h.textContent='Ještě nemáte účet?';
+  var t=document.createElement('p');t.className='okla-login-reg__text';t.textContent='Registrace zabere minutu. Uvidíte stav objednávek, faktury a rychleji vyřídíte reklamaci.';
+  var a=document.createElement('a');a.className='okla-login-reg__btn';a.href='/registrace/';a.rel='nofollow';a.textContent='Vytvořit účet';
+  box.appendChild(h);box.appendChild(t);box.appendChild(a);inner.appendChild(box);
+  document.documentElement.classList.add('okla-lr-on');
+ }
  var logoDone=false;
  function run(){
   if(!isAuth())return;
   if(!logoDone)logoDone=logoBar();
   simplifyRegistration();
   layoutLogin();
+  loginRegister();
+  loginWall();
  }
  window.addEventListener('resize',function(){if(isAuth())layoutLogin();});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
