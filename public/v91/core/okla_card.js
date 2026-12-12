@@ -26,7 +26,7 @@
  function rating(value,count){
   var r=el('div','okc-rating'+(count>0?'':' okc-rating--none'));
   var st=el('span','okc-stars');st.style.setProperty('--okc-r',(count>0?Math.max(0,Math.min(5,value))/5*100:0)+'%');st.setAttribute('aria-hidden','true');r.appendChild(st);
-  if(count>0){r.appendChild(el('b','okc-rating__val',(Math.round(value*10)/10).toFixed(1).replace('.',',')));r.appendChild(el('span','okc-rating__count','('+count+')'));r.setAttribute('aria-label','Hodnocení '+String(value).replace('.',',')+' z 5, '+count+' recenzí')}
+  if(count>0){r.appendChild(el('b','okc-rating__val',(Math.round(value*10)/10).toFixed(1).replace('.',',')));r.appendChild(el('span','okc-rating__count',count+'\u00d7'));r.setAttribute('aria-label','Hodnocení '+String(value).replace('.',',')+' z 5, '+count+' recenzí')}
   else r.appendChild(el('span','okc-rating__count','Bez hodnocení'));
   return r;
  }
