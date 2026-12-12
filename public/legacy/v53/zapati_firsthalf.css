@@ -127,7 +127,7 @@ body.type-index #content-wrapper main#content{background:linear-gradient(180deg,
 }
 @media(min-width:992px) and (max-width:1199px){
 #content .okla-slider-track>.product .p>a.image{height:177px!important;min-height:170px!important;max-height:177px!important}
-#content .okla-slider-track>.product .p>a.image img{transform:scale(1.10)!important}
+#content .okla-slider-track>.product .p>a.image img{transform:none!important}
 }
 @media(min-width:768px){
 #content .banners-row #carousel{aspect-ratio:4.85/1!important}

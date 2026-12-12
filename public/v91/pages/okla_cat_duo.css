@@ -33,7 +33,7 @@ html body #okla-cat-duo a:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#o
 #okla-cat-duo .okla-duo__small p:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){font:400 14px/1.6 "Open Sans",Arial,sans-serif!important;color:#333!important;-webkit-text-fill-color:#333!important}
 #okla-cat-duo .okla-duo__group:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){position:relative;isolation:isolate;align-self:stretch;min-width:0;min-height:230px}
 #okla-cat-duo .okla-duo__pic:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){position:absolute;display:flex;align-items:center;justify-content:center;text-decoration:none;background:none}
-#okla-cat-duo .okla-duo__pic img:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transform:scale(1.12)}
+#okla-cat-duo .okla-duo__pic img:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transform:none}
 /* the second product further back: higher, on the right, smaller; the first one before it, lower left (no z-index: both photos multiply in one layer, so the front one's white does not cover the back one) */
 #okla-cat-duo .okla-duo__pic--back:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){top:2%;right:-4%;width:56%;height:56%}
 #okla-cat-duo .okla-duo__pic--front:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){left:-4%;bottom:-4%;width:92%;height:90%}

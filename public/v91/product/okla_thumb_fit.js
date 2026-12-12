@@ -6,7 +6,7 @@
  if(window.__oklaThumbFit)return;window.__oklaThumbFit=true;
  var SEL='.okla-dd__pic img,.okla-dd__othumb img,.okla-dbb__pic img';
  var cache={};
- function local(u){var m=String(u||'').match(/^https?:\/\/cdn\.myshoptet\.com\/usr\/www\.okla\.cz(\/user\/[^?#]+)/);if(m)return location.origin+m[1];return /^https?:\/\/www\.okla\.cz\//.test(u)?u:null}
+ function local(u){var m=String(u||'').match(/^https?:\/\/cdn\.myshoptet\.com\/usr\/www\.okla\.cz(\/user\/[^#]+)/);if(m)return location.origin+m[1];return /^https?:\/\/www\.okla\.cz\//.test(u)?u:null}
  function bbox(src,done){
   if(cache[src]){if(cache[src].box)done(cache[src].box);else cache[src].wait.push(done);return}
   var u=local(src);if(!u)return;
@@ -25,15 +25,17 @@
  function fit(img){
   var src=img.currentSrc||img.src;if(!src||img.getAttribute('data-okla-fit')===src)return;
   bbox(src,function(b){
-   var p=img.parentElement;if(!p)return;var R=p.getBoundingClientRect(),W=R.width,H=R.height;if(W<8||H<8)return;
-   var cw=b.x1-b.x0,ch=b.y1-b.y0,IW=Math.min(.92*W/cw,.92*H*b.r/ch),IH=IW/b.r;
+   var p=img.parentElement;if(!p)return;var W=p.clientWidth,H=p.clientHeight;if(W<8||H<8)return;
+   var r=img.naturalWidth&&img.naturalHeight?img.naturalWidth/img.naturalHeight:b.r;if(Math.abs(r-b.r)>.02)return;
+   var cw=b.x1-b.x0,ch=b.y1-b.y0,IW=Math.min(.92*W/cw,.92*H*r/ch),IH=IW/r;
    var L=W/2-(b.x0+cw/2)*IW,T=H/2-(b.y0+ch/2)*IH,s=img.style;
    p.style.setProperty('position','relative','important');p.style.setProperty('overflow','hidden','important');
    s.setProperty('position','absolute','important');s.setProperty('max-width','none','important');s.setProperty('max-height','none','important');
-   s.setProperty('width',(IW/W*100).toFixed(2)+'%','important');s.setProperty('height',(IH/H*100).toFixed(2)+'%','important');
+   s.setProperty('width',(IW/W*100).toFixed(2)+'%','important');s.setProperty('height','auto','important');s.setProperty('aspect-ratio',String(r),'important');
    s.setProperty('left',(L/W*100).toFixed(2)+'%','important');s.setProperty('top',(T/H*100).toFixed(2)+'%','important');
-   s.setProperty('object-fit','fill','important');
-   img.setAttribute('data-okla-fit',src);
+   s.setProperty('object-fit','contain','important');
+   img.setAttribute('data-okla-fit',src);p.__oklaFitWH=W+'x'+H;
+   if(window.ResizeObserver&&!p.__oklaFitRO){p.__oklaFitRO=new ResizeObserver(function(){if(p.clientWidth>7&&p.__oklaFitWH!==p.clientWidth+'x'+p.clientHeight){img.removeAttribute('data-okla-fit');fit(img)}});p.__oklaFitRO.observe(p)}
   });
  }
  var t=null;

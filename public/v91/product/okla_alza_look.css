@@ -94,3 +94,5 @@ html body.ok89-detail #content .okla-pb--super .p-final-price-wrapper :is(.price
 }
 /* the product page's tabs land under the buy bar, not behind it */
 html body.ok89-detail .p-detail-tabs-wrapper{scroll-margin-top:96px}
+/* main photo: no hover zoom (it showed a blurry, cropped part of the photo); a click still opens the full photo */
+html body #cloud-zoom-big,html body .cloud-zoom-big,html body .cloud-zoom-lens{display:none!important;visibility:hidden!important}

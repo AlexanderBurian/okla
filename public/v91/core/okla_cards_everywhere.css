@@ -335,7 +335,7 @@ html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-card
 html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .stars-wrapper[data-micro-rating-count="4"]::after{content:attr(data-micro-rating-count) " recenze"!important}
 
 /* ===== from v91/okla_product_cards.css ===== */
-html body #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p>a.image img{transform:scale(1.18)!important;transform-origin:center center!important}
+html body #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p>a.image img{transform:none!important;transform-origin:center center!important}
 html body #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .ratings-wrapper.okla-ratings{justify-content:center!important}
 html body #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .ratings-wrapper.okla-ratings{flex-wrap:wrap!important;row-gap:2px!important;max-width:100%!important;min-width:0!important}
 html body #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .ratings-wrapper.okla-ratings .stars-wrapper{width:auto!important;flex:0 1 auto!important;flex-wrap:wrap!important;justify-content:center!important;row-gap:2px!important;max-width:100%!important;min-width:0!important}

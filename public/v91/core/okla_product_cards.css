@@ -1,11 +1,11 @@
 /* Okla product cards (homepage sliders, categories, search, related products). The picture is 18 % larger everywhere (6 %, then 5 % and 6 % more);
    on desktop the content under it (stars, name, availability, badge, price, button) is 6 % larger (six cards to a row). The stars stand
    alone and centred: the "no reviews" text next to them is not shown. */
-html body .products .product .p .image img{transform:scale(1.18)!important;transform-origin:center center!important;transition:none!important}
+html body .products .product .p .image img{transform:none!important;transform-origin:center center!important;transition:none!important}
 html body .products .product .ratings-wrapper .stars-placeholder{display:none!important}
 html body .products .product .ratings-wrapper{display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important}
 /* The homepage sliders have their own stronger rules (picture not scaled, stars to the left); these win over them. */
-html body #content .okla-slider-shell .okla-slider-track > .product .p > a.image img{transform:scale(1.18)!important;transform-origin:center center!important}
+html body #content .okla-slider-shell .okla-slider-track > .product .p > a.image img{transform:none!important;transform-origin:center center!important}
 html body #content .okla-slider-shell .okla-slider-track > .product .ratings-wrapper.okla-ratings{justify-content:center!important}
 /* On a narrower desktop the stars and the review count may take two lines instead of running past the card. */
 html body .products .product .ratings-wrapper,html body #content .okla-slider-shell .okla-slider-track > .product .ratings-wrapper.okla-ratings{flex-wrap:wrap!important;row-gap:2px!important;max-width:100%!important;min-width:0!important}

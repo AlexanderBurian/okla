@@ -175,7 +175,7 @@ html body #content .os-note-box li::before{content:""!important;position:absolut
 html body #content .os-fig{position:relative;overflow:hidden;width:100%;margin:0 auto!important;padding:0!important}
 html body #content .os .os-fig--cut img{position:absolute!important;width:var(--w)!important;left:var(--l)!important;top:var(--t)!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;padding:0!important;object-fit:fill!important;border-radius:0!important;mix-blend-mode:multiply}
 html body #content .os-hero .os-fig{margin:0 auto 30px!important}
-html body #content .os-fig--photo img{width:100%!important;aspect-ratio:4/3;object-fit:cover;border-radius:20px!important}
+html body #content .os-fig--photo img{width:100%!important;height:auto!important;object-fit:contain;border-radius:20px!important}
 html body #content .os-split .os-media{display:flex;justify-content:center;align-items:center}
 /* showcase card */
 html body #content .os-show{display:flex;flex-direction:column;align-items:center;padding:44px 44px 40px!important;border-radius:var(--os-r)!important;background:var(--os-card)!important;text-align:center;overflow:hidden}
