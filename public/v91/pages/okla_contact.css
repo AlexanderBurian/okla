@@ -13,9 +13,12 @@ html body #content .oka-contact .oka-c-h3{font-size:19px!important;line-height:1
 
 /* top: heading and cut-out photo | tiles and the two cards */
 html body #content .oka-contact .oka-c-top{display:grid;grid-template-columns:312px minmax(0,1fr);gap:0 104px;align-items:start}
-html body #content .oka-contact .oka-c-intro h1{font-size:21px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;color:var(--ink)!important;text-align:left!important;margin:0 0 12px!important}
-html body #content .oka-contact .oka-c-photo{display:block;width:100%;background:none;border-radius:0}
-html body #content .oka-contact .oka-c-photo img{display:block;width:auto!important;height:440px!important;max-width:100%!important;object-fit:contain;border-radius:0!important}
+/* the page title stays for search engines and screen readers, not on screen (the phone stands there alone) */
+html body #content .oka-contact .oka-c-intro h1{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+/* the phone reaches down behind the grey band, which covers its lower part (like Best Buy's photo) */
+html body #content .oka-contact .oka-c-intro{position:relative;z-index:1}
+html body #content .oka-contact .oka-c-photo{display:block;width:100%;margin:4px 0 -150px;background:none;border-radius:0}
+html body #content .oka-contact .oka-c-photo img{display:block;width:auto!important;height:560px!important;max-width:100%!important;object-fit:contain;border-radius:0!important}
 html body #content .oka-contact .oka-c-help{padding-top:0}
 html body #content .oka-contact .oka-c-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 34px}
 html body #content .oka-contact .oka-c-tile{display:flex;align-items:center;justify-content:center;min-height:72px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--blue)!important;text-align:center;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none!important}
@@ -27,7 +30,8 @@ html body #content .oka-contact .oka-c-ask .oka-c-btn{width:100%}
 html body #content .oka-contact .oka-c-btn--wide{width:100%;height:46px;font-size:15px}
 
 /* grey band of quick links, edge to edge inside the island */
-html body #content .oka-contact .oka-c-band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px -56px 56px;padding:46px 56px 40px;background:var(--band)}
+/* the band runs the full width of the window: its own background plus a wide spread of the same colour, cut to its height */
+html body #content .oka-contact .oka-c-band{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:40px -56px 56px;padding:46px 56px 40px;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
 html body #content .oka-contact .oka-c-quick{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--blue)!important;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none!important}
 html body #content .oka-contact .oka-c-line{width:52px;height:52px;fill:none;stroke:#4a5260;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 html body #content .oka-contact .oka-c-line .oka-c-wheel{fill:var(--band)}
@@ -93,6 +97,8 @@ html body #content .oka-contact .oka-c-faq__a{padding:0 18px 16px 48px;font-size
 }
 
 /* ---------------- Takeover ---------------- */
+/* the island must not clip the full-width band on this page */
+html.okla-contact-takeover body #content-wrapper.content-wrapper:not(#okc-a#okc-b#okc-c#okc-d){overflow:visible!important;clip-path:none!important}
 html.okla-contact-takeover #content .content-inner > *:not(.oka-contact){display:none!important}
 html.okla-contact-takeover #content .content-inner{padding:0!important;max-width:none!important;width:auto!important}
 html.okla-contact-takeover .breadcrumbs,
