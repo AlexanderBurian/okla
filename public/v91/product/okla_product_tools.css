@@ -143,20 +143,8 @@ html body #colorbox :is(#watchdog-form,#formProductQuestion) button[type="submit
 /* no glow around the checkbox after a click (keyboard focus keeps a thin outline) */
 html body #colorbox #watchdog-form input.watchdog-checkbox:not(#okla-wd-a#okla-wd-b):is(:focus,:active,:hover){box-shadow:none!important;outline:0!important}
 html body #colorbox #watchdog-form input.watchdog-checkbox:not(#okla-wd-a#okla-wd-b):focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px!important}
-/* ---------- smooth open / close (okla_detail.js formModalSmooth) ---------- */
-html.okla-fm body #cboxOverlay#cboxOverlay{background:transparent!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html.okla-fm body #cboxOverlay#cboxOverlay::before{content:"";position:absolute;inset:0;background:rgba(11,37,64,.28);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);animation:oklaFmFade .24s ease both}
-html.okla-fm.okla-fm-out body #cboxOverlay#cboxOverlay::before{animation:oklaFmFadeOut .22s ease both}
+/* ---------- open / close (okla_detail.js formModalSmooth): hidden only until the form is in place, then shown at once ---------- */
+html.okla-fm body #cboxOverlay#cboxOverlay{background:rgba(11,37,64,.28)!important;opacity:1!important;-webkit-backdrop-filter:blur(10px) saturate(1.1)!important;backdrop-filter:blur(10px) saturate(1.1)!important;transition:none!important}
 html.okla-fm-wait body #colorbox#colorbox{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-html.okla-fm-in body #colorbox#colorbox{animation:oklaFmIn .26s cubic-bezier(.2,.8,.2,1) both}
-html.okla-fm-out body #colorbox#colorbox{animation:oklaFmOut .2s ease both;pointer-events:none!important}
-@keyframes oklaFmFade{from{opacity:0}to{opacity:1}}
-@keyframes oklaFmFadeOut{from{opacity:1}to{opacity:0}}
-@keyframes oklaFmIn{from{opacity:0;translate:0 14px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
-@keyframes oklaFmOut{from{opacity:1;translate:0 0}to{opacity:0;translate:0 10px}}
-@media(max-width:767px){
-  @keyframes oklaFmIn{from{opacity:1;translate:0 100%;scale:1}to{opacity:1;translate:0 0;scale:1}}
-  @keyframes oklaFmOut{from{opacity:1;translate:0 0}to{opacity:1;translate:0 100%}}
-  html.okla-fm-in body #colorbox#colorbox{animation-duration:.3s}
-}
-@media(prefers-reduced-motion:reduce){html.okla-fm-in body #colorbox#colorbox,html.okla-fm-out body #colorbox#colorbox,html.okla-fm body #cboxOverlay#cboxOverlay::before{animation-duration:.01s!important}}
+html.okla-fm-in body #colorbox#colorbox{opacity:1!important;transition:none!important}
+html.okla-fm-out body #colorbox#colorbox,html.okla-fm-out body #cboxOverlay#cboxOverlay{visibility:hidden!important;opacity:0!important;pointer-events:none!important}

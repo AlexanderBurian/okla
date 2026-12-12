@@ -117,15 +117,31 @@
  }
 /* Shoptet's dialog first shows an empty default-size box, collapses it while the form loads and then pops it in.
    Our dialogs stay hidden until the form is in place, then fade and rise in; closing fades out. */
+/* The two forms are fetched in the background once the page is idle; Shoptet's dialog then gets them from memory
+   (a jQuery transport answers its request), so it opens at once with all of Shoptet's own behaviour. */
+var formCache={};
+function prefetchForms(urls){
+ var $=window.jQuery;if(!$||prefetchForms.done)return;prefetchForms.done=1;
+ $.ajaxTransport('+*',function(o){
+  var u=String(o.url||'').replace(/^https?:\/\/[^/]+/,'').split('#')[0];
+  if((o.type||'GET').toUpperCase()!=='GET'||typeof formCache[u]!=='string')return;
+  return {send:function(h,done){done(200,'success',{text:formCache[u]},'Content-Type: text/html; charset=utf-8')},abort:function(){}};
+ });
+ var go=function(){urls.forEach(function(u){if(!u||formCache[u]!==undefined)return;formCache[u]=null;
+  fetch(u,{credentials:'same-origin',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){return r.ok?r.text():null}).then(function(t){if(t&&/<form/i.test(t))formCache[u]=t;else delete formCache[u]}).catch(function(){delete formCache[u]})})};
+ if('requestIdleCallback' in window)requestIdleCallback(go,{timeout:2500});else setTimeout(go,1200);
+}
 function formModalSmooth(){
  var H=document.documentElement,$=window.jQuery,t;
  H.classList.remove('okla-fm-in','okla-fm-out');H.classList.add('okla-fm','okla-fm-wait');
  function show(){clearTimeout(t);if(!H.classList.contains('okla-fm-wait'))return;H.classList.remove('okla-fm-wait');H.classList.add('okla-fm-in')}
  t=setTimeout(show,3000);
+ /* no opening/closing animation of Shoptet's box for these dialogs */
+ var S=$&&$.colorbox&&$.colorbox.settings;if(S&&!formModalSmooth.saved){formModalSmooth.saved={speed:S.speed,transition:S.transition,fadeOut:S.fadeOut};S.speed=0;S.transition='none';S.fadeOut=0}
  if(!$||formModalSmooth.bound)return;formModalSmooth.bound=1;
  $(document).on('cbox_complete',function(){requestAnimationFrame(function(){requestAnimationFrame(show)})})
   .on('cbox_cleanup',function(){if(H.classList.contains('okla-fm'))H.classList.add('okla-fm-out')})
-  .on('cbox_closed',function(){clearTimeout(t);H.classList.remove('okla-fm','okla-fm-wait','okla-fm-in','okla-fm-out')});
+  .on('cbox_closed',function(){clearTimeout(t);H.classList.remove('okla-fm','okla-fm-wait','okla-fm-in','okla-fm-out');var S=$.colorbox&&$.colorbox.settings,o=formModalSmooth.saved;if(S&&o){S.speed=o.speed;S.transition=o.transition;S.fadeOut=o.fadeOut;formModalSmooth.saved=null}});
 }
 function productActions(buy,micro){
  if(!buy||!micro||q('.okla-product-compact-actions',buy))return;
@@ -144,6 +160,7 @@ function productActions(buy,micro){
   });
  });
  if(nativeWrap)nativeWrap.remove();micro.replaceChildren();micro.after(row);
+ prefetchForms([].map.call(row.querySelectorAll('a[href]'),function(x){return x.getAttribute('href')}));
 }
  /* Switches the review panel in place without scrolling. Native Shoptet tab
     handlers remain attached to their original links and panels. */
