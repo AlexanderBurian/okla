@@ -20,7 +20,9 @@
  /* every button gets the same corner */
  var RADIUS_SEL='.btn-primary,.btn-conversion,.btn-cart,.add-to-cart-button,.okla-green-cta,.okla-m-buybar__btn,.okla-dbb__btn,#okla-cart-preview .okla-cp__go,.next-step-forward,.next-step-finish,.okla-ord-btn--track,.btn:not(.okla-hsearch__btn),.okla-hero__cta,.okla-warranty-button,.okn-button,.okla-promo-btn,.oka-c-btn,.ohb-btn,.okla-social-btn,.okla-os-lookup__btn,.okla-rk__submit,#okla-cart-drawer .okla-cd__btn,.loadMore__button,.okla-lang-pill';
  /* only the real add-to-cart buttons get the cart icon */
- var ICON_SEL='.btn-cart,.add-to-cart-button,.okla-m-buybar__btn';
+ var ICON_SEL='.btn-cart,.add-to-cart-button';
+ /* the phone's top bar while scrolling a product: the words alone, no pictogram (the shop's wish, 2026-12-12) */
+ var CART_SEL='.btn-cart,.add-to-cart-button,.okla-m-buybar__btn';
 
  /* Only the navy "Otevřít filtr" is recoloured — the Okla blue, via its own
     button variables (colour only, size/shape untouched). Every other button
@@ -81,8 +83,10 @@
   if(isCard(b)||b.closest('#okla-v61-bottom,#okla-v61-drawer .okm61-drawer-close'))return;
   /* the quantity stepper's +/- are one rounded unit drawn by CSS: no corners of their own */
   if(b.closest('.quantity')){b.style.removeProperty('border-radius');b.style.removeProperty('-webkit-border-radius');return}
-  b.style.setProperty('border-radius',RADIUS,'important');
-  b.style.setProperty('-webkit-border-radius',RADIUS,'important');
+  /* "Do košíku" keeps its 8 px corners on a phone too (the shop's wish); the rest follow --okla-cta-r */
+  var r=b.matches(CART_SEL)?'8px':RADIUS;
+  b.style.setProperty('border-radius',r,'important');
+  b.style.setProperty('-webkit-border-radius',r,'important');
  }
  function icon(b){
   if(isCard(b))return;
