@@ -84,7 +84,7 @@
    }
   }
   /* move the coupon card in; keep a placeholder so it is not created twice */
-  var body2=box.querySelector('.okla-cart-summary__coupon-body');
+  var body2=inner.querySelector('.okla-cart-summary__coupon-body');if(!body2)return;
   /* the coupon card: moved in from the extras column, or built here when the page has none */
   var card=document.querySelector('.okla-coupon')||(!body2.children.length&&typeof window.__oklaBuildCoupon==='function'?window.__oklaBuildCoupon():null);
   /* PC: the coupon has its own open box in the right column (buildCartAside); phones: behind the toggle */
@@ -295,7 +295,26 @@
   }
  }
 
- function run(){removeDecorations();simplifyCopy();syncCartTotal();buildCartSummary();buildCartAside();buildCartSummary();stepIslands();cartUnitPrices();polishRecap();polishRecapAlza();stickyOrderBar();orderCard()}
+ /* PC: the discount code goes into the bottom bar, next to "Zpět do obchodu" (a short "Mám slevový kód" chip that opens
+    into the field); phones keep it in the summary under the goods. The shop's new cart (after a change) is built again,
+    so this only moves what is there. */
+ function placeCoupon(){
+  if(!document.body.classList.contains('in-kosik'))return;
+  var inner=document.querySelector('.cart-inner');if(!inner)return;
+  var box=inner.querySelector(':scope>.okla-cart-summary'),nav=inner.querySelector(':scope>.okla-step-nav'),step=nav&&nav.querySelector('.next-step');
+  var wrap=inner.querySelector('.okla-cart-summary__coupon');
+  if(!box||!step||!wrap)return;
+  var t=wrap.querySelector('.okla-cart-summary__toggle');
+  if(DESK.matches){
+   if(wrap.parentNode!==step){var back=step.querySelector('.next-step-back');step.insertBefore(wrap,back?back.nextSibling:step.firstChild)}
+   if(t&&!t.hasAttribute('data-okla-long')){t.setAttribute('data-okla-long',t.textContent);t.textContent='Mám slevový kód'}
+  }else{
+   if(wrap.parentNode!==box){var title=box.querySelector(':scope>.okla-cart-summary__title');box.insertBefore(wrap,title?title.nextSibling:box.firstChild)}
+   if(t&&t.hasAttribute('data-okla-long')){t.textContent=t.getAttribute('data-okla-long');t.removeAttribute('data-okla-long')}
+  }
+ }
+ if(DESK.addEventListener)DESK.addEventListener('change',function(){placeCoupon();(window.__oklaCartRefresh||[]).forEach(function(f){try{f()}catch(e){}})});
+ function run(){removeDecorations();simplifyCopy();syncCartTotal();buildCartSummary();buildCartAside();buildCartSummary();placeCoupon();stepIslands();cartUnitPrices();polishRecap();polishRecapAlza();stickyOrderBar();orderCard()}
  function schedule(){
   clearTimeout(redrawTimer);
   redrawTimer=setTimeout(run,260);

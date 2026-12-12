@@ -130,6 +130,14 @@
     /* on phones the code field sits in a folded "Využít slevový / dárkový poukaz" box: the bar goes above that box, so it
        is always seen */
     var anchor = coupon.closest('.okla-cart-summary__coupon') || coupon;
+    /* PC: the code field sits in the bottom bar - the bar stays in the summary under the goods, before the totals */
+    var sum = anchor.closest('.okla-step-nav') && document.querySelector('.cart-inner>.okla-cart-summary');
+    if (sum) {
+      var totals = sum.querySelector(':scope>.okla-cart-summary__totals');
+      if (box.parentNode !== sum || (totals && box.nextElementSibling !== totals)) sum.insertBefore(box, totals || null);
+      paint(box);
+      return;
+    }
     /* the discount-code field (always open) comes first and the bar under it */
     if (box.previousElementSibling !== anchor) anchor.after(box);
     paint(box);
