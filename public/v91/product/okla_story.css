@@ -263,3 +263,27 @@ html body #content .os-box ul.os-chips{display:block!important;max-width:none!im
 html body #content .os-box ul.os-chips li{display:flex!important;align-items:baseline;gap:10px;margin:0!important;padding:8px 0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:16px!important;line-height:1.45!important;color:var(--os-ink)}
 html body #content .os-box ul.os-chips li::before{content:none!important}
 html body #content .os-box .os-qty{flex:none;min-width:30px;font-weight:700;color:var(--os-ink)}
+
+/* 2026-12-12 (2): more air between the description blocks */
+html body #content .os :where(section){margin:0 0 48px}
+html body #content .os>section:last-child{margin-bottom:0}
+@media (max-width:991px){html body #content .os :where(section){margin:0 0 32px}}
+
+/* compatibility: platform and tool logos as plain marks with their names (no plates behind them), and the
+   official-style store buttons for the product's app (black, white mark, two lines of text) */
+html body #content .os ul.os-logos{display:flex!important;flex-wrap:wrap;gap:14px 26px;margin:22px 0 0!important;padding:0!important}
+html body #content .os ul.os-logos li{display:flex!important;align-items:center;gap:9px;margin:0!important;padding:0!important;background:none!important;border:0!important;font-size:15px;font-weight:600;color:var(--os-ink)}
+html body #content .os .os-logo{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;flex:none}
+html body #content .os .os-logo img,html body #content .os .os-logo svg{width:26px!important;height:26px!important;margin:0!important;fill:var(--os-ink)}
+html body #content .os .os-apps{margin-top:26px}
+html body #content .os .os-apps__name{margin:0 0 12px!important;font-size:15px!important;font-weight:600;color:var(--os-grey)!important}
+html body #content .os .os-stores{display:flex;flex-wrap:wrap;gap:10px}
+html body #content .os a.os-store{display:inline-flex!important;align-items:center;gap:10px;height:50px;padding:0 18px 0 14px;border-radius:10px;background:#000!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important;font-size:19px;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+html body #content .os a.os-store img{width:24px!important;height:24px!important;margin:0!important;filter:invert(1)}
+html body #content .os a.os-store .os-store__win{width:22px;height:22px;fill:#fff}
+html body #content .os a.os-store span{display:flex;flex-direction:column}
+html body #content .os a.os-store small{font-size:11px;font-weight:500;letter-spacing:.01em;opacity:.9}
+
+html body #content .os .os-card :is(.os-logo,.os-store) img{padding:0!important;max-height:none!important;object-fit:contain!important}
+html body #content .os .os-card .os-logo img{width:26px!important;height:26px!important}
+html body #content .os .os-card a.os-store img{width:24px!important;height:24px!important}
