@@ -130,3 +130,7 @@ html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):
 html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):not(#ocx-a#ocx-b#ocx-c#ocx-d#ocx-e#ocx-f#ocx-g#ocx-h#ocx-i#ocx-j#ocx-k#ocx-l)::before,
 html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):not(#ocx-a#ocx-b#ocx-c#ocx-d#ocx-e#ocx-f#ocx-g#ocx-h#ocx-i#ocx-j#ocx-k#ocx-l)::after{content:none!important;display:none!important}
 html body #okla-cart-panel :is(.okla-cpn__del,.okla-cpn__step,.okla-cpn__close):not(#ocx-a#ocx-b#ocx-c#ocx-d#ocx-e#ocx-f#ocx-g#ocx-h#ocx-i#ocx-j#ocx-k#ocx-l):hover{color:var(--oks-blue,#0859d8)!important}
+
+/* 2026-12-12: the remove cross sits at the top right of each item, level with the product name (not halfway down the row) */
+html body .okla-cpn__item.okla-cpn__item{grid-template-areas:"pic name name del" "pic qty price ."}
+html body #okla-cart-panel#okla-cart-panel .okla-cpn__item .okla-cpn__del.okla-cpn__del{grid-area:del!important;grid-row:1/2!important;align-self:center!important;justify-self:end!important}
