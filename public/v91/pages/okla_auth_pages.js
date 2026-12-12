@@ -69,6 +69,11 @@
   if(!matchMedia('(min-width:992px)').matches||document.querySelector('.okla-login-wall'))return;
   var wall=document.createElement('div');wall.className='okla-login-wall';wall.setAttribute('aria-hidden','true');
   document.body.appendChild(wall);document.documentElement.classList.add('okla-lw-on');
+  [].forEach.call(document.querySelectorAll('main#content button,main#content .btn'),function(b){b.style.removeProperty('border-radius');b.style.removeProperty('-webkit-border-radius')});
+  var h1=document.querySelector('main#content .content-inner h1');if(h1)h1.textContent='Vítejte zpět';
+  if(!document.querySelector('.okla-lw-legal')){var lg=document.createElement('p');lg.className='okla-lw-legal';
+   lg.innerHTML='Přihlášením souhlasíte s <a href="/obchodni-podminky/">obchodními podmínkami</a> a <a href="/podminky-ochrany-osobnich-udaju/">zásadami ochrany osobních údajů</a>.';
+   document.body.appendChild(lg);}
   function build(items){
    if(!items||items.length<6)return;
    var cols=3,frag=document.createDocumentFragment();
