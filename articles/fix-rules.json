@@ -1,0 +1,159 @@
+{
+ "13": {
+  "name": "meridlo",
+  "cover": "cover-meridla.jpg",
+  "metaTitle": "Měřidla: druhy, použití a jak správně měřit | Okla.cz",
+  "rules": [
+   [
+    "src=\"[^\"]*merici-technika-hero\\.webp\"\\s+alt=\"[^\"]*\"",
+    "src=\"https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@adedbed260ed734e520e320396c2bbcdfcfed469/articles/cover-meridla.jpg\" alt=\"Laserový dálkoměr ANENG B60, multimetr ANENG 616 a osciloskop FNIRSI 2C23T\"",
+    1
+   ],
+   [
+    "Laserový dálkoměr nahradí metr",
+    "<a href=\"/aneng-b60/\">Laserový dálkoměr</a> nahradí metr",
+    1
+   ],
+   [
+    "USB digitální mikroskop s displejem slouží",
+    "<a href=\"/usb-mikroskop-1000x/\">USB digitální mikroskop</a> s displejem slouží",
+    1
+   ],
+   [
+    "(<h2[^>]*>\\s*Tloušťkoměr: rychlé měření bez rozebírání\\s*</h2>\\s*<p>[\\s\\S]*?</p>)",
+    "$1<p>Pro kontrolu laku na autě se hodí <a href=\"/tloustkomer-hw-300/\">tloušťkoměr HW-300</a> s rozsahem do 2000 µm, který měří na železných i neželezných kovech, nebo kapesní <a href=\"/benetech-gm200a/\">Benetech GM200A</a>.</p>",
+    1
+   ],
+   [
+    "(<h2[^>]*>\\s*Osciloskop: první měření krok za krokem\\s*</h2>\\s*<p>[\\s\\S]*?</p>)",
+    "$1<p>Na první pokusy stačí kapesní přístroj, například <a href=\"/fnirsi-2c23t/\">FNIRSI 2C23T</a>, který v jednom těle spojuje osciloskop, multimetr a generátor signálu.</p>",
+    1
+   ],
+   [
+    "<aside class=\"okla-clanek__aside\"[^>]*>[\\s\\S]*?</aside>",
+    "<aside class=\"okla-clanek__aside\" aria-label=\"Produkty z článku\"><div class=\"okla-clanek__card\"><a href=\"/aneng-b60/\" class=\"okla-clanek__card-name\">ANENG B60 laserový dálkoměr</a></div><div class=\"okla-clanek__card\"><a href=\"/tloustkomer-hw-300/\" class=\"okla-clanek__card-name\">HW-300 tloušťkoměr laku</a></div><div class=\"okla-clanek__card\"><a href=\"/usb-mikroskop-1000x/\" class=\"okla-clanek__card-name\">USB digitální mikroskop</a></div><div class=\"okla-clanek__card\"><a href=\"/fnirsi-2c23t/\" class=\"okla-clanek__card-name\">FNIRSI 2C23T</a></div><div class=\"okla-clanek__card\"><a href=\"/aneng-616/\" class=\"okla-clanek__card-name\">ANENG 616 multimetr</a></div></aside>",
+    1
+   ],
+   [
+    "redakce OKLA",
+    "redakce Okla.cz",
+    1
+   ],
+   [
+    "Aktualizováno: 31\\. října 2026",
+    "Aktualizováno: 12. prosince 2026",
+    1
+   ],
+   [
+    "\\bOKLA(?:\\.cz|\\.CZ)?\\b",
+    "Okla.cz",
+    null
+   ]
+  ]
+ },
+ "10": {
+  "name": "nfc",
+  "metaTitle": "NFC: co to je, jak funguje a k čemu slouží | Okla.cz",
+  "rules": [
+   [
+    "alt=\"Chytrý prsten R99[^\"]*\"",
+    "alt=\"Chytrý prsten s NFC čipem\"",
+    1
+   ],
+   [
+    "(<h2[^>]*>\\s*Telefon jako čtečka: iPhone a Android\\s*</h2>\\s*<p>[\\s\\S]*?</p>)",
+    "$1<p>Když chcete NFC a RFID karty zkoumat podrobněji, než dovolí telefon, poslouží <a href=\"/flipper-zero-multitool/\">Flipper Zero</a>. Rozpozná typ čipu, vypíše jeho údaje a přečte obsah štítků NTAG. Víc najdete v našem <a href=\"/nase-novinky/flipper-zero-co-vsechno-zvladne-kapesni-multitool/\">průvodci Flipper Zero</a>.</p>",
+    1
+   ],
+   [
+    "<aside class=\"okla-clanek__aside\"[^>]*>[\\s\\S]*?</aside>",
+    "<aside class=\"okla-clanek__aside\" aria-label=\"Produkty z článku\"><div class=\"okla-clanek__card\"><a href=\"/flipper-zero-multitool/\" class=\"okla-clanek__card-name\">Flipper Zero</a></div><div class=\"okla-clanek__card\"><a href=\"/flipper-zero-full-set/\" class=\"okla-clanek__card-name\">Flipper Zero Full Set</a></div><div class=\"okla-clanek__card\"><a href=\"/flipper-zero-pouzdro/\" class=\"okla-clanek__card-name\">Flipper Zero – pouzdro</a></div></aside>",
+    1
+   ],
+   [
+    "redakce OKLA",
+    "redakce Okla.cz",
+    1
+   ],
+   [
+    "Aktualizováno: 31\\. října 2026",
+    "Aktualizováno: 12. prosince 2026",
+    1
+   ],
+   [
+    "\\bOKLA(?:\\.cz|\\.CZ)?\\b",
+    "Okla.cz",
+    null
+   ]
+  ]
+ },
+ "7": {
+  "name": "usb-c",
+  "cover": "cover-usb-c.jpg",
+  "metaTitle": "USB-C tester: jak změřit výkon nabíječky a kabelu | Okla.cz",
+  "rules": [
+   [
+    "src=\"[^\"]*usb-c-testery-hero\\.webp\"\\s+alt=\"[^\"]*\"",
+    "src=\"https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@adedbed260ed734e520e320396c2bbcdfcfed469/articles/cover-usb-c.jpg\" alt=\"USB tester FNIRSI FNB58 ve dvou barevných provedeních\"",
+    1
+   ],
+   [
+    "(<h2[^>]*>\\s*Jak vybrat tester podle použití\\s*</h2>\\s*<p>[\\s\\S]*?</p>)",
+    "$1<p>Z naší nabídky se pro běžnou kontrolu nabíječek, kabelů i powerbank hodí <a href=\"/fnirsi-fnb58/\">FNIRSI FNB58</a>. Kromě napětí, proudu a výkonu ukáže i protokol rychlého nabíjení a průběh měření v grafu.</p>",
+    1
+   ],
+   [
+    "<aside class=\"okla-clanek__aside\"[^>]*>[\\s\\S]*?</aside>",
+    "<aside class=\"okla-clanek__aside\" aria-label=\"Produkty z článku\"><div class=\"okla-clanek__card\"><a href=\"/fnirsi-fnb58/\" class=\"okla-clanek__card-name\">FNIRSI FNB58 USB tester</a></div><div class=\"okla-clanek__card\"><a href=\"/fnirsi-2c23t/\" class=\"okla-clanek__card-name\">FNIRSI 2C23T osciloskop</a></div><div class=\"okla-clanek__card\"><a href=\"/usb-c-hub-5v1/\" class=\"okla-clanek__card-name\">USB-C hub 5v1</a></div><div class=\"okla-clanek__card\"><a href=\"/adapter-usb-c-rj45/\" class=\"okla-clanek__card-name\">Adaptér USB-C na RJ45</a></div></aside>",
+    1
+   ],
+   [
+    "redakce OKLA",
+    "redakce Okla.cz",
+    1
+   ],
+   [
+    "Aktualizováno: 31\\. října 2026",
+    "Aktualizováno: 12. prosince 2026",
+    1
+   ],
+   [
+    "\\bOKLA(?:\\.cz|\\.CZ)?\\b",
+    "Okla.cz",
+    null
+   ]
+  ]
+ },
+ "4": {
+  "name": "wifi",
+  "metaTitle": "Wi-Fi endoskopická kamera: jak vybrat | Okla.cz",
+  "metaFix": true,
+  "rules": [
+   [
+    "(<h2[^>]*>\\s*Kdy se Wi‑Fi hodí a kdy lepší USB‑C\\s*</h2>\\s*<p>[\\s\\S]*?</p>)",
+    "$1<p>Z naší nabídky: <a href=\"/endoskop-f220/\">Wi-Fi endoskop F220</a> se sondou 5,5 mm a kabelem 5 m, <a href=\"/endoskop-nk-5001-pro/\">endoskop NK-5001 Pro 3v1</a> s připojením kabelem a <a href=\"/endoskop-p80/\">průmyslový endoskop P80</a> s vlastním 4,3″ displejem, který telefon vůbec nepotřebuje.</p>",
+    1
+   ],
+   [
+    "<aside class=\"okla-clanek__aside\"[^>]*>[\\s\\S]*?</aside>",
+    "<aside class=\"okla-clanek__aside\" aria-label=\"Produkty z článku\"><div class=\"okla-clanek__card\"><a href=\"/endoskop-f220/\" class=\"okla-clanek__card-name\">F220 Wi-Fi endoskop</a></div><div class=\"okla-clanek__card\"><a href=\"/endoskop-nk-5001-pro/\" class=\"okla-clanek__card-name\">NK-5001 Pro 3v1 endoskop</a></div><div class=\"okla-clanek__card\"><a href=\"/endoskop-p80/\" class=\"okla-clanek__card-name\">P80 průmyslový endoskop</a></div><div class=\"okla-clanek__card\"><a href=\"/inspekcni-kamera-b313/\" class=\"okla-clanek__card-name\">B313 inspekční kamera</a></div></aside>",
+    1
+   ],
+   [
+    "redakce OKLA",
+    "redakce Okla.cz",
+    1
+   ],
+   [
+    "Aktualizováno: 31\\. října 2026",
+    "Aktualizováno: 12. prosince 2026",
+    1
+   ],
+   [
+    "\\bOKLA(?:\\.cz|\\.CZ)?\\b",
+    "Okla.cz",
+    null
+   ]
+  ]
+ }
+}
