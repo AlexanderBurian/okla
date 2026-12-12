@@ -1,0 +1,43 @@
+/* OKLA – the product page's "Značka" tab (okla_brand_tab.js): logo and name, a short description with facts beside it,
+   and the brand's other products as calm cards (photo whole, never cropped). No hover effects. */
+html body #content #manufacturerDescription .okla-brand{--ink:#17212c;--mut:#56657a;--line:#e3e8ef;max-width:1180px;padding:30px 4px 10px;color:var(--ink)}
+html body #content #manufacturerDescription .okla-brand *{box-sizing:border-box}
+html body #content .okla-brand__head{display:flex;align-items:center;gap:22px;margin:0 0 26px}
+html body #content .okla-brand__logo{flex:none;display:grid;place-items:center;width:128px;height:72px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+html body #content .okla-brand__logo img{max-width:100%!important;max-height:44px!important;width:auto!important;height:auto!important;object-fit:contain;margin:0!important}
+html body #content .okla-brand__logo--word{font-size:17px;font-weight:800;letter-spacing:.02em;color:var(--ink);text-align:center;line-height:1.15}
+html body #content .okla-brand__kicker{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:0 0 2px}
+html body #content .okla-brand__head h2{margin:0!important;padding:0!important;font-size:30px!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.015em!important;color:var(--ink)!important;text-align:left!important;border:0!important}
+html body #content .okla-brand__body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start;margin:0 0 38px}
+html body #content .okla-brand__text{margin:0!important;font-size:17px!important;line-height:1.65!important;color:#2c3845!important;max-width:760px}
+html body #content .okla-brand__facts{margin:0!important;padding:22px 24px!important;border-radius:16px;background:#f5f6f8}
+html body #content .okla-brand__facts>div{padding:11px 0;border-top:1px solid #e3e7ed}
+html body #content .okla-brand__facts>div:first-child{border-top:0;padding-top:0}
+html body #content .okla-brand__facts>div:last-child{padding-bottom:0}
+html body #content .okla-brand__facts dt{margin:0 0 2px;font-size:13.5px;font-weight:600;color:var(--mut)}
+html body #content .okla-brand__facts dd{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+html body #content .okla-brand__more h3{margin:0 0 18px!important;padding:0!important;font-size:22px!important;font-weight:700!important;color:var(--ink)!important;border:0!important;text-align:left!important}
+html body #content .okla-brand__grid{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));max-width:calc(var(--n,4) * 300px);gap:16px;margin:0 0 22px}
+html body #content .okla-brand__card{display:flex;flex-direction:column;gap:10px;padding:14px 14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)!important;text-decoration:none!important}
+html body #content .okla-brand__pic{display:block;position:relative;width:100%;aspect-ratio:1/1;border-radius:10px;background:#fff;overflow:hidden}
+html body #content .okla-brand__pic img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;margin:0!important}
+html body #content .okla-brand__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+html body #content .okla-brand__row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:auto}
+html body #content .okla-brand__row strong{font-size:17px;font-weight:800;color:var(--ink)}
+html body #content .okla-brand__row em{font-style:normal;font-size:13px;font-weight:600;color:#1f8a3b}
+html body #content .okla-brand__row em.is-out{color:#b26a00}
+html body #content .okla-brand__card--text{min-height:0;padding:16px 18px}
+html body #content .okla-brand__card--text .okla-brand__name{min-height:0}
+html body #content .okla-brand__all{display:inline-flex;align-items:center;height:46px;padding:0 22px;border:1.5px solid #cfd8e3;border-radius:12px;font-size:15.5px;font-weight:700;color:var(--oks-blue,#0859d8)!important;text-decoration:none!important;background:#fff}
+@media(max-width:991px){
+ html body #content #manufacturerDescription .okla-brand{padding:20px 0 6px}
+ html body #content .okla-brand__head{gap:14px;margin-bottom:18px}
+ html body #content .okla-brand__logo{width:100px;height:58px;padding:9px 12px}
+ html body #content .okla-brand__logo img{max-height:36px!important}
+ html body #content .okla-brand__head h2{font-size:24px!important}
+ html body #content .okla-brand__body{grid-template-columns:1fr;gap:18px;margin-bottom:28px}
+ html body #content .okla-brand__text{font-size:16px!important}
+ html body #content .okla-brand__grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;gap:10px}
+ html body #content .okla-brand__card{padding:10px 10px 12px}
+ html body #content .okla-brand__all{width:100%;justify-content:center}
+}

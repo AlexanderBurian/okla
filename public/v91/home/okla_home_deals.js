@@ -18,7 +18,7 @@
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  function buildDeals(){
-  var sec=el('section');sec.id='okla-deals';sec.setAttribute('aria-label','Měřicí přístroje Okla');
+  var sec=el('section');sec.id='okla-deals';sec.setAttribute('aria-label','Měřicí přístroje Okla.cz');
   var track=el('div','okd-track');
   DEALS.forEach(function(d){
    var card=el('article','okd-card');card.setAttribute('data-url',d.url);

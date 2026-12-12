@@ -3,7 +3,7 @@
 
    <article class="os"> holds, in any order:
    .os-hero      centred: big product photo, small name above, a gradient headline, a centred lead paragraph
-   .os-stats     big numbers on a gradient panel (the only gradient): .os-stat > small, strong, span
+   .os-stats     big numbers on a grey panel: .os-stat > small, strong, span
    .os-fig       a picture cropped to the product: cut-outs (--cut) melt into the grey card, photos (--photo) get round corners
    .os-cards     two (or three: .os-cards--3) grey cards: a centred headline (.os-dim greys a part of it) and a picture
    .os-split     a grey card: kicker, big headline and text on one side, a picture on the other (.os-split--rev)
@@ -14,7 +14,7 @@
    .os-box       what is in the box (a list shown as chips)
    .os-quote     a large centred sentence
    .os-note      a small grey note
-   Gradient text: .os-grad (purple > pink > orange), .os-grad--ocean, .os-grad--lime, .os-grad--flame.
+   Highlighted words: .os-grad (and its old variants) are plain Okla blue; no gradients.
    Panels that would only repeat other parts of the page (similar products, FAQ) are not part of it. */
 
 html body #content .os{--os-ink:#1d1d1f;--os-grey:#6e6e73;--os-card:#f5f5f7;--os-r:28px;max-width:1180px!important;margin:0 auto!important;padding:8px 0 24px!important;color:var(--os-ink)!important;font-size:17px!important;line-height:1.6!important;text-align:left!important;-webkit-font-smoothing:antialiased}
@@ -189,4 +189,68 @@ html body #content .os-show--bleed{padding-bottom:0!important}
  html body #content .os-show{padding:32px 20px 26px!important}
  html body #content .os-show--bleed{padding-bottom:0!important}
  html body #content .os-show .os-fig{margin-top:22px!important}
+}
+
+/* 2026-12-12: calmer and airier. More room between the blocks and inside them; no gradients anywhere
+   (highlighted words are plain Okla blue, the numbers sit on the same grey as every other card);
+   the clip cards always fill their row: two per row when there are two or four, three otherwise. */
+html body #content .os :where(section){margin:0 0 30px}
+html body #content .os>section:last-child{margin-bottom:0}
+html body #content .os p{margin:0 0 18px!important}
+html body #content .os p:last-child{margin-bottom:0!important}
+html body #content .os-split{gap:56px;padding:52px 56px!important}
+html body #content .os-split h3{margin:0 0 24px!important}
+html body #content .os-show{padding:56px 48px 48px!important}
+html body #content .os-show h3{margin:0 auto 18px!important}
+html body #content .os-show .os-chips{margin-top:24px!important}
+html body #content .os-show .os-fig{margin-top:36px!important}
+html body #content .os-card--text{padding:46px 38px!important}
+html body #content .os-card h3{margin:0 0 16px!important}
+html body #content .os-wide--left{padding:56px 56px!important}
+html body #content .os-wide--left h3{margin:0 0 20px!important}
+html body #content .os-facts{margin-top:30px!important;gap:16px}
+html body #content .os-icons{padding:52px 34px!important;gap:40px 28px}
+html body #content .os-steps{padding:52px 56px!important}
+html body #content .os-steps h3,html body #content .os-specs h3,html body #content .os-box h3{margin:0 0 26px!important}
+html body #content .os-steps li{margin:0 0 20px!important}
+html body #content .os-specs{padding:20px 0 0!important}
+html body #content .os-specs dl>div{padding:16px 4px}
+html body #content .os-ticks{margin-top:22px!important}
+html body #content .os-ticks li{margin:0 0 12px!important}
+html body #content .os-chips{margin-top:22px!important}
+html body #content .os-hero{padding:16px 0 34px!important}
+html body #content .os-hero h2{margin:0 auto 26px!important}
+html body #content .os-section-title{padding:26px 0 14px!important}
+html body #content .os-section-title h2{margin:0 0 16px!important}
+html body #content .os-clip{padding:34px 30px 30px}
+html body #content .os-clip p{margin:0 0 24px!important}
+html body #content .os-note-box{padding:28px 32px!important}
+
+html body #content .os .os-grad,html body #content .os .os-grad--ocean,html body #content .os .os-grad--lime,html body #content .os .os-grad--flame{background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;color:var(--oks-blue,#0859d8)!important}
+html body #content .os-stats,html body #content .os-stats--night,html body #content .os-stats--violet,html body #content .os-stats--ember{background:var(--os-card)!important;color:var(--os-ink)!important;padding:52px 36px!important}
+html body #content .os-stats .os-stat strong{color:var(--oks-blue,#0859d8)!important}
+html body #content .os-stats .os-stat small{color:var(--os-ink);opacity:1}
+html body #content .os-stats .os-stat span{color:var(--os-grey);opacity:1}
+html body #content .os-wide--dark{background:var(--os-card)!important;color:var(--os-ink)!important}
+html body #content .os-wide--dark p{color:var(--os-grey)!important}
+
+html body #content .os-clips:has(>.os-clip:only-child){grid-template-columns:minmax(0,760px);justify-content:center}
+html body #content .os-clips:has(>.os-clip:nth-child(2):last-child),
+html body #content .os-clips:has(>.os-clip:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+
+@media (max-width:991px){
+ html body #content .os :where(section){margin:0 0 22px}
+ html body #content .os p{margin:0 0 16px!important}
+ html body #content .os-split{gap:26px;padding:36px 22px!important}
+ html body #content .os-show{padding:38px 20px 30px!important}
+ html body #content .os-card--text{padding:34px 22px!important}
+ html body #content .os-wide--left{padding:38px 22px!important}
+ html body #content .os-icons{padding:36px 16px!important;gap:30px 16px}
+ html body #content .os-steps{padding:36px 22px!important}
+ html body #content .os-stats,html body #content .os-stats--night,html body #content .os-stats--violet,html body #content .os-stats--ember{padding:40px 22px!important}
+ html body #content .os-clip{padding:24px 18px 20px}
+ html body #content .os-clips:has(>.os-clip:nth-child(3):last-child){grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+ html body #content .os-clips:is(:has(>.os-clip:nth-child(2):last-child),:has(>.os-clip:nth-child(4):last-child)){grid-template-columns:minmax(0,1fr)}
 }

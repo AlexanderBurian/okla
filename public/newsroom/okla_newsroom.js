@@ -23,14 +23,14 @@ var CSS=[
  'body.okla-newsroom-page #content,body.okla-newsroom-page #content :has(.okla-newsroom){max-width:none!important;width:100%!important;margin:0!important;padding:0!important}',
  '.okla-newsroom{box-sizing:border-box;width:100%;padding:28px 28px 72px;color:#081d3a;font-family:inherit}',
  '.okla-newsroom *,.okla-newsroom *::before,.okla-newsroom *::after{box-sizing:border-box}',
- '.okla-newsroom .nr-hero{display:flex;flex-direction:column;align-items:center;padding:76px 24px 60px;border-radius:24px;text-align:center;background:linear-gradient(115deg,#c2aef6 0%,#dccff9 42%,#bde4fb 100%)}',
+ '.okla-newsroom .nr-hero{display:flex;flex-direction:column;align-items:center;padding:76px 24px 60px;border-radius:24px;text-align:center;background:#f5f6f8}',
  '.okla-newsroom .nr-title{margin:0;font-size:56px;line-height:1.1;font-weight:700;color:#081d3a}',
  '.okla-newsroom .nr-lead{margin:14px 0 0;max-width:640px;font-size:17px;line-height:1.6;color:#3b4a5e}',
  '.okla-newsroom .nr-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:100%;margin-top:44px}',
  '.okla-newsroom .nr-field{position:relative;flex:0 1 240px;min-width:0;margin:0}',
- '.okla-newsroom .nr-field input,.okla-newsroom .nr-field select{width:100%;height:48px;padding:0 44px 0 16px;border:0;border-radius:10px;background:#fff;color:#081d3a;font:inherit;font-size:15px;line-height:1.2;box-shadow:0 2px 10px rgba(8,29,58,.07);appearance:none;-webkit-appearance:none;outline:none}',
+ '.okla-newsroom .nr-field input,.okla-newsroom .nr-field select{width:100%;height:48px;padding:0 44px 0 16px;border:0;border-radius:10px;background:#fff;color:#081d3a;font:inherit;font-size:15px;line-height:1.2;box-shadow:inset 0 0 0 1.5px #d6dee8;appearance:none;-webkit-appearance:none;outline:none}',
  '.okla-newsroom .nr-field input::placeholder{color:#7a8594;opacity:1}',
- '.okla-newsroom .nr-field input:focus,.okla-newsroom .nr-field select:focus{box-shadow:0 0 0 3px rgba(7,85,206,.28),0 2px 10px rgba(8,29,58,.07)}',
+ '.okla-newsroom .nr-field input:focus,.okla-newsroom .nr-field select:focus{box-shadow:inset 0 0 0 1.5px #0859d8,0 0 0 3px rgba(7,85,206,.2)}',
  '.okla-newsroom .nr-field svg{position:absolute;top:50%;right:14px;width:18px;height:18px;margin-top:-9px;pointer-events:none;fill:none;stroke:#566476;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
  '.okla-newsroom .nr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}',
  '.okla-newsroom .nr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;max-width:1320px;margin:56px auto 0}',
@@ -98,10 +98,10 @@ function mount(){
  document.body.classList.add('okla-newsroom-page');
  var root=document.createElement('section');
  root.className='okla-newsroom';
- root.setAttribute('aria-label','Newsroom Okla');
+ root.setAttribute('aria-label','Newsroom Okla.cz');
  root.innerHTML='<header class="nr-hero">'
   +'<h1 class="nr-title">Newsroom</h1>'
-  +'<p class="nr-lead">Průvodci a návody k produktům z nabídky Okla. Hledejte podle slova nebo kategorie.</p>'
+  +'<p class="nr-lead">Průvodci a návody k produktům z nabídky Okla.cz. Hledejte podle slova nebo kategorie.</p>'
   +'<div class="nr-controls">'
   +'<label class="nr-field"><span class="nr-sr">Hledat článek</span><input type="search" placeholder="Hledat článek" autocomplete="off">'+ICON.search+'</label>'
   +'<label class="nr-field"><span class="nr-sr">Kategorie</span><select data-filter="category"><option value="">Všechny kategorie</option></select>'+ICON.chevron+'</label>'

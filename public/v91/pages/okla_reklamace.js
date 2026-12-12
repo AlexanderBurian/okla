@@ -329,7 +329,7 @@
   }else{
    document.documentElement.classList.add('okla-rk-takeover');
    host.insertBefore(node,host.firstChild);
-   document.title='Reklamace a vrácení zboží · Okla';
+   document.title='Reklamace a vrácení zboží · Okla.cz';
   }
   wire(node,ref);
   return true;

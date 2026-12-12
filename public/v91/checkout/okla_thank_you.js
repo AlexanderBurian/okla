@@ -74,7 +74,7 @@
   var n=parseFloat(a);if(!(n>0))return null;
   var amount=n.toFixed(2);
   return {vs:vs,amount:amount,amountText:amountRow.value,
-   spd:'SPD*1.0*ACC:'+BANK.iban+'*AM:'+amount+'*CC:CZK*X-VS:'+vs+'*MSG:Okla objednavka '+vs};
+   spd:'SPD*1.0*ACC:'+BANK.iban+'*AM:'+amount+'*CC:CZK*X-VS:'+vs+'*MSG:Okla.cz objednavka '+vs};
  }
 
  /* what okla_order_snapshot.js kept during the checkout (this tab, the last 6 hours) */

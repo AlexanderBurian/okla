@@ -45,7 +45,7 @@
  var HTML=''+
  '<section class="okla-htb" aria-label="Jak nakupovat">'+
   '<div class="ohb-sec ohb-sec--white ohb-hero"><div class="ohb-wrap">'+
-   '<h1>Jak nakupovat na Okla</h1>'+
+   '<h1>Jak nakupovat na Okla.cz</h1>'+
    '<p class="ohb-lead">Objednávka zabere pár minut. Vyberete zboží, v košíku zvolíte dopravu a platbu, vyplníte údaje a odešlete. O každém kroku vás informujeme e-mailem.</p>'+
    '<ul class="ohb-facts">'+
     '<li>'+ic(I.user)+'<span>Bez nutnosti registrace</span></li>'+

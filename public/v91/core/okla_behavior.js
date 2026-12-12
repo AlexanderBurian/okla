@@ -138,7 +138,7 @@ function drawer(kind){
 clearTimeout(drawerCloseTimer);
 drawerTrigger=document.activeElement;
 var overlay=document.getElementById('okla-v61-drawer');if(!overlay){overlay=n('div');overlay.id='okla-v61-drawer';overlay.hidden=true;
-var panel=n('div','okm61-drawer-panel');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Navigace Okla');
+var panel=n('div','okm61-drawer-panel');panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.setAttribute('aria-label','Navigace Okla.cz');
 var head=n('div','okm61-drawer-head'),name=n('strong','','Katalog'),close=n('button','okm61-drawer-close');close.type='button';close.setAttribute('aria-label','Zavřít');close.appendChild(svg('close'));close.addEventListener('click',closeDrawer);head.append(name,close);
 var body=n('div','okm61-drawer-body');panel.append(head,body);overlay.append(panel);overlay.addEventListener('click',function(e){if(e.target===overlay)closeDrawer()});document.body.append(overlay);overlay.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()})}
 var area=overlay.querySelector('.okm61-drawer-body');area.replaceChildren();overlay.querySelector('.okm61-drawer-head strong').textContent=kind==='menu'?'Menu':'Všechny kategorie';

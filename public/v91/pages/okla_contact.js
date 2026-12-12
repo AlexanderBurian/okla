@@ -1,7 +1,7 @@
-/* Okla V91 – "Kontakty" page. Laid out after NVIDIA's contact page but in Okla
-   blue: three contact cards, a "where to find us" block with CZ/SK/HU tabs, and
-   a working contact form submitted through Shoptet's native MailForm action.
-   Shown on /kontakty/ (takes over the CMS page). */
+/* Okla V91 – "Kontakty" page in the Alza manner: a left-aligned heading, three ways to reach us
+   (chat, e-mail, order status), help topics that lead to the right page or preselect the form's
+   topic, and the working contact form (Shoptet's native MailForm action) next to the operator's details.
+   Shown on /kontakt/ (takes over the CMS page). */
 (function(){
  'use strict';
  if(window.__oklaContactV1)return;
@@ -11,101 +11,118 @@
  function IMG(f){return BASE+'v91/img/contact/'+f}
  var ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 
- function card(img,title,text,btn,topic){
-  return '<div class="oka-c-card">'+
-   '<div class="oka-c-card__ic"><img src="'+IMG(img)+'" alt="" loading="lazy"></div>'+
-   '<h3>'+title+'</h3><p>'+text+'</p>'+
-   '<a class="oka-c-btn" href="#okla-contact-form" data-contact-topic="'+topic+'">'+btn+ARROW+'</a>'+
-  '</div>';
- }
-  function col(title,items){
-  var h='<div class="oka-c-col"><h3>'+title+'</h3>';
-  items.forEach(function(it){h+='<div class="oka-c-item"><b>'+it[0]+'</b><span>'+it[1]+'</span></div>'});
-  return h+'</div>';
- }
- function panel(id,active,cols){return '<div class="oka-c-panel'+(active?' is-active':'')+'" data-panel="'+id+'"><div class="oka-c-grid">'+cols+'</div></div>'}
-
  var MAIL='podpora@okla.cz';
  var ENDPOINT='/action/MailForm/SendEmail/';
  var FORM_ID='1';
  var CONSENT_ID='40';
+ var OWN={
+  search:'<circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="m15.2 15.2 5 5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>',
+  person:'<circle cx="12" cy="7.8" r="4.3" fill="currentColor"/><path d="M3.8 20.2c.6-4.6 3.9-7 8.2-7s7.6 2.4 8.2 7c.1.5-.3.8-.7.8H4.5c-.4 0-.8-.3-.7-.8z" fill="currentColor"/>',
+  pin:'<path d="M12 22s-7-6.4-7-12a7 7 0 0 1 14 0c0 5.6-7 12-7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/>',
+  doc:'<path d="M6.5 2.5h7.2L19 7.8V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1.5-1.5z" fill="currentColor"/><path d="M8.5 12h7M8.5 15.5h7M8.5 8.5h3.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>',
+  book:'<path d="M3 5.2C5.8 4 8.9 4 12 5.6v15c-3.1-1.6-6.2-1.6-9-.4z" fill="currentColor"/><path d="M21 5.2C18.2 4 15.1 4 12 5.6v15c3.1-1.6 6.2-1.6 9-.4z" fill="currentColor" opacity=".72"/>'
+ };
+ function pic(n){if(OWN[n])return '<svg class="okla-picto oka-c-pic" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+OWN[n]+'</svg>';return window.oklaPicto?window.oklaPicto(n,'oka-c-pic'):''}
+ function tile(icon,title,href,tema){
+  return '<a class="oka-c-tile" href="'+href+'"'+(tema?' data-contact-topic="'+tema+'"':'')+'><span class="oka-c-tile__ic">'+pic(icon)+'</span><span>'+title+'</span></a>';
+ }
+ function ask(title,text,action){return '<div class="oka-c-ask"><h3>'+title+'</h3><p>'+text+'</p>'+action+'</div>'}
+ function quick(icon,title,href){return '<a class="oka-c-quick" href="'+href+'"><span class="oka-c-quick__ic">'+pic(icon)+'</span><span>'+title+'</span></a>'}
+ function faq(q,a){return '<details class="oka-c-faq__item"><summary>'+q+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="oka-c-faq__a">'+a+'</div></details>'}
+ function fact(label,value){return '<div class="oka-c-fact"><dt>'+label+'</dt><dd>'+value+'</dd></div>'}
 
  var HTML=''+
  '<section class="oka-contact" aria-label="Kontakty">'+
-
- /* TOP: cards */
- '<div class="oka-c-top"><div class="oka-c-wrap">'+
-   '<div class="oka-c-top__head"><h1>Kontaktujte Okla</h1></div>'+
-   '<div class="oka-c-cards">'+
-     card('icon-support.webp','Zákaznická podpora','Pomůžeme s objednávkou i reklamací.','Napsat podpoře','Dotaz k objednávce')+
-     card('icon-advice-user-reference-v4.svg','Poradenství s výběrem','Pomůžeme vybrat vhodný přístroj.','Poradit s výběrem','Poradenství s výběrem')+
-     card('icon-business.webp','Pro firmy a velkoobchod','Napište nám ohledně velkoobchodní spolupráce.','Chci spolupracovat','Velkoobchod / spolupráce')+
+  '<div class="oka-c-top">'+
+   '<div class="oka-c-intro">'+
+    '<h1>Kontakt Okla.cz</h1>'+
+    '<p>Poradíme s objednávkou, výběrem přístroje i reklamací. Podpora odpovídá v pracovní dny 9:00–17:00.</p>'+
+    '<figure class="oka-c-photo"><img src="'+BASE+'v91/img/about/test.webp" alt="Technik Okla.cz při zkoušení přístroje" width="1100" height="707" loading="eager"></figure>'+
    '</div>'+
- '</div></div>'+
-
- /* LOCATIONS */
- '<div class="oka-c-loc"><div class="oka-c-wrap">'+
-   '<div class="oka-c-loc__head"><h2>Kde nás najdete</h2></div>'+
-   '<div class="oka-c-tabs">'+
-     '<button type="button" class="oka-c-tab is-active" data-tab="cz">Česko</button>'+
-     '<button type="button" class="oka-c-tab" data-tab="sk">Slovensko</button>'+
-     '<button type="button" class="oka-c-tab" data-tab="hu">Maďarsko</button>'+
+   '<div class="oka-c-help">'+
+    '<h2 class="oka-c-h2">S čím vám můžeme pomoci?</h2>'+
+    '<div class="oka-c-tiles">'+
+     tile('clipboard','Stav objednávky','/stav-objednavky/')+
+     tile('card','Změna nebo zrušení objednávky','#okla-contact-form','Dotaz k objednávce')+
+     tile('return','Vrácení zboží','/vraceni-zbozi-a-odstoupeni/')+
+     tile('shield','Reklamace','/reklamacni-rad/')+
+     tile('search','Pomoc s výběrem','#okla-contact-form','Poradenství s výběrem')+
+     tile('person','Firmy a velkoobchod','#okla-contact-form','Velkoobchod / spolupráce')+
+    '</div>'+
+    '<h2 class="oka-c-h2">Stále máte dotaz?</h2>'+
+    '<div class="oka-c-asks">'+
+     ask('Chat','Asistent odpoví hned, i o víkendu a večer.','<button type="button" class="oka-c-btn" data-okla-chat>Otevřít chat</button>')+
+     ask('E-mail','<a href="mailto:'+MAIL+'">'+MAIL+'</a>, odpovídáme do 24 hodin v pracovní dny.','<a class="oka-c-btn" href="#okla-contact-form" data-contact-topic="Dotaz k objednávce">Napsat zprávu</a>')+
+    '</div>'+
    '</div>'+
-   '<div class="oka-c-panels">'+
-     panel('cz',true,
-       col('Sídlo a sklad',[['Okla – sklad a zázemí','Ostrava, Moravskoslezský kraj'],['Otevírací doba podpory','Po–Pá 9:00–17:00']])+
-       col('Kontakt',[['E-mail','<a href="mailto:'+MAIL+'">'+MAIL+'</a>'],['Online objednávky','24/7 na okla.cz']])+
-       col('Doručení',[['Dopravci a výdejní místa','Po celém Česku'],['Expedice','Zpravidla do 24 hodin v pracovní dny']])
-     )+
-     panel('sk',false,
-       col('Doručujeme',[['Slovenská republika','Doručujeme od roku 2022'],['Jazyk podpory','Slovenčina i čeština']])+
-       col('Kontakt',[['E-mail','<a href="mailto:'+MAIL+'">'+MAIL+'</a>'],['Objednávky','24/7 na okla.cz']])+
-       col('Doprava',[['Zásielkovňa a kuriéri','Výdajné miesta po celej SR'],['Expedícia','Zo skladu v Ostrave']])
-     )+
-     panel('hu',false,
-       col('Doručujeme',[['Maďarsko','Doručujeme od roku 2024'],['Jazyk podpory','Maďarsky i česky']])+
-       col('Kontakt',[['E-mail','<a href="mailto:'+MAIL+'">'+MAIL+'</a>'],['Objednávky','24/7 na okla.cz']])+
-       col('Doprava',[['Výdejní místa a kurýři','Po celém Maďarsku'],['Expedice','Ze skladu v Ostravě']])
-     )+
-   '</div>'+
- '</div></div>'+
+  '</div>'+
 
- /* FORM */
- '<div class="oka-c-form" id="okla-contact-form"><div class="oka-c-wrap"><div class="oka-c-form__inner">'+
-   '<div class="oka-c-form__head"><h2>Napište nám</h2></div>'+
-   '<form class="oka-c-formel" action="'+ENDPOINT+'" method="post">'+
+  '<nav class="oka-c-band" aria-label="Rychlé odkazy">'+
+   quick('card','Jak nakupovat','/jak-nakupovat/')+
+   quick('truck','Doprava a platba','/doprava-a-platba/')+
+   quick('pin','Výdejní místa','/prodejni-sit/')+
+   quick('doc','Obchodní podmínky','/obchodni-podminky/')+
+   quick('book','Návody a články','/nase-novinky/')+
+  '</nav>'+
+
+  '<div class="oka-c-bottom">'+
+   '<div class="oka-c-form" id="okla-contact-form">'+
+    '<h2 class="oka-c-h2">Napište nám</h2>'+
+    '<form class="oka-c-formel" action="'+ENDPOINT+'" method="post">'+
      '<input type="hidden" name="formId" value="'+FORM_ID+'">'+
      '<div class="oka-c-row">'+
-       '<div class="oka-c-field"><label for="okc-name">Jméno a příjmení</label><input id="okc-name" name="fullName" type="text" autocomplete="name" required placeholder="Jan Novák"></div>'+
-       '<div class="oka-c-field"><label for="okc-email">E-mail</label><input id="okc-email" name="email" type="email" autocomplete="email" required placeholder="vas@email.cz"></div>'+
+      '<div class="oka-c-field"><label for="okc-name">Jméno a příjmení</label><input id="okc-name" name="fullName" type="text" autocomplete="name" required placeholder="Jan Novák"></div>'+
+      '<div class="oka-c-field"><label for="okc-email">E-mail</label><input id="okc-email" name="email" type="email" autocomplete="email" required placeholder="vas@email.cz"></div>'+
      '</div>'+
-     '<div class="oka-c-row">'+
-       '<div class="oka-c-field oka-c-field--full"><label for="okc-topic">Téma</label>'+
-         '<select id="okc-topic" name="topic">'+
-           '<option>Dotaz k objednávce</option>'+
-           '<option>Poradenství s výběrem</option>'+
-           '<option>Reklamace nebo vrácení</option>'+
-           '<option>Velkoobchod / spolupráce</option>'+
-           '<option>Jiné</option>'+
-         '</select>'+
-       '</div>'+
+     '<div class="oka-c-field"><label for="okc-topic">Téma</label>'+
+      '<select id="okc-topic" name="topic">'+
+       '<option>Dotaz k objednávce</option>'+
+       '<option>Poradenství s výběrem</option>'+
+       '<option>Reklamace nebo vrácení</option>'+
+       '<option>Velkoobchod / spolupráce</option>'+
+       '<option>Jiné</option>'+
+      '</select>'+
      '</div>'+
-     '<div class="oka-c-row">'+
-       '<div class="oka-c-field oka-c-field--full"><label for="okc-msg">Zpráva</label><textarea id="okc-msg" name="message" required placeholder="S čím vám můžeme pomoci?"></textarea></div>'+
-     '</div>'+
+     '<div class="oka-c-field"><label for="okc-msg">Zpráva</label><textarea id="okc-msg" name="message" required placeholder="S čím vám můžeme pomoci? U objednávky prosím uveďte její číslo."></textarea></div>'+
      '<label class="oka-c-consent"><input type="checkbox" name="consents[]" value="'+CONSENT_ID+'" required><span>Souhlasím se zpracováním uvedených údajů za účelem vyřízení dotazu.</span></label>'+
      '<input type="text" name="surname" value="" autocomplete="off" tabindex="-1" aria-hidden="true" class="oka-c-honeypot">'+
-     '<button type="submit" class="oka-c-btn">Odeslat zprávu'+ARROW+'</button>'+
+     '<button type="submit" class="oka-c-btn oka-c-btn--wide">Odeslat zprávu</button>'+
      '<p class="oka-c-form__status" role="status" aria-live="polite"></p>'+
-     '<p class="oka-c-form__note">Zpráva bude bezpečně odeslána přes kontaktní formulář Shoptetu. Nebo nám napište přímo na <a href="mailto:'+MAIL+'">'+MAIL+'</a>.</p>'+
-   '</form>'+
- '</div></div></div>'+
+    '</form>'+
+   '</div>'+
+   '<aside class="oka-c-aside">'+
+    '<h2 class="oka-c-h2">Provozovatel</h2>'+
+    '<dl class="oka-c-facts">'+
+     fact('Společnost','Kratas Pro s.r.o.<br>Petržílkova 2583/15, Stodůlky<br>158 00 Praha 5')+
+     fact('IČO / DIČ','23695340 / CZ23695340')+
+     fact('Zápis','Městský soud v Praze, oddíl C, vložka 431005')+
+     fact('Podpora','Po–Pá 9:00–17:00, <a href="mailto:'+MAIL+'">'+MAIL+'</a>')+
+     fact('Expedice','Ze skladu v Ostravě, zpravidla do 24 hodin v pracovní dny')+
+     fact('Doručujeme','Česko, Slovensko a Maďarsko')+
+    '</dl>'+
+   '</aside>'+
+  '</div>'+
 
+  '<div class="oka-c-faq">'+
+   '<h2 class="oka-c-h2">Časté dotazy</h2>'+
+   faq('Kdy objednávku odešlete?','Zboží skladem expedujeme ze skladu v Ostravě zpravidla do 24 hodin v pracovní dny. Jakmile zásilku předáme dopravci, pošleme vám e-mail s odkazem na sledování.')+
+   faq('Jak zjistím, kde je moje zásilka?','Stav najdete na stránce <a href="/stav-objednavky/">Stav objednávky</a> podle čísla objednávky a e-mailu. Odkaz na sledování je také v e-mailu o odeslání.')+
+   faq('Mohu objednávku změnit nebo zrušit?','Ano, dokud není odeslaná. Napište nám co nejdřív přes <a href="#okla-contact-form" data-contact-topic="Dotaz k objednávce">formulář</a> a uveďte číslo objednávky.')+
+   faq('Jak vrátit zboží?','Zboží koupené přes internet můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <a href="/vraceni-zbozi-a-odstoupeni/">Vrácení zboží a odstoupení</a>.')+
+   faq('Jak reklamovat vadný výrobek?','Na zboží platí zákonná záruka 24 měsíců. Co přiložit a kam výrobek poslat, popisuje <a href="/reklamacni-rad/">Reklamační řád</a>.')+
+   faq('Prodáváte i firmám?','Ano. Pro pravidelný odběr nabízíme zvýhodněné ceny. Napište nám přes <a href="#okla-contact-form" data-contact-topic="Velkoobchod / spolupráce">formulář</a> s tématem Velkoobchod.')+
+  '</div>'+
  '</section>';
 
+ function openChat(){
+  var host=document.querySelector('okla-ai-chat'),root=host&&host.shadowRoot,launch=root&&root.querySelector('.launcher'),panel=root&&root.querySelector('.panel');
+  if(!launch)return false;
+  if(!(panel&&panel.classList.contains('open')))launch.click();
+  return true;
+ }
  function wire(root){
-  /* Each contact card leads to the shared form and selects a relevant topic. */
-  Array.prototype.forEach.call(root.querySelectorAll('.oka-c-card .oka-c-btn'),function(link){
+  /* Topic tiles and links lead to the shared form and select a relevant topic. */
+  Array.prototype.forEach.call(root.querySelectorAll('[data-contact-topic]'),function(link){
    link.addEventListener('click',function(event){
     var target=root.querySelector('#okla-contact-form');
     if(!target)return;
@@ -113,18 +130,15 @@
     var select=root.querySelector('#okc-topic');
     var topic=link.getAttribute('data-contact-topic');
     if(select&&topic)select.value=topic;
-    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    target.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    target.scrollIntoView({behavior:'auto',block:'start'});
+    var msg=root.querySelector('#okc-name');if(msg)try{msg.focus({preventScroll:true})}catch(e){}
    });
   });
-  /* tabs */
-  var tabs=[].slice.call(root.querySelectorAll('.oka-c-tab'));
-  var panels=[].slice.call(root.querySelectorAll('.oka-c-panel'));
-  tabs.forEach(function(t){t.addEventListener('click',function(){
-   var id=t.getAttribute('data-tab');
-   tabs.forEach(function(x){x.classList.toggle('is-active',x===t)});
-   panels.forEach(function(p){p.classList.toggle('is-active',p.getAttribute('data-panel')===id)});
-  })});
+  var chat=root.querySelector('[data-okla-chat]');
+  if(chat)chat.addEventListener('click',function(){
+   if(openChat())return;
+   var target=root.querySelector('#okla-contact-form');if(target)target.scrollIntoView({behavior:'auto',block:'start'});
+  });
   /* Real Shoptet mail form. The native action remains on the form as a
      no-JavaScript fallback; AJAX only keeps the visitor on this page. */
   var form=root.querySelector('.oka-c-formel');
@@ -161,7 +175,7 @@
   wrap.innerHTML=HTML;
   var node=wrap.firstChild;
   host.insertBefore(node,host.firstChild);
-  document.title='Kontakty · Okla';
+  document.title='Kontakty · Okla.cz';
   wire(node);
   /* Footer deep links: open the actual contact form with a relevant subject.
      The form is added by JavaScript, so the browser's initial hash jump is too early. */
