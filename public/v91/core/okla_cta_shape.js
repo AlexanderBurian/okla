@@ -7,7 +7,8 @@
  'use strict';
  if(window.__oklaCtaShapeV1)return;window.__oklaCtaShapeV1=true;
 
- var RADIUS='8px';
+ /* 8px on PC; a phone gets pills - the stylesheet sets --okla-cta-r (okla_mobile_app.css) */
+ var RADIUS='var(--okla-cta-r,8px)';
  /* The "Do košíku" in product previews (listing / carousel cards, the cart drawer's suggestions) is styled entirely
     in CSS (okla_product_commerce.css: square corners, no icon, a fixed size), so this script leaves it alone - setting
     its size or adding an icon after load is what made it jump in width. */
