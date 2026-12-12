@@ -84,7 +84,7 @@
   /* the quantity stepper's +/- are one rounded unit drawn by CSS: no corners of their own */
   if(b.closest('.quantity')){b.style.removeProperty('border-radius');b.style.removeProperty('-webkit-border-radius');return}
   /* "Do košíku" keeps its 8 px corners on a phone too (the shop's wish); the rest follow --okla-cta-r */
-  var r=b.matches(CART_SEL)?'8px':RADIUS;
+  var r=(b.matches(CART_SEL)||b.closest('.search,.search-form,.okla-hsearch,form[role=search]'))?'8px':RADIUS; /* searches keep their 8 px too */
   b.style.setProperty('border-radius',r,'important');
   b.style.setProperty('-webkit-border-radius',r,'important');
  }
