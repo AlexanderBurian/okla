@@ -376,7 +376,7 @@ var BUNDLES=[
  /* Side banners and the product catalogue (prices, stock, names) */
  ['03-catalog','all',['v91/core/okla_home_side.css','v91/core/okla_home_side.js','okla_v86_catalog.js','v91/core/okla_live_catalog.js']],
  /* Product page: the description's own styles (product texts imported into Shoptet), layout, cross-sell */
- ['04-product','product',['content-v91/layout.css','v91/product/okla_detail.css','v91/product/okla_detail.js','v91/product/okla_cross_sell.css','v91/product/okla_dropdown.css','v91/core/okla_addons.js','v91/product/okla_dropdown.js','v91/product/okla_cross_sell.js']],
+ ['04-product','product',['content-v91/layout.css','v91/product/okla_detail.css','v91/product/okla_story.css','v91/product/okla_detail.js','v91/product/okla_cross_sell.css','v91/product/okla_dropdown.css','v91/core/okla_addons.js','v91/product/okla_dropdown.js','v91/product/okla_cross_sell.js','v91/product/okla_story.js']],
  /* Navigation, phone shell, product cards, native pages, sidebar */
  ['05-layout','all',['v91/core/okla_navigation.css','v91/core/okla_navigation.js','v91/core/okla_mobile_shell.css','v91/core/okla_mobile_shell.js','v91/core/okla_product_cards.css','v91/core/okla_native_pages.css','v91/core/okla_cards_everywhere.css','v91/core/okla_native_pages.js','v91/core/okla_sidebar.css','v91/core/okla_sidebar.js','v91/core/okla_sidebar_top10.js','v91/core/okla_cat_photos.css','v91/core/okla_cat_photos.js','v91/core/okla_subcats.css','v91/core/okla_cat_text.js','v91/core/okla_subcats.js']],
  /* Product page on phones */
