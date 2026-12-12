@@ -147,7 +147,7 @@ html body .okla-cart-empty{display:none}
 html.okla-cart-is-empty body.in-kosik #okla-cart-recs:not(#okce-a#okce-b#okce-c){display:none!important}
 /* PC: the empty cart is one white island across the content width, the block in its middle */
 @media(min-width:768px){
-  html body.in-kosik #content-wrapper#content-wrapper #content .cart-inner.cart-inner.cart-empty:not(#okce-a#okce-b#okce-c#okce-d#okce-e#okce-f#okce-g#okce-h#okce-i#okce-j){display:block!important;grid-template-columns:none!important;width:auto!important;max-width:none!important;margin:0!important;padding:28px 32px 32px!important;border:0!important;border-radius:8px!important;background:#fff!important;box-shadow:0 1px 3px rgba(16,24,40,.10),0 1px 2px rgba(16,24,40,.06)!important}
+  html body.in-kosik #content-wrapper#content-wrapper #content .cart-inner.cart-inner.cart-empty:not(#okce-a#okce-b#okce-c#okce-d#okce-e#okce-f#okce-g#okce-h#okce-i#okce-j){display:block!important;grid-template-columns:none!important;width:auto!important;max-width:none!important;margin:0!important;padding:28px 32px 32px!important;border:0!important;border-radius:8px!important;background:#fff!important;box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}
   html body.in-kosik #content .cart-inner.cart-empty>.okla-cart-empty:not(#okce-a#okce-b#okce-c#okce-d){width:100%!important;max-width:none!important;margin:0 auto!important;padding:0!important}
   /* taller, as on Alza: the message gets room above and below */
   html body .okla-cart-empty:not(#okce-a#okce-b#okce-c#okce-d){min-height:700px;padding:0}

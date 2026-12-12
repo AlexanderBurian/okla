@@ -9,7 +9,7 @@
 html body.type-index #content :is(#okla-gifts .okg-card,#okla-explore .oke-card,#okla-trust):not(#oks-a#oks-b#oks-c){
   box-sizing:border-box!important;background:#fff!important;border:0!important;border-radius:8px!important;
   outline:1.333px solid var(--oks-line,#dfe3e8)!important;outline-offset:0!important;
-  box-shadow:0 1px 3px rgba(16,24,40,.09),0 1px 2px rgba(16,24,40,.05)!important;color:#0b2540!important;
+  box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important;color:#0b2540!important;
 }
 html body.type-index #content :is(#okla-gifts .okg-title,#okla-explore .oke-title,#okla-trust .okt-title):not(#oks-a#oks-b#oks-c){
   margin:0!important;padding:0!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;
@@ -234,7 +234,7 @@ html body.type-index #content #okla-trust .okt-item__text{display:block;color:#3
 @media(max-width:767px){
   html body.type-index #content #okla-trust:not(#osn1#osn2#osn3#osn4#osn5#osn6#osn7){
     width:auto!important;max-width:none!important;margin:30px 0 0!important;border:1px solid var(--oks-line,#dfe3e8)!important;outline:0!important;border-radius:8px!important;
-    box-shadow:0 1px 3px rgba(16,24,40,.09),0 1px 2px rgba(16,24,40,.05)!important
+    box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important
   }
 }
 

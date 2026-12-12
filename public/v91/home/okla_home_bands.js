@@ -19,7 +19,7 @@
    items:[
     ['/lilygo-t-deck-plus/','tdeck','LILYGO T-Deck Plus – kapesní komunikátor ESP32',2890],
     ['/lilygo-t-embed-cc1101/','tembed','LILYGO T-Embed CC1101 – ESP32-S3 multitool',2590],
-    ['/m5stack-cardputer-adv/','cardputer','M5Stack Cardputer ADV – mini počítač s klávesnicí',990],
+    ['/m5stack-cardputer-adv/','cardputer','M5Stack Cardputer ADV – mini počítač s klávesnicí',1389],
     ['/lilygo-t-dongle-s3-plus/','tdongle','LILYGO T-Dongle S3 Plus',1089],
     ['/lilygo-t-display-s3-amoled/','tdisplay','LILYGO T-Display S3 AMOLED',2389],
     ['/waveshare-esp32-c3/','wsc3','Waveshare ESP32-C3 s 0,71″ kulatým displejem',789],

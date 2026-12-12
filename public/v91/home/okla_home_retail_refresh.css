@@ -30,9 +30,10 @@ html body.type-index #content .okla-hero__cta{border-radius:4px!important;box-sh
 /* Shadows on the homepage: headings and product rows have none (they sit on the page as they are); the other UI
    blocks (sign-in offer, brands, warranty, the LILYGO card) a short, soft one. */
 html body.type-index #content#content>:is(.homepage-group-title,.okla-slider-shell):not(#okr-a#okr-b#okr-c#okr-d){box-shadow:none!important}
+@media(min-width:768px){html body.type-index #content#content>:is(.homepage-group-title,.okla-slider-shell):not(#okr-a#okr-b#okr-c#okr-d#okr-e){box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}}
 html body.type-index #content#content>:is(#okla-signin-strip,#okla-brands-v1,#okla-warranty):not(#okr-a#okr-b#okr-c#okr-d),
 html body.type-index #content #okla-promo-deals .okla-campaign__card--lilygo:not(#okr-a#okr-b#okr-c#okr-d){
-  box-shadow:0 1px 3px rgba(16,24,40,.09),0 1px 2px rgba(16,24,40,.05)!important
+  box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important
 }
 
 @media(max-width:767px){

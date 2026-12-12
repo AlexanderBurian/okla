@@ -22,7 +22,7 @@ html body .okla-os-card{
   background:#fff;
   border:1px solid #e6ebf2;
   border-radius:14px;
-  box-shadow:0 1px 4px rgba(6,29,58,.06);
+  box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16));
   padding:28px 30px;
 }
 

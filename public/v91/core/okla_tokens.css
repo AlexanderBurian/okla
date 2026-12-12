@@ -23,6 +23,7 @@
   --oks-amber:#b35400;
   /* surfaces */
   --oks-line:#dfe3e8;            /* the 1 px frame of the white islands */
+  --oks-island-edge:0 0 7px rgba(0,0,0,.16); /* the white islands' edge (as on Alza): no line, a soft neutral shadow on every side */
   --oks-tile:#eef0f3;            /* a grey tile (the menu's subcategories and products) */
   --oks-tile-hover:#e6ebf2;
   --oks-radius:8px;
