@@ -300,8 +300,22 @@ function reveal(){
 }
 /* The page fades in only after the translation layer has shown it, so a translated page appears in one step. */
 function revealWhenTranslated(){whenFontsReady(function(){whenHeld(revealAfterTranslation)})}
+/* the pictures in the first screen (logo, banner, category circles, product photos) decoded before the page is shown,
+   so they appear in the same frame as everything else instead of one after another; at most 0.9 s of waiting */
+function firstScreenImages(){
+ if(!window.Promise)return [];
+ var list=[],ims=document.images,vw=window.innerWidth,vh=window.innerHeight;
+ for(var i=0;i<ims.length&&list.length<40;i++){
+  var im=ims[i],r=im.getBoundingClientRect();
+  if(r.width<4||r.height<4||r.bottom<=0||r.top>=vh||r.right<=0||r.left>=vw)continue;
+  if(im.loading==='lazy')im.loading='eager';
+  list.push(im.decode?im.decode().then(null,function(){}):Promise.resolve());
+ }
+ if(!list.length)return [];
+ return [Promise.race([Promise.all(list),new Promise(function(ok){setTimeout(ok,900)})])];
+}
 function whenHeld(done){
- var holds=window.__oklaHolds||[];window.__oklaHolds=null;
+ var holds=(window.__oklaHolds||[]).concat(firstScreenImages());window.__oklaHolds=null;
  if(!holds.length||!window.Promise){done();return}
  var fired=false;function go(){if(!fired){fired=true;done()}}
  setTimeout(go,1200);

@@ -92,6 +92,8 @@
    }
   });
   if(complete)prune(byPath);
+  /* the shop's current catalogue is in (okla_variants.js waits for it before the page is shown) */
+  window.__oklaCatalogFresh=true;
   try{window.dispatchEvent(new CustomEvent('okla:catalog-updated'))}catch(e){}
  }
  /* Shoptet's own "Top 10 produktů" box is recalculated with a delay and can still list removed products (404):

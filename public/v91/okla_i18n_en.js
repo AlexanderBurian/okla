@@ -6,7 +6,7 @@
  cardMore:'...',
  dict:{
   'Záruka 24 měsíců':'24-month warranty','Dopravu vyberete v košíku':'Choose shipping in the cart',
-  'Vyberte variantu':'Choose a variant','Momentálně nedostupné':'Currently unavailable',
+  'Vyberte variantu':'Choose a variant','Momentálně nedostupné':'Currently unavailable','Připravujeme':'Coming soon',
   'Váš nákupní košík je prázdný':'Your shopping cart is empty','Podívejte se na naši nabídku':'Have a look at our range',
   'Přejít na obsah':'Skip to content','Přihlášení k vašemu účtu':'Sign in to your account','E-mail':'Email','Heslo':'Password',
   'Nevyplňujte toto pole':'Leave this field empty','Přihlásit se':'Sign in','Nová registrace':'Create an account',

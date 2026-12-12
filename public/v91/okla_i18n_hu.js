@@ -6,7 +6,7 @@
  cardMore:'...',
  dict:{
   'Záruka 24 měsíců':'24 hónap garancia','Dopravu vyberete v košíku':'A szállítást a kosárban választja',
-  'Vyberte variantu':'Válasszon változatot','Momentálně nedostupné':'Jelenleg nem elérhető',
+  'Vyberte variantu':'Válasszon változatot','Momentálně nedostupné':'Jelenleg nem elérhető','Připravujeme':'Hamarosan',
   'Váš nákupní košík je prázdný':'Az Ön kosara üres','Podívejte se na naši nabídku':'Nézze meg kínálatunkat',
   'Přejít na obsah':'Ugrás a tartalomra','Přihlášení k vašemu účtu':'Bejelentkezés a fiókjába','E-mail':'E-mail','Heslo':'Jelszó',
   'Nevyplňujte toto pole':'Ezt a mezőt ne töltse ki','Přihlásit se':'Bejelentkezés','Nová registrace':'Új regisztráció',

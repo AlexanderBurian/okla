@@ -123,7 +123,7 @@
     var src=r.set?r.images[0]:r.image,th=null;if(src){th=pic(src,44)}
     return {key:r.set?'set:'+r.label:(r.self?'self':r.path),name:r.set?r.label:short(r.label),thumb:th,
      diff:r.price>0&&own.price>0?diff(r.price-own.price,sample):'',
-     line:r.inStock?'Skladem':'Momentálně nedostupné',lineCls:r.inStock?'is-in':'is-out',
+     line:r.inStock?'Skladem':'Připravujeme',lineCls:r.inStock?'is-in':'is-out',
      disabled:!!(r.set&&!r.inStock),href:!r.self&&!r.set?r.path:null};
    }),
    onPick:function(op){
@@ -207,13 +207,16 @@
   });
  },true);
 
- var n=0,ready=false;
+ var n=0,ready=false,held=null;
+ /* the page is shown with its variant card already in place (it used to drop in after, pushing the buying box down);
+    the loader waits for this at most 1.2 s */
+ if(window.__oklaHold&&window.Promise)window.__oklaHold(new Promise(function(ok){held=ok}));
  (function wait(){
   var w=q('.p-detail .p-info-wrapper');
   /* once the buying column is arranged (or after ~6 s without it) and the catalogue is there */
-  if(w&&(w.dataset.oklaAlza==='1'||n>40)&&window.OKLA_V86_CATALOG){ready=true;build();return}
-  if(++n<120)setTimeout(wait,150);
+  if(w&&(w.dataset.oklaAlza==='1'||n>40)&&window.OKLA_V86_CATALOG){ready=true;build();if(held&&(sec||window.__oklaCatalogFresh))held();return}
+  if(++n<120)setTimeout(wait,150);else if(held)held();
  })();
  /* fresher prices and stock (or a variant just added to the shop) */
- window.addEventListener('okla:catalog-updated',function(){if(ready)build()});
+ window.addEventListener('okla:catalog-updated',function(){if(ready)build();if(held)held()});
 })();

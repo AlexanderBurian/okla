@@ -133,7 +133,7 @@
     img.onerror=function(){img.style.visibility='hidden'};
     var st=stockOf(it.href);
     return {key:String(i),name:it.name,diff:'+ '+money(it.price),thumb:img,note:it.note||'',
-     line:st===null?'':st?'Skladem':'Momentálně nedostupné',lineCls:st?'is-in':'is-out',data:{xi:i}};
+     line:st===null?'':st?'Skladem':'Připravujeme',lineCls:st?'is-in':'is-out',data:{xi:i}};
    })});
   sec.appendChild(dd.el);sec.__oklaDd=dd;
   return sec;

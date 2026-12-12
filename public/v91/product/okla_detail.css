@@ -16,7 +16,7 @@ html body.ok89-detail #content .p-detail *{box-sizing:border-box!important;font-
 html body.ok89-detail #content .p-detail #product-detail-form{display:block!important;width:100%!important;max-width:100%!important}
 /* 2. Native gallery and purchase section: never absolute-position functional controls. */
 @media(min-width:992px){
- html body.ok89-detail #content .p-detail .row.product-top.ok86-grid{display:grid!important;grid-template-columns:minmax(0,55fr) minmax(0,45fr)!important;gap:30px!important;align-items:start!important;float:none!important;width:100%!important;margin:0!important;padding:0!important;min-width:0!important}
+ html body.ok89-detail #content .p-detail .row.product-top.ok86-grid{display:grid!important;grid-template-columns:minmax(0,62fr) minmax(0,38fr)!important;gap:30px!important;align-items:start!important;float:none!important;width:100%!important;margin:0!important;padding:0!important;min-width:0!important}
  html body.ok89-detail #content .p-detail .ok86-grid>.p-image-wrapper{grid-column:1!important;grid-row:1!important}
  html body.ok89-detail #content .p-detail .ok86-grid>.p-info-wrapper{grid-column:2!important;grid-row:1!important}
 }

@@ -6,7 +6,7 @@
  cardMore:'...',
  dict:{
   'Záruka 24 měsíců':'Záruka 24 mesiacov','Dopravu vyberete v košíku':'Dopravu vyberiete v košíku',
-  'Vyberte variantu':'Vyberte variant','Momentálně nedostupné':'Momentálne nedostupné',
+  'Vyberte variantu':'Vyberte variant','Momentálně nedostupné':'Momentálne nedostupné','Připravujeme':'Pripravujeme',
   'Váš nákupní košík je prázdný':'Váš nákupný košík je prázdny','Podívejte se na naši nabídku':'Pozrite si našu ponuku',
   'Přejít na obsah':'Prejsť na obsah','Přihlášení k vašemu účtu':'Prihlásenie do vášho účtu','E-mail':'E-mail','Heslo':'Heslo',
   'Nevyplňujte toto pole':'Toto pole nevypĺňajte','Přihlásit se':'Prihlásiť sa','Nová registrace':'Nová registrácia',
