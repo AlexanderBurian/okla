@@ -115,6 +115,18 @@
  function wireBuyLinks(buy){
   var pr=q('.link-icon.print',buy);if(pr)pr.addEventListener('click',function(e){e.preventDefault();window.print()});
  }
+/* Shoptet's dialog first shows an empty default-size box, collapses it while the form loads and then pops it in.
+   Our dialogs stay hidden until the form is in place, then fade and rise in; closing fades out. */
+function formModalSmooth(){
+ var H=document.documentElement,$=window.jQuery,t;
+ H.classList.remove('okla-fm-in','okla-fm-out');H.classList.add('okla-fm','okla-fm-wait');
+ function show(){clearTimeout(t);if(!H.classList.contains('okla-fm-wait'))return;H.classList.remove('okla-fm-wait');H.classList.add('okla-fm-in')}
+ t=setTimeout(show,3000);
+ if(!$||formModalSmooth.bound)return;formModalSmooth.bound=1;
+ $(document).on('cbox_complete',function(){requestAnimationFrame(function(){requestAnimationFrame(show)})})
+  .on('cbox_cleanup',function(){if(H.classList.contains('okla-fm'))H.classList.add('okla-fm-out')})
+  .on('cbox_closed',function(){clearTimeout(t);H.classList.remove('okla-fm','okla-fm-wait','okla-fm-in','okla-fm-out')});
+}
 function productActions(buy,micro){
  if(!buy||!micro||q('.okla-product-compact-actions',buy))return;
  var nativeWrap=q('.social-buttons-wrapper',buy),nativeLinks=nativeWrap&&q('.link-icons',nativeWrap);
@@ -127,7 +139,7 @@ function productActions(buy,micro){
   /* open Shoptet's own dialog (validation, sending, watchdog state) instead of its bare page */
   a.addEventListener('click',function(e){
    if(!(window.shoptet&&shoptet.modal&&window.jQuery))return;
-   e.preventDefault();var h=document.createElement('a');h.className='link-icon '+(x[1]==='ask'?'chat':'watchdog');
+   e.preventDefault();formModalSmooth();var h=document.createElement('a');h.className='link-icon '+(x[1]==='ask'?'chat':'watchdog');
    h.href=a.getAttribute('href');h.hidden=true;document.body.appendChild(h);h.click();setTimeout(function(){h.remove()},0);
   });
  });

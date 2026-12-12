@@ -99,10 +99,10 @@ html body #colorbox #watchdog-form .form-group:has(> .watchdog-checkbox):is(:hov
 html body #colorbox #watchdog-form .form-group:has(> .watchdog-checkbox:checked),
 html body #colorbox #watchdog-form .form-group:has(> .watchdog-checkbox:checked):is(:hover,:focus-within){border-color:var(--oks-blue,#0859d8)!important;background:#fff!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important}
 html body #colorbox #watchdog-form input.watchdog-checkbox{
-  -webkit-appearance:none!important;appearance:none!important;position:relative!important;flex:0 0 22px!important;width:22px!important;height:22px!important;margin:0!important;padding:0!important;
-  border:2px solid #b9c4d2!important;border-radius:7px!important;background:#fff!important;cursor:pointer!important;opacity:1!important;clip:auto!important;
+  -webkit-appearance:none!important;appearance:none!important;position:relative!important;flex:0 0 18px!important;width:18px!important;height:18px!important;margin:0!important;padding:0!important;
+  border:1.5px solid #9aa6b5!important;border-radius:5px!important;background:#fff!important;box-sizing:border-box!important;cursor:pointer!important;opacity:1!important;clip:auto!important;
 }
-html body #colorbox #watchdog-form input.watchdog-checkbox:checked{border-color:var(--oks-blue,#0859d8)!important;background:#fff url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%230859d8%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012.5l4.5%204.5L19%207%22%2F%3E%3C%2Fsvg%3E") center/15px 15px no-repeat!important}
+html body #colorbox #watchdog-form input.watchdog-checkbox:checked{border-color:var(--oks-blue,#0859d8)!important;background:var(--oks-blue,#0859d8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat!important}
 html body #colorbox #watchdog-form input.watchdog-checkbox::before,html body #colorbox #watchdog-form input.watchdog-checkbox::after{content:none!important;display:none!important}
 html body #colorbox #watchdog-form .form-group:has(> .watchdog-checkbox) > label{flex:1 1 auto!important;margin:0!important;padding:0!important;font:600 15px/1.3 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;cursor:pointer!important;text-transform:none!important;letter-spacing:0!important}
 html body #colorbox #watchdog-form .form-group:has(> .watchdog-checkbox) > label::before,html body #colorbox #watchdog-form .form-group:has(> .watchdog-checkbox) > label::after{content:none!important;display:none!important}
@@ -143,3 +143,20 @@ html body #colorbox :is(#watchdog-form,#formProductQuestion) button[type="submit
 /* no glow around the checkbox after a click (keyboard focus keeps a thin outline) */
 html body #colorbox #watchdog-form input.watchdog-checkbox:not(#okla-wd-a#okla-wd-b):is(:focus,:active,:hover){box-shadow:none!important;outline:0!important}
 html body #colorbox #watchdog-form input.watchdog-checkbox:not(#okla-wd-a#okla-wd-b):focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px!important}
+/* ---------- smooth open / close (okla_detail.js formModalSmooth) ---------- */
+html.okla-fm body #cboxOverlay#cboxOverlay{background:transparent!important;opacity:1!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.okla-fm body #cboxOverlay#cboxOverlay::before{content:"";position:absolute;inset:0;background:rgba(11,37,64,.28);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);animation:oklaFmFade .24s ease both}
+html.okla-fm.okla-fm-out body #cboxOverlay#cboxOverlay::before{animation:oklaFmFadeOut .22s ease both}
+html.okla-fm-wait body #colorbox#colorbox{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html.okla-fm-in body #colorbox#colorbox{animation:oklaFmIn .26s cubic-bezier(.2,.8,.2,1) both}
+html.okla-fm-out body #colorbox#colorbox{animation:oklaFmOut .2s ease both;pointer-events:none!important}
+@keyframes oklaFmFade{from{opacity:0}to{opacity:1}}
+@keyframes oklaFmFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes oklaFmIn{from{opacity:0;translate:0 14px;scale:.98}to{opacity:1;translate:0 0;scale:1}}
+@keyframes oklaFmOut{from{opacity:1;translate:0 0}to{opacity:0;translate:0 10px}}
+@media(max-width:767px){
+  @keyframes oklaFmIn{from{opacity:1;translate:0 100%;scale:1}to{opacity:1;translate:0 0;scale:1}}
+  @keyframes oklaFmOut{from{opacity:1;translate:0 0}to{opacity:1;translate:0 100%}}
+  html.okla-fm-in body #colorbox#colorbox{animation-duration:.3s}
+}
+@media(prefers-reduced-motion:reduce){html.okla-fm-in body #colorbox#colorbox,html.okla-fm-out body #colorbox#colorbox,html.okla-fm body #cboxOverlay#cboxOverlay::before{animation-duration:.01s!important}}
