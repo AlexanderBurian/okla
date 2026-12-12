@@ -30,6 +30,12 @@
   return b>=120&&b>r+60&&b>g;
  }
 
+ /* The header search is an icon button: its background belongs to the search bar, never a fill. Read during the
+    loader's fade it could catch the old Shoptet blue half way out (rgba(8,89,216,.42)) and keep a blue square. */
+ function isSearchIcon(button){
+  try{return button.matches('[data-testid="searchBtn"],#header .search-form button[type="submit"]')}catch(e){return false}
+ }
+
  function isFilled(value){
   var numbers=(value.match(/[\d.]+/g)||[]).map(Number);
   if(numbers.length<3)return false;
@@ -43,7 +49,7 @@
     hover class: its marks are cleared here instead. */
  function wants(button,force){
   if(!button||button.nodeType!==1||!button.matches(selector))return false;
-  if(button.classList.contains('okla-xsell__item')||button.classList.contains('okla-dbb__btn')||button.classList.contains('okla-xsell__check')||button.classList.contains('okla-m-buybar__btn')||button.classList.contains('okla-dd__head')||button.classList.contains('okla-dd__opt')){
+  if(button.classList.contains('okla-xsell__item')||button.classList.contains('okla-dbb__btn')||button.classList.contains('okla-xsell__check')||button.classList.contains('okla-m-buybar__btn')||button.classList.contains('okla-dd__head')||button.classList.contains('okla-dd__opt')||isSearchIcon(button)){
    button.classList.remove('okla-button--filled','okla-button--empty','okla-button--soft');
    button.removeAttribute('data-okla-button-rest');
    button.style.removeProperty('--okla-button-rest-background');
