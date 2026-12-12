@@ -167,6 +167,7 @@
     box.replaceChildren(api.flag(api.current));
     if (box.hasAttribute('data-okla-lang-bound')) return;
     box.setAttribute('data-okla-lang-bound', '');
+    window.oklaLangDialog = langDialog; /* the phone Menu's "Jazyk" row opens the same dialog */
     box.addEventListener('click', langDialog);
     box.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); langDialog(); }

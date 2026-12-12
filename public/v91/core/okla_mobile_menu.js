@@ -30,12 +30,15 @@
   if(P&&PIC[name]&&P[PIC[name]]){var t=document.createElementNS(NS,'svg');t.setAttribute('viewBox','0 0 24 24');t.setAttribute('aria-hidden','true');t.setAttribute('focusable','false');t.classList.add('okla-mm-svg','okla-mm-pic','okla-mm-svg--'+name);t.innerHTML=P[PIC[name]];return t}
   var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',name==='chevron'?'0 0 24 24':'0 0 32 32');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');s.classList.add('okla-mm-svg','okla-mm-svg--'+name);s.innerHTML=ICONS[name];return s}
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
- function row(icon,label,href){
+ /* the shop's own solid pictograms (v91/img/picto, 96 px PNG) */
+ function pic(name){var i=el('img','okla-mm-png');i.src=(window.__oklaAssetBase||'')+'v91/img/picto/'+name+'.png';i.alt='';i.width=28;i.height=28;i.decoding='async';return i}
+ function row(icon,label,href,value){
   var a=el('a','okm61-cat-row okla-mm-row');a.href=href;
   a.setAttribute('data-mm-icon',icon);
-  var ic=el('span','okm61-category-icon okla-mm-icon');ic.appendChild(svg(icon));
+  var ic=el('span','okm61-category-icon okla-mm-icon');ic.appendChild(/^\d\d-/.test(icon)?pic(icon):svg(icon));
   var ch=el('span','okm61-cat-row-chevron');ch.appendChild(svg('chevron'));
-  a.append(ic,el('span','okm61-cat-row-label',label),ch);return a;
+  var lab=el('span','okm61-cat-row-label',label);if(value)lab.appendChild(el('small','okla-mm-value',value));
+  a.append(ic,lab,ch);return a;
  }
  function section(title,rows){var s=el('section','okla-mm-section');s.appendChild(el('h3','okla-mm-title',title));var list=el('div','okm61-drawer-list okla-mm-list');rows.forEach(function(r){list.appendChild(r)});s.appendChild(list);return s}
  /* Shoptet renders its native sign-in button only for guests (same test as okla_login_popup.js). */
@@ -64,18 +67,45 @@
   }
   hero.appendChild(actions);
   body.appendChild(hero);
-  var accountCard=guest?row('account','Přihlásit se','/login/?backTo='+backTo()):row('account','Otevřít můj účet','/klient/');
-  accountCard.classList.add('okla-mm-account-card');
-  body.appendChild(accountCard);
+  var lang=window.oklaLang,langName=lang&&lang.label&&lang.label[lang.current]||'Čeština';
+  var langRow=row('15-jazyk-aplikace','Jazyk',location.pathname+location.search,langName);
+  langRow.addEventListener('click',function(e){
+   e.preventDefault();
+   if(typeof window.oklaLangDialog==='function'){var c=document.querySelector('#okla-v61-drawer .okm61-drawer-close');if(c)c.click();setTimeout(window.oklaLangDialog,60);return}
+   /* phones: the languages open right under the row, one tap switches */
+   var next=langRow.nextElementSibling;if(next&&next.classList.contains('okla-mm-langs')){next.remove();return}
+   if(!lang||!lang.langs)return;
+   var box=el('div','okla-mm-langs');
+   lang.langs.forEach(function(code){
+    var b=el('button','okla-mm-lang'+(code===lang.current?' is-current':''));b.type='button';b.setAttribute('lang',code);
+    if(typeof lang.flag==='function'){try{b.appendChild(lang.flag(code))}catch(x){}}
+    b.appendChild(el('span','',lang.label&&lang.label[code]||code));
+    b.addEventListener('click',function(){if(code!==lang.current)lang.choose(code);else box.remove()});
+    box.appendChild(b);
+   });
+   langRow.parentNode.insertBefore(box,langRow.nextSibling);
+  });
   body.appendChild(section('Moje nákupy',[
-   row('orders','Objednávky a stav doručení','/stav-objednavky/'),
-   row('claim','Reklamace','/reklamace/'),
-   row('back','Vrácení zboží','/vraceni-zbozi-a-odstoupeni/')
-  ].concat(guest?[]:[row('account','Můj účet','/klient/')])));
-  body.appendChild(section('Zákaznický servis',[
-   row('chat','Kontakt a podpora','/kontakt/'),
-   row('truck','Doprava a platba','/doprava-a-platba/'),
-   row('info','O nás','/o-nas/')
+   row('01-objednavky','Objednávky','/klient/objednavky/'),
+   row('03-reklamace','Reklamace','/reklamace/'),
+   row('02-vykup-elektroniky','Vrácení zboží','/vraceni-zbozi-a-odstoupeni/'),
+   row('05-recenze','Hodnocení obchodu','/hodnoceni-obchodu/')
+  ]));
+  body.appendChild(section('Můj účet',[
+   row('09-fakturacni-udaje','Fakturační a dodací údaje','/klient/nastaveni/'),
+   row('12-nastaveni-a-zabezpeceni','Nastavení a zabezpečení','/klient/nastaveni/'),
+   row('13-soukromi','Soukromí','/podminky-ochrany-osobnich-udaju/')
+  ]));
+  body.appendChild(section('Nastavení',[
+   row('14-zeme-doruceni','Země doručení','/doprava-a-platba/','Česko'),
+   langRow
+  ]));
+  body.appendChild(section('Kontakty',[
+   row('17-kontakt','Potřebuji poradit','/kontakt/'),
+   row('10-dodaci-adresy','Doprava a platba','/doprava-a-platba/'),
+   row('07-manualy-a-navody','Návody a novinky','/nase-novinky/'),
+   row('18-ochrana-udaju-a-podminky','Obchodní podmínky','/obchodni-podminky/'),
+   row('19-prodejny-a-vydejni-boxy','O nás','/o-nas/')
   ]));
  }
  document.addEventListener('click',function(e){
