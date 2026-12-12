@@ -18,6 +18,20 @@
 if(window.__oklaBootstrapV91)return;
 if(window.__oklaCompleteV71){console.warn('[OKLA V91] A previous Okla bootstrap is already running; remove duplicate Shoptet tags.');return}
 window.__oklaBootstrapV91=true;
+
+/* Square product photos. The shop's photos are square with the product at 90 % of the longer side, but Shoptet hands
+   them out letterboxed to 4:3 (cards 423 x 318, product page 1024 x 768), so in our square frames the product shrank
+   to ~68 % of the width. The same address with a square size gives the photo as it was made (the signature does not
+   cover the size). Rewritten as the page is read, before it is shown. */
+(function(){
+ var RE=/([?&](?:amp;)?x=)(423|1024)(&(?:amp;)?y=)(318|768)(?=&)/,AT=['src','data-src','data-next','href','data-href','data-original'];
+ function sq(v){return v.replace(RE,function(m,a,x,b){return a+(x==='423'?'480':'1024')+b+(x==='423'?'480':'1024')})}
+ function fix(el){if(!el||el.nodeType!==1)return;for(var i=0;i<AT.length;i++){var v=el.getAttribute(AT[i]);if(v&&v.indexOf('/user/shop/')>-1&&RE.test(v))el.setAttribute(AT[i],sq(v))}}
+ function all(root){fix(root);if(root.querySelectorAll){var l=root.querySelectorAll('img,a[href*="/user/shop/"],[data-src]');for(var i=0;i<l.length;i++)fix(l[i])}}
+ window.__oklaSquarePhoto=sq;
+ all(document.documentElement);
+ if(window.MutationObserver)new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes')fix(m.target);else for(var j=0;j<m.addedNodes.length;j++)all(m.addedNodes[j])}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:AT});
+})();
 window.__oklaCompleteV71=true;
 /* passes to run once just before the page is shown (see reveal()); null once it is shown */
 window.__oklaBeforeReveal=[];
