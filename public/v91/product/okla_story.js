@@ -23,6 +23,6 @@
   var b=document.createElement('b');b.className='os-qty';b.textContent=(m?m[1]:'1')+'×';
   li.insertBefore(b,li.firstChild);
  }
- function run(){var l=document.querySelectorAll('.os-box li');for(var i=0;i<l.length;i++)qty(l[i])}
+ function run(){var l=document.querySelectorAll('.os-box ul.os-chips > li');for(var i=0;i<l.length;i++)qty(l[i])}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
