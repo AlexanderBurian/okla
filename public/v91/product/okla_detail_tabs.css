@@ -110,7 +110,7 @@ html body #content #description .okla-rich:has(> .okla-rich-intro.okla-ptab-hidd
    In the Okla language: a white rounded card in the middle of the screen (a sheet from the bottom on phones) over a
    dimmed page, Open Sans navy heading, big gold SVG stars (with hover preview), the meaning of the chosen star under
    them and the green full-width button. Colorbox sets size and position inline, hence the !important overrides. */
-html body:has(#dialogFormRating,#ratingWrapper) #cboxOverlay{background:rgba(11,37,64,.5)!important;opacity:1!important}
+html body:has(#dialogFormRating,#ratingWrapper) #cboxOverlay{background:rgba(11,37,64,.28)!important;opacity:1!important;-webkit-backdrop-filter:blur(10px) saturate(1.1)!important;backdrop-filter:blur(10px) saturate(1.1)!important}
 html body #colorbox:has(#dialogFormRating,#ratingWrapper){
   position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
   width:min(460px,calc(100vw - 32px))!important;height:auto!important;max-height:calc(100vh - 32px)!important;margin:0!important;padding:0!important;

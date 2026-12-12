@@ -124,6 +124,12 @@ function productActions(buy,micro){
   var a=x[0];if(!a)return;a.className='okla-product-action okla-product-action--'+x[1];
   var label=q('span',a);if(label)label.textContent=x[2];else a.append(el('span',null,x[2]));
   a.insertBefore(el('span','okla-product-action__icon'),a.firstChild);row.append(a);
+  /* open Shoptet's own dialog (validation, sending, watchdog state) instead of its bare page */
+  a.addEventListener('click',function(e){
+   if(!(window.shoptet&&shoptet.modal&&window.jQuery))return;
+   e.preventDefault();var h=document.createElement('a');h.className='link-icon '+(x[1]==='ask'?'chat':'watchdog');
+   h.href=a.getAttribute('href');h.hidden=true;document.body.appendChild(h);h.click();setTimeout(function(){h.remove()},0);
+  });
  });
  if(nativeWrap)nativeWrap.remove();micro.replaceChildren();micro.after(row);
 }

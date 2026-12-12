@@ -38,7 +38,9 @@ html body #content .p-info-wrapper .social-buttons-wrapper .link-icons{display:f
 }
 
 /* ---------- 2. "Zeptat se" and "Hlídat" dialogs ---------- */
-html body:has(#watchdog-form,#formProductQuestion) #cboxOverlay{background:rgba(11,37,64,.5)!important;opacity:1!important}
+html body:has(#watchdog-form,#formProductQuestion) #cboxOverlay{background:rgba(11,37,64,.28)!important;opacity:1!important;-webkit-backdrop-filter:blur(10px) saturate(1.1)!important;backdrop-filter:blur(10px) saturate(1.1)!important}
+/* an option that already holds (e.g. "bude na skladě" for a product in stock) is disabled by Shoptet: hide it */
+html body #colorbox #watchdog-form .form-group:has(>.watchdog-checkbox:disabled){display:none!important}
 html body #colorbox:has(#watchdog-form,#formProductQuestion){
   position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
   width:min(480px,calc(100vw - 32px))!important;height:auto!important;max-height:calc(100vh - 32px)!important;margin:0!important;padding:0!important;
