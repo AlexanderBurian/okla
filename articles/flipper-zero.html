@@ -1,0 +1,167 @@
+<!-- Okla.cz: článek Flipper Zero (verze 12. 12. 2026). Celý obsah patří do HTML bloku článku. -->
+<style><!--
+.okla-clanek{--ink:#17212c;--mut:#56657a;--line:#e3e8ef;--blue:#0859d8;--grey:#f5f6f8;--aside:280px;color:var(--ink);font-family:inherit;margin:0;padding:28px 24px 56px;box-sizing:border-box}
+.okla-clanek *,.okla-clanek *::before,.okla-clanek *::after{box-sizing:border-box}
+.okla-clanek__title{margin:0 0 14px;font-size:40px;line-height:1.15;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.okla-clanek__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 20px;font-size:14px;color:var(--mut)}
+.okla-clanek__meta a{color:var(--mut)}
+.okla-clanek__tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#eaf1fd;color:var(--blue);font-weight:600}
+.okla-clanek__lead{max-width:860px;margin:0 0 30px;font-size:20px;line-height:1.6;color:#2c3845}
+.okla-clanek__hero{margin:0 0 44px}
+.okla-clanek__hero img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+.okla-clanek__layout{display:grid;grid-template-columns:minmax(0,1fr) var(--aside);gap:0 64px;align-items:start}
+.okla-clanek__body{min-width:0;font-size:17px;line-height:1.72;color:var(--ink)}
+.okla-clanek__body p{margin:0 0 20px}
+.okla-clanek__body a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.okla-clanek__body h2{margin:52px 0 16px;font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.okla-clanek__body h3{margin:0 0 10px;font-size:21px;line-height:1.3;font-weight:700}
+.okla-clanek__body ul,.okla-clanek__body ol{margin:0 0 22px;padding-left:22px}
+.okla-clanek__body li{margin:0 0 8px}
+.okla-clanek__toc{margin:0 0 8px;padding:24px 28px;border-radius:16px;background:var(--grey)}
+.okla-clanek__toc strong{display:block;margin:0 0 10px;font-size:15px}
+.okla-clanek__toc ol{margin:0;padding-left:20px;columns:2;column-gap:36px;font-size:15.5px}
+.okla-clanek__toc li{margin:0 0 6px;break-inside:avoid}
+.okla-clanek__toc a{color:var(--ink);text-decoration:none}
+.okla-clanek__facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;margin:8px 0 10px;padding:34px;border-radius:18px;background:var(--grey)}
+.okla-clanek__facts figure{margin:0;padding:12px;border-radius:14px;background:#fff}
+.okla-clanek__facts img{display:block;width:100%;height:auto}
+.okla-clanek__facts dl{margin:0}
+.okla-clanek__facts dl>div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid #e1e6ec;font-size:15px}
+.okla-clanek__facts dl>div:first-child{border-top:0;padding-top:0}
+.okla-clanek__facts dt{color:var(--mut)}
+.okla-clanek__facts dd{margin:0;text-align:right;font-weight:600}
+.okla-clanek__module{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:center;margin:0 0 18px;padding:26px;border-radius:18px;background:var(--grey)}
+.okla-clanek__module--flip>video{order:2}
+.okla-clanek__module video{display:block;width:100%;height:auto;border-radius:12px;background:#dfe3e8}
+.okla-clanek__module p{margin:0 0 12px;font-size:16px;line-height:1.62}
+.okla-clanek__module p:last-child{margin:0}
+.okla-clanek__label{display:block;margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--blue)}
+.okla-clanek__note{margin:26px 0;padding:22px 26px;border-left:4px solid var(--blue);border-radius:0 14px 14px 0;background:#f1f6fe;font-size:16px;line-height:1.6}
+.okla-clanek__note p{margin:0}
+.okla-clanek__steps{counter-reset:s;list-style:none;margin:0 0 22px;padding:0}
+.okla-clanek__steps li{counter-increment:s;position:relative;margin:0 0 14px;padding:18px 20px 18px 66px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.okla-clanek__steps li::before{content:counter(s);position:absolute;left:20px;top:17px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-size:15px;font-weight:700}
+.okla-clanek__steps strong{display:block;margin:0 0 2px}
+.okla-clanek__table{width:100%;margin:6px 0 24px;border-collapse:collapse;font-size:15.5px}
+.okla-clanek__table th,.okla-clanek__table td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.okla-clanek__table thead th{background:var(--grey);font-size:14px;color:var(--mut);font-weight:700}
+.okla-clanek__table thead th:first-child{border-radius:10px 0 0 10px}
+.okla-clanek__table thead th:last-child{border-radius:0 10px 10px 0}
+.okla-clanek__table tbody th{font-weight:600;color:var(--mut);width:24%}
+.okla-clanek__scroll{overflow-x:auto;margin:0 0 6px}
+.okla-clanek__acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 24px}
+.okla-clanek__acc a{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)!important;text-decoration:none!important}
+.okla-clanek__acc strong{display:block;margin:0 0 4px;font-size:16.5px;color:var(--blue)}
+.okla-clanek__acc span{display:block;font-size:15px;line-height:1.5;color:var(--mut)}
+.okla-clanek__faq details{border-bottom:1px solid var(--line)}
+.okla-clanek__faq summary{display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:17px;font-weight:700;cursor:pointer;list-style:none}
+.okla-clanek__faq summary::-webkit-details-marker{display:none}
+.okla-clanek__faq summary::after{content:"+";flex:none;color:var(--blue);font-size:22px;line-height:1}
+.okla-clanek__faq details[open] summary::after{content:"\2212"}
+.okla-clanek__faq details p{margin:0 0 18px;color:#2c3845}
+.okla-clanek__aside{display:flex;flex-direction:column;gap:12px;position:sticky;top:110px}
+.okla-clanek__card{padding:22px 16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.okla-clanek__card-img{display:block;width:100%;height:200px;object-fit:contain;margin:0}
+.okla-clanek__card-name{display:block;margin:10px 0 8px;font-size:14.5px;line-height:1.35;text-align:center;color:var(--ink);text-decoration:none}
+.okla-clanek__card-stock{margin:6px 0 0;text-align:center;font-size:13px;font-weight:700;color:#1f8a3b}
+body:has(.okla-clanek) #content :not(:has(.okla-clanek)):not(.okla-clanek):not(.okla-clanek *){display:none!important}
+body:has(.okla-clanek) #content,body:has(.okla-clanek) #content :has(.okla-clanek){max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+@media (max-width:991px){
+ .okla-clanek{padding:18px 16px 40px}
+ .okla-clanek__title{font-size:28px}
+ .okla-clanek__lead{font-size:17.5px}
+ .okla-clanek__hero{margin-bottom:30px}
+ .okla-clanek__hero img{border-radius:14px}
+ .okla-clanek__layout{grid-template-columns:1fr;gap:34px}
+ .okla-clanek__aside{position:static;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .okla-clanek__body{font-size:16.5px}
+ .okla-clanek__body h2{margin-top:40px;font-size:23px}
+ .okla-clanek__toc ol{columns:1}
+ .okla-clanek__facts,.okla-clanek__module{grid-template-columns:1fr;gap:18px;padding:20px}
+ .okla-clanek__module--flip>video{order:0}
+ .okla-clanek__acc{grid-template-columns:1fr}
+ .okla-clanek__card-img{height:140px}
+}
+--></style>
+<article class="okla-clanek"><header>
+<h1 class="okla-clanek__title">Flipper Zero: co umí, k čemu slouží a jak začít</h1>
+<p class="okla-clanek__meta"><span class="okla-clanek__tag">Průvodce</span><span>Aktualizováno 12. prosince 2026</span><span>Redakce <a href="/o-nas/">Okla.cz</a></span><span>Čtení na 7 minut</span></p>
+<p class="okla-clanek__lead">Flipper Zero je kapesní přístroj pro práci s bezdrátovými signály, které vás obklopují každý den: dálkovými ovladači, přístupovými kartami, NFC čipy i infračerveným ovládáním. V tomto průvodci vysvětlujeme, co každá jeho funkce v praxi umí, kde jsou hranice a jak s ním za první hodinu bezpečně začít.</p>
+</header>
+<figure class="okla-clanek__hero"><img src="https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@adedbed260ed734e520e320396c2bbcdfcfed469/articles/cover-flipper.jpg" alt="Kapesní multitool Flipper Zero s oranžovým displejem" width="1600" height="900" /></figure>
+<div class="okla-clanek__layout">
+<div class="okla-clanek__body">
+<nav class="okla-clanek__toc" aria-label="Obsah článku"><strong>V článku najdete</strong><ol>
+<li><a href="#co-je">Co je Flipper Zero</a></li><li><a href="#funkce">Funkce v praxi</a></li><li><a href="#neumi">Co Flipper neumí</a></li><li><a href="#legalita">Je Flipper legální?</a></li><li><a href="#zacatek">Jak začít</a></li><li><a href="#prislusenstvi">Příslušenství</a></li><li><a href="#srovnani">Flipper Zero, nebo jiný přístroj?</a></li><li><a href="#faq">Časté dotazy</a></li></ol></nav>
+<h2 id="co-je">Co je Flipper Zero</h2>
+<p>Flipper Zero je malý přístroj velikosti dálkového ovladače od společnosti Flipper Devices. Projekt vznikl v roce 2020 díky kampani na Kickstarteru a dnes patří k nejznámějším nástrojům pro výuku a testování bezdrátových technologií. V jednom těle spojuje rádio pro pásma pod 1 GHz, čtečku NFC a RFID karet, infračervený vysílač a přijímač, kontakty pro iButton a piny GPIO pro vlastní elektroniku.</p>
+<p>Ovládá se čtyřsměrným ovladačem a monochromatickým displejem s oranžovým podsvícením. Na displeji žije virtuální delfín, který „roste“ podle toho, jak přístroj používáte. Za hravým vzhledem je ale vážně míněný nástroj s otevřeným firmwarem a podrobnou dokumentací.</p>
+<div class="okla-clanek__facts"><figure><img src="https://cdn.myshoptet.com/usr/www.okla.cz/user/shop/big/43-3_flipper-zero---kapesni-multitool-pro-digitalni-protokoly---pohled-1.jpg" alt="Flipper Zero zepředu s displejem a ovladačem" width="1024" height="1024" loading="lazy" /></figure><dl>
+<div><dt>Rozměry a hmotnost</dt><dd>100 × 40 × 25 mm, asi 100 g</dd></div>
+<div><dt>Procesor</dt><dd>STM32WB55</dd></div>
+<div><dt>Displej</dt><dd>1,4″, 128 × 64 px</dd></div>
+<div><dt>Baterie</dt><dd>2000 mAh, nabíjení USB-C</dd></div>
+<div><dt>Rádio Sub-GHz</dt><dd>CC1101, 300–928 MHz</dd></div>
+<div><dt>NFC a RFID</dt><dd>13,56 MHz a 125 kHz</dd></div>
+<div><dt>Další</dt><dd>IR, iButton, Bluetooth LE, GPIO</dd></div>
+<div><dt>Úložiště</dt><dd>microSD (není v balení)</dd></div>
+</dl></div>
+<h2 id="funkce">Funkce Flipper Zero v praxi</h2>
+<p>Každá funkce má v menu vlastní aplikaci. Níže najdete, co která umí a k čemu ji lidé opravdu používají. Krátké ukázky u každé funkce ukazují, jak vypadá v akci.</p>
+<div class="okla-clanek__module"><video src="https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@437edd30c80994dd562e0b1e1e8b0614e27cc8c4/story/flipper-subghz.webm" autoplay muted loop playsinline preload="metadata" aria-label="Flipper Zero zachytává signál dálkového ovladače u brány"></video><div><span class="okla-clanek__label">Rádio pod 1 GHz</span><h3>Sub-GHz: dálkové ovladače a senzory</h3><p>Rádiový čip CC1101 přijímá a vysílá v pásmech 315, 433 a 868 MHz, ve kterých pracují ovladače bran, závor, bezdrátové zvonky, meteostanice nebo senzory alarmů.</p><p>Flipper ukáže frekvenci a typ signálu, umí ho uložit a u jednoduchých ovladačů s pevným kódem i zopakovat. Prakticky se hodí třeba ke zjištění, jestli vybitý ovladač ještě vysílá.</p></div></div>
+<div class="okla-clanek__module okla-clanek__module--flip"><video src="https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@437edd30c80994dd562e0b1e1e8b0614e27cc8c4/story/flipper-nfc-rfid.webm" autoplay muted loop playsinline preload="metadata" aria-label="Flipper Zero čte přístupový čip u vchodových dveří"></video><div><span class="okla-clanek__label">13,56 MHz a 125 kHz</span><h3>NFC a RFID: karty, čipy a štítky</h3><p>Čtečka NFC rozpozná karty MIFARE Classic, Ultralight, DESFire, NTAG nebo FeliCa a vypíše jejich typ a dostupné údaje. Čtečka RFID 125 kHz pracuje se staršími přístupovými kartami EM4100, HID Prox nebo Indala.</p><p>Svou nešifrovanou kartu si můžete uložit a Flipperem ji emulovat, takže jednu kartu méně nosíte v peněžence.</p></div></div>
+<div class="okla-clanek__module"><video src="https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@437edd30c80994dd562e0b1e1e8b0614e27cc8c4/story/flipper-infrared.webm" autoplay muted loop playsinline preload="metadata" aria-label="Flipper Zero ovládá zařízení infračerveným signálem"></video><div><span class="okla-clanek__label">Infračervené ovládání</span><h3>Univerzální ovladač na televize i klimatizace</h3><p>Infračervený vysílač a přijímač nahradí ovladač televize, projektoru, klimatizace nebo LED pásku. Flipper má vestavěnou databázi běžných značek a další ovladače se naučí přímo z originálu.</p><p>Paprsek potřebuje přímou viditelnost, přes stěnu tedy nefunguje.</p></div></div>
+<div class="okla-clanek__module okla-clanek__module--flip"><video src="https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@437edd30c80994dd562e0b1e1e8b0614e27cc8c4/story/flipper-badusb.webm" autoplay muted loop playsinline preload="metadata" aria-label="Flipper Zero připojený k počítači přes USB"></video><div><span class="okla-clanek__label">USB</span><h3>BadUSB: automatizace přes klávesnici</h3><p>Po připojení k počítači se Flipper může chovat jako klávesnice a napsat připravený skript. Správci IT tak automatizují opakované nastavování počítačů a bezpečnostní týmy ověřují, jak systém reaguje na neznámé USB zařízení.</p><p>Skripty spouštějte jen na svých počítačích. Stejný princip zneužívají útočníci, proto stojí za to vědět, jak funguje.</p></div></div>
+<div class="okla-clanek__module"><video src="https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@437edd30c80994dd562e0b1e1e8b0614e27cc8c4/story/flipper-gpio.webm" autoplay muted loop playsinline preload="metadata" aria-label="Flipper Zero s vodiči připojenými k pinům GPIO"></video><div><span class="okla-clanek__label">18 pinů</span><h3>GPIO: vlastní elektronika a měření</h3><p>Piny na horní straně pracují s logikou 3,3 V a umí UART, SPI i I²C. Flipper tak poslouží jako převodník USB na UART, ovladač servomotoru, čtečka senzorů nebo zdroj napětí pro malý obvod.</p><p>K pinům se připojují i rozšiřující moduly. Nepřivádějte na ně 5 V signál, mohli byste přístroj poškodit.</p></div></div>
+<div class="okla-clanek__module okla-clanek__module--flip"><video src="https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@437edd30c80994dd562e0b1e1e8b0614e27cc8c4/story/flipper-wifi.webm" autoplay muted loop playsinline preload="metadata" aria-label="Flipper Zero s připojenou deskou Wi-Fi Devboard"></video><div><span class="okla-clanek__label">Rozšíření</span><h3>Wi-Fi Devboard: Wi-Fi a ladění</h3><p>Samotný Flipper Wi-Fi nemá. Deska Wi-Fi Devboard s čipem ESP32-S2 se zasune do pinů GPIO a slouží jako ladicí sonda pro vývoj aplikací. S komunitním firmwarem zvládne i průzkum Wi-Fi sítí.</p><p>Pro vývojáře je to nejrychlejší způsob, jak aplikaci krokovat přímo z prostředí VS Code.</p></div></div>
+<h2 id="neumi">Co Flipper Zero neumí</h2>
+<p>Na sociálních sítích koluje řada videí, ve kterých Flipper „otevírá“ auta nebo nabíjecí stanice. Většinou jde o vlastní zařízení autorů, staré systémy nebo střih. Ve skutečnosti platí:</p>
+<ul>
+<li><strong>Plovoucí kódy neobejde.</strong> Moderní auta, brány a alarmy mění kód při každém stisku, takže nahraný signál podruhé nefunguje.</li>
+<li><strong>Šifrované karty nezkopíruje.</strong> U karet MIFARE DESFire nebo bankovních karet přečte jen veřejné údaje, klíče z čipu nevyčte.</li>
+<li><strong>Není to širokopásmový analyzátor.</strong> Čip CC1101 je úzkopásmový přijímač. Na hlubší analýzu signálu je vhodnější SDR přijímač.</li>
+<li><strong>Bez Wi-Fi.</strong> Samotný Flipper Wi-Fi nemá, přidá ji až rozšiřující deska.</li>
+</ul>
+<h2 id="legalita">Je Flipper Zero legální?</h2>
+<p>V Česku je koupě i vlastnictví Flipper Zero legální, stejně jako vlastnictví multimetru nebo osciloskopu. Právo neřeší přístroj, ale to, k čemu ho použijete. Neoprávněný přístup k cizímu systému je trestný čin podle § 230 trestního zákoníku bez ohledu na to, jakým nástrojem k němu dojde.</p>
+<p>Zvlášť je upravené vysílání. Bez licence smíte vysílat jen v pásmech, s výkonem a za podmínek, které Český telekomunikační úřad stanovuje pro zařízení krátkého dosahu. Oficiální firmware proto vysílání omezuje podle regionu, ve kterém přístroj používáte.</p>
+<div class="okla-clanek__note"><p><strong>Jednoduché pravidlo:</strong> zkoušejte jen svá zařízení, své karty a systémy, ke kterým máte výslovné svolení vlastníka.</p></div>
+<h2 id="zacatek">Jak s Flipperem začít: první hodina</h2>
+<ol class="okla-clanek__steps">
+<li><strong>Nabijte ho.</strong> Přes USB-C se baterie nabije zhruba za dvě hodiny. Stav ukazuje LED vedle displeje.</li>
+<li><strong>Vložte kartu microSD.</strong> Bez ní se nic neuloží a nefungují ani databáze infračervených ovladačů.</li>
+<li><strong>Aktualizujte firmware.</strong> Spárujte Flipper s aplikací Flipper Mobile přes Bluetooth, nebo ho připojte k počítači s aplikací qFlipper. Aktualizace stáhne i potřebné soubory na kartu.</li>
+<li><strong>Vyzkoušejte infračervený ovladač.</strong> V menu Infrared zvolte univerzální ovladač a ovládejte svou televizi. Je to nejrychlejší způsob, jak si přístroj osahat.</li>
+<li><strong>Přečtěte svou kartu.</strong> Přiložte vlastní kartu nebo čip od domu k zadní straně a podívejte se, jaký typ a jaké údaje Flipper rozpozná.</li>
+<li><strong>Prohlédněte si katalog aplikací.</strong> V aplikaci Flipper Mobile najdete hry, nástroje pro GPIO, měřiče i aplikace pro moduly.</li>
+</ol>
+<h2 id="prislusenstvi">Příslušenství, které dává smysl</h2>
+<p>Samotný Flipper zvládne většinu běžných úkolů. Příslušenství se vyplatí ve chvíli, kdy víte, na co narážíte.</p>
+<div class="okla-clanek__acc">
+<a href="/flipper-zero-wi-fi-devboard/"><strong>Wi-Fi Devboard</strong><span>Deska s ESP32-S2 přidá Wi-Fi a slouží jako ladicí sonda pro vývoj aplikací.</span></a>
+<a href="/flipper-zero-pouzdro/"><strong>Silikonové pouzdro</strong><span>Originální obal chrání displej a tlačítka při nošení v kapse.</span></a>
+<a href="/flipper-zero-prototypovaci-desky/"><strong>Prototypovací desky</strong><span>Tři desky na piny GPIO pro vlastní zapojení bez nepájivého pole.</span></a>
+<a href="/flipper-zero-full-set/"><strong>Flipper Zero Full Set</strong><span>Flipper s příslušenstvím v jednom balení za výhodnější cenu.</span></a>
+</div>
+<h2 id="srovnani">Flipper Zero, nebo jiný přístroj?</h2>
+<p>Flipper Zero není jediné zařízení svého druhu. Srovnali jsme ho se dvěma přístroji z naší nabídky, které lidé zvažují nejčastěji.</p>
+<div class="okla-clanek__scroll"><table class="okla-clanek__table"><thead><tr><th></th><th>Flipper Zero</th><th>LILYGO T-Embed CC1101</th><th>Flipper ONE</th></tr></thead><tbody>
+<tr><th>Zaměření</th><td>Bezdrátové protokoly, výuka a diagnostika</td><td>Experimenty s rádiem a Wi-Fi</td><td>Sítě a Linux</td></tr>
+<tr><th>Rádio Sub-GHz</th><td>Ano, CC1101</td><td>Ano, CC1101</td><td>Podle modulů</td></tr>
+<tr><th>NFC a RFID</th><td>Ano, 13,56 MHz i 125 kHz</td><td>Ne</td><td>Ne</td></tr>
+<tr><th>Wi-Fi</th><td>S Wi-Fi Devboardem</td><td>Ano, ESP32-S3</td><td>Ano</td></tr>
+<tr><th>Pro koho</th><td>Pro většinu zájemců</td><td>Pro pokročilé kutily</td><td>Pro síťaře a vývojáře</td></tr>
+</tbody></table></div>
+<p>Pokud chcete jeden hotový přístroj na rádio, karty i infračervené ovládání, je <a href="/flipper-zero-multitool/">Flipper Zero</a> nejlepší volba. <a href="/lilygo-t-embed-cc1101/">LILYGO T-Embed CC1101</a> je levnější cesta k experimentům s rádiem pro ty, kdo rádi ladí firmware. <a href="/flipper-one/">Flipper ONE</a> je samostatný linuxový přístroj pro práci se sítěmi, ne nástupce Zero. Víc o technologii NFC píšeme v článku <a href="/nase-novinky/nfc/">NFC: co to je a jak funguje</a>.</p>
+<h2 id="faq">Časté dotazy</h2>
+<div class="okla-clanek__faq"><details><summary>Otevře Flipper Zero auto nebo garážová vrata?</summary><p>Moderní auta a většina dnešních vrat používají plovoucí (rolling) kód nebo šifrování, takže nahraný signál napodruhé nefunguje. Flipper umí zachytit a zopakovat jen jednoduchý pevný kód, jaký mají starší levné ovladače. U vlastního zařízení vám tak spíš ukáže, jaký typ ovladače máte.</p></details><details><summary>Dá se Flipperem zkopírovat platební karta?</summary><p>Ne. Z bankovní karty přečte jen veřejné údaje, které karta poskytne každému terminálu. Kryptografické klíče z čipu nevyčte, takže kartou zaplatit ani ji naklonovat nelze.</p></details><details><summary>Je Flipper Zero v Česku legální?</summary><p>Koupě i vlastnictví jsou legální. Rozhoduje, jak ho používáte: zkoušet smíte jen vlastní zařízení nebo systémy, ke kterým máte svolení, a vysílat jen v pásmech a výkonech povolených pro zařízení krátkého dosahu.</p></details><details><summary>Potřebuji k Flipperu počítač?</summary><p>Nepotřebujete. Firmware aktualizujete z mobilní aplikace Flipper Mobile přes Bluetooth. Počítačová aplikace qFlipper se hodí pro správu souborů na kartě a pro obnovu zařízení.</p></details><details><summary>Je v balení microSD karta?</summary><p>Není. Kartu budete potřebovat skoro hned, protože se na ni ukládají záznamy, databáze ovladačů i aplikace. Stačí běžná karta microSD s kapacitou několika gigabajtů.</p></details><details><summary>Jaký je rozdíl mezi Flipper Zero a LILYGO T-Embed CC1101?</summary><p>T-Embed má stejný rádiový čip CC1101, k tomu Wi-Fi, barevný displej a otočný ovladač. Flipper Zero je hotový a odladěný přístroj s NFC, RFID 125 kHz, iButtonem a velkou knihovnou aplikací. T-Embed je levnější a víc pro experimentátory, Flipper je univerzálnější a jednodušší na používání.</p></details></div>
+</div>
+<aside class="okla-clanek__aside" aria-label="Produkty z článku">
+<div class="okla-clanek__card"><a href="/flipper-zero-multitool/" class="okla-clanek__card-name">Flipper Zero – kapesní multitool</a></div>
+<div class="okla-clanek__card"><a href="/flipper-zero-wi-fi-devboard/" class="okla-clanek__card-name">Flipper Zero Wi-Fi Devboard</a></div>
+<div class="okla-clanek__card"><a href="/flipper-zero-full-set/" class="okla-clanek__card-name">Flipper Zero Full Set</a></div>
+<div class="okla-clanek__card"><a href="/flipper-zero-pouzdro/" class="okla-clanek__card-name">Flipper Zero – silikonové pouzdro</a></div>
+<div class="okla-clanek__card"><a href="/lilygo-t-embed-cc1101/" class="okla-clanek__card-name">LILYGO T-Embed CC1101</a></div>
+</aside>
+</div>
+</article>
