@@ -1,0 +1,8 @@
+/* Okla.cz (2026-12-12): every product picture box draws its picture 10 % smaller - 90 % of the box, centred. The
+   photos themselves keep their own rule (product = 90 % of the photo); this only gives them more air in the page.
+   Cards (category, search, home rows, sliders) and the product page's main picture; the phone photo strip is in
+   okla_gallery.css. */
+html body #content .product a.image:not(#ois1#ois2#ois3#ois4#ois5#ois6#ois7#ois8#ois9#ois10#ois11#ois12#ois13#ois14#ois15#ois16#ois17#ois18#ois19#ois20#ois21#ois22#ois23#ois24#ois25#ois26#ois27#ois28#ois29#ois30){display:flex!important;align-items:center!important;justify-content:center!important}
+html body #content .product a.image img:not(#ois1#ois2#ois3#ois4#ois5#ois6#ois7#ois8#ois9#ois10#ois11#ois12#ois13#ois14#ois15#ois16#ois17#ois18#ois19#ois20#ois21#ois22#ois23#ois24#ois25#ois26#ois27#ois28#ois29#ois30){width:90%!important;height:90%!important;max-width:90%!important;max-height:90%!important;margin:auto!important;object-fit:contain!important;transform:none!important;scale:none!important}
+/* the main picture keeps its box (the zoom and the layout use it) and is drawn at 90 % inside it */
+html body #content .p-detail a.p-main-image img:not(#ois1#ois2#ois3#ois4#ois5#ois6#ois7#ois8#ois9#ois10#ois11#ois12#ois13#ois14#ois15#ois16#ois17#ois18#ois19#ois20#ois21#ois22#ois23#ois24#ois25#ois26#ois27#ois28#ois29#ois30){transform:scale(.9)!important;transform-origin:50% 50%!important;scale:none!important}

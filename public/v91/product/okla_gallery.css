@@ -77,3 +77,13 @@ html body #content .p-detail .p-image button.okla-pnav{display:none!important}
   html body #content .p-detail .p-image img{will-change:transform;-webkit-user-drag:none;user-select:none}
   html body #content .p-detail .p-image .okla-pnav{z-index:3!important}
 }
+
+/* Phones: the main picture as a native, snapping strip of all the pictures (okla_gallery.js); each picture fills 90 % of its square */
+@media(max-width:767px){
+html.okla-mg-on body #content .p-detail .p-image #wrap:not(#omg1#omg2#omg3#omg4#omg5#omg6#omg7#omg8#omg9#omg10#omg11#omg12#omg13#omg14#omg15#omg16#omg17#omg18#omg19#omg20){display:none!important}
+html.okla-mg-on body #content .p-detail .p-image .okla-mg:not(#omg1#omg2#omg3#omg4#omg5#omg6#omg7#omg8#omg9#omg10#omg11#omg12#omg13#omg14#omg15#omg16#omg17#omg18#omg19#omg20){position:relative!important;width:100%!important;margin:0!important;padding:0!important}
+html.okla-mg-on body #content .p-detail .p-image .okla-mg__track:not(#omg1#omg2#omg3#omg4#omg5#omg6#omg7#omg8#omg9#omg10#omg11#omg12#omg13#omg14#omg15#omg16#omg17#omg18#omg19#omg20){display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;touch-action:pan-x pan-y!important}
+html.okla-mg-on body #content .p-detail .p-image .okla-mg__track::-webkit-scrollbar{display:none}
+html.okla-mg-on body #content .p-detail .p-image .okla-mg__slide:not(#omg1#omg2#omg3#omg4#omg5#omg6#omg7#omg8#omg9#omg10#omg11#omg12#omg13#omg14#omg15#omg16#omg17#omg18#omg19#omg20){flex:0 0 100%!important;width:100%!important;aspect-ratio:1/1!important;display:flex!important;align-items:center!important;justify-content:center!important;scroll-snap-align:center!important;scroll-snap-stop:always!important}
+html.okla-mg-on body #content .p-detail .p-image .okla-mg__slide img:not(#omg1#omg2#omg3#omg4#omg5#omg6#omg7#omg8#omg9#omg10#omg11#omg12#omg13#omg14#omg15#omg16#omg17#omg18#omg19#omg20){display:block!important;width:90%!important;height:90%!important;max-width:90%!important;max-height:90%!important;margin:0!important;object-fit:contain!important;transform:none!important;-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important}
+}

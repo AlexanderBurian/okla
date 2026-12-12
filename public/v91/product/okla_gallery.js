@@ -148,7 +148,7 @@
   if(!hit||(box&&box.contains(t)))return;
   /* the tap that ended a swipe on the main picture opens nothing */
   if(Date.now()-swipedAt<450&&hit.matches('.p-image')){e.preventDefault();e.stopImmediatePropagation();return}
-  var i=hit.matches('a.cbox-gal')?(function(){var k=key(hit.href),l=pictures();for(var j=0;j<l.length;j++)if(key(l[j].src)===k)return j;return 0})():currentIndex();
+  var i=hit.matches('a.cbox-gal')?(function(){var k=key(hit.href),l=pictures();for(var j=0;j<l.length;j++)if(key(l[j].src)===k)return j;return 0})():(mgTrack&&t.closest('.okla-mg')?mgIndex():currentIndex());
   if(show(i)){e.preventDefault();e.stopImmediatePropagation();}
  },true);
 
@@ -165,15 +165,51 @@
   if(i<0)i=0;
   t[(i+d+t.length)%t.length].click();
  }
+ /* Phones: the main picture becomes a native, momentum-scrolled strip of all the pictures that snaps to each one
+    (no picture is loaded mid-swipe, so it never stutters). Shoptet's main picture stays in the page, hidden, and is
+    kept in step (its thumbnail is clicked once the strip settles), so the thumbnails, the viewer and variants still work. */
+ var PHONE=window.matchMedia?window.matchMedia('(max-width:767px)'):null,mgTrack=null,mgCur=0,mgSync=false;
+ function mgIndex(){return mgTrack?Math.round(mgTrack.scrollLeft/Math.max(1,mgTrack.clientWidth)):0}
+ function mgGo(i,smooth){if(!mgTrack)return;var n=mgTrack.children.length;i=(i+n)%n;mgTrack.scrollTo({left:i*mgTrack.clientWidth,behavior:smooth?'smooth':'auto'})}
+ function buildStrip(pi){
+  if(mgTrack&&pi.contains(mgTrack))return true;
+  var t=thumbLinks();if(t.length<2)return false;
+  var box=el('div','okla-mg'),track=el('div','okla-mg__track'),alt=altText(),start=0;
+  t.forEach(function(a,i){
+   if(a.classList.contains('highlighted'))start=i;
+   var s=el('div','okla-mg__slide'),im=el('img');im.src=a.href;im.alt=i?'':alt;im.draggable=false;im.decoding='async';
+   s.appendChild(im);track.appendChild(s);
+  });
+  box.appendChild(track);pi.insertBefore(box,pi.firstChild);
+  mgTrack=track;document.documentElement.classList.add('okla-mg-on');
+  mgCur=start;if(start)requestAnimationFrame(function(){mgGo(start,false)});
+  var timer=0;
+  track.addEventListener('scroll',function(){
+   clearTimeout(timer);
+   timer=setTimeout(function(){
+    var i=mgIndex();mgCur=i;var tl=thumbLinks();
+    if(tl[i]&&!tl[i].classList.contains('highlighted')){mgSync=true;try{tl[i].click()}finally{mgSync=false}}
+   },120);
+  },{passive:true});
+  /* a thumbnail tapped by the shopper: the strip glides there */
+  document.addEventListener('click',function(e){
+   if(mgSync||!e.target.closest)return;
+   var a=e.target.closest('#content .p-detail a.p-thumbnail');if(!a)return;
+   var i=thumbLinks().indexOf(a);if(i>=0)mgGo(i,true);
+  },true);
+  return true;
+ }
  function inlineNav(){
   var pi=document.querySelector('#content .p-detail .p-image');
   if(!pi||pi.querySelector('.okla-pnav')||thumbLinks().length<2)return;
+  var strip=!!(PHONE&&PHONE.matches&&buildStrip(pi));
   [['prev','Předchozí obrázek','m14.5 6-6 6 6 6',-1],['next','Další obrázek','m9.5 6 6 6-6 6',1]].forEach(function(b){
    var btn=el('button','okla-pnav okla-pnav--'+b[0]);btn.type='button';btn.setAttribute('aria-label',b[1]);
    btn.appendChild(icon(b[2]));
-   btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();slide(pi,b[3])});
+   btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(strip)mgGo(mgIndex()+b[3],true);else slide(pi,b[3])});
    pi.appendChild(btn);
   });
+  if(strip)return;
   /* smooth swipe: the picture follows the finger, the next (or previous) one comes in beside it; let go past a quarter
      of the width (or with a quick flick) and it slides the rest of the way by itself, otherwise it springs back.
      Up/down movement stays the page's scroll. */
