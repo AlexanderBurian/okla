@@ -1,0 +1,70 @@
+/* Okla.cz (2026-12-12): the order steps after the cart (Doprava a platba, Dodací údaje) on PC are a quiet page of their
+   own, laid out like a classic one-page checkout: the white left half holds the Okla.cz logo, the step trail, the shop's
+   own form (moved here whole, so every radio, the pickup-point widget and the validation work as before) and the shop's
+   own "Pokračovat" / "Objednat" button; the grey right half is a summary built from the shop's recapitulation (and
+   rebuilt whenever the shop updates it). Nothing is submitted or changed by this script. Phones keep their layout. */
+(function(){
+ 'use strict';
+ if(window.__oklaCoSplit)return;window.__oklaCoSplit=true;
+ var PC=window.matchMedia?window.matchMedia('(min-width:992px)'):null;
+ function txt(e){return e?(e.textContent||'').replace(/\s+/g,' ').trim():''}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function plural(n){return n===1?'položka':(n>=2&&n<=4?'položky':'položek')}
+
+ function summary(side){
+  var box=document.getElementById('summary-box');if(!box)return;
+  var items=[].slice.call(box.querySelectorAll('.cart-items .cart-item')),count=0,h='<div class="okla-co__items">';
+  items.forEach(function(it){
+   var img=it.querySelector('img'),a=it.querySelector('.cart-item-name a')||it.querySelector('.cart-item-name');
+   var q=parseInt(txt(it.querySelector('.cart-item-amount')),10)||1;count+=q;
+   h+='<div class="okla-co__item"><span class="okla-co__pic">'+(img?'<img alt="" src="'+esc(img.currentSrc||img.src)+'">':'')+'<b class="okla-co__qty">'+q+'</b></span>'+
+    '<span class="okla-co__name">'+esc(txt(a))+'</span><span class="okla-co__price">'+esc(txt(it.querySelector('.cart-item-price')))+'</span></div>';
+  });
+  h+='</div><div class="okla-co__rows">';
+  var goods=box.querySelector('.okla-goods-total-label > div:last-child')||box.querySelector('.order-summary-item.helper > div:last-child');
+  h+='<div class="okla-co__row"><span>Mezisoučet · '+count+' '+plural(count)+'</span><span>'+esc(txt(goods))+'</span></div>';
+  [].forEach.call(box.querySelectorAll('.recapitulation-single'),function(r){
+   var st=r.querySelector('strong');if(!st)return;
+   var price=txt(st.querySelector('span')),name=txt(st).replace(price,'').trim();
+   var label=txt(r.querySelector('span:not(strong span)')||r.firstElementChild).replace(/:$/,'');
+   if(!name)return;
+   price=price?price.charAt(0).toUpperCase()+price.slice(1).toLowerCase():'';
+   h+='<div class="okla-co__row"><span>'+esc(label)+' <small>'+esc(name)+'</small></span><span>'+esc(price)+'</span></div>';
+  });
+  var tot=box.querySelector('.order-summary-item.price .price')||box.querySelector('.price-primary span');
+  h+='</div><div class="okla-co__total"><span>Celkem</span><span><small>CZK</small> '+esc(txt(tot))+'</span></div>';
+  side.innerHTML=h;
+ }
+
+ function build(){
+  var b=document.body;if(!b||!PC||!PC.matches)return true;
+  var step=/(^|\s)in-krok-2(\s|$)/.test(b.className)?2:(/(^|\s)in-krok-1(\s|$)/.test(b.className)?1:0);
+  if(!step)return true;
+  var form=document.getElementById('order-form');if(!form)return false;
+  if(document.querySelector('.okla-co'))return true;
+  var btn=step===1?document.getElementById('orderFormButton'):document.getElementById('submit-order');
+  var l=document.querySelector('#header .site-name img, #header .logo img, #header a[href="/"] img'),src=l?(l.currentSrc||l.src):'';
+  var co=document.createElement('div');co.className='okla-co';
+  co.innerHTML='<div class="okla-co__main"><div class="okla-co__col">'+
+   '<a class="okla-co__logo" href="/" aria-label="Okla.cz">'+(src?'<img alt="Okla.cz" src="'+esc(src)+'">':'Okla.cz')+'</a>'+
+   '<nav class="okla-co__crumbs" aria-label="Kroky objednávky"><a href="/kosik/">Košík</a><i>›</i>'+
+    (step===1?'<b>Doprava a platba</b><i>›</i><span>Dodací údaje</span>':'<a href="/objednavka/krok-1/">Doprava a platba</a><i>›</i><b>Dodací údaje</b>')+'</nav>'+
+   '<div class="okla-co__form"></div>'+
+   '<div class="okla-co__actions"><a class="okla-co__back" href="'+(step===1?'/kosik/':'/objednavka/krok-1/')+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'+(step===1?'Zpět do košíku':'Zpět na dopravu a platbu')+'</a></div>'+
+   (step===2?'<p class="okla-co__terms">Odesláním objednávky souhlasíte s <a href="/obchodni-podminky/" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="/podminky-ochrany-osobnich-udaju/" target="_blank" rel="noopener">zásadami ochrany osobních údajů</a>.</p>':'')+
+   '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a></div>'+
+   '</div></div><aside class="okla-co__side" aria-label="Souhrn objednávky"></aside>';
+  var place=co.querySelector('.okla-co__form');
+  /* the shop's messages (e.g. "Vyberte výdejní místo") come along, above the form */
+  [].forEach.call(document.querySelectorAll('#content .messages, #content .msg'),function(m){place.appendChild(m)});
+  place.appendChild(form);
+  if(btn)co.querySelector('.okla-co__actions').appendChild(btn);
+  b.insertBefore(co,b.firstChild);
+  document.documentElement.classList.add('okla-co-on');
+  var side=co.querySelector('.okla-co__side');summary(side);
+  var box=document.getElementById('summary-box');
+  if(box&&window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){summary(side)},30)}).observe(box,{childList:true,subtree:true,characterData:true})}
+  return true;
+ }
+ if(!build())document.addEventListener('DOMContentLoaded',build);
+})();
