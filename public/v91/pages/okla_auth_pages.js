@@ -71,7 +71,7 @@
   document.body.appendChild(wall);document.documentElement.classList.add('okla-lw-on');
   function build(items){
    if(!items||items.length<6)return;
-   var cols=matchMedia('(min-width:1600px)').matches?4:3,frag=document.createDocumentFragment();
+   var cols=3,frag=document.createDocumentFragment();
    for(var c=0;c<cols;c++){
     var col=document.createElement('div');col.className='okla-lw-col okla-lw-col--'+c;
     var run=document.createElement('div');run.className='okla-lw-run';
