@@ -8,7 +8,7 @@
  var root=document.documentElement,vv=window.visualViewport,raf=0,maxHeight=0,last='';
  /* the measured size goes only to the full-screen layers that use it (they inherit it down), not to <html>: a property
     set on <html> made the browser recompute the style of every element of the page each time */
- var LAYERS='#okla-v61-drawer,.okla-m-search,.okla-gal,#okla-cart-modal,.okla-ro,.okla-langdlg,.okla-search-overlay,#colorbox,okla-ai-chat';
+ var LAYERS='#okla-v61-drawer,.okla-gal,#okla-cart-modal,.okla-ro,.okla-langdlg,.okla-search-overlay,#colorbox,okla-ai-chat';
  var sheet=null;
  function publish(h,w){
   var css=':is('+LAYERS+'){--okla-vv-height:'+h+'px;--okla-vv-width:'+w+'px}';

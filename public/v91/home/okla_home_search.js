@@ -155,6 +155,10 @@
   return sec;
  }
 
+ function ensureCss(){if(!document.getElementById('okla-hsearch-style')){var st=document.createElement('style');st.id='okla-hsearch-style';st.textContent=CSS;document.head.appendChild(st);}}
+ /* the phone header (okla_mobile_shell.js) puts this same search into its floating unit on the other pages */
+ window.oklaHomeSearchBuild=function(){ensureCss();return build();};
+
  function mount(){
   if(!isHome())return true;
   if(document.querySelector('.okla-hsearch'))return true;
@@ -164,7 +168,7 @@
   var sec=build();
   if(banners&&banners.parentNode)banners.parentNode.insertBefore(sec,banners);
   else content.insertBefore(sec,content.firstChild);
-  if(!document.getElementById('okla-hsearch-style')){var st=document.createElement('style');st.id='okla-hsearch-style';st.textContent=CSS;document.head.appendChild(st);}
+  ensureCss();
   return true;
  }
  if(!mount()){

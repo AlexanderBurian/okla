@@ -25,7 +25,7 @@
  }
 
  /* Full-screen UI follows the visible viewport, not the often stale 100vh reported by embedded browsers. */
- html.okla-vv-ready body :is(#okla-v61-drawer,.okla-m-search,.okla-gal,#okla-cart-modal,.okla-ro,.okla-langdlg,.okla-search-overlay){
+ html.okla-vv-ready body :is(#okla-v61-drawer,.okla-gal,#okla-cart-modal,.okla-ro,.okla-langdlg,.okla-search-overlay){
   box-sizing:border-box!important;height:var(--okla-vv-height)!important;min-height:0!important;max-height:var(--okla-vv-height)!important;
  }
  html.okla-vv-ready body #okla-v61-drawer .okm61-drawer-panel{
@@ -34,7 +34,6 @@
  html.okla-vv-ready body #okla-v61-drawer .okm61-drawer-body{
   box-sizing:border-box!important;padding-bottom:var(--okla-mobile-bottom-clearance)!important;
  }
- html.okla-vv-ready body .okla-m-search__body{box-sizing:border-box!important;padding-bottom:var(--okla-mobile-bottom-clearance)!important}
 
  /* Bottom sheets and centred dialogs stay inside the same visible rectangle. */
  html.okla-vv-ready body :is(#colorbox .okla-tool-dialog,#colorbox #dialogFormRating,.okla-cm__box,.okla-langdlg__card){

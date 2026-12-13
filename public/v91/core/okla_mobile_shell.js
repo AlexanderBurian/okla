@@ -1,6 +1,6 @@
-/* Okla mobile shell (max-width 767 px only). Compact header with a search icon, a sticky header on scroll up,
-   a full-screen search (suggestions from the catalog, submit to the native Shoptet search) and a buy bar on product pages.
-   Desktop is not touched: every piece checks the mobile media query. */
+/* Okla mobile shell (max-width 767 px only). The header row and the search are one unit that comes down only when
+   the visitor scrolls up, and a buy bar on product pages. Desktop is not touched: every piece checks the mobile
+   media query. */
 (function () {
  'use strict';
  if (window.__oklaMobileShell) return;
@@ -9,8 +9,6 @@
  var narrow = window.matchMedia('(max-width:767px)');
  var isDetail = !!((document.body && document.body.classList.contains('ok89-detail')) || document.querySelector('#content .p-detail'));
  var NS = 'http://www.w3.org/2000/svg';
- var SEARCH_ACTION = '/action/ProductSearch/prepareString/';
- var SEARCH_PATHS = ['M10.8 17.5a6.7 6.7 0 1 0 0-13.4 6.7 6.7 0 0 0 0 13.4Z', 'm15.9 15.9 4.7 4.7'];
  var CART_PATHS = ['M2.8 4.5H5l2.1 9.6a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 2-1.6l1.2-6.3H6', 'M10 20h.01', 'M18 20h.01'];
  var SHARE_PATHS = ['M12 3v12', 'M7.5 7.5 12 3l4.5 4.5', 'M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'];
 
@@ -32,138 +30,6 @@
   });
   return s;
  }
- function norm(s) {
-  return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
- }
- function products() {
-  var c = window.OKLA_V86_CATALOG;
-  return c ? Object.keys(c).sort().map(function (k) { return c[k]; }) : [];
- }
- function price(p) {
-  return Number(p.price).toLocaleString('cs-CZ') + ',-';
- }
- function nativeSearch(q) {
-  q = (q || '').trim();
-  if (!q) return;
-  var f = el('form');
-  f.method = 'post';
-  f.action = SEARCH_ACTION;
-  [['language', 'cs'], ['string', q]].forEach(function (pair) {
-   var i = el('input');
-   i.type = 'hidden';
-   i.name = pair[0];
-   i.value = pair[1];
-   f.appendChild(i);
-  });
-  document.body.appendChild(f);
-  f.submit();
- }
-
- /* ---------- Search button in the header and the full-screen search ---------- */
- var overlay, input, results;
-
- function render(q) {
-  results.textContent = '';
-  var nq = norm(q);
-  var list = products();
-  var items = nq
-   ? list.filter(function (p) { return norm(p.name + ' ' + (p.brand || '') + ' ' + p.code).indexOf(nq) !== -1; }).slice(0, 8)
-   : list.slice(0, 8);
-  /* quick picks, as on the PC */
-  if (!nq) {
-   var chips = el('div', 'okla-m-search__chips');
-   ['Flipper Zero', 'ESP32', 'Chytré brýle', 'Endoskop', 'Multimetr'].forEach(function (t) {
-    var c = el('button', 'okla-m-search__chip', t);
-    c.type = 'button';
-    c.addEventListener('click', function () { input.value = t; render(t); try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } });
-    chips.appendChild(c);
-   });
-   results.appendChild(chips);
-  }
-  results.appendChild(el('div', 'okla-m-search__head', !nq ? 'Doporučujeme' : (items.length ? 'Produkty' : 'Nic jsme nenašli')));
-  items.forEach(function (p) {
-   var a = el('a', 'okla-m-search__item');
-   a.href = p.url;
-   var img = el('img', 'okla-m-search__thumb');
-   img.src = p.image;
-   img.alt = '';
-   img.loading = 'lazy';
-   img.decoding = 'async';
-   var body = el('span', 'okla-m-search__body');
-   body.appendChild(el('span', 'okla-m-search__name', p.name));
-   body.appendChild(el('span', 'okla-m-search__price', price(p)));
-   a.appendChild(img);
-   a.appendChild(body);
-   results.appendChild(a);
-  });
-  if (nq) {
-   var all = el('button', 'okla-m-search__all', 'Hledat „' + q.trim() + '“');
-   all.type = 'button';
-   all.addEventListener('click', function () { nativeSearch(q); });
-   results.appendChild(all);
-  }
- }
-
- function buildOverlay() {
-  overlay = el('div', 'okla-m-search');
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', 'Hledání');
-  var bar = el('div', 'okla-m-search__bar');
-  var field = el('label', 'okla-m-search__field');
-  field.appendChild(icon(SEARCH_PATHS, 'okla-m-search__icon'));
-  input = el('input', 'okla-m-search__input');
-  input.type = 'search';
-  input.placeholder = 'Napište, co hledáte';
-  input.setAttribute('autocomplete', 'off');
-  input.setAttribute('autocapitalize', 'none');
-  input.setAttribute('enterkeyhint', 'search');
-  input.setAttribute('aria-label', 'Hledat');
-  field.appendChild(input);
-  var cancel = el('button', 'okla-m-search__cancel', '');
-  cancel.type = 'button';
-  cancel.setAttribute('aria-label', 'Zavřít');
-  cancel.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
-  bar.appendChild(field);
-  bar.appendChild(cancel);
-  results = el('div', 'okla-m-search__results');
-  /* as on the PC: a white sheet at the top (the field and the suggestions, as tall as they are) over the dimmed page;
-     a tap on the page beside it closes it */
-  var sheet = el('div', 'okla-m-search__sheet');
-  sheet.appendChild(bar);
-  sheet.appendChild(results);
-  overlay.appendChild(sheet);
-  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeSearch(); });
-  document.body.appendChild(overlay);
-  input.addEventListener('input', function () { render(input.value); });
-  input.addEventListener('keydown', function (e) {
-   if (e.key === 'Enter') {
-    e.preventDefault();
-    nativeSearch(input.value);
-   }
-  });
-  cancel.addEventListener('click', closeSearch);
- }
- function openSearch() {
-  if (!overlay) buildOverlay();
-  render('');
-  void overlay.offsetWidth; /* commit the hidden state first so the open transition runs */
-  overlay.classList.add('is-open');
-  document.documentElement.classList.add('okla-m-lock');
-  /* focused right away, still inside the tap: only then does the phone open its keyboard (a later focus does not);
-     the field's 16 px text keeps the phone from zooming in */
-  try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
-  setTimeout(function () { if (document.activeElement !== input) input.focus(); }, 80);
- }
- function closeSearch() {
-  if (!overlay) return;
-  overlay.classList.remove('is-open');
-  input.blur();
-  document.documentElement.classList.remove('okla-m-lock');
- }
- document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') closeSearch();
- });
 
  /* the logo row's button: the current language's flag; a tap opens a small sheet with the four languages */
  var langSheet = null;
@@ -233,127 +99,42 @@
   }
  }
 
- /* the search bar under the floating header appears after a steady move up and
-    leaves again on the way down; a tap opens the search, ready to type */
- var downTicks = 0, holdHeader = 0, dir = 0, upAcc = 0, downAcc = 0, MOVE = 60;
- /* the band is a real search field (as the homepage's top search): a tap puts the cursor in it right there (16 px
-    text, so the phone does not zoom in), and the suggestions drop down under it as on the PC - quick picks first,
-    then products from the catalogue as you type; "Hledat" or Enter run the shop's search. The page under the
-    suggestions is dimmed; a tap on it closes them. */
- var drop = null, dim = null, sInput = null;
- function dropRender(q) {
-  drop.textContent = '';
-  var nq = norm(q), list = products();
-  var items = nq
-   ? list.filter(function (p) { return norm(p.name + ' ' + (p.brand || '') + ' ' + p.code).indexOf(nq) !== -1; }).slice(0, 8)
-   : list.slice(0, 6);
-  if (!nq) {
-   var chips = el('div', 'okla-m-sdrop__chips');
-   ['Flipper Zero', 'ESP32', 'Chytré brýle', 'Endoskop', 'Multimetr'].forEach(function (t) {
-    var c = el('button', 'okla-m-sdrop__chip', t);
-    c.type = 'button';
-    c.addEventListener('mousedown', function (e) { e.preventDefault(); });
-    c.addEventListener('click', function () { sInput.value = t; dropRender(t); });
-    chips.appendChild(c);
-   });
-   drop.appendChild(chips);
-  }
-  drop.appendChild(el('div', 'okla-m-sdrop__head', !nq ? 'Doporučujeme' : (items.length ? 'Produkty' : 'Nic jsme nenašli')));
-  items.forEach(function (p) {
-   var a = el('a', 'okla-m-sdrop__item');
-   a.href = p.url;
-   var img = el('img', 'okla-m-sdrop__thumb');
-   img.src = p.image; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-   var body = el('span', 'okla-m-sdrop__body');
-   body.appendChild(el('span', 'okla-m-sdrop__name', p.name));
-   body.appendChild(el('span', 'okla-m-sdrop__price', price(p)));
-   a.append(img, body);
-   drop.appendChild(a);
-  });
-  if (nq) {
-   var all = el('a', 'okla-m-sdrop__all', 'Zobrazit všechny výsledky');
-   all.href = '/vyhledavani/?string=' + encodeURIComponent(q.trim());
-   drop.appendChild(all);
-  }
- }
- function dropOpen(on) {
-  var root = document.documentElement;
-  if (on === root.classList.contains('okla-m-sdrop-on')) return;
-  if (on) {
-   /* right under the white band (no strip of the page between them) */
-   var band = document.querySelector('#okla-v61-header .okla-m-sbar-band');
-   var top = band ? Math.round(band.getBoundingClientRect().bottom) : 120;
-   drop.style.top = top + 'px';
-   dim.style.top = top + 'px';
-   dropRender(sInput.value);
-  }
-  root.classList.toggle('okla-m-sdrop-on', on);
- }
- function addSearchBar() {
+ /* ---------- The phone header: shown only when the visitor scrolls up, together with the search ----------
+    The header row (logo, sign-in / flag) and the search field are one unit: the open search field that the homepage
+    shows at the very top (okla_home_search.js) is moved into the header itself, so at the top of the page it sits
+    exactly where it was, and the same field comes down with the header whenever the visitor moves up. Scrolling down
+    takes the whole unit away. Other pages with the floating header get the same field in the unit while it floats
+    (at their top only the logo row shows, as before). */
+ var holdHeader = 0, dir = 0, upAcc = 0, downAcc = 0, downTicks = 0, MOVE = 60;
+ function placeSearch() {
   var h = document.getElementById('okla-v61-header');
-  if (!h || h.querySelector('.okla-m-sbar')) return;
-  var wrap = el('div', 'okla-m-sbar-wrap'), band = el('div', 'okla-m-sbar-band');
-  var f = el('form', 'okla-m-sbar');
-  f.setAttribute('role', 'search');
-  f.action = '/vyhledavani/';
-  f.method = 'get';
-  f.appendChild(icon(SEARCH_PATHS, 'okla-m-sbar__icon'));
-  sInput = el('input', 'okla-m-sbar__input');
-  sInput.type = 'search';
-  sInput.name = 'string';
-  sInput.placeholder = 'Napište, co hledáte';
-  sInput.setAttribute('autocomplete', 'off');
-  sInput.setAttribute('autocapitalize', 'none');
-  sInput.setAttribute('enterkeyhint', 'search');
-  sInput.setAttribute('aria-label', 'Hledat produkty');
-  var go = el('button', 'okla-m-sbar__go', 'Hledat');
-  go.type = 'submit';
-  /* a cross to leave the search: in the logo row, in the flag's place, while the suggestions are open */
-  var x = el('button', 'okla-m-sbar__close');
-  x.type = 'button';
-  x.setAttribute('aria-label', 'Zavřít hledání');
-  x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-  x.addEventListener('mousedown', function (e) { e.preventDefault(); });
-  x.addEventListener('click', function () { sInput.value = ''; sInput.blur(); dropOpen(false); });
-  f.append(sInput, go);
-  var topRow = h.querySelector('.okm61-top');
-  if (topRow) topRow.appendChild(x); else f.appendChild(x);
-  f.addEventListener('submit', function (e) {
-   e.preventDefault();
-   var q = sInput.value.trim();
-   if (q) location.href = '/vyhledavani/?string=' + encodeURIComponent(q); else sInput.focus();
-  });
-  band.appendChild(f);
-  wrap.appendChild(band);
-  h.appendChild(wrap);
-  drop = el('div', 'okla-m-sdrop');
-  drop.setAttribute('role', 'listbox');
-  dim = el('div', 'okla-m-sdim');
-  dim.addEventListener('click', function () { sInput.blur(); dropOpen(false); });
-  document.body.append(dim, drop);
-  sInput.addEventListener('focus', function () { holdHeader = Date.now(); dropOpen(true); });
-  sInput.addEventListener('input', function () { dropRender(sInput.value); });
-  sInput.addEventListener('keydown', function (e) { if (e.key === 'Escape') { sInput.blur(); dropOpen(false); } });
+  if (!h || !narrow.matches || noFloatingHeader()) return;
+  var top = h.querySelector('.okm61-top');
+  if (!top || h.querySelector(':scope > .okla-hsearch')) return;
+  var sec = document.querySelector('.okla-hsearch');
+  if (!sec) {
+   /* pages other than the homepage: the same search, built by okla_home_search.js, shown only in the floating unit */
+   if (document.body && document.body.classList.contains('type-index')) return; /* the homepage builds its own */
+   if (typeof window.oklaHomeSearchBuild !== 'function') return;
+   sec = window.oklaHomeSearchBuild();
+   sec.classList.add('okla-hsearch--float');
+  }
+  if (stuck) setSticky(false, false);
+  h.appendChild(sec);
+  var inp = sec.querySelector('input');
+  if (inp) inp.addEventListener('focus', function () { holdHeader = Date.now(); });
  }
- function searchBar(on) {
+ function headerFocused() {
+  var a = document.activeElement, h = document.getElementById('okla-v61-header');
+  return !!(a && h && h.contains(a) && a.tagName === 'INPUT');
+ }
+ function showFloating(on) {
   var root = document.documentElement;
-  if (on === root.classList.contains('okla-m-sbar-on')) return;
-  root.classList.toggle('okla-m-sbar-on', on);
+  if (on === !root.classList.contains('okla-m-hidden')) return;
+  root.classList.toggle('okla-m-hidden', !on);
  }
- var spacer = null, stuck = false, lastY = 0, ticking = false, stickyAfter = 80;
 
- /* where the sticky header starts is read only when it is needed - on the first scroll (and again after a resize) -
-    not while the page is being built: reading a position then forced a full layout of the unfinished page (about half
-    a second on a slow phone) */
- var measured = false;
- function measureStickyAfter() {
-  if (stuck) return;
-  measured = true;
-  var pageHeader = document.getElementById('header');
-  if (!pageHeader) return;
-  var rect = pageHeader.getBoundingClientRect();
-  stickyAfter = Math.max(80, Math.round((window.pageYOffset || document.documentElement.scrollTop || 0) + rect.bottom + 8));
- }
+ var spacer = null, stuck = false, lastY = 0, ticking = false, hiddenFrom = 0;
 
  function setSticky(on, hidden) {
   var h = document.getElementById('okla-v61-header');
@@ -375,7 +156,6 @@
   }
   if (on && !stuck) spacer.style.height = h.offsetHeight + 'px';
   if (!on && stuck) spacer.style.height = '0px';
-  if (!on || hidden) searchBar(false);
   stuck = on;
   /* Switching between the header in the page and the fixed one happens without
      animation: otherwise the fixed white bar would flash over the page-top
@@ -419,7 +199,6 @@
   if (on === popupWas) return;
   popupWas = on;
   document.documentElement.classList.toggle('okla-m-popup', on);
-  if (on) searchBar(false);
   popupHold = Date.now() + 700;
  }
  if (window.MutationObserver) {
@@ -427,52 +206,49 @@
   var popupBody = function () { if (document.body) new MutationObserver(popupWatch).observe(document.body, { attributes: true, attributeFilter: ['class'] }); };
   if (document.body) popupBody(); else document.addEventListener('DOMContentLoaded', popupBody, { once: true });
  }
+
  function onScroll() {
-  if (!measured) measureStickyAfter();
   ticking = false;
   var y = window.pageYOffset || document.documentElement.scrollTop || 0;
   var dy = y - lastY;
   lastY = y;
-  if (!narrow.matches || document.documentElement.classList.contains('okla-m-lock') || document.documentElement.classList.contains('okla-m-sdrop-on')) return;
-  /* while the Katalog / Menu panel, the cart panel or the AI chat is open, and a moment after it closes, the pop-up
-     search bar stays away: the page is pinned and put back then (its scroll position jumps), which is not the visitor
-     scrolling - it made the bar slide in over / under the panel */
+  if (!narrow.matches || document.documentElement.classList.contains('okla-m-lock')) return;
+  /* while the Katalog / Menu panel, the cart panel or the AI chat is open, and a moment after it closes, the header
+     keeps its state: the page is pinned and put back then (its scroll position jumps), which is not the visitor
+     scrolling */
   if (popupOpen() || Date.now() < popupHold) {
-   searchBar(false);
    dir = 0; upAcc = downAcc = 0;
-   if (!popupOpen() && !noFloatingHeader()) {
-    document.documentElement.classList.toggle('okla-m-attop', y <= 2);
-    if (!stuck && y > 0) setSticky(true, false);
-    else if (stuck && y <= 0) setSticky(false, false);
-   }
    return;
   }
-  /* the cart / checkout steps and product pages never get the floating header */
+  /* the cart / checkout steps, product and category pages never get the floating header */
   if (noFloatingHeader()) {
    if (stuck) setSticky(false, false);
    return;
   }
-  /* the header row is always pinned at the top and goes with the visitor (never hidden); the search bar under it comes
-     only when the visitor moves up (60 px of steady movement) and goes when they move down again */
-  var root = document.documentElement;
+  var root = document.documentElement, h = document.getElementById('okla-v61-header');
+  if (!h) return;
   root.classList.toggle('okla-m-attop', y <= 2);
-  if (!stuck && y > 0) setSticky(true, false);
-  else if (stuck && y <= 0) setSticky(false, false);
-  if (y <= stickyAfter) {
-   searchBar(false);
-   dir = 0; upAcc = downAcc = 0;
+  if (!stuck) {
+   /* the header scrolls away with the page; once it is out of view it leaves the page (hidden above the window) */
+   var away = Math.round(y + h.getBoundingClientRect().bottom);
+   if (y > away) { setSticky(true, true); hiddenFrom = away; dir = 0; upAcc = downAcc = 0; }
    return;
   }
+  if (y <= 0) { setSticky(false, false); return; }
+  var hidden = root.classList.contains('okla-m-hidden');
+  /* back near the top while it is away: the page's own header is there again, in its place */
+  if (hidden && y <= hiddenFrom) { setSticky(false, false); dir = 0; upAcc = downAcc = 0; return; }
   if (dy < 0) {
    if (dir !== -1) upAcc = 0;
    dir = -1; upAcc += -dy; downAcc = 0; downTicks = 0;
-   if (upAcc >= MOVE) searchBar(true);
+   if (hidden && upAcc >= MOVE) showFloating(true);
   } else if (dy > 0) {
    if (dir !== 1) { downAcc = 0; downTicks = 0; }
    dir = 1; downAcc += dy; upAcc = 0; downTicks++;
-   if (downAcc >= MOVE && downTicks >= 2 && Date.now() - holdHeader > 600) searchBar(false);
+   if (!hidden && downAcc >= MOVE && downTicks >= 2 && !headerFocused() && Date.now() - holdHeader > 600) showFloating(false);
   }
  }
+
 
  /* ---------- Buy bar on product pages (shown after the buy button scrolls away) ---------- */
  var bar = null, nativeBtn = null;
@@ -554,15 +330,14 @@
  function init() {
   noFloatingHeader();
   addHeaderButton();
-  addSearchBar();
+  placeSearch();
   buildBuyBar();
   addShare();
   /* the scroll position is first read on the first scroll (lastY starts at 0): reading it here, while the page was
      still being built, forced a whole-page layout */
-  window.addEventListener('resize', function () { placeBar(); measured = false; });
+  window.addEventListener('resize', function () { placeBar(); });
   narrow.addEventListener('change', function (e) {
-   if (e.matches) return;
-   closeSearch();
+   if (e.matches) { placeSearch(); return; }
    if (stuck) setSticky(false, false);
   });
   window.addEventListener('scroll', function () {
@@ -571,12 +346,21 @@
     requestAnimationFrame(onScroll);
    }
   }, { passive: true });
+  /* the homepage's search is added by its own script, possibly after this one: put it into the header when it comes */
+  if (window.MutationObserver && !document.querySelector('#okla-v61-header > .okla-hsearch')) {
+   var tries = 0, mo = new MutationObserver(function () {
+    placeSearch();
+    if (document.querySelector('#okla-v61-header > .okla-hsearch') || ++tries > 200) mo.disconnect();
+   });
+   mo.observe(document.documentElement, { childList: true, subtree: true });
+   setTimeout(function () { mo.disconnect(); }, 15000);
+  }
  }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
  else init();
  window.addEventListener('load', function () {
   addHeaderButton();
-  addSearchBar();
+  placeSearch();
   buildBuyBar();
   addShare();
  });
