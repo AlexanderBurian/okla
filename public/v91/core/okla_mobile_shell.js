@@ -163,15 +163,15 @@
    });
    drop.appendChild(chips);
   }
-  drop.appendChild(el('div', 'okla-m-sdrop__head', !nq ? 'Oblíbené produkty' : (items.length ? 'Produkty' : 'Nic jsme nenašli')));
-  items.forEach(function (p) {
+  drop.appendChild(el('div', 'okla-m-sdrop__head', !nq ? 'Doporučujeme' : (items.length ? 'Produkty' : 'Nic jsme nenašli')));
+  items.forEach(function (p, i) {
    var a = el('a', 'okla-m-sdrop__item');
    a.href = p.url;
    var img = el('img', 'okla-m-sdrop__thumb');
    img.src = p.image || ''; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
    var body = el('span', 'okla-m-sdrop__body');
    body.appendChild(el('span', 'okla-m-sdrop__name', p.name));
-   if (hot(p)) body.appendChild(el('span', 'okla-m-sdrop__hot', 'Často hledané'));
+   if (nq ? hot(p) : i < HOT) body.appendChild(el('span', 'okla-m-sdrop__hot', 'Často hledané'));
    body.appendChild(el('span', 'okla-m-sdrop__price', price(p)));
    a.append(img, body);
    drop.appendChild(a);

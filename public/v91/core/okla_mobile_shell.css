@@ -154,3 +154,9 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
   html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header .okm61-top > :is(.okla-m-lang,a.okla-m-login){display:none!important}
   html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header{box-shadow:none!important;background:#fff!important;transform:none!important}
 }
+
+/* phones: the new logo (wordmark with the arrow under it) a little larger, so the wordmark reads as before */
+@media(max-width:767px){
+  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo{height:auto!important}
+  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo img{max-height:34px!important;height:34px!important;width:auto!important}
+}
