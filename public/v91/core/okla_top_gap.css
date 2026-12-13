@@ -1,0 +1,7 @@
+/* Okla.cz (2026-12-13): one gap between the menu and the page content on PC - the homepage hero and the product
+   page already start 30 px under the menu (the header box ends 6 px under the menu line, hence 37); categories, brands, search, articles and info pages sat right on it.
+   Login, registration, the account and the cart keep their own layouts. */
+@media (min-width:768px){
+  html body:is(.type-category,.type-manufacturer-detail,.type-search,.type-posts-listing,.type-post,.type-page):not(.in-login,.in-registrace,.in-zapomenute-heslo,.in-klient,.in-objednavky,.in-kosik):not(#otg1#otg2#otg3#otg4#otg5#otg6#otg7#otg8#otg9#otg10#otg11#otg12#otg13#otg14#otg15#otg16#otg17#otg18#otg19#otg20#otg21#otg22#otg23#otg24#otg25#otg26#otg27#otg28#otg29#otg30) #content-wrapper{margin-top:37px!important}
+  html body.type-manufacturer-detail:not(#otb1#otb2#otb3#otb4#otb5#otb6#otb7#otb8#otb9#otb10#otb11#otb12#otb13#otb14#otb15#otb16#otb17#otb18#otb19#otb20#otb21#otb22#otb23#otb24#otb25#otb26#otb27#otb28#otb29#otb30#otb31#otb32#otb33#otb34#otb35#otb36#otb37#otb38#otb39#otb40#otb41#otb42#otb43#otb44#otb45#otb46#otb47#otb48#otb49#otb50#otb51#otb52#otb53#otb54#otb55#otb56#otb57#otb58#otb59#otb60) #content-wrapper #content section.okla-bp-hero{margin-top:0!important}
+}
