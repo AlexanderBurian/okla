@@ -115,6 +115,7 @@
  '</section>';
 
  function openChat(){
+  if(window.oklaOpenAi)return window.oklaOpenAi();
   var host=document.querySelector('okla-ai-chat'),root=host&&host.shadowRoot,launch=root&&root.querySelector('.launcher'),panel=root&&root.querySelector('.panel');
   if(!launch)return false;
   if(!(panel&&panel.classList.contains('open')))launch.click();

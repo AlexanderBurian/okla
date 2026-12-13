@@ -545,6 +545,18 @@ function loadAi(){
  (document.head||document.documentElement).appendChild(script);
 }
 
+/* Open the AI assistant from any button ("Zeptat se asistenta", the contact page's chat): when it is not on the page yet
+   (it is added a moment after the page is shown), it is loaded now and opened as soon as it is there - the button never
+   leads elsewhere. Only where the assistant is never shown (the order process) does it return false. */
+window.oklaOpenAi=function(){
+ function go(){var h=document.querySelector('okla-ai-chat'),r=h&&h.shadowRoot,l=r&&r.querySelector('.launcher'),pn=r&&r.querySelector('.panel');if(!l)return false;if(!(pn&&pn.classList.contains('open')))l.click();return true}
+ if(go())return true;
+ if((document.body&&document.body.classList.contains('ordering-process'))||/^\/(kosik|objednavka)(\/|$)/i.test(location.pathname)||!aiApiUrl)return false;
+ loadAi();
+ var n=0;(function wait(){if(go())return;if(++n<80)setTimeout(wait,125);else location.href='/kontakt/'})();
+ return true;
+};
+
 /* The homepage always opens at its top: a reload restored the previous scroll position while the page was still being
    put together under the curtain (other heights), so it opened somewhere further down. (Back/forward from the browser's
    page cache is not affected: that page is shown as it was.) */

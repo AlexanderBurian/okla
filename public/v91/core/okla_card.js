@@ -168,6 +168,10 @@
    /* in place of the cart button: the same button, greyed out and not pressable, saying "Připravujeme" */
    prod.classList.add('okc-nobuy');var tools=p.querySelector('.p-tools');
    if(!tools){tools=el('div','p-tools okc-tools');var bt=p.querySelector('.p-bottom')||p;(bt.querySelector(':scope>[data-micro="offer"]')||bt).appendChild(tools)}
+   /* the availability line says "Připravujeme" (where "Skladem" stands on other cards) */
+   var avl=p.querySelector('.availability');
+   if(!avl){avl=el('div','availability');tools.parentNode.insertBefore(avl,tools)}
+   avl.removeAttribute('aria-hidden');avl.classList.remove('okv74-hide-unavailable');avl.classList.add('okc-soon-av');avl.textContent='';var avs=el('span','','Připravujeme');avs.style.setProperty('color','#6e6e73','important');avs.style.setProperty('-webkit-text-fill-color','#6e6e73','important');avl.appendChild(avs);
    tools.removeAttribute('aria-hidden');tools.textContent='';
    var sb=el('button','btn btn-cart okc-add okc-soon-btn');sb.type='button';sb.disabled=true;sb.setAttribute('aria-disabled','true');sb.appendChild(el('span','','Připravujeme'));tools.appendChild(sb);
    prod.setAttribute('data-okc','1');return;

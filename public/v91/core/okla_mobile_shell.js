@@ -173,8 +173,25 @@
   var b = document.querySelector('#okla-v61-header .okla-m-lang');
   if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
  }
+ /* the homepage's logo row: "Přihlásit se" (or "Můj účet" when signed in) in place of the flag, as on the PC;
+    every other page keeps the flag */
+ function addLoginButton(top) {
+  var old = top.querySelector('.okla-m-lang'); if (old) old.remove();
+  var guest = !(/logout|odhlas/i.test([].map.call(document.querySelectorAll('a[href]'), function (x) { return x.getAttribute('href'); }).join(' ')));
+  var href = guest ? '/login/?backTo=%2F' : '/klient/', text = guest ? 'Přihlásit se' : 'Můj účet';
+  var a = top.querySelector('.okla-m-login');
+  if (!a) {
+   a = el('a', 'okla-m-login'); a.rel = 'nofollow';
+   var ic = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ic.setAttribute('viewBox', '0 0 24 24'); ic.setAttribute('aria-hidden', 'true');
+   ['M12 11.4a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z', 'M5 20v-.7a7 7 0 0 1 14 0v.7H5Z'].forEach(function (d) { var pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', d); ic.appendChild(pth); });
+   a.appendChild(ic); a.appendChild(el('span', 'okla-m-login__t', text));
+   top.appendChild(a);
+  }
+  a.href = href; a.querySelector('.okla-m-login__t').textContent = text;
+ }
  function addHeaderButton() {
   var top = document.querySelector('#okla-v61-header .okm61-top'), api = window.oklaLang;
+  if (top && location.pathname === '/') { addLoginButton(top); return; }
   if (!top || !api) return;
   var b = top.querySelector('.okla-m-lang');
   if (!b) {

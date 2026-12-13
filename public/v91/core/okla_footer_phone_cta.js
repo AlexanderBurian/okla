@@ -18,6 +18,7 @@
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  /* open the assistant: its own launcher button inside <okla-ai-chat> (open shadow root) */
  function openChat(){
+  if(window.oklaOpenAi)return window.oklaOpenAi();
   var host=document.querySelector('okla-ai-chat'),root=host&&host.shadowRoot,launch=root&&root.querySelector('.launcher'),panel=root&&root.querySelector('.panel');
   if(!launch)return false;
   if(!(panel&&panel.classList.contains('open')))launch.click();
