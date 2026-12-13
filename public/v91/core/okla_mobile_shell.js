@@ -140,9 +140,18 @@
  function dropRender(q) {
   drop.textContent = '';
   var nq = norm(q), list = products().filter(function (p) { return p && p.url && p.name; });
-  var items = nq
-   ? list.filter(function (p) { return norm(p.name + ' ' + (p.brand || '') + ' ' + p.code).indexOf(nq) !== -1; }).slice(0, 8)
-   : list.slice(0, 6);
+  /* the same picks as the PC search: the popular products first (the top three marked "Často hledané"), topped up
+     with other products in stock */
+  var POP = ['OKL-001', 'OKL-030', 'OKL-006', 'OKL-020', 'OKL-004', 'OKL-032'], HOT = 3;
+  function hot(p) { var i = POP.indexOf(p.code); return i !== -1 && i < HOT; }
+  var items;
+  if (nq) items = list.filter(function (p) { return norm(p.name + ' ' + (p.brand || '') + ' ' + p.code).indexOf(nq) !== -1; }).slice(0, 8);
+  else {
+   var cat = window.OKLA_V86_CATALOG || {};
+   items = [];
+   POP.forEach(function (c) { var p = cat[c]; if (p && p.url && p.name) items.push(p); });
+   list.forEach(function (p) { if (items.length < 6 && items.indexOf(p) === -1 && p.available !== false) items.push(p); });
+  }
   if (!nq) {
    var chips = el('div', 'okla-m-sdrop__chips');
    ['Flipper Zero', 'ESP32', 'Chytré brýle', 'Endoskop', 'Multimetr'].forEach(function (t) {
@@ -154,7 +163,7 @@
    });
    drop.appendChild(chips);
   }
-  drop.appendChild(el('div', 'okla-m-sdrop__head', !nq ? 'Doporučujeme' : (items.length ? 'Produkty' : 'Nic jsme nenašli')));
+  drop.appendChild(el('div', 'okla-m-sdrop__head', !nq ? 'Oblíbené produkty' : (items.length ? 'Produkty' : 'Nic jsme nenašli')));
   items.forEach(function (p) {
    var a = el('a', 'okla-m-sdrop__item');
    a.href = p.url;
@@ -162,6 +171,7 @@
    img.src = p.image || ''; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
    var body = el('span', 'okla-m-sdrop__body');
    body.appendChild(el('span', 'okla-m-sdrop__name', p.name));
+   if (hot(p)) body.appendChild(el('span', 'okla-m-sdrop__hot', 'Často hledané'));
    body.appendChild(el('span', 'okla-m-sdrop__price', price(p)));
    a.append(img, body);
    drop.appendChild(a);
