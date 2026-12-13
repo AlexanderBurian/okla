@@ -97,7 +97,7 @@
    while(cols<cards.length&&Math.abs(cards[cols].offsetTop-top0)<2)cols++;
    cols=Math.max(1,cols);
    var quota=Math.max(1,Math.round(cards.length/4));
-   var ok=cards.filter(function(c,i){return cols<2||i%cols!==cols-1});
+   var ok=cards.filter(function(c,i){return (cols<2||i%cols!==cols-1)&&!c.classList.contains('okc-nobuy')});
    ok.sort(function(a,b){return recommendationScore(a)-recommendationScore(b)});
    return {cards:cards,on:ok.slice(0,quota)};
   });
@@ -158,6 +158,16 @@
   if(now&&was>now&&prices){prod.classList.add('okc-is-sale');prices.parentNode.insertBefore(saleBox(now,was),prices.nextSibling);var img=p.querySelector('a.image');if(img)img.appendChild(disc(now,was))}
   else if(now&&prices&&isAction(prod)){prod.classList.add('okc-is-sale');prices.parentNode.insertBefore(plainBox(now),prices.nextSibling)}
   else if(now&&prices&&isNew(prod)){prod.classList.add('okc-is-sale');prices.parentNode.insertBefore(newBox(now),prices.nextSibling)}
+  /* a product the shop does not sell now (Shoptet: "Viditelný, nelze objednat" - its listing gives only a "Detail" link
+     and an out-of-stock offer): no cart button and no availability line - the card shows the product and its price only */
+  var offerEl=p.querySelector('[data-micro="offer"]'),tl=p.querySelector('.p-tools a.btn');
+  /* ... and a product marked "Připravujeme" (coming soon) is never sold from a listing, even where a cached listing
+     (the search) still carries Shoptet's cart form */
+  var av=p.querySelector('.availability'),soon=!!(av&&/^\s*Připravujeme\s*$/i.test(av.textContent));
+  if(soon||(offerEl&&/OutOfStock|Discontinued|SoldOut/i.test(offerEl.getAttribute('data-micro-availability')||'')&&tl&&/^\s*Detail\s*$/i.test(tl.textContent)&&!p.querySelector('.p-tools button'))){
+   prod.classList.add('okc-nobuy');var tools=p.querySelector('.p-tools');if(tools){tools.setAttribute('aria-hidden','true');[].forEach.call(tools.querySelectorAll('a,button,input'),function(x){x.setAttribute('tabindex','-1');if(x.tagName==='BUTTON')x.disabled=true})}
+   prod.setAttribute('data-okc','1');return;
+  }
   /* a "Do košíku" button where the listing has none */
   if(!p.querySelector('.p-tools button, .p-tools .btn')){
    var sku=p.querySelector('[data-micro="sku"]'),code=sku?sku.textContent.trim():'';
@@ -175,6 +185,13 @@
    else if(btn&&!btn.querySelector('span')){btn.appendChild(el('span','','Do košíku'))}
   }
   prod.setAttribute('data-okc','1');
+ }
+ /* the product page of such a product: no availability line, no "sold out" row (html.okla-nobuy) */
+ function detailNoBuy(){
+  var f=document.querySelector('.type-detail .p-detail form.pr-action');if(!f)return;
+  var info=f.querySelector('.p-info-wrapper');if(!info)return;
+  var buy=info.querySelector('.add-to-cart-button,.p-to-cart-block,button[type="submit"]');
+  document.documentElement.classList.toggle('okla-nobuy',!buy);
  }
  function enhanceAll(){document.querySelectorAll(CARDS+':not([data-okc])').forEach(function(c){try{enhance(c)}catch(e){}})}
 
@@ -199,7 +216,7 @@
     the scripts are still changing it (every read in between made the browser restyle the whole page) */
  function markSoon(){var q=window.__oklaBeforeReveal;if(q&&q.push){if(q.indexOf(mark)<0)q.push(mark);return}mark()}
  function ribbonsSoon(){var q=window.__oklaBeforeReveal;if(q&&q.push){if(q.indexOf(ribbons)<0)q.push(ribbons);return}ribbons()}
- function run(){enhanceAll();markSoon();ribbonsSoon()}
+ function run(){try{detailNoBuy()}catch(e){}enhanceAll();markSoon();ribbonsSoon()}
  var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(ribbons,200)});
  var t=0;function later(){clearTimeout(t);t=setTimeout(run,200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
