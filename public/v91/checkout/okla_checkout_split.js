@@ -48,8 +48,8 @@
  /* extras the customer can add to the order: real (hidden) products in the shop, ticked on the left under the
     free-delivery bar; the shop's own cart calls add and remove them, so price, order and invoice all carry them */
  var EXTRAS=[
-  {sku:'SLUZBA-EXPRES',priceId:491,name:'Expresní odeslání',text:'Balík předáme Zásilkovně ještě týž pracovní den (objednávky do 14:00).',price:'79\u00a0Kč'},
-  {sku:'SLUZBA-OCHRANA',priceId:494,name:'Extra ochrana balíku',text:'Zboží zabalíme do pevné krabice s ochrannou výplní.',price:'59\u00a0Kč'}
+  {sku:'SLUZBA-EXPRES',priceId:491,name:'Expresní odeslání',text:'Váš balík vždy odešleme jako první, přednostně před ostatními objednávkami.',price:'79\u00a0Kč'},
+  {sku:'SLUZBA-OCHRANA',priceId:494,name:'Extra ochrana balíku',text:'Nad rámec běžného balení: pevná krabice s ochrannou výplní.',price:'59\u00a0Kč'}
  ],EXTRAS_BY_SKU={};window.OKLA_CO_EXTRAS=EXTRAS;EXTRAS.forEach(function(x){EXTRAS_BY_SKU[x.sku]=x});
  var xBusy=0;
  function xPost(url,data){
