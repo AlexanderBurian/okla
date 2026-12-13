@@ -44,14 +44,11 @@
   [].forEach.call(document.querySelectorAll('.okla-co__form .cart-table'),function(t){t.style.setProperty('display','none','important')});
   var rows=[].slice.call(document.querySelectorAll('.okla-co__form .cart-table tr.removeable')),count=0,sum=0;
   var h='<div class="okla-co__items'+(rows.length>5?' okla-co__items--scroll':'')+'">';
-  rows.forEach(function(tr,i){
+  rows.forEach(function(tr){
    var img=tr.querySelector('.cart-p-image img'),q=parseInt((tr.querySelector('input.amount')||{}).value,10)||1;count+=q;
    var pr=txt(tr.querySelector('.p-total .price-final'));sum+=parseInt(pr.replace(/[^0-9]/g,''),10)||0;
-   /* the cart's own controls stay in the (hidden) cart block: these buttons press them */
-   h+='<div class="okla-co__item okla-co__item--edit" data-i="'+i+'"><span class="okla-co__pic">'+(img?'<img alt="" src="'+esc(img.currentSrc||img.src)+'">':'')+'</span>'+
-    '<span class="okla-co__mid"><span class="okla-co__name">'+esc(txt(tr.querySelector('.p-name .main-link')))+'</span>'+
-    '<span class="okla-co__ctl"><button type="button" class="okla-co__step" data-a="minus" aria-label="Snížit množství"'+(q<=1?' disabled':'')+'>−</button><span class="okla-co__n">'+q+'</span><button type="button" class="okla-co__step" data-a="plus" aria-label="Zvýšit množství">+</button></span></span>'+
-    '<span class="okla-co__end"><button type="button" class="okla-co__del" data-a="del" aria-label="Odebrat z košíku"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span class="okla-co__price">'+esc(pr)+'</span></span></div>';
+   h+='<div class="okla-co__item"><span class="okla-co__pic">'+(img?'<img alt="" src="'+esc(img.currentSrc||img.src)+'">':'')+'<b class="okla-co__qty">'+q+'</b></span>'+
+    '<span class="okla-co__name">'+esc(txt(tr.querySelector('.p-name .main-link')))+'</span><span class="okla-co__price">'+esc(pr)+'</span></div>';
   });
   h+='</div>';
   var money=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0Kč'};
@@ -71,12 +68,6 @@
   var keep=side.querySelector('.okla-co__coupon-in'),val=keep?keep.value:'';
   side.innerHTML=h;
   var inp=side.querySelector('.okla-co__coupon-in');inp.value=val;
-  if(!side.__oklaEdit){side.__oklaEdit=1;side.addEventListener('click',function(e){
-   var btn=e.target.closest&&e.target.closest('button[data-a]');if(!btn||btn.disabled)return;
-   var it=btn.closest('.okla-co__item'),tr=document.querySelectorAll('.okla-co__form .cart-table tr.removeable')[+it.getAttribute('data-i')];if(!tr)return;
-   var a=btn.getAttribute('data-a'),t=a==='del'?tr.querySelector('button.remove-item'):tr.querySelector(a==='plus'?'.okla-qty--plus, button.increase':'.okla-qty--minus, button.decrease');
-   if(!t)return;it.classList.add('is-busy');t.click();
-  })}
   side.querySelector('.okla-co__coupon').addEventListener('submit',function(e){
    e.preventDefault();var code=inp.value.trim();if(!code)return inp.focus();
    var src=document.querySelector('.okla-co__form .okla-coupon__input'),go=document.querySelector('.okla-co__form .okla-coupon__btn');
