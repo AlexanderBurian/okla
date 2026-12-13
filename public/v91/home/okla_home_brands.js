@@ -37,7 +37,7 @@
   var track=document.createElement('div');track.className='okla-slider-track okla-brands__track';
   brands.forEach(function(entry){
    var brand=entry[0],file=entry[1];
-   var link=document.createElement('a');link.className='okla-brands__item';link.href='/vyhledavani/?string='+encodeURIComponent(brand);link.setAttribute('data-brand',brand);link.setAttribute('aria-label','Produkty značky '+brand);
+   var link=document.createElement('a');link.className='okla-brands__item';link.href='/znacka/'+String(brand).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';link.setAttribute('data-brand',brand);link.setAttribute('aria-label','Produkty značky '+brand);
    /* every logo fetched at once (quietly, after the page's own pictures): lazy ones in a sideways row only started when
       swiped to and popped in late; each fades in once it has loaded */
    var logo=document.createElement('img');logo.className='okla-brands__logo';logo.loading='eager';logo.setAttribute('fetchpriority','low');logo.decoding='async';logo.draggable=false;logo.alt=brand;

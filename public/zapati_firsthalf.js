@@ -349,6 +349,8 @@ function revealAfterTranslation(){
    arriving - to start downloading its bundles) and once the page's HTML is complete (what is actually loaded). */
 function detectPage(){
 var body=document.body,path=location.pathname;
+/* a brand page (/znacka/...) is a product listing like a category: it gets the category look */
+if(body&&body.classList.contains('type-manufacturer-detail')&&!body.classList.contains('type-category'))body.classList.add('type-category','okla-brand-page');
 function bodyIs(re){return !!(body&&re.test(body.className))}
 var PAGE={
  all:true,

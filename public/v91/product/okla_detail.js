@@ -498,7 +498,7 @@ function productActions(buy,micro){
    var h1=q('h1',header);if(h1){h1.textContent=p.name;brandModel(h1,p.brand)}
    // Existing code is relocated, not erased. Do not output unverified manufacturer URLs.
    var code=q('.p-code',header);if(code)code.style.display='none';
-   if(p.brand){var bLink=el('a','ok86-brand','Vše od '+p.brand);bLink.href='/vyhledavani/?string='+encodeURIComponent(p.brand);header.before(bLink)}
+   if(p.brand){var bLink=el('a','ok86-brand','Vše od '+p.brand);bLink.href=(function(b){var a=document.querySelector('a[href*="/znacka/"]');if(a){var m=(a.getAttribute('href')||'').match(/\/znacka\/[^/?#]+\//);if(m)return m[0]}return '/znacka/'+String(b).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/'})(p.brand);header.before(bLink)}
    var noRating=rating&&q('.stars-label',rating);if(noRating&&/neohodnoceno/i.test(noRating.textContent))noRating.textContent='Zatím bez hodnocení';
    // Five filled decorative stars only when no verified customer rating exists.
    if(noRating&&/bez hodnocení|neohodnoceno/i.test(noRating.textContent)){

@@ -42,7 +42,9 @@
   return '<a class="okla-brand__card" href="'+esc(path(p.url))+'"><span class="okla-brand__pic">'+(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy">':'')+'</span>'+
    '<span class="okla-brand__name">'+esc(p.name)+'</span><span class="okla-brand__row"><strong>'+price(p.price)+'</strong>'+(p.available===false?'<em class="is-out">Připravujeme</em>':'<em>Skladem</em>')+'</span></a>';
  }
+ function oklaBrandUrl(b){var a=document.querySelector('a[href*="/znacka/"]');if(a){var m=(a.getAttribute('href')||'').match(/\/znacka\/[^/?#]+\//);if(m)return m[0]}return '/znacka/'+String(b).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/'}
  function build(pane,brand){
+  var burl=oklaBrandUrl(brand);
   var info=B[brand.toLowerCase()];
   var adminP=pane.querySelector('p');var adminText=adminP?adminP.textContent.trim():'';
   var adminLinks=[].slice.call(pane.querySelectorAll('li a[href]')).map(function(a){return {name:a.textContent.trim(),url:a.getAttribute('href')}});
@@ -53,7 +55,7 @@
    '<div class="okla-brand__body"><p class="okla-brand__text">'+esc(text)+'</p>'+
    '<dl class="okla-brand__facts">'+((info&&info.facts)||[]).map(function(f){return '<div><dt>'+esc(f[0])+'</dt><dd>'+esc(f[1])+'</dd></div>'}).join('')+'<div class="okla-brand__count"><dt>V nabídce Okla.cz</dt><dd data-okla-brand-count>…</dd></div></dl></div>'+
    '<div class="okla-brand__more" hidden><h3>Další produkty '+esc(brand)+'</h3><div class="okla-brand__grid"></div>'+
-   '<a class="okla-brand__all" href="/vyhledavani/?string='+encodeURIComponent(brand.split(' ')[0])+'">Vše od '+esc(brand)+'</a></div></div>';
+   '<a class="okla-brand__all" href="'+burl+'">Vše od '+esc(brand)+'</a></div></div>';
   pane.innerHTML=h;
   var fill=function(){
    var list=own(brand,info),more=pane.querySelector('.okla-brand__more'),grid=pane.querySelector('.okla-brand__grid'),cnt=pane.querySelector('[data-okla-brand-count]');
@@ -75,7 +77,7 @@
  function fixBrandLinks(){
   [].slice.call(document.querySelectorAll('a[href^="/znacka/"],a[href*="okla.cz/znacka/"]')).forEach(function(a){
    var n=(a.textContent||'').replace(/^\s*Značka:\s*/i,'').trim()||decodeURIComponent((a.getAttribute('href').split('/znacka/')[1]||'').replace(/\/.*$/,'').replace(/-/g,' '));
-   a.setAttribute('href','/vyhledavani/?string='+encodeURIComponent(n.split(' ')[0]));
+   /* brand pages are on now: the native /znacka/ link stays */ void n;
   });
  }
  function run(){
