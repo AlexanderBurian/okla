@@ -13,7 +13,7 @@
   en:{title:'Need advice?',text:'Our assistant answers right away, weekends too.',btn:'Ask the assistant',or:'or write to'},
   hu:{title:'Segítség kell?',text:'Asszisztensünk azonnal válaszol, hétvégén is.',btn:'Kérdezze az asszisztenst',or:'vagy írjon ide:'}
  };
- var MAIL='podpora@okla.cz';
+ var MAIL='info@okla.cz';
  function words(){var l=(window.oklaLang&&window.oklaLang.current)||window.OKLA_LANG||document.documentElement.getAttribute('data-okla-lang')||'cs';return TEXT[l]||TEXT.cs}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  /* open the assistant: its own launcher button inside <okla-ai-chat> (open shadow root) */

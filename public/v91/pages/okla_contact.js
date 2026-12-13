@@ -12,7 +12,7 @@
  function IMG(f){return BASE+'v91/img/contact/'+f}
  var ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
 
- var MAIL='podpora@okla.cz';
+ var MAIL='info@okla.cz';
  var ENDPOINT='/action/MailForm/SendEmail/';
  var FORM_ID='1';
  var CONSENT_ID='40';
@@ -176,7 +176,7 @@
   wrap.innerHTML=HTML;
   var node=wrap.firstChild;
   host.insertBefore(node,host.firstChild);
-  document.title='Kontakty · Okla.cz';
+  /* the tab title stays the one set in Shoptet */
   wire(node);
   /* Footer deep links: open the actual contact form with a relevant subject.
      The form is added by JavaScript, so the browser's initial hash jump is too early. */

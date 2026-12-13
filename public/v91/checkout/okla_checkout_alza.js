@@ -124,7 +124,7 @@
    '<h2 class="okla-cart-aside__title">Potřebujete poradit?</h2><p class="okla-help__lead">Pomůžeme s výběrem i s objednávkou.</p>'+
    '<div class="okla-help__body"><ul class="okla-help__list">'+
     row('/kontakt/',ICON.chat,'Napsat podpoře','Formulář na webu')+
-    row('mailto:podpora@okla.cz',ICON.mail,'podpora@okla.cz','Odpovíme e-mailem')+
+    row('mailto:info@okla.cz',ICON.mail,'info@okla.cz','Odpovíme e-mailem')+
     row('/jak-nakupovat/',ICON.help,'Jak nakupovat','Doprava a platba')+
    '</ul><img class="okla-help__cat" src="'+(window.__oklaAssetBase||'')+'v91/img/okla-manul-avatar.webp" alt="" loading="lazy" decoding="async"></div></section>';
  }

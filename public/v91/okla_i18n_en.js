@@ -51,7 +51,7 @@
   'Přidávám…':'Adding…','Domů':'Home','Katalog':'Catalogue','Košík':'Cart','Menu':'Menu','Všechny kategorie':'All categories','Zobrazit další produkty':'Show more products','Bez recenzí':'No reviews','Zatím bez hodnocení':'No reviews yet','Podrobnosti hodnocení':'Rating details','Značka:':'Brand:',
   'Zobrazit celý popis':'Show the full description','Měrná cena:':'Unit price:','Množství':'Quantity','Přidat do košíku':'Add to cart',
   'Odstoupení od smlouvy do 14 dnů':'14-day right of withdrawal','Zákonná odpovědnost za vady 24 měsíců':'24-month statutory warranty',
-  'Doprava a platba si vyberete v košíku':'You choose shipping and payment in the cart','Poradíme: podpora@okla.cz':'We can help: podpora@okla.cz',
+  'Doprava a platba si vyberete v košíku':'You choose shipping and payment in the cart','Poradíme: info@okla.cz':'We can help: info@okla.cz',
   'Tisk':'Print','Zeptat se':'Ask','Sdílet':'Share','Zavřít':'Close','Recenze':'Reviews','Parametry':'Specifications','Diskuze':'Discussion','Popis':'Description',
   'Detailní popis produktu':'Detailed product description','Ilustrační zobrazení funkce':'Illustration of the feature','Ilustrační zobrazení použití':'Illustration of use',
   'Buďte první, kdo napíše příspěvek k této položce.':'Be the first to write a comment about this item.','Přidat komentář':'Add a comment',

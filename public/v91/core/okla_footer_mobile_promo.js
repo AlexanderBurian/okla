@@ -16,7 +16,7 @@
   if(!column.querySelector('.okla-promo-mobile-mail')){
    var a=document.createElement('a');
    a.className='okla-promo-mobile-mail';
-   a.href=qr.getAttribute('href')||'mailto:podpora@okla.cz';
+   a.href=qr.getAttribute('href')||'mailto:info@okla.cz';
    a.rel='nofollow';
    a.setAttribute('aria-label','Napsat e-mail podpoře Okla');
    a.textContent='Napsat podpoře';

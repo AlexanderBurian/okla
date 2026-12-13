@@ -48,7 +48,7 @@ describe("odkazy v odpovědi", () => {
   it("známé stránky, úvod a e-mail podpory nechá", () => {
     expect(resolveLinks("[Vrácení zboží](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/)", table)).toBe("[Vrácení zboží](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/)");
     expect(resolveLinks("[OKLA](https://www.okla.cz/)", table)).toBe("[Okla](https://www.okla.cz/)");
-    expect(resolveLinks("[podpora@okla.cz](mailto:podpora@okla.cz)", table)).toBe("[podpora@okla.cz](mailto:podpora@okla.cz)");
+    expect(resolveLinks("[info@okla.cz](mailto:info@okla.cz)", table)).toBe("[info@okla.cz](mailto:info@okla.cz)");
   });
   it("přesný název produktu jen tučně udělá odkazem, i když přijde po kouscích", async () => {
     expect(resolveLinks("Zkuste **Flipper Zero** nebo **něco jiného**.", table)).toBe("Zkuste [Flipper Zero](https://www.okla.cz/flipper-zero/) nebo **něco jiného**.");

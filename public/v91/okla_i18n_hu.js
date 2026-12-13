@@ -51,7 +51,7 @@
   'Přidávám…':'Hozzáadás…','Domů':'Főoldal','Katalog':'Katalógus','Košík':'Kosár','Menu':'Menü','Všechny kategorie':'Összes kategória','Zobrazit další produkty':'További termékek megjelenítése','Bez recenzí':'Nincs értékelés','Zatím bez hodnocení':'Még nincs értékelés','Podrobnosti hodnocení':'Az értékelés részletei','Značka:':'Márka:',
   'Zobrazit celý popis':'A teljes leírás megtekintése','Měrná cena:':'Egységár:','Množství':'Mennyiség','Přidat do košíku':'Kosárba',
   'Odstoupení od smlouvy do 14 dnů':'14 napos elállási jog','Zákonná odpovědnost za vady 24 měsíců':'24 hónapos törvényes szavatosság',
-  'Doprava a platba si vyberete v košíku':'A szállítást és a fizetést a kosárban választja ki','Poradíme: podpora@okla.cz':'Segítünk: podpora@okla.cz',
+  'Doprava a platba si vyberete v košíku':'A szállítást és a fizetést a kosárban választja ki','Poradíme: info@okla.cz':'Segítünk: info@okla.cz',
   'Tisk':'Nyomtatás','Zeptat se':'Kérdés','Sdílet':'Megosztás','Zavřít':'Bezárás','Recenze':'Vélemények','Parametry':'Paraméterek','Diskuze':'Hozzászólások','Popis':'Leírás',
   'Detailní popis produktu':'Részletes termékleírás','Ilustrační zobrazení funkce':'A funkció illusztrációja','Ilustrační zobrazení použití':'A használat illusztrációja',
   'Buďte první, kdo napíše příspěvek k této položce.':'Legyen az első, aki hozzászól ehhez a termékhez.','Přidat komentář':'Hozzászólás írása',

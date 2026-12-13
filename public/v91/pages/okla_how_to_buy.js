@@ -84,7 +84,7 @@
   '<div class="ohb-sec ohb-sec--white"><div class="ohb-wrap"><div class="ohb-help">'+
    '<span class="ohb-help__ic">'+ic(I.chat)+'</span>'+
    '<div class="ohb-help__text"><h2>Nevíte si rady?</h2><p>Napište nám a poradíme s výběrem i s objednávkou.</p></div>'+
-   '<a class="ohb-btn" href="mailto:podpora@okla.cz">'+ic(I.mail)+'<span>podpora@okla.cz</span></a>'+
+   '<a class="ohb-btn" href="mailto:info@okla.cz">'+ic(I.mail)+'<span>info@okla.cz</span></a>'+
   '</div></div></div>'+
   '<div class="ohb-sec ohb-sec--white ohb-news"><div class="ohb-wrap" id="ohb-news"></div></div>'+
  '</section>';

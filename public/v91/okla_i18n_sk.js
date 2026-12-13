@@ -51,7 +51,7 @@
   'Přidávám…':'Pridávam…','Domů':'Domov','Katalog':'Katalóg','Košík':'Košík','Menu':'Menu','Všechny kategorie':'Všetky kategórie','Zobrazit další produkty':'Zobraziť ďalšie produkty','Bez recenzí':'Bez recenzií','Zatím bez hodnocení':'Zatiaľ bez hodnotenia','Podrobnosti hodnocení':'Podrobnosti hodnotenia','Značka:':'Značka:',
   'Zobrazit celý popis':'Zobraziť celý popis','Měrná cena:':'Merná cena:','Množství':'Množstvo','Přidat do košíku':'Pridať do košíka',
   'Odstoupení od smlouvy do 14 dnů':'Odstúpenie od zmluvy do 14 dní','Zákonná odpovědnost za vady 24 měsíců':'Zákonná zodpovednosť za vady 24 mesiacov',
-  'Doprava a platba si vyberete v košíku':'Dopravu a platbu si vyberiete v košíku','Poradíme: podpora@okla.cz':'Poradíme: podpora@okla.cz',
+  'Doprava a platba si vyberete v košíku':'Dopravu a platbu si vyberiete v košíku','Poradíme: info@okla.cz':'Poradíme: info@okla.cz',
   'Tisk':'Tlač','Zeptat se':'Opýtať sa','Sdílet':'Zdieľať','Zavřít':'Zavrieť','Recenze':'Recenzie','Parametry':'Parametre','Diskuze':'Diskusia','Popis':'Popis',
   'Detailní popis produktu':'Detailný popis produktu','Ilustrační zobrazení funkce':'Ilustračné zobrazenie funkcie','Ilustrační zobrazení použití':'Ilustračné zobrazenie použitia',
   'Buďte první, kdo napíše příspěvek k této položce.':'Buďte prvý, kto napíše príspevok k tejto položke.','Přidat komentář':'Pridať komentár',

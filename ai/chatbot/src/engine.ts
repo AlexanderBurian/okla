@@ -77,10 +77,10 @@ export function mockAnswer(context: Pick<ChatContext, "message" | "knowledge" | 
   if (/^(ahoj|dobry den|cau|zdravim|hello|hi|dobry vecer|nazdar)( .{0,12})?$/.test(q)) return "Dobrý den, jsem **Okla poradce**. Pomůžu vám vybrat elektroniku, porovnat produkty nebo zodpovím dotazy k nákupu. Co hledáte?";
   if (/^(diky|dekuji|super|dik|ok|okay|jasne)\b/.test(q) && q.length < 30) return "Rádo se stalo. Kdybyste potřebovali ještě s něčím poradit, jsem tady.";
   if (/kde.*(balik|objednav|zasilk)|stav.*objednav|sledov.*zasil|objednav.*(stav|dorazi)/.test(q)) {
-    return "K objednávkám nemám přístup. Stav zjistíte na stránce [Stav objednávky](https://www.okla.cz/stav-objednavky/), případně vám pomůže podpora na [podpora@okla.cz](mailto:podpora@okla.cz).";
+    return "K objednávkám nemám přístup. Stav zjistíte na stránce [Stav objednávky](https://www.okla.cz/stav-objednavky/), případně vám pomůže podpora na [info@okla.cz](mailto:info@okla.cz).";
   }
   if (/nafoukl|nafouknut|tece|zapach|kour|hori/.test(q) && /bateri|akumul|zarizen|nabij/.test(q)) {
-    return "Zařízení prosím dál nepoužívejte ani nenabíjejte a nechte ho na bezpečném místě. Ozvěte se na [podpora@okla.cz](mailto:podpora@okla.cz), domluvíme bezpečné předání.";
+    return "Zařízení prosím dál nepoužívejte ani nenabíjejte a nechte ho na bezpečném místě. Ozvěte se na [info@okla.cz](mailto:info@okla.cz), domluvíme bezpečné předání.";
   }
 
   /* questions about buying: answer from the shop's own pages */
@@ -110,7 +110,7 @@ export function mockAnswer(context: Pick<ChatContext, "message" | "knowledge" | 
     const asked = normalize(message).split(" ").filter((w) => w.length > 4 && !/^(tento|tenhle|tahle|tohle|toto|jaky|jaka|jake|ktery|muze|umi|dokaze|prosim)$/.test(w));
     const lines = best(item.content, message, 2);
     const covered = asked.length === 0 || lines.some((line) => asked.some((w) => normalize(line).includes(w.length >= 6 ? w.slice(0, -2) : w)));
-    if (!covered) return `V popisu produktu ${link(item)} tuhle informaci nevidím, takže ji nechci odhadovat. Rád ji ověřím přes podporu na [podpora@okla.cz](mailto:podpora@okla.cz), nebo vám mezitím shrnu, co produkt umí.`;
+    if (!covered) return `V popisu produktu ${link(item)} tuhle informaci nevidím, takže ji nechci odhadovat. Rád ji ověřím přes podporu na [info@okla.cz](mailto:info@okla.cz), nebo vám mezitím shrnu, co produkt umí.`;
     return `${lines.join(" ")}\n\n${link(item)}${priceOf(item) ? `, ${priceOf(item)}` : ""}`;
   };
 

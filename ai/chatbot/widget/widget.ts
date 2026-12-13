@@ -751,7 +751,7 @@ import {
   function showAssistantInfo() {
     if (busy) return;
     beginConversation();
-    const text = "Jsem **Okla poradce**, virtuální asistent s umělou inteligencí.\n\n- Pomohu vám vybrat elektroniku podle použití, rozpočtu a požadovaných funkcí.\n- Vysvětlím vlastnosti produktů a poradím s informacemi o nákupu z dostupných podkladů.\n- Nemám přístup k vašim objednávkám ani zákaznickému účtu. S konkrétní objednávkou pomůže [podpora@okla.cz](mailto:podpora@okla.cz).\n\nMoje odpovědi mohou obsahovat chyby. Aktuální cenu, dostupnost a důležité parametry si ověřte na stránce produktu. Do chatu neposílejte osobní ani platební údaje.\n\n**S čím vám mohu pomoci?**";
+    const text = "Jsem **Okla poradce**, virtuální asistent s umělou inteligencí.\n\n- Pomohu vám vybrat elektroniku podle použití, rozpočtu a požadovaných funkcí.\n- Vysvětlím vlastnosti produktů a poradím s informacemi o nákupu z dostupných podkladů.\n- Nemám přístup k vašim objednávkám ani zákaznickému účtu. S konkrétní objednávkou pomůže [info@okla.cz](mailto:info@okla.cz).\n\nMoje odpovědi mohou obsahovat chyby. Aktuální cenu, dostupnost a důležité parametry si ověřte na stránce produktu. Do chatu neposílejte osobní ani platební údaje.\n\n**S čím vám mohu pomoci?**";
     const message = addAssistantMessage(text);
     completeAssistantMessage(message, new Date());
     history.push({ role: "assistant", content: text });

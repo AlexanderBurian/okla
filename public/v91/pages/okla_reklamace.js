@@ -12,7 +12,7 @@
  if(window.__oklaReklamaceV1)return;
  window.__oklaReklamaceV1=true;
 
- var MAIL='podpora@okla.cz';
+ var MAIL='info@okla.cz';
  var POLICY='/reklamacni-rad/';
  var ENDPOINT='/action/MailForm/SendEmail/';
  var FORM_ID='1';

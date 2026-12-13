@@ -246,7 +246,7 @@ app.get("/assets/okla-mobile-assistant-glyph-v1.png", async (_request, reply) =>
         const text = cachedAnswer(key) as string;
         for (let i = 0; i < text.length; i += 48) reply.raw.write(sse("token", { text: text.slice(i, i + 48) }));
       } else if (isPersonalOrderRequest(input.message)) {
-        reply.raw.write(sse("token", { text: "Ke konkrétní objednávce nemám přístup. Kvůli ochraně soukromí sem neposílejte číslo objednávky ani osobní údaje. Napište prosím na [podpora@okla.cz](mailto:podpora@okla.cz)." }));
+        reply.raw.write(sse("token", { text: "Ke konkrétní objednávce nemám přístup. Kvůli ochraně soukromí sem neposílejte číslo objednávky ani osobní údaje. Napište prosím na [info@okla.cz](mailto:info@okla.cz)." }));
       } else if (!(engine instanceof MockEngine) && !llmBudget.take()) {
         reply.raw.write(sse("error", { code: "rate_limited", message: "AI služba je dočasně vytížená. Zkuste to prosím za chvíli." }));
       } else if (!(await (async () => {

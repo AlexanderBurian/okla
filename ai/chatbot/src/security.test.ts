@@ -65,7 +65,7 @@ describe("security hardening", () => {
     expect(resolveLinks("[a](https://evil.example/x y)", table)).toBe("a");
     expect(resolveLinks(`[a](https://evil.example/${"x".repeat(400)})`, table)).toBe("a");
     expect(resolveLinks("[a](mailto:x@evil.com )", table)).toBe("a");
-    expect(resolveLinks("[podpora](mailto:podpora@okla.cz)", table)).toBe("[podpora](mailto:podpora@okla.cz)");
+    expect(resolveLinks("[podpora](mailto:info@okla.cz)", table)).toBe("[podpora](mailto:info@okla.cz)");
   });
 
   it("health shows no provider error texts and every answer carries nosniff", async () => {

@@ -98,9 +98,9 @@ function mount(){
  document.body.classList.add('okla-newsroom-page');
  var root=document.createElement('section');
  root.className='okla-newsroom';
- root.setAttribute('aria-label','Newsroom Okla.cz');
+ root.setAttribute('aria-label','Novinky a návody Okla.cz');
  root.innerHTML='<header class="nr-hero">'
-  +'<h1 class="nr-title">Newsroom</h1>'
+  +'<h1 class="nr-title">Novinky a návody</h1>'
   +'<p class="nr-lead">Průvodci a návody k produktům z nabídky Okla.cz. Hledejte podle slova nebo kategorie.</p>'
   +'<div class="nr-controls">'
   +'<label class="nr-field"><span class="nr-sr">Hledat článek</span><input type="search" placeholder="Hledat článek" autocomplete="off">'+ICON.search+'</label>'

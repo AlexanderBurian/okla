@@ -527,6 +527,21 @@ function warmNext(){
 }
 
 function main(){
+/* The shop's own top menu (Shoptet > Menu) also lists information pages (O nás, Kontakt, Doprava a platba, Novinky...)
+   for search engines. Okla's category bar, catalogue and menus read the menu as categories, so those page links move
+   into their own list inside the same (hidden) navigation before anything reads it. */
+(function(){
+ var ul=document.querySelector('#navigation .menu-level-1');if(!ul)return;
+ var PAGE=/^\/(o-nas|kontakt|obchodni-podminky|doprava-a-platba|nase-novinky|novinky|jak-nakupovat|reklamacni-rad|vraceni-zbozi-a-odstoupeni|podminky-ochrany-osobnich-udaju|podminky-reklamnich-akci|prohlaseni-o-pristupnosti|stav-objednavky|prodejni-sit|newsroom)\/$/i;
+ var pages=null;
+ [].slice.call(ul.children).forEach(function(li){
+  var a=li.querySelector(':scope>a[href]');if(!a)return;
+  var h=a.getAttribute('href').replace(/^https?:\/\/[^/]+/i,'');
+  if(!PAGE.test(h))return;
+  if(!pages){pages=document.createElement('ul');pages.className='okla-nav-pages';ul.parentNode.appendChild(pages)}
+  pages.appendChild(li);
+ });
+})();
 /* ---- 5. Loading ----------------------------------------------------------------------------------------------- */
 function loadAi(){
  if(window.__oklaAiWidgetLoader||document.querySelector('okla-ai-chat'))return;

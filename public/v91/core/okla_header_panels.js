@@ -15,7 +15,7 @@
  'use strict';
  if(window.oklaHeaderPanels)return;
  var PC=window.matchMedia('(min-width:992px)');
- var MAIL='podpora@okla.cz';
+ var MAIL='info@okla.cz';
  var T={
   cs:{close:'Zavřít',stay:'Pokračovat v nákupu',stayLink:'Nebo pokračovat v nákupu',
    orders:'Stav objednávky',ordersLead:'Zadejte číslo zásilky a PSČ z doručovací adresy. Číslo zásilky najdete v e-mailu „Odeslaná zásilka“.',

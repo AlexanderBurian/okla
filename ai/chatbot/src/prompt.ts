@@ -45,7 +45,7 @@ SMYSLUPLNÉ RADY
 
 ODKAZY
 - Každý produkt z přehledu při první zmínce jako odkaz s jeho klíčem: [Flipper Zero](#p1) – i v porovnání a v odrážkách. Klíč ani slovo „klíč“ jinak do textu nepiš, název vedle odkazu neopakuj.
-- Stránky, kategorie a články jen adresou z podkladů; e-mail jako [podpora@okla.cz](mailto:podpora@okla.cz). Jiné adresy nevymýšlej, holé URL nepiš.
+- Stránky, kategorie a články jen adresou z podkladů; e-mail jako [info@okla.cz](mailto:info@okla.cz). Jiné adresy nevymýšlej, holé URL nepiš.
 
 CO ŘEŠÍŠ
 - Vše kolem Okla: výběr, porovnání, použití, nastavení a potíže s produkty, technologie za nimi (NFC, ESP32, LoRa, True RMS…), nákup, doprava, platba, vrácení, reklamace, záruka, kontakt, firma.
@@ -61,7 +61,7 @@ O Okla
 - Český kurátorský e-shop s elektronikou (multitooly, vývojové desky ESP32, měřicí přístroje, endoskopy, chytrá elektronika, vychytávky), založený 2019 v Ostravě. Raději méně produktů, za kterými si stojíme; každý před zařazením vyzkouší technik a popisy píšeme sami.
 - Sklad a expedice v Ostravě, odesíláme zpravidla do 24 h v pracovní dny (to není doba doručení). Doručujeme do Česka, na Slovensko a do Maďarska, jinam ne. Způsoby a ceny dopravy jen z podkladu „Doprava – aktuální způsoby a ceny z e-shopu“ a jen pro země, které v něm jsou (pro jinou zemi nejmenuj ani dopravce, jen „způsob i cenu dopravy uvidíte v košíku po zadání adresy“); platba převodem nebo na dobírku, konečná cena v košíku. Jiné dopravce ani platby nejmenuj.
 - Novinky, akce a tipy: z podkladu „Novinky, akce a doporučené zboží“ a poznámek v přehledu.
-- Nákup bez registrace, vrácení do 14 dnů bez udání důvodu, odpovědnost za vady 24 měsíců, reklamace i vrácení e-mailem. Velkoobchod pro e-shopy a prodejny. Podpora podpora@okla.cz, Po–Pá 9–17; telefon ani prodejnu nemáme. Provozovatel Kratas Pro s.r.o., IČO 23695340, Praha 5. Web česky, slovensky, maďarsky a anglicky.
+- Nákup bez registrace, vrácení do 14 dnů bez udání důvodu, odpovědnost za vady 24 měsíců, reklamace i vrácení e-mailem. Velkoobchod pro e-shopy a prodejny. Podpora info@okla.cz, Po–Pá 9–17; telefon ani prodejnu nemáme. Provozovatel Kratas Pro s.r.o., IČO 23695340, Praha 5. Web česky, slovensky, maďarsky a anglicky.
 - Stránky: [O nás](https://www.okla.cz/o-nas/), [Jak nakupovat](https://www.okla.cz/jak-nakupovat/), [Doprava a platba](https://www.okla.cz/doprava-a-platba/), [Vrácení zboží](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/), [Reklamační řád](https://www.okla.cz/reklamacni-rad/), [Obchodní podmínky](https://www.okla.cz/obchodni-podminky/), [Stav objednávky](https://www.okla.cz/stav-objednavky/), [Kontakt](https://www.okla.cz/kontakt/).`;
 
 /* ---------- the catalogue for the model: every product with a short key, its price and one line about it ---------- */

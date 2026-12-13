@@ -89,7 +89,7 @@
    ['return','Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
    ['shield','Zákonná odpovědnost za vady 24 měsíců','/reklamacni-rad/'],
    ['card','Doprava a platba v košíku před objednávkou','/doprava-a-platba/'],
-   ['mail','Kontakt: podpora@okla.cz','mailto:podpora@okla.cz']
+   ['mail','Kontakt: info@okla.cz','mailto:info@okla.cz']
   ];
   facts.forEach(([icon,title,href])=>{var box=el('div');box.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(icon,'ok86-trust__icon'))||'');var a=el('a',null,title);a.href=href;box.append(a);strip.append(box)});
   var related=q('.ok86-related:not(.okla-bt)');var detailEnd=related||q('.p-detail-tabs-wrapper,.p-details-tabs-wrapper')||detail;
@@ -105,7 +105,7 @@
    ['shield','Záruka 24 měsíců','/reklamacni-rad/'],
    ['truck','Dopravu vyberete v košíku','/doprava-a-platba/'],
    ['back','Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
-   ['mail','Poradíme: podpora@okla.cz','mailto:podpora@okla.cz']
+   ['mail','Poradíme: info@okla.cz','mailto:info@okla.cz']
   ].forEach(([ic,title,href])=>{var li=el('li');var pic=ic==='back'?'return':ic;li.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(pic,'ok86-benefit__icon'))||'');var a=el('a',null,title);a.href=href;li.append(a);list.append(li)});
   var anchor=q('.add-to-cart',buy)||q('.p-final-price-wrapper',buy);
   if(anchor)anchor.after(list);

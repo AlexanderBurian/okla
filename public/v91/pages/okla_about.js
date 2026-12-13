@@ -80,7 +80,7 @@
        bizli('Skladová dostupnost a expedice z Ostravy do 24 hodin')+
        bizli('Osobní kontakt a poradenství, žádné call centrum')+
      '</ul>'+
-     '<a class="oka-btn oka-btn--white" href="mailto:podpora@okla.cz?subject=Velkoobchodn%C3%AD%20spolupr%C3%A1ce">Chci spolupracovat'+ARROW+'</a>'+
+     '<a class="oka-btn oka-btn--white" href="mailto:info@okla.cz?subject=Velkoobchodn%C3%AD%20spolupr%C3%A1ce">Chci spolupracovat'+ARROW+'</a>'+
    '</div></div>'+
  '</div>'+
 
@@ -208,7 +208,7 @@
   wrap.innerHTML=HTML;
   var node=wrap.firstChild;
   host.insertBefore(node,host.firstChild);
-  document.title='O nás · Okla.cz';
+  /* the tab title stays the one set in Shoptet */
   initMap();
   initCounters();
   initCarousel();

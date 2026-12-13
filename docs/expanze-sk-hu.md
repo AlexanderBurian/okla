@@ -54,7 +54,7 @@ Stávající stav e‑shopu: existují **Obchodní podmínky, Doprava a platba, 
 - Náležitosti dokladu dle předpisů dané země.
 
 ### 9. Kontakt a podpora
-- Uvést, v jakých jazycích poskytujete podporu (podpora@okla.cz). Pokud SK/HU zákazníci píší v místním jazyce, zajistit odpovídání (AI chatbot už odpovídá dle jazyka webu).
+- Uvést, v jakých jazycích poskytujete podporu (info@okla.cz). Pokud SK/HU zákazníci píší v místním jazyce, zajistit odpovídání (AI chatbot už odpovídá dle jazyka webu).
 
 ---
 
@@ -77,7 +77,7 @@ Do české verze doplňte (ideálně do úvodu a do části „Stížnosti, spor
 #### 2B‑1. Obchodné podmienky
 
 **Obchodné podmienky**
-DIČ: CZ23695340 | IČO: 23695340 | Okla.cz – Kratas Pro s.r.o. | E‑mail: podpora@okla.cz
+DIČ: CZ23695340 | IČO: 23695340 | Okla.cz – Kratas Pro s.r.o. | E‑mail: info@okla.cz
 
 **Predaj a zmluvné strany**
 Predávajúcim je spoločnosť Kratas Pro s.r.o., Petržílkova 2583/15, Stodůlky, 158 00 Praha 5, Česká republika, zapísaná na Mestskom súde v Prahe, sp. zn. C 431005, prevádzkujúca internetový obchod Okla.cz. Kupujúcim je osoba, ktorá si v e‑shope objedná tovar. Spotrebiteľom je fyzická osoba, ktorá nenakupuje v rámci podnikania alebo výkonu povolania.
@@ -97,22 +97,22 @@ Zaplatiť možno iba metódami zobrazenými v košíku (podrobnosti na stránke 
 Spôsoby a ceny dopravy a predpokladaný termín sa zobrazujú pri objednávke. Ak nie je dohodnuté inak, dodáme tovar bez zbytočného odkladu, najneskôr do 30 dní od uzavretia zmluvy. Pri prevzatí odporúčame skontrolovať neporušenosť zásielky; neoznámenie poškodenia nezbavuje spotrebiteľa zákonných práv zo zodpovednosti za vady.
 
 **Zodpovednosť za vady (reklamácie)**
-Tovar musí zodpovedať dohodnutým vlastnostiam a zákonným požiadavkám. Spotrebiteľ môže vytknúť vadu, ktorá sa prejaví **do 24 mesiacov** od prevzatia. Spotrebiteľ môže spravidla požadovať opravu alebo výmenu, prípadne zľavu alebo odstúpenie za zákonných podmienok. Reklamáciu uplatníte na podpora@okla.cz; vybavíme ju vrátane informovania o výsledku najneskôr do 30 dní. Podrobnosti uvádza Reklamačný poriadok. ⚠️ *(SK úprava zodpovednosti za vady — zákon č. 108/2024 Z. z. o ochrane spotrebiteľa účinný od 1. 7. 2024 — overiť aktuálne znenie a lehoty u právnika.)*
+Tovar musí zodpovedať dohodnutým vlastnostiam a zákonným požiadavkám. Spotrebiteľ môže vytknúť vadu, ktorá sa prejaví **do 24 mesiacov** od prevzatia. Spotrebiteľ môže spravidla požadovať opravu alebo výmenu, prípadne zľavu alebo odstúpenie za zákonných podmienok. Reklamáciu uplatníte na info@okla.cz; vybavíme ju vrátane informovania o výsledku najneskôr do 30 dní. Podrobnosti uvádza Reklamačný poriadok. ⚠️ *(SK úprava zodpovednosti za vady — zákon č. 108/2024 Z. z. o ochrane spotrebiteľa účinný od 1. 7. 2024 — overiť aktuálne znenie a lehoty u právnika.)*
 
 **Odstúpenie od zmluvy do 14 dní**
-Spotrebiteľ môže od zmluvy uzavretej na diaľku odstúpiť bez uvedenia dôvodu **do 14 dní** od prevzatia tovaru. Odstúpenie pošlite na podpora@okla.cz alebo písomne na sídlo predávajúceho; môžete použiť vzorový formulár (nie je povinný). Tovar vráťte najneskôr do 14 dní od odstúpenia. Peniaze vrátime vrátane najlacnejšieho ponúkaného spôsobu dopravy najneskôr do 14 dní od prijatia odstúpenia; môžeme ich zadržať do vrátenia tovaru alebo preukázania jeho odoslania. Priame náklady na vrátenie znáša spravidla spotrebiteľ. Výnimky z práva na odstúpenie ustanovuje zákon. ⚠️ *(SK: § výnimiek podľa zákona č. 108/2024 Z. z. — overiť.)*
+Spotrebiteľ môže od zmluvy uzavretej na diaľku odstúpiť bez uvedenia dôvodu **do 14 dní** od prevzatia tovaru. Odstúpenie pošlite na info@okla.cz alebo písomne na sídlo predávajúceho; môžete použiť vzorový formulár (nie je povinný). Tovar vráťte najneskôr do 14 dní od odstúpenia. Peniaze vrátime vrátane najlacnejšieho ponúkaného spôsobu dopravy najneskôr do 14 dní od prijatia odstúpenia; môžeme ich zadržať do vrátenia tovaru alebo preukázania jeho odoslania. Priame náklady na vrátenie znáša spravidla spotrebiteľ. Výnimky z práva na odstúpenie ustanovuje zákon. ⚠️ *(SK: § výnimiek podľa zákona č. 108/2024 Z. z. — overiť.)*
 
 **Ochrana osobných údajov**
 Údaje potrebné na vybavenie objednávky spracúvame v súlade s GDPR. Podrobnosti uvádza stránka Ochrana osobných údajov.
 
 **Sťažnosti a riešenie sporov**
-V prípade nespokojnosti nám napíšte na podpora@okla.cz. Spotrebiteľský spor môže riešiť mimosúdne **Slovenská obchodná inšpekcia (SOI)** ⚠️ *(doplniť adresu/odkaz)*. Zmluva sa riadi českým právom; tým nie sú dotknuté práva spotrebiteľa podľa kogentných ustanovení slovenského práva, ak sú preňho výhodnejšie.
+V prípade nespokojnosti nám napíšte na info@okla.cz. Spotrebiteľský spor môže riešiť mimosúdne **Slovenská obchodná inšpekcia (SOI)** ⚠️ *(doplniť adresu/odkaz)*. Zmluva sa riadi českým právom; tým nie sú dotknuté práva spotrebiteľa podľa kogentných ustanovení slovenského práva, ak sú preňho výhodnejšie.
 
 **Záverečné ustanovenia**
 Podmienky možno aktualizovať pre budúce objednávky; zmeny sa nedotknú práv z už uzavretých zmlúv. Účinnosť: ⚠️ *(doplniť dátum)*.
 
 **Vzor na odstúpenie od zmluvy**
-Adresát: Okla.cz, Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Praha 5; e‑mail podpora@okla.cz.
+Adresát: Okla.cz, Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Praha 5; e‑mail info@okla.cz.
 Týmto oznamujem, že odstupujem od kúpnej zmluvy na tento tovar: [TOVAR]. Číslo objednávky [●], dátum objednania [●], dátum prevzatia [●], meno [●], adresa [●], e‑mail [●], dátum [●].
 
 ---
@@ -122,7 +122,7 @@ Týmto oznamujem, že odstupujem od kúpnej zmluvy na tento tovar: [TOVAR]. Čí
 **Doprava a platba**
 Ceny a spôsoby dopravy do SK sa zobrazujú pri objednávke; ceny sú v EUR vrátane DPH. Dostupní dopravcovia: ⚠️ *(napr. Packeta/Z‑Point, GLS, DPD, Slovenská pošta — doplniť podľa nastavenia)*. Platobné metódy: ⚠️ *(karta, Apple/Google Pay, prevod v EUR, dobierka — doplniť)*.
 
-**Vrátenie do 14 dní.** Spotrebiteľ môže do 14 dní od prevzatia odstúpiť bez uvedenia dôvodu (oznámenie na podpora@okla.cz). Tovar pošlite späť najneskôr do 14 dní od odstúpenia; priame náklady na vrátenie znáša spravidla spotrebiteľ. Tovar neposielajte na dobierku. Môžete ho primerane vyskúšať; za zníženie hodnoty nad nevyhnutný rozsah zodpovedáte.
+**Vrátenie do 14 dní.** Spotrebiteľ môže do 14 dní od prevzatia odstúpiť bez uvedenia dôvodu (oznámenie na info@okla.cz). Tovar pošlite späť najneskôr do 14 dní od odstúpenia; priame náklady na vrátenie znáša spravidla spotrebiteľ. Tovar neposielajte na dobierku. Môžete ho primerane vyskúšať; za zníženie hodnoty nad nevyhnutný rozsah zodpovedáte.
 
 **Vrátenie peňazí.** Najneskôr do 14 dní od prijatia odstúpenia vrátime peniaze vrátane najlacnejšieho ponúkaného spôsobu dopravy, rovnakým spôsobom ako pri platbe.
 
@@ -135,7 +135,7 @@ Ceny a spôsoby dopravy do SK sa zobrazujú pri objednávke; ceny sú v EUR vrá
 **Reklamačný poriadok**
 Reklamáciu vybavuje predávajúci Okla.cz; dopĺňa obchodné podmienky. Spotrebiteľ môže vytknúť vadu, ktorá sa prejaví **do 24 mesiacov** od prevzatia. Reklamovať možno najmä nefunkčnosť, nesúlad s popisom, chýbajúcu funkciu či nekompletný obsah balenia.
 
-**Ako uplatniť.** Napíšte na podpora@okla.cz — uveďte číslo objednávky, označenie výrobku, popis vady a požadované riešenie. Originálny obal sa nevyžaduje; nákup možno preukázať aj inak než originálom faktúry.
+**Ako uplatniť.** Napíšte na info@okla.cz — uveďte číslo objednávky, označenie výrobku, popis vady a požadované riešenie. Originálny obal sa nevyžaduje; nákup možno preukázať aj inak než originálom faktúry.
 
 **Spôsob vybavenia.** Pri oprávnenej reklamácii možno spravidla požadovať opravu alebo výmenu; za zákonných podmienok zľavu alebo odstúpenie. Vydáme potvrdenie o uplatnení a o výsledku.
 
@@ -151,7 +151,7 @@ Reklamáciu vybavuje predávajúci Okla.cz; dopĺňa obchodné podmienky. Spotre
 #### 2B‑4. Ochrana osobných údajov (SK) — NOVÁ STRÁNKA
 
 **Ochrana osobných údajov**
-Prevádzkovateľ: Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Praha 5, ČR, IČO 23695340, podpora@okla.cz.
+Prevádzkovateľ: Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Praha 5, ČR, IČO 23695340, info@okla.cz.
 
 **Aké údaje a prečo.** Spracúvame údaje, ktoré zadáte pri objednávke a komunikácii (meno, adresa, e‑mail, telefón, údaje o objednávke) na účely: vybavenie objednávky a plnenie zmluvy, účtovné a zákonné povinnosti, vybavenie reklamácií, prípadne marketing na základe súhlasu.
 
@@ -172,7 +172,7 @@ Prevádzkovateľ: Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Praha 5, ČR,
 #### 2C‑1. Általános Szerződési Feltételek (ÁSZF)
 
 **Általános Szerződési Feltételek**
-Adószám: CZ23695340 | Cégjegyzékszám (IČO): 23695340 | Okla.cz – Kratas Pro s.r.o. | E‑mail: podpora@okla.cz
+Adószám: CZ23695340 | Cégjegyzékszám (IČO): 23695340 | Okla.cz – Kratas Pro s.r.o. | E‑mail: info@okla.cz
 
 **Eladó és szerződő felek.** Az eladó a Kratas Pro s.r.o. (Petržílkova 2583/15, Stodůlky, 158 00 Prága 5, Csehország; Prágai Városi Bíróság, C 431005), amely az Okla.cz webáruházat üzemelteti. A vevő az a személy, aki a webáruházban terméket rendel. Fogyasztó az a természetes személy, aki nem szakmája, önálló foglalkozása vagy üzleti tevékenysége körében jár el.
 
@@ -186,18 +186,18 @@ Magyarországi fogyasztóknak is szállítunk. Az áfát OSS rendszerben számol
 
 **Szállítás és átvétel.** A szállítási módok, árak és a várható határidő a megrendeléskor jelennek meg. Eltérő megállapodás hiányában a terméket indokolatlan késedelem nélkül, legkésőbb a szerződéskötéstől számított 30 napon belül szállítjuk. Átvételkor javasoljuk a csomag épségének ellenőrzését; ennek elmulasztása nem fosztja meg a fogyasztót a kellékszavatossági jogaitól.
 
-**Kellékszavatosság / jótállás (reklamáció).** A termék feleljen meg a megállapodott tulajdonságoknak és a jogszabályi követelményeknek. A fogyasztó a termék átvételétől számított **2 éven belül** érvényesíthet kellékszavatossági igényt. A fogyasztó rendszerint kijavítást vagy kicserélést, illetve a törvényi feltételek mellett árleszállítást vagy elállást kérhet. Reklamáció: podpora@okla.cz; a kezelésről és eredményről legkésőbb 30 napon belül tájékoztatjuk. ⚠️ *(HU: a 45/2014. (II. 26.) Korm. rendelet és a Ptk. szavatossági/jótállási szabályai, valamint a kötelező jótállásról szóló 151/2003. Korm. rendelet egyes elektronikai termékekre — ügyvéddel egyeztetni a pontos határidőket és a kötelező jótállás alá eső termékkört.)*
+**Kellékszavatosság / jótállás (reklamáció).** A termék feleljen meg a megállapodott tulajdonságoknak és a jogszabályi követelményeknek. A fogyasztó a termék átvételétől számított **2 éven belül** érvényesíthet kellékszavatossági igényt. A fogyasztó rendszerint kijavítást vagy kicserélést, illetve a törvényi feltételek mellett árleszállítást vagy elállást kérhet. Reklamáció: info@okla.cz; a kezelésről és eredményről legkésőbb 30 napon belül tájékoztatjuk. ⚠️ *(HU: a 45/2014. (II. 26.) Korm. rendelet és a Ptk. szavatossági/jótállási szabályai, valamint a kötelező jótállásról szóló 151/2003. Korm. rendelet egyes elektronikai termékekre — ügyvéddel egyeztetni a pontos határidőket és a kötelező jótállás alá eső termékkört.)*
 
-**Elállás 14 napon belül.** A fogyasztó a távollévők között kötött szerződéstől a termék átvételétől számított **14 napon belül** indokolás nélkül elállhat. Az elállást a podpora@okla.cz címre vagy írásban az eladó székhelyére küldje; használhatja az elállási nyilatkozatmintát (nem kötelező). A terméket az elállástól számított 14 napon belül küldje vissza. A pénzt — a legolcsóbb szokásos szállítási díjat is beleértve — az elállás kézhezvételétől számított 14 napon belül visszatérítjük; visszatarthatjuk a termék visszaérkezéséig vagy a feladás igazolásáig. A visszaküldés közvetlen költségét rendszerint a fogyasztó viseli. Az elállás alóli kivételeket jogszabály állapítja meg. ⚠️ *(HU kivételek — 45/2014. Korm. rendelet 29. § — ellenőrizni.)*
+**Elállás 14 napon belül.** A fogyasztó a távollévők között kötött szerződéstől a termék átvételétől számított **14 napon belül** indokolás nélkül elállhat. Az elállást a info@okla.cz címre vagy írásban az eladó székhelyére küldje; használhatja az elállási nyilatkozatmintát (nem kötelező). A terméket az elállástól számított 14 napon belül küldje vissza. A pénzt — a legolcsóbb szokásos szállítási díjat is beleértve — az elállás kézhezvételétől számított 14 napon belül visszatérítjük; visszatarthatjuk a termék visszaérkezéséig vagy a feladás igazolásáig. A visszaküldés közvetlen költségét rendszerint a fogyasztó viseli. Az elállás alóli kivételeket jogszabály állapítja meg. ⚠️ *(HU kivételek — 45/2014. Korm. rendelet 29. § — ellenőrizni.)*
 
 **Személyes adatok.** A megrendelés teljesítéséhez szükséges adatokat a GDPR szerint kezeljük. Részletek: Adatvédelmi tájékoztató.
 
-**Panasz és jogviták.** Panasz: podpora@okla.cz. A fogyasztó a lakóhelye szerint illetékes **békéltető testülethez** fordulhat. ⚠️ *(a konkrét békéltető testület nevét/elérhetőségét megadni)*. A szerződésre a cseh jog irányadó; ez nem érinti a fogyasztót a magyar jog kógens rendelkezései alapján megillető, számára kedvezőbb jogokat.
+**Panasz és jogviták.** Panasz: info@okla.cz. A fogyasztó a lakóhelye szerint illetékes **békéltető testülethez** fordulhat. ⚠️ *(a konkrét békéltető testület nevét/elérhetőségét megadni)*. A szerződésre a cseh jog irányadó; ez nem érinti a fogyasztót a magyar jog kógens rendelkezései alapján megillető, számára kedvezőbb jogokat.
 
 **Záró rendelkezések.** A feltételek jövőbeli megrendelésekre módosíthatók; a már megkötött szerződésekből eredő jogokat nem érintik. Hatályos: ⚠️ *(dátum megadása)*.
 
 **Elállási nyilatkozatminta**
-Címzett: Okla.cz, Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Prága 5; e‑mail podpora@okla.cz.
+Címzett: Okla.cz, Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Prága 5; e‑mail info@okla.cz.
 Alulírott kijelentem, hogy elállok az alábbi termék adásvételétől: [TERMÉK]. Rendelésszám [●], rendelés dátuma [●], átvétel dátuma [●], név [●], cím [●], e‑mail [●], dátum [●].
 
 ---
@@ -207,7 +207,7 @@ Alulírott kijelentem, hogy elállok az alábbi termék adásvételétől: [TERM
 **Szállítás és fizetés**
 A HU szállítási módok és árak a megrendeléskor jelennek meg; az árak HUF‑ban, áfával. Elérhető szállítók: ⚠️ *(pl. Packeta HU, GLS, Foxpost, MPL — a beállítás szerint)*. Fizetési módok: ⚠️ *(kártya, Apple/Google Pay, HUF átutalás, utánvét — megadni)*.
 
-**Elállás 14 napon belül.** A fogyasztó az átvételtől számított 14 napon belül indokolás nélkül elállhat (jelzés: podpora@okla.cz). A terméket az elállástól számított 14 napon belül küldje vissza; a visszaküldés közvetlen költségét rendszerint a fogyasztó viseli. Ne küldje utánvéttel. A terméket ésszerűen kipróbálhatja; a szükséges mértéket meghaladó értékcsökkenésért felel.
+**Elállás 14 napon belül.** A fogyasztó az átvételtől számított 14 napon belül indokolás nélkül elállhat (jelzés: info@okla.cz). A terméket az elállástól számított 14 napon belül küldje vissza; a visszaküldés közvetlen költségét rendszerint a fogyasztó viseli. Ne küldje utánvéttel. A terméket ésszerűen kipróbálhatja; a szükséges mértéket meghaladó értékcsökkenésért felel.
 
 **Visszatérítés.** Az elállás kézhezvételétől számított 14 napon belül visszatérítjük a pénzt a legolcsóbb szokásos szállítási díjjal együtt, a fizetéssel egyező módon.
 
@@ -218,7 +218,7 @@ A HU szállítási módok és árak a megrendeléskor jelennek meg; az árak HUF
 #### 2C‑3. Adatvédelmi tájékoztató (HU) — ÚJ OLDAL
 
 **Adatvédelmi tájékoztató**
-Adatkezelő: Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Prága 5, Csehország, IČO 23695340, podpora@okla.cz.
+Adatkezelő: Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Prága 5, Csehország, IČO 23695340, info@okla.cz.
 
 **Milyen adatok és miért.** A megrendeléskor és kapcsolattartáskor megadott adatokat (név, cím, e‑mail, telefon, rendelési adatok) kezeljük: a megrendelés teljesítése és a szerződés, számviteli és jogi kötelezettségek, reklamációk kezelése, valamint hozzájárulás alapján marketing céljából.
 
