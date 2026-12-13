@@ -103,6 +103,36 @@
   return true;
  }
 
+ /* step 2 (Dodací údaje) on PC, laid out like a classic one-page checkout form: section titles, the login as a small
+    link beside "Kontakt", e-mail and phone first, PSČ and Město side by side. Only the shop's own fields are moved
+    inside the shop's own form, so the validation and the order work as before. */
+ function k2(co){
+  var f=co.querySelector('#order-form');if(!f)return;
+  co.classList.add('okla-co--k2');
+  var box=f.querySelector('fieldset.co-contact-information');
+  var g=function(id){var i=f.querySelector('#'+id);return i&&i.closest('.form-group')};
+  if(box){
+   var h=box.querySelector('h2');if(h)h.textContent='Kontakt';
+   var acc=box.querySelector('.login-button');
+   if(h&&acc){var hd=document.createElement('div');hd.className='okla-k2-head';h.parentNode.insertBefore(hd,h);hd.appendChild(h);
+    var a=document.createElement('a');a.className='okla-k2-login';a.href=acc.getAttribute('href');a.rel='nofollow';a.textContent='Přihlásit se';hd.appendChild(a);
+    var grp=acc.closest('.form-group');if(grp)grp.classList.add('okla-k2-hide')}
+   var em=g('email'),ph=f.querySelector('#phone')&&f.querySelector('#phone').closest('.form-group'),nm=g('billFullName');
+   if(nm&&em)nm.parentNode.insertBefore(em,nm);
+   if(nm&&ph)nm.parentNode.insertBefore(ph,nm);
+   if(nm){var t=document.createElement('h2');t.className='okla-k2-sub';t.textContent='Fakturační údaje';t.style.setProperty('padding','22px 0 12px','important');nm.parentNode.insertBefore(t,nm)}
+  }
+  var bfs=f.querySelector('.co-billing-address>fieldset');if(bfs)bfs.style.setProperty('margin-top','-10px','important');
+  var zip=g('billZip'),city=g('billCity');
+  if(zip&&city){city.parentNode.insertBefore(zip,city);zip.classList.add('okla-k2-half');city.classList.add('okla-k2-half')}
+  [].forEach.call(f.querySelectorAll('fieldset h2'),function(x){if(/Fakturační adresa/.test(x.textContent))x.classList.add('okla-k2-hide')});
+  /* the order button over the full width, the way back under it */
+  var act=co.querySelector('.okla-co__actions'),ob=co.querySelector('#submit-order');
+  if(act){act.style.setProperty('flex-direction','column','important');act.style.setProperty('align-items','stretch','important')}
+  if(ob){ob.style.setProperty('flex-direction','row','important');ob.style.setProperty('gap','6px','important');ob.style.setProperty('padding','0 20px','important');ob.style.setProperty('width','100%','important');ob.style.setProperty('order','-1','important');ob.style.setProperty('height','54px','important');ob.style.setProperty('white-space','nowrap','important');
+   [].forEach.call(ob.querySelectorAll('*'),function(c){c.style.setProperty('display',c.tagName==='BR'?'none':'inline','important');c.style.setProperty('font-size','16px','important');c.style.setProperty('line-height','1','important');c.style.setProperty('margin','0','important');c.style.setProperty('padding','0','important');c.style.setProperty('position','static','important');c.style.setProperty('vertical-align','baseline','important');c.style.setProperty('transform','none','important')});ob.style.setProperty('align-items','center','important')}
+ }
+
  function build(){
   var b=document.body;if(!b||!PC||!PC.matches)return true;
   var step=/(^|\s)in-krok-2(\s|$)/.test(b.className)?2:(/(^|\s)in-krok-1(\s|$)/.test(b.className)?1:(/(^|\s)in-kosik(\s|$)/.test(b.className)?3:0));
@@ -127,6 +157,7 @@
   [].forEach.call(document.querySelectorAll('#content .messages, #content .msg'),function(m){place.appendChild(m)});
   place.appendChild(form);
   if(btn)co.querySelector('.okla-co__actions').appendChild(btn);
+  if(step===2)k2(co);
   b.insertBefore(co,b.firstChild);
   document.documentElement.classList.add('okla-co-on');
   var side=co.querySelector('.okla-co__side');summary(side);
