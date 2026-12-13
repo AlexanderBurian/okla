@@ -1,11 +1,12 @@
 /* Okla PC (loaded last): the blue arrow tabs of every product slider end exactly on the outer edge of the white
    island's 1 px outline, at any page or screen zoom. The outline (.okla-slider-shell::before, 1 px outside the
    island) and the tab (-1 px) were each rounded to screen pixels on their own, so at 125 % zoom the tab could stop a
-   pixel short and a grey sliver of the outline showed beside it. Now each tab carries 2 px more of its own blue on
-   its outer side, and the island clips everything exactly 1 px outside its edge - where the outline ends - so the
-   tab and the outline always end on the same pixel. */
+   pixel short and a grey sliver of the outline showed beside it. Ending the tab exactly on the outline's edge is not
+   enough either: two smoothed edges on the same fraction of a pixel bleed into each other. So each tab now carries
+   3 px more of its own blue on its outer side and the island clips it 2 px outside its edge: the tab covers the whole
+   outline and its own smoothed edge lies on the page alone - no grey can show beside it at any zoom. */
 @media (min-width:992px){
-  html body .okla-slider-shell:not(#oae1#oae2#oae3#oae4#oae5#oae6#oae7#oae8#oae9#oae10#oae11#oae12#oae13#oae14#oae15#oae16#oae17#oae18#oae19#oae20#oae21#oae22#oae23#oae24#oae25#oae26#oae27#oae28#oae29#oae30){overflow-x:clip!important;overflow-clip-margin:1px!important}
+  html body .okla-slider-shell:not(#oae1#oae2#oae3#oae4#oae5#oae6#oae7#oae8#oae9#oae10#oae11#oae12#oae13#oae14#oae15#oae16#oae17#oae18#oae19#oae20#oae21#oae22#oae23#oae24#oae25#oae26#oae27#oae28#oae29#oae30){overflow-x:clip!important;overflow-clip-margin:2px!important}
   html body .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#oae1#oae2#oae3#oae4#oae5#oae6#oae7#oae8#oae9#oae10#oae11#oae12#oae13#oae14#oae15#oae16#oae17#oae18#oae19#oae20#oae21#oae22#oae23#oae24#oae25#oae26#oae27#oae28#oae29#oae30){box-shadow:-3px 0 0 0 var(--oks-attn,#0571de)!important}
   html body .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#oae1#oae2#oae3#oae4#oae5#oae6#oae7#oae8#oae9#oae10#oae11#oae12#oae13#oae14#oae15#oae16#oae17#oae18#oae19#oae20#oae21#oae22#oae23#oae24#oae25#oae26#oae27#oae28#oae29#oae30){box-shadow:3px 0 0 0 var(--oks-attn,#0571de)!important}
   html body .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:hover:not(#oae1#oae2#oae3#oae4#oae5#oae6#oae7#oae8#oae9#oae10#oae11#oae12#oae13#oae14#oae15#oae16#oae17#oae18#oae19#oae20#oae21#oae22#oae23#oae24#oae25#oae26#oae27#oae28#oae29#oae30){box-shadow:-3px 0 0 0 #0462c4!important}
