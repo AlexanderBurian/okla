@@ -31,7 +31,9 @@
    /* the product page's short description keeps Alza's grey (#6e6e6e, 5.1 : 1 - okla_alza_look.css) */
    +'.ok89-detail .p-detail .p-short-description,'
    /* the client centre's text menu keeps its deliberate grey for the pages that are not open (2026-12-12) */
-   +'.okla-acc-nav')!=null;
+   +'.okla-acc-nav,'
+   /* the brand page's dark picture band has its own light text (2026-12-13) */
+   +'.okla-bp-hero')!=null;
  }
 
  /* Same pass as before, element by element in page order, but without forcing the browser to recompute the page's

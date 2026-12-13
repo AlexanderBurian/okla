@@ -9,6 +9,29 @@
  window.__oklaBrandPageV1=true;
  var base=window.__oklaAssetBase||'';
  var LOGOS={'aneng':'aneng.svg','benetech':'benetech.png','flipper devices':'flipper.svg','habotest':'habotest.svg','lafvin':'lafvin.png','lilygo':'lilygo-wordmark.webp','m5stack':'m5stack.svg','tasi':'tasi.png','wanbo':'wanbo.png','waveshare':'waveshare.png','wintact':'wintact.jpg','yesido':'yesido.png'};
+ /* brands with a large picture on top (clean cut-outs without a background) */
+ var HERO={
+  'lilygo':{tag:'ESP32 do kapsy',sub:'Kapesní počítače T-Deck, multitooly T-Embed s rádiem CC1101 a vývojové desky s AMOLED displeji.',
+   imgs:[['v91/img/cut/tembedcc.webp','LILYGO T-Embed CC1101','s'],['v91/img/cut/tdeckplus.webp','LILYGO T-Deck Plus','l'],['v91/img/cut/tdeck868.webp','LILYGO T-Deck Plus 868 MHz','m']]}
+ };
+ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function hero(md,grid,name,count){
+  var h=HERO[name.toLowerCase()];if(!h||document.querySelector('.okla-bp-hero'))return false;
+  var sec=document.createElement('section');sec.className='okla-bp-hero';
+  var pics='<div class="okla-bp-hero__pics">'+h.imgs.map(function(i){return '<img class="okla-bp-hero__img okla-bp-hero__img--'+i[2]+'" src="'+base+i[0]+'" alt="'+esc(i[1])+'" decoding="async">'}).join('')+'</div>';
+  sec.innerHTML=pics+'<div class="okla-bp-hero__tx"><span class="okla-bp-hero__tag">'+esc(h.tag)+'</span><div class="okla-bp-hero__sub">'+esc(h.sub)+'</div>'+
+   '<a class="okla-bp-hero__btn" href="#products">Zobrazit '+count+' '+plural(count)+'</a></div>';
+  var h1=md.querySelector('h1');if(h1){h1.classList.add('okla-bp-hero__h1');sec.querySelector('.okla-bp-hero__tx').insertBefore(h1,sec.querySelector('.okla-bp-hero__tag'))}
+  md.parentNode.insertBefore(sec,md);
+  /* the brand's words go under the products */
+  var about=document.createElement('section');about.className='okla-bp-about';
+  about.innerHTML='<h2>O značce '+esc(name)+'</h2>';
+  [].slice.call(md.querySelectorAll('p')).forEach(function(p){if(!p.nextElementSibling||p.nextElementSibling.tagName!=='UL')about.appendChild(p)});
+  var after=document.querySelector('#content .listingControls')||grid;after.parentNode.insertBefore(about,after.nextSibling);
+  md.classList.add('okla-bp--moved');
+  sec.querySelector('.okla-bp-hero__btn').addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('#content .category-header')||grid;window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-90,behavior:'smooth'})});
+  return true;
+ }
  function price(card){var t=(card.querySelector('.price-final')||{}).textContent||'';var n=parseInt(t.replace(/[^\d]/g,''),10);return isNaN(n)?0:n}
  function plural(n){return n===1?'produkt':(n>=2&&n<=4?'produkty':'produktů')}
  function build(){
@@ -16,8 +39,9 @@
   if(!md||!grid)return false;
   var cards=[].slice.call(grid.querySelectorAll(':scope>.product'));
   var h1=md.querySelector('h1');var name=h1?h1.textContent.trim():'';
-  /* intro: text on the left, photo on the right */
-  if(!md.querySelector('.okla-bp__pic')&&cards.length){
+  var heroDone=hero(md,grid,name,cards.length)||!!document.querySelector('.okla-bp-hero');
+  /* intro: text on the left, photo on the right (brands without a large picture) */
+  if(!heroDone&&!md.querySelector('.okla-bp__pic')&&cards.length){
    var top=cards.slice().sort(function(a,b){return price(b)-price(a)})[0];
    var img=top.querySelector('img');var link=top.querySelector('a.image, a[href]');
    if(img){
