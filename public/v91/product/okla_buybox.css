@@ -54,3 +54,15 @@ html body #content#content .p-info-wrapper.okla-dalza:not(#obb1#obb2#obb3#obb4#o
  html body #content#content .p-info-wrapper .okla-bbox:not(#obb1#obb2#obb3#obb4#obb5#obb6#obb7#obb8#obb9#obb10#obb11#obb12#obb13#obb14#obb15#obb16#obb17#obb18#obb19#obb20#obb21#obb22#obb23#obb24#obb25#obb26#obb27#obb28#obb29#obb30) .okla-bbox__row{align-items:flex-start!important}
  html body #content#content .p-info-wrapper .okla-bbox:not(#obb1#obb2#obb3#obb4#obb5#obb6#obb7#obb8#obb9#obb10#obb11#obb12#obb13#obb14#obb15#obb16#obb17#obb18#obb19#obb20#obb21#obb22#obb23#obb24#obb25#obb26#obb27#obb28#obb29#obb30) .okla-bbox__row svg{margin-top:1px!important}
 }
+
+/* Okla.cz is not a VAT payer: the empty net-price line takes no room */
+html body #content#content .p-info-wrapper .okla-bbox .okla-bbox__net:empty{display:none!important}
+
+/* Product page, "Související produkty" (PC): cards flush with the heading's left and right edge, more air between the chips, picture, name, price and button */
+@media (min-width:992px){
+  html body #content#content .p-detail>.okla-slider-shell:not(#orl1#orl2#orl3#orl4#orl5#orl6#orl7#orl8#orl9#orl10#orl11#orl12#orl13#orl14#orl15#orl16#orl17#orl18#orl19#orl20#orl21#orl22#orl23#orl24#orl25#orl26#orl27#orl28#orl29#orl30) .okla-slider-viewport{padding:22px 0 14px!important;margin:0!important}
+  html body #content#content .p-detail>.okla-slider-shell:not(#orl1#orl2#orl3#orl4#orl5#orl6#orl7#orl8#orl9#orl10#orl11#orl12#orl13#orl14#orl15#orl16#orl17#orl18#orl19#orl20#orl21#orl22#orl23#orl24#orl25#orl26#orl27#orl28#orl29#orl30) .okla-slider-track>.product .p-in{padding-top:14px!important}
+  html body #content#content .p-detail>.okla-slider-shell:not(#orl1#orl2#orl3#orl4#orl5#orl6#orl7#orl8#orl9#orl10#orl11#orl12#orl13#orl14#orl15#orl16#orl17#orl18#orl19#orl20#orl21#orl22#orl23#orl24#orl25#orl26#orl27#orl28#orl29#orl30) .okla-slider-track>.product a.name{margin-top:8px!important}
+  html body #content#content .p-detail>.okla-slider-shell:not(#orl1#orl2#orl3#orl4#orl5#orl6#orl7#orl8#orl9#orl10#orl11#orl12#orl13#orl14#orl15#orl16#orl17#orl18#orl19#orl20#orl21#orl22#orl23#orl24#orl25#orl26#orl27#orl28#orl29#orl30) .okla-slider-track>.product .p-bottom{padding-top:10px!important}
+  html body #content#content .p-detail>.okla-slider-shell:not(#orl1#orl2#orl3#orl4#orl5#orl6#orl7#orl8#orl9#orl10#orl11#orl12#orl13#orl14#orl15#orl16#orl17#orl18#orl19#orl20#orl21#orl22#orl23#orl24#orl25#orl26#orl27#orl28#orl29#orl30) .okla-slider-track>.product .p-tools{padding-top:12px!important}
+}

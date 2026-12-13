@@ -49,7 +49,7 @@
   var rows=el('ul','okla-bbox__rows');
   function row(icon,text,href,label){var li=el('li','okla-bbox__row',icon+'<span class="okla-bbox__text">'+text+'</span>');if(href){var a=el('a','okla-bbox__link',label);a.href=href;li.appendChild(a)}rows.appendChild(li);return li}
   var dt=q('.delivery-time',w)||q('.p-detail .delivery-time'),dtext=dt?(dt.textContent||'').replace(/\s+/g,' ').trim():'';
-  row(TRUCK,/\d/.test(dtext)?'Můžeme doručit do <strong>'+dtext.replace(/[<&]/g,'')+'</strong>':'Doručení na výdejní místo nebo do Z-BOXu','/doprava-a-platba/','Možnosti doručení');
+  row(TRUCK,/\d/.test(dtext)?'Můžeme doručit do <strong>'+dtext.replace(/[<&]/g,'')+'</strong>':'Doručení obvykle do <strong>2 dnů</strong>','/doprava-a-platba/','Možnosti doručení');
   row(RETURN,'Vrácení do 14 dnů bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
   box.appendChild(rows);
   /* "(>5 ks)" reads as "> 5 ks" */
@@ -60,7 +60,7 @@
   /* the price without VAT, and the unit-price line only when it has a figure; kept true when a variant or a set changes the price */
   function netPrice(){
    var now=num((q('.price-final',price)||{}).textContent),t='';
-   if(now>0)t=String(Math.round(now/1.21)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč bez DPH'
+   /* Okla.cz is not a VAT payer: no net-price line */
    if(net.textContent!==t)net.textContent=t;
    var m=q('.price-measure',price);if(m){var hide=!/\d/.test(m.textContent||'');if(m.hidden!==hide)m.hidden=hide}
    var was=num((q('.price-standard',price)||{}).textContent);box.classList.toggle('is-sale',was>now&&now>0);
