@@ -110,7 +110,9 @@
   var h = document.getElementById('okla-v61-header');
   if (!h || !narrow.matches || noFloatingHeader()) return;
   var top = h.querySelector('.okm61-top');
-  if (!top || h.querySelector(':scope > .okla-hsearch')) return;
+  if (!top) return;
+  var here = h.querySelector(':scope > .okla-hsearch');
+  if (here) { bindDrop(here); return; }
   var sec = document.querySelector('.okla-hsearch');
   if (!sec) {
    /* pages other than the homepage: the same search, built by okla_home_search.js, shown only in the floating unit */
@@ -121,8 +123,94 @@
   }
   if (stuck) setSticky(false, false);
   h.appendChild(sec);
-  var inp = sec.querySelector('input');
-  if (inp) inp.addEventListener('focus', function () { holdHeader = Date.now(); });
+  bindDrop(sec);
+ }
+
+ /* Tapping into the header's search opens the suggestions over the whole screen, as before: quick picks and
+    recommended products while the field is empty, the matching products as you type. The panel starts right under
+    the field (floating header or the page's top alike), covers the bottom bar and the chat bubble, and a cross takes
+    the place of "Přihlásit se" / the flag in the logo row while it is open. */
+ var drop = null, dim = null, sInput = null;
+ function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+ function products() {
+  var c = window.OKLA_V86_CATALOG;
+  return c ? Object.keys(c).sort().map(function (k) { return c[k]; }) : [];
+ }
+ function price(p) { return Number(p.price).toLocaleString('cs-CZ') + ',-'; }
+ function dropRender(q) {
+  drop.textContent = '';
+  var nq = norm(q), list = products().filter(function (p) { return p && p.url && p.name; });
+  var items = nq
+   ? list.filter(function (p) { return norm(p.name + ' ' + (p.brand || '') + ' ' + p.code).indexOf(nq) !== -1; }).slice(0, 8)
+   : list.slice(0, 6);
+  if (!nq) {
+   var chips = el('div', 'okla-m-sdrop__chips');
+   ['Flipper Zero', 'ESP32', 'Chytré brýle', 'Endoskop', 'Multimetr'].forEach(function (t) {
+    var c = el('button', 'okla-m-sdrop__chip', t);
+    c.type = 'button';
+    c.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    c.addEventListener('click', function () { sInput.value = t; dropRender(t); });
+    chips.appendChild(c);
+   });
+   drop.appendChild(chips);
+  }
+  drop.appendChild(el('div', 'okla-m-sdrop__head', !nq ? 'Doporučujeme' : (items.length ? 'Produkty' : 'Nic jsme nenašli')));
+  items.forEach(function (p) {
+   var a = el('a', 'okla-m-sdrop__item');
+   a.href = p.url;
+   var img = el('img', 'okla-m-sdrop__thumb');
+   img.src = p.image || ''; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+   var body = el('span', 'okla-m-sdrop__body');
+   body.appendChild(el('span', 'okla-m-sdrop__name', p.name));
+   body.appendChild(el('span', 'okla-m-sdrop__price', price(p)));
+   a.append(img, body);
+   drop.appendChild(a);
+  });
+  if (nq) {
+   var all = el('a', 'okla-m-sdrop__all', 'Zobrazit všechny výsledky');
+   all.href = '/vyhledavani/?string=' + encodeURIComponent(q.trim());
+   drop.appendChild(all);
+  }
+ }
+ function dropOpen(on) {
+  var root = document.documentElement;
+  if (!drop || on === root.classList.contains('okla-m-sdrop-on')) return;
+  if (on) {
+   var h = document.getElementById('okla-v61-header');
+   /* the header in the page but partly scrolled away: back to the top first, so the field is whole */
+   if (h && !stuck && h.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+   var top = h ? Math.round(h.getBoundingClientRect().bottom) : 112;
+   drop.style.top = top + 'px';
+   dim.style.top = top + 'px';
+   dropRender(sInput.value);
+  }
+  root.classList.toggle('okla-m-sdrop-on', on);
+ }
+ function bindDrop(sec) {
+  var inp = sec && sec.querySelector('input');
+  if (!inp || inp.__oklaDrop) return;
+  inp.__oklaDrop = true;
+  sInput = inp;
+  var h = document.getElementById('okla-v61-header'), topRow = h && h.querySelector('.okm61-top');
+  if (topRow && !topRow.querySelector('.okla-m-sbar__close')) {
+   var x = el('button', 'okla-m-sbar__close');
+   x.type = 'button';
+   x.setAttribute('aria-label', 'Zavřít hledání');
+   x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+   x.addEventListener('mousedown', function (e) { e.preventDefault(); });
+   x.addEventListener('click', function () { sInput.value = ''; sInput.blur(); dropOpen(false); });
+   topRow.appendChild(x);
+  }
+  if (!drop) {
+   drop = el('div', 'okla-m-sdrop');
+   drop.setAttribute('role', 'listbox');
+   dim = el('div', 'okla-m-sdim');
+   dim.addEventListener('click', function () { sInput.blur(); dropOpen(false); });
+   document.body.append(dim, drop);
+  }
+  inp.addEventListener('focus', function () { holdHeader = Date.now(); dropOpen(true); });
+  inp.addEventListener('input', function () { if (document.documentElement.classList.contains('okla-m-sdrop-on')) dropRender(inp.value); });
+  inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.blur(); dropOpen(false); } });
  }
  function headerFocused() {
   var a = document.activeElement, h = document.getElementById('okla-v61-header');
@@ -212,7 +300,7 @@
   var y = window.pageYOffset || document.documentElement.scrollTop || 0;
   var dy = y - lastY;
   lastY = y;
-  if (!narrow.matches || document.documentElement.classList.contains('okla-m-lock')) return;
+  if (!narrow.matches || document.documentElement.classList.contains('okla-m-lock') || document.documentElement.classList.contains('okla-m-sdrop-on')) return;
   /* while the Katalog / Menu panel, the cart panel or the AI chat is open, and a moment after it closes, the header
      keeps its state: the page is pinned and put back then (its scroll position jumps), which is not the visitor
      scrolling */
