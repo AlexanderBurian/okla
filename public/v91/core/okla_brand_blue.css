@@ -32,7 +32,7 @@ html body :is(#footer .container,#okla-footer-shell,#okla-footer-content,#okla-f
 html body #footer:not(#okf-a#okf-b#okf-c){background-color:transparent!important}
 
 /* PC header: the search reaches a little further left (the yellow tag logo is narrower than the old one) */
-@media(min-width:992px){html:not(.okla-desktop-sticky) body #header#header .header-top>.search:not(#okhs-a#okhs-b){margin-left:-44px!important;width:calc(100% + 56px)!important;max-width:none!important}}
+@media(min-width:992px){html:not(.okla-desktop-sticky) body #header#header .header-top>.search:not(#okhs-a#okhs-b){margin-left:0!important;width:calc(100% + 12px)!important;max-width:none!important}}
 /* PC sticky (pop-up) header: the search starts right after the logo (24px of air), its right edge stays */
 @media(min-width:992px){html.okla-desktop-sticky body #header#header .header-top>.search:not(#okhs-a#okhs-b){margin-left:-83px!important;width:calc(100% + 54px)!important;max-width:none!important}}
 /* PC homepage: the section headings start on the same line as the header logo */
