@@ -30,7 +30,7 @@
   'Poslední hodnocení':'Posledné hodnotenia','Zápatí':'Päta stránky','Pečlivě vybraný sortiment pro každý den':'Starostlivo vybraný sortiment na každý deň',
   'Objednávky vyřizujeme co nejrychleji':'Objednávky vybavujeme čo najrýchlejšie','Zákaznická podpora na e-mailu':'Zákaznícka podpora e-mailom',
   'Bezpečné možnosti platby':'Bezpečné možnosti platby','Výdejní místa po celé ČR':'Výdajné miesta po celej ČR',
-  'Průvodci a návody z Okla.cz':'Sprievodcovia a návody od Okla.cz','Otevřít newsroom':'Otvoriť newsroom','Nevíte, který přístroj vybrat?':'Neviete, ktorý prístroj vybrať?',
+  'Průvodci a návody z Okla.cz':'Sprievodcovia a návody od Okla.cz','Otevřít newsroom':'Otvoriť newsroom','Otevřít Novinky':'Otvoriť Novinky','Novinky a návody':'Novinky a návody','Nevíte, který přístroj vybrat?':'Neviete, ktorý prístroj vybrať?',
   'Napište nám a poradíme podle toho, k čemu ho budete používat.':'Napíšte nám a poradíme podľa toho, na čo ho budete používať.',
   'Naskenujte a napište nám':'Naskenujte a napíšte nám',
   'Flipper Zero, Wi-Fi endoskopy, USB-C testery, NFC karty a měřicí technika. Vysvětlujeme parametry a ukazujeme, jak s produktem zacházet.':'Flipper Zero, Wi-Fi endoskopy, USB-C testery, NFC karty a meracia technika. Vysvetľujeme parametre a ukazujeme, ako s produktom zaobchádzať.',
