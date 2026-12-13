@@ -108,6 +108,8 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
 @media(max-width:767px){
   html body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch{display:block!important;position:relative!important;width:auto!important;margin:24px 0 0!important;padding:0!important}
   html body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch .okla-hsearch__form{max-width:none!important}
+  /* the content's own top padding used to sit above the search: with the search in the header the first banner keeps its old place (14 px under the field) */
+  html body.type-index:has(#okla-v61-header > .okla-hsearch):not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #content{padding-top:0!important}
   html body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{display:none!important}
   html.okla-m-stuck:not(.okla-m-no-sticky) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{display:block!important;margin-top:10px!important}
   html.okla-m-stuck body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{transition:transform .34s cubic-bezier(.22,1,.36,1),box-shadow .2s ease!important}
