@@ -60,11 +60,11 @@
   try{if(window.shoptet&&shoptet.cart&&typeof shoptet.cart.getCartContent==='function'){shoptet.cart.getCartContent();return}}catch(e){}
   location.reload();
  }
- function extras(xrows){
-  var form=document.querySelector('.okla-co__form'),inner=form&&form.querySelector('.cart-inner');if(!inner)return;
+ function extras(xrows,inner){
+  var form=inner||document.querySelector('.okla-co__form');inner=inner||(form&&form.querySelector('.cart-inner'));if(!inner)return;
   var have={};xrows.forEach(function(tr){var id=(tr.querySelector('input[name=itemId]')||{}).value;have[tr.getAttribute('data-micro-sku')]=id||'1'});
   /* only extras left (every product taken out): take the extras out too, so the cart is empty */
-  var products=[].slice.call(form.querySelectorAll('.cart-table tr.removeable')).filter(function(tr){return !EXTRAS_BY_SKU[tr.getAttribute('data-micro-sku')]});
+  var products=[].slice.call(inner.querySelectorAll('.cart-table tr.removeable')).filter(function(tr){return !EXTRAS_BY_SKU[tr.getAttribute('data-micro-sku')]});
   if(!products.length&&xrows.length){if(!xBusy){xBusy=1;Promise.all(xrows.map(function(tr){return xPost('/action/Cart/deleteCartItem/',{itemId:(tr.querySelector('input[name=itemId]')||{}).value})})).then(function(){location.reload()},function(){location.reload()})}return}
   var box=inner.querySelector('.okla-co__extras');
   if(!box){
@@ -189,8 +189,49 @@
    [].forEach.call(ob.querySelectorAll('*'),function(c){c.style.setProperty('display',c.tagName==='BR'?'none':'inline','important');c.style.setProperty('font-size','16px','important');c.style.setProperty('line-height','1','important');c.style.setProperty('margin','0','important');c.style.setProperty('padding','0','important');c.style.setProperty('position','static','important');c.style.setProperty('vertical-align','baseline','important');c.style.setProperty('transform','none','important')});ob.style.setProperty('align-items','center','important')}
  }
 
+ /* phones and tablets (2026-12-13): the same calm look as on PC, in one column. The cart offers the same extras under
+    its summary (their own rows in the cart table are not shown: they are ticked in the box instead); steps 1 and 2 get
+    the PC summary (products with their counts, subtotal, delivery, payment, total) above the buttons. */
+ /* the phone cart's sums: "Zboží" counts the products only; each extra is its own line under it (the sum to pay stays
+    the shop's own). Written only when something differs, so it never feeds its own observer. */
+ function phoneTotals(inner,rows,xrows){
+  var g=inner.querySelector('.okla-cart-summary__row--goods');if(!g)return;
+  var money=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0Kč'};
+  var n=0,sum=0;rows.forEach(function(tr){n+=parseInt((tr.querySelector('input.amount')||{}).value,10)||1;sum+=parseInt(txt(tr.querySelector('.p-total .price-final')).replace(/[^0-9]/g,''),10)||0});
+  var lab=g.firstElementChild,val=g.querySelector('.okla-cart-summary__val');
+  if(xrows.length&&lab&&val){var L='Zboží ('+n+' ks)',V=money(sum);if(txt(lab)!==L)lab.textContent=L;if(txt(val)!==txt({textContent:V}))val.textContent=V}
+  var sig=xrows.map(function(tr){return tr.getAttribute('data-micro-sku')+':'+txt(tr.querySelector('.p-total .price-final'))}).join('|');
+  if(g.__xsig===sig&&g.parentNode.querySelector('.okla-com-xrow')===(xrows.length?g.nextElementSibling:null))return;
+  g.__xsig=sig;[].forEach.call(g.parentNode.querySelectorAll('.okla-com-xrow'),function(e){e.remove()});
+  var at=g;xrows.forEach(function(tr){var d=document.createElement('div');d.className='okla-cart-summary__row okla-com-xrow';
+   d.innerHTML='<span>'+esc(EXTRAS_BY_SKU[tr.getAttribute('data-micro-sku')].name)+'</span><span class="okla-cart-summary__val">'+esc(txt(tr.querySelector('.p-total .price-final')))+'</span>';
+   at.parentNode.insertBefore(d,at.nextSibling);at=d});
+ }
+ function phone(b){
+  var step=/(^|\s)in-krok-2(\s|$)/.test(b.className)?2:(/(^|\s)in-krok-1(\s|$)/.test(b.className)?1:(/(^|\s)in-kosik(\s|$)/.test(b.className)?3:0));
+  if(!step)return true;
+  document.documentElement.classList.add('okla-com-on');
+  if(step===3){
+   var wrap=document.getElementById('cart-wrapper');if(!wrap)return false;
+   var t,run=function(){var inner=document.querySelector('#cart-wrapper .cart-inner');if(!inner||!inner.querySelector('.cart-table tr.removeable'))return;
+    var all=[].slice.call(inner.querySelectorAll('.cart-table tr.removeable')),xr=all.filter(function(tr){return !!EXTRAS_BY_SKU[tr.getAttribute('data-micro-sku')]});
+    extras(xr,inner);phoneTotals(inner,all.filter(function(tr){return xr.indexOf(tr)<0}),xr)};
+   run();
+   if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var x=m[i].target;if(!(x.closest&&x.closest('.okla-co__extras'))){clearTimeout(t);t=setTimeout(run,60);return}}}).observe(document.getElementById('content')||b,{childList:true,subtree:true});
+   return true;
+  }
+  var box=document.getElementById('summary-box');if(!box)return false;
+  if(document.querySelector('.okla-com__side'))return true;
+  var side=document.createElement('aside');side.className='okla-co__side okla-com__side';side.setAttribute('aria-label','Souhrn objednávky');
+  var nav=document.querySelector('#content .okla-step-nav'),host=document.getElementById('checkoutSidebar');
+  if(host&&host.parentNode)host.parentNode.insertBefore(side,host.nextSibling);else if(nav&&nav.parentNode)nav.parentNode.insertBefore(side,nav);else return false;
+  summary(side);
+  if(window.MutationObserver){var t2;new MutationObserver(function(){clearTimeout(t2);t2=setTimeout(function(){summary(side)},30)}).observe(box,{childList:true,subtree:true,characterData:true})}
+  return true;
+ }
  function build(){
-  var b=document.body;if(!b||!PC||!PC.matches)return true;
+  var b=document.body;if(!b)return true;
+  if(!PC||!PC.matches)return phone(b);
   var step=/(^|\s)in-krok-2(\s|$)/.test(b.className)?2:(/(^|\s)in-krok-1(\s|$)/.test(b.className)?1:(/(^|\s)in-kosik(\s|$)/.test(b.className)?3:0));
   if(!step)return true;
   if(step===3)return cart(b);

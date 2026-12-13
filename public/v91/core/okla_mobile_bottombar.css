@@ -89,7 +89,3 @@
   html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l)>.okm61-bottom-action>span{font-size:11px!important;letter-spacing:-.01em!important}
   html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l){padding-left:0!important;padding-right:0!important}
 }
-/* the cart count beside the trolley sits three times further right (12 px past the middle instead of 4 px), 2026-12-13 */
-@media (max-width:991px){
-  html.okla-tb-on body #okla-v61-bottom:not(#otc1#otc2#otc3#otc4#otc5#otc6#otc7#otc8#otc9#otc10#otc11#otc12#otc13#otc14#otc15#otc16#otc17#otc18#otc19#otc20#otc21#otc22#otc23#otc24#otc25#otc26#otc27#otc28#otc29#otc30#otc31#otc32#otc33#otc34#otc35#otc36#otc37#otc38#otc39#otc40#otc41#otc42#otc43#otc44#otc45#otc46#otc47#otc48#otc49#otc50#otc51#otc52#otc53#otc54#otc55#otc56#otc57#otc58#otc59#otc60#otc61#otc62#otc63#otc64#otc65#otc66#otc67#otc68#otc69#otc70#otc71#otc72#otc73#otc74#otc75#otc76#otc77#otc78#otc79#otc80#otc81#otc82#otc83#otc84#otc85#otc86#otc87#otc88#otc89#otc90#otc91#otc92#otc93#otc94#otc95#otc96#otc97#otc98#otc99#otc100#otc101#otc102#otc103#otc104#otc105#otc106#otc107#otc108#otc109#otc110#otc111#otc112#otc113#otc114#otc115#otc116#otc117#otc118#otc119#otc120)>.okm61-bottom-action>.okla-tb-count{left:calc(50% + 12px)!important}
-}
