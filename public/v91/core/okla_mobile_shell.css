@@ -155,8 +155,14 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
   html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header{box-shadow:none!important;background:#fff!important;transform:none!important}
 }
 
-/* phones: the new logo (wordmark with the arrow under it) a little larger, so the wordmark reads as before */
+/* phones: the new logo (wordmark with the arrow under it) larger, with more air under it: the logo row is 48 px tall,
+   the logo 40 px in its middle, and the search starts 12 px under the row; the login / flag / cross sit on the row's
+   middle line */
 @media(max-width:767px){
-  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo{height:auto!important}
-  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo img{max-height:34px!important;height:34px!important;width:auto!important;margin-top:3px!important}
+  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-top{height:48px!important;min-height:48px!important;align-items:center!important}
+  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo{height:auto!important;align-items:center!important;align-self:center!important}
+  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo img{max-height:40px!important;height:40px!important;width:auto!important;margin:0!important}
+  html body:not(#ohr1#ohr2#ohr3#ohr4#ohr5#ohr6#ohr7#ohr8#ohr9#ohr10#ohr11#ohr12#ohr13#ohr14#ohr15#ohr16#ohr17#ohr18#ohr19#ohr20#ohr21#ohr22#ohr23#ohr24#ohr25#ohr26#ohr27#ohr28#ohr29#ohr30#ohr31#ohr32#ohr33#ohr34#ohr35#ohr36#ohr37#ohr38#ohr39#ohr40#ohr41#ohr42#ohr43#ohr44) #header #okla-v61-header .okm61-top > :is(.okla-m-lang,a.okla-m-login,button.okla-m-sbar__close){align-self:center!important;margin-top:0!important;margin-bottom:0!important}
+  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header > .okla-hsearch{margin-top:12px!important}
+  html.okla-m-stuck:not(.okla-m-no-sticky) body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{margin-top:12px!important}
 }
