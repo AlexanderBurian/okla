@@ -480,6 +480,15 @@ function productActions(buy,micro){
   var detail=q('#content .p-detail'),form=q('#product-detail-form',detail||document),top=q('.row.product-top',detail||document)||q('.row.product-top',document),sku=q('[itemprop="sku"]',form||document)?.getAttribute('content')||q('.p-code>span:last-child',detail||document)?.textContent?.trim();
   if(!detail||!form||!top||!sku)return;
   if(detail.dataset.ok89Complete==='1')return;
+  /* a product the shop does not sell now ("Viditelný, nelze objednat" / Připravujeme): Shoptet sends no cart button, and
+     without one the page was never put together (an empty phone page). It gets the cart button's place with a greyed-out
+     button saying "Připravujeme" that cannot be pressed. */
+  (function(){var w=q(':scope > .p-info-wrapper',top);if(!w||q('.add-to-cart-button',w))return;
+   var box=document.createElement('div');box.className='add-to-cart okla-soon';
+   var sb=document.createElement('button');sb.type='button';sb.disabled=true;sb.setAttribute('aria-disabled','true');sb.className='btn btn-lg btn-conversion add-to-cart-button okla-soon-btn';
+   var sp=document.createElement('span');sp.textContent='Připravujeme';sb.appendChild(sp);box.appendChild(sb);
+   var pr=q('.p-final-price-wrapper',w);if(pr&&pr.parentNode===w)w.insertBefore(box,pr.nextSibling);else w.appendChild(box);
+  })();
   var p=pageProduct(sku,detail),gallery=q(':scope > .p-image-wrapper',top),buy=q(':scope > .p-info-wrapper',top),header=q('.p-detail-inner-header',detail),rating=q('.p-detail-info',top)||q('.p-detail-info',detail),btn=q('.add-to-cart button.add-to-cart-button.btn-conversion',buy||document)||q('.add-to-cart button.add-to-cart-button',buy||document),price=q('.p-final-price-wrapper',buy||document);
   if(!gallery||!buy||!header||!btn||!price)return;
   /* V87 duplicate boot could leave the buy box marked empty and entirely invisible. */

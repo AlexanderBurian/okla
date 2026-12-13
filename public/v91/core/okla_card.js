@@ -165,7 +165,11 @@
      (the search) still carries Shoptet's cart form */
   var av=p.querySelector('.availability'),soon=!!(av&&/^\s*Připravujeme\s*$/i.test(av.textContent));
   if(soon||(offerEl&&/OutOfStock|Discontinued|SoldOut/i.test(offerEl.getAttribute('data-micro-availability')||'')&&tl&&/^\s*Detail\s*$/i.test(tl.textContent)&&!p.querySelector('.p-tools button'))){
-   prod.classList.add('okc-nobuy');var tools=p.querySelector('.p-tools');if(tools){tools.setAttribute('aria-hidden','true');[].forEach.call(tools.querySelectorAll('a,button,input'),function(x){x.setAttribute('tabindex','-1');if(x.tagName==='BUTTON')x.disabled=true})}
+   /* in place of the cart button: the same button, greyed out and not pressable, saying "Připravujeme" */
+   prod.classList.add('okc-nobuy');var tools=p.querySelector('.p-tools');
+   if(!tools){tools=el('div','p-tools okc-tools');var bt=p.querySelector('.p-bottom')||p;(bt.querySelector(':scope>[data-micro="offer"]')||bt).appendChild(tools)}
+   tools.removeAttribute('aria-hidden');tools.textContent='';
+   var sb=el('button','btn btn-cart okc-add okc-soon-btn');sb.type='button';sb.disabled=true;sb.setAttribute('aria-disabled','true');sb.appendChild(el('span','','Připravujeme'));tools.appendChild(sb);
    prod.setAttribute('data-okc','1');return;
   }
   /* a "Do košíku" button where the listing has none */
@@ -190,7 +194,7 @@
  function detailNoBuy(){
   var f=document.querySelector('.type-detail .p-detail form.pr-action');if(!f)return;
   var info=f.querySelector('.p-info-wrapper');if(!info)return;
-  var buy=info.querySelector('.add-to-cart-button,.p-to-cart-block,button[type="submit"]');
+  var buy=info.querySelector('.add-to-cart-button:not(.okla-soon-btn),.p-to-cart-block,button[type="submit"]:not(.okla-soon-btn)');
   document.documentElement.classList.toggle('okla-nobuy',!buy);
  }
  function enhanceAll(){document.querySelectorAll(CARDS+':not([data-okc])').forEach(function(c){try{enhance(c)}catch(e){}})}
