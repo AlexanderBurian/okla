@@ -20,7 +20,7 @@
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function carriers(){
   var f=document.createDocumentFragment(),base=window.__oklaAssetBase||'';
-  [['zasilkovna','Zásilkovna',213]] /* the only carrier the shop delivers with */.forEach(function(c){
+  [['dpd','DPD',109],['zasilkovna','Zásilkovna',213]].forEach(function(c){
    var s=el('span','okla-pay__item okla-pay__item--carrier okla-pay__item--'+c[0]);s.setAttribute('role','listitem');s.title=c[1];
    var im=el('img','okla-carrier okla-carrier--'+c[0]);im.src=base+'v91/img/partners/'+c[0]+'.webp';im.alt=c[1];im.width=c[2];im.height=48;im.loading='lazy';im.decoding='async';
    s.appendChild(im);f.appendChild(s);

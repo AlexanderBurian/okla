@@ -16,6 +16,21 @@
  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function pathOf(h){try{return new URL(h,location.origin).pathname}catch(e){return h||''}}
 
+ /* a category's small photo: the same photos as the category circles and the left menu (v91/img/catc/); a
+    subcategory takes its top category's photo (found in the main menu) */
+ var CAT={'flipper-zero':'multitooly','multitooly':'multitooly','merici-pristroje':'merici','mikroskopy':'mikroskopy','endoskopy':'endoskopy','vyvojove-desky':'desky','pocitacove-prislusenstvi':'prislusenstvi','chytra-elektronika':'chytra','autoelektronika':'auto'};
+ function slugOf(h){var m=pathOf(h).match(/^\/([^\/]+)\/?$/);return m?m[1]:''}
+ function catPhoto(href){
+  var s=slugOf(href);if(CAT[s])return CAT[s];
+  var links=document.querySelectorAll('#navigation a[href], .menu-level-1 a[href]');
+  for(var i=0;i<links.length;i++){
+   if(slugOf(links[i].getAttribute('href'))!==s)continue;
+   var li=links[i].closest('.menu-level-1 > li');var top=li&&li.querySelector('a[href]');
+   var t=top&&slugOf(top.getAttribute('href'));if(t&&CAT[t])return CAT[t];
+  }
+  return '';
+ }
+
  function chips(group,kind){
   var ul=group.querySelector('.search-results-group-list ul');if(!ul||ul.__okc)return;ul.__okc=1;
   ul.classList.add('okla-sr-chips','okla-sr-chips--'+kind);
@@ -23,7 +38,9 @@
    var name=a.textContent.trim();a.classList.add('okla-sr-chip');
    var file=kind==='brand'&&LOGOS[name.toLowerCase()];
    if(file){a.classList.add('okla-sr-chip--logo');a.innerHTML='<img src="'+base+'v91/img/brands/'+file+'" alt="'+esc(name)+'" loading="lazy"><span class="okla-sr-chip__sr">'+esc(name)+'</span>'}
-   else a.innerHTML='<span class="okla-sr-chip__mark" aria-hidden="true"></span><span>'+esc(name)+'</span>';
+   else{var ph=kind==='cat'&&catPhoto(a.getAttribute('href'));
+    a.innerHTML=(ph?'<span class="okla-sr-chip__pic" aria-hidden="true"><img src="'+base+'v91/img/catc/'+ph+'.webp" alt="" decoding="async"></span>':'<span class="okla-sr-chip__mark" aria-hidden="true"></span>')+'<span>'+esc(name)+'</span>';
+    if(ph)a.classList.add('okla-sr-chip--pic')}
   });
  }
 
@@ -57,6 +74,7 @@
  }
 
  function run(){
+  var pr=document.getElementById('products');if(pr&&!pr.classList.contains('products-page'))pr.classList.add('products-page');
   var c=document.getElementById('search-group-categories'),m=document.getElementById('search-group-manufacturers'),a=document.getElementById('search-group-articles');
   if(c)chips(c,'cat');if(m)chips(m,'brand');if(a)articles(a);
   if(!cards.length)return;

@@ -14,7 +14,7 @@
  ];
  /* card and wallet payments run through Shoptet Pay, which is not switched on yet: until then the shop takes bank
     transfer and cash on delivery only, so no card / wallet marks are shown (set to true once Shoptet Pay is active) */
- var CARDS_ON=false;if(!CARDS_ON)LOGOS=[];
+ var CARDS_ON=true;if(!CARDS_ON)LOGOS=[];
  function build(){
   var box=document.createElement('div');box.className='okla-pay';box.setAttribute('role','list');box.setAttribute('aria-label','Platební metody');
   LOGOS.forEach(function(l){
