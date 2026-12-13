@@ -19,7 +19,7 @@ var image=document.createElement("img");image.alt="";image.loading="lazy";image.
 var body=node("div","okn-body"),title=node("a","okn-title","");title.href="/nase-novinky/";
 body.appendChild(title);body.appendChild(node("p","okn-desc",""));
 var meta=node("div","okn-meta");meta.appendChild(node("p","okn-date",""));var read=node("span","okn-read");read.appendChild(clock());meta.appendChild(read);body.appendChild(meta);article.appendChild(visual);article.appendChild(body);grid.appendChild(article)});section.appendChild(grid);
-var bottom=node("div","okn-bottom"),button=node("a","okn-button","Přejít do magazínu");button.href="/newsroom/";
+var bottom=node("div","okn-bottom"),button=node("a","okn-button","Přejít do magazínu");button.href="/nase-novinky/";
 var arrow=document.createElementNS("http://www.w3.org/2000/svg","svg");arrow.setAttribute("viewBox","0 0 24 24");arrow.setAttribute("aria-hidden","true");var path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("d","m9 5 7 7-7 7");arrow.appendChild(path);button.appendChild(arrow);bottom.appendChild(button);section.appendChild(bottom);
 /* Product "Novinky" is followed by other curated product rows. The editorial
    block belongs after the complete product area, never between product groups. */
