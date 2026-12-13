@@ -12,7 +12,7 @@
   window.__oklaFreeShippingV1 = true;
 
   /* free delivery from (Kč), used while no limit is set in Shoptet */
-  var LIMIT = 2000;
+  var LIMIT = 0; /* delivery (Zásilkovna) is free for every order: the bar shows "Doprava je na nás" */
 
   var TEXT = {
     cs: {left: 'Ještě {x} do dopravy zdarma', done: 'Doprava je na nás'},

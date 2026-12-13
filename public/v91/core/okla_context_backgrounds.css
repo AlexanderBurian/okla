@@ -24,3 +24,11 @@ html.okla-softblue-checkout body #content-wrapper.content-wrapper:not(#okbg-a#ok
     background:#fff!important;background-image:none!important;border-radius:16px!important;box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important;
   }
 }
+
+/* PC legal / information pages (Doprava a platba, Obchodní podmínky, …): the same white-to-grey fade under the header
+   as Jak nakupovat, and the text sits lower in its island with more room around it */
+@media(min-width:992px){
+  html.okla-softblue-legal:not(#olg1#olg2#olg3#olg4#olg5#olg6#olg7#olg8#olg9#olg10#olg11#olg12#olg13#olg14#olg15#olg16#olg17#olg18#olg19#olg20#olg21#olg22#olg23#olg24#olg25#olg26#olg27#olg28#olg29#olg30){background-image:linear-gradient(#fff 0,#fff 183px,#eef0f3 603px)!important;background-size:100% 603px!important}
+  html.okla-softblue-legal body #content-wrapper.content-wrapper #content:not(#olg1#olg2#olg3#olg4#olg5#olg6#olg7#olg8#olg9#olg10#olg11#olg12#olg13#olg14#olg15#olg16#olg17#olg18#olg19#olg20#olg21#olg22#olg23#olg24#olg25#olg26#olg27#olg28#olg29#olg30){padding:38px 56px 44px!important}
+  html.okla-softblue-legal body #content-wrapper.content-wrapper #content:not(#olg1#olg2#olg3#olg4#olg5#olg6#olg7#olg8#olg9#olg10#olg11#olg12#olg13#olg14#olg15#olg16#olg17#olg18#olg19#olg20#olg21#olg22#olg23#olg24#olg25#olg26#olg27#olg28#olg29#olg30) h1{margin-top:0!important;margin-bottom:14px!important}
+}
