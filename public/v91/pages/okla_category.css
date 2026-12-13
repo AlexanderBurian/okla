@@ -272,3 +272,9 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
   html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#obh4#obh5#obh6#obh7#obh8#obh9#obh10#obh11#obh12#obh13#obh14#obh15#obh16#obh17#obh18#obh19#obh20#obh21#obh22#obh23#obh24#obh25#obh26#obh27#obh28#obh29#obh30){margin:28px 0 12px!important}
 }
 
+/* 2026-12-13 phones: the picture block of the category banner no longer cuts its glow off at its bottom edge (there was a
+   hard step of 15 shades of blue 44 px above the title) - the glow fades on into the banner */
+@media (max-width:767px){
+ html body.type-category #content #okla-catban:not(#ocb1#ocb2#ocb3#ocb4#ocb5#ocb6#ocb7#ocb8#ocb9#ocb10#ocb11#ocb12#ocb13#ocb14#ocb15#ocb16#ocb17#ocb18#ocb19#ocb20#ocb21#ocb22#ocb23#ocb24#ocb25#ocb26#ocb27#ocb28#ocb29#ocb30#ocb31#ocb32#ocb33#ocb34#ocb35#ocb36#ocb37#ocb38#ocb39#ocb40) .okla-catban__stage{overflow:visible!important}
+ html body.type-category #content #okla-catban:not(#ocb1#ocb2#ocb3#ocb4#ocb5#ocb6#ocb7#ocb8#ocb9#ocb10#ocb11#ocb12#ocb13#ocb14#ocb15#ocb16#ocb17#ocb18#ocb19#ocb20#ocb21#ocb22#ocb23#ocb24#ocb25#ocb26#ocb27#ocb28#ocb29#ocb30#ocb31#ocb32#ocb33#ocb34#ocb35#ocb36#ocb37#ocb38#ocb39#ocb40){overflow:hidden!important}
+}
