@@ -17,7 +17,7 @@
    if(!el||el.closest('.sr-only,[hidden]'))continue;
    if(n.nodeType===3){if(!n.textContent.trim())continue;var rg=document.createRange();rg.selectNodeContents(n);r=rg.getBoundingClientRect()}
    else if(/^(IMG|INPUT|BUTTON|SVG|SELECT|TEXTAREA)$/i.test(n.tagName))r=n.getBoundingClientRect();
-   else{var c=getComputedStyle(n);if(c.position==='fixed'){continue}if((c.borderTopStyle!=='none'&&c.borderTopWidth!=='0px')||(c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='rgb(255, 255, 255)'))r=n.getBoundingClientRect();else continue}
+   else{var c=getComputedStyle(n);if(c.position==='fixed'){continue}if((c.borderTopStyle!=='none'&&c.borderTopWidth!=='0px')||(c.backgroundColor!=='rgba(0, 0, 0, 0)'&&c.backgroundColor!=='rgb(255, 255, 255)')||c.backgroundImage!=='none')r=n.getBoundingClientRect();else continue}
    if(!r||r.height<4||r.width<8)continue;
    /* (under the loader's curtain everything is visibility:hidden - only the element's own opacity counts then) */
    var cs=getComputedStyle(el);if((!curtain&&cs.visibility==='hidden')||cs.opacity==='0')continue;
