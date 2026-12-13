@@ -158,5 +158,5 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
 /* phones: the new logo (wordmark with the arrow under it) a little larger, so the wordmark reads as before */
 @media(max-width:767px){
   html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo{height:auto!important}
-  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo img{max-height:34px!important;height:34px!important;width:auto!important}
+  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo img{max-height:34px!important;height:34px!important;width:auto!important;margin-top:3px!important}
 }
