@@ -27,6 +27,8 @@
   if(a&&!a.classList.contains('watchdog')){a.click();return}
   var h=document.createElement('a');h.className='link-icon watchdog';h.href=href;h.hidden=true;document.body.appendChild(h);h.click();setTimeout(function(){h.remove()},0);
  }
+ /* the phone's bottom buy bar (okla_mobile_shell.js) opens the same dialog */
+ window.oklaOpenWatch=openWatch;
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function icon(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p);return s}
  /* the shop's one cart pictogram (the product cards' --okla-card-btn-cart), filled in the button's text colour */

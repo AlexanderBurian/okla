@@ -364,15 +364,40 @@
    .observe(priceEl, { childList: true, characterData: true, subtree: true });
   var go = el('button', 'okla-m-buybar__btn');
   go.type = 'button';
-  go.appendChild(icon(CART_PATHS, 'okla-m-buybar__icon'));
-  go.appendChild(el('span', null, 'Přidat do košíku'));
-  go.disabled = nativeBtn.disabled;
-  go.addEventListener('click', function () { if (!nativeBtn.disabled) nativeBtn.click(); });
+  /* a sold-out product: "Hlídat dostupnost" (Shoptet's watchdog with "bude na skladě" ticked, as the PC bar) instead
+     of a dead "Přidat do košíku" */
+  var watching = null;
+  function soldOut() {
+   var av = document.querySelector('#product-detail-form .availability-value') || document.querySelector('.p-info-wrapper .availability-value');
+   var label = av ? ((av.querySelector('.availability-label') || av).textContent || '').replace(/\s+/g, ' ') : '';
+   return /nedostupn|vyprodán|není skladem/i.test(label);
+  }
+  function fill() {
+   var out = soldOut();
+   if (out !== watching) {
+    watching = out;
+    go.replaceChildren();
+    go.classList.toggle('is-watch', out);
+    if (out) go.appendChild(icon(['M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z', 'M10 21a2.2 2.2 0 0 0 4 0'], 'okla-m-buybar__icon'));
+    else go.appendChild(icon(CART_PATHS, 'okla-m-buybar__icon'));
+    go.appendChild(el('span', null, out ? 'Hlídat dostupnost' : 'Přidat do košíku'));
+   }
+   go.disabled = !out && nativeBtn.disabled;
+  }
+  fill();
+  go.addEventListener('click', function () {
+   if (watching) {
+    if (typeof window.oklaOpenWatch === 'function') window.oklaOpenWatch();
+    else location.href = location.pathname.replace(/\/?$/, '') + ':hlidat-cenu/';
+    return;
+   }
+   if (!nativeBtn.disabled) nativeBtn.click();
+  });
   bar.appendChild(price);
   bar.appendChild(go);
   document.body.appendChild(bar);
   placeBar();
-  new MutationObserver(function () { go.disabled = nativeBtn.disabled; })
+  new MutationObserver(fill)
    .observe(nativeBtn, { attributes: true, attributeFilter: ['disabled'] });
   // The bar slides down from the top once the page's own buy button has scrolled up out of view, and goes again
   // when the button comes back.
