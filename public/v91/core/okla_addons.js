@@ -14,7 +14,7 @@
  /* Companion products (pid/priceId/price/image from the live product pages). */
  var WAVESHARE={pid:'274',prc:'277',name:'Waveshare ESP32-C3 s displejem',note:'Malá Wi-Fi/BLE deska navíc',price:789,href:'/waveshare-esp32-c3/',img:P('274-6_waveshare-esp32-c3-s-0-71--kulatym-displejem---pohled-1.jpg','6af04775')};
  var LAFVIN={pid:'268',prc:'271',name:'LAFVIN ESP32-S3 Super Starter Kit',note:'Nepájivé pole a součástky pro vlastní projekty',price:1489,href:'/lafvin-esp32-s3-starter-kit/',img:P('268-5_lafvin-esp32-s3-wroom-super-starter-kit---pohled-1.jpg','6af04775')};
- var CARDPUTER={pid:'52',prc:'55',name:'M5Stack Cardputer ADV',note:'Programovatelný mini počítač do kapsy',price:990,href:'/m5stack-cardputer-adv/',img:P('52-1_m5stack-cardputer-adv---mini-pocitac-s-klavesnici---pohled-1.jpg','6af04774')};
+ var CARDPUTER={pid:'52',prc:'55',name:'M5Stack Cardputer ADV',note:'Programovatelný mini počítač do kapsy',price:990,href:'/m5stack-cardputer-adv/',img:P('52-3_m5stack-cardputer-adv---mini-pocitac-s-klavesnici---pohled-1.jpg','6af04774')};
  var TDISPLAY={pid:'271',prc:'274',name:'LILYGO T-Display S3 AMOLED',note:'Barevný AMOLED displej pro projekty',price:2389,href:'/lilygo-t-display-s3-amoled/',img:P('271-5_lilygo-t-display-s3-amoled---pohled-1.jpg','6af04775')};
  var MULTIMETR={pid:'175',prc:'178',name:'ANENG 616 digitální multimetr',note:'Napětí, proud a odpor při stavbě i opravách',price:589,href:'/aneng-616/',img:P('175-3_aneng-616-digitalni-multimetr-6000-counts---pohled-1.jpg','6af04772')};
  var PINZETA={pid:'169',prc:'172',name:'ANENG GN702 LCR pinzeta',note:'Rychlé měření SMD součástek',price:1089,href:'/aneng-gn702/',img:P('169_aneng-gn702-lcr-merici-pinzeta---pohled-1.jpg','6af04771')};
@@ -24,11 +24,11 @@
  var KOMPRESE={pid:'392',prc:'395',name:'Kingbolen Ediag OBD2 diagnostika',note:'Chybové kódy a diagnostika auta v telefonu',price:3789,href:'/kingbolen-ediag/',img:''};
  var ENDOSKOP={pid:'181',prc:'184',name:'B313 inspekční kamera 5 m',note:'Pohled do válců a míst bez přístupu',price:1289,href:'/inspekcni-kamera-b313/',img:P('181_b313-inspekcni-kamera-se-dvema-objektivy-5-m---pohled-1.jpg','6af04772')};
  var TLOUSTKOMER={pid:'244',prc:'247',name:'Benetech GM200A tloušťkoměr laku',note:'Odhalí přelakované díly karoserie',price:489,href:'/benetech-gm200a/',img:P('244_benetech-gm200a-tloustkomer-laku---pohled-1.jpg','6af04774')};
- var VLHKOMER={pid:'256',prc:'259',name:'Benetech GM605 vlhkoměr',note:'Vlhkost dřeva a stavebních materiálů',price:389,href:'/benetech-gm605/',img:P('256-4_benetech-gm605-vlhkomer-dreva-a-stavebnich-materialu---pohled-1.jpg','6af04771')};
+ var VLHKOMER={pid:'256',prc:'259',name:'Benetech GM605 vlhkoměr',note:'Vlhkost dřeva a stavebních materiálů',price:389,href:'/benetech-gm605/',img:P('256_benetech-gm605---vlhkomer-dreva-a-stavebnich-materialu---predni-strana.jpg','6af04771')};
  var TERMOKAMERA={pid:'389',prc:'392',name:'ANENG TH104 IR teploměr',note:'Teplota povrchů s barevným displejem',price:489,href:'/aneng-th104/',img:''};
- var DALKOMER={pid:'166',prc:'169',name:'ANENG B60 laserový dálkoměr',note:'Rychlé zaměření místností do 60 m',price:889,href:'/aneng-b60/',img:P('166-3_aneng-b60-laserovy-dalkomer-60-m---pohled-1.jpg','6af04771')};
- var HLUKOMER={pid:'247',prc:'250',name:'Benetech GM1351 hlukoměr',note:'Hladina hluku v dB',price:389,href:'/benetech-gm1351/',img:P('247-6_benetech-gm1351-digitalni-hlukomer---pohled-1.jpg','6af04774')};
- var LUXMETR={pid:'250',prc:'253',name:'Benetech GM1010 luxmetr',note:'Intenzita osvětlení pracoviště',price:389,href:'/benetech-gm1010/',img:P('250-5_benetech-gm1010-digitalni-luxmetr---pohled-1.jpg','6af04771')};
+ var DALKOMER={pid:'166',prc:'169',name:'ANENG B60 laserový dálkoměr',note:'Rychlé zaměření místností do 60 m',price:889,href:'/aneng-b60/',img:P('166-1_aneng-b60-laserovy-dalkomer-60-m---pohled-1.jpg','6af04771')};
+ var HLUKOMER={pid:'247',prc:'250',name:'Benetech GM1351 hlukoměr',note:'Hladina hluku v dB',price:389,href:'/benetech-gm1351/',img:P('247-3_benetech-gm1351-digitalni-hlukomer---pohled-1.jpg','6af04774')};
+ var LUXMETR={pid:'250',prc:'253',name:'Benetech GM1010 luxmetr',note:'Intenzita osvětlení pracoviště',price:389,href:'/benetech-gm1010/',img:P('250_benetech-gm1010---digitalni-luxmetr---predni-strana.jpg','6af04771')};
  var TESTERVODY={pid:'193',prc:'196',name:'MF-X41 tester kvality vody 4v1',note:'TDS, EC, salinita a teplota vody',price:589,href:'/tester-vody-mf-x41/',img:P('193_mf-x41-tester-kvality-vody-4v1---pohled-1.jpg','6af04771')};
  var PHMETR={pid:'202',prc:'205',name:'PH-04L digitální pH metr',note:'Kyselost vody, bazénu i akvária',price:290,href:'/ph-metr-ph-04l/',img:P('202_ph-04l-digitalni-ph-metr---pohled-1.jpg','6af04771')};
  var SLUCHATKA={pid:'226',prc:'229',name:'A2 chytré brýle s kamerou a AI překladem',note:'Překlad a kamera přímo v brýlích',price:2089,href:'/chytre-bryle-a2/',img:''};
