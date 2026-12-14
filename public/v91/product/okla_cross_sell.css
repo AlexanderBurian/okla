@@ -15,8 +15,8 @@
 /* "(+N)" next to the product price: how many companion products are added to the purchase */
 html body .okla-xsell-plus{display:inline-block!important;margin-left:8px!important;color:#111!important;-webkit-text-fill-color:#111!important;font:600 13px/1 "Open Sans",Arial,sans-serif!important;vertical-align:middle!important}
 
-/* The card exactly as the variants' card (okla_dropdown.css), only with rounder corners. */
-html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v){border-radius:14px!important}
+/* The card exactly as the variants' card (okla_dropdown.css), only with rounder corners and a tighter, firmer shadow. */
+html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v){border-radius:14px!important;box-shadow:0 1px 4px rgba(0,0,0,.26),0 0 1px rgba(0,0,0,.24)!important}
 html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__head{border-radius:14px!important}
 html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__opt{border-radius:10px!important}
 html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__omark{border-radius:6px!important}
