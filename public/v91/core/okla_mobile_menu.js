@@ -49,6 +49,28 @@
  }
  function isGuest(){return !!document.querySelector('.top-navigation-bar .top-nav-button-login')&&!logoutLink()}
  function backTo(){return encodeURIComponent(location.pathname+location.search)}
+ /* Shoptet's "Informace pro vás" menu renders hidden in .top-navigation-bar on every page. */
+ function shoptetGroups(area){
+  var out=[],cur=null;
+  [].forEach.call(document.querySelectorAll('.top-navigation-bar-menu>li>a,.top-navigation-bar-menu-helper>li>a'),function(a){
+   var u;try{u=new URL(a.getAttribute('href')||'',location.href)}catch(e){return}
+   var t=(a.textContent||'').replace(/\s+/g,' ').trim();if(!t)return;
+   var tag=u.pathname==='/'&&u.hash?u.hash.slice(1):'';
+   if(tag==='paticka'||tag==='menu'){cur={area:tag,title:t,links:[]};out.push(cur);return}
+   if(cur)cur.links.push({label:t,tag:tag,href:u.host===location.host?u.pathname+u.search+u.hash:u.href});
+  });
+  return out.filter(function(g){return g.area===area});
+ }
+ /* pictograms: by the Czech name, or (the list is translated on other languages) by address and its order */
+ var ICON_LABEL={'Objednávky':'01-objednavky','Reklamace':'03-reklamace','Vrácení zboží':'02-vykup-elektroniky','Hodnocení obchodu':'05-recenze',
+  'Fakturační a dodací údaje':'09-fakturacni-udaje','Nastavení a zabezpečení':'12-nastaveni-a-zabezpeceni','Soukromí':'13-soukromi',
+  'Země doručení':'14-zeme-doruceni','Potřebuji poradit':'17-kontakt','Doprava a platba':'10-dodaci-adresy','Návody a novinky':'07-manualy-a-navody',
+  'Obchodní podmínky':'18-ochrana-udaju-a-podminky','O nás':'19-prodejny-a-vydejni-boxy'};
+ var ICON_PATH={'/klient/objednavky/':['01-objednavky'],'/reklamacni-rad/':['03-reklamace'],'/vraceni-zbozi-a-odstoupeni/':['02-vykup-elektroniky'],
+  '/hodnoceni-obchodu/':['05-recenze'],'/klient/nastaveni/':['09-fakturacni-udaje','12-nastaveni-a-zabezpeceni'],'/podminky-ochrany-osobnich-udaju/':['13-soukromi'],
+  '/doprava-a-platba/':['14-zeme-doruceni','10-dodaci-adresy'],'/kontakt/':['17-kontakt'],'/nase-novinky/':['07-manualy-a-navody'],
+  '/obchodni-podminky/':['18-ochrana-udaju-a-podminky'],'/o-nas/':['19-prodejny-a-vydejni-boxy']};
+ var VALUE={'14-zeme-doruceni':'Česko'};
  function build(body){
   var guest=isGuest();
   var hero=el('section','okla-mm-hero'+(guest?'':' is-logged'));
@@ -85,28 +107,19 @@
    });
    langRow.parentNode.insertBefore(box,langRow.nextSibling);
   });
-  body.appendChild(section('Moje nákupy',[
-   row('01-objednavky','Objednávky','/klient/objednavky/'),
-   row('03-reklamace','Reklamace','/reklamace/'),
-   row('02-vykup-elektroniky','Vrácení zboží','/vraceni-zbozi-a-odstoupeni/'),
-   row('05-recenze','Hodnocení obchodu','/hodnoceni-obchodu/')
-  ]));
-  body.appendChild(section('Můj účet',[
-   row('09-fakturacni-udaje','Fakturační a dodací údaje','/klient/nastaveni/'),
-   row('12-nastaveni-a-zabezpeceni','Nastavení a zabezpečení','/klient/nastaveni/'),
-   row('13-soukromi','Soukromí','/podminky-ochrany-osobnich-udaju/')
-  ]));
-  body.appendChild(section('Nastavení',[
-   row('14-zeme-doruceni','Země doručení','/doprava-a-platba/','Česko'),
-   langRow
-  ]));
-  body.appendChild(section('Kontakty',[
-   row('17-kontakt','Potřebuji poradit','/kontakt/'),
-   row('10-dodaci-adresy','Doprava a platba','/doprava-a-platba/'),
-   row('07-manualy-a-navody','Návody a novinky','/nase-novinky/'),
-   row('18-ochrana-udaju-a-podminky','Obchodní podmínky','/obchodni-podminky/'),
-   row('19-prodejny-a-vydejni-boxy','O nás','/o-nas/')
-  ]));
+  /* Sections and links come from Shoptet (Vzhled a obsah > Menu > Informace pro vás): an item whose address is
+     https://www.okla.cz/#menu starts a section titled by its name, the items after it are its rows; #jazyk is the
+     language switch. Only the pictograms are chosen here, by the row's name or address. */
+  var seen={};
+  shoptetGroups('menu').forEach(function(g){
+   var rows=g.links.map(function(l){
+    if(l.tag==='jazyk')return langRow;
+    var path=l.href.split(/[?#]/)[0],n=seen[path]=(seen[path]||0)+1,byPath=ICON_PATH[path];
+    var icon=ICON_LABEL[l.label]||(byPath&&byPath[Math.min(n,byPath.length)-1])||'info';
+    return row(icon,l.label,l.href,VALUE[icon]);
+   });
+   if(rows.length)body.appendChild(section(g.title,rows));
+  });
  }
  document.addEventListener('click',function(e){
   var btn=e.target&&e.target.closest&&e.target.closest('#okla-v61-bottom .okm61-bottom-action');
