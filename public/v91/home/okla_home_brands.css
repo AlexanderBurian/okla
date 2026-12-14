@@ -1,8 +1,8 @@
 /* Homepage brand island: borderless logos in the homepage product slider (its arrows come from the shared
    okla-slider styles, nothing of their own here). Six logos in view on PC, four on tablets, three on phones. */
-html body.type-index #content #okla-brands-v1{box-sizing:border-box!important;position:relative!important;width:100%!important;margin:21px 0 0!important;padding:23px 24px 22px!important;border:0!important;border-radius:8px!important;background:#fff!important;box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important;color:#081d3a!important;overflow:visible!important}
+html body.type-index #content #okla-brands-v1{box-sizing:border-box!important;position:relative!important;width:100%!important;margin:21px 0 0!important;padding:23px 24px 22px!important;border:0!important;border-radius:8px!important;background:#fff!important;color:#081d3a!important;overflow:visible!important}
 #okla-brands-v1 *{box-sizing:border-box}
-#okla-brands-v1 .okla-brands__title{margin:0 0 12px!important;color:#081d3a!important;font:700 25px/1.25 "Open Sans",Arial,sans-serif!important;letter-spacing:-.25px!important}
+#okla-brands-v1 .okla-brands__title{margin:0 0 12px!important;font:700 25px/1.25 "Open Sans",Arial,sans-serif!important;letter-spacing:-.25px!important}
 html body #content #okla-brands-v1 .okla-brands__shell{position:relative!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 html body #content #okla-brands-v1 .okla-brands__viewport{overflow:hidden!important;overflow:clip!important;padding:6px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 html body #content #okla-brands-v1 .okla-brands__track{--okla-brands-gap:24px;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:var(--okla-brands-gap)!important;width:100%!important;margin:0!important;padding:0!important;will-change:transform}
@@ -18,10 +18,9 @@ html body #content #okla-brands-v1 .okla-brands__item{display:flex!important;fle
  html body #content #okla-brands-v1 .okla-brands__item{flex-basis:calc((100% - 3 * var(--okla-brands-gap)) / 4)!important}
 }
 @media(max-width:680px){
- html body.type-index #content #okla-brands-v1{margin-top:12px!important;padding:19px 9px 16px!important}
  #okla-brands-v1 .okla-brands__title{margin-bottom:8px!important;font-size:20px!important}
  html body #content #okla-brands-v1 .okla-brands__track{--okla-brands-gap:12px}
- html body #content #okla-brands-v1 .okla-brands__item{flex-basis:calc((100% - 2 * var(--okla-brands-gap)) / 3)!important;height:64px!important;padding:6px 4px!important}
+ html body #content #okla-brands-v1 .okla-brands__item{height:64px!important;padding:6px 4px!important}
  #okla-brands-v1 .okla-brands__logo{max-height:34px!important}
  #okla-brands-v1 .okla-brands__item[data-brand="Flipper Devices"] .okla-brands__logo{max-height:24px!important}
  #okla-brands-v1 .okla-brands__item[data-brand="Benetech"] .okla-brands__logo{max-width:64px!important;max-height:40px!important}
@@ -35,13 +34,8 @@ html body #content #okla-brands-v1 .okla-brands__item{display:flex!important;fle
   html body #content #okla-brands-v1 .okla-brands__track:not(#okb-a#okb-b#okb-c#okb-d#okb-e){width:max-content!important;transform:none!important;transition:none!important}
   html body #content #okla-brands-v1 .okla-brands__item:not(#okb-a#okb-b#okb-c#okb-d#okb-e){flex:0 0 calc((100vw - 64px) / 3.3)!important;scroll-snap-align:start!important;scroll-snap-stop:always!important}
   html body.type-index #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls:not(#okb-a#okb-b#okb-c#okb-d#okb-e){visibility:visible!important;position:absolute!important;z-index:30!important;inset:0 -9px!important;align-items:center!important;justify-content:space-between!important;width:auto!important;height:auto!important;pointer-events:none!important}
-  html body.type-index #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls>button{display:grid!important;visibility:visible!important;pointer-events:auto!important;width:26px!important;min-width:26px!important;height:50px!important;min-height:50px!important;padding:0!important;border:0!important;background:#0646ab!important;color:#fff!important;box-shadow:0 2px 7px rgba(6,45,100,.18)!important}
+  html body.type-index #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls>button{visibility:visible!important;pointer-events:auto!important;height:50px!important;min-height:50px!important;border:0!important;background:#0646ab!important;color:#fff!important;box-shadow:0 2px 7px rgba(6,45,100,.18)!important}
   html body.type-index #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls>button svg{display:block!important;width:18px!important;height:18px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-}
-
-/* phones: no arrows - the logos are swiped */
-@media(max-width:767px){
-  html body.type-index #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls:not(#okb-a#okb-b#okb-c#okb-d#okb-e#okb-f){display:none!important}
 }
 /* the mouse drags the row (okla_home_brands.js): a hand cursor; while dragging, no snapping and no text selection */
 @media(hover:hover) and (pointer:fine){html body #content #okla-brands-v1 .okla-brands__viewport{cursor:grab}}

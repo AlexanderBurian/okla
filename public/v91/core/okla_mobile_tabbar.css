@@ -15,11 +15,6 @@
      scrolled away), its content on the 14px page rail, clear of the status bar. */
   html.okla-tb-on body:not(#okla-tb-a#okla-tb-b) .okla-m-buybar{top:0!important;bottom:auto!important;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px!important;border-top:0!important}
   /* the bars that sit on the bottom bar keep 12px above their buttons and 12px to the raised cart: */
-  /* the cart's sticky bar (total + Pokračovat): right on the bottom bar, the same gaps (12px over the buttons, 12px to
-     the raised cart), its white continuing behind the bottom bar while it is stuck */
-  html.okla-tb-on body.in-kosik:not(#okla-tb-a#okla-tb-b) #content .cart-inner>.okla-step-nav{
-    padding-top:12px!important;
-  }
   /* in its place under the summary the bar adds no second line or shadow (the summary already has its line);
      only while it floats over the items it gets its one line + shadow */
   html.okla-tb-on body.in-kosik:not(#okla-tb-a#okla-tb-b) #content .cart-inner>.okla-step-nav:not(.is-stuck){
@@ -32,23 +27,19 @@
 
   /* ---- Katalog / Menu panels ---- */
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b){
-    z-index:399!important;top:0!important;bottom:0!important;
+    z-index:399!important;
     background:transparent!important;opacity:1!important;transition:none!important;overscroll-behavior:none;
   }
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-panel{
-    left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;max-width:none!important;
+  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-panel{width:100%!important;max-width:none!important;
     display:flex!important;flex-direction:column!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:none!important;
     opacity:1!important;
   }
   /* the top: same height, logo and button place as the page's own top bar */
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-head{
-    position:relative!important;top:auto!important;flex:0 0 60px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;
-    box-sizing:border-box!important;height:60px!important;min-height:0!important;margin:0!important;padding:7px 8px 0 14px!important;
-    border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-    background:#fff!important;
+    position:relative!important;top:auto!important;flex:0 0 60px!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;min-height:0!important;margin:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-head strong{display:flex!important;align-items:center!important;height:32px!important;margin:0!important;padding:0!important}
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okla-mm-logo{display:block!important;width:auto!important;height:32px!important;max-width:none!important;object-fit:contain!important}
+  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-head strong{display:flex!important;align-items:center!important;height:32px!important}
+  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okla-mm-logo{max-width:none!important;object-fit:contain!important}
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-close{
     display:grid!important;place-items:center!important;width:40px!important;height:40px!important;min-width:0!important;margin:-4px 0 0!important;padding:0!important;
     border:0!important;border-radius:50%!important;background:transparent!important;color:#053685!important;box-shadow:none!important;
@@ -57,40 +48,22 @@
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-body{
     flex:1 0 auto!important;min-height:calc(100% - 60px)!important;overflow:visible!important;
     box-sizing:border-box!important;
-    background:#fff!important;
-    transform:translateX(100%);transition:transform .34s cubic-bezier(.22,1,.36,1)!important;
+    transform:translateX(100%);
   }
-  html.okla-tb-on body #okla-v61-drawer.is-open:not(#okla-tb-a#okla-tb-b) .okm61-drawer-body{transform:none}
   /* Katalog: the title over the gradient, the categories in a white block */
   html.okla-tb-on body #okla-v61-drawer .okla-tb-cats-title{
-    margin:0!important;padding:24px 20px 14px!important;font:800 22px/1.25 "Open Sans",Arial,sans-serif!important;color:#0d356b!important;
-    text-transform:none!important;letter-spacing:-.2px!important;border:0!important;background:transparent!important;
-  }
-  /* the same space under the top in both panels: 24px to the first thing (Katalog's title, Menu's sign-in block) */
-  html.okla-tb-on body #okla-v61-drawer.okla-mm-open .okla-mm-hero{padding-top:24px!important}
-  /* the categories run over the same gradient, only the lines between them */
-  html.okla-tb-on body #okla-v61-drawer:not(.okla-mm-open) .okm61-drawer-body>.okm61-drawer-list{background:transparent!important;border-top:1px solid rgba(128,158,206,.4)!important}
-  html.okla-tb-on body #okla-v61-drawer:not(.okla-mm-open) .okm61-drawer-body>.okm61-drawer-list .okm61-cat-row{background:transparent!important;border-color:rgba(128,158,206,.4)!important}
-  /* Menu: the sign-in card keeps the same side margins as the cards under it */
-  html.okla-tb-on body #okla-v61-drawer .okla-mm-account-card{box-sizing:border-box!important;width:auto!important;max-width:none!important;}
-  /* menu icons are drawn as outlines: their inner marks (the "i", the tick, the dots) take the icon's colour */
-
-  @media(prefers-reduced-motion:reduce){
-    html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b) .okm61-drawer-body{transition:none!important}
+    margin:0!important;padding:24px 20px 14px!important;font:800 22px/1.25 "Open Sans",Arial,sans-serif!important;color:#0d356b!important;letter-spacing:-.2px!important;border:0!important;background:transparent!important;
   }
 }
 /* Phones: no double lines.
    - cart: the last product has no line of its own, the summary's line closes the list (as on PC)
    - cart and checkout: the content card has no bottom edge, the bottom bar's line is right under it */
 @media(max-width:767px){
-  html.okla-tb-on body.in-kosik #content table.cart-table tr.removeable:not(:has(~ tr.removeable)),
-  html.okla-tb-on body.in-kosik #content table.cart-table tr.removeable:not(:has(~ tr.removeable))>td{border-bottom-color:transparent!important}
   html.okla-tb-on body.ordering-process:not(#okla-tb-a#okla-tb-b) #content-wrapper{border-bottom-color:transparent!important}
 }
 /* Phones: the page keeps its own (grey) colour down to the footer; only the strip under the footer (above the bottom
    bar) is white: the footer's white continues below it */
 @media(max-width:767px){
-  html.okla-tb-on body #footer:not(#okla-tb-a#okla-tb-b){box-shadow:0 240px 0 0 #fff!important}
   /* cart: the discount code field runs the full width, "Aplikovat" beside it */
   html.okla-tb-on body.in-kosik #content .okla-cart-summary__coupon{width:100%!important;max-width:none!important;align-self:stretch!important}
   html.okla-tb-on body.in-kosik #content .okla-cart-summary__coupon :is(.okla-cart-summary__coupon-body,.okla-coupon){width:100%!important;max-width:none!important}
@@ -115,12 +88,12 @@
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d){position:fixed!important;inset:0!important;overflow:hidden!important}
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okm61-drawer-panel{
     position:absolute!important;inset:0!important;height:auto!important;min-height:100%!important;
-    background:#fff!important;background-image:none!important;
-    transform:translate3d(100%,0,0)!important;transition:transform .26s cubic-bezier(.2,.8,.2,1)!important;will-change:transform;
+    background:#fff!important;
+    transform:translate3d(100%,0,0)!important;will-change:transform;
     -webkit-backface-visibility:hidden;backface-visibility:hidden
   }
   html.okla-tb-on body #okla-v61-drawer.is-open:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okm61-drawer-panel{transform:translate3d(0,0,0)!important}
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) :is(.okm61-drawer-head,.okm61-drawer-body){background-color:#fff!important;transform:none!important;transition:none!important}
+  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) :is(.okm61-drawer-head,.okm61-drawer-body){transform:none!important;transition:none!important}
 }
 @media(max-width:767px) and (prefers-reduced-motion:reduce){
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okm61-drawer-panel{transition:none!important}
@@ -129,12 +102,7 @@
 /* Phones: the Katalog / Menu panels on the bottom bar's lines too (10px from the screen edge): the logo, the close
    button's cross, the titles, the rows (their pictures and chevrons) and the Menu's cards */
 @media(max-width:767px){
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okm61-drawer-head{padding-left:10px!important;padding-right:10px!important}
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okm61-drawer-close{margin-right:-9px!important}
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okla-tb-cats-title{padding-left:10px!important;padding-right:10px!important}
   html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okm61-drawer-list .okm61-cat-row{padding-left:10px!important;padding-right:10px!important}
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okla-mm-hero{padding-left:10px!important;padding-right:10px!important}
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okla-mm-title{padding-left:10px!important;padding-right:10px!important}
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okla-mm-list{padding-left:10px!important;padding-right:10px!important}
-  html.okla-tb-on body #okla-v61-drawer:not(#okla-tb-a#okla-tb-b#okla-tb-c#okla-tb-d) .okla-mm-account-card{margin-left:10px!important;margin-right:10px!important}
 }

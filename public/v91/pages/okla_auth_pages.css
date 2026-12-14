@@ -23,7 +23,6 @@ body.in-registrace #okla-v61-bottom{display:none!important}
    account), no wholesale/customer-type choice, and no optional company billing
    section — a plain end-customer sign-up. */
 body.in-registrace fieldset.co-registration{display:none!important}
-body.in-registrace .okla-auth-hide{display:none!important}
 
 /* A calm page-top gradient behind the card. */
 :where(html:not(.okla-os-login-combo)) body.in-login,body.in-registrace{background:#c2e3fa linear-gradient(180deg,#eaf3fc 0%,#e3f1fd 42%,#cfe7fb 100%) no-repeat!important;min-height:100vh!important}
@@ -68,14 +67,12 @@ html:where(:not(.okla-os-login-combo)) body:is(.in-login,.in-registrace) #conten
    card is centred in the whole viewport, not just below the logo. */
 
 html:where(:not(.okla-os-login-combo)) body.in-login #content-wrapper#content-wrapper{
-  display:flex!important;flex-direction:column!important;justify-content:center!important;
-  margin-top:0!important;padding-bottom:var(--okla-auth-top-h,0px)!important;box-sizing:border-box!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;
 }
 /* Phones: the card keeps its 330 px design and is scaled up as a whole
    (zoom set by okla_auth_pages.js) so it spans the screen with a 12 px edge. */
 @media(max-width:767px){
   html:where(:not(.okla-os-login-combo)) body.in-login #content#content .content-inner{
-    width:330px!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;
     zoom:var(--okla-auth-zoom,1);
   }
 }
@@ -84,27 +81,13 @@ html:where(:not(.okla-os-login-combo)) body.in-login #content-wrapper#content-wr
    (hidden) bottom navigation. */
 html:where(:not(.okla-os-login-combo)) body.in-login #content#content .content-inner{margin-top:0!important;margin-bottom:0!important}
 @media(max-width:767px){
-  html:where(:not(.okla-os-login-combo)) body.in-login{padding-bottom:0!important}
   html:where(:not(.okla-os-login-combo)) body.in-login #content-wrapper#content-wrapper main#content#content{padding:0!important;margin:0!important}
 }
-/* Login: the logo sits just above the card instead of at the top of the page.
-   Logo + card + a spacer as tall as the logo are centred as one group, so the
-   card itself stays exactly in the middle of the screen. */
-
-html:where(:not(.okla-os-login-combo)) body.in-login #content-wrapper#content-wrapper{flex:0 0 auto!important}
-html:where(:not(.okla-os-login-combo)) body.in-login .okla-auth-top{padding:0 16px 24px!important;background:transparent!important}
-@media(max-width:767px){html:where(:not(.okla-os-login-combo)) body.in-login .okla-auth-top{padding:0 16px 20px!important}}
 /* Phones: the login card spans the full width edge to edge - square corners,
    no side borders (the zoom in okla_auth_pages.js is width / 330). */
 @media(max-width:767px){
   html:where(:not(.okla-os-login-combo)) body.in-login #content#content .content-inner{border-radius:0!important;border-left:0!important;border-right:0!important}
 }
-/* Anything above the logo (e.g. the Shoptet admin bar a signed-in admin sees)
-   stays at the top of the page: instead of centring the whole column, the
-   logo takes the free space above it and the card the free space below. */
-html:where(:not(.okla-os-login-combo)) body.in-login .overall-wrapper{justify-content:flex-start!important}
-html:where(:not(.okla-os-login-combo)) body.in-login .okla-auth-top{margin-top:auto!important}
-html:where(:not(.okla-os-login-combo)) body.in-login #content-wrapper#content-wrapper{margin-bottom:auto!important}
 /* The login page never scrolls, so no gutter is reserved for a scrollbar:
    with the 15 px "scrollbar-gutter: stable" the card sat 7.5 px left of the
    middle of the window. */
@@ -116,7 +99,7 @@ html:where(:not(.okla-os-login-combo)) body:is(.in-login,.in-registrace) okla-ai
    at the top of the page (the admin bar). A taller page (registration on a
    small screen) simply starts at the top and scrolls. */
 html:where(:not(.okla-os-login-combo)) body:is(.in-login,.in-registrace) .overall-wrapper{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-height:100vh!important;min-height:100dvh!important}
-html:where(:not(.okla-os-login-combo)) body:is(.in-login,.in-registrace) .okla-auth-top{margin-top:auto!important;padding:24px 16px 16px!important;background:transparent!important}
+html:where(:not(.okla-os-login-combo)) body:is(.in-login,.in-registrace) .okla-auth-top{margin-top:auto!important;padding:24px 16px 16px!important}
 html:where(:not(.okla-os-login-combo)) body:is(.in-login,.in-registrace) #content-wrapper#content-wrapper{flex:0 0 auto!important;margin-top:0!important;margin-bottom:auto!important;padding-bottom:24px!important}
 html:has(>body.in-registrace){scrollbar-gutter:auto!important}
 @media(max-width:767px){
@@ -132,13 +115,12 @@ html body.in-registrace #content#content .content-inner{margin-top:0!important;m
 /* Phones: the registration card spans the full width edge to edge as well -
    square corners, no side borders, no side gutter (the form reflows). */
 @media(max-width:767px){
-  html body.in-registrace #content-wrapper#content-wrapper main#content#content{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
+  html body.in-registrace #content-wrapper#content-wrapper main#content#content{margin-left:0!important;margin-right:0!important}
   html body.in-registrace #content#content .content-inner{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;border-radius:0!important;border-left:0!important;border-right:0!important;box-sizing:border-box!important}
 }
 /* Phones: no empty space under the registration card (no room kept for the
    hidden bottom navigation, no bottom padding). */
 @media(max-width:767px){
-  html body.in-registrace{padding-bottom:0!important}
   html body.in-registrace #content-wrapper#content-wrapper{padding-bottom:0!important}
 }
 
@@ -164,14 +146,13 @@ html.okla-lw-on body.in-login:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#
 html.okla-lw-on body.in-login .okla-login-wall:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:55vw!important;z-index:1!important;display:flex!important;gap:12px!important;padding:0 12px!important;box-sizing:border-box!important;overflow:hidden!important;background:#fff!important;opacity:0!important;transition:opacity .5s ease!important}
 html.okla-lw-on body.in-login .okla-login-wall.is-ready:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){opacity:1!important}
 html.okla-lw-on body.in-login .okla-lw-col:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){flex:1 1 0!important;min-width:0!important;overflow:hidden!important}
-html.okla-lw-on body.in-login .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:flex!important;flex-direction:column!important;gap:12px!important;padding-bottom:12px!important;animation:okla-lw-up 60s linear infinite!important;will-change:transform!important}
+html.okla-lw-on body.in-login .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:flex!important;flex-direction:column!important;gap:12px!important;padding-bottom:12px!important;will-change:transform!important}
 html.okla-lw-on body.in-login .okla-lw-col--1 .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation-duration:74s!important;animation-delay:-22s!important}
 html.okla-lw-on body.in-login .okla-lw-col--2 .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation-duration:66s!important;animation-delay:-41s!important}
 html.okla-lw-on body.in-login .okla-lw-col--3 .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation-duration:80s!important;animation-delay:-12s!important}
 html.okla-lw-on body.in-login .okla-lw-tile:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:block!important;flex:none!important;aspect-ratio:1/1!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:hidden!important;padding:16%!important;box-sizing:border-box!important}
 html.okla-lw-on body.in-login .okla-lw-tile img:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;mix-blend-mode:multiply!important}
 @media(prefers-reduced-motion:reduce){html.okla-lw-on body.in-login .okla-lw-run:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){animation:none!important}}
-html.okla-lw-on body.in-login #content#content .content-inner:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){box-shadow:none!important}
 }
 @keyframes okla-lw-up{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-50%,0)}}
 
@@ -194,7 +175,6 @@ html.okla-lw-on body.in-login .okla-auth-top:not(#olw1#olw2#olw3#olw4#olw5#olw6#
 html.okla-lw-on body.in-login #content-wrapper#content-wrapper:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){margin-top:auto!important;margin-bottom:auto!important;padding-bottom:0!important}
 html.okla-lw-on body.in-login #content#content .content-inner:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;outline:0!important;zoom:1.25!important}
 html.okla-lw-on body.in-login #content#content .content-inner::before:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20),html.okla-lw-on body.in-login #content#content .content-inner::after:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){content:none!important;display:none!important}
-html.okla-lw-on body.in-login .okla-login-reg:not(#olw1#olw2#olw3#olw4#olw5#olw6#olw7#olw8#olw9#olw10#olw11#olw12#olw13#olw14#olw15#olw16#olw17#olw18#olw19#olw20){border-top-color:#dfe2e7!important}
 }
 /* PC login, right side after the reference: big light greeting, the full form in one calm column, pill buttons,
    plain links, a small legal line at the bottom; no borders anywhere (sizes are screen px - zoom 1.25 undoes the 0.8 page zoom) */

@@ -238,6 +238,17 @@ function calmWeights(css){
   .replace(/(font:\s*(?:italic\s+|normal\s+|oblique\s+)?)(?:6[5-9]\d|[7-9]\d\d|bold(?:er)?)(\s)/gi,'$1600$2')
   .replace(/(--[\w-]*(?:fw|weight)[\w-]*:\s*)(?:6[5-9]\d|[7-9]\d\d|bold(?:er)?)/gi,'$1600');
 }
+/* Specificity boosters: ":not(#oae1#oae2...#oae30)" only adds weight - an element has one id, so a chain of two or
+   more DIFFERENT ids never matches and the :not() matches every element. ":not(#_#_...#_)" with the same number of
+   ids has exactly the same weight and matches the same elements (no element on the site has id="_"), at a fraction
+   of the bytes the browser has to download and parse. A chain of one id repeated (#header#header) is a real id and
+   is left as it is. */
+function shortBoosters(css){
+ return css.replace(/:not\(((?:#[A-Za-z_][\w-]*){2,})\)/g,(m,chain)=>{
+  const ids=chain.split('#').slice(1);
+  return new Set(ids).size>1?':not('+'#_'.repeat(ids.length)+')':m;
+ });
+}
 function buildCss(name,files){
  let imports='',body='';
  for(const f of files){
@@ -246,6 +257,7 @@ function buildCss(name,files){
   css=minifyCss(css);
   css=calmWeights(css);
   css=bucketCss(css);
+  css=shortBoosters(css);
   css=css.replace(/@import\s+(?:url\([^)]*\)|(['"])[^'"]*\1)[^;]*;/g,m=>{imports+=m;return ''});
   body+=css+'\n';
  }

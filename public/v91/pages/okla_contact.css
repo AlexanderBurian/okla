@@ -8,7 +8,7 @@ html body #content .oka-contact{--ink:#1d252c;--mut:#55606e;--line:#c5cbd5;--ban
 html body #content .oka-contact *,html body #content .oka-contact *::before,html body #content .oka-contact *::after{box-sizing:border-box}
 html body #content .oka-contact :is(h1,h2,h3,p,dl,dt,dd,label,figure){margin:0;padding:0}
 html body #content .oka-contact a{color:var(--blue);text-decoration:none}
-html body #content .oka-contact .oka-c-h2{font-size:24px!important;line-height:1.25!important;font-weight:700!important;letter-spacing:0!important;color:var(--ink)!important;text-align:left!important;margin:0 0 26px!important}
+html body #content .oka-contact .oka-c-h2{font-size:24px!important;line-height:1.25!important;font-weight:700!important;letter-spacing:0!important;text-align:left!important;margin:0 0 26px!important}
 html body #content .oka-contact .oka-c-h3{font-size:19px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;color:var(--ink)!important;text-align:left!important;margin:0 0 20px!important}
 
 /* top: heading and cut-out photo | tiles and the two cards */
@@ -24,8 +24,8 @@ html body #content .oka-contact .oka-c-tiles{display:grid;grid-template-columns:
 html body #content .oka-contact .oka-c-tile{display:flex;align-items:center;justify-content:center;min-height:72px;padding:10px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--blue)!important;text-align:center;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none!important}
 html body #content .oka-contact .oka-c-asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 html body #content .oka-contact .oka-c-ask{display:flex;flex-direction:column;align-items:stretch;padding:24px 30px 25px;border:1px solid var(--line);border-radius:6px;background:#fff}
-html body #content .oka-contact .oka-c-ask h3{font-size:19px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;color:var(--ink)!important;margin:0 0 20px!important}
-html body #content .oka-contact .oka-c-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border:0;border-radius:4px;background:var(--blue);color:#fff!important;font-family:inherit;font-size:14px;font-weight:700;line-height:1;text-decoration:none!important;cursor:pointer;box-shadow:none;white-space:nowrap}
+html body #content .oka-contact .oka-c-ask h3{font-size:19px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;margin:0 0 20px!important}
+html body #content .oka-contact .oka-c-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border:0;border-radius:4px;background:var(--blue);color:#fff!important;font-size:14px;font-weight:700;line-height:1;text-decoration:none!important;cursor:pointer;box-shadow:none;white-space:nowrap}
 html body #content .oka-contact .oka-c-ask .oka-c-btn{width:100%}
 html body #content .oka-contact .oka-c-btn--wide{width:100%;height:46px;font-size:15px}
 
@@ -42,7 +42,7 @@ html body #content .oka-contact .oka-c-form{scroll-margin-top:110px}
 html body #content .oka-contact .oka-c-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 html body #content .oka-contact .oka-c-field{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
 html body #content .oka-contact .oka-c-field label{font-size:14px;font-weight:700;color:var(--ink)}
-html body #content .oka-contact .oka-c-field :is(input,select,textarea){width:100%;height:44px;padding:0 12px;border:1px solid var(--line)!important;border-radius:4px!important;background:#fff!important;font-family:inherit;font-size:15px;color:var(--ink);box-shadow:none}
+html body #content .oka-contact .oka-c-field :is(input,select,textarea){height:44px;padding:0 12px;border:1px solid var(--line)!important;border-radius:4px!important;background:#fff!important;font-size:15px;color:var(--ink);box-shadow:none}
 html body #content .oka-contact .oka-c-field textarea{height:auto;min-height:140px;padding:11px 12px;line-height:1.55;resize:vertical}
 html body #content .oka-contact .oka-c-field :is(input,select,textarea):focus{outline:none;border-color:var(--blue)!important;box-shadow:0 0 0 1px var(--blue)}
 html body #content .oka-contact .oka-c-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 18px;color:var(--mut);font-size:13.5px;line-height:1.45;cursor:pointer}

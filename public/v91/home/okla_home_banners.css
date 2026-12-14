@@ -3,15 +3,12 @@
    below the picture. Every banner has the same right-side darkening (as on Alza), a left scrim so the white text reads
    on the light photos, the text and a blue CTA. */
 
-/* The legacy two-dot navigation belonged to Shoptet's original two banners. The custom four-slide hero owns navigation. */
-html body.type-index #content #okla-v61-dots{display:none!important}
-
 /* ---------- Hero ---------- */
-.okla-hero{position:relative;width:100%;aspect-ratio:909/187;overflow:hidden;border-radius:6px;background:#0b2540;color:#fff;font-family:"Open Sans",Arial,sans-serif}
+.okla-hero{position:relative;width:100%;overflow:hidden;background:#0b2540;color:#fff}
 .okla-hero__track{position:absolute;inset:0}
 .okla-hero__slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
 .okla-hero__slide.is-active{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
-.okla-hero__media{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;background-position:center}
+.okla-hero__media{position:absolute;inset:0;background-repeat:no-repeat}
 .okla-hero__slide--1 .okla-hero__media{background-image:url('../assets/hero-1-desktop.webp')}
 .okla-hero__slide--2 .okla-hero__media{background-image:url('../assets/hero-2-desktop.webp')}
 .okla-hero__slide--3 .okla-hero__media{background-image:url('../assets/hero-3-desktop.webp')}
@@ -19,24 +16,20 @@ html body.type-index #content #okla-v61-dots{display:none!important}
 /* Endoscope hero slide (mobile only): the endoscope cut-out on a navy light,
    reusing the lower endoscope tile's treatment. */
 .okla-hero__slide--endo .okla-hero__media{background:url('../assets/side-endoscope.png') right 7% center/auto 94% no-repeat,var(--oks-grad)!important}
-.okla-hero__text{position:absolute;left:0;top:0;bottom:0;width:52%;padding:0 4% 0 3%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:8px;z-index:2}
-.okla-hero__title{margin:0;font-size:30px;font-weight:700;line-height:1.15;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.25)}
-.okla-hero__lead{margin:0;font-size:15px;line-height:1.4;color:#fff}
+.okla-hero__text{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:2}
+.okla-hero__title{margin:0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+.okla-hero__lead{color:#fff}
 
 /* Dots: none on desktop. The Flipper slide is shown on mobile only (it sits in the lower-right tile on desktop). */
-.okla-hero__dots{display:none}
 @media (min-width:768px){
  .okla-hero__slide--mobile-only{display:none}
 }
 
 /* ---------- Shared: overlays and CTA ---------- */
 .okla-hero__slide::before,.okla-hero__slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-/* Right-side darkening */
-.okla-hero__slide::before{background:linear-gradient(270deg,rgba(4,18,40,.45) 0%,rgba(4,18,40,0) 40%)}
 /* Left scrim for the text */
-.okla-hero__slide::after{background:linear-gradient(90deg,rgba(4,18,40,.8) 0%,rgba(4,18,40,.38) 45%,rgba(4,18,40,0) 75%)}
 
-html body .okla-hero .okla-hero__cta{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 20px;margin-top:6px;border-radius:19px;background:var(--oks-blue,#0859d8);color:#fff!important;font-size:14px;font-weight:700;text-decoration:none!important}
+html body .okla-hero .okla-hero__cta{display:inline-flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none!important}
 
 html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!important;color:#fff!important}
 .okla-hero__cta:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
@@ -69,22 +62,15 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
  .okla-hero__slide--2 .okla-hero__media{background-image:url('../assets/hero-2-mobile.webp')}
  .okla-hero__slide--3 .okla-hero__media{background-image:url('../assets/hero-3-mobile.webp')}
  .okla-hero__slide--4 .okla-hero__media{background-image:url('../assets/hero-4-mobile.webp')}
- /* The product sits on the right of every photo, so on mobile the left scrim is stronger and the text narrower. */
- .okla-hero__slide::after{background:linear-gradient(90deg,rgba(4,18,40,.94) 0%,rgba(4,18,40,.72) 50%,rgba(4,18,40,0) 82%)}
- .okla-hero__text{width:62%;padding:0 5%;gap:6px}
- .okla-hero__title{font-size:20px}
- .okla-hero__lead{font-size:13px;line-height:1.35}
- .okla-hero__cta{height:34px;padding:0 16px;margin-top:4px;font-size:13px}
  /* Room under the picture for the dots, so the sections below start under them. */
  /* Compact neutral pagination: dots for waiting banners, a long pill for the
     banner that is playing now. */
- .okla-hero__dots{position:relative;z-index:4;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;min-height:11px}
+ .okla-hero__dots{position:relative;z-index:4;align-items:center;justify-content:center;gap:8px;margin-top:8px;min-height:11px}
  .okla-hero__dots button{display:block;flex:0 0 9px;width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#c3cbd5;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease}
  .okla-hero__dots button[aria-current="true"]{flex-basis:42px;width:42px;background:#aeb9c5;box-shadow:none;transform:none}
  .okla-hero__dots button:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
  /* the dots stay small, but a finger hits them: an invisible 32 px tall target around each */
- .okla-hero__dots button{position:relative}
- .okla-hero__dots button::after{content:"";position:absolute;left:-4px;right:-4px;top:-12px;bottom:-12px}
+ .okla-hero__dots button::after{right:-4px;bottom:-12px}
 }
 /* Phones: while a banner is being swiped (okla_home_banners.js) the slides move with the finger instead of fading. */
 .okla-hero.is-swiping .okla-hero__slide{transition:none!important}
@@ -104,7 +90,7 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
   html body.type-index #content .banners-row:not(#okhb-a) #carousel{overflow:visible!important;background:transparent!important;box-shadow:none!important}
   html body.type-index #content .banners-row:not(#okhb-a) #carousel .carousel-inner{position:static!important;overflow:visible!important;background:transparent!important}
   html body.type-index #content .okla-hero .okla-hero__slide--mobile-only:not(#okhb-a){display:block!important}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a){position:relative;z-index:4;display:flex!important;align-items:center;justify-content:center;}
+  html body.type-index #content .okla-hero__dots:not(#okhb-a){position:relative;z-index:4;align-items:center;justify-content:center;}
   html body.type-index #content .okla-hero__dots:not(#okhb-a) button{display:block;padding:0;border:0;border-radius:999px;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease}
   html body.type-index #content .okla-hero__dots:not(#okhb-a) button:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
 }
@@ -113,12 +99,9 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
 @media (min-width:768px){
   /* rounded top only; the bottom stays flat because the hero joins the category circles below */
   html body.type-index #content .okla-hero:not(#okhb-a){border-radius:8px 8px 0 0!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__media{background-size:cover!important;}
   html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--endo .okla-hero__media{background-position:right 9% 62%,center!important;background-size:auto 90%,cover!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__text{width:46%!important;padding:0 4% 0 5%!important;gap:12px!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__title{font-size:44px!important;line-height:1.1!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__lead{font-size:18px!important;line-height:1.45!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__cta{height:48px!important;padding:0 28px!important;margin-top:10px!important;border-radius:24px!important;font-size:16px!important}
+  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__lead{line-height:1.45!important}
+  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__cta{height:48px!important;padding:0 28px!important;margin-top:10px!important;font-size:16px!important}
   html body.type-index #content .okla-hero__dots:not(#okhb-a){gap:12px!important;margin-top:18px!important;margin-bottom:0!important;min-height:14px!important}
   html body.type-index #content .okla-hero__dots:not(#okhb-a) button{flex:0 0 14px!important;width:14px!important;height:14px!important;background:#c3cbd5!important}
   html body.type-index #content .okla-hero__dots:not(#okhb-a) button[aria-current="true"]{flex-basis:64px!important;width:64px!important;background:#aeb9c5!important}
@@ -131,8 +114,6 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
   html body.type-index #content#content .banners-row #carousel .carousel-inner:not(#okhb-a#okhb-b){height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
   /* a touch shorter than 3:1 */
   html body.type-index #content .okla-hero:not(#okhb-a){aspect-ratio:3.3/1!important}
-  /* The product (the Flipper, the hand, the glasses) sits a little lower in the frame so it is not jammed against the top edge / the menu above. */
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__media{background-position:90% 62%!important}
 }
 
 /* ---------- Store-wide hero slide (slide 1, Best Buy style: blue picture, yellow gift, no autoplay) ---------- */
@@ -144,7 +125,7 @@ html body.type-index #content .okla-hero .okla-hero__slide--storewide::after{bac
 /* the gift is a foreground cut-out; the Bootstrap carousel forces its images to width:100%, so override with the hero scope */
 html body.type-index #content .okla-hero .okla-hero__slide--storewide img.okla-hero__gift{position:absolute;z-index:2;right:1%;bottom:-24%;width:38%;max-width:38%;height:auto;object-fit:contain;filter:drop-shadow(0 30px 28px rgba(0,24,55,.36));pointer-events:none}
 .okla-hero__wideline{display:flex!important;align-items:center;gap:22px;flex-wrap:wrap;margin:0}
-.okla-hero__wideline strong{color:#ffd800;font-weight:800}
+.okla-hero__wideline strong{color:#ffd800}
 .okla-hero__wideline span{opacity:.92}
 .okla-hero__fineprint{position:absolute;z-index:3;left:3%;bottom:14px;margin:0;color:rgba(255,255,255,.82);font-size:11px;line-height:1.3}
 
@@ -160,7 +141,7 @@ html body.type-index #content .okla-hero .okla-hero__slide--storewide img.okla-h
      bottom-right corner. The box keeps its own (wider, shorter) proportions. */
   html body.type-index #content .okla-hero .okla-hero__slide--storewide::after{background:linear-gradient(100deg,rgba(1,23,55,.9) 0%,rgba(1,23,55,.6) 40%,rgba(1,23,55,.12) 70%,rgba(1,23,55,0) 86%)!important}
   html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__text{width:55%!important;padding:0 0 0 5.5%!important;justify-content:center!important;gap:12px!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__title{font-size:26px!important;font-weight:800!important;line-height:1.12!important;letter-spacing:-.02em!important}
+  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__title{font-size:26px!important;line-height:1.12!important;letter-spacing:-.02em!important}
   html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__wideline{flex-direction:column!important;align-items:flex-start;gap:1px;font-size:12px!important;line-height:1.25!important}
   html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__wideline strong{font-size:13.5px!important;line-height:1.4!important}
   /* one line under the title is enough: no "Právě teď" on phones */

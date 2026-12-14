@@ -26,8 +26,7 @@ html body .oka-sec{padding:72px 0}
 /* buttons / links (single colour) */
 html body .oka-btn{
   display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 24px;border-radius:6px;
-  font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid var(--b);
-  background:var(--b);color:#fff;transition:background-color .15s ease,border-color .15s ease;
+  font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:1px solid var(--b);transition:background-color .15s ease,border-color .15s ease;
 }
 html body .oka-btn:hover{background:var(--bd);border-color:var(--bd);color:#fff}
 
@@ -42,13 +41,13 @@ html body .oka-link svg{width:17px;height:17px;fill:none;stroke:currentColor;str
 
 /* ---------------- HERO (full-bleed image, text overlaid left) ---------------- */
 /* Natural-size, full-width hero: image itself determines height. Never stretch or crop. */
-html body .oka-hero{position:relative!important;overflow:hidden;color:#fff;width:100%;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;display:block!important}
+html body .oka-hero{position:relative!important;overflow:hidden;color:#fff;width:100%}
 /* the photo's shape is known before it loads (1619 x 971), so the figures below it no longer jump down on phones */
 html body .oka-hero__img{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;aspect-ratio:auto 1619/971!important;object-fit:contain!important;object-position:center;display:block!important;z-index:0}
 html body .oka-hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,20,52,.84) 0%,rgba(8,20,52,.6) 30%,rgba(8,20,52,.22) 55%,rgba(8,20,52,0) 78%)}
-html body .oka-hero .oka-wrap{position:absolute;left:0;right:0;top:0;bottom:0;max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;z-index:2}
+html body .oka-hero .oka-wrap{max-width:1180px;margin:0 auto;padding:0 24px;z-index:2}
 html body .oka-hero__text{max-width:600px;text-align:left}
-html body .oka-hero h1{font-size:46px;line-height:1.08;font-weight:800;letter-spacing:-.6px;color:#fff;text-wrap:balance}
+html body .oka-hero h1{font-size:46px;line-height:1.08;letter-spacing:-.6px;color:#fff;text-wrap:balance}
 html body .oka-hero p{margin:20px 0 32px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.85);max-width:540px}
 html body .oka-hero__cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 html body .oka-hero__cta .oka-link{color:#fff}
@@ -64,7 +63,7 @@ html body .oka-stat__l{margin-top:10px;font-size:14.5px;line-height:1.4;color:va
 
 /* ---------------- INTRO ---------------- */
 html body .oka-intro .oka-wrap{max-width:900px;text-align:center}
-html body .oka-h2{font-size:32px;line-height:1.2;font-weight:800;letter-spacing:-.4px;color:#17212c;text-wrap:balance}
+html body .oka-h2{font-size:32px;line-height:1.2;letter-spacing:-.4px;text-wrap:balance}
 html body .oka-intro p{margin:20px auto 0;font-size:17px;line-height:1.75;color:var(--mut);max-width:760px}
 
 /* ---------------- FEATURE ROWS (alternating) ---------------- */
@@ -72,7 +71,7 @@ html body .oka-feat{padding:44px 0}
 html body .oka-feat .oka-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 html body .oka-feat--rev .oka-feat__img{order:2}
 html body .oka-feat__img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block}
-html body .oka-feat__body h2{font-size:30px;line-height:1.22;font-weight:800;letter-spacing:-.3px;color:#17212c;text-wrap:balance}
+html body .oka-feat__body h2{font-size:30px;line-height:1.22;letter-spacing:-.3px;text-wrap:balance}
 html body .oka-feat__body p{margin:18px 0 22px;font-size:16px;line-height:1.7;color:var(--mut)}
 
 /* ---------------- BLUE B2B BAND (photo full-bleed, blue gradient blends into it) ---------------- */
@@ -81,7 +80,7 @@ html body .oka-biz__img{position:absolute;inset:0;width:100%;height:100%;object-
 html body .oka-biz:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--b) 0%,var(--b) 40%,rgba(6,71,172,.72) 56%,rgba(6,71,172,0) 80%)}
 html body .oka-biz__body{position:relative;z-index:2;width:100%;max-width:1180px;margin:0 auto;padding:56px 24px}
 html body .oka-biz__inner{max-width:520px}
-html body .oka-biz__body h2{font-size:31px;line-height:1.25;font-weight:800;letter-spacing:-.3px;color:#fff;max-width:520px;text-wrap:balance;margin-bottom:28px}
+html body .oka-biz__body h2{font-size:31px;line-height:1.25;letter-spacing:-.3px;color:#fff;max-width:520px;text-wrap:balance;margin-bottom:28px}
 html body .oka-biz__body .oka-biz__list{list-style:none;margin:0 0 56px;display:flex;flex-direction:column;gap:18px}
 html body .oka-biz__list li{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.5;color:#eaf3fc}
 html body .oka-biz__list svg{width:22px;height:22px;flex:none;margin-top:1px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -97,7 +96,7 @@ html body #okla-about-map.is-fallback{min-height:300px}
 html body .oka-cemap{display:block;width:100%;height:auto}
 html body .oka-cemap__home .oka-hc{fill:var(--b);stroke:#fff;stroke-width:1.5;stroke-linejoin:round}
 html body .oka-lab rect{fill:#17212c}
-html body .oka-lab text{fill:#fff;font-family:'Open Sans',Arial,sans-serif;font-size:20px;font-weight:700}
+html body .oka-lab text{fill:#fff;font-size:20px;font-weight:700}
 
 /* ---------------- NEWS / ARTICLES ---------------- */
 
@@ -147,11 +146,7 @@ html body .oka-art h3{font-size:20px;line-height:1.25;font-weight:700;color:#fff
 @media(max-width:600px){
   html body .oka-wrap{padding:0 16px}
   html body .oka-sec{padding:44px 0}
-  html body .oka-hero h1{font-size:28px}
-  html body .oka-hero p{font-size:15.5px}
   html body .oka-h2,html body .oka-feat__body h2,html body .oka-biz__body h2{font-size:24px}
-  html body .oka-stats .oka-wrap{padding-top:34px;padding-bottom:34px}
-  html body .oka-stat__n{font-size:30px}
   html body .oka-btn{width:100%;justify-content:center}
   html body .oka-hero__cta .oka-link{width:100%;justify-content:center}
   html body .oka-lab text{font-size:24px}
@@ -231,7 +226,7 @@ html.okla-about-takeover .breadcrumb{display:none!important}
   html body .okla-about .oka-stats .oka-wrap{grid-template-columns:1fr 1fr!important;gap:12px!important;padding:18px 14px 8px!important}
   html body .okla-about .oka-stat{
     display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-    padding:16px 10px 15px!important;background:#fff!important;border:1px solid #e6ebf2!important;border-radius:16px!important;
+    padding:16px 10px 15px!important;border-radius:16px!important;
   }
   html body .okla-about .oka-stat__ic{width:56px!important;height:56px!important;margin:0 auto 8px!important}
   html body .okla-about .oka-stat__n{font-size:26px!important}

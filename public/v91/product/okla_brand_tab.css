@@ -1,7 +1,6 @@
 /* OKLA – the product page's "Značka" tab (okla_brand_tab.js): logo and name, a short description with facts beside it,
    and the brand's other products as calm cards (photo whole, never cropped). No hover effects. */
 html body #content #manufacturerDescription .okla-brand{--ink:#17212c;--mut:#56657a;--line:#e3e8ef;max-width:1180px;padding:30px 4px 10px;color:var(--ink)}
-html body #content #manufacturerDescription .okla-brand *{box-sizing:border-box}
 html body #content .okla-brand__head{display:flex;align-items:center;gap:22px;margin:0 0 26px}
 html body #content .okla-brand__logo{flex:none;display:grid;place-items:center;width:128px;height:72px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
 html body #content .okla-brand__logo img{max-width:100%!important;max-height:44px!important;width:auto!important;height:auto!important;object-fit:contain;margin:0!important}

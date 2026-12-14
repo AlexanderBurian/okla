@@ -11,7 +11,7 @@
 @media(min-width:992px){#okla-cat-duo:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){grid-template-columns:minmax(0,1.14fr) minmax(0,1fr)}}
 #okla-cat-duo .okla-duo__card:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){
   position:relative;min-width:0;min-height:310px;box-sizing:border-box;overflow:hidden;border-radius:16px;
-  box-shadow:0 0 0 1px rgba(16,24,40,.09),0 6px 22px rgba(16,24,40,.13),0 2px 5px rgba(16,24,40,.07);font-family:"Open Sans",Arial,sans-serif;color:#111
+  box-shadow:0 0 0 1px rgba(16,24,40,.09),0 6px 22px rgba(16,24,40,.13),0 2px 5px rgba(16,24,40,.07);color:#111
 }
 #okla-cat-duo .okla-duo__card p:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){margin:0!important;padding:0!important;background:none!important;color:#111!important;-webkit-text-fill-color:#111!important;text-align:inherit!important;letter-spacing:0!important;text-transform:none!important}
 #okla-cat-duo mark.okla-duo__mark:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){padding:0 .14em;border-radius:2px;background:#ffd400;color:#111;-webkit-text-fill-color:#111;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -27,8 +27,6 @@ html body #okla-cat-duo a:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#o
 /* the white card: the text on the left, the products on the right, one before the other */
 #okla-cat-duo .okla-duo__card--white:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44%);align-items:center;column-gap:10px;padding:28px 18px 26px 30px;background:#fff}
 #okla-cat-duo .okla-duo__tx:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){position:relative;z-index:1;min-width:0}
-#okla-cat-duo .okla-duo__a:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){margin-top:6px!important}
-#okla-cat-duo .okla-duo__can:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){margin-top:14px!important}
 #okla-cat-duo .okla-duo__small:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){margin-top:18px}
 #okla-cat-duo .okla-duo__small p:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){font:400 14px/1.6 "Open Sans",Arial,sans-serif!important;color:#333!important;-webkit-text-fill-color:#333!important}
 #okla-cat-duo .okla-duo__group:not(#odu-a#odu-b#odu-c#odu-d#odu-e#odu-f#odu-g#odu-h#odu-i#odu-j){position:relative;isolation:isolate;align-self:stretch;min-width:0;min-height:230px}

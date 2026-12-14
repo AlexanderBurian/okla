@@ -4,10 +4,9 @@
    (Generated from a template: every rule starts with the page's root and a 4-id guard.) */
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){display:block!important;margin:0!important;padding:44px 36px 56px!important;color:#111!important;font-family:"Open Sans",Arial,sans-serif!important;text-align:left!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) *{box-sizing:border-box}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3,p,ul,li,fieldset,legend){margin:0;padding:0;border:0;background:none;text-transform:none;letter-spacing:0;list-style:none}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3,p,ul,li,fieldset,legend){margin:0;padding:0;border:0;background:none;letter-spacing:0;list-style:none}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3)::before,html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3)::after,html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) li::before{content:none!important;display:none!important}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) button{font-family:inherit}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 
 /* the page uses the whole white island: the CMS text column (.content-inner, max 800px, centred) is lifted here only */
 html.okla-pn-page body #content .content-inner:not(#okpn5#okpn6#okpn7#okpn8){max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
@@ -26,7 +25,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-finder{position:rel
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search{position:relative;display:flex;align-items:center;gap:10px;height:56px;margin:0;padding:0 18px;border-bottom:1px solid var(--oks-line,#dfe3e8)}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search[hidden]{display:none}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search>svg{flex:0 0 20px;width:20px;height:20px;color:#555;stroke-width:2.2}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search input{flex:1;min-width:0;height:40px!important;margin:0!important;padding:0 4px!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#111!important;font:400 15.5px/40px "Open Sans",Arial,sans-serif!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search input{flex:1;min-width:0;height:40px!important;margin:0!important;padding:0 4px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#111!important;font:400 15.5px/40px "Open Sans",Arial,sans-serif!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search input::placeholder{color:#555}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-sugg{position:absolute;left:12px;right:12px;top:52px;z-index:30;max-height:380px;overflow:auto;padding:6px;border:1px solid var(--oks-line,#dfe3e8);border-radius:8px;background:#fff;box-shadow:0 8px 20px rgba(16,24,40,.10)}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-sugg[hidden]{display:none}
@@ -51,7 +50,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio input{positio
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio__dot{flex:0 0 18px;width:18px;height:18px;border:1.5px solid #444;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px #fff}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio input:checked+.okpn-radio__dot{border-color:var(--oks-blue,#0859d8);background:var(--oks-blue,#0859d8)}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio input:focus-visible+.okpn-radio__dot{outline:2px solid var(--oks-blue,#0859d8);outline-offset:2px}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio__logo{display:block;flex:0 0 auto;height:28px!important;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;scale:none!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio__logo{display:block;flex:0 0 auto;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;scale:none!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio--zas .okpn-radio__logo{height:28px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio--dpd .okpn-radio__logo{height:34px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-radio--one .okpn-radio__logo{height:34px!important}
@@ -84,20 +83,15 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-err{padding:24px;co
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-map .maplibregl-ctrl-group{border-radius:10px;box-shadow:0 1px 4px rgba(16,24,40,.18)}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-map .maplibregl-ctrl-group button{width:36px;height:36px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-ext{height:600px}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-ext--frame iframe{display:block;width:100%;height:100%;border:0;border-radius:0 0 12px 0}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-ext--link{display:block;padding:22px 24px;background:#fff;border-radius:0 0 12px 0}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-ext.okpn-ext--link{height:auto}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-abroad{max-width:560px;text-align:left}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-abroad p{margin:0 0 8px;color:#111;font:400 15px/1.55 "Open Sans",Arial,sans-serif}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-abroad a{color:var(--oks-blue,#0859d8)!important;font:600 15px/1.55 "Open Sans",Arial,sans-serif;text-decoration:underline!important;text-underline-offset:3px}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:6px;background:var(--oks-blue,#0859d8);color:#fff!important;-webkit-text-fill-color:#fff;font:700 14.5px/1 "Open Sans",Arial,sans-serif;text-decoration:none!important}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-btn svg{width:16px;height:16px;stroke-width:2.4}
 
 /* popup on the map */
-.okpn-pop .maplibregl-popup-content{display:flex;flex-direction:column;gap:2px;padding:12px 30px 12px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(16,24,40,.14);color:#111;font:400 13px/1.4 "Open Sans",Arial,sans-serif}
 .okpn-pop strong{font:600 14.5px/1.35 "Open Sans",Arial,sans-serif}
 .okpn-pop em{font-style:normal;color:#1d7a3a;font-weight:700}
-.okpn-pop .maplibregl-popup-close-button{width:28px;height:28px;font-size:18px;color:#222}
 
 /* carrier cards */
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-know{margin:56px 0 0}
@@ -112,7 +106,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(.okpn-chip,.okpn-card
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-item:not(.is-sel):is(:hover,:focus,:active){background:none!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__t{display:inline-flex;align-items:center;height:40px;margin:0;padding:0;border:0;background:none;color:#111;font:700 18px/1.3 "Open Sans",Arial,sans-serif;cursor:pointer;text-align:left}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__t:focus-visible{outline:2px solid var(--oks-blue,#0859d8);outline-offset:4px}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__logo{display:block;height:30px!important;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;scale:none!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__logo{display:block;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;scale:none!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card--zas .okpn-card__logo{height:32px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card--dpd .okpn-card__logo{height:40px!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card--one .okpn-card__logo{height:36px!important}
@@ -122,7 +116,6 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card li::after{cont
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__pl{display:flex;flex-direction:column;gap:4px;margin:auto 0 0;padding-top:16px;border-top:1px solid #eceff3;font:400 14px/1.45 "Open Sans",Arial,sans-serif}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__pl b{font-weight:700}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__price{color:#1d7a3a;font-weight:700}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__price--soon{color:#555;font-weight:600}
 
 /* tablet and phone */
 @media(max-width:991px){

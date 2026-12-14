@@ -39,10 +39,8 @@ html body .cart-empty .empty-cart-boxes ul{list-style:none!important;margin:0!im
 
 html body .cart-empty .empty-cart-boxes ul li a{
   gap:9px!important;
-  font-size:14px!important;font-weight:600!important;
 }
-html body .cart-empty .empty-cart-boxes ul li a:before{
-  content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--oks-blue,#0859d8);
+html body .cart-empty .empty-cart-boxes ul li a:before{width:7px;height:7px;flex:none;border-radius:50%;background:var(--oks-blue,#0859d8);
 }
 html body .cart-empty .empty-cart-boxes ul li a:hover{color:#0646ab!important}
 html body .cart-empty .empty-cart-boxes .search-form{display:flex!important;gap:8px!important;flex-wrap:nowrap!important;max-width:460px!important}
@@ -396,8 +394,6 @@ html body #filters .filter-section-boolean fieldset>div{
    the sidebar, 28px in the mobile grid); the image just fills it, contained. */
 .okla-cat-svg img.okla-category-png,
 .okm61-category-icon img.okla-category-png{
-  display:block!important;width:100%!important;height:100%!important;
-  max-width:none!important;object-fit:contain!important;margin:0!important;padding:0!important;
   image-rendering:auto!important;
 }
 /* Katalog drawer (#okla-v61-drawer) reuses .okm61-category-icon but is outside the
@@ -408,12 +404,6 @@ html body #filters .filter-section-boolean fieldset>div{
   stroke-linecap:round!important;stroke-linejoin:round!important;color:#0642a1!important;
 }
 /* Bigger, legible pictogram slot in the desktop sidebar category list. */
-
-
-
-/* Slightly larger pictograms in the mobile category grid. */
-#okla-v61-categories .okm61-category-icon{flex:0 0 32px!important;width:32px!important;height:32px!important}
-#okla-v61-categories .okm61-category-icon img.okla-category-png{width:32px!important;height:32px!important}
 
 /* ---------- Native/CMS text pages: unified mobile width ----------
    Pages Shoptet renders without an Okla card (Kontakty and every CMS text page
@@ -438,7 +428,6 @@ html body #filters .filter-section-boolean fieldset>div{
 @media(max-width:767px){
   html body:not(.type-index):not(.okla-v65-white-header):not(.okla-v66-show-header) #header #okla-v61-header{
     background:linear-gradient(180deg,#eaf3fc 0%,#f3f9fe 60%,#fbfdff 88%,#fff 100%)!important;
-    box-shadow:none!important;
   }
 }
 
@@ -449,12 +438,10 @@ html body #filters .filter-section-boolean fieldset>div{
    Paint it once as a single viewport-fixed layer behind the content, and strip the
    scrolling gradients, so there is nothing to retile or tear. */
 @media(max-width:767px){
-  html body.type-index{background:#fff!important}
   html body.type-index #content-wrapper,
   html body.type-index #content-wrapper main#content{background:transparent!important}
   body.type-index::before{
     content:''!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
-    background:radial-gradient(135% 600px at -18% -4%,rgba(199,229,247,.42) 0%,rgba(228,244,252,.22) 40%,rgba(248,252,254,.06) 66%,rgba(255,255,255,0) 86%) top left/100% 760px no-repeat,#fff!important;
   }
 }
 
@@ -501,9 +488,7 @@ html body #content-wrapper aside.sidebar.sidebar-left .sidebar-inner > .box:not(
   }
   html body #content #okla-v61-categories .okm61-category-icon,
   html body #okla-v61-drawer .okm61-category-icon{
-    display:grid!important;place-items:center!important;
-    flex:0 0 30px!important;width:30px!important;height:30px!important;
-    min-width:30px!important;margin:0 auto!important;
+    display:grid!important;place-items:center!important;margin:0 auto!important;
   }
   html body #content #okla-v61-categories .okm61-category-label,
   html body #okla-v61-drawer .okm61-category-label{
@@ -646,18 +631,6 @@ html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__status{
   display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;min-height:50px!important;
   margin:0!important;padding:0 16px!important;box-sizing:border-box!important;border:0!important;border-radius:12px!important;background:#fff!important;cursor:pointer!important;
 }
-html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__checkbox{
-  appearance:none!important;-webkit-appearance:none!important;position:relative!important;display:inline-grid!important;flex:0 0 20px!important;
-  width:20px!important;height:20px!important;min-width:20px!important;margin:0!important;padding:0!important;box-sizing:border-box!important;
-  border:2px solid #aeb9c5!important;border-radius:50%!important;background:#fff!important;opacity:1!important;clip:auto!important;clip-path:none!important;cursor:pointer!important;
-}
-html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__checkbox::before{content:none!important;display:none!important}
-html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__checkbox::after{
-  content:""!important;position:absolute!important;inset:3px auto auto 3px!important;width:10px!important;height:10px!important;border-radius:50%!important;
-  background:var(--oks-blue,#0859d8)!important;transform:scale(0)!important;transition:transform .12s ease!important;
-}
-html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__checkbox:checked{border-color:var(--oks-blue,#0859d8)!important}
-html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__checkbox:checked::after{transform:scale(1)!important}
 html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__state{
   margin:0!important;padding:0!important;font:600 14.5px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;background:none!important;cursor:pointer!important;
 }
@@ -713,16 +686,12 @@ html body #content-wrapper aside.sidebar.sidebar-left #categories .topic > a.okl
    the pages right - one row, everything 38px high with the same 10px corners, and the same roomy gap above and
    below so a hovered product card never touches the buttons. ---------- */
 html body #content .listingControls:not(#okla-lc-a#okla-lc-b){
-  display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;column-gap:16px!important;
   margin:56px 0 40px!important;padding:0!important;
 }
-html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.goToTop{grid-column:1!important;grid-row:1!important;justify-self:start!important;width:auto!important;flex:none!important}
+html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.goToTop{width:auto!important;flex:none!important}
 html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.loadMore{grid-column:2!important;grid-row:1!important;justify-self:center!important;width:auto!important;flex:none!important}
-html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.pagination{grid-column:3!important;grid-row:1!important;justify-self:end!important;width:auto!important;flex:none!important}
+html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.pagination{width:auto!important;flex:none!important}
 html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>:is(.goToTop,.loadMore,.pagination){display:flex!important;align-items:center!important;margin:0!important;padding:0!important;min-height:38px!important}
-html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__list{display:flex!important;align-items:center!important;gap:6px!important;margin:0!important;padding:0!important;list-style:none!important}
-html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__list>li{display:flex!important;margin:0!important;padding:0!important}
-html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__list>li::before{content:none!important}
 html body #content .listingControls:not(#okla-lc-a#okla-lc-b) :is(.goToTop__button,.loadMore__button){
   display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;
   height:38px!important;min-height:38px!important;margin:0!important;padding:0 16px!important;border-radius:10px!important;line-height:1!important;box-sizing:border-box!important;
@@ -736,11 +705,9 @@ html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__curre
 html body #content .listingControls:not(#okla-lc-a#okla-lc-b) .pagination__link:not(.btn){border:1px solid transparent!important}
 @media(max-width:767px){
   /* phones: "Načíst další" across the width, then the pages and "Nahoru" in one row */
-  html body #content .listingControls:not(#okla-lc-a#okla-lc-b){grid-template-columns:auto auto!important;row-gap:14px!important;margin:40px 0 28px!important}
+  html body #content .listingControls:not(#okla-lc-a#okla-lc-b){margin:40px 0 28px!important}
   html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.loadMore{grid-column:1/-1!important;grid-row:1!important;justify-self:stretch!important}
   html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.loadMore .loadMore__button{width:100%!important}
-  html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.goToTop{grid-column:1!important;grid-row:2!important}
-  html body #content .listingControls:not(#okla-lc-a#okla-lc-b)>.pagination{grid-column:2!important;grid-row:2!important}
 }
 
 /* ---------- Cookie consent on phones: a symmetric bottom sheet ----------

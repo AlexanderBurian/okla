@@ -37,7 +37,7 @@
 
   /* ---- fields (lookup and sign-in alike) ---- */
   html:is(.okla-os-login-combo,.okla-os-pure-login) body:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f#ofc-g#ofc-h) #content#content#content :is(.okla-os-field input,.login-form input.form-control){
-    box-sizing:border-box!important;height:50px!important;border:1px solid #c3cbd5!important;border-radius:8px!important;
+    box-sizing:border-box!important;height:50px!important;
     font:400 16px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;box-shadow:none!important;
   }
   html:is(.okla-os-login-combo,.okla-os-pure-login) body:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f#ofc-g#ofc-h) #content#content#content :is(.okla-os-field input,.login-form input.form-control):focus{

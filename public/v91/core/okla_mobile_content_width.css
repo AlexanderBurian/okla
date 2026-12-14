@@ -25,10 +25,6 @@
 
   /* The homepage hero is deliberately one physical pixel shorter on each
      side than the search field immediately above it. */
-  html body.type-index #content .banners-row{
-    width:calc(100% - 2px)!important;
-    margin-left:1px!important;margin-right:1px!important;
-  }
   html body.type-index #content .banners-row :is(.okla-hero,#carousel){
     width:100%!important;max-width:100%!important;
   }
@@ -36,7 +32,6 @@
   /* Products span the full navbar width: the content rail is the 14px navbar gutter and the product sliders add no
      gutter of their own, so the cards line up exactly with the navbar edges (they used to be inset by an extra 8px). */
   html body #content#content .okla-slider-shell{padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important}
-  html body #content#content .okla-slider-shell .products.okla-slider-track{padding-left:0!important;padding-right:0!important}
 }
 
 /* Phones (2026-11-18): really everything on the bottom bar's lines - 10px from the screen edge. The templates below
@@ -56,10 +51,6 @@
   /* sign-in / registration pages */
   html body:is(.in-login,.in-registrace,.in-klient) #content-wrapper main#content:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f#okr-g){padding-left:0!important;padding-right:0!important}
   html body:is(.in-login,.in-registrace,.in-klient) #content .content-inner:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:10px!important;padding-right:10px!important}
-  /* the search icon's own edge on the line (its button has 9px of air around the icon) */
-  html body #header #okla-v61-header .okla-m-search-open:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){margin-right:-8px!important}
-  /* the homepage warranty band on the rail too (it ran 2px past both screen edges) */
-  html body.type-index #content #okla-warranty:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
   /* footer */
   html body #okla-footer-content:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){padding-left:10px!important;padding-right:10px!important}
 }
@@ -71,7 +62,7 @@
    - the rows that run to the screen's edges (category circles, the deals row, the filter chips under "Nejčastěji
      zakoupeno společně") go exactly to the edges (they went 4 px past them). */
 @media(max-width:767px){
-  html body #content .product:not(#orf-a#orf-b#orf-c#orf-d#orf-e#orf-f#orf-g#orf-h#orf-i#orf-j#orf-k#orf-l) .p-tools{width:auto!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+  html body #content .product:not(#orf-a#orf-b#orf-c#orf-d#orf-e#orf-f#orf-g#orf-h#orf-i#orf-j#orf-k#orf-l) .p-tools{max-width:100%!important;box-sizing:border-box!important}
   html body #content :is(.ok86-benefits,.ok86-micro):not(#orf-a#orf-b#orf-c#orf-d#orf-e#orf-f#orf-g#orf-h#orf-i#orf-j#orf-k#orf-l){width:auto!important;max-width:100%!important;box-sizing:border-box!important}
   html body #content :is(#okla-cat-circles,#okla-deals,.okla-bt__chips):not(#orf-a#orf-b#orf-c#orf-d#orf-e#orf-f#orf-g#orf-h#orf-i#orf-j#orf-k#orf-l){margin-left:-10px!important;margin-right:-10px!important;width:auto!important;max-width:none!important}
 }
@@ -89,7 +80,6 @@
 @media(max-width:767px){
   html body:not(.type-index) #content .products:not(.okla-slider-track)>.product:not(#ocd-a#ocd-b#ocd-c#ocd-d#ocd-e#ocd-f#ocd-g#ocd-h#ocd-i#ocd-j#ocd-k#ocd-l)>.p{padding:10px 9px 14px!important}
   html body:not(.type-index) #content .products:not(.okla-slider-track)>.product:not(#ocd-a#ocd-b#ocd-c#ocd-d#ocd-e#ocd-f#ocd-g#ocd-h#ocd-i#ocd-j#ocd-k#ocd-l) a.image{height:142px!important;min-height:142px!important;max-height:142px!important;margin:0 0 7px!important}
-  html body:not(.type-index) #content .products:not(.okla-slider-track)>.product:not(#ocd-a#ocd-b#ocd-c#ocd-d#ocd-e#ocd-f#ocd-g#ocd-h#ocd-i#ocd-j#ocd-k#ocd-l) a.image img{max-height:142px!important;width:auto!important;max-width:100%!important;height:auto!important;object-fit:contain!important}
   html body:not(.type-index) #content .products:not(.okla-slider-track)>.product:not(#ocd-a#ocd-b#ocd-c#ocd-d#ocd-e#ocd-f#ocd-g#ocd-h#ocd-i#ocd-j#ocd-k#ocd-l) .ratings-wrapper{margin:6px 0 2px!important}
   html body:not(.type-index) #content .products:not(.okla-slider-track)>.product:not(#ocd-a#ocd-b#ocd-c#ocd-d#ocd-e#ocd-f#ocd-g#ocd-h#ocd-i#ocd-j#ocd-k#ocd-l) a.name{min-height:38px!important;max-height:38px!important;margin:0 0 4px!important;line-height:19px!important}
   html body:not(.type-index) #content .products:not(.okla-slider-track)>.product:not(#ocd-a#ocd-b#ocd-c#ocd-d#ocd-e#ocd-f#ocd-g#ocd-h#ocd-i#ocd-j#ocd-k#ocd-l) a.name *{line-height:19px!important}

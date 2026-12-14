@@ -92,23 +92,16 @@ html body #header .header-top .navigation-buttons>.okla-exact-header>.okla-heade
   html.okla-header-template103 body #header#header .header-top .navigation-buttons>.okla-exact-header>:is(.okla-header-account,a.cart-count)[data-action-face]{
     all:unset!important;
     grid-row:1!important;grid-column:var(--action-col,1)!important;
-    box-sizing:border-box!important;
     position:relative!important;
-    display:flex!important;
     align-items:center!important;
     align-self:center!important;
     justify-self:start!important;
     height:44px!important;
-    width:max-content!important;
     white-space:nowrap!important;
-    cursor:pointer!important;
-    color:#7c7e8f!important;
     font-size:0!important;
   }
-  html.okla-header-template103 body #header#header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account[data-action-face]{grid-column:1!important;grid-row:1!important}
   /* Login a touch closer to the cart: a relative 6 px nudge (ID-boosted so the
      header's all:unset reset cannot cancel it). */
-  html.okla-header-template103 body #header#header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account[data-action-face]:not(#okla-nudge-a#okla-nudge-b#okla-nudge-c){left:6px!important}
   html.okla-header-template103 body #header#header .header-top .navigation-buttons>.okla-exact-header>a.cart-count[data-action-face]{--action-col:2;}
   html.okla-header-template103 body #header#header .header-top .navigation-buttons>.okla-exact-header>[data-action-face]>:not(okla-action-face),
   html.okla-header-template103 body #header#header .header-top .navigation-buttons>.okla-exact-header>[data-action-face]::before,
@@ -121,8 +114,3 @@ html body #header .header-top .navigation-buttons>.okla-exact-header>.okla-heade
   }
 }
 @media(max-width:991px){okla-action-face{display:none!important}}
-/* Homepage on PC: the gap between the header and the white content card is a
-   third smaller (46 -> 31 px from the search bar to the card). */
-@media(min-width:992px){
-  html body.type-index #content-wrapper#content-wrapper{margin-top:9px!important}
-}

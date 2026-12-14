@@ -31,8 +31,8 @@
   html body.type-index #content#content>#okla-cat-circles:not(#okis-a#okis-b#okis-c),
   html body.type-index #content#content>#okla-deals:not(#okis-a#okis-b#okis-c),
   html body.type-index #content#content>#okla-news-v55:not(#okis-a#okis-b#okis-c),
-  html body.type-index #content#content>#okla-signin-strip:not(#okis-a#okis-b#okis-c){background:#fff!important;border:0!important;border-radius:8px!important;box-shadow:none!important;box-sizing:border-box!important}
-  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c){padding:0 0 4px!important;overflow:hidden!important}
+  html body.type-index #content#content>#okla-signin-strip:not(#okis-a#okis-b#okis-c){background:#fff!important;border:0!important;border-radius:8px!important;box-sizing:border-box!important}
+  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c){padding:0 0 4px!important}
   html body.type-index #content#content>#okla-cat-circles:not(#okis-a#okis-b#okis-c){padding:24px 20px!important}
   html body.type-index #content#content>#okla-deals:not(#okis-a#okis-b#okis-c){padding:16px!important}
   html body.type-index #content#content>#okla-news-v55:not(#okis-a#okis-b#okis-c){padding:24px 24px 28px!important}
@@ -40,17 +40,8 @@
   html body.type-index #content#content>#okla-signin-strip:not(#okis-a#okis-b#okis-c){padding:22px 28px!important}
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c){width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;border-radius:8px!important;padding-left:24px!important;padding-right:24px!important;box-sizing:border-box!important}
   /* a product section = its heading and its slider joined into one island */
-  html body.type-index #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c){background:#fff!important;border-radius:8px 8px 0 0!important;padding:22px 20px 16px!important;margin-bottom:0!important}
+  html body.type-index #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c){background:#fff!important;border-radius:8px 8px 0 0!important;padding:22px 20px 16px!important}
   html body.type-index #content#content>.homepage-group-title+.okla-slider-shell:not(#okis-a#okis-b#okis-c){background:#fff!important;border-radius:0 0 8px 8px!important;padding:0 16px!important;box-sizing:border-box!important}
-  /* 16px of grey between the islands */
-  html body.type-index #content#content>*:not(#okis-a#okis-b#okis-c){margin-top:21px!important;margin-bottom:0!important}
-  html body.type-index #content#content>.homepage-group-title+*:not(#okis-a#okis-b#okis-c){margin-top:0!important}
-  /* the hero is its own island, the first one under the category bar: a larger gap above it (36px; the other pages have
-     the breadcrumbs row there), but it keeps the full content width */
-  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c){margin-top:54px!important}
-  html body.type-index #content#content>h1:not(#okis-a#okis-b#okis-c),
-  html body.type-index #content#content>.okla-hsearch:not(#okis-a#okis-b#okis-c){margin:0!important}
-  html body.type-index #content#content>:last-child:not(#okis-a#okis-b#okis-c){margin-bottom:24px!important}
   /* the headings start where the islands' content starts */
   html body.type-index #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c),
   html body.type-index #content #okla-news-v55 .okn-heading:not(#okis-a#okis-b#okis-c){padding-left:20px!important}
@@ -63,8 +54,6 @@
   html body #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c)::before{content:none!important;display:none!important}
   /* the contact page's top block white like the rest of the island */
   html body #content .oka-c-top:not(#okis-a#okis-b#okis-c){background:#fff!important}
-  /* the breadcrumbs start on the logo's line */
-  html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b)>.breadcrumbs{margin-left:0!important;padding-left:0!important}
   /* soft shadows under the islands (like DATART): a thin one, mostly below; joined islands carry it only on their
      lower part, so the seam stays invisible */
   html body #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c),
@@ -72,15 +61,11 @@
   html body.type-index #content#content>.homepage-group-title+.okla-slider-shell:not(#okis-a#okis-b#okis-c),
   html body #footer #okla-footer-shell:not(#okis-a#okis-b#okis-c#okis-d){box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}
   html body.type-index #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c){box-shadow:none!important}
-  html body.type-index #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c){box-shadow:0 -1px 2px rgba(16,24,40,.05)!important}
-  /* the lower part of a joined island shows its shadow only at the sides and bottom (no line at the join) */
-  html body.type-index #content#content>.homepage-group-title+.okla-slider-shell:not(#okis-a#okis-b#okis-c){clip-path:inset(0 -12px -12px -12px)!important}
   /* the detached content island shows its soft shadow on all four sides */
   html body:not(.type-index) #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c){clip-path:inset(-12px -12px -12px -12px)!important}
-  html body.type-index #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c){clip-path:inset(-12px -12px 0 -12px)!important}
   /* the hero and the category circles: one island */
-  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c#okis-d){border-radius:8px 8px 0 0!important;padding-bottom:4px!important;clip-path:inset(-12px -12px 0 -12px)!important}
-  html body.type-index #content#content>.banners-row+#okla-cat-circles:not(#okis-a#okis-b#okis-c#okis-d){border-top:0!important;border-radius:0 0 8px 8px!important;clip-path:inset(0 -12px -12px -12px)!important}
+  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c#okis-d){border-radius:8px 8px 0 0!important;padding-bottom:4px!important}
+  html body.type-index #content#content>.banners-row+#okla-cat-circles:not(#okis-a#okis-b#okis-c#okis-d){border-top:0!important;border-radius:0 0 8px 8px!important}
   /* the side art's hand ends at the content's edge (no piece of it showing between the islands) */
   html body .okla-side-art--left:not(#okis-a){overflow:hidden!important}
 
@@ -102,14 +87,9 @@ html:not(.okla-os-login-combo) body:is(.in-login,.in-registrace) .breadcrumbs-wr
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs a{display:inline-flex!important;align-items:center!important;color:#5a6473!important;text-decoration:none!important;font:inherit!important;background:none!important;padding:0!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs a:hover{color:var(--oks-blue,#0859d8)!important;text-decoration:underline!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs>span:last-child{color:#0b2540!important}
-  html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c) .navigation-home-icon svg{display:block!important;width:17px!important;height:17px!important;fill:currentColor!important;stroke:none!important}
+  html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c) .navigation-home-icon svg{width:17px!important;height:17px!important;fill:currentColor!important;stroke:none!important}
   /* the warranty strip white like the other islands */
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d){background:#fff!important;background-image:none!important}
-}
-/* joined parts overlap by a pixel, so no hairline of the grey page shows at a fractional join */
-@media(min-width:992px){
-  html body.type-index #content#content>.banners-row+#okla-cat-circles:not(#okis-a#okis-b#okis-c#okis-d#okis-e){margin-top:-1px!important}
-  html body.type-index #content#content>.homepage-group-title+.okla-slider-shell:not(#okis-a#okis-b#okis-c#okis-d#okis-e){margin-top:-1px!important}
 }
 /* slider arrows a quarter narrower (34 -> 26px), the arrow centred in them */
 html body .okla-slider-controls>:is(.okla-slider-prev,.okla-slider-next):not(#oksa-a#oksa-b#oksa-c){width:26px!important;min-width:26px!important;max-width:26px!important;flex:0 0 26px!important;padding:0!important;display:grid!important;place-items:center!important}
@@ -126,15 +106,6 @@ html body .okla-slider-controls>:is(.okla-slider-prev,.okla-slider-next):not(#ok
   html body #header #okla-catbar.container{max-width:1404px!important}
   html body #content-wrapper.content-wrapper.container.container{width:1404px!important;max-width:1404px!important}
   html body #footer .container.container{max-width:1404px!important}
-}
-
-/* Every white island carries the same soft shadow (the footer's and the homepage islands'): the sign-in strip and the
-   LILYGO promo card on every screen, the contact cards where they stand on the grey page. Product cards on phones are
-   left as they are. */
-html body.type-index #content #okla-signin-strip:not(#okis-a#okis-b#okis-c#okis-d),
-html body.type-index #content #okla-promo-deals .okla-campaign__card--lilygo:not(#okis-a#okis-b#okis-c#okis-d){box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}
-@media(max-width:860px){
-  html body .oka-c-card:not(#okis-a#okis-b#okis-c){box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}
 }
 /* the empty cart's white box and the "Jak nakupovat" step cards stand on grey too */
 html body .cart-empty .empty-cart-boxes:not(#okis-a#okis-b#okis-c),
@@ -163,7 +134,7 @@ html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#o
   /* phones: the manul stands on the top edge of the full-width "Více o záruce" button, at its right end */
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d)::after{content:none!important;display:none!important}
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d) .okla-warranty-button{position:relative!important;overflow:visible!important}
-  html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d) .okla-warranty-button::before{content:""!important;position:absolute!important;right:10px!important;bottom:100%!important;width:116px!important;height:112px!important;margin:0!important;background:url('../img/okla-manul-warranty.webp') center bottom/contain no-repeat!important;pointer-events:none!important;transform:none!important}
+  html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d) .okla-warranty-button::before{content:""!important;position:absolute!important;bottom:100%!important;margin:0!important;background:url('../img/okla-manul-warranty.webp') center bottom/contain no-repeat!important;pointer-events:none!important}
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d) :is(.okla-warranty-title,.okla-warranty-subtitle){max-width:calc(100% - 120px)!important}
 }
 
@@ -220,8 +191,8 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
   html body.type-index #content#content>.banners-row+#okla-cat-circles:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l)::before{content:''!important;position:absolute!important;inset:0 -1px -1px -1px!important;margin:0!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-top:0!important;border-radius:0 0 9px 9px!important;background:none!important;pointer-events:none!important;z-index:3!important;display:block!important}
   html body.type-index #content#content>.banners-row #carousel .okla-hero:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){position:relative!important;z-index:1!important;margin:-1px -1px 0!important;width:calc(100% + 2px)!important;max-width:none!important;border-radius:9px 9px 0 0!important;box-shadow:none!important}
   /* the upper part is drawn over the lower one, so the lower part's top line (cut at a fraction of a pixel) never shows through at the join */
-  html body.type-index #content#content>:is(.homepage-group-title,.banners-row):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){position:relative!important;z-index:2!important}
-  html body.type-index #content#content>:is(.homepage-group-title+.okla-slider-shell,.banners-row+#okla-cat-circles):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid var(--oks-line,#dfe3e8)!important;outline-offset:0!important;clip-path:inset(1px -12px -12px -12px)!important}
+  html body.type-index #content#content>:is(.homepage-group-title,.banners-row):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){z-index:2!important}
+  html body.type-index #content#content>:is(.homepage-group-title+.okla-slider-shell,.banners-row+#okla-cat-circles):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline-offset:0!important}
 }
 
 /* PC: a little more air between the homepage islands - 26 px (it was 21 px, and the bands and the deal cards had their
@@ -252,7 +223,7 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
   html body.type-index #content #okla-promo-deals .okla-campaign__card--lilygo:not(#okis-a#okis-b#okis-c#okis-d#okis-e),
   html body.type-index #content #okla-signin-strip:not(#okis-a#okis-b#okis-c#okis-d#okis-e){border:1px solid var(--oks-line,#dfe3e8)!important}
   /* the brands island: the same line as the sign-in strip (its shadow alone was too faint) */
-  html body.type-index #content #okla-brands-v1:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){border:1px solid var(--oks-line,#dfe3e8)!important;box-sizing:border-box!important}
+  html body.type-index #content #okla-brands-v1:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){box-sizing:border-box!important}
 }
 
 /* phones: the warranty strip is the manul and the button only - on a short grey strip the manul (a little smaller)

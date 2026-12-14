@@ -2,7 +2,7 @@
    plain grey arrows at the sides, the thumbnails in a row underneath */
 html.okla-gal-open,html.okla-gal-open body{overflow:hidden!important}
 html.okla-gal-open okla-ai-chat{display:none!important}
-.okla-gal{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#fff;font-family:"Open Sans",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+.okla-gal{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#fff;-webkit-tap-highlight-color:transparent}
 .okla-gal[hidden]{display:none!important}
 .okla-gal:focus{outline:none}
 
@@ -27,13 +27,11 @@ html.okla-gal-open okla-ai-chat{display:none!important}
 .okla-gal__thumbs{flex:none;display:flex;justify-content:flex-start;gap:12px;padding:12px 20px 18px;overflow-x:auto;scrollbar-width:none}
 .okla-gal__thumbs::-webkit-scrollbar{display:none}
 .okla-gal__thumbs[hidden]{display:none}
-.okla-gal .okla-gal__thumb{flex:none;display:grid;place-items:center;width:76px;height:64px;margin:0;padding:4px;border:1px solid transparent;border-radius:8px;background:#fff;cursor:pointer;box-shadow:none}
+.okla-gal .okla-gal__thumb{flex:none;display:grid;place-items:center;width:76px;height:64px;margin:0;padding:4px;border:1px solid transparent;border-radius:8px;cursor:pointer;box-shadow:none}
 /* the picture fills the frame's inside and is scaled down into it whole (a grid cell's percentage height did not
    hold it: a tall picture came out taller than the frame and was cut at its top and bottom) */
 .okla-gal .okla-gal__thumb{box-sizing:border-box;overflow:hidden}
 .okla-gal .okla-gal__thumb img{display:block;width:100%!important;height:100%!important;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain}
-/* as the thumbnails on the product page: no grey frames or shades, only the shown one outlined in dark slate */
-.okla-gal .okla-gal__thumb.is-active{border-color:#5b6b80;box-shadow:none}
 /* they are buttons: the shop's own button states (a grey fill and frame on hover, focus, press) must not reach them */
 html body .okla-gal button.okla-gal__thumb:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f),html body .okla-gal button.okla-gal__thumb:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):hover,html body .okla-gal button.okla-gal__thumb:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):focus,html body .okla-gal button.okla-gal__thumb:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):active{border:1px solid transparent!important;background:#fff!important;box-shadow:none!important;transform:none!important;transition:none!important}
 html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f),html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):hover,html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):focus,html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):active{border-color:#5b6b80!important}
@@ -63,7 +61,7 @@ html body #content .p-detail .p-image{cursor:zoom-in}
    sides, always shown when there are two or more pictures; the picture takes sideways swipes */
 html body #content .p-detail .p-image button.okla-pnav{display:none!important}
 @media(max-width:767px){
-  html body #content .p-detail .p-image:not(#okla-pn-a#okla-pn-b){position:relative!important;touch-action:pan-y pinch-zoom}
+  html body #content .p-detail .p-image:not(#okla-pn-a#okla-pn-b){position:relative!important}
   html body #content .p-detail .p-image button.okla-pnav:not(#okla-pn-a#okla-pn-b){position:absolute!important;top:50%!important;z-index:5!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:0!important;min-height:0!important;margin:-19px 0 0!important;padding:0!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:50%!important;background:rgba(255,255,255,.95)!important;box-shadow:0 1px 4px rgba(16,24,40,.12)!important;color:#0b2540!important;-webkit-tap-highlight-color:transparent;cursor:pointer}
   html body #content .p-detail .p-image button.okla-pnav--prev:not(#okla-pn-a#okla-pn-b){left:2px!important;right:auto!important}
   html body #content .p-detail .p-image button.okla-pnav--next:not(#okla-pn-a#okla-pn-b){right:2px!important;left:auto!important}

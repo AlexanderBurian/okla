@@ -6,26 +6,23 @@
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#081d3a!important}
 /* heading row */
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px 16px!important;margin:0 0 20px!important;padding-right:220px!important;min-height:40px!important}
-html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-heading{margin:0!important;padding:0!important;color:#081d3a!important;font:800 26px/1.2 "Open Sans",Arial,sans-serif!important;letter-spacing:-.3px!important;text-transform:none!important}
+html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-heading{margin:0!important;padding:0!important;font:800 26px/1.2 "Open Sans",Arial,sans-serif!important;letter-spacing:-.3px!important}
 
 /* "Přejít do magazínu": a text link on the heading's line, right */
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-bottom{position:absolute!important;top:-4px!important;right:0!important;display:block!important;margin:0!important;padding:0!important}
 /* "Přejít do magazínu": a real button (ghost style) instead of a plain text link */
-html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button{
-  box-sizing:border-box!important;
-  text-transform:none!important;transition:border-color .15s ease,background-color .15s ease!important;
+html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button{transition:border-color .15s ease,background-color .15s ease!important;
 }
 @media(hover:hover){html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button:hover{border-color:var(--oks-blue,#0859d8)!important;}}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:3px!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button svg{width:16px!important;height:16px!important;fill:none!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 /* the articles */
-html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px!important;width:100%!important;min-width:0!important;overflow:visible!important;padding:0!important}
+html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-grid{display:grid!important;gap:28px!important;width:100%!important;min-width:0!important;overflow:visible!important;padding:0!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card,
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n){
   position:relative!important;display:flex!important;flex-direction:column!important;grid-column:auto!important;min-width:0!important;margin:0!important;padding:0!important;
   border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;transition:none!important;transform:none!important;
 }
-html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n+4){display:none!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-image,
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n) .okn-image{
   position:relative!important;display:block!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;
@@ -56,31 +53,18 @@ html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-date{margin:
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-date:empty{display:none!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-read{display:inline-flex!important;align-items:center!important;gap:5px!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-read svg{display:block!important;width:14px!important;height:14px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-/* tablets: two */
-@media(max-width:991px){
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(3){display:none!important}
-}
 /* phones: a list */
 @media(max-width:680px){
   /* phones: the button drops under the heading (in flow), so nothing overlaps */
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-head{flex-direction:column!important;align-items:flex-start!important;padding-right:0!important;min-height:0!important;gap:10px!important}
+  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-head{flex-direction:column!important;align-items:flex-start!important;min-height:0!important;gap:10px!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-heading{white-space:nowrap!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-bottom{top:auto!important;right:auto!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button svg{width:16px!important;height:16px!important}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(3){display:flex!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card,
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n){flex-direction:row!important;align-items:flex-start!important;gap:14px!important;padding:14px 0!important;border-bottom:1px solid #e6ebf2!important}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(3){border-bottom:0!important}
+  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n){align-items:flex-start!important;gap:14px!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-image,
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n) .okn-image{flex:0 0 112px!important;width:112px!important;aspect-ratio:4/3!important;border-radius:6px!important}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-body,
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n) .okn-body{padding:0!important}
+  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n) .okn-image{flex:0 0 112px!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-cat{font-size:12px!important}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-title,
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n) .okn-title{-webkit-line-clamp:3!important;margin:3px 0 4px!important;font-size:15px!important;line-height:1.35!important}
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-desc,
-  html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n) .okn-desc{display:none!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-meta{margin-top:2px!important;font-size:12px!important}
 }
 /* hovers only where there is a mouse: the title underlined, nothing moves */

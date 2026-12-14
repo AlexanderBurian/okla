@@ -86,20 +86,12 @@
  }
 }
 @media(min-width:992px){
- html.okla-header-reference body #header .header-top{
-  align-items:center!important;
-  justify-items:stretch!important;
- }
  html.okla-header-reference body #header .header-top>.site-name-wrapper,
  html.okla-header-reference body #header .header-top>.search,
  html.okla-header-reference body #header .header-top>.navigation-buttons.okla-header-ready{
-  align-self:center!important;
   vertical-align:middle!important;
   top:auto!important;
   bottom:auto!important;
-  margin-top:0!important;
-  margin-bottom:0!important;
-  transform:none!important;
  }
  html.okla-header-reference body #header .header-top>.search form.search-form fieldset{
   height:51px!important;
@@ -109,26 +101,17 @@
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header{
   align-items:center!important;
   height:54px!important;
-  min-height:54px!important;
  }
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-locale,
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account,
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count{
   align-self:center!important;
-  align-items:center!important;
   justify-items:center!important;
-  height:54px!important;
   min-height:54px!important;
-  top:auto!important;
   bottom:auto!important;
   margin-top:0!important;
   margin-bottom:0!important;
   transform:none!important;
- }
- html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count{
-
-  padding-top:0!important;
-  padding-bottom:0!important;
  }
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count>.okla-cart-symbol{
 
@@ -162,13 +145,7 @@
  /* This replaces a later reference rule that sets border:0 on the selected
     flag, which was why the requested blue outline wasn't visible. */
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-locale>svg.okla-lang-flag{
-   display:block!important;
-   width:28px!important;
-   height:28px!important;
    flex:0 0 28px!important;
-   box-sizing:border-box!important;
-   border:2px solid var(--oks-blue,#0859d8)!important;
-   border-radius:50%!important;
    outline:0!important;
    outline-offset:0!important;
    box-shadow:none!important;
@@ -180,24 +157,13 @@
  /* Allow price to grow naturally, keeping the down-chevron as a visible,
     separate control. 14px left inset reserves a dedicated badge area. */
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count{
-   box-sizing:border-box!important;
-   position:relative!important;
-   overflow:visible!important;
-   display:flex!important;
-   align-items:center!important;
-   justify-content:flex-end!important;
-   width:max-content!important;
    min-width:178px!important;
-   max-width:none!important;
-   flex:0 0 auto!important;
-   height:54px!important;
    padding:0 1px 0 14px!important;
    gap:8px!important;
    margin:0!important;
  }
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count>.okla-cart-symbol{
    position:relative!important;
-   display:flex!important;
    flex:0 0 28px!important;
    width:28px!important;height:30px!important;
    min-height:30px!important;
@@ -216,7 +182,6 @@
    line-height:30px!important;color:#1e1e1e!important;
  }
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count>.okla-reference-cart-chevron{
-   display:block!important;
    visibility:visible!important;
    opacity:1!important;
    box-sizing:border-box!important;
@@ -249,18 +214,5 @@
    margin:0!important;
    z-index:12!important;
    pointer-events:none!important;
- }
- html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count>.okla-reference-cart-badge[hidden]{
-   display:none!important;
- }
-}
-@media(min-width:1200px){
- html.okla-header-reference body #header .header-top{
-  grid-template-columns:minmax(142px,190px) minmax(260px,1fr) minmax(398px,416px)!important;
- }
-}
-@media(min-width:992px) and (max-width:1199px){
- html.okla-header-reference body #header .header-top{
-  grid-template-columns:minmax(130px,160px) minmax(220px,1fr) minmax(376px,390px)!important;
  }
 }

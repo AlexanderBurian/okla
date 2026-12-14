@@ -12,13 +12,11 @@ html body.ordering-process{
   --okla-blue-hover:var(--oks-blue-hover,#0751c6);
   --okla-radius:8px;
   --okla-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16));
-  background:var(--okla-page)!important;
   color:var(--okla-ink)!important;
   font-family:"Open Sans",Arial,sans-serif!important;
 }
 
 html body.ordering-process :is(button,input,select,textarea,.btn){font-family:inherit!important}
-html body.ordering-process .overall-wrapper{background:var(--okla-page)!important}
 
 /* The checkout uses the same centred content rail and white island as the homepage. */
 @media(min-width:992px){
@@ -30,12 +28,6 @@ html body.ordering-process .overall-wrapper{background:var(--okla-page)!importan
   }
   html body.ordering-process #content-wrapper.content-wrapper{
     margin:54px auto 32px!important;
-    border:0!important;
-  }
-  html body.ordering-process #content-wrapper.content-wrapper::before{
-    height:4px!important;
-    background:#0646ab!important;
-    border-radius:var(--okla-radius) var(--okla-radius) 0 0!important;
   }
 }
 
@@ -43,8 +35,6 @@ html body.ordering-process .overall-wrapper{background:var(--okla-page)!importan
 html body.ordering-process #content#content ol.cart-header{
   min-height:64px!important;
   margin:0!important;
-  padding:18px 24px 10px!important;
-  gap:18px!important;
   background:var(--okla-surface)!important;
   border:0!important;
   overflow:visible!important;
@@ -53,18 +43,10 @@ html body.ordering-process #content#content ol.cart-header>li.step{
   min-height:34px!important;
   zoom:1!important;
   color:var(--okla-muted)!important;
-  font-size:14px!important;
   font-weight:600!important;
   line-height:1.25!important;
 }
-html body.ordering-process #content#content ol.cart-header>li.step::before{
-  width:34px!important;
-  height:34px!important;
-  margin-right:8px!important;
-  background-size:17px 17px!important;
-}
 html body.ordering-process #content#content ol.cart-header>li.step:not(:last-child)::after{
-  width:34px!important;
   height:2px!important;
   margin:0 10px!important;
   background:#d5dbe3!important;
@@ -93,7 +75,6 @@ html body.in-kosik #content#content table.cart-table .p-name a{
 html body.in-kosik #content#content table.cart-table .p-total .price-final{
   color:var(--okla-ink)!important;
   -webkit-text-fill-color:var(--okla-ink)!important;
-  font-weight:700!important;
 }
 html body.in-kosik #content#content .quantity-form{
   height:38px!important;
@@ -108,11 +89,6 @@ html body.in-kosik #content#content .quantity-form :is(.quantity,input.amount,.o
 @media(min-width:992px){
   html body:is(.in-kosik,.in-krok-1,.in-krok-2) #content#content .cart-inner{
     background-image:linear-gradient(to right,transparent calc(100% - 340px),var(--okla-line) calc(100% - 340px),var(--okla-line) calc(100% - 339px),#fff calc(100% - 339px))!important;
-  }
-  html body.ordering-process:not(.in-kosik) #content#content .cart-row>.col-md-4,
-  html body.ordering-process #content#content #checkoutSidebar{
-    background:#fff!important;
-    border-color:var(--okla-line)!important;
   }
 }
 html body.in-kosik #content#content .okla-cart-summary{
@@ -177,20 +153,11 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
     width:min(1404px,calc(100% - 40px))!important;
     max-width:1404px!important;
   }
-  html body.in-kosik #okla-cart-recs .ocr-title{
-    font-family:inherit!important;
-    font-size:22px!important;
-  }
   html body.in-kosik #okla-cart-recs .ocr-card{
     padding:12px 10px 14px!important;
     border:1px solid transparent!important;
     border-radius:10px!important;
     background:#fff!important;
-  }
-  /* no whole-card hover: one product style with the homepage (only the button and the name react) */
-  html body.in-kosik #okla-cart-recs .ocr-form .btn-cart{
-    font-size:15px!important;
-    font-weight:600!important;
   }
 }
 
@@ -202,7 +169,6 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
     margin:0!important;
     border:0!important;
     border-radius:0!important;
-    background:#fff!important;
     box-shadow:none!important;
     overflow:visible!important;
   }
@@ -271,5 +237,4 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
 
 @media(max-width:420px){
   html body.ordering-process #content#content ol.cart-header>li.step{font-size:0!important}
-  html body.ordering-process #content#content ol.cart-header>li.step.active{font-size:12px!important}
 }

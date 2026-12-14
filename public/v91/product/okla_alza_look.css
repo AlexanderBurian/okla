@@ -43,31 +43,14 @@ html body.ok89-detail #content .okla-dalza__stock.is-soon .availability-label:no
 html body.ok89-detail #content .okla-dalza__stock .availability-amount:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){color:inherit!important;-webkit-text-fill-color:currentColor!important}
 
 /* ---------- the attention blue ---------- */
-html body.ok89-detail #content .okla-dalza__tag:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){background:var(--okla-attn)!important;background-color:var(--okla-attn)!important}
 html body.ok89-detail :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn,.okla-m-buybar__btn,.p-info-wrapper .quantity :is(button.increase,button.decrease)):not(:disabled):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){background:var(--okla-attn)!important;background-color:var(--okla-attn)!important;background-image:none!important;border-color:var(--okla-attn)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body.ok89-detail :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn,.okla-m-buybar__btn,.p-info-wrapper .quantity :is(button.increase,button.decrease)):not(:disabled):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20):is(:hover,:focus-visible,:active){background:var(--okla-attn-hover)!important;background-color:var(--okla-attn-hover)!important;border-color:var(--okla-attn-hover)!important}
 html body.ok89-detail :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn,.okla-m-buybar__btn):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){font-weight:700!important}
-/* "Přidat" in the recommended box and "Hlídat dostupnost": outlined in the attention blue */
-html body.ok89-detail #content .okla-xsell__add:not(.okla-xsell__check):not(:disabled):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){background:#fff!important;background-color:#fff!important;border-color:var(--okla-attn)!important;color:var(--okla-attn)!important;-webkit-text-fill-color:var(--okla-attn)!important}
-html body.ok89-detail #content .okla-xsell__add:not(.okla-xsell__check):not(:disabled):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20) *{color:var(--okla-attn)!important;-webkit-text-fill-color:var(--okla-attn)!important}
-html body.ok89-detail #content .okla-xsell__add:not(.okla-xsell__check):not(:disabled):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20):is(:hover,:focus-visible){background:var(--oks-soft)!important;background-color:var(--oks-soft)!important;border-color:var(--oks-soft)!important;color:var(--oks-soft-ink)!important;-webkit-text-fill-color:var(--oks-soft-ink)!important}
-html body.ok89-detail #content .okla-xsell__add:not(.okla-xsell__check):not(:disabled):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20):is(:hover,:focus-visible) *{color:var(--oks-soft-ink)!important;-webkit-text-fill-color:var(--oks-soft-ink)!important}
 
 /* ---------- Alza's price boxes ---------- */
-html body.ok89-detail #content .p-info-wrapper .okla-dalza__price.okla-pb:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){display:inline-flex!important;flex-direction:column!important;align-items:stretch!important;min-width:154px!important;max-width:100%!important;padding:0!important;border-radius:4px!important;overflow:hidden!important;vertical-align:top!important}
-html body.ok89-detail #content .okla-pb .okla-pb__head:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){display:block!important;margin:0!important;padding:4px 12px!important;border-radius:4px 4px 0 0!important;font:700 14px/20px var(--okla-alza-font)!important;letter-spacing:.2px!important;text-align:center!important;white-space:nowrap!important}
 html body.ok89-detail #content .okla-pb .p-final-price-wrapper:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;margin:0!important;padding:6px 16px 8px!important;border-radius:0 0 4px 4px!important;text-align:center!important}
 html body.ok89-detail #content .okla-pb .p-final-price-wrapper :is(.price-final,.price-final-holder):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){font-size:28px!important;line-height:32px!important;font-weight:700!important;font-variation-settings:normal!important;white-space:nowrap!important}
 html body.ok89-detail #content .okla-pb .p-final-price-wrapper .price-measure:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20):empty{display:none!important}
-/* NOVINKA: navy line, pale blue block, navy price */
-html body.ok89-detail #content .okla-pb--new .okla-pb__head:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){background:#00275b!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body.ok89-detail #content .okla-pb--new .p-final-price-wrapper:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){background:#ecf5fe!important}
-html body.ok89-detail #content .okla-pb--new .p-final-price-wrapper :is(.price-final,.price-final-holder):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){color:#00275b!important;-webkit-text-fill-color:#00275b!important}
-/* SUPER CENA: yellow line, red block, white price, the former price light and struck through */
-html body.ok89-detail #content .okla-pb--super .okla-pb__head:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){background:#fce649!important;color:#212121!important;-webkit-text-fill-color:#212121!important}
-html body.ok89-detail #content .okla-pb--super .p-final-price-wrapper:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){background:#c51718!important}
-html body.ok89-detail #content .okla-pb--super .p-final-price-wrapper :is(.price-final,.price-final-holder):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body.ok89-detail #content .okla-pb--super .p-final-price-wrapper :is(.price-standard,.price-standard *,.price-save,.price-save *):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){color:#f6c9cb!important;-webkit-text-fill-color:#f6c9cb!important;font-size:14px!important;line-height:18px!important}
 
 /* ---------- the desktop buy bar: tabs on the left, the product on the right (Alza) ---------- */
 @media(min-width:992px){
@@ -81,15 +64,13 @@ html body.ok89-detail #content .okla-pb--super .p-final-price-wrapper :is(.price
   html body .okla-dbb .okla-dbb__info{flex:0 1 380px;max-width:380px;min-width:0}
   html body .okla-dbb .okla-dbb__tab[hidden]{display:none}
   html body .okla-dbb .okla-dbb__pic{flex:0 0 72px;width:72px;height:58px;border-radius:8px}
-  html body .okla-dbb .okla-dbb__pic img{width:100%;height:100%;object-fit:contain}
   html body .okla-dbb .okla-dbb__name{font:500 14px/20px var(--okla-alza-font,Roboto,Arial,sans-serif);color:#212121}
   html body .okla-dbb .okla-dbb__meta{display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;white-space:nowrap;font:400 12px/16px var(--okla-alza-font,Roboto,Arial,sans-serif);color:#6e6e6e}
   html body .okla-dbb .okla-dbb__rating{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
   html body .okla-dbb .okla-dbb__stars{flex:none}
   html body .okla-dbb .okla-dbb__stock{flex:none}
-  html body .okla-dbb .okla-dbb__stock.is-in{color:#398000}
   html body .okla-dbb .okla-dbb__stock.is-out{color:#c51718}
-  html body .okla-dbb .okla-dbb__price{flex:none;margin-left:8px;font:700 24px/1 var(--okla-alza-font,Roboto,Arial,sans-serif);color:#00275b;white-space:nowrap}
+  html body .okla-dbb .okla-dbb__price{flex:none;margin-left:8px;font:700 24px/1 var(--okla-alza-font,Roboto,Arial,sans-serif);white-space:nowrap}
   html body .okla-dbb .okla-dbb__btn{height:48px;border-radius:8px;font:700 16px/1 var(--okla-alza-font,Roboto,Arial,sans-serif);transition:none!important}
 }
 /* the product page's tabs land under the buy bar, not behind it */

@@ -90,8 +90,6 @@
   html.okla-desktop-sticky body #header .header-top>.search form.search-form,
   html.okla-desktop-sticky body #header .header-top>.search form.search-form fieldset {
     min-height:0!important;
-    max-height:44px!important;
-    height:44px!important;
     box-sizing:border-box!important;
   }
   html.okla-desktop-sticky body #header .header-top>.search form.search-form fieldset {
@@ -120,8 +118,6 @@
     padding:0!important;
   }
   html.okla-desktop-sticky body #header .header-top .navigation-buttons>.okla-exact-header {
-    align-items:center!important;
-    grid-template-columns:minmax(135px,max-content) max-content!important;
     padding:0!important;
     margin:0!important;
   }
@@ -129,9 +125,6 @@
      Shrink the LINK hit areas here; JS scales its graphic only when pinned. */
   html.okla-desktop-sticky body #header#header .header-top .navigation-buttons>.okla-exact-header>:is(.okla-header-account,a.cart-count)[data-action-face] {
     align-self:center!important;
-    align-items:center!important;
-    padding:0!important;
-    margin:0!important;
   }
 }
 @media(max-width:991px){
@@ -155,23 +148,12 @@
    backdrop-filter:none!important;
    -webkit-backdrop-filter:none!important;
  }
- html.okla-desktop-sticky body #header .header-top .navigation-buttons>.okla-exact-header{
-   column-gap:14px!important;
- }
  /* Search blur remains behind the working search bar and pinned navbar. */
  html.okla-desktop-sticky.okla-search-open body #header{
    z-index:9994!important;
  }
  html.okla-desktop-sticky.okla-search-open body #header .header-top{
    z-index:9995!important;
- }
-}
-
-/* V112: move ONLY the desktop sticky login action 5px to the left. */
-@media(min-width:992px){
- html.okla-desktop-sticky.okla-header-template103 body #header#header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account[data-action-face]{
-   position:relative!important;
-   left:-5px!important;
  }
 }
 
@@ -189,6 +171,4 @@
  html.okla-desktop-sticky body #header .header-top>.search form.search-form button[type="submit"]>svg.okla-search-vector{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;flex-basis:21px!important}
  html.okla-desktop-sticky body #header .header-top>.navigation-buttons.okla-header-ready,
  html.okla-desktop-sticky body #header .header-top .navigation-buttons>.okla-exact-header{height:50px!important;min-height:50px!important;max-height:50px!important}
- html.okla-desktop-sticky body #header#header .header-top .navigation-buttons>.okla-exact-header>:is(.okla-header-account,a.cart-count)[data-action-face]{height:50px!important;min-height:50px!important;max-height:50px!important}
- html.okla-desktop-sticky body #header .header-top .navigation-buttons>.okla-exact-header> .okla-header-locale{max-height:34px!important}
 }

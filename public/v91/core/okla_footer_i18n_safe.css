@@ -7,7 +7,6 @@
 @media(min-width:768px){
  html body #okla-footer-shell #okla-footer-content #okla-footer-promo{
   position:relative!important;
-  display:grid!important;
   grid-template-columns:minmax(0,1.08fr) minmax(180px,.88fr) minmax(0,1.04fr)!important;
   grid-template-rows:auto!important;
   align-items:center!important;
@@ -87,7 +86,6 @@
   margin:0!important;
   padding:9px 15px!important;
   box-sizing:border-box!important;
-  border-radius:7px!important;
   white-space:normal!important;
   text-align:center!important;
   overflow-wrap:anywhere!important;
@@ -226,7 +224,6 @@
  }
  html body #okla-footer-shell #okla-footer-promo>img.okla-promo-img{
   grid-area:art!important;
-  align-self:center!important;
   justify-self:center!important;
   height:260px!important;
   max-height:260px!important;
@@ -245,7 +242,6 @@
 @media(max-width:767px){
  html body #okla-footer-shell #okla-footer-content #okla-footer-promo{
   position:relative!important;
-  display:grid!important;
   grid-template-columns:minmax(0,1fr) minmax(0,.98fr)!important;
   grid-template-areas:"copy copy" "support art"!important;
   grid-template-rows:auto auto!important;
@@ -257,7 +253,6 @@
   max-width:calc(100% + 12px)!important;
   min-width:0!important;
   height:auto!important;
-  min-height:390px!important;
   max-height:none!important;
   margin:0 0 48px -6px!important;
   padding:20px 19px 18px!important;
@@ -357,9 +352,6 @@
   width:100%!important;
   min-width:0!important;
   max-width:100%!important;
-  height:205px!important;
-  min-height:205px!important;
-  max-height:205px!important;
   margin:0!important;
   padding:0!important;
   order:0!important;
@@ -380,14 +372,8 @@
 }
 @media(max-width:360px){
  html body #okla-footer-shell #okla-footer-content #okla-footer-promo{
-  min-height:0!important;
   padding:18px 16px 16px!important;
   column-gap:8px!important;
- }
- html body #okla-footer-shell #okla-footer-promo>img.okla-promo-img{
-  height:188px!important;
-  min-height:188px!important;
-  max-height:188px!important;
  }
  html body #okla-footer-shell #okla-footer-promo .okla-promo-side-text>p{
   font-size:10.3px!important;
@@ -421,7 +407,6 @@
  html body #okla-footer-shell #okla-footer-promo>img.okla-promo-img {
    align-self:end!important;
    margin:0!important;
-   transform:translateY(25px)!important;
  }
 }
 
@@ -435,8 +420,6 @@ html body #okla-footer-content,
 html body #okla-footer-links,
 html body #okla-footer-shell>.footer-bottom{
  background:#fff!important;
- background-color:#fff!important;
- background-image:none!important;
 }
 html body #footer,
 html body footer#footer{

@@ -12,9 +12,7 @@ html body #content .products .product .price-final,
 html body #content .products .product .price-final *,
 html body #content .okla-cards .product .price-final,
 html body #content .okla-cards .product .price-final *{
- color:var(--okla-commerce-price)!important;
  -webkit-text-fill-color:var(--okla-commerce-price)!important;
- font-weight:800!important;
  font-variation-settings:"wght" 700!important;
 }
 
@@ -27,9 +25,6 @@ html body #content .okla-cards .product .price-final *{
 /* Product detail and the native price keep the same palette. */
 html body.ok89-detail #content .p-detail .price-final,
 html body.ok89-detail #content .p-detail .price-final *{
- color:var(--okla-commerce-price)!important;
- -webkit-text-fill-color:var(--okla-commerce-price)!important;
- font-weight:800!important;
  font-variation-settings:"wght" 700!important;
 }
 
@@ -77,16 +72,12 @@ html body:not(.okla-cards-none) #content#content .okla-cards.okla-cards:not(#okl
  border-radius:0!important;
  background:transparent!important;
  box-shadow:none!important;
- color:var(--okla-commerce-price)!important;
  -webkit-text-fill-color:var(--okla-commerce-price)!important;
- font-weight:800!important;
  font-variation-settings:"wght" 700!important;
 }
 html body #content#content .products .product .price-final *,
 html body:not(.okla-cards-none) #content#content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-final *{
- color:var(--okla-commerce-price)!important;
  -webkit-text-fill-color:var(--okla-commerce-price)!important;
- font-weight:800!important;
  font-variation-settings:"wght" 700!important;
 }
 
@@ -110,10 +101,6 @@ html body .okla-m-buybar .okla-m-buybar__btn:not(:disabled),
 html body .okla-dbb .okla-dbb__btn:not(:disabled){
  border:1px solid var(--okla-commerce-cart)!important;
  border-radius:8px!important;
- background:var(--okla-commerce-cart)!important;
- background-color:var(--okla-commerce-cart)!important;
- color:#fff!important;
- -webkit-text-fill-color:#fff!important;
  box-shadow:none!important;
 }
 html body.ok89-detail.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary:not(:disabled):is(:hover,:focus-visible),
@@ -180,9 +167,6 @@ html body:not(.okla-cards-none) #content#content .okla-cards.okla-cards:not(#okl
    former fixed 132px offset aligned the controls with the imagery only. */
 @media(min-width:768px){
  html body #content#content .okla-slider-shell > .okla-slider-controls{
-  top:0!important;
-  bottom:0!important;
-  height:auto!important;
   min-height:0!important;
   align-items:center!important;
  }
@@ -191,16 +175,8 @@ html body:not(.okla-cards-none) #content#content .okla-cards.okla-cards:not(#okl
 /* Product detail: the sticky buy bar and the native purchase CTA must use one
    identical green. The detail module still exposes its older, brighter green,
    so pin both rendered controls to the commerce palette in this final pass. */
-html body.ok89-detail.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary:not(:disabled),
-html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(:disabled){
- border-color:#49a700!important;
- background:#49a700!important;
- background-color:#49a700!important;
-}
 html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(:disabled),
 html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(:disabled) :is(span,svg,i){
- color:#fff!important;
- -webkit-text-fill-color:#fff!important;
  stroke:currentColor!important;
 }
 html body.ok89-detail.ok89-detail #content#content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary:not(:disabled):is(:hover,:focus-visible,:active),
@@ -233,7 +209,6 @@ html body #content#content .product:hover:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button):not(:disabled):is(:hover,:focus-visible,:active){
  background:var(--okla-card-btn-bg-hover)!important;background-color:var(--okla-card-btn-bg-hover)!important;border-color:var(--okla-card-btn-bg-hover)!important;
 }
-html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button):disabled{opacity:.55!important;cursor:not-allowed!important}
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button) svg,
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button) i{display:none!important}
 /* the cart pictogram is drawn by CSS (a solid cart with rounded corners - the same as the phone bar's -, as a mask in the label colour), so it is there from the first
@@ -276,7 +251,7 @@ html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools
 }
 /* the same colours as the reference: red price, amber stars, dark navy name */
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .price-final,
-html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .price-final *{color:var(--okla-commerce-price)!important;-webkit-text-fill-color:var(--okla-commerce-price)!important;font-weight:800!important;font-variation-settings:"wght" 700!important}
+html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .price-final *{font-variation-settings:"wght" 700!important}
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) :is([class*="rating-stars"],.ok89-decor-stars) svg,
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) :is([class*="rating-stars"],.ok89-decor-stars) svg :is(path,polygon){fill:#ffd538!important;stroke:#ffd538!important}
 /* real customer ratings (Shoptet's icon stars) look the same as the decorative ones beside them: same size, same amber */
@@ -302,8 +277,7 @@ html body .product .p-in-in:not(#okla-pc-a#okla-pc-b#okla-pc-c)>.availability{or
 @media(max-width:767px){
  :root{--okla-card-btn-h:38px;--okla-card-btn-pad:0 14px;--okla-card-btn-fs:14px;--okla-card-btn-fw:700;--okla-card-btn-radius:6px;--okla-card-btn-icon:20px;--okla-card-btn-gap:8px;
   --okla-card-btn-bg:#fff;--okla-card-btn-edge:var(--oks-soft,#d9e4f9);--okla-card-btn-ink:#164194;--okla-card-btn-bg-hover:#fff}
- html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c)>.p{padding-bottom:14px!important}
- html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools{height:auto!important;margin:10px 0 0!important;padding:0!important;text-align:center!important}
+ html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools{text-align:center!important}
  html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button),
  html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button):is(:hover,:focus,:focus-visible,:active,:disabled),
  html body #content#content .product:hover:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button):not(:hover),

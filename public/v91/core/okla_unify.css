@@ -8,7 +8,6 @@ html body #content .okla-clanek__body :is(h2,h3):not(#oun-a#oun-b#oun-c#oun-d#ou
 html body #content :is(.oka-c-top,.oka-c-cards,.oka-c-loc,.oka-c-panel,.oka-c-form,.oka-feat) :is(h1,h2,h3):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){
   color:#0b2540!important;-webkit-text-fill-color:#0b2540!important
 }
-html body #content .okd-price:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important}
 html body #content .okla-campaign__cta:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),
 html body #okla-footer-news button:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-radius:8px!important}
 
@@ -17,7 +16,6 @@ html body #okla-footer-news button:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-
    by their box (the header search) get it on that box. */
 html body :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=range]):not([type=file]):not([type=image]):not([name=surname]):not(.amount):not(.query-input):not(.okla-hsearch__in),textarea,select):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){outline:0!important;transition:border-color .12s ease,box-shadow .12s ease!important}
 html body :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=range]):not([type=file]):not([type=image]):not([name=surname]):not(.amount):not(.query-input):not(.okla-hsearch__in),textarea,select):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important;outline:0!important}
-html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important;outline:0!important}
 html body :is(.query-input,.okla-hsearch__in):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){outline:0!important;box-shadow:none!important}
 
 /* product cards: the card clips its content, and its 'Do košíku' button ends exactly at the card's bottom - at some zooms
@@ -32,30 +30,21 @@ html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#o
 
 /* the footer: on phones a very light grey ground; on PC the strip under its line (the copyright) very light grey */
 @media(max-width:991px){html body #footer :is(#okla-footer-shell,.footer-bottom,#okla-footer-content):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fdfdfe!important}}
-@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fdfdfe!important}}
 
 /* (the newsletter field's own hover drew a 2 px border - now the same 1 px edge + 1 px inside as every field; the
    newsroom's borderless search fields get the 2 px inside) */
 html body #okla-footer-news form :is(input[type=email],input[name=email]):is(:hover,:focus):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m){border-width:1px!important}
 html body .okla-newsroom :is(input,select):is(:hover,:focus,:focus-visible):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l#oun-m){box-shadow:inset 0 0 0 2px var(--oks-blue,#0859d8)!important}
-@media(max-width:991px){html body #footer #okla-footer-shell :is(#okla-footer-links,.okla-footer-col,#okla-footer-news,#okla-footer-payrow,.footer-rows,.container,.footer-links-icons,.custom-footer):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:transparent!important;box-shadow:none!important}
-  html body #footer:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fdfdfe!important}}
+@media(max-width:991px){html body #footer #okla-footer-shell :is(#okla-footer-links,.okla-footer-col,#okla-footer-news,#okla-footer-payrow,.footer-rows,.container,.footer-links-icons,.custom-footer):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:transparent!important;box-shadow:none!important}}
 
 /* ===== one principle everywhere: the island's own outline is the only line - inside it calm full colours next to each
    other (the boxes inside an island: no edge of their own, a light grey ground; fields in them white without an edge -
    their blue edge comes on hover and while typing) ===== */
-html body #content :is(.ok97-review-summary,.ok97-review-block,.ok97-review-empty):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#f5f6f8!important;border-radius:12px!important}
+html body #content :is(.ok97-review-summary,.ok97-review-block,.ok97-review-empty):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important}
 html body #content .ok97-review-form:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#eef0f3!important}
 html body #content :is(.oka-c-form__inner,.oka-stat,.okla-rk__step,.okla-rk__consent,.okla-rk__actions):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#f5f6f8!important}
 html body #content .ohb-checklist li:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#f5f6f8!important}
 html body #content :is(.ok97-review-form,.oka-c-form__inner,.okla-rk__step,.okla-rk__consent) :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:transparent!important;background:#fff!important}
-
-/* the footer's strip under its line (the copyright) a shade greyer on PC */
-@media(min-width:992px){html body #footer #okla-footer-shell .footer-bottom:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){background:#fdfdfe!important}}
-
-/* the add-on tiles on the product page: an added tile keeps our blue edge also while the pointer is over it */
-html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n),
-html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:hover:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important}
 
 /* Okla's green (#2f800a, the shop owner's choice) for every green thing: stock, "added to cart", success marks */
 html body :is(.okc-stock--in,.olg-stock--in,.okla-dbb__stock.is-in,.availability-label,.availability-amount,.okla-cm__title):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){color:#2f800a!important;-webkit-text-fill-color:#2f800a!important}
@@ -94,19 +83,12 @@ html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-
    free-delivery amount */
 html body :is(.okla-ci__price,.okla-alza-total__value,.okla-cart-summary__val,.okla-cart-summary__gross,.okla-cm__price-vat,.okla-fship__text strong,.okla-ci-acc__price,.cart-item-price,td.p-total .price-final,.order-summary-item.price :is(strong,.price,.price-final),.okla-cart-aside :is(.price,.price-final,strong.price),:is(.order-summary-item,.okla-step-nav,.price-wrapper,.next-step) :is(.price,.price span)):not(#ofp-a#ofp-b#ofp-c#ofp-d#ofp-e#ofp-f#ofp-g#ofp-h#ofp-i#ofp-j#ofp-k#ofp-l#ofp-m#ofp-n#ofp-o#ofp-p#ofp-q#ofp-r#ofp-s#ofp-t){font-weight:var(--okla-price-bold,800)!important}
 
-/* the add-on tiles on the product page: a blue edge on every tile, all the time - a light one at rest (and under the
-   pointer, no change), our full blue, doubled, once the tile is added */
-html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p),
-html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p):hover{border-color:#b7cdf1!important;box-shadow:none!important}
-html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p),
-html body #content#content .okla-xsell.okla-xsell--tiles .okla-xsell__tile.is-added:not(#oxb-a#oxb-b#oxb-c#oxb-d#oxb-e#oxb-f#oxb-g#oxb-h#oxb-i#oxb-j#oxb-k#oxb-l#oxb-m#oxb-n#oxb-o#oxb-p):hover{border-color:var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important}
-
 /* the product's photos under the big one ("Více fotek produktu"): rounded light grey tiles side by side with the photo
    whole inside, a little room between them; the photo shown above gets a calm dark edge (no blue line over it) */
 html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n){display:block!important;padding:0 4px!important;border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important}
 html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n)::before,html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n)::after{content:none!important;display:none!important}
 html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n) img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;margin:0!important;padding:6px!important;box-sizing:border-box!important;
-  object-fit:contain!important;border:2px solid transparent!important;border-radius:12px!important;background:#f5f6f8!important;box-shadow:none!important;transition:border-color .15s ease!important}
+  object-fit:contain!important;border:2px solid transparent!important;border-radius:12px!important;box-shadow:none!important;transition:border-color .15s ease!important}
 html body #content a.p-thumbnail.highlighted:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n) img{border-color:#5b6b80!important}
 html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n):not(.highlighted):hover img{border-color:#c3cbd5!important}
 

@@ -29,14 +29,14 @@
   var basket = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.9 3.1h1.9c.8 0 1.5.55 1.66 1.33L5.8 6h14.5c.86 0 1.5.8 1.3 1.64l-1.45 6.27A3 3 0 0 1 17.23 16.3H9.6a3 3 0 0 1-2.92-2.33L4.62 4.95H1.9z" fill="currentColor"/><circle cx="9.6" cy="20" r="1.75" fill="currentColor"/><circle cx="17.2" cy="20" r="1.75" fill="currentColor"/></svg>';
   /* --okla-ink (set by okla_header_pro.css on hover) colours the figure and the title; nothing gets a background */
   var STYLE = {
-    /* a light grey pill: the solid person and one line ("Přihlásit se" / "Můj přehled"); no disc, no chevron */
+    /* a light grey pill, a touch smaller than the icons' 40 px row: the solid person and one line ("Přihlásit se" / "Můj přehled"); no disc, no chevron */
     account: '<style>:host{display:block}' +
-      '.face{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;box-sizing:border-box;border-radius:999px;background:var(--okla-account-bg,#eef0f3);color:#0b2540;white-space:nowrap;font-family:' + FONT + ';-webkit-font-smoothing:antialiased;transition:background-color .15s ease}' +
-      '.avatar{flex:none;display:block;width:22px;height:22px;color:var(--okla-ink,#0b2540);transition:color .15s ease}' +
-      '.avatar svg{display:block;width:22px;height:22px}' +
+      '.face{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px;box-sizing:border-box;border-radius:999px;background:var(--okla-account-bg,#eef0f3);color:#0b2540;white-space:nowrap;font-family:' + FONT + ';-webkit-font-smoothing:antialiased;transition:background-color .15s ease}' +
+      '.avatar{flex:none;display:block;width:19px;height:19px;color:var(--okla-ink,#0b2540);transition:color .15s ease}' +
+      '.avatar svg{display:block;width:19px;height:19px}' +
       '.copy{display:block}' +
       '.title{display:none}' +
-      '.sub,.sub.member{font:600 14px/1 ' + FONT + ';color:#0b2540}' +
+      '.sub,.sub.member{font:600 13px/1 ' + FONT + ';color:#0b2540}' +
       '.chev{display:none}' +
       '</style>',
     cart: '<style>:host{display:block}' +

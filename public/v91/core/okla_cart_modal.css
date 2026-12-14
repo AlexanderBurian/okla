@@ -2,10 +2,10 @@
    Everything is scoped under #okla-cart-modal and guarded, so the site's global button and text rules stay out. */
 html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal{--cm-green:var(--oks-blue,#0859d8);--cm-green-dark:var(--oks-blue-hover,#0751c6);--cm-navy:#0b2540;--cm-ink:#164194;--cm-red:#d0102b;--cm-grey:#66758a;
-  position:fixed;inset:0;z-index:10000;display:none;font-family:"Open Sans",Arial,sans-serif;color:var(--cm-navy);-webkit-font-smoothing:antialiased}
+  position:fixed;inset:0;z-index:10000;display:none;color:var(--cm-navy);-webkit-font-smoothing:antialiased}
 #okla-cart-modal.is-open{align-items:center;justify-content:center}
 #okla-cart-modal *{box-sizing:border-box}
-#okla-cart-modal .okla-cm__overlay{position:absolute;inset:0;animation:okla-cm-fade .2s ease}
+#okla-cart-modal .okla-cm__overlay{position:absolute;inset:0}
 #okla-cart-modal .okla-cm__box{display:flex;flex-direction:column;max-height:calc(100dvh - 40px);
   background:#fff;overflow:hidden;}
 @keyframes okla-cm-fade{from{opacity:0}to{opacity:1}}
@@ -102,8 +102,8 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 
 /* ===== v2: a panel on the right over the blurred page; every stepper part the same height ===== */
 #okla-cart-modal.is-open{display:block}
-#okla-cart-modal .okla-cm__overlay{background:rgba(11,37,64,.32);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-#okla-cart-modal .okla-cm__box{position:absolute;top:0;right:0;bottom:0;width:min(640px,100vw);max-height:none;height:100%;border-radius:0;box-shadow:-14px 0 44px rgba(11,37,64,.2);animation:okla-cm-slide .28s cubic-bezier(.22,.61,.36,1)}
+#okla-cart-modal .okla-cm__overlay{background:rgba(11,37,64,.32);-webkit-backdrop-filter:blur(6px)}
+#okla-cart-modal .okla-cm__box{position:absolute;top:0;right:0;bottom:0;width:min(640px,100vw);max-height:none;height:100%;border-radius:0;box-shadow:-14px 0 44px rgba(11,37,64,.2)}
 @keyframes okla-cm-slide{from{transform:translateX(100%)}to{transform:none}}
 #okla-cart-modal .okla-cm__top{padding:30px 28px 30px}
 #okla-cart-modal .okla-cm__more{padding:28px 28px 26px}
@@ -128,7 +128,7 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 @media(max-width:860px){#okla-cart-modal .okla-cm__cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){
   #okla-cart-modal .okla-cm__overlay{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(11,37,64,.5)}
-  #okla-cart-modal .okla-cm__box{width:100%;animation:okla-cm-up .24s ease}
+  #okla-cart-modal .okla-cm__box{width:100%}
   #okla-cart-modal .okla-cm__top{padding:22px 18px 24px}
   #okla-cart-modal .okla-cm__more{padding:24px 14px 20px}
   #okla-cart-modal .okla-cm__item{grid-template-columns:64px minmax(0,1fr) auto;column-gap:14px}
@@ -149,7 +149,6 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal .okla-cm__scroll{background:#f5f6f8}
 #okla-cart-modal .okla-cm__foot{box-shadow:none;border-top:1px solid #e6ebf2}
 /* the confirmation tick: the same green as the title beside it, white check */
-#okla-cart-modal .okla-cm__ok{background:var(--cm-text-green)}
 #okla-cart-modal .okla-cm__ok svg{stroke:#fff}
 /* phones: the two buttons hold their labels on one line - no chevrons there */
 @media(max-width:767px){
@@ -175,16 +174,13 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
    it the browser did not draw it), comes in over 0.6 s; the page dims and the panel slides in over 0.6 s on a long soft
    ease-out, and on closing everything goes back the same calm way ===== */
 @media(min-width:768px){
-  #okla-cart-modal.is-open{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:okla-cm-blur .6s cubic-bezier(.22,1,.36,1)}
-  #okla-cart-modal .okla-cm__overlay{-webkit-backdrop-filter:none;backdrop-filter:none;animation:okla-cm-fade .6s cubic-bezier(.22,1,.36,1)}
-  #okla-cart-modal .okla-cm__box{animation:okla-cm-slide .6s cubic-bezier(.22,1,.36,1)}
+  #okla-cart-modal.is-open{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  #okla-cart-modal .okla-cm__overlay{-webkit-backdrop-filter:none;backdrop-filter:none}
   #okla-cart-modal.is-open.is-closing{animation:okla-cm-blur-out .52s cubic-bezier(.45,0,.25,1) forwards}
   #okla-cart-modal.is-closing .okla-cm__overlay{animation:okla-cm-fade-out .52s cubic-bezier(.45,0,.25,1) forwards}
   #okla-cart-modal.is-closing .okla-cm__box{animation:okla-cm-slide-out .52s cubic-bezier(.45,0,.25,1) forwards}
 }
 @media(max-width:767px){
-  #okla-cart-modal .okla-cm__overlay{animation:okla-cm-fade .5s ease}
-  #okla-cart-modal .okla-cm__box{animation:okla-cm-up .55s cubic-bezier(.22,1,.36,1)}
   #okla-cart-modal.is-closing .okla-cm__overlay{animation:okla-cm-fade-out .5s ease forwards}
   #okla-cart-modal.is-closing .okla-cm__box{animation:okla-cm-down .5s cubic-bezier(.45,0,.25,1) forwards}
 }

@@ -4,7 +4,6 @@
    The header that appears while scrolling is white with a soft shadow. Phones only (≤767px); the selectors carry an ID
    boost because the product-detail header rules use up to four IDs. */
 @media(max-width:767px){
-  html:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e#okla-pt-f#okla-pt-g){background:#fff!important}
   html body:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e){background:#fff!important}
 
   html body:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e) #header,

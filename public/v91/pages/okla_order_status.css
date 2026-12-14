@@ -8,7 +8,6 @@ html body .okla-order-status{
   max-width:1000px;
   margin:0 auto;
   padding:28px 0 8px;
-  font-family:"Open Sans",Arial,sans-serif;
 }
 html body .okla-order-status *,
 html body .okla-order-status *:before,
@@ -137,7 +136,7 @@ html body .okla-os-note a{color:var(--oks-blue,#0859d8);font-weight:600;text-dec
 
 /* ---- Lookup form (enter parcel number + ZIP) ---- */
 html body .okla-os-lookup__intro{margin:0 0 20px;font-size:14px;line-height:1.55;color:#46556a}
-html body .okla-os-lookup__intro b{color:#0b2540;font-weight:700}
+html body .okla-os-lookup__intro b{color:#0b2540}
 html body .okla-os-lookup__form{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
 html body .okla-os-field{display:flex;flex-direction:column;gap:7px;flex:1 1 220px;min-width:0}
 html body .okla-os-field--psc{flex:0 1 160px}
@@ -196,13 +195,8 @@ html body .okla-os-card--open .okla-os-lookup__intro{font-size:15px;line-height:
 html body .okla-os-card--open .okla-os-lookup__form{align-items:flex-end;max-width:820px;}
 html body .okla-os-card--open .okla-os-field{text-align:left;flex:1 1 300px}
 
-@media(max-width:620px){
-  html body .okla-os-card--open .okla-os-lookup__icon{margin-top:0}
-}
-
 /* Bigger parcel, no tile background, static (no hop animation). */
-html body .okla-os-card--open .okla-os-lookup__icon{
-  width:auto!important;height:auto!important;border-radius:0!important;
+html body .okla-os-card--open .okla-os-lookup__icon{height:auto!important;border-radius:0!important;
   background:transparent!important;border:0!important;box-shadow:none!important;
 }
 html body .okla-os-card--open .okla-os-lookup__icon svg{width:104px!important;height:104px!important;filter:drop-shadow(0 8px 14px rgba(120,80,30,.18))}
@@ -247,7 +241,6 @@ html.okla-os-login-combo body .okla-os-card--open .okla-os-lookup__icon{display:
 html.okla-os-login-combo .okla-os-card--open .okla-os-lookup__intro{margin:0 0 20px!important;font-size:14px;text-align:center}
 html.okla-os-login-combo .okla-os-card--open .okla-os-lookup__form{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;max-width:none!important;gap:14px!important;margin:0!important}
 html.okla-os-login-combo .okla-os-card--open .okla-os-field{flex:0 0 auto!important;width:100%!important;text-align:left!important}
-html.okla-os-login-combo .okla-os-card--open .okla-os-field input{width:100%!important}
 html.okla-os-login-combo .okla-os-card--open .okla-os-lookup__btn{width:100%!important;height:52px!important;margin-top:4px!important;text-transform:none;letter-spacing:0}
 html.okla-os-login-combo .okla-os-card--open .okla-os-lookup__err{text-align:center!important}
 /* the shop's sign-in form: open as well (no box, no zoom), a clear gap under the search */
@@ -258,10 +251,7 @@ html.okla-os-login-combo body #content#content .content-inner{
 html.okla-os-login-combo body #content#content .content-inner h1{font-size:24px!important;margin-bottom:20px!important}
 @media(max-width:767px){
   /* the page's own 14px rail gives the side edges */
-  html.okla-os-login-combo body #content#content .okla-order-status{max-width:none!important;margin:20px 0 0!important}
   html.okla-os-login-combo body #content#content .content-inner{max-width:none!important;margin:48px 0 32px!important}
-  /* No footer on the combined search + sign-in page on mobile. */
-  html.okla-os-login-combo #footer{display:none!important}
 }
 
 /* Desktop parity for the "previous orders" sign-in card on the timeline view

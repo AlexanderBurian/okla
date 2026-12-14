@@ -12,14 +12,12 @@ html.okla-rk-takeover .breadcrumbs-wrapper,
 html.okla-rk-takeover .breadcrumb{display:none!important}
 
 html body .okla-rk{
-  box-sizing:border-box;margin:30px auto 10px;padding:0 0 8px;
-  font-family:"Open Sans",Arial,sans-serif;color:#0b2540;
+  box-sizing:border-box;margin:30px auto 10px;padding:0 0 8px;color:#0b2540;
 }
 html body .okla-rk *,html body .okla-rk *:before,html body .okla-rk *:after{box-sizing:border-box}
 
-html body .okla-rk__title{
-  font-family:"Open Sans",sans-serif;font-size:30px;font-weight:700;line-height:1.15;
-  text-align:center;margin:0 0 10px;color:#0b2540;text-transform:none;
+html body .okla-rk__title{font-size:30px;line-height:1.15;
+  text-align:center;margin:0 0 10px;color:#0b2540;
 }
 html body .okla-rk__lead{
   text-align:center;font-size:15px;line-height:1.6;color:#56657a;max-width:600px;margin:0 auto 26px;
@@ -32,30 +30,23 @@ html body .okla-rk__ref{
   border:1px dashed #bbe0f9;border-radius:999px;background:#f3f9fe;color:#0646ab;
   font-size:13px;font-weight:600;
 }
-html body .okla-rk__ref b{font-weight:800;letter-spacing:.02em}
+html body .okla-rk__ref b{letter-spacing:.02em}
 html body .okla-rk__ref-wrap{text-align:center}
 
-html body .okla-rk__card{
-  background:#fff;border:1px solid #e6ebf2;border-radius:20px;
-  box-shadow:0 1px 4px rgba(6,29,58,.05);padding:30px 32px 32px;
-}
-
-html body .okla-rk__step{border:0;padding:0;margin:0 0 30px;min-inline-size:0}
-html body .okla-rk__step:last-of-type{margin-bottom:6px}
+html body .okla-rk__step{min-inline-size:0}
 html body .okla-rk__legend{
-  display:flex;align-items:center;gap:11px;width:100%;padding:0;margin:0 0 16px;
-  font-family:"Open Sans",sans-serif;font-size:17px;font-weight:700;color:#0b2540;
+  display:flex;align-items:center;font-weight:700;color:#0b2540;
 }
 html body .okla-rk__num{
-  flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
-  background:var(--oks-blue,#0859d8);color:#fff;font-size:14px;font-weight:800;font-family:"Open Sans",Arial,sans-serif;
+  flex:none;display:grid;place-items:center;border-radius:50%;
+  background:var(--oks-blue,#0859d8);color:#fff;font-weight:800;
 }
 
 /* Grid of fields */
-html body .okla-rk__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px}
-html body .okla-rk__field{display:flex;flex-direction:column;gap:7px;min-width:0}
+html body .okla-rk__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+html body .okla-rk__field{display:flex;flex-direction:column;min-width:0}
 html body .okla-rk__field--full{grid-column:1/-1}
-html body .okla-rk__label{font-size:12.5px;font-weight:700;letter-spacing:0;text-transform:none;color:#0b2540}
+html body .okla-rk__label{font-size:12.5px;font-weight:700;letter-spacing:0;color:#0b2540}
 html body .okla-rk__label .req{color:#e0112b;margin-left:3px}
 html body .okla-rk__hint{font-size:12px;color:#8995a5;margin:2px 0 0}
 
@@ -84,7 +75,7 @@ html body .okla-rk__err{display:none;margin:0;font-size:12.5px;font-weight:600;c
 html body .okla-rk .okla-rk__field.is-invalid .okla-rk__err{display:block}
 
 /* Radio cards (type of request + desired resolution) */
-html body .okla-rk__choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html body .okla-rk__choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 html body .okla-rk__choice{position:relative;display:flex}
 html body .okla-rk__choice input[type=radio]{
  position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;
@@ -92,42 +83,35 @@ html body .okla-rk__choice input[type=radio]{
  appearance:none!important;-webkit-appearance:none!important;
 }
 html body .okla-rk__choice label{
-  position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;min-height:78px;padding:13px 14px 13px 44px;cursor:pointer;
+  position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;cursor:pointer;
   border:1.5px solid var(--oks-line,#dfe3e8);border-radius:13px;background:#fff;transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
 }
 html body .okla-rk__choice label:before{
- content:"";position:absolute;left:15px;top:50%;width:17px;height:17px;border-radius:50%;
- border:1.5px solid #aeb9c5;background:#fff;transform:translateY(-50%);box-sizing:border-box;
+ content:"";position:absolute;
+ border:1.5px solid #aeb9c5;
 }
 html body .okla-rk__choice label:after{
- content:"";position:absolute;left:20px;top:50%;width:7px;height:7px;border-radius:50%;
- background:var(--oks-blue,#0859d8);transform:translateY(-50%) scale(0);transition:transform .12s ease;
+ content:"";position:absolute;transform:translateY(-50%) scale(0);transition:transform .12s ease;
 }
-html body .okla-rk__choice label b{font-size:14px;font-weight:700;color:#0b2540}
+html body .okla-rk__choice label b{font-size:14px;color:#0b2540}
 html body .okla-rk__choice label span{font-size:12px;line-height:1.4;color:#66758a}
-
-html body .okla-rk__choice input:checked+label:before{border-color:var(--oks-blue,#0859d8)}
-html body .okla-rk__choice input:checked+label:after{transform:translateY(-50%) scale(1)}
-
-html body .okla-rk__choice input[name=resolution]+label{min-height:54px;padding-top:11px;padding-bottom:11px}
 
 /* Conditional block (bank account for refund) */
 html body .okla-rk__cond{display:none}
 html body .okla-rk__cond.is-on{display:block}
 
 /* Consent row */
-html body .okla-rk__consent{display:flex;align-items:flex-start;gap:11px;margin:4px 0 0}
-html body .okla-rk__consent input[type=checkbox]{flex:none!important;width:20px!important;height:20px!important;margin:1px 0 0!important;padding:0!important;accent-color:var(--oks-blue,#0859d8);cursor:pointer;appearance:auto!important;-webkit-appearance:checkbox!important}
-html body .okla-rk__consent label{font-size:13px;line-height:1.5;color:#56657a;cursor:pointer}
+html body .okla-rk__consent{display:flex}
+html body .okla-rk__consent input[type=checkbox]{accent-color:var(--oks-blue,#0859d8);appearance:auto!important}
+html body .okla-rk__consent label{color:#56657a;cursor:pointer}
 html body .okla-rk__consent a{color:var(--oks-blue,#0859d8);font-weight:600;text-decoration:underline}
 html body .okla-rk__consent.is-invalid label{color:#c0344a}
 
 /* Submit */
-html body .okla-rk__actions{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:26px 0 0}
+html body .okla-rk__actions{display:flex;flex-direction:column;align-items:stretch}
 html body .okla-rk__submit{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;
-  border:1px solid var(--oks-blue,#0859d8);border-radius:12px;cursor:pointer;
-  font-family:"Open Sans",Arial,sans-serif;font-size:15px;font-weight:800;letter-spacing:0;text-transform:none;
+  border:1px solid var(--oks-blue,#0859d8);border-radius:12px;cursor:pointer;font-size:15px;letter-spacing:0;
   transition:background-color .15s ease,border-color .15s ease,opacity .15s ease;
 }
 html body .okla-rk__submit:hover{background:var(--oks-blue,#0859d8);border-color:var(--oks-blue,#0859d8)}
@@ -157,7 +141,7 @@ html body .okla-rk__done-ic{
   background:#e8f7ec;color:#1b7a3d;
 }
 html body .okla-rk__done-ic svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-html body .okla-rk__done h2{font-family:"Open Sans",sans-serif;font-size:23px;font-weight:700;color:#0b2540;margin:0 0 10px}
+html body .okla-rk__done h2{font-size:23px;color:#0b2540;margin:0 0 10px}
 html body .okla-rk__done p{font-size:14.5px;line-height:1.6;color:#56657a;max-width:480px;margin:0 auto 8px}
 html body .okla-rk__done .okla-rk__ref{margin-top:14px}
 html body .okla-rk__done-links{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center;margin:22px 0 0}
@@ -174,7 +158,6 @@ html body .okla-rk__done-links .is-ghost:hover{background:#f5f6f8}
 @media(max-width:760px){
   html body .okla-rk{margin:16px 16px 0;}
   html body .okla-rk__title{font-size:25px}
-  html body .okla-rk__card{padding:22px 18px 24px;border-radius:16px}
   html body .okla-rk__grid{grid-template-columns:minmax(0,1fr)}
   html body .okla-rk__choices{grid-template-columns:minmax(0,1fr)!important}
   /* No footer on mobile on the complaint page. */
@@ -194,8 +177,7 @@ html body .okla-rk__lead{margin-bottom:22px}
 html body .okla-rk__ref{margin-bottom:28px}
 html body .okla-rk .okla-rk__card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
 html body .okla-rk .okla-rk__step{
-  display:block;margin:0 0 20px;padding:30px 34px 34px;
-  background:#fff;border:1px solid #e6ebf2;border-radius:20px;box-shadow:0 1px 4px rgba(6,29,58,.04);
+  display:block;margin:0 0 20px;padding:30px 34px 34px;border-radius:20px;
 }
 html body .okla-rk .okla-rk__step:last-of-type{margin-bottom:20px}
 /* keep the legend inside the card (not on the fieldset edge) */
@@ -232,11 +214,8 @@ html body .okla-rk .okla-rk__choice input:checked+label::after{transform:scale(1
 
 /* consent: one round checkbox only, aligned with the first text line */
 html body .okla-rk .okla-rk__consent{
-  align-items:flex-start;gap:12px;margin:26px 0 0;padding:18px 20px;
-  background:#f5f6f8;border:1px solid #e6ebf2;border-radius:14px;
+  align-items:flex-start;gap:12px;margin:26px 0 0;padding:18px 20px;border-radius:14px;
 }
-html body .okla-rk .okla-rk__consent label::before,
-html body .okla-rk .okla-rk__consent label::after{content:none!important;display:none!important}
 html body .okla-rk .okla-rk__consent label{margin:0!important;padding:0!important;background-image:none!important;font-size:13.5px;line-height:20px}
 html body .okla-rk .okla-rk__consent input[type="checkbox"]{
   flex:0 0 20px!important;width:20px!important;min-width:20px!important;max-width:20px!important;
@@ -253,8 +232,7 @@ html body .okla-rk .okla-rk__consent.is-invalid{border-color:#f5c6ce;background:
 
 /* final card: submit + note */
 html body .okla-rk .okla-rk__actions{
-  margin:0;padding:26px 34px 28px;gap:14px;
-  background:#fff;border:1px solid #e6ebf2;border-radius:20px;box-shadow:0 1px 4px rgba(6,29,58,.04);
+  margin:0;padding:26px 34px 28px;gap:14px;border-radius:20px;
 }
 html body .okla-rk .okla-rk__done.is-on{
   padding:36px 28px 32px;background:#fff;border:1px solid #e6ebf2;border-radius:20px;
@@ -266,7 +244,7 @@ html body .okla-rk .okla-rk__done.is-on{
   html body .okla-rk .okla-rk__grid{gap:18px}
   /* phones: just the button and the note under the last card - no second box around the button (the framed card
      around a full-width button read as two buttons) */
-  html body .okla-rk .okla-rk__actions{padding:6px 0 4px;background:transparent;border:0;border-radius:0;box-shadow:none}
+  html body .okla-rk .okla-rk__actions{padding:6px 0 4px;border-radius:0}
   html body .okla-rk .okla-rk__consent{padding:16px}
 }
 /* the consent keeps only its own round checkbox: the shop's square tick drawn on the label once it is checked

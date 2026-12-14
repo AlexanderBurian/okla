@@ -16,15 +16,6 @@ html body svg.okla-lang-flag{
   box-sizing:border-box!important;
 }
 
-/* ONLY the flag that opens the menu receives the blue ring.
-   Border shares the SVG edge: no outline-offset, white gap or halo. */
-html body #header .okla-header-locale > svg.okla-lang-flag{
-  border:1.7px solid var(--okla-flag-blue)!important;
-  outline:none!important;
-  outline-offset:0!important;
-  box-shadow:none!important;
-}
-
 /* No blue circle on flags INSIDE the dropdown or footer choices. */
 html body #okla-footer-links svg.okla-lang-flag{
   border:0!important;
@@ -32,9 +23,6 @@ html body #okla-footer-links svg.okla-lang-flag{
   outline-offset:0!important;
   box-shadow:none!important;
   background:transparent!important;
-}
-html body #header .okla-header-locale>svg.okla-lang-flag{
-  width:28px!important;height:28px!important;min-width:28px!important;
 }
 html body #okla-footer-links svg.okla-lang-flag{
   width:24px!important;height:24px!important;min-width:24px!important;

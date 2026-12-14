@@ -8,24 +8,23 @@ html body .breadcrumbs::before{content:none!important;display:none!important}
  html body .breadcrumbs .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
  html body .breadcrumbs a:not(.navigation-home-icon){text-decoration:none!important;}
  html body .breadcrumbs a:not(.navigation-home-icon):hover{text-decoration:underline!important}
- html body .breadcrumbs #navigation-first a.navigation-home-icon{display:inline-flex!important;align-items:center!important;justify-content:center!important;position:static!important;width:20px!important;height:22px!important;margin:0!important;padding:0!important;float:none!important;text-indent:0!important;background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;transform:none!important}
+ html body .breadcrumbs #navigation-first a.navigation-home-icon{margin:0!important;padding:0!important;float:none!important;text-indent:0!important;background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;transform:none!important}
  html body .breadcrumbs #navigation-first a.navigation-home-icon::before,html body .breadcrumbs #navigation-first a.navigation-home-icon::after{content:none!important;display:none!important;background:none!important;border:0!important;box-shadow:none!important}
  html body .breadcrumbs #navigation-first a.navigation-home-icon svg:not(.ok91-home-icon),html body .breadcrumbs #navigation-first a.navigation-home-icon img{display:none!important}
- html body .breadcrumbs #navigation-first a.navigation-home-icon svg.ok91-home-icon{display:block!important;width:16px!important;height:16px!important;min-width:16px!important;max-width:16px!important;fill:none!important;stroke:#1D54AA!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
- html body .breadcrumbs .navigation-bullet{position:static!important;vertical-align:middle!important;float:none!important;min-height:0!important;max-height:18px!important;background-image:none!important;clip-path:none!important;transform:none!important;overflow:visible!important;text-indent:0!important;}
+ html body .breadcrumbs #navigation-first a.navigation-home-icon svg.ok91-home-icon{width:16px!important;height:16px!important;min-width:16px!important;max-width:16px!important;fill:none!important;stroke:#1D54AA!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+ html body .breadcrumbs .navigation-bullet{position:static!important;vertical-align:middle!important;float:none!important;min-height:0!important;max-height:18px!important;clip-path:none!important;transform:none!important;overflow:visible!important;text-indent:0!important;}
  html body .breadcrumbs .navigation-bullet::before,html body .breadcrumbs .navigation-bullet::after{display:none!important;content:none!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important}
- html body .breadcrumbs .navigation-bullet .ok91-chevron{line-height:1!important;letter-spacing:0!important;transform:none!important}
+ html body .breadcrumbs .navigation-bullet .ok91-chevron{letter-spacing:0!important;transform:none!important}
 /* Native or legacy second-home icon decoration is never displayed. */
 html body .breadcrumbs #navigation-first a.navigation-home-icon :is(i,img,.okla-home-icon,.navigation-home-icon)::before{display:none!important;content:none!important}
 html body .breadcrumbs #navigation-first a.navigation-home-icon :is(i,img,.okla-home-icon){display:none!important}
-html body .breadcrumbs .navigation-bullet{flex-basis:9px!important;}
 
 html body .breadcrumbs #navigation-first :is(svg,i,img):not(.ok91-home-icon){display:none!important}
 /* Header on every page, desktop only: piktogramy share one baseline (cart glyph was 8px higher);
    Shoptet's menu-helper hamburger is hidden on desktop. Mobile keeps its menu. */
 @media(min-width:992px){
-html body #header .header-top .navigation-buttons .okla-exact-header>a.cart-count .okla-cart-symbol{position:relative!important;top:8px!important;height:26px!important;margin:0!important;transform:none!important}
-html body #header .header-top .navigation-buttons .okla-exact-header>a.cart-count .okla-cart-symbol svg{position:static!important;top:auto!important;transform:none!important}
+html body #header .header-top .navigation-buttons .okla-exact-header>a.cart-count .okla-cart-symbol{top:8px!important}
+html body #header .header-top .navigation-buttons .okla-exact-header>a.cart-count .okla-cart-symbol svg{position:static!important;top:auto!important}
 html body .menu-helper{display:none!important}
 }
 /* Desktop: the original Shoptet category bar is removed (owner decision, shop header stays as designed). Mobile keeps its own menu. */
@@ -36,8 +35,6 @@ html body #header #navigation{display:none!important}
    and the homepage content starts 24 px below the header (it used to start 30 px inside it after the category bar was removed). */
 @media(min-width:992px){
 html body #header .header-top>.site-name-wrapper{height:auto!important}
-
-html body.type-index #content-wrapper.container.content-wrapper{margin-top:24px!important}
 }
 @media(min-width:992px){
 html body #header .header-top{margin-left:-20px!important;margin-right:-20px!important;}
@@ -47,10 +44,6 @@ html body #header .header-top{margin-left:-20px!important;margin-right:-20px!imp
 /* Left sidebar categories: more vertical space per item (padding 8 px -> 12 px top and bottom, pitch +8 px). Desktop only. */
 @media(min-width:992px){
 html body #content-wrapper aside.sidebar.sidebar-left .topic>a{padding-top:12px!important;padding-bottom:12px!important}
-}
-/* The categories block has its own (more specific) padding rule; the same 12 px is applied there. */
-@media(min-width:992px){
-html body #content-wrapper aside.sidebar.sidebar-left #categories .topic>a.okla-category-with-icon{padding-top:12px!important;padding-bottom:12px!important}
 }
 
 /* Drobečková navigace: stejný vzhled na všech stránkách (jako na produktu): řádek 40 px, šedé odkazy 14 px. */
@@ -73,19 +66,13 @@ html body .breadcrumbs .navigation-bullet.ok91-generated-bullet{
  margin:0 5px!important;padding:0!important;color:#8995a5!important;font-size:0!important;
  line-height:1!important;background:transparent!important;border:0!important;box-shadow:none!important;
 }
-html body .breadcrumbs .navigation-bullet .ok91-chevron{
- display:inline-block!important;visibility:visible!important;opacity:1!important;
+html body .breadcrumbs .navigation-bullet .ok91-chevron{visibility:visible!important;opacity:1!important;
  color:#8995a5!important;font:500 12px/1 "Open Sans",Arial,sans-serif!important;
 }
 
 /* Breadcrumb fail-safe: Shoptet can repaint this row after the JS pass.  Keep
    the home glyph and every native/generated separator visible even during that
    hand-over; the enhancer then only normalises the DOM structure. */
-html body .breadcrumbs #navigation-first a.navigation-home-icon::before{
- content:""!important;display:block!important;width:16px!important;height:16px!important;
- background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d54aa' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5V21h-6.5v-6.5h-5V21H3z'/%3E%3C/svg%3E") center/16px 16px no-repeat!important;
-}
-html body .breadcrumbs #navigation-first a.navigation-home-icon .ok91-home-icon{display:none!important}
 html body .breadcrumbs .navigation-bullet::before{
  content:">"!important;display:block!important;visibility:visible!important;opacity:1!important;
  color:#8995a5!important;font:500 12px/1 "Open Sans",Arial,sans-serif!important;
@@ -93,10 +80,6 @@ html body .breadcrumbs .navigation-bullet::before{
 }
 html body .breadcrumbs .navigation-bullet.ok91-normalized-bullet::before{content:none!important;display:none!important}
 html body .breadcrumbs .navigation-bullet.ok91-normalized-bullet .ok91-chevron{display:inline-block!important}
-
-/* Native responsive “Více” menu keeps its compact original scale. */
-html body .menu-helper,
-html body .menu-helper>span{font-size:12px!important;line-height:1.2!important;font-weight:600!important}
 
 /* Breadcrumb chevron centred between its neighbours (measured on the rendered glyphs):
    - Shoptet's desktop theme pads every crumb 20px left/right
@@ -115,11 +98,6 @@ html body .breadcrumbs .navigation-bullet.ok91-generated-bullet{margin:0 5.5px!i
 html body .breadcrumbs #navigation-first .navigation-bullet{margin-left:3px!important;margin-right:5.5px!important}
 html body .breadcrumbs .navigation-bullet .ok91-chevron,
 html body .breadcrumbs .navigation-bullet::before{position:relative!important;top:-1.5px!important}
-/* One home glyph only. The data-URI ::before is a fail-safe for the moment
-   before okla_navigation.js inserts svg.ok91-home-icon; once the SVG exists it
-   is the icon (line 14 keeps it display:block), and the squeezed ::before used
-   to peek out as a clipped second house on its left. */
-html body .breadcrumbs #navigation-first a.navigation-home-icon:has(svg.ok91-home-icon)::before{content:none!important;display:none!important}
 
 
 /* The breadcrumbs' house: one icon only, drawn by CSS (a solid house with a door - the phone bar's), always in its place

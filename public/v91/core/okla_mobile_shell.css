@@ -9,15 +9,13 @@
 
 /* ---------- Header: search icon on the right, no search field in the bar ---------- */
 html body #header #okla-v61-header .okm61-search{display:none!important}
-html body #header #okla-v61-header .okm61-top{justify-content:space-between!important}
-html body #header #okla-v61-header .okla-m-search-open{display:inline-flex!important;align-items:flex-start!important;justify-content:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-height:32px!important;margin:0 -4px 0 auto!important;padding:1px 0 0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#0646AB!important;box-shadow:none!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+html body #header #okla-v61-header .okla-m-search-open{border:0!important;border-radius:50%!important;color:#0646AB!important;box-shadow:none!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 html body #header #okla-v61-header .okla-m-search-open:active{background:rgba(6,70,171,.1)!important}
-html body #header #okla-v61-header .okla-m-search-open svg{display:block!important;width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body #header #okla-v61-header .okla-m-search-open svg{stroke-width:2.1!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 
 /* ---------- Floating header: the header row and the search come down together on scroll-up, go on scroll-down ---------- */
 html body .okla-m-header-spacer{display:block!important}
 html body #okla-v69-floating{display:none!important}
-html body #header #okla-v61-header{transition:transform .24s ease,box-shadow .24s ease!important}
 html body #header #okla-v61-header.okla-m-instant{transition:none!important}
 html.okla-m-stuck body #header #okla-v61-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:520!important;background:#fff!important}
 html.okla-m-stuck.okla-m-hidden body #header #okla-v61-header{transform:translateY(-105%)!important;transition:none!important}
@@ -27,26 +25,25 @@ html.okla-m-no-sticky body .okla-m-header-spacer{display:none!important;height:0
 html.okla-m-no-sticky.okla-m-stuck body #header #okla-v61-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;transform:none!important;box-shadow:none!important}
 
 /* ---------- Product page: flat white sheet like Alza, the header band is the only gradient ---------- */
-html body.ok89-detail #content-wrapper{border-top:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;background-image:none!important}
+html body.ok89-detail #content-wrapper{border-top:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
 html body.ok89-detail #content-wrapper::before{display:none!important;content:none!important}
 
 /* ---------- Product page: share button beside the title ---------- */
 html body.ok89-detail #content .p-detail .p-info-wrapper>.p-detail-inner-header{display:flex!important;align-items:flex-start!important;gap:12px!important}
-html body.ok89-detail #content .p-detail .p-detail-inner-header h1{flex:1 1 auto!important;min-width:0!important}
-html body .okla-m-share{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;margin:-6px -8px 0 0!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#0646AB!important;box-shadow:none!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+html body .okla-m-share{align-items:center!important;justify-content:center!important;flex:0 0 40px!important;width:40px!important;height:40px!important;margin:-6px -8px 0 0!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#0646AB!important;box-shadow:none!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 html body .okla-m-share:active{background:rgba(6,70,171,.1)!important}
 html body .okla-m-share svg{display:block!important;width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 html body .okla-m-toast{position:fixed!important;top:50%!important;left:50%!important;z-index:1100!important;display:block!important;padding:10px 16px!important;border-radius:20px!important;background:#0b2540!important;color:#fff!important;font:600 14px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;opacity:0!important;pointer-events:none!important;transform:translate(-50%,-50%) scale(.96)!important;transition:opacity .2s ease,transform .2s ease!important}
 html body .okla-m-toast.is-visible{opacity:1!important;transform:translate(-50%,-50%) scale(1)!important}
 
 /* ---------- Product page: buy bar that appears when the native button scrolls away (bottom is set from the bottom nav height in JS) ---------- */
-html body .okla-m-buybar{position:fixed!important;left:0!important;right:0!important;top:0;bottom:auto;z-index:395!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:14px!important;box-sizing:border-box!important;padding:12px 16px!important;border-bottom:1px solid #e6ebf2!important;background:#fff!important;box-shadow:0 4px 14px rgba(4,23,43,.08)!important;transform:translateY(-110%)!important;visibility:hidden!important;transition:transform .24s ease,visibility .24s ease!important}
+html body .okla-m-buybar{position:fixed!important;left:0!important;right:0!important;top:0;bottom:auto;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:14px!important;box-sizing:border-box!important;padding:12px 16px!important;border-bottom:1px solid #e6ebf2!important;box-shadow:0 4px 14px rgba(4,23,43,.08)!important;transform:translateY(-110%)!important;visibility:hidden!important;transition:transform .24s ease,visibility .24s ease!important}
 html body .okla-m-buybar.is-visible{transform:none!important;visibility:visible!important}
-html body .okla-m-buybar__price{color:#e30613!important;font:var(--okla-price-bold,800) 18px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
-html body .okla-m-buybar__btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;height:48px!important;min-width:0!important;margin:0!important;padding:0 16px!important;border:0!important;border-radius:24px!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;box-shadow:none!important;font:700 15px/1 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
+html body .okla-m-buybar__price{font:var(--okla-price-bold,800) 18px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
+html body .okla-m-buybar__btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:48px!important;min-width:0!important;margin:0!important;padding:0 16px!important;border:0!important;border-radius:24px!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;box-shadow:none!important;font:700 15px/1 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 html body .okla-m-buybar__btn:active{background:var(--oks-blue,#0859d8)!important}
 html body .okla-m-buybar__btn:disabled{background:#cdd2da!important;color:#46556a!important;cursor:not-allowed!important}
-html body .okla-m-buybar__icon{display:block!important;flex:0 0 20px!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html body .okla-m-buybar__icon{flex:0 0 20px!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 
 }
 
@@ -73,19 +70,18 @@ html body .okla-m-buybar__icon{display:block!important;flex:0 0 20px!important;w
 @media(max-width:767px){
   html body #header #okla-v61-header{padding:0 10px 8px!important;background:#fff!important;box-shadow:0 2px 9px rgba(16,24,40,.065)!important;transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .28s ease!important}
   html.okla-m-attop body #header #okla-v61-header{box-shadow:none!important}
-  html body #header #okla-v61-header .okm61-top{height:32px!important;min-height:32px!important;margin:0!important;padding:0!important;align-items:flex-start!important;box-sizing:border-box!important}
-  html body #header #okla-v61-header .okm61-logo{display:flex!important;align-items:flex-start!important;height:30px!important}
-  html body #header #okla-v61-header .okm61-logo img{width:auto!important;max-height:28px!important;margin:0!important}
-  html body #header #okla-v61-header .okla-m-lang{display:inline-flex!important;align-items:flex-start!important;justify-content:center!important;align-self:flex-start!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-height:32px!important;margin:0 -4px 0 auto!important;padding:0!important;background:transparent!important}
+  html body #header #okla-v61-header .okm61-top{margin:0!important;padding:0!important;box-sizing:border-box!important}
+  html body #header #okla-v61-header .okm61-logo{display:flex!important}
+  html body #header #okla-v61-header .okla-m-lang{display:inline-flex!important;justify-content:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;background:transparent!important}
   html body #header #okla-v61-header .okla-m-lang svg,html body #header #okla-v61-header .okla-m-lang img{display:block!important;width:23px!important;height:23px!important;margin:0!important;border-radius:50%!important;fill:revert!important;stroke:revert!important;box-shadow:0 0 0 1px rgba(11,37,64,.1)}
 }
 
 /* the logo row is a row again: the logo on the left, the flag on the right, both on the row's middle line (the flag
    had dropped under the logo once the row stopped being a flex row) */
 @media(max-width:767px){
-  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okm61-top{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important}
-  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okm61-logo{flex:0 1 auto!important;width:auto!important;align-items:center!important}
-  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okla-m-lang{align-self:center!important;align-items:center!important;margin:0 -4px 0 auto!important}
+  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okm61-top{display:flex!important;flex-wrap:nowrap!important;justify-content:space-between!important}
+  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okm61-logo{flex:0 1 auto!important;width:auto!important}
+  html body #header #okla-v61-header:not(#okmf-a#okmf-b#okmf-c#okmf-d#okmf-e#okmf-f#okmf-g#okmf-h#okmf-i#okmf-j#okmf-k#okmf-l) .okla-m-lang{align-self:center!important;align-items:center!important}
 }
 
 /* the flag a few px further from the screen's right edge */
@@ -114,7 +110,7 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
   html.okla-m-stuck:not(.okla-m-no-sticky) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{display:block!important;margin-top:8px!important}
   html.okla-m-stuck body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{transition:transform .66s cubic-bezier(.22,.8,.24,1),box-shadow .5s ease!important;will-change:transform}
   /* like Alza: the whole unit (logo row and search) one plain white, with a soft shadow along its bottom edge */
-  html.okla-m-stuck:not(.okla-m-hidden) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{background:#fff!important;background-image:none!important;box-shadow:0 6px 12px -4px rgba(16,24,40,.18),0 1px 0 rgba(16,24,40,.06)!important}
+  html.okla-m-stuck:not(.okla-m-hidden) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{background:#fff!important;box-shadow:0 6px 12px -4px rgba(16,24,40,.18),0 1px 0 rgba(16,24,40,.06)!important}
   html.okla-m-stuck body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header::before,html.okla-m-stuck body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header::after{display:none!important}
   html.okla-m-stuck.okla-m-hidden body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{transform:translate3d(0,-110%,0)!important;transition:transform .58s cubic-bezier(.45,.05,.25,1),box-shadow .35s ease!important;box-shadow:none!important}
   html body:not(#ohi1#ohi2#ohi3#ohi4#ohi5#ohi6#ohi7#ohi8#ohi9#ohi10#ohi11#ohi12#ohi13#ohi14#ohi15#ohi16) #header #okla-v61-header.okla-m-instant,
@@ -146,13 +142,13 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
   html body .okla-m-sdrop__price{color:#e30613;font:800 14px/1.2 "Open Sans",Arial,sans-serif}
   html body .okla-m-sdrop__all{display:flex;align-items:center;justify-content:center;height:44px;margin:10px 0 0;border-radius:10px;background:#f5f6f8;color:var(--oks-blue,#0859d8);font:700 14px/1 "Open Sans",Arial,sans-serif;text-decoration:none}
   html.okla-m-sdrop-on okla-ai-chat,html.okla-m-sdrop-on body #okla-v61-bottom{visibility:hidden!important;pointer-events:none!important}
-  html.okla-m-sdrop-on,html.okla-m-sdrop-on body{background:#fff!important;background-color:#fff!important}
+  html.okla-m-sdrop-on,html.okla-m-sdrop-on body{background:#fff!important}
   html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close{display:none;flex:none;align-items:center;justify-content:center;width:40px;height:40px;margin:-4px -6px 0 auto;padding:0;border:0;border-radius:50%;background:transparent;color:#0b2540;cursor:pointer;-webkit-tap-highlight-color:transparent}
   html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close svg{display:block;width:24px;height:24px}
   html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close:active{background:#eef0f3}
   html.okla-m-sdrop-on body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close{display:inline-flex}
   html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header .okm61-top > :is(.okla-m-lang,a.okla-m-login){display:none!important}
-  html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header{box-shadow:none!important;background:#fff!important;transform:none!important}
+  html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header{box-shadow:none!important;transform:none!important}
 }
 
 /* phones: the new logo (wordmark with the arrow under it) larger, with more air under it: the logo row is 48 px tall,

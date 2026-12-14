@@ -46,10 +46,10 @@
  /* the cart: the shop's whole cart block (rows, − 1 +, remove, add-ons, the bar with "Pokračovat") moves to the left
     half as it is, so every button keeps working; the right half sums it up and offers the discount code */
  /* extras the customer can add to the order: real (hidden) products in the shop, ticked on the left under the
-    free-delivery bar; the shop's own cart calls add and remove them, so price, order and invoice all carry them */
+    free-delivery bar, each with its pictogram (a parcel with a lightning badge / a shield badge); the shop's own cart calls add and remove them, so price, order and invoice all carry them */
  var EXTRAS=[
-  {sku:'SLUZBA-EXPRES',priceId:491,name:'Expresní odeslání',text:'Váš balík vždy odešleme jako první, přednostně před ostatními objednávkami.',price:'79\u00a0Kč'},
-  {sku:'SLUZBA-OCHRANA',priceId:494,name:'Extra ochrana balíku',text:'Nad rámec běžného balení: pevná krabice s ochrannou výplní.',price:'59\u00a0Kč'}
+  {sku:'SLUZBA-EXPRES',priceId:491,name:'Expresní odeslání',text:'Váš balík vždy odešleme jako první, přednostně před ostatními objednávkami.',price:'79\u00a0Kč',icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 41 13 24 21 7 13z" fill="#ffc845"/><path d="M7 13 24 21v20L7 32z" fill="#f7a823"/><path d="M41 13 24 21v20l17-9z" fill="#e48f14"/><path d="M13.5 9.9 17.5 8.1 34.5 16.1V35.4l-4 2.1V17.9z" fill="#fde3a7"/><path d="M24 5 41 13v19L24 41 7 32V13zM7 13l17 8 17-8M24 21v20" fill="none" stroke="#1d2b3d" stroke-width="2" stroke-linejoin="round"/><circle cx="36" cy="35.5" r="9.5" fill="#0571de" stroke="#fff" stroke-width="2.4"/><path d="M37.6 28.8 32.4 36.2h3.9l-1.4 5.2 5.3-7.5h-3.9z" fill="#fff"/></svg>'},
+  {sku:'SLUZBA-OCHRANA',priceId:494,name:'Extra ochrana balíku',text:'Nad rámec běžného balení: pevná krabice s ochrannou výplní.',price:'59\u00a0Kč',icon:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 41 13 24 21 7 13z" fill="#ffc845"/><path d="M7 13 24 21v20L7 32z" fill="#f7a823"/><path d="M41 13 24 21v20l17-9z" fill="#e48f14"/><path d="M13.5 9.9 17.5 8.1 34.5 16.1V35.4l-4 2.1V17.9z" fill="#fde3a7"/><path d="M24 5 41 13v19L24 41 7 32V13zM7 13l17 8 17-8M24 21v20" fill="none" stroke="#1d2b3d" stroke-width="2" stroke-linejoin="round"/><path d="M36 25.2l8.3 3.1v6.2c0 5.1-3.5 8.8-8.3 10.3-4.8-1.5-8.3-5.2-8.3-10.3v-6.2z" fill="#0571de" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M32.3 35.1l2.7 2.7 4.9-5.1" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
  ],EXTRAS_BY_SKU={};window.OKLA_CO_EXTRAS=EXTRAS;EXTRAS.forEach(function(x){EXTRAS_BY_SKU[x.sku]=x});
  var xBusy=0;
  function xPost(url,data){
@@ -70,7 +70,7 @@
   if(!box){
    box=document.createElement('div');box.className='okla-co__extras';
    box.innerHTML='<p class="okla-co__extras-h">Přidat k objednávce</p>'+EXTRAS.map(function(x){
-    return '<label class="okla-co__extra" data-sku="'+x.sku+'"><input type="checkbox"><span class="okla-co__extra-t"><b>'+esc(x.name)+'</b><small>'+esc(x.text)+'</small></span><span class="okla-co__extra-p">+'+x.price+'</span></label>'}).join('');
+    return '<label class="okla-co__extra" data-sku="'+x.sku+'"><input type="checkbox"><span class="okla-co__extra-i">'+x.icon+'</span><span class="okla-co__extra-t"><b>'+esc(x.name)+'</b><small>'+esc(x.text)+'</small></span><span class="okla-co__extra-p">+'+x.price+'</span></label>'}).join('');
    
    [].forEach.call(box.querySelectorAll('.okla-co__extra input'),function(cb){
     cb.addEventListener('change',function(){

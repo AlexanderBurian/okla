@@ -51,10 +51,7 @@
    width:max-content!important;
    margin:0!important;
    border:0!important;
-   border-radius:9px!important;
    box-sizing:border-box!important;
-   background:#eaf3fc!important;
-   color:#0649B2!important;
    font:700 12.5px/1.2 "Open Sans",Arial,sans-serif!important;
    text-decoration:none!important;
    opacity:1!important;
@@ -150,37 +147,11 @@
  }
 }
 @media(max-width:360px){
- html body #okla-footer-shell #okla-footer-content #okla-footer-promo{
-   height:425px!important;
- }
  html body #okla-footer-shell #okla-footer-promo .okla-promo-title{
    font-size:20px!important;
  }
- html body #okla-footer-shell #okla-footer-promo .okla-promo-cta{
-   left:18px!important;
-   bottom:18px!important;
-   width:calc(50% - 29px)!important;
- }
- html body #okla-footer-shell #okla-footer-promo>img.okla-promo-img{
-   right:-9px!important;
-   width:47%!important;
-   max-width:47%!important;
- }
 }
 @media(min-width:541px) and (max-width:767px){
- html body #okla-footer-shell #okla-footer-content #okla-footer-promo{
-   height:410px!important;
- }
- html body #okla-footer-shell #okla-footer-promo .okla-promo-cta{
-   left:26px!important;
-   bottom:24px!important;
-   width:calc(50% - 37px)!important;
- }
- html body #okla-footer-shell #okla-footer-promo>img.okla-promo-img{
-   right:-7px!important;
-   width:45%!important;
-   max-width:45%!important;
- }
  html body #okla-footer-shell #okla-footer-promo .okla-promo-side-title{
    font-size:14px!important;
  }

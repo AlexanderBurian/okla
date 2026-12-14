@@ -1,6 +1,5 @@
 /* Okla – homepage category circles (okla_home_categories.js), Best Buy style; and on PC the homepage without the
    left sidebar (the content across the full width). */
-#okla-cat-circles{display:none}
 html body.type-index #content #okla-cat-circles:not(#okcc-a){display:block!important;margin:22px 0 34px!important;padding:0!important}
 html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-row{display:flex!important;justify-content:space-between!important;gap:14px!important;margin:0!important;padding:0!important}
 html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-item{
@@ -15,7 +14,7 @@ html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-photo{display
 html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-icon{display:block!important;width:46%!important;height:46%!important;object-fit:contain!important;opacity:.9!important}
 html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-name{
   display:block!important;max-width:150px!important;text-align:center!important;color:#081d3a!important;
-  font:700 14.5px/1.3 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;
+  font:700 14.5px/1.3 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;
 }
 /* no hover change at all: the circle, its product and the name stay still */
 html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-item:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:4px!important;border-radius:12px!important}
@@ -44,7 +43,6 @@ html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-item:focus-vi
 /* PC homepage across the full width: 5 products side by side (the slider's own card width instead of the old 4) */
 @media(min-width:992px){
   html body.type-index:not(.okla-cards-none) #content .okla-cards.okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b#okcc-a){--okla-card-width:calc((100% - 96px)/5)!important}
-  html body.type-index #content .products.products-block.okla-slider-track:not(#okcc-a#okcc-b#okcc-c){--okla-card-width:calc((100% - 96px)/5)!important}
   html body.type-index #content .okla-slider-shell .products.okla-slider-track>.product:not(#okcc-a#okcc-b){
     flex:0 0 var(--okla-card-width,calc((100% - 96px)/5))!important;width:var(--okla-card-width,calc((100% - 96px)/5))!important;
   }
@@ -55,16 +53,6 @@ html body.type-index #content #okla-cat-circles:not(#okcc-a) .okcc-item:focus-vi
    the trial "Vítejte v našem obchodě" text and the latest-rating strip - they stay hidden */
 html body.type-index .overall-wrapper>.content-wrapper.homepage-box.welcome-wrapper:not(#okcc-a),
 html body.type-index .overall-wrapper>.content-wrapper.latest-contribution-box:not(#okcc-a){display:none!important}
-/* PC homepage: one vertical rhythm - 56px between the blocks, a section heading 18px above its products */
-@media(min-width:992px){
-  html body.type-index #content#content>#okla-cat-circles:not(#okgap-a#okgap-b#okgap-c){margin-top:40px!important}
-  html body.type-index #content#content>h1:not(#okgap-a#okgap-b#okgap-c),
-  html body.type-index #content#content>.okla-hsearch:not(#okgap-a#okgap-b#okgap-c){margin:0!important}
-}
-@media(min-width:992px){
-  /* a product slider ends with ~42px of its own room under the cards: the next block needs less on top */
-  html body.type-index #content#content>.okla-slider-shell+*:not(#okgap-a#okgap-b#okgap-c){margin-top:16px!important}
-}
 /* PC: the circles a little smaller (128 px, was 150) - the product picture inside fills the circle, so it shrinks with it */
 @media(min-width:992px){
   html body.type-index #content #okla-cat-circles:not(#okcc-a#okcc-b#okcc-c#okcc-d) .okcc-circle{max-width:128px!important}
