@@ -10,6 +10,23 @@
  var DESKTOP=matchMedia('(min-width:992px)');
  var NS='http://www.w3.org/2000/svg',root=document.documentElement;
  function q(s,r){return (r||document).querySelector(s)}
+ /* "Hlídat dostupnost": Shoptet's own watchdog dialog with "bude na skladě" already ticked. The page's link is no longer
+    a.link-icon.watchdog (okla_detail.js makes it the "HLÍDAT" action), so the button used to find nothing and did
+    nothing; it now uses that action, else Shoptet's own link, else the product's watchdog address. */
+ function openWatch(){
+  var a=q('.p-info-wrapper a.okla-product-action--watch')||q('.p-info-wrapper a.link-icon.watchdog')||q('#content a[href$=":hlidat-cenu/"]');
+  var href=a?a.getAttribute('href'):location.pathname.replace(/\/?$/,'')+':hlidat-cenu/';
+  if(!(window.shoptet&&shoptet.modal&&window.jQuery)){location.href=href;return}
+  /* ticked once the dialog has settled: Shoptet sets up the form's boxes about 50 ms after the dialog shows (a box
+     ticked sooner was cleared again); left alone if the customer has touched it */
+  var n=0,seen=null,touched=false;
+  (function tick(){var i=q('#colorbox input[name="onStock"]');
+   if(i&&i!==seen){seen=i;n=0;i.addEventListener('click',function(e){if(e.isTrusted)touched=true});}
+   if(i&&n>=4){if(!touched&&!i.checked)i.click();return}
+   if(++n<60)setTimeout(tick,100)})();
+  if(a&&!a.classList.contains('watchdog')){a.click();return}
+  var h=document.createElement('a');h.className='link-icon watchdog';h.href=href;h.hidden=true;document.body.appendChild(h);h.click();setTimeout(function(){h.remove()},0);
+ }
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function icon(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p);return s}
  /* the shop's one cart pictogram (the product cards' --okla-card-btn-cart), filled in the button's text colour */
@@ -77,7 +94,7 @@
   priceEl=el('div','okla-dbb__price');
   btn=el('button','okla-dbb__btn');btn.type='button';
   btn.addEventListener('click',function(){
-   if(btn.classList.contains('is-watch')){var w=q('.p-info-wrapper a.link-icon.watchdog');if(w)w.click();return}
+   if(btn.classList.contains('is-watch')){openWatch();return}
    if(!native.disabled)native.click();
   });
   /* Alza's bar: the product page's own tabs on the left (Popis, Parametry, Hodnocení, ...), each opening its tab and
