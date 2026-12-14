@@ -5,7 +5,7 @@
 html body #content :is(.okd-title,.okla-warranty-title,.okla-campaign__lilygo-title,.oks-title,.okn-heading,.okla-brands__title,.nr-title,.nr-card__title,.okla-clanek__title,.oka-h2):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),
 html body #content .p-detail-inner-header h1:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),
 html body #content .okla-clanek__body :is(h2,h3):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),
-html body #content :is(.oka-c-top,.oka-c-cards,.oka-c-loc,.oka-c-panel,.oka-c-form,.oka-feat) :is(h1,h2,h3):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){
+html body #content :is(.oka-c-top,.oka-c-cards,.oka-c-loc,.oka-c-panel,.oka-c-form) :is(h1,h2,h3):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){
   color:#0b2540!important;-webkit-text-fill-color:#0b2540!important
 }
 html body #content .okla-campaign__cta:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l),

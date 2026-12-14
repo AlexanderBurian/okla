@@ -17,7 +17,7 @@
   /* Components on the common rail may fill it, but never bleed past it. */
   html body #content :is(
     .banners-row,#okla-v61-categories,.okla-slider-shell,#okla-news-v55,
-    #okla-warranty,.okla-order-status,.okla-rk,.oka-contact,.okla-about,.okla-rich
+    #okla-warranty,.okla-order-status,.okla-rk,.oka-contact,.okla-rich
   ){
     box-sizing:border-box!important;width:100%!important;max-width:100%!important;
     margin-left:0!important;margin-right:0!important;
@@ -45,9 +45,7 @@
   html body #content .p-detail:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){padding-left:0!important;padding-right:0!important}
   html body #content .p-detail .p-detail-inner-header.okla-m-title-top:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){margin-left:0!important;margin-right:0!important}
   /* own pages: contact, about, how to buy, complaint, order status, account */
-  html body #content :is(.oka-c-wrap,.ohb-wrap,.oka-wrap,.okla-rk__wrap,.okla-os__wrap):not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){padding-left:0!important;padding-right:0!important}
-  html body #content .okla-about .oka-hero:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){margin-left:0!important;margin-right:0!important}
-  html body #content .okla-about .oka-biz__body:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){padding-left:0!important;padding-right:0!important}
+  html body #content :is(.oka-c-wrap,.ohb-wrap,.okla-rk__wrap,.okla-os__wrap):not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){padding-left:0!important;padding-right:0!important}
   /* sign-in / registration pages */
   html body:is(.in-login,.in-registrace,.in-klient) #content-wrapper main#content:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f#okr-g){padding-left:0!important;padding-right:0!important}
   html body:is(.in-login,.in-registrace,.in-klient) #content .content-inner:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:10px!important;padding-right:10px!important}

@@ -12,7 +12,6 @@ html body #header,
 html body #content-wrapper,
 html body #footer,
 html body #okla-footer-shell,
-html body .okla-about,
 html body .oka-contact,
 html body .okla-rich{
   font-family:'Open Sans',Arial,sans-serif!important;
@@ -43,7 +42,6 @@ html body #content#content#content .okla-warranty-strip *:not(svg){
   font-family:'Open Sans',Arial,sans-serif!important;
 }
 /* Explicitly counter old, more-specific Roboto / Segoe declarations. */
-html body .okla-about :is(h1,h2,h3,h4,h5,h6,p,a,button,span,div),
 html body .oka-contact :is(h1,h2,h3,h4,h5,h6,p,a,button,span,div),
 html body .okla-rich :is(h1,h2,h3,h4,h5,h6,p,a,button,span,div),
 html body #okla-footer-shell :is(h1,h2,h3,h4,h5,h6,p,a,button,span,div),

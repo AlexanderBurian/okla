@@ -122,7 +122,6 @@
   html body #content-wrapper main#content .content-inner :is(h1,h2,h3,p,li){
     overflow-wrap:break-word;
   }
-  html body .okla-about :is(.oka-wrap,.oka-feat__body,.oka-hero__text),
   html body .oka-contact :is(.oka-c-wrap,.oka-c-card,.oka-c-form__inner),
   html body .okla-newsroom :is(.nr-wrap,.nr-card,.nr-card__body){
     min-width:0!important;box-sizing:border-box!important;

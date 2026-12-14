@@ -144,6 +144,8 @@ var body=n('div','okm61-drawer-body');panel.append(head,body);overlay.append(pan
 var area=overlay.querySelector('.okm61-drawer-body');area.replaceChildren();overlay.querySelector('.okm61-drawer-head strong').textContent=kind==='menu'?'Menu':'Všechny kategorie';
 var list=n('div','okm61-drawer-list'),items=getCats();items.forEach(function(item,i){list.appendChild(catRow(item,i))});area.appendChild(list);
 if(kind==='menu'){var links=[['Úvodní stránka','/'],['Košík',(document.querySelector('#header a.cart-count')||{}).getAttribute?.('href')||'/kosik/'],['Sledovat zásilku','/stav-objednavky/']];links.forEach(function(l){var a=n('a','okm61-menu-item',l[0]);a.href=l[1];area.appendChild(a)})}
+/* Shoptet's own cart window (it drops from the top) closes, so it is not left open under Menu / Katalog */
+try{var sp=window.shoptet&&(shoptet.popups||shoptet.global);if(sp&&sp.hideContentWindows)sp.hideContentWindows()}catch(e){}
 overlay.hidden=false;
 document.body.classList.add('okla-v61-locked');
 // Commit the off-screen position before transitioning the panel into view.

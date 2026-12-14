@@ -11,7 +11,6 @@
   html body:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e) #content-wrapper .content-wrapper-in,
   html body:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e) main#content,
   html body:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e) #content .cart-content,
-  html body:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e) #content section.okla-about,
   html body:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e) #content section.oka-contact,
   html body.type-detail:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e) #content .p-detail,
   html body.type-detail:not(#okla-pt-a#okla-pt-b#okla-pt-c#okla-pt-d#okla-pt-e) #content .p-detail-inner{

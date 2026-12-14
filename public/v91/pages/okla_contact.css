@@ -4,7 +4,7 @@
    shop's one FAQ look). Thin 1px borders, small radii, no shadows, no gradients, no hover effects.
    Rendered by okla_contact.js on /kontakt/. */
 
-html body #content .oka-contact{--ink:#1d252c;--mut:#55606e;--line:#c5cbd5;--band:#f0f2f4;--blue:var(--oks-blue,#0859d8);display:block;max-width:none;margin:0;padding:34px 56px 60px;color:var(--ink);background:#fff;text-align:left}
+html body #content .oka-contact{--ink:#1d252c;--mut:#55606e;--line:#c5cbd5;--band:#f5f5f7;--blue:var(--oks-blue,#0859d8);display:block;max-width:none;margin:0;padding:34px 56px 60px;color:var(--ink);background:#fff;text-align:left}
 html body #content .oka-contact *,html body #content .oka-contact *::before,html body #content .oka-contact *::after{box-sizing:border-box}
 html body #content .oka-contact :is(h1,h2,h3,p,dl,dt,dd,label,figure){margin:0;padding:0}
 html body #content .oka-contact a{color:var(--blue);text-decoration:none}
