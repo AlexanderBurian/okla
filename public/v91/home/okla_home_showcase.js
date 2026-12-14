@@ -24,12 +24,13 @@
  function img(src,alt,cls){var i=el('img',cls);i.src=src;i.alt=alt||'';i.loading='lazy';i.decoding='async';return i}
 
  /* ---------- 1. gift cards ----------
-    The tiles are Shoptet's own banners (Bannery > Doplňkové bannery, position "Střed"): picture with alt, link, the
+    The tiles are Shoptet's own banners (Bannery > Doplňkové bannery, position "Patička" - the only homepage position
+    that prints all of them: "Střed" stops at two and "Top" sits beside the carousel): picture with alt, link, the
     banner's title is the tile's label and the banner's text is the heading of the card it belongs to (tiles with the
-    same text make one card, in the banners' order). Shoptet prints them in .middle-banners-wrapper (hidden on the
-    homepage, okla_home_showcase.css); the labels are translated by okla_i18n.js like the rest of the page. */
+    same text make one card, in the banners' order). Shoptet prints them in .footer-banners at the end of the homepage
+    (hidden, okla_home_showcase.css); the labels are translated by okla_i18n.js like the rest of the page. */
  function readGiftBanners(){
-  return Array.prototype.slice.call(document.querySelectorAll('.middle-banners-wrapper .banner-wrapper>a[href]')).map(function(a){
+  return Array.prototype.slice.call(document.querySelectorAll('.footer-banners .footer-banner>a[href]')).map(function(a){
    var img=a.querySelector('img'),title=a.querySelector('.extended-banner-title'),text=a.querySelector('.extended-banner-text');
    if(!img||!title)return null;
    return {a:a,img:img,label:title.textContent.trim(),card:text?text.textContent.trim():''};
@@ -210,6 +211,8 @@
   var circles=document.getElementById('okla-cat-circles');if(!circles||!circles.parentNode)return false;
   var main=circles.parentNode;
   if(!novinkyHeading(main)&&tries<60)return false;
+  /* the banners are printed at the end of the page: wait until it is read */
+  if(document.readyState==='loading'&&tries<60)return false;
   var parts={gifts:buildGifts(),explore:buildExplore(),trust:buildTrust()};
   var moves=0;   /* another script wanting the same spot must not make the two move each other for ever */
   function put(node,ref){if(++moves>60)return;if(ref)main.insertBefore(node,ref);else main.appendChild(node)}
