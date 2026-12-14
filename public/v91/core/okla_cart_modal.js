@@ -255,8 +255,11 @@
   var img=document.querySelector('.p-main-image img'),pr=document.querySelector('.price-final');
   return {item:{code:null,name:title,image:img?img.getAttribute('src'):'',priceText:pr?pr.textContent.trim():'',url:location.href},amount:amount};
  }
- function onNativeAdd(){
-  if(window.__oklaXsellAdding)return;
+ /* silent: an add of our own that keeps the panel closed (window.__oklaXsellAdding set while it is sent). It is read
+    when a request is SENT, not when it ends: read at the end, a companion ticked a moment before "Přidat do košíku"
+    kept the panel of the product itself closed too. Shoptet's own button (simple_ajax_cart) is never silent. */
+ function onNativeAdd(silent){
+  if(silent)return;
   if(Date.now()<pendingCartUntil||Date.now()<silentUntil)return;
   if(document.querySelector('.p-detail')){var r=productFromPage();show(r.item,r.amount);return}
   if(lastAdd&&Date.now()-lastAdd.at<6000){show(lastAdd.p,1);lastAdd=null}
@@ -275,10 +278,10 @@
   var XHR=window.XMLHttpRequest;if(!XHR)return false;
   var open=XHR.prototype.open,send=XHR.prototype.send;
   XHR.prototype.open=function(method,url){this.__oklaUrl=String(url||'');return open.apply(this,arguments)};
-  XHR.prototype.send=function(){var x=this;if((x.__oklaUrl||'').indexOf('addCartItem')!==-1)x.addEventListener('loadend',function(){if(x.status>=200&&x.status<300)onNativeAdd()});return send.apply(this,arguments)};
+  XHR.prototype.send=function(){var x=this,u=x.__oklaUrl||'';if(u.indexOf('addCartItem')!==-1){var silent=!!window.__oklaXsellAdding&&u.indexOf('simple_ajax_cart')===-1;x.addEventListener('loadend',function(){if(x.status>=200&&x.status<300)onNativeAdd(silent)})}return send.apply(this,arguments)};
   if(window.fetch){
    var f=window.fetch;
-   window.fetch=function(input){var url=typeof input==='string'?input:(input&&input.url)||'';var res=f.apply(this,arguments);if(String(url).indexOf('addCartItem')!==-1)res.then(function(r){if(r.ok)onNativeAdd()},function(){});return res};
+   window.fetch=function(input){var url=String(typeof input==='string'?input:(input&&input.url)||''),silent=!!window.__oklaXsellAdding&&url.indexOf('simple_ajax_cart')===-1;var res=f.apply(this,arguments);if(url.indexOf('addCartItem')!==-1)res.then(function(r){if(r.ok)onNativeAdd(silent)},function(){});return res};
   }
   hooked.request=true;return true;
  }

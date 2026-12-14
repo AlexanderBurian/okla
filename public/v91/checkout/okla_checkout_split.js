@@ -60,6 +60,7 @@
   try{if(window.shoptet&&shoptet.cart&&typeof shoptet.cart.getCartContent==='function'){shoptet.cart.getCartContent();return}}catch(e){}
   location.reload();
  }
+ function xrowsIn(inner){return [].slice.call(inner.querySelectorAll('.cart-table tr.removeable')).filter(function(tr){return !!EXTRAS_BY_SKU[tr.getAttribute('data-micro-sku')]})}
  function extras(xrows,inner){
   var form=inner||document.querySelector('.okla-co__form');inner=inner||(form&&form.querySelector('.cart-inner'));if(!inner)return;
   var have={};xrows.forEach(function(tr){var id=(tr.querySelector('input[name=itemId]')||{}).value;have[tr.getAttribute('data-micro-sku')]=id||'1'});
@@ -144,6 +145,22 @@
   b.insertBefore(co,b.firstChild);
   document.documentElement.classList.add('okla-co-on');
   var side=co.querySelector('.okla-co__side'),t;
+  /* at once, before the browser paints: after every change the shop draws its cart block anew - without the extras
+     box and with its own table showing; done 60 ms later (redo), the box vanished for a moment, the table flashed and
+     everything under the box jumped */
+  var now=function(){
+   var w=document.getElementById('cart-wrapper'),f=co.querySelector('.okla-co__form');
+   if(w&&!f.contains(w))f.appendChild(w);
+   [].forEach.call(f.querySelectorAll('.cart-table'),function(tb){if(tb.style.getPropertyValue('display')!=='none')tb.style.setProperty('display','none','important')});
+   var inner=f.querySelector('.cart-inner');
+   if(!inner||!inner.querySelector('.cart-table tr.removeable'))return;
+   /* a fresh cart block: the cart's own parts (free-delivery bar, "Pokračovat", sums) are put on it at once as well
+      (window.__oklaCartRefresh, okla_checkout_alza.js) - its watcher looks only inside #content, and the cart lives
+      here, outside it, so on PC they came back 100-260 ms later, one by one, and the box jumped up and down */
+   if(!inner.querySelector(':scope>.okla-cart-summary'))(window.__oklaCartRefresh||[]).forEach(function(fn){try{fn()}catch(e){}});
+   if(!inner.querySelector('.okla-co__extras'))extras(xrowsIn(inner),inner);
+   else{var sum=inner.querySelector('.okla-cart-summary'),bx=inner.querySelector('.okla-co__extras');if(sum&&sum.parentNode&&sum.nextSibling!==bx)sum.parentNode.insertBefore(bx,sum.nextSibling)}
+  };
   var redo=function(){clearTimeout(t);t=setTimeout(function(){
    /* the shop may swap its cart block for a fresh one: keep it on the left */
    var w=document.getElementById('cart-wrapper'),f=co.querySelector('.okla-co__form');
@@ -153,8 +170,8 @@
    cartSummary(side)},60)};
   cartSummary(side);
   if(window.MutationObserver){
-   new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!side.contains(m[i].target)){redo();return}}}).observe(co,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value']});
-   new MutationObserver(function(){var w=document.getElementById('cart-wrapper');if(w&&!co.contains(w))redo()}).observe(document.body,{childList:true,subtree:true});
+   new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!side.contains(m[i].target)){now();redo();return}}}).observe(co,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value']});
+   new MutationObserver(function(){var w=document.getElementById('cart-wrapper');if(w&&!co.contains(w)){now();redo()}}).observe(document.body,{childList:true,subtree:true});
   }
   return true;
  }
@@ -217,7 +234,9 @@
     var all=[].slice.call(inner.querySelectorAll('.cart-table tr.removeable')),xr=all.filter(function(tr){return !!EXTRAS_BY_SKU[tr.getAttribute('data-micro-sku')]});
     extras(xr,inner);phoneTotals(inner,all.filter(function(tr){return xr.indexOf(tr)<0}),xr)};
    run();
-   if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var x=m[i].target;if(!(x.closest&&x.closest('.okla-co__extras'))){clearTimeout(t);t=setTimeout(run,60);return}}}).observe(document.getElementById('content')||b,{childList:true,subtree:true});
+   /* the shop's fresh cart block has no extras box: put it (and the extras' sum rows) back at once, before the browser
+      paints - 60 ms later the page had already lost the box's height, jumped to the top and the box's rows jumped too */
+   if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var x=m[i].target;if(!(x.closest&&x.closest('.okla-co__extras'))){var inner=document.querySelector('#cart-wrapper .cart-inner');clearTimeout(t);if(inner&&!inner.querySelector('.okla-co__extras'))run();else t=setTimeout(run,60);return}}}).observe(document.getElementById('content')||b,{childList:true,subtree:true});
    return true;
   }
   var box=document.getElementById('summary-box');if(!box)return false;
