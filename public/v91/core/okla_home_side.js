@@ -256,7 +256,7 @@
     bubble at its top corner (the shop's current price, read live - no discounts are claimed), and "Kup teď" (the
     category's best sellers). Each margin a different category, the products picked at random. */
  var PROMO_THEMES=[
-  {title:'Vývojové desky a moduly',head:['Kapesní','počítače'],path:'/vyvojove-desky/',items:[['flipperzero','/flipper-zero-multitool/','Flipper Zero',5690,2.36],['flipperone','/flipper-one/','Flipper ONE',13990,2.29],['tdeck','/lilygo-t-deck-plus/','LILYGO T-Deck Plus',2890,0.64],['cardputer','/m5stack-cardputer-adv/','M5Stack Cardputer ADV',990,1.36],['tembed','/lilygo-t-embed-cc1101/','LILYGO T-Embed CC1101',2590,0.40],['waveshare','/waveshare-esp32-c3/','Waveshare ESP32-C3 s kulatým displejem',789,0.86]]},
+  {title:'Vývojové desky a moduly',head:['Kapesní','počítače'],path:'/vyvojove-desky/',items:[['flipperzero','/flipper-zero-multitool/','Flipper Zero',5290,2.36],['flipperone','/flipper-one/','Flipper ONE',13990,2.29],['tdeck','/lilygo-t-deck-plus/','LILYGO T-Deck Plus',2890,0.64],['cardputer','/m5stack-cardputer-adv/','M5Stack Cardputer ADV',990,1.36],['tembed','/lilygo-t-embed-cc1101/','LILYGO T-Embed CC1101',2590,0.40],['waveshare','/waveshare-esp32-c3/','Waveshare ESP32-C3 s kulatým displejem',789,0.86]]},
   {title:'Měřicí přístroje',head:['Měřicí','přístroje'],path:'/merici-pristroje/',items:[['wmt10','/fnirsi-wmt-10/','FNIRSI WMT-10 bezkontaktní vlhkoměr dřeva a zdiva',1189,0.99],['lcrp1','/fnirsi-lcr-p1/','FNIRSI LCR-P1 tester součástek',1289,0.83],['th104','/aneng-th104/','ANENG TH104 bezkontaktní infračervený teploměr',489,0.50]]},
   {title:'Počítačové příslušenství',head:['Počítačové','příslušenství'],path:'/pocitacove-prislusenstvi/',items:[['x18','/termotiskarna-x18/','X18 kapesní termotiskárna',389,1.00],['yesido','/yesido-tv15/','YESIDO TV15 bezdrátový HDMI adaptér',1189,0.95],['onten','/onten-otn-8108/','ONTEN 8108 USB 3.0 hub se 7 porty',589,1.52],['usbc','/usb-c-hub-5v1/','USB-C hub 5v1 se 2× USB 3.0 a čtečkou SD',389,1.15]]}
  ];
@@ -318,7 +318,7 @@
 
  /* Right-side products. Prices are the shop's current ones; refreshPrice() replaces them with the live price. */
  var RIGHT=[
-  {key:'flipper',href:'/flipper-zero-multitool/',alt:'Flipper Zero',price:5690,
+  {key:'flipper',href:'/flipper-zero-multitool/',alt:'Flipper Zero',price:5290,
    pictures:'<div class="okla-side-art__img okla-side-art__img--wifi" role="img" aria-label="Wi-Fi modul pro Flipper Zero"></div>'+
             '<div class="okla-side-art__img okla-side-art__img--flipper" role="img" aria-label="Flipper Zero"></div>',
    text:'Flipper Zero: kapesní multitool pro kutily, elektroniku i experimenty.'},
