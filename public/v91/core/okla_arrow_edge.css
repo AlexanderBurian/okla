@@ -10,3 +10,12 @@
   html body .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:hover:not(#oae1#oae2#oae3#oae4#oae5#oae6#oae7#oae8#oae9#oae10#oae11#oae12#oae13#oae14#oae15#oae16#oae17#oae18#oae19#oae20#oae21#oae22#oae23#oae24#oae25#oae26#oae27#oae28#oae29#oae30){box-shadow:-1px 0 0 0 #0462c4!important}
   html body .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:hover:not(#oae1#oae2#oae3#oae4#oae5#oae6#oae7#oae8#oae9#oae10#oae11#oae12#oae13#oae14#oae15#oae16#oae17#oae18#oae19#oae20#oae21#oae22#oae23#oae24#oae25#oae26#oae27#oae28#oae29#oae30){box-shadow:1px 0 0 0 #0462c4!important}
 }
+
+/* The white island's fine grey outline (okla_islands.css) was drawn 1px outside the island, where the island's own
+   clipping does not let the blue tabs reach: on the coloured page margins (the measuring stage) a light grey line
+   stood between the tab and the page. On an island with a product slider the outline lies on the island's own
+   outermost pixel instead: elsewhere it looks the same, and beside the tabs the tabs (drawn above it) cover it, so
+   the blue meets the page directly at any page or screen zoom. */
+@media (min-width:992px){
+  html body #content-wrapper.content-wrapper:has(.okla-slider-controls):not(#oae31#oae32#oae33#oae34#oae35#oae36#oae37#oae38#oae39#oae40#oae41#oae42#oae43#oae44#oae45#oae46#oae47#oae48#oae49#oae50#oae51#oae52#oae53#oae54#oae55#oae56#oae57#oae58#oae59#oae60){outline-offset:-1px!important}
+}

@@ -20,3 +20,11 @@ html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b
 html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__head{border-radius:14px!important}
 html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__opt{border-radius:10px!important}
 html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__omark{border-radius:6px!important}
+/* Symmetry: the head's picture sits in the rows' picture column (same 60px box, same left edge: row margin + frame +
+   padding), its text starts where the rows' names start and the chevron shares the tick boxes' axis. */
+html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__head{gap:12px!important;padding-left:29.33px!important;padding-right:32.33px!important}
+html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__icon{flex:0 0 60px!important;width:60px!important}
+html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__pic{width:60px!important}
+@media (max-width:767px){
+ html body #content#content .p-info-wrapper .okla-xsell .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__head{gap:12px!important;padding-left:20px!important;padding-right:21px!important}
+}
