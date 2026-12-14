@@ -1,8 +1,6 @@
 /* Okla – three homepage sections in the Best Buy manner, with our own products (okla_home_showcase.css):
-   1. #okla-gifts (high up, right under the category circles): two white cards, "Vánoční dárky, které potěší" and
-      "Dárky pro každého na seznamu" in the layout of the Best Buy model: tiles with our products on a blue two-step stage
-      and tiles with a photo of people (Unsplash, free licence) set in the blue frame, both with the yellow gift, trees
-      and baubles (pictures v91/img/gifts/*.webp) - each tile opens its category;
+   1. #okla-gifts (high up, right under the category circles): white cards of picture tiles, each opening its category -
+      the tiles and the cards' headings are Shoptet banners (see below);
    2. #okla-explore (right above the "Novinky" product row): a white card "Vyberte techniku podle oboru" with chips of
       four categories and round tiles of its subcategories (names from Shoptet's menu,
       photos of their products from okla_subcats.js; a category with few subcategories is filled up with its own
@@ -25,32 +23,34 @@
  function own(e){e.setAttribute('data-okla-i18n-skip','');return e}
  function img(src,alt,cls){var i=el('img',cls);i.src=src;i.alt=alt||'';i.loading='lazy';i.decoding='async';return i}
 
- /* ---------- 1. gift cards ---------- */
- var GIFTS=[
-  {title:{cs:'Vánoční dárky, které potěší',sk:'Vianočné darčeky, ktoré potešia',en:'Christmas gifts they will love',hu:'Karácsonyi ajándékok, amelyek örömet szereznek'},tiles:[
-   {img:'tech',url:'/vyvojove-desky/',label:{cs:'Pro technické nadšence',sk:'Pre technických nadšencov',en:'For tech enthusiasts',hu:'Technikarajongóknak'}},
-   {img:'dilna',url:'/merici-pristroje/',label:{cs:'Pro kutily a dílnu',sk:'Pre kutilov a dielňu',en:'For DIY and the workshop',hu:'Barkácsolóknak és a műhelybe'}},
-   {img:'bastl',url:'/esp32/',label:{cs:'Pro bastlíře a programátory',sk:'Pre bastličov a programátorov',en:'For makers and coders',hu:'Makereknek és programozóknak'}},
-   {img:'rodina',url:'/chytra-elektronika/',label:{cs:'Pro celou rodinu',sk:'Pre celú rodinu',en:'For the whole family',hu:'Az egész családnak'}}
-  ]},
-  {title:{cs:'Dárky pro každého na seznamu',sk:'Darčeky pre každého na zozname',en:'Gifts for everyone on your list',hu:'Ajándék mindenkinek a listán'},tiles:[
-   {img:'nej',url:'/multitooly/',label:{cs:'Pro něj',sk:'Pre neho',en:'For him',hu:'Férfiaknak'}},
-   {img:'ni',url:'/chytra-elektronika/',label:{cs:'Pro ni',sk:'Pre ňu',en:'For her',hu:'Nőknek'}},
-   {img:'deti',url:'/mikroskopy/',label:{cs:'Pro děti',sk:'Pre deti',en:'For kids',hu:'Gyerekeknek'}},
-   {img:'prarodice',url:'/pocitacove-prislusenstvi/',label:{cs:'Pro prarodiče',sk:'Pre starých rodičov',en:'For grandparents',hu:'Nagyszülőknek'}}
-  ]}
- ];
+ /* ---------- 1. gift cards ----------
+    The tiles are Shoptet's own banners (Bannery > Doplňkové bannery, position "Střed"): picture with alt, link, the
+    banner's title is the tile's label and the banner's text is the heading of the card it belongs to (tiles with the
+    same text make one card, in the banners' order). Shoptet prints them in .middle-banners-wrapper (hidden on the
+    homepage, okla_home_showcase.css); the labels are translated by okla_i18n.js like the rest of the page. */
+ function readGiftBanners(){
+  return Array.prototype.slice.call(document.querySelectorAll('.middle-banners-wrapper .banner-wrapper>a[href]')).map(function(a){
+   var img=a.querySelector('img'),title=a.querySelector('.extended-banner-title'),text=a.querySelector('.extended-banner-text');
+   if(!img||!title)return null;
+   return {a:a,img:img,label:title.textContent.trim(),card:text?text.textContent.trim():''};
+  }).filter(Boolean);
+ }
  function buildGifts(){
+  var tiles=readGiftBanners();if(!tiles.length)return null;
   var sec=el('section');sec.id='okla-gifts';sec.setAttribute('aria-label',t({cs:'Tipy na dárky',sk:'Tipy na darčeky',en:'Gift ideas',hu:'Ajándékötletek'}));
-  GIFTS.forEach(function(g){
-   var card=el('div','okg-card');card.appendChild(own(el('h2','okg-title',t(g.title))));
-   var grid=el('div','okg-grid');
-   g.tiles.forEach(function(x){
-    var a=el('a','okg-tile');a.href=x.url;
-    var pic=el('span','okg-pic');pic.appendChild(img(base+'v91/img/gifts/'+x.img+'.webp',''));
-    a.append(pic,own(el('span','okg-label',t(x.label))));grid.appendChild(a);
-   });
-   card.appendChild(grid);sec.appendChild(card);
+  var grid=null,last=null;
+  tiles.forEach(function(x){
+   if(!grid||x.card!==last){
+    var card=el('div','okg-card');if(x.card)card.appendChild(el('h2','okg-title',x.card));
+    grid=el('div','okg-grid');card.appendChild(grid);sec.appendChild(card);last=x.card;
+   }
+   var a=el('a','okg-tile');a.href=x.a.getAttribute('href');
+   var promo=x.a.getAttribute('data-ec-promo-id');if(promo)a.setAttribute('data-ec-promo-id',promo);
+   /* Shoptet keeps the picture in data-src; the browser loads it lazily itself */
+   var src=x.img.getAttribute('data-src');if(src){x.img.setAttribute('src',src);x.img.removeAttribute('data-src')}
+   x.img.loading='lazy';x.img.decoding='async';x.img.removeAttribute('fetchpriority');
+   var pic=el('span','okg-pic');pic.appendChild(x.img);
+   a.append(pic,el('span','okg-label',x.label));grid.appendChild(a);
   });
   return sec;
  }
@@ -215,7 +215,7 @@
   function put(node,ref){if(++moves>60)return;if(ref)main.insertBefore(node,ref);else main.appendChild(node)}
   function fix(){
    var s=spots(main);
-   if(s.gifts!==parts.gifts&&circles.parentNode===main)put(parts.gifts,circles.nextElementSibling);
+   if(parts.gifts&&s.gifts!==parts.gifts&&circles.parentNode===main)put(parts.gifts,circles.nextElementSibling);
    if(s.explore&&s.explore!==parts.explore&&parts.explore.nextElementSibling!==s.explore)put(parts.explore,s.explore);
    if(s.trust){if(parts.trust.nextElementSibling!==s.trust)put(parts.trust,s.trust)}
    else if(parts.trust.parentNode!==main)put(parts.trust,null);

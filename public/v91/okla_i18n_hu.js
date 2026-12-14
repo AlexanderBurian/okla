@@ -5,6 +5,8 @@
  attrRules:[[/^Do košíku (.+)$/,'Kosárba: '],[/^Přidat do košíku (.+)$/,'Kosárba: '],[/^Zobrazit kategorii (.+)$/,'Kategória megnyitása: '],[/^(.+) hlavní obrázek$/,'',' – fő kép']],
  cardMore:'...',
  dict:{
+  /* homepage gift tiles (their texts are Shoptet banners: Bannery > Doplňkové bannery, position Střed) */
+  'Vánoční dárky, které potěší':'Karácsonyi ajándékok, amelyek örömet szereznek','Dárky pro každého na seznamu':'Ajándék mindenkinek a listán','Pro technické nadšence':'Technikarajongóknak','Pro kutily a dílnu':'Barkácsolóknak és a műhelybe','Pro bastlíře a programátory':'Makereknek és programozóknak','Pro celou rodinu':'Az egész családnak','Pro něj':'Férfiaknak','Pro ni':'Nőknek','Pro děti':'Gyerekeknek','Pro prarodiče':'Nagyszülőknek',
   'Záruka 24 měsíců':'24 hónap garancia','Dopravu vyberete v košíku':'A szállítást a kosárban választja',
   'Vyberte variantu':'Válasszon változatot','Momentálně nedostupné':'Jelenleg nem elérhető','Připravujeme':'Hamarosan',
   'Váš nákupní košík je prázdný':'Az Ön kosara üres','Podívejte se na naši nabídku':'Nézze meg kínálatunkat',

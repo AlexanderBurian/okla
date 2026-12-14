@@ -236,3 +236,7 @@ html body.type-index #content #okla-trust .okt-item__text{display:block;color:#3
     color:#0b2540!important;font:700 16px/1.35 "Open Sans",Arial,sans-serif!important;text-decoration:underline!important;text-underline-offset:3px!important}
   html body.type-index #content #okla-news-v55 .okn-bottom:not(#onm1#onm2#onm3#onm4#onm5#onm6#onm7#onm8#onm9#onm10#onm11#onm12#onm13#onm14#onm15#onm16#onm17#onm18){margin:22px 16px 0!important;padding:0!important}
 }
+
+/* Shoptet's middle banners (Bannery > Doplňkové bannery, position "Střed") are the gift tiles: okla_home_showcase.js
+   lays them out in #okla-gifts, so Shoptet's own row of them stays hidden on the homepage */
+html body.type-index .middle-banners-wrapper:not(#okhs-a#okhs-b){display:none!important}

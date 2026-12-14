@@ -5,6 +5,8 @@
  attrRules:[[/^Do košíku (.+)$/,'Add to cart '],[/^Přidat do košíku (.+)$/,'Add to cart '],[/^Zobrazit kategorii (.+)$/,'Show the category '],[/^(.+) hlavní obrázek$/,'',' – main image']],
  cardMore:'...',
  dict:{
+  /* homepage gift tiles (their texts are Shoptet banners: Bannery > Doplňkové bannery, position Střed) */
+  'Vánoční dárky, které potěší':'Christmas gifts they will love','Dárky pro každého na seznamu':'Gifts for everyone on your list','Pro technické nadšence':'For tech enthusiasts','Pro kutily a dílnu':'For DIY and the workshop','Pro bastlíře a programátory':'For makers and coders','Pro celou rodinu':'For the whole family','Pro něj':'For him','Pro ni':'For her','Pro děti':'For kids','Pro prarodiče':'For grandparents',
   'Záruka 24 měsíců':'24-month warranty','Dopravu vyberete v košíku':'Choose shipping in the cart',
   'Vyberte variantu':'Choose a variant','Momentálně nedostupné':'Currently unavailable','Připravujeme':'Coming soon',
   'Váš nákupní košík je prázdný':'Your shopping cart is empty','Podívejte se na naši nabídku':'Have a look at our range',
