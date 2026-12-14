@@ -9,13 +9,6 @@
 .okla-hero__slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
 .okla-hero__slide.is-active{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
 .okla-hero__media{position:absolute;inset:0;background-repeat:no-repeat}
-.okla-hero__slide--1 .okla-hero__media{background-image:url('../assets/hero-1-desktop.webp')}
-.okla-hero__slide--2 .okla-hero__media{background-image:url('../assets/hero-2-desktop.webp')}
-.okla-hero__slide--3 .okla-hero__media{background-image:url('../assets/hero-3-desktop.webp')}
-.okla-hero__slide--4 .okla-hero__media{background-image:url('../assets/hero-4-desktop.webp')}
-/* Endoscope hero slide (mobile only): the endoscope cut-out on a navy light,
-   reusing the lower endoscope tile's treatment. */
-.okla-hero__slide--endo .okla-hero__media{background:url('../assets/side-endoscope.png') right 7% center/auto 94% no-repeat,var(--oks-grad)!important}
 .okla-hero__text{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:2}
 .okla-hero__title{margin:0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.25)}
 .okla-hero__lead{color:#fff}
@@ -58,10 +51,6 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
     in normal flow so #carousel wraps the hero and its dots, and the tiles sit below. */
  html body.type-index #content .banners-row #carousel .carousel-inner{position:static!important}
  .okla-hero{aspect-ratio:351/217}
- .okla-hero__slide--1 .okla-hero__media{background-image:url('../assets/hero-1-mobile.webp')}
- .okla-hero__slide--2 .okla-hero__media{background-image:url('../assets/hero-2-mobile.webp')}
- .okla-hero__slide--3 .okla-hero__media{background-image:url('../assets/hero-3-mobile.webp')}
- .okla-hero__slide--4 .okla-hero__media{background-image:url('../assets/hero-4-mobile.webp')}
  /* Room under the picture for the dots, so the sections below start under them. */
  /* Compact neutral pagination: dots for waiting banners, a long pill for the
     banner that is playing now. */
@@ -99,7 +88,6 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
 @media (min-width:768px){
   /* rounded top only; the bottom stays flat because the hero joins the category circles below */
   html body.type-index #content .okla-hero:not(#okhb-a){border-radius:8px 8px 0 0!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--endo .okla-hero__media{background-position:right 9% 62%,center!important;background-size:auto 90%,cover!important}
   html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__lead{line-height:1.45!important}
   html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__cta{height:48px!important;padding:0 28px!important;margin-top:10px!important;font-size:16px!important}
   html body.type-index #content .okla-hero__dots:not(#okhb-a){gap:12px!important;margin-top:18px!important;margin-bottom:0!important;min-height:14px!important}
@@ -117,8 +105,8 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
 }
 
 /* ---------- Store-wide hero slide (slide 1, Best Buy style: blue picture, yellow gift, no autoplay) ---------- */
-.okla-hero__slide--storewide .okla-hero__media{background-image:url('../assets/storewide-bg.webp')}
-html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__media{background-position:center!important;background-size:cover!important}
+/* the picture is the Shoptet banner's own <img> (Bannery > Carousel), laid over the whole slide like a cover background */
+html body.type-index #content#content .banners-row #carousel .okla-hero .okla-hero__media>img:not(#okhb-a){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;object-fit:cover!important;object-position:center!important}
 /* the picture carries its own gradient; keep the shared scrims light so the right stays clear for the gift */
 html body.type-index #content .okla-hero .okla-hero__slide--storewide::before{background:linear-gradient(270deg,rgba(1,23,55,.16) 0%,rgba(1,23,55,0) 46%)!important}
 html body.type-index #content .okla-hero .okla-hero__slide--storewide::after{background:linear-gradient(90deg,rgba(1,23,55,.36) 0%,rgba(1,23,55,.12) 46%,rgba(1,23,55,0) 74%)!important}

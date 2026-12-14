@@ -1,53 +1,54 @@
-/* Okla homepage banners: the hero in the main Shoptet carousel slot - the gift banner in four variants (the lower
-   tiles are gone). Every banner has the
-   same darkening, text and blue CTA. The hero has dots and autoplay; the dots show only on mobile, under the picture.
-   Autoplay stays continuous on phones, pauses on desktop hover/focus and skips
-   slides that are hidden on the current screen. */
+/* Okla homepage hero: the slides are Shoptet's own banners (Vzhled a obsah > Bannery > Carousel: picture, alt, link,
+   title, text, button text). This script only lays them out - each banner becomes one slide with the same darkening,
+   text block, blue button and the gift on the right. The banner's text has one item per line: the bold line, the
+   short line beside it, the small print. The first visible banner shows; any further ones wait behind it (dots and swipe
+   stay ready for them). */
 (function(){
  'use strict';
  if(window.__oklaHomeBannersV1)return;
  window.__oklaHomeBannersV1=true;
 
- // On desktop the top slot stays on the projector: only the projector is shown there. The other slides are mobile only.
- // Desktop shows the first slide only (Flipper Zero); the glasses slide is mobile only. Only products the shop sells.
  var BASE=window.__oklaAssetBase||'';
- /* the hero: only the gift banner, in four variants (the same blue background and gift, other texts); the dots
-    switch between them */
- var SLIDES=[
-  {n:'storewide',storewide:true,title:'Velké dny plné objevů',strong:'Spousta inspirace na jednom místě',when:'Právě teď',cta:'Prozkoumat',fine:'Objevujte novinky a inspiraci napříč celým e-shopem.',alt:'Velké dny plné objevů',href:'/'},
-  {n:'storewide',storewide:true,title:'Dárky, které potěší',strong:'Vychytávky pro kutily i hračičky',when:'Na každou příležitost',cta:'Vybrat dárek',fine:'Chytré brýle, pixelové displeje a gadgety pro každého, kdo rád objevuje.',alt:'Dárky, které potěší',href:'/chytra-elektronika/'},
-  {n:'storewide',storewide:true,title:'Technologie do kapsy',strong:'Flipper Zero, ESP32 a kapesní počítače',when:'Pro tvůrce a vývojáře',cta:'Prozkoumat',fine:'Flipper Zero, LilyGO, M5Stack a další kapesní zařízení.',alt:'Technologie do kapsy',href:'/vyvojove-desky/'},
-  {n:'storewide',storewide:true,title:'Měřte s přehledem',strong:'Měřicí přístroje pro dílnu i domov',when:'Teploty, vlhkost i vzdálenosti',cta:'Nakupovat',fine:'Multimetry, teploměry, vlhkoměry, dálkoměry a další přístroje.',alt:'Měřte s přehledem',href:'/merici-pristroje/'}
- ];
- // each banner's CTA leads to its product
- var CTA_TEXT='Kup teď';
- var INTERVAL=6000;
 
- function slideHtml(s,i){
-  var active=(i===0);
-  var inner;
-  if(s.storewide){
-   inner='<div class="okla-hero__media" role="img" aria-label="'+s.alt+'"></div>'+
-    '<img class="okla-hero__gift" src="'+BASE+'v91/img/promo/storewide-gift.webp" alt="" loading="'+(i===0?'eager':'lazy')+'" decoding="async">'+
-    '<div class="okla-hero__text okla-hero__text--wide">'+
-     '<h2 class="okla-hero__title">'+s.title+'</h2>'+
-     '<p class="okla-hero__lead okla-hero__wideline"><strong>'+s.strong+'</strong><span>'+s.when+'</span></p>'+
-     '<a class="okla-hero__cta" href="'+s.href+'">'+s.cta+'</a>'+
-    '</div>'+
-    '<p class="okla-hero__fineprint">'+s.fine+'</p>';
-  }else{
-   inner='<div class="okla-hero__media" role="img" aria-label="'+s.alt+'"></div>'+
-    '<div class="okla-hero__text">'+
-     '<h2 class="okla-hero__title">'+s.title+'</h2>'+
-     '<p class="okla-hero__lead">'+s.lead+'</p>'+
-     '<a class="okla-hero__cta" href="'+s.href+'">'+CTA_TEXT+'</a>'+
-    '</div>';
-  }
-  return '<article id="okla-hero-slide-'+(i+1)+'" class="okla-hero__slide okla-hero__slide--'+s.n+(s.mobileOnly?' okla-hero__slide--mobile-only':'')+(active?' is-active':'')+'" aria-hidden="'+(active?'false':'true')+'">'+inner+'</article>';
+ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+ /* Shoptet's banners: <div class="item"><a href data-ec-promo-id><img alt><span class="extended-banner-texts">
+    <span class="extended-banner-title"/><span class="extended-banner-text"/><span class="extended-banner-link"/></span></a></div> */
+ function readBanners(inner){
+  return Array.prototype.slice.call(inner.children).map(function(item){
+   var a=item.querySelector('a[href]'),img=item.querySelector('img'),title=item.querySelector('.extended-banner-title');
+   if(!a||!img||!title)return null;
+   var text=item.querySelector('.extended-banner-text'),link=item.querySelector('.extended-banner-link');
+   var lines=(text?text.textContent:'').split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean);
+   return {img:img,href:a.getAttribute('href')||'/',promo:a.getAttribute('data-ec-promo-id'),title:title.textContent.trim(),
+    strong:lines[0]||'',when:lines[1]||'',fine:lines.slice(2).join(' '),cta:link?link.textContent.trim():''};
+  }).filter(Boolean);
  }
 
- function dotHtml(i){
-  return '<button type="button" aria-label="Zobrazit banner '+(i+1)+'" aria-controls="okla-hero-slide-'+(i+1)+'"'+(i===0?' aria-current="true"':' aria-current="false"')+'></button>';
+ /* a banner picture Shoptet still keeps in data-src (every banner after the first) gets its address when its slide shows */
+ function reveal(img){var src=img&&img.getAttribute('data-src');if(src){img.setAttribute('src',src);img.removeAttribute('data-src')}}
+
+ function slide(b,i){
+  var active=(i===0),s=el('article','okla-hero__slide okla-hero__slide--storewide'+(active?' is-active':''));
+  s.id='okla-hero-slide-'+(i+1);s.setAttribute('aria-hidden',active?'false':'true');
+  var media=el('div','okla-hero__media');
+  b.img.removeAttribute('width');b.img.removeAttribute('height');b.img.setAttribute('decoding','async');
+  if(active)reveal(b.img);
+  media.appendChild(b.img);s.appendChild(media);
+  var gift=el('img','okla-hero__gift');gift.src=BASE+'v91/img/promo/storewide-gift.webp';gift.alt='';gift.loading=active?'eager':'lazy';gift.decoding='async';
+  s.appendChild(gift);
+  var box=el('div','okla-hero__text okla-hero__text--wide');
+  box.appendChild(el('h2','okla-hero__title',b.title));
+  if(b.strong||b.when){var lead=el('p','okla-hero__lead okla-hero__wideline');if(b.strong)lead.appendChild(el('strong','',b.strong));if(b.when)lead.appendChild(el('span','',b.when));box.appendChild(lead)}
+  if(b.cta){var cta=el('a','okla-hero__cta',b.cta);cta.href=b.href;if(b.promo)cta.setAttribute('data-ec-promo-id',b.promo);box.appendChild(cta)}
+  s.appendChild(box);
+  if(b.fine)s.appendChild(el('p','okla-hero__fineprint',b.fine));
+  return s;
+ }
+
+ function dot(i){
+  var d=el('button');d.type='button';d.setAttribute('aria-label','Zobrazit banner '+(i+1));d.setAttribute('aria-controls','okla-hero-slide-'+(i+1));d.setAttribute('aria-current',i===0?'true':'false');
+  return d;
  }
 
  function wire(wrap){
@@ -62,6 +63,7 @@
   }
   function set(i){
    cur=i;
+   reveal(slides[cur].querySelector('.okla-hero__media img'));
    slides.forEach(function(s,k){
     s.classList.toggle('is-active',k===cur);
     s.setAttribute('aria-hidden',k===cur?'false':'true');
@@ -109,7 +111,7 @@
    var EASE='transform .3s cubic-bezier(.22,.61,.36,1)';
    function neighbour(d){var list=shown();if(list.length<2)return -1;var p=list.indexOf(cur);if(p<0)return -1;return list[(p+d+list.length)%list.length]}
    function put(k,x,anim){
-    var s=slides[k];if(!s)return;
+    var s=slides[k];if(!s)return;reveal(s.querySelector('.okla-hero__media img'));
     s.style.setProperty('transition',anim?EASE:'none','important');
     s.style.setProperty('transform','translate3d('+x+'px,0,0)','important');
     s.style.setProperty('opacity','1','important');
@@ -164,24 +166,23 @@
   set(0);
   restart();
  }
-
  function buildHero(){
   var carousel=document.querySelector('.banners-row #carousel');
   if(!carousel||carousel.querySelector('.okla-hero'))return;
   var inner=carousel.querySelector('.carousel-inner');
   if(!inner)return;
-  inner.innerHTML=
-   '<div class="okla-hero-wrap">'+
-    '<div class="okla-hero" aria-roledescription="carousel" aria-label="Hlavní banner">'+
-     '<div class="okla-hero__track">'+SLIDES.map(slideHtml).join('')+'</div>'+
-    '</div>'+
-    '<div class="okla-hero__dots">'+SLIDES.map(function(s,i){return dotHtml(i)}).join('')+'</div>'+
-   '</div>';
+  var banners=readBanners(inner);
+  if(!banners.length)return;
+  var wrap=el('div','okla-hero-wrap'),hero=el('div','okla-hero'),track=el('div','okla-hero__track'),dots=el('div','okla-hero__dots');
+  hero.setAttribute('aria-roledescription','carousel');hero.setAttribute('aria-label','Hlavní banner');
+  banners.forEach(function(b,i){track.appendChild(slide(b,i));dots.appendChild(dot(i))});
+  hero.appendChild(track);wrap.appendChild(hero);wrap.appendChild(dots);
+  inner.replaceChildren(wrap);
   // Shoptet's Bootstrap carousel would keep cycling the old .item slides and throw; stop it so it cannot slide into the new markup.
   if(window.jQuery&&window.jQuery.fn&&window.jQuery.fn.carousel)window.jQuery(carousel).carousel('pause');
   carousel.removeAttribute('data-ride');
   carousel.classList.remove('carousel','slide');
-  wire(inner.querySelector('.okla-hero-wrap'));
+  wire(wrap);
  }
 
  // Legacy mobile code places the categories block after its dots block, and the dots after the banner. Once the Shoptet
