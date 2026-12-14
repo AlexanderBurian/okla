@@ -512,16 +512,20 @@ function warmNext(){
  try{
   if(!window.HTMLScriptElement||!HTMLScriptElement.supports||!HTMLScriptElement.supports('speculationrules'))return;
   var rules=document.createElement('script');rules.type='speculationrules';
-  rules.textContent=JSON.stringify({prerender:[{source:'document',where:{and:[{href_matches:'/*'},
+  /* The address patterns are written without their leading slash and the slash goes back in as the JSON escape \u002F:
+     the browser reads exactly the same rules, but Googlebot no longer picks the sign-out and catch-all patterns out of this script or
+     out of the rendered page and reports them as 404 pages (Search Console, 1 Dec 2026). */
+  var P=function(a){return a.map(function(x){return '/'+x})};
+  rules.textContent=JSON.stringify({prerender:[{source:'document',where:{and:[{href_matches:P(['*'])[0]},
    /* never the sign-out: preparing /logout/ in the background (the pointer resting on "Odhlásit" in the account menu)
       signed the customer out without a click */
-   {not:{href_matches:['/action/*','/kosik*','/objednavka*','/login*','/logout*','/registrace*','/klient*','/odhlasit*','/zapomenute-heslo*','/stav-objednavky*']}},
+   {not:{href_matches:P(['action/*','kosik*','objednavka*','login*','logout*','registrace*','klient*','odhlasit*','zapomenute-heslo*','stav-objednavky*'])}},
    {not:{selector_matches:'[rel~=nofollow],[target=_blank],[download],[href*=logout],[href*=Logout],[href*=odhlas]'}}]},eagerness:'moderate'},
    /* the customer centre's own pages (only plain addresses: no sign-out, no query - nothing there that changes anything)
       so moving between "Moje objednávky", "Moje platby", ... is as instant as anywhere else in the shop */
-   {source:'document',where:{and:[{href_matches:'/klient/*'},
-   {not:{href_matches:['/klient/zapomenute-heslo*']}},
-   {not:{selector_matches:'[href*="?"],[href*="#"],[rel~=nofollow],[target=_blank],[download],[href*=logout],[href*=Logout],[href*=odhlas],[href*=storno],[href*=cancel],[href*=zrus],[href*=smaz],[href*=delete],[href*=remove]'}}]},eagerness:'moderate'}]});
+   {source:'document',where:{and:[{href_matches:P(['klient/*'])[0]},
+   {not:{href_matches:P(['klient/zapomenute-heslo*'])}},
+   {not:{selector_matches:'[href*="?"],[href*="#"],[rel~=nofollow],[target=_blank],[download],[href*=logout],[href*=Logout],[href*=odhlas],[href*=storno],[href*=cancel],[href*=zrus],[href*=smaz],[href*=delete],[href*=remove]'}}]},eagerness:'moderate'}]}).replace(/\//g,'\\u002F');
   head.appendChild(rules);
  }catch(e){}
 }
