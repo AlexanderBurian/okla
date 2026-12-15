@@ -345,3 +345,7 @@ html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-active .okla-o
 html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-upcoming .okla-os-tl__name:not(#_a#_b#_c#_d){color:#6e7a8a}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__line:not(#_a#_b#_c#_d){color:#5b6b80;font:400 14px/1.45 "Open Sans",Arial,sans-serif}
 html:not(.okla-os-login-combo) body #content .okla-os-cancel .okla-os-tl__tile:not(#_a#_b#_c#_d){background:#c51718;border-color:#c51718;color:#fff;flex:none}
+/* "Přihlásit se a zobrazit objednávky": a plain white button on the grey box, no blue outline */
+html body #content .okla-order-status .okla-os-history-button:not(#_a#_b#_c#_d){border:0!important;box-shadow:none!important;outline:0;background:#fff!important;color:#0b2540!important}
+html body #content .okla-order-status .okla-os-history-button:not(#_a#_b#_c#_d):hover{background:#eef0f3!important}
+html body #content .okla-order-status .okla-os-history-button:not(#_a#_b#_c#_d):focus-visible{outline:2px solid var(--oks-blue,#0859d8);outline-offset:2px}
