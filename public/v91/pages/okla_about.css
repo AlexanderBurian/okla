@@ -2,72 +2,102 @@
    as <article class="os os--c os--about">, so it uses the product-description styles from
    v91/product/okla_story.css. This file only adds what a CMS page needs on top of them. */
 
-html body.in-o-nas #content .pageArticleDetail>header h1{text-align:center}
 html body #content .os--about a{color:#0646ab;text-decoration:underline;text-underline-offset:2px}
 html body #content .os--about a:hover{color:#053685}
 html body #content .os--about .os-chips a{color:inherit;text-decoration:none}
 html body #content .os--about .os-chips a:hover{text-decoration:underline}
 html body #content .os--about .os-specs dd a{white-space:normal}
-/* the page column is as wide as a product description (Shoptet caps CMS pages at 800px) */
-html body.in-o-nas #content .content-inner:not(#oab-a#oab-b#oab-c#oab-d#oab-e#oab-f),
-html body.in-o-nas #content .pageArticleDetail:not(#oab-a#oab-b#oab-c#oab-d#oab-e#oab-f){max-width:1180px!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}
+/* 2026-12-15 "O nás" laid out 1:1 after aboutamazon.eu/who-we-are, in Okla colours (navy #0b2540, cards #102A54,
+   yellow titles where Amazon has orange):
+   .oa-top      the dark band from edge to edge of the page card: a small "O nás" on the left, one big paragraph on the
+                right, six dark cards (yellow title, a line, a white outlined pill)
+   .oa-photo    the van photo, its upper half still on the dark band
+   .oa-day      one big sentence on the left, a paragraph with a link on the right
+   .oa-feature  the courier photo with a light card laid over its left side (serif title, dark pill)
+   .oa-brands   the grey band "Značky, které vedeme": the title on the left, the shared brand slider
+                (okla_home_brands.js) on the right, logos straight on the grey with no tiles and no lines
+   .os-specs    the operator, dt/dd straight in the dl (the page editor drops div wrappers inside a dl)
+   The Shoptet title "O nás" stays for search engines and screen readers only. */
+html body.in-o-nas #content .pageArticleDetail>header h1:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+html body.in-o-nas #content:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){padding-left:0!important;padding-right:0!important;padding-top:0!important}
+html body.in-o-nas #content .content-inner:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12),html body.in-o-nas #content .pageArticleDetail:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12),html body.in-o-nas #content .pageArticleDetail>div:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){max-width:none!important;width:auto!important;margin:0!important;padding:0!important}
+html body.in-o-nas #content .pageArticleDetail>header:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;padding:0!important}
+html body.in-o-nas #content .oa:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){--oa-in:1180px;--oa-side:max(40px,calc((100% - var(--oa-in)) / 2));display:block!important;max-width:none!important;margin:0!important;padding:0 0 8px!important;font-family:"Open Sans",Arial,sans-serif!important;color:#0f1111;text-align:left!important}
+html body.in-o-nas #content .oa p:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){max-width:none!important;text-align:left!important}
+html body.in-o-nas #content .oa figure:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;padding:0!important}
+html body.in-o-nas #content .oa img:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:block!important;width:100%!important;height:auto!important;max-width:none!important;border-radius:0!important}
 
-/* 2026-12-15: the page is about the Okla brand - the Shoptet page title "O nás" stays for search engines and screen
-   readers only, the page opens with the Okla.cz logo beside one big sentence about the brand (.oa, below), the brands are the shared brand slider (okla_home_brands.js) inside
-   the grey brands card and never outside it */
-html body.in-o-nas #content .pageArticleDetail>header h1:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
-html body.in-o-nas #content .os--about .os-brands--slider .os-chips:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:none!important}
-html body.in-o-nas #content .os--about .os-brands:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){overflow:hidden!important}
-html body.in-o-nas #content #okla-brands-v1:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){outline:0!important;box-sizing:border-box!important;width:calc(100% + 2 * var(--oab-pad,38px))!important;margin:22px calc(-1 * var(--oab-pad,38px)) 0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
-html body.in-o-nas #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:none!important}
+html body.in-o-nas #content .oa .oa-top:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;padding:80px var(--oa-side) 250px!important;background:#0b2540!important;color:#fff!important}
+html body.in-o-nas #content .oa .oa-intro:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,5.2fr);gap:24px;margin:0 0 82px!important}
+html body.in-o-nas #content .oa .oa-intro__label:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:6px 0 0!important;font:700 17px/1.4 "Open Sans",Arial,sans-serif!important;color:#fff!important}
+html body.in-o-nas #content .oa .oa-intro__text:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;font:400 26px/1.33 "Open Sans",Arial,sans-serif!important;letter-spacing:-.1px;color:#fff!important}
+html body.in-o-nas #content .oa .oa-cards:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px;margin:0!important;padding:0!important}
+html body.in-o-nas #content .oa .oa-card:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:flex!important;flex-direction:column;align-items:flex-start;min-height:321px;margin:0!important;padding:30px 30px 34px!important;border-radius:0!important;background:#102A54!important}
+html body.in-o-nas #content .oa .oa-card h3:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0 0 26px!important;font:400 23px/1.3 "Open Sans",Arial,sans-serif!important;letter-spacing:0}
+html body.in-o-nas #content .oa .oa-card h3 a:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){color:#ffd538!important;text-decoration:none!important}
+html body.in-o-nas #content .oa .oa-card h3 a:hover:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){text-decoration:underline!important;text-underline-offset:3px}
+html body.in-o-nas #content .oa .oa-card p:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){flex:1 1 auto;margin:0 0 26px!important;font:400 17.5px/1.5 "Open Sans",Arial,sans-serif!important;color:#fff!important}
+html body.in-o-nas #content .oa .oa-pill:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:inline-flex!important;align-items:center;gap:14px;height:43px;padding:0 20px!important;border:1px solid #fff!important;border-radius:999px;background:transparent!important;color:#fff!important;font:700 13.5px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;transition:background-color .15s,color .15s}
+html body.in-o-nas #content .oa .oa-pill:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12)::after{content:"→";font-weight:400;font-size:15px}
+html body.in-o-nas #content .oa .oa-pill:hover:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){background:#fff!important;color:#0b2540!important}
+
+html body.in-o-nas #content .oa .oa-photo:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){position:relative;z-index:1;margin:-218px var(--oa-side) 0!important}
+html body.in-o-nas #content .oa .oa-day:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin:0!important;padding:62px var(--oa-side) 96px!important}
+html body.in-o-nas #content .oa .oa-day__big:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;font:400 39px/1.28 "Open Sans",Arial,sans-serif!important;letter-spacing:-.4px;color:#0f1111!important}
+html body.in-o-nas #content .oa .oa-day__text:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;font:400 17px/1.6 "Open Sans",Arial,sans-serif!important;color:#0f1111!important}
+html body.in-o-nas #content .oa .oa-day__text a:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){color:#0646ab!important;text-decoration:underline!important;text-underline-offset:2px}
+
+html body.in-o-nas #content .oa .oa-feature:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){position:relative;margin:0!important;padding:0 var(--oa-side) 110px calc(var(--oa-side) + 140px)!important}
+html body.in-o-nas #content .oa .oa-feature__card:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){position:absolute;z-index:1;top:60px;left:var(--oa-side);width:min(400px,36%);box-sizing:border-box;padding:42px 40px 44px!important;background:#f7f7f7!important}
+html body.in-o-nas #content .oa .oa-feature__card h2:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0 0 22px!important;font:400 38px/1.2 Georgia,"Times New Roman",serif!important;letter-spacing:0;color:#0f1111!important;text-align:left!important}
+html body.in-o-nas #content .oa .oa-feature__card p:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0 0 30px!important;font:400 15px/1.6 "Open Sans",Arial,sans-serif!important;color:#0f1111!important}
+html body.in-o-nas #content .oa .oa-btn:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:inline-flex!important;align-items:center;gap:12px;height:46px;padding:0 22px 0 8px!important;border-radius:999px;background:#0b2540!important;color:#fff!important;font:700 14px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
+html body.in-o-nas #content .oa .oa-btn:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12)::before{content:"→";display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#0b2540;font-weight:400;font-size:15px}
+html body.in-o-nas #content .oa .oa-btn:hover:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){background:#0646ab!important}
+
+html body.in-o-nas #content .oa .oa-brands:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);gap:40px;align-items:center;margin:0!important;padding:76px var(--oa-side)!important;overflow:hidden!important;border-radius:0!important;background:#eef1f4!important;text-align:left!important}
+html body.in-o-nas #content .oa .oa-brands h2:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;font:700 24px/1.3 "Open Sans",Arial,sans-serif!important;color:#0f1111!important;text-align:left!important}
+html body.in-o-nas #content .oa .os-brands--slider .os-chips:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:none!important}
+html body.in-o-nas #content #okla-brands-v1:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){outline:0!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+/* the shared slider rule (okla_card.css) shows the arrows with 16 ids: these need more */
+html body.in-o-nas #content #okla-brands-v1 .okla-brands__shell>.okla-slider-controls:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12#oab13#oab14#oab15#oab16#oab17#oab18#oab19#oab20){display:none!important}
 html body.in-o-nas #content #okla-brands-v1 .okla-brands__item:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){border-radius:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
 /* logos straight on the grey: the white of a logo picture melts into it */
 html body.in-o-nas #content #okla-brands-v1 .okla-brands__logo:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){mix-blend-mode:multiply}
-html body.in-o-nas #content .os--about .os-brands:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){--oab-pad:38px}
-@media(max-width:767px){
-html body.in-o-nas #content #okla-brands-v1:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin-top:16px!important}
+
+html body.in-o-nas #content .oa .os-specs:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;padding:64px var(--oa-side) 40px!important}
+html body.in-o-nas #content .oa .os-specs h3:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0 0 22px!important;font:700 24px/1.3 "Open Sans",Arial,sans-serif!important;color:#0f1111!important}
+
+@media(max-width:991px){
+html body.in-o-nas #content .oa:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){--oa-side:22px}
+html body.in-o-nas #content .oa .oa-top:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){padding:44px 22px 120px!important}
+html body.in-o-nas #content .oa .oa-intro:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){grid-template-columns:1fr;gap:14px;margin-bottom:40px!important}
+html body.in-o-nas #content .oa .oa-intro__text:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:21px!important}
+html body.in-o-nas #content .oa .oa-cards:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html body.in-o-nas #content .oa .oa-card:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){min-height:0}
+html body.in-o-nas #content .oa .oa-photo:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin-top:-96px!important}
+html body.in-o-nas #content .oa .oa-day:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){grid-template-columns:1fr;gap:22px;padding:40px 22px 56px!important}
+html body.in-o-nas #content .oa .oa-day__big:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:29px!important}
+html body.in-o-nas #content .oa .oa-feature:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){padding:0 22px 56px!important}
+html body.in-o-nas #content .oa .oa-feature__card:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){position:relative;top:auto;left:auto;width:auto;margin:-40px 18px 0!important;padding:30px 26px 32px!important}
+html body.in-o-nas #content .oa .oa-feature__card h2:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:30px!important}
+html body.in-o-nas #content .oa .oa-brands:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){grid-template-columns:1fr;gap:18px;padding:44px 0!important}
+html body.in-o-nas #content .oa .oa-brands h2:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){padding:0 22px!important;font-size:22px!important}
 html body.in-o-nas #content #okla-brands-v1 .okla-brands__item:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){flex-basis:calc((100vw - 40px) / 3.3)!important}
 }
-@media(max-width:991px){html body.in-o-nas #content .os--about .os-brands:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){--oab-pad:22px}}
-
-/* "O nás" after aboutamazon.eu/who-we-are, in our look: a grey band with the big logo on the left and one big sentence
-   about the brand on the right, six grey cards (blue title, a line, a white pill "Zjistit více"), a two-column
-   statement of what we stand for, the brands card with the slider, the operator. No outlines. */
-html body.in-o-nas #content .oa .oa-hero:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);align-items:center;gap:56px;margin:0 0 16px!important;padding:56px 52px!important;border-radius:28px;background:#f5f5f7;text-align:left!important}
-html body.in-o-nas #content .oa .oa-hero__brand:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;padding:0!important}
-html body.in-o-nas #content .oa .oa-hero__brand img:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:block!important;width:100%!important;max-width:340px!important;height:auto!important;margin:0!important}
-html body.in-o-nas #content .oa .oa-hero__lead:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;max-width:none!important;font:400 25px/1.45 "Open Sans",Arial,sans-serif!important;letter-spacing:-.2px;color:#1d1d1f!important;text-align:left!important}
-html body.in-o-nas #content .oa .oa-cards:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 16px!important;padding:0!important}
-html body.in-o-nas #content .oa .oa-card:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:flex!important;flex-direction:column;align-items:flex-start;min-height:236px;margin:0!important;padding:30px 28px 26px!important;border-radius:22px;background:#f5f5f7;text-align:left!important}
-html body.in-o-nas #content .oa .oa-card h3:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0 0 12px!important;font:700 21px/1.3 "Open Sans",Arial,sans-serif!important;letter-spacing:-.2px}
-html body.in-o-nas #content .oa .oa-card h3 a:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){color:#0859d8!important;text-decoration:none!important}
-html body.in-o-nas #content .oa .oa-card p:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){flex:1 1 auto;margin:0 0 24px!important;font:400 15.5px/1.55 "Open Sans",Arial,sans-serif!important;color:#424245!important}
-html body.in-o-nas #content .oa .oa-more:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:inline-flex!important;align-items:center;gap:10px;height:40px;padding:0 18px!important;border-radius:999px;background:#fff!important;color:#1d1d1f!important;font:600 14px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;transition:background-color .15s,color .15s}
-html body.in-o-nas #content .oa .oa-more:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12)::after{content:"→";font-weight:400}
-html body.in-o-nas #content .oa .oa-more:hover:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12),html body.in-o-nas #content .oa .oa-card:hover .oa-more:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){background:#0859d8!important;color:#fff!important}
-html body.in-o-nas #content .oa .oa-values:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start;margin:0 0 16px!important;padding:56px 52px!important;text-align:left!important}
-html body.in-o-nas #content .oa .oa-values__big:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;font:600 36px/1.2 "Open Sans",Arial,sans-serif!important;letter-spacing:-.6px;color:#1d1d1f!important}
-html body.in-o-nas #content .oa .oa-values__list:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;padding:0!important;list-style:none!important}
-html body.in-o-nas #content .oa .oa-values__list li:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0 0 16px!important;padding:0!important;font:400 16px/1.55 "Open Sans",Arial,sans-serif!important;color:#424245!important}
-html body.in-o-nas #content .oa .oa-values__list li::before{content:none!important}
-html body.in-o-nas #content .oa .oa-values__list strong:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:block;margin:0 0 2px;color:#1d1d1f!important;font-weight:700}
-@media(max-width:991px){
-html body.in-o-nas #content .oa .oa-hero:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){grid-template-columns:1fr;gap:24px;padding:36px 28px!important}
-html body.in-o-nas #content .oa .oa-hero__brand img:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){max-width:240px!important}
-html body.in-o-nas #content .oa .oa-hero__lead:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:20px!important}
-html body.in-o-nas #content .oa .oa-cards:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){grid-template-columns:repeat(2,minmax(0,1fr))}
-html body.in-o-nas #content .oa .oa-values:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){grid-template-columns:1fr;gap:20px;padding:36px 28px!important}
-html body.in-o-nas #content .oa .oa-values__big:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:28px!important}
-}
 @media(max-width:600px){
-html body.in-o-nas #content .oa .oa-hero:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){padding:28px 22px!important;border-radius:22px}
-html body.in-o-nas #content .oa .oa-hero__brand img:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){max-width:200px!important}
-html body.in-o-nas #content .oa .oa-hero__lead:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:18px!important}
+html body.in-o-nas #content .oa .oa-top:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){padding:36px 18px 84px!important}
+html body.in-o-nas #content .oa .oa-intro__text:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:19px!important}
 html body.in-o-nas #content .oa .oa-cards:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){grid-template-columns:1fr;gap:12px}
-html body.in-o-nas #content .oa .oa-card:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){min-height:0;padding:24px 22px 22px!important}
-html body.in-o-nas #content .oa .oa-values:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){padding:28px 6px!important}
-html body.in-o-nas #content .oa .oa-values__big:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:25px!important}
+html body.in-o-nas #content .oa .oa-card:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){padding:24px 22px 26px!important}
+html body.in-o-nas #content .oa .oa-card h3:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin-bottom:12px!important;font-size:21px!important}
+html body.in-o-nas #content .oa .oa-card p:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:16px!important;margin-bottom:20px!important}
+html body.in-o-nas #content .oa .oa-photo:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:-64px 18px 0!important}
+html body.in-o-nas #content .oa .oa-day__big:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:25px!important}
+html body.in-o-nas #content .oa .oa-feature__card:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:-28px 10px 0!important}
+html body.in-o-nas #content .oa .oa-feature__card h2:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){font-size:26px!important}
 }
+
 /* operator: dt/dd straight in the dl (the page editor drops div wrappers inside a dl), laid out as a two-column grid */
 html body.in-o-nas #content .os--about .os-specs dl:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){display:grid!important;grid-template-columns:minmax(130px,.6fr) minmax(0,1.4fr);margin:0!important;border-top:1px solid #e5e5ea}
 html body.in-o-nas #content .os--about .os-specs dt:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12),html body.in-o-nas #content .os--about .os-specs dd:not(#oab1#oab2#oab3#oab4#oab5#oab6#oab7#oab8#oab9#oab10#oab11#oab12){margin:0!important;padding:14px 4px!important;border-bottom:1px solid #e5e5ea;font-size:15.5px!important;line-height:1.5!important}
