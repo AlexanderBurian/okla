@@ -116,18 +116,20 @@ const cols2 = (x, y) =>
 // Inline (platí všude, i v Gmailu): celý seznam v jedné šedé kartě jako souhrn v mobilním košíku.
 // Styl (Apple Mail, iOS, Outlook.com, Thunderbird): každý produkt vlastní karta jako v 1. kroku košíku,
 // souhrn (doprava, platba, cena celkem) jedna karta pod nimi a „Cena celkem“ velká modrá jako „K úhradě“.
-const orderList = () => `<div class="okla-oc" style="margin:0;background:${C.card};border-radius:14px;padding:4px 16px 12px;${font(14, 20, C.ink)}">#TEMPLATE.orderContent#</div>`;
-const card = v => `<div class="okla-card" style="margin:8px 0 0;background:${C.card};border-radius:14px;padding:4px 16px 12px;${font(14, 20, C.ink)}">${v}</div>`;
+const prodList = (v, m = '0') => `<div class="okla-oc" style="margin:${m};background:${C.card};border-radius:14px;padding:4px 16px 12px;${font(14, 20, C.ink)}">${v}</div>`;
+const orderList = () => prodList('#TEMPLATE.orderContent#');
+// opuštěný košík a hlídací pes: stejné karty produktů jako objednávka (Shoptet je skládá stejnými sloupci Moderny)
+const card = v => prodList(v, '8px 0 0');
 const OC = '.okla-oc';
 const PROD = `${OC}>div[style*="font-size:11px"]`;            // řádek produktu (ostatní řádky ho nemají)
 const SUMM = `${OC}>div:not([style*="font-size:11px"])`;       // doprava, platba, cena celkem
 const ocCss =
   `${OC}{background:none !important;padding:0 !important}` +
   `${OC} td{border-top:0 !important}` +
-  `${PROD}{background:${C.card};border-radius:14px;margin:0 0 8px !important;padding:6px 16px !important}` +
+  `${PROD}{background:${C.card};border-radius:14px;margin:0 0 8px !important;padding:12px 16px !important}` +
   `${OC} .mj-column-per-23{width:124px !important;max-width:124px !important}` +   // velký obrázek jako u Alzy
-  `${OC} .mj-column-per-23 td{width:112px !important;padding:8px 0 !important}` +
-  `${OC} .mj-column-per-23 img{mix-blend-mode:multiply;background:none !important}` +   // jako košík: bílé pozadí fotky splyne s šedou kartou
+  `${OC} .mj-column-per-23 td{width:112px !important;padding:0 !important}` +
+  `${OC} .mj-column-per-23 img{mix-blend-mode:multiply;filter:brightness(1.04);background:none !important}` +   // téměř bílé pozadí fotky zbělá a splyne   // jako košík: bílé pozadí fotky splyne s šedou kartou
   `${OC} .mj-column-per-77{width:calc(100% - 128px) !important;max-width:calc(100% - 128px) !important}` +
   `${OC} .mj-column-per-77 div{font-family:${FT} !important;font-size:13px !important;line-height:19px !important;color:${C.muted} !important}` +
   `${OC} .mj-column-per-77 strong,${OC} .mj-column-per-77 strong a{font-size:15px !important;line-height:20px !important;color:${C.ink} !important}` +
@@ -139,7 +141,7 @@ const ocCss =
   `${OC}>div:last-of-type strong{font-size:20px !important;line-height:28px !important;color:${C.link} !important}` +
   `${OC}>div:last-of-type td+td div,${OC}>div:last-of-type tr+tr div{font-size:12px !important;line-height:17px !important;color:${C.muted} !important}`;
 // jen světlá varianta: Apple Mail a iOS e-mail neztmaví (Gmail a Outlook ztmavují podle sebe, to obsah neovlivní)
-const linkFix = `<style>:root{color-scheme:light only;supported-color-schemes:light only}a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-oc a:not([style]){color:${C.ink} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important}@media (max-width:480px){.okla-t{display:block !important;max-width:none !important}}${ocCss}</style>`;
+const linkFix = `<style>:root{color-scheme:light only;supported-color-schemes:light only}a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-oc a:not([style]){color:${C.ink} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important;mix-blend-mode:multiply;filter:brightness(1.04)}.body-section+div{background:#ffffff !important;box-shadow:0 -12px 24px -4px rgba(0,0,0,.28) !important;padding:12px 0 18px !important}@media (max-width:480px){.okla-t{display:block !important;max-width:none !important}}${ocCss}</style>`;
 
 const SIGN_INNER =
   `<p style="margin:0;${font(15, 23, C.text)}">S přáním pěkného dne,</p>` +
