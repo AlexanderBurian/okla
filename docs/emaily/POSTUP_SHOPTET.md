@@ -2,6 +2,10 @@
 
 Vygenerováno skriptem `build.mjs`. U každého řádku: otevřít adresu v adminu → Předmět přepsat → v editoru *Nástroje → Zdrojový kód* nahradit celý obsah souborem z `out/` → Uložit.
 
+## 0. Vzhled obalu (nejdřív)
+
+https://www.okla.cz/admin/vzhled-emailu/ → šablona **Moderna** a jako logo pro e-maily nahrát `email-logo-prazdne.png` (průhledné 200 × 1 px). Logo okla.cz je v hlavičce každého e-mailu vlevo nahoře; bez této výměny by se nad ním ukázalo ještě staré logo obalu.
+
 ## 1. Části šablon (sdílené, vložit první)
 
 | E-mail | Admin | Předmět | Soubor |
