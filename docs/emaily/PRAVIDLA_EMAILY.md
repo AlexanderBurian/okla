@@ -32,26 +32,28 @@ a části šablon. Každý nový nebo upravený e-mail se staví z komponent ní
 - Šablony jsou po jazycích (`dataLanguage=cs`). Tato sada je čeština; ostatní jazyky se upravují
   zvlášť.
 
-## 2. Barvy (z `public/v91/core/okla_tokens.css`)
+## 2. Barvy (z `public/v91/core/okla_tokens.css`; upraveno podle zadání 2026-12-15)
+
+E-mail je **bílý**: žádné šedé plochy. Struktura se dělá **modrým zaoblením** (rámečkem), ne pozadím.
 
 | Role | Hodnota | Použití |
 |---|---|---|
-| Nadpisy, hodnoty | `#212121` | H1, H2, tučné hodnoty, ceny |
-| Text | `#4d4d4d` | odstavce (jako `body` webu) |
-| Popisky | `#6e6e6e` | meta řádek, popisky v tabulkách, malý text (5,1 : 1 na bílé) |
-| Odkaz / značka | `#0859d8` | odkazy, ikony |
-| Hlavní tlačítko | `#0571de`, text `#ffffff` | jedno hlavní CTA na e-mail (4,75 : 1) |
-| Dlaždice | `#eef0f3` | šedé dlaždice s ikonou (jako Alza) |
-| Box | `#f5f6f8`, linka `#dfe3e8` | informační box (platba, kupón, přihlášení) |
-| Úspěch | text `#2f6b00` na `#e9f3e1` | štítek „Přijato“, „Odesláno“, „Zaplaceno“ |
-| Upozornění | text `#8a4100` na `#fdf0e3` | štítek „Čeká na platbu“, „Zrušeno“ |
-| Cena | `#c51718` | jen cena v akci (kupón); jinak ceny `#212121` |
+| Text | `#212121` | nadpisy, odstavce, hodnoty, ceny: text je černý |
+| Popisky | `#4d4d4d` | meta řádek, popisky v tabulkách, malý text (téměř černá, 8,5 : 1) |
+| Odkaz | `#0859d8` | odkazy, linkové ikony |
+| Modré zaoblení | `#0859d8`, 1 px, rádius 10 px | dlaždice a boxy (platba, kupón, přihlášení, postup), bílé uvnitř |
+| Hlavní tlačítko | `#0571de`, text `#ffffff`, rádius 8 px | jedno hlavní CTA na e-mail; jediná barevná plocha |
+| Dělicí linka | `#dfe3e8`, 1 px | pod meta řádkem, nad sekcemi, nad podpisem |
+| Štítek stavu | rámeček a text `#2f6b00` (úspěch) nebo `#8a4100` (upozornění), bez výplně | „Přijato“, „Odesláno“, „Zaplaceno“, „Čeká na platbu“, „Zrušeno“ |
 
 Zakázáno:
+- šedé nebo barevné pozadí dlaždic a boxů;
 - `#0094e7` samotné;
 - text na žluté jiný než černý;
-- šedá světlejší než `#6e6e6e` pro text;
+- šedý text světlejší než `#4d4d4d`;
 - barva jako jediný nositel informace (štítek má vždy i slovo).
+
+**Okla není plátce DPH** (admin: `isVatPayer: false`). V textech e-mailů se DPH nikdy nezmiňuje (žádné „cena s DPH“ ani „bez DPH“).
 
 ## 3. Písmo a velikosti
 
@@ -86,24 +88,34 @@ Zakázáno:
 1. **Preheader:** skrytý `div` s jednou větou, která se ukáže v náhledu schránky.
 2. **Meta řádek:** vlevo „Objednávka č. **X**“, vpravo datum (`#6e6e6e`, 13 px). Jen u e-mailů
    k objednávce.
-3. **Štítek stavu:** zaoblený, text i barva (úspěch nebo upozornění).
+3. **Štítek stavu:** zaoblený rámeček bez výplně, text i barva (úspěch nebo upozornění).
 4. **H1 a úvodní odstavec:** oslovení „Dobrý den,“ a dvě až tři věty o tom, co se stalo a co bude dál.
 5. **Hlavní tlačítko:** buňka `bgcolor` s odkazem uvnitř (funguje i bez CSS), min. výška 48 px,
    nejvýš jedno na e-mail.
-6. **Dlaždice:** tři šedé dlaždice s ikonou 32 px a popiskem. Jsou to odkazy na rozcestník
+6. **Dlaždice:** tři bílé dlaždice s modrým zaoblením, linkovou ikonou 32 px a černým popiskem. Jsou to odkazy na rozcestník
    (sledování, moje objednávky, podpora…).
 7. **H2 sekce** s linkou nahoře pro oddělení bloků.
-8. **Info box:** šedý box pro platební údaje, kupón a přihlašovací údaje.
+8. **Info box:** bílý box s modrým zaoblením pro platební údaje, kupón a přihlašovací údaje.
 9. **Tabulka popisek–hodnota:** popisek `#6e6e6e` 13 px (šířka 120 px, v adresách 80 px), hodnota `#212121` 15 px.
-10. **Podpis:** sdílená část `signature`, která je ve všech e-mailech stejná. Obsahuje pozdrav, tým,
-    kontakt info@okla.cz a odkazy Doprava a platba · Reklamace · Vrácení zboží.
+10. **Podpis:** sdílená část `signature`, ve všech e-mailech stejná: „S přáním pěkného dne,“ a tučně
+    „Zákaznická podpora Okla.cz“, pod tím kontakt info@okla.cz a odkazy Doprava a platba · Reklamace ·
+    Vrácení zboží.
+11. **QR platba:** `#QR_CODE#` v bloku `<div class="okla-qr">` uprostřed boxu „Platba převodem“ s popiskem.
+    Blok `<style>` ho zvětší na 200 px; Gmail styl ignoruje a ukáže velikost, kterou dodá Shoptet.
 
 ## 6. Obrázky a ikony
 
 - Jen PNG nebo JPG s absolutní `https://` adresou, atributy `width` a `height`, `alt`
   a `style="display:block;border:0"`. Žádné SVG, žádné obrázky na pozadí, žádný text v obrázku.
-- Ikony leží v repozitáři v `public/v91/img/email/*.png` (96×96, zobrazené na 32 px, modrá `#0859d8`
-  na průhledném pozadí). Odkazují se přes jsDelivr s **pevným SHA commitu**, nikdy přes `@main`.
+- Ikony jsou **čisté linkové piktogramy** (tah 1,7 na mřížce 24, zakulacené konce) v modré `#0859d8`
+  na průhledném pozadí. Modrá zůstane vidět na bílé i v tmavém režimu; černá by tam zmizela.
+  - Leží v `public/v91/img/email/linka-*.png` (96×96, zobrazené na 32 px): truck, clipboard, chat,
+    return, shield, card.
+  - Odkazují se přes jsDelivr s **pevným SHA commitu** (`cf26f7e…`), nikdy přes `@main`.
+  - Starší plné ikony `ikona-*.png` se nepoužívají.
+- **Logo** je aktuální logo webu „okla.cz“ s obloukem (`docs/emaily/email-logo-okla.png`, 568×259
+  na bílém podkladu). Nahrává se v Shoptetu jako „Logo pro e-maily“. Staré logo se čtverečkem
+  (`email-logo.png`) se nepoužívá.
 
 ## 7. Odkazy
 
@@ -124,13 +136,13 @@ Zakázáno:
 
 - Gmail a Outlook tmavý režim vynucují inverzí barev, kterou nejde vypnout. Proto:
   - text nikdy nepatří do obrázku;
-  - ikony jsou středně modré na průhledném pozadí, takže jsou čitelné na bílé i na tmavé;
+  - linkové ikony a rámečky jsou modré, takže jsou čitelné na bílé i na tmavé;
   - tlačítko má plnou modrou výplň s bílým textem a inverzi přežije;
-  - štítky stavu mají světlou výplň a tmavý text, po inverzi naopak, a obojí je čitelné.
+  - štítky stavu jsou jen rámeček a text, bez výplně.
 - Test: každý e-mail se v náhledu zobrazí i s filtrem `invert(1) hue-rotate(180deg)` (simulace
   Gmailu a Outlooku) a zkontroluje se čitelnost.
-- **Logo** obalu nesmí mít průhledné pozadí s tmavými částmi: v tmavém režimu by na tmavém podkladu
-  zmizelo. Pro e-maily se nahrává `docs/emaily/email-logo-bile-pozadi.png` (logo na bílém podkladu).
+- **Logo** obalu nesmí mít průhledné pozadí s tmavými částmi: v tmavém režimu by zmizelo. Proto
+  `email-logo-okla.png` leží na bílém podkladu.
 - Odkazy, které vkládá Shoptet, a patička obalu mají barvu Moderny `#f5756c`. Každý fragment proto končí
   blokem `<style>a:not([style]),a[style*="f5756c"]{color:#0859d8 !important}</style>`. Klienti, kteří
   `<style>` v těle čtou (Apple Mail, iOS, Thunderbird, Outlook.com), je přebarví na modrou; Gmail je

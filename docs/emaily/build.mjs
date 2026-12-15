@@ -9,15 +9,15 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, 'out');
 const PREV = path.join(HERE, 'nahled');
 const BACKUP = path.resolve(HERE, '../../../../okla/Allegro_TVCmall_Handoff/eshop/zalohy/emaily');
-const ICON_SHA = 'd7ed701c70897899592be7715143b5df6dee6ea9';
-const ICON = n => `https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@${ICON_SHA}/public/v91/img/email/ikona-${n}.png`;
+const ICON_SHA = 'cf26f7e8556a1349a1c6f1b0932922de61a56c9f';
+const ICON = n => `https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@${ICON_SHA}/public/v91/img/email/linka-${n}.png`;
 const WEB = 'https://www.okla.cz';
 
 // ---------- tokeny ----------
 const C = {
-  ink: '#212121', text: '#4d4d4d', muted: '#6e6e6e', link: '#0859d8', cta: '#0571de',
-  tile: '#eef0f3', box: '#f5f6f8', line: '#dfe3e8',
-  okInk: '#2f6b00', okBg: '#e9f3e1', warnInk: '#8a4100', warnBg: '#fdf0e3',
+  ink: '#212121', text: '#212121', muted: '#4d4d4d', link: '#0859d8', cta: '#0571de',
+  edge: '#0859d8', line: '#dfe3e8',            // modré zaoblení dlaždic a boxů; šedá jen na tenké dělicí linky
+  okInk: '#2f6b00', warnInk: '#8a4100',
 };
 const FT = "'Open Sans',Arial,Helvetica,sans-serif";
 const FH = "Roboto,'Open Sans',Arial,Helvetica,sans-serif";
@@ -38,9 +38,9 @@ const meta = (left, right = '') =>
     `<td align="right" valign="bottom" style="padding:0 0 12px;border-bottom:1px solid ${C.line};${font(13, 20, C.muted)}">${right}</td></tr>`);
 
 const badge = (kind, text) => {
-  const [ink, bg] = kind === 'ok' ? [C.okInk, C.okBg] : [C.warnInk, C.warnBg];
+  const ink = kind === 'ok' ? C.okInk : C.warnInk;
   return `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:20px 0 0"><tr>` +
-    `<td style="background:${bg};border-radius:14px;padding:4px 12px;${font(13, 18, ink, 700)}">${text}</td></tr></table>`;
+    `<td style="border:1px solid ${ink};border-radius:14px;padding:3px 12px;${font(13, 18, ink, 700)}">${text}</td></tr></table>`;
 };
 
 const h1 = text => `<h1 style="margin:14px 0 10px;${font(24, 30, C.ink, 700, FH)}">${text}</h1>`;
@@ -56,12 +56,12 @@ const btn = (href, label) =>
     `<a href="${href}" style="display:inline-block;padding:14px 32px;${font(16, 20, '#ffffff', 700)};text-decoration:none;border-radius:8px">${label}</a>` +
     `</td></tr></table></td></tr>`);
 
-// tři šedé dlaždice; barva je na buňce, takže mají v řádku stejnou výšku
+// tři bílé dlaždice s modrým zaoblením; rámeček je na buňce, takže mají v řádku stejnou výšku
 const tiles = list =>
   T(`<tr><td style="padding:20px 0 4px">` +
     T('<tr>' + list.map((t, i) =>
       (i ? `<td width="8" style="width:8px;font-size:1px;line-height:1px">&nbsp;</td>` : '') +
-      `<td width="32%" align="center" valign="top" bgcolor="${C.tile}" style="width:32%;background:${C.tile};border-radius:10px;padding:14px 4px 12px">` +
+      `<td width="32%" align="center" valign="top" style="width:32%;border:1px solid ${C.edge};border-radius:10px;padding:14px 4px 12px">` +
       `<a href="${t.href}" style="display:block;text-decoration:none;color:${C.ink}">` +
       `<img src="${ICON(t.icon)}" width="32" height="32" alt="" style="display:block;margin:0 auto 8px;border:0;width:32px;height:32px">` +
       `<span style="${font(13, 17, C.ink, 700)}">${t.label}</span></a></td>`).join('') + '</tr>', 'border-collapse:separate') +
@@ -69,7 +69,7 @@ const tiles = list =>
 
 const box = (inner, m = '20px 0 0') =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:${m}"><tr>` +
-  `<td bgcolor="${C.box}" style="background:${C.box};border:1px solid ${C.line};border-radius:8px;padding:16px 18px">${inner}</td></tr></table>`;
+  `<td style="border:1px solid ${C.edge};border-radius:10px;padding:16px 18px">${inner}</td></tr></table>`;
 
 const kv = (rows, lw = 120) =>
   T(rows.map(([k, v]) =>
@@ -87,11 +87,12 @@ const cols2 = (x, y) =>
 
 // odkazy, které vkládá Shoptet (bez vlastního stylu) a patička obalu, dostávají barvu Moderny #f5756c;
 // kde klient čte <style> v těle (Apple Mail, iOS, Thunderbird), přebarvíme je na modrou Okla
-const linkFix = `<style>a:not([style]),a[style*="f5756c"]{color:${C.link} !important}</style>`;
+// a QR kód Shoptetu (#QR_CODE#) zvětšíme na 200 px
+const linkFix = `<style>a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important}</style>`;
 
 const SIGN_INNER =
-  `<p style="margin:0;${font(15, 23, C.text)}">S pozdravem</p>` +
-  `<p style="margin:0;${font(15, 23, C.ink, 700)}">Tým Okla.cz</p>` +
+  `<p style="margin:0;${font(15, 23, C.text)}">S přáním pěkného dne,</p>` +
+  `<p style="margin:0;${font(15, 23, C.ink, 700)}">Zákaznická podpora Okla.cz</p>` +
   `<p style="margin:12px 0 0;${font(13, 19, C.muted)}">Potřebujete poradit? Napište nám na ${a('mailto:info@okla.cz', 'info@okla.cz')} nebo přes ${a(WEB + '/kontakt/', 'kontaktní formulář')}.</p>` +
   `<p style="margin:6px 0 0;${font(13, 19, C.muted)}">${a(WEB + '/doprava-a-platba/', 'Doprava a&nbsp;platba')} &nbsp;·&nbsp; ${a(WEB + '/reklamacni-rad/', 'Reklamace')} &nbsp;·&nbsp; ${a(WEB + '/vraceni-zbozi-a-odstoupeni/', 'Vrácení zboží')}</p>`;
 const signBlock = inner => T(`<tr><td style="padding:24px 0 0;border-top:1px solid ${C.line}">${inner}</td></tr>`, 'margin:28px 0 0');
@@ -339,7 +340,8 @@ add({ kind: 'part', id: 18, code: 'affiliateBillingAddress', name: 'Část: Fakt
 add({ kind: 'part', id: 21, code: 'billingInfo', name: 'Část: Informace pro platbu převodem', body:
   box(h3('Platba převodem') + p('Celkovou částku pošlete na náš účet s&nbsp;těmito údaji:', { size: 14, lh: 21, m: '0 0 8px' }) +
     kv([['Číslo účtu', '<strong>#BANK_ACCOUNT#</strong>'], ['Variabilní symbol', '<strong>#VARIABLE_SYMBOL#</strong>']], 130) +
-    `<div style="margin:12px 0 0">#QR_CODE#</div>`) });
+    `<div class="okla-qr" style="margin:16px 0 0;text-align:center">#QR_CODE#</div>` +
+    `<p style="margin:6px 0 0;text-align:center;${font(13, 19, C.muted)}">QR kód naskenujte v&nbsp;aplikaci své banky.</p>`) });
 add({ kind: 'part', id: 22, code: 'changePasswordInfo', name: 'Část: Info o změně hesla', body:
   small(`Z&nbsp;bezpečnostních důvodů si prosím vygenerované heslo změňte na vlastní v&nbsp;${a('#ACCOUNT_SETTINGS_URL#', 'nastavení účtu')}.`, '12px 0 0') });
 
@@ -386,12 +388,14 @@ const SAMPLE = {
   '#DELIVERY_CITY#': 'Praha 1', '#DELIVERY_ZIP#': '110 00', '#DELIVERY_COUNTRY#': 'Česká republika',
   '#COMPANY#': '', '#COMPANY_ID#': '', '#VAT_ID#': '', '#STREET#': 'Dlouhá', '#HOUSE_NUMBER#': '12', '#CITY#': 'Praha 1', '#DISTRICT#': '',
   '#ZIP#': '110 00', '#COUNTRY#': 'Česká republika', '#REMARK#': '', '#BANK_ACCOUNT#': '123456789/0100', '#VARIABLE_SYMBOL#': '2026000123',
-  '#QR_CODE#': '<div style="width:120px;height:120px;background:#ddd;font:12px Arial;color:#555;text-align:center;line-height:120px">QR platba</div>',
+  '#QR_CODE#': '<img src="../qr-ukazka.png" width="120" height="120" alt="QR platba">',
   '#ACCOUNT_SETTINGS_URL#': 'https://www.okla.cz/klient/',
 };
 // bloky, které generuje Shoptet: napodobeniny podle náhledu obalu Moderna
 const wrapperRaw = fs.readFileSync(path.join(BACKUP, 'wrapper_moderna_nahled.html'), 'utf8');
-const oc = (() => { const i = wrapperRaw.indexOf('<h2>Obsah objednávky</h2>'); const s = wrapperRaw.indexOf('<p>', i) + 3; const t = wrapperRaw.indexOf('</p>\n    <h2>', s); return wrapperRaw.slice(s, t > 0 ? t : wrapperRaw.indexOf('<h2>', s)); })();
+// Okla není plátce DPH (admin: isVatPayer false), Shoptet tedy řádky s DPH nevypíše – v ukázce je vynecháme
+const oc = (() => { const i = wrapperRaw.indexOf('<h2>Obsah objednávky</h2>'); const s = wrapperRaw.indexOf('<p>', i) + 3; const t = wrapperRaw.indexOf('</p>\n    <h2>', s); return wrapperRaw.slice(s, t > 0 ? t : wrapperRaw.indexOf('<h2>', s)); })()
+  .replace(/Cena bez DPH[^<]*<br\s*\/?>\s*DPH[^<]*<br\s*\/?>/, '');
 const shoptetBtn = l => `<a href="#" style="display:inline-block;background:#008ddd;color:#fff;padding:12px 24px;border-radius:4px;font:bold 14px Arial;text-decoration:none">${l}</a>`;
 const BLOCKS = {
   '#TEMPLATE.orderContent#': oc, '#ABANDONED_CART#': oc, '#FAVORITE_PRODUCT#': oc,
@@ -413,7 +417,8 @@ function wrap(fragment, title) {
   // vložit obsah do karty Moderny místo ukázkového textu Shoptetu
   const i = wrapperRaw.indexOf('<h1>Objednávka na');
   const j = wrapperRaw.indexOf('</td>', wrapperRaw.indexOf('S přátelskými'));
-  return wrapperRaw.slice(0, i).replace('<title>Okla.cz</title>', `<title>${title}</title>`) + fragment + wrapperRaw.slice(j);
+  return wrapperRaw.slice(0, i).replace('<title>Okla.cz</title>', `<title>${title}</title>`)
+    .replace(/https:\/\/cdn\.myshoptet\.com\/usr\/www\.okla\.cz\/user\/logos\/email-logo\.png[^"]*/, '../email-logo-okla.png') + fragment + wrapperRaw.slice(j);
 }
 
 // ---------- výstup ----------
