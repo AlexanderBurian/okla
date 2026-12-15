@@ -21,9 +21,16 @@
   d.split('|').map(function(p){return '<path d="'+p+'"/>'}).join('')+'</svg>'}
  var IC={
   check:'M5 12.5l4.5 4.5L19 7',
-  copy:'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z|M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1',
-  help:'M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17z|M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.7|M12 17h.01'
+  copy:'M9 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1z|M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1'
  };
+ /* the help pictogram: a solid disc with the question mark cut out in white - filled shapes stay perfectly smooth at
+    small sizes (a thin outline looked rough); the mark is centred in the disc. Left out of the pixel snapping
+    (okla_pixel_grid.js / okla_pixel_snap.js): moved onto whole pixels, the disc's centre went from 12 to 13 and the mark
+    ended up off centre and rough */
+ var HELP='<svg class="okla-ty__helpic" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" shape-rendering="geometricPrecision" data-okla-nosnap data-okla-nogrid>'+
+  '<circle cx="12" cy="12" r="11" fill="currentColor"/>'+
+  '<path d="M9.3 9.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.2 1-1.2 1.8v.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<circle cx="12" cy="17.15" r="1.3" fill="#fff"/></svg>';
  /* the shop's bank account for payments by bank transfer */
  var BANK={iban:'CZ3203000000000361065328',account:'361065328/0300'};
  var QR_LIB='https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
@@ -134,7 +141,7 @@
     '</dl>';
   }
   html+='<a class="okla-ty__btn" href="/">Pokračovat v nákupu</a>'+
-   '<a class="okla-ty__help" href="/kontakt/">'+svg(IC.help)+'<span>Potřebujete s objednávkou pomoct? Napište nám</span></a>'+
+   '<a class="okla-ty__help" href="/kontakt/">'+HELP+'<span>Potřebujete s objednávkou pomoct? Napište nám</span></a>'+
   '</section>';
 
   var box=document.createElement('div');box.innerHTML=html;var sec=box.firstChild;

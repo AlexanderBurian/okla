@@ -78,7 +78,7 @@ html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__btn{display:flex!import
 html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__btn:is(:hover,:active,:focus){background:var(--ty-blue)!important;color:#fff!important}
 html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help{display:inline-flex!important;align-items:center!important;gap:6px!important;margin:18px 0 0!important;color:var(--ty-mute)!important;-webkit-text-fill-color:var(--ty-mute)!important;font:400 13px/1.35 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
 html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help:hover span{text-decoration:underline!important}
-html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help svg.okla-ty-ic{width:16px!important;height:16px!important;stroke-width:1.8!important}
+html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help svg.okla-ty__helpic{display:block!important;flex:none!important;width:18px!important;height:18px!important;overflow:visible!important;color:var(--ty-mute)!important;shape-rendering:geometricPrecision!important}
 
 @media(min-width:768px){
   html.okla-ty-page body :is(#content,.okla-co) .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){padding:56px 0 72px}

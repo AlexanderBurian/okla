@@ -281,7 +281,8 @@
  function noFloatingHeader() {
   var b = document.body, path = location.pathname;
   var no = inCheckout() || onProduct() || !!(b && b.classList.contains('type-category')) ||
-   /^\/(?:stav-objednavky|klient\/objednavky)(?:\/|$)/.test(path);
+   /^\/(?:stav-objednavky|klient\/objednavky|objednavka\/dekujeme)(?:\/|$)/.test(path) ||
+   !!(b && /(^|\s)in-dekujeme(\s|$)/.test(b.className));
   document.documentElement.classList.toggle('okla-m-no-sticky', no);
   return no;
  }
