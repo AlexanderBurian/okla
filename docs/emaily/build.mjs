@@ -153,7 +153,7 @@ const SIGN = blk('#EMAIL.signature#');            // sdílená část „Podpis 
 const SIGN_STATIC = signBlock(SIGN_INNER);         // kde akce proměnnou podpisu nemá
 
 const TILE = {
-  track: code => ({ icon: '01-sledovat-objednavku', label: 'Sledovat objednávku', href: `${WEB}/stav-objednavky/?code=${code}` }),
+  track: (code, status = '') => ({ icon: '01-sledovat-objednavku', label: 'Sledovat objednávku', href: `${WEB}/stav-objednavky/?code=${code}${status ? '&amp;status=' + status : ''}` }),
   orders: { icon: '02-upravit-objednavku', label: 'Moje objednávky', href: `${WEB}/klient/objednavky/` },
   support: { icon: '12-zakaznicka-podpora', label: 'Zákaznická podpora', href: `${WEB}/kontakt/` },
   ret: { icon: '08-vraceni-zbozi', label: 'Vrácení zboží', href: `${WEB}/vraceni-zbozi-a-odstoupeni/` },
@@ -363,19 +363,19 @@ add({ kind: 'status', id: '-3&id=1', code: 'status-vyrizena', name: 'Stav: Vyř�
     p('Dobrý den,<br>děkujeme, platbu za objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> jsme přijali.') +
     box(h3i('04-faktura', 'Faktura v&nbsp;příloze') + p('Fakturu najdete v&nbsp;příloze tohoto e-mailu ve formátu PDF.', { size: 14, lh: 21, m: '0' })) +
     p('O&nbsp;odeslání zásilky vás budeme informovat dalším e-mailem.') +
-    tiles([TILE.track('#ORDER_CODE#'), TILE.orders, TILE.support]) + SIGN_STATIC) });
+    tiles([TILE.track('#ORDER_CODE#', 'platba%20prijata'), TILE.orders, TILE.support]) + SIGN_STATIC) });
 add({ kind: 'status', id: '-2&id=2', code: 'status-vyrizuje-se', name: 'Stav: Vyřizuje se', aud: 'zakaznik',
   subject: 'Objednávku připravujeme – Okla.cz',
   body: end(pre('Vaši objednávku právě připravujeme.') + orderMeta('#ORDER_CODE#', '') + badge('prep', 'Připravujeme') +
     h1('Objednávku připravujeme') +
     p('Dobrý den,<br>vaši objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> právě připravujeme. Jakmile zásilku předáme dopravci, pošleme vám e-mail s&nbsp;odkazem na její sledování.') +
-    tiles([TILE.track('#ORDER_CODE#'), TILE.orders, TILE.support]) + SIGN_STATIC) });
+    tiles([TILE.track('#ORDER_CODE#', 'zpracovani'), TILE.orders, TILE.support]) + SIGN_STATIC) });
 add({ kind: 'status', id: '-4&id=5', code: 'status-stornovana', name: 'Stav: Stornována', aud: 'zakaznik',
   subject: 'Objednávka byla zrušena – Okla.cz',
   body: end(pre('Vaše objednávka byla zrušena.') + orderMeta('#ORDER_CODE#', '') + badge('bad', 'Zrušeno') +
     h1('Objednávka byla zrušena') +
     p('Dobrý den,<br>objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> jsme zrušili. Máte-li k&nbsp;ní jakýkoli dotaz, rádi vám pomůžeme.') +
-    tiles([TILE.track('#ORDER_CODE#'), TILE.orders, TILE.support]) + SIGN_STATIC) });
+    tiles([TILE.track('#ORDER_CODE#', 'zruseno'), TILE.orders, TILE.support]) + SIGN_STATIC) });
 
 // informační e-maily (posílají se ručně z objednávky)
 add({ kind: 'info', id: 1, code: 'info-doklad', name: 'Informační: Odeslání dokladu', aud: 'zakaznik',
