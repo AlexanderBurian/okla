@@ -10,6 +10,9 @@ const OUT = path.join(HERE, 'out');
 const PREV = path.join(HERE, 'nahled');
 const BACKUP = path.resolve(HERE, '../../../../okla/Allegro_TVCmall_Handoff/eshop/zalohy/emaily');
 const ICON_SHA = 'cf26f7e8556a1349a1c6f1b0932922de61a56c9f';
+const PIK_SHA = '6c77cbe7dd56b51354fc7b937019d20fcb25d7eb';
+// barevné piktogramy od uživatele (120×120, zobrazené 40–48 px), viz PRAVIDLA_EMAILY.md
+const PIK = n => `https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@${PIK_SHA}/public/v91/img/email/pikto-${n}.png`;
 const ICON = n => `https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@${ICON_SHA}/public/v91/img/email/linka-${n}.png`;
 const WEB = 'https://www.okla.cz';
 
@@ -17,7 +20,7 @@ const WEB = 'https://www.okla.cz';
 const C = {
   ink: '#1d1d1f', text: '#1d1d1f', muted: '#4d4d4d', link: '#0859d8', cta: '#0859d8',
   card: '#f5f5f7',                             // karta produktu a souhrn jako v mobilním košíku
-  edge: '#0859d8', line: '#dfe3e8',            // modré zaoblení dlaždic a boxů; šedá jen na tenké dělicí linky
+  line: '#dfe3e8',                              // tenké dělicí linky; modrý rámeček se nepoužívá nikde
   navy: '#00275a',                             // nadpisy sekcí a číslo objednávky v hlavičce (jako Alza)
 };
 const FT = "'Open Sans',Arial,Helvetica,sans-serif";
@@ -52,6 +55,9 @@ const badge = (kind, text) => `<p style="margin:18px 0 0;${font(15, 21, STATUS[k
 
 const h1 = text => `<h1 style="margin:14px 0 10px;${font(24, 30, C.ink, 700, FH)}">${text}</h1>`;
 const h2 = (text, line = true) => `<h2 style="margin:28px 0 12px;${line ? `padding:20px 0 0;border-top:1px solid ${C.line};` : ''}${font(19, 26, C.navy, 700, FH)}">${text}</h2>`;
+// nadpis boxu s piktogramem vlevo (jako dlaždice u Alzy)
+const h3i = (icon, text) => T(`<tr><td width="52" valign="middle" style="width:52px;padding:0 10px 10px 0"><img src="${PIK(icon)}" width="44" height="44" alt="" style="display:block;border:0;width:44px;height:44px"></td>` +
+  `<td valign="middle" style="padding:0 0 10px;${font(16, 22, C.ink, 700)}">${text}</td></tr>`);
 const h3 = text => `<p style="margin:0 0 6px;${font(15, 22, C.ink, 700)}">${text}</p>`;
 const p = (html, o = {}) => `<p style="margin:${o.m || '0 0 12px'};${font(o.size || 15, o.lh || 23, o.color || C.text)}${o.center ? ';text-align:center' : ''}">${html}</p>`;
 const small = (html, m = '0 0 12px') => p(html, { size: 13, lh: 19, color: C.muted, m });
@@ -65,19 +71,29 @@ const btn = (href, label) =>
     `</td></tr></table></td></tr>`);
 
 // tři bílé dlaždice s modrým zaoblením; rámeček je na buňce, takže mají v řádku stejnou výšku
+// dlaždice jako u Alzy: šedá plocha, piktogram vlevo, podtržený tučný odkaz vpravo.
+// Hybridně: na šířku 3 vedle sebe, na mobilu pod sebou (media dotaz v bloku stylu; bez stylu 184 px na střed).
+const tile = t =>
+  `<div class="okla-t" style="display:inline-block;vertical-align:top;width:100%;max-width:184px;text-align:left">` +
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr><td style="padding:0 4px 8px">` +
+  `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate"><tr>` +
+  `<td width="56" bgcolor="${C.card}" valign="middle" style="width:56px;background:${C.card};border-radius:14px 0 0 14px;padding:10px 0 10px 12px">` +
+  `<a href="${t.href}" style="display:block;text-decoration:none"><img src="${PIK(t.icon)}" width="44" height="44" alt="" style="display:block;border:0;width:44px;height:44px"></a></td>` +
+  `<td bgcolor="${C.card}" valign="middle" style="background:${C.card};border-radius:0 14px 14px 0;padding:10px 10px 10px 8px;height:44px">` +
+  `<a href="${t.href}" style="${font(14, 18, C.navy, 700)};text-decoration:underline">${t.label}</a></td>` +
+  `</tr></table></td></tr></table></div>`;   // odkaz zvlášť v buňkách: TinyMCE zahodí <a> obalující tabulku
 const tiles = list =>
-  T(`<tr><td style="padding:20px 0 4px">` +
-    T('<tr>' + list.map((t, i) =>
-      (i ? `<td width="8" style="width:8px;font-size:1px;line-height:1px">&nbsp;</td>` : '') +
-      `<td width="32%" align="center" valign="top" style="width:32%;border:1px solid ${C.edge};border-radius:14px;padding:14px 4px 12px">` +
-      `<a href="${t.href}" style="display:block;text-decoration:none;color:${C.ink}">` +
-      `<img src="${ICON(t.icon)}" width="32" height="32" alt="" style="display:block;margin:0 auto 8px;border:0;width:32px;height:32px">` +
-      `<span style="${font(13, 17, C.ink, 700)}">${t.label}</span></a></td>`).join('') + '</tr>', 'border-collapse:separate') +
-    `</td></tr>`);
+  `<div class="okla-tiles" style="margin:22px -4px 4px;font-size:0;line-height:0;text-align:center">${list.map(tile).join('')}</div>`;
 
-const box = (inner, m = '20px 0 0') =>
+// informační box: šedá plocha jako souhrn v košíku, volitelně piktogram vlevo
+const box = (inner, m = '20px 0 0', icon = '') =>
   `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;margin:${m}"><tr>` +
-  `<td style="border:1px solid ${C.edge};border-radius:14px;padding:16px 18px">${inner}</td></tr></table>`;
+  `<td bgcolor="${C.card}" style="background:${C.card};border-radius:14px;padding:16px 18px">` +
+  (icon ? T(`<tr><td width="60" valign="top" style="width:60px;padding:0 12px 0 0"><img src="${PIK(icon)}" width="48" height="48" alt="" style="display:block;border:0;width:48px;height:48px"></td>` +
+    `<td valign="top">${inner}</td></tr>`) : inner) +
+  `</td></tr></table>`;
+// piktogram nad nadpisem u e-mailů bez dlaždic a boxů
+const hero = icon => `<div style="margin:18px 0 -8px"><img src="${PIK(icon)}" width="56" height="56" alt="" style="display:block;border:0;width:56px;height:56px"></div>`;
 
 const kv = (rows, lw = 120) =>
   T(rows.map(([k, v]) =>
@@ -109,10 +125,10 @@ const ocCss =
   `${OC}{background:none !important;padding:0 !important}` +
   `${OC} td{border-top:0 !important}` +
   `${PROD}{background:${C.card};border-radius:14px;margin:0 0 8px !important;padding:6px 16px !important}` +
-  `${OC} .mj-column-per-23{width:80px !important;max-width:80px !important}` +
-  `${OC} .mj-column-per-23 td{width:68px !important;padding:6px 0 !important}` +
+  `${OC} .mj-column-per-23{width:124px !important;max-width:124px !important}` +   // velký obrázek jako u Alzy
+  `${OC} .mj-column-per-23 td{width:112px !important;padding:8px 0 !important}` +
   `${OC} .mj-column-per-23 img{mix-blend-mode:multiply;background:none !important}` +   // jako košík: bílé pozadí fotky splyne s šedou kartou
-  `${OC} .mj-column-per-77{width:calc(100% - 84px) !important;max-width:calc(100% - 84px) !important}` +
+  `${OC} .mj-column-per-77{width:calc(100% - 128px) !important;max-width:calc(100% - 128px) !important}` +
   `${OC} .mj-column-per-77 div{font-family:${FT} !important;font-size:13px !important;line-height:19px !important;color:${C.muted} !important}` +
   `${OC} .mj-column-per-77 strong,${OC} .mj-column-per-77 strong a{font-size:15px !important;line-height:20px !important;color:${C.ink} !important}` +
   `${OC} .mj-column-per-77 td[align="right"] div,${OC} .mj-column-per-77 td[align="right"] strong{font-size:18px !important;line-height:24px !important;color:${C.ink} !important}` +
@@ -122,7 +138,8 @@ const ocCss =
   `${SUMM} div{font-family:${FT} !important;font-size:14px !important;line-height:20px !important;color:${C.ink} !important}` +
   `${OC}>div:last-of-type strong{font-size:20px !important;line-height:28px !important;color:${C.link} !important}` +
   `${OC}>div:last-of-type td+td div,${OC}>div:last-of-type tr+tr div{font-size:12px !important;line-height:17px !important;color:${C.muted} !important}`;
-const linkFix = `<style>a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-oc a:not([style]){color:${C.ink} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important}${ocCss}</style>`;
+// jen světlá varianta: Apple Mail a iOS e-mail neztmaví (Gmail a Outlook ztmavují podle sebe, to obsah neovlivní)
+const linkFix = `<style>:root{color-scheme:light only;supported-color-schemes:light only}a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-oc a:not([style]){color:${C.ink} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important}@media (max-width:480px){.okla-t{display:block !important;max-width:none !important}}${ocCss}</style>`;
 
 const SIGN_INNER =
   `<p style="margin:0;${font(15, 23, C.text)}">S přáním pěkného dne,</p>` +
@@ -134,18 +151,20 @@ const SIGN = blk('#EMAIL.signature#');            // sdílená část „Podpis 
 const SIGN_STATIC = signBlock(SIGN_INNER);         // kde akce proměnnou podpisu nemá
 
 const TILE = {
-  track: code => ({ icon: 'truck', label: 'Stav objednávky', href: `${WEB}/stav-objednavky/?code=${code}` }),
-  orders: { icon: 'clipboard', label: 'Moje objednávky', href: `${WEB}/klient/objednavky/` },
-  support: { icon: 'chat', label: 'Podpora', href: `${WEB}/kontakt/` },
-  ret: { icon: 'return', label: 'Vrácení zboží', href: `${WEB}/vraceni-zbozi-a-odstoupeni/` },
-  claim: { icon: 'shield', label: 'Reklamace', href: `${WEB}/reklamacni-rad/` },
+  track: code => ({ icon: '01-sledovat-objednavku', label: 'Sledovat objednávku', href: `${WEB}/stav-objednavky/?code=${code}` }),
+  orders: { icon: '02-upravit-objednavku', label: 'Moje objednávky', href: `${WEB}/klient/objednavky/` },
+  support: { icon: '12-zakaznicka-podpora', label: 'Zákaznická podpora', href: `${WEB}/kontakt/` },
+  ret: { icon: '08-vraceni-zbozi', label: 'Vrácení zboží', href: `${WEB}/vraceni-zbozi-a-odstoupeni/` },
+  claim: { icon: '10-zaruka', label: 'Reklamace', href: `${WEB}/reklamacni-rad/` },
+  ship: { icon: '06-expedice', label: 'Doprava a platba', href: `${WEB}/doprava-a-platba/` },
+  terms: { icon: '09-bezpecny-nakup', label: 'Obchodní podmínky', href: `${WEB}/obchodni-podminky/` },
 };
 const orderMeta = (code, date) => meta(`Objednávka:&nbsp;<strong>${code}</strong>`, date ? `ze dne ${date}` : '');
 const addresses = (b = '#EMAIL.billingAddress#', s = '#EMAIL.shippingAddress#') =>
   h2('Fakturační a doručovací údaje') + cols2(h3('Fakturační údaje') + blk(b), h3('Doručovací údaje') + blk(s));
 const fallbackLink = v => small(`Tlačítko nefunguje? Zkopírujte do prohlížeče tento odkaz:<br>${a(v, v)}`, '4px 0 12px');
 const loginBox = (email = '#EMAIL#', pass = '#PASSWORD_LINK#') =>
-  box(h3('Přihlašovací údaje') + kv([['E-mail', email], ['Heslo', pass]], 80));
+  box(h3i('09-bezpecny-nakup', 'Přihlašovací údaje') + kv([['E-mail', email], ['Heslo', pass]], 80));
 const end = html => html + linkFix;
 
 // ---------- e-maily ----------
@@ -180,7 +199,7 @@ add({ kind: 'system', id: 8, code: 'registration', name: 'Oznámení o registrac
   subject: 'Vítejte na #WEBSITE_NAME# – registrace dokončena',
   body: end(pre('Váš účet na Okla.cz je připravený.') + badge('ok', 'Účet vytvořen') + h1('Vítejte na #WEBSITE_NAME#') +
     p('Dobrý den,<br>registrace proběhla úspěšně. Ve svém účtu uvidíte své objednávky a&nbsp;jejich stav a&nbsp;kontaktní údaje si tam můžete kdykoli upravit.') +
-    loginBox() + btn('#LOGIN_URL#', 'Přejít do účtu') + SIGN) });
+    loginBox() + btn('#LOGIN_URL#', 'Přejít do účtu') + tiles([TILE.orders, TILE.ship, TILE.support]) + SIGN) });
 
 add({ kind: 'system', id: 46, code: 'registrationWithAuthorization', name: 'Oznámení o čekající autorizaci zákazníka', aud: 'zakaznik',
   subject: 'Registraci jsme přijali – #WEBSITE_NAME#',
@@ -198,11 +217,11 @@ add({ kind: 'system', id: 23, code: 'registrationConfirmed', name: 'Oznámení s
   subject: 'Váš účet je schválený – #WEBSITE_NAME#',
   body: end(pre('Registraci jsme schválili, můžete se přihlásit.') + badge('ok', 'Schváleno') + h1('Váš účet je schválený') +
     p('Dobrý den,<br>vaši registraci na #WEBSITE_NAME# jsme schválili. Teď se můžete přihlásit a&nbsp;nakupovat. Kontaktní údaje si můžete kdykoli upravit ve svém účtu.') +
-    loginBox() + btn('#LOGIN_URL#', 'Přihlásit se') + SIGN) });
+    loginBox() + btn('#LOGIN_URL#', 'Přihlásit se') + tiles([TILE.orders, TILE.ship, TILE.support]) + SIGN) });
 
 add({ kind: 'system', id: 16, code: 'forgottenPassword', name: 'Zapomenuté heslo', aud: 'zakaznik',
   subject: 'Nastavení nového hesla – #WEBSITE_NAME#',
-  body: end(pre('Nové heslo si nastavíte jedním kliknutím.') + h1('Nastavte si nové heslo') +
+  body: end(pre('Nové heslo si nastavíte jedním kliknutím.') + hero('09-bezpecny-nakup') + h1('Nastavte si nové heslo') +
     p('Dobrý den,<br>obdrželi jsme žádost o&nbsp;nové heslo k&nbsp;vašemu účtu na #WEBSITE_NAME#. Pokračujte tlačítkem níže.') +
     btn('#REBUILD_URL#', 'Nastavit nové heslo') + fallbackLink('#REBUILD_URL#') +
     p('Pokud jste o&nbsp;nové heslo nežádali, tento e-mail ignorujte – vaše heslo zůstane beze změny.', { size: 14, lh: 21 }) + SIGN) });
@@ -231,7 +250,7 @@ for (const [id, code, name, what, label] of [
 
 add({ kind: 'system', id: 19, code: 'newsletterRegistration', name: 'Přihlášení k odběru newsletteru', aud: 'zakaznik',
   subject: 'Odběr novinek potvrzen – #WEBSITE_NAME#',
-  body: end(pre('Přihlášení k odběru novinek je hotové.') + badge('ok', 'Přihlášeno') + h1('Děkujeme za přihlášení k odběru') +
+  body: end(pre('Přihlášení k odběru novinek je hotové.') + hero('11-email') + badge('ok', 'Přihlášeno') + h1('Děkujeme za přihlášení k odběru') +
     p('Dobrý den,<br>e-mail #EMAIL# jsme přidali do odběru novinek z&nbsp;#WEBSITE_NAME#.') +
     p(`Odběr můžete kdykoli zrušit: ${a('#UNSUBSCRIBE_URL#', 'odhlásit odběr novinek')}.`, { size: 14, lh: 21 }) + SIGN_STATIC) });
 
@@ -239,7 +258,8 @@ add({ kind: 'system', id: 17, code: 'discountCoupon', name: 'Slevový kupón', a
   subject: 'Slevový kupón na další nákup – #WEBSITE_NAME#',
   body: end(pre('Posíláme vám slevový kupón na další nákup.') + h1('Máte slevu na další nákup') +
     p('Dobrý den,<br>posíláme vám slevový kupón na další nákup na #WEBSITE_NAME#. Kód zadejte v&nbsp;košíku.') +
-    box(`<p style="margin:0;text-align:center;${font(13, 19, C.muted)}">Kód kupónu</p>` +
+    box(`<img src="${PIK('15-refundace')}" width="56" height="56" alt="" style="display:block;border:0;width:56px;height:56px;margin:0 auto 6px">` +
+      `<p style="margin:0;text-align:center;${font(13, 19, C.muted)}">Kód kupónu</p>` +
       `<p style="margin:4px 0 14px;text-align:center;${font(26, 34, C.ink, 700, FH)};letter-spacing:2px">#COUPON_CODE#</p>` +
       kv([['Sleva', '<strong>#COUPON_DISCOUNT#</strong>'], ['Platí od', '#COUPON_VALID_FROM#'], ['Platí do', '#COUPON_VALID_UNTIL#'], ['Použitelnost', '#COUPON_USABILITY#']], 100)) +
     btn(WEB + '/', 'Nakupovat na Okla.cz') + SIGN) });
@@ -257,7 +277,7 @@ add({ kind: 'system', id: 15, code: 'affiliateRegistration', name: 'Oznámení o
 
 add({ kind: 'system', id: 24, code: 'verifyEmail', name: 'Ověřit e-mail', aud: 'zakaznik',
   subject: 'Ověřte svůj e-mail – #WEBSITE_NAME#',
-  body: end(pre('Potvrďte jedním kliknutím, že e-mail patří vám.') + h1('Ověřte svůj e-mail') +
+  body: end(pre('Potvrďte jedním kliknutím, že e-mail patří vám.') + hero('11-email') + h1('Ověřte svůj e-mail') +
     p('Dobrý den,<br>potvrďte prosím, že tato e-mailová adresa patří vám. Odkaz platí jeden den.') +
     btn('#VERIFICATION_URL#', 'Ověřit e-mail') + fallbackLink('#VERIFICATION_URL#') + SIGN) });
 
@@ -278,7 +298,7 @@ add({ kind: 'system', id: 36, code: 'abandonedCart', name: 'Opuštěný košík'
   body: end(pre('Zboží v košíku jsme vám uložili.') + h1('Váš košík na vás čeká') +
     p('Dobrý den,<br>nedávno jste si do košíku vložili zboží, ale objednávku jste nedokončili. Košík jsme vám uložili:') +
     card('#ABANDONED_CART#') + btn('#CART_URL#', 'Dokončit objednávku') +
-    small(`Máte k&nbsp;produktu otázku? Napište nám na ${a('mailto:info@okla.cz', 'info@okla.cz')}.`, '8px 0 0') + SIGN) });
+    tiles([TILE.ship, TILE.terms, TILE.support]) + SIGN) });
 
 add({ kind: 'system', id: 40, code: 'productRatingConfirm', name: 'Oznámení o přijatém hodnocení zákazníkovi', aud: 'zakaznik',
   subject: 'Děkujeme za hodnocení – #WEBSITE_NAME#',
@@ -291,6 +311,7 @@ add({ kind: 'system', id: 50, code: 'requestForPayments', name: 'Výzva k platb�
     h1('Dokončete platbu') +
     p('Dobrý den,<br>objednávka č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> ze dne #ORDER_DATE# zatím není zaplacená. Zaplatit ji můžete online přes platební bránu tlačítkem níže.') +
     `<div style="margin:20px 0 8px;text-align:center">#SHOPTET_PAY_ONLINE_PAYMENT_BUTTON#</div>` +
+    tiles([TILE.track('#ORDER_CODE#'), TILE.orders, TILE.support]) +
     h2('Vaše objednávka', false) + orderList() + SIGN_STATIC) });
 
 const shipped = (orderVar, shipVar, detailVar) =>
@@ -299,7 +320,7 @@ const shipped = (orderVar, shipVar, detailVar) =>
   h1('Vaše zásilka je na cestě') +
   p(`Dobrý den,<br>zásilku č.&nbsp;${shipVar} z&nbsp;objednávky č.&nbsp;${orderVar} jsme právě předali dopravci. Můžete se těšit na doručení.`) +
   btn(`${WEB}/stav-objednavky/?code=${orderVar}&amp;status=expedovano&amp;t=${shipVar}`, 'Sledovat zásilku') +
-  `<div style="margin:4px 0 0;text-align:center;${font(13, 19, C.muted)}">Sledování přímo u&nbsp;dopravce: ${detailVar}</div>` +
+  box(h3i('07-sledovani-zasilky', 'Sledování u&nbsp;dopravce') + `<p style="margin:0;${font(14, 21, C.ink)};word-break:break-all">${detailVar}</p>`, '12px 0 0') +
   tiles([TILE.ret, TILE.claim, TILE.support]);
 
 add({ kind: 'system', id: 52, code: 'sentShipment', name: 'Odeslaná zásilka', aud: 'zakaznik',
@@ -311,7 +332,7 @@ add({ kind: 'system', id: 68, code: 'sentReturnShipment', name: 'Odeslaný ští
   body: end(pre('Štítek pro vrácení zásilky najdete v příloze.') + meta(`Objednávka:&nbsp;<strong>#ORDER_NUMBER#</strong>`, 'zásilka #SHIPMENT_NUMBER#') +
     h1('Štítek pro vrácení zásilky') +
     p('Dobrý den,<br>k&nbsp;objednávce č.&nbsp;#ORDER_NUMBER# jsme pro vás připravili štítek pro vrácení zásilky. Najdete ho v&nbsp;příloze tohoto e-mailu.') +
-    box(h3('Jak postupovat') + kv([['1.', 'Štítek vytiskněte.'], ['2.', 'Nalepte ho na zásilku.'], ['3.', 'Zásilku předejte dopravci.']], 28) +
+    box(h3i('08-vraceni-zbozi', 'Jak postupovat') + kv([['1.', 'Štítek vytiskněte.'], ['2.', 'Nalepte ho na zásilku.'], ['3.', 'Zásilku předejte dopravci.']], 28) +
       `<p style="margin:10px 0 0;${font(13, 19, C.muted)}">Číslo zásilky: <strong style="color:${C.ink}">#SHIPMENT_NUMBER#</strong></p>`) + SIGN) });
 
 add({ kind: 'system', id: 59, code: 'orderStorefrontDetail', name: 'Detail objednávky pro zákazníka', aud: 'zakaznik',
@@ -324,6 +345,7 @@ add({ kind: 'system', id: 62, code: 'orderWithdrawalCustomer', name: 'Oznámení
   subject: 'Žádost o vrácení #ORDER_WITHDRAWAL_CODE# přijata – #WEBSITE_NAME#',
   body: end(pre('Vaši žádost o vrácení zboží jsme přijali.') + badge('ok', 'Přijato') + h1('Žádost o&nbsp;vrácení jsme přijali') +
     p('Dobrý den,<br>potvrzujeme, že jsme přijali vaši žádost o&nbsp;vrácení zboží (odstoupení od kupní smlouvy) podanou přes náš on-line formulář.') +
+    tiles([TILE.ret, TILE.orders, TILE.support]) +
     h2('Souhrn žádosti') + blk('#TEMPLATE.orderWithdrawal#') + SIGN) });
 
 add({ kind: 'system', id: 65, code: 'orderWithdrawalAdmin', name: 'Oznámení o vrácení zboží pro admina', aud: 'obchod',
@@ -336,7 +358,8 @@ add({ kind: 'status', id: '-3&id=1', code: 'status-vyrizena', name: 'Stav: Vyř�
   subject: 'Platba přijata, faktura k objednávce – Okla.cz',
   body: end(pre('Platbu jsme přijali, fakturu najdete v příloze.') + orderMeta('#ORDER_CODE#', '') + badge('ok', 'Zaplaceno') +
     h1('Platbu jsme přijali') +
-    p('Dobrý den,<br>děkujeme, platbu za objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> jsme přijali. Fakturu najdete v&nbsp;příloze tohoto e-mailu ve formátu PDF.') +
+    p('Dobrý den,<br>děkujeme, platbu za objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> jsme přijali.') +
+    box(h3i('04-faktura', 'Faktura v&nbsp;příloze') + p('Fakturu najdete v&nbsp;příloze tohoto e-mailu ve formátu PDF.', { size: 14, lh: 21, m: '0' })) +
     p('O&nbsp;odeslání zásilky vás budeme informovat dalším e-mailem.') +
     tiles([TILE.track('#ORDER_CODE#'), TILE.orders, TILE.support]) + SIGN_STATIC) });
 add({ kind: 'status', id: '-2', code: 'status-vyrizuje-se', name: 'Stav: Vyřizuje se (NOVÝ – zatím se neposílá)', aud: 'zakaznik', optional: true,
@@ -350,16 +373,17 @@ add({ kind: 'status', id: '-4', code: 'status-stornovana', name: 'Stav: Stornov�
   body: end(pre('Vaše objednávka byla zrušena.') + orderMeta('#ORDER_CODE#', '') + badge('bad', 'Zrušeno') +
     h1('Objednávka byla zrušena') +
     p('Dobrý den,<br>objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> jsme zrušili.') +
-    p(`Pokud jste ji už zaplatili nebo k&nbsp;ní máte otázku, napište nám na ${a('mailto:info@okla.cz', 'info@okla.cz')}.`) + SIGN_STATIC) });
+    box(h3i('15-refundace', 'Už jste zaplatili?') + p(`Peníze vám vrátíme. Pokud máte k&nbsp;objednávce otázku, napište nám na ${a('mailto:info@okla.cz', 'info@okla.cz')}.`, { size: 14, lh: 21, m: '0' })) +
+    tiles([TILE.orders, TILE.support]) + SIGN_STATIC) });
 
 // informační e-maily (posílají se ručně z objednávky)
 add({ kind: 'info', id: 1, code: 'info-doklad', name: 'Informační: Odeslání dokladu', aud: 'zakaznik',
   subject: 'Doklad z Okla.cz',
-  body: end(pre('V příloze posíláme doklad.') + h1('Posíláme vám doklad') +
+  body: end(pre('V příloze posíláme doklad.') + hero('04-faktura') + h1('Posíláme vám doklad') +
     p('Dobrý den,<br>v&nbsp;příloze vám posíláme #DOCUMENT_TYPE# č.&nbsp;<strong style="color:#212121">#DOCUMENT_NUMBER#</strong>.') + SIGN) });
 add({ kind: 'info', id: 10, code: 'info-dekujeme', name: 'Informační: Děkujeme za Váš nákup', aud: 'zakaznik',
   subject: 'Děkujeme za nákup – Okla.cz',
-  body: end(pre('Kopii dokladu k nákupu najdete v příloze.') + h1('Děkujeme za nákup') +
+  body: end(pre('Kopii dokladu k nákupu najdete v příloze.') + hero('04-faktura') + h1('Děkujeme za nákup') +
     p('Dobrý den,<br>v&nbsp;příloze vám posíláme kopii dokladu k&nbsp;vašemu nákupu. Těšíme se na vaši další návštěvu.') + SIGN) });
 add({ kind: 'info', id: 13, code: 'info-zasilka', name: 'Informační: Odeslaná zásilka', aud: 'zakaznik',
   subject: 'Zásilka je na cestě – #WEBSITE_NAME#',
@@ -378,7 +402,7 @@ add({ kind: 'part', id: 18, code: 'affiliateBillingAddress', name: 'Část: Fakt
   ['Jméno', '#FULL_NAME#'], ['Ulice', '#STREET#'], ['Obec', '#ZIP# #CITY#'], ['E-mail', '#EMAIL#'], ['Telefon', '#PHONE#'],
   ['Firma', '#COMPANY#'], ['IČ', '#COMPANY_ID#'], ['DIČ', '#VAT_ID#']], L) });
 add({ kind: 'part', id: 21, code: 'billingInfo', name: 'Část: Informace pro platbu převodem', body:
-  box(h3('Platba převodem') + p('Celkovou částku pošlete na náš účet s&nbsp;těmito údaji:', { size: 14, lh: 21, m: '0 0 8px' }) +
+  box(h3i('05-platba', 'Platba převodem') + p('Celkovou částku pošlete na náš účet s&nbsp;těmito údaji:', { size: 14, lh: 21, m: '0 0 8px' }) +
     kv([['Číslo účtu', '<strong>#BANK_ACCOUNT#</strong>'], ['Variabilní symbol', '<strong>#VARIABLE_SYMBOL#</strong>']], 130) +
     `<div class="okla-qr" style="margin:16px 0 0;text-align:center">#QR_CODE#</div>` +
     `<p style="margin:6px 0 0;text-align:center;${font(13, 19, C.muted)}">QR kód naskenujte v&nbsp;aplikaci své banky.</p>`) });
@@ -481,19 +505,18 @@ for (const m of manifest) {
 }
 fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(manifest.map(({ used, body, ...r }) => r), null, 2));
 
-// galerie: každý e-mail na 640 / 375 / 320 px a simulace vynuceného tmavého režimu
+// galerie: každý e-mail na 640 / 375 / 320 px (jen světlá varianta)
 const opt = manifest.map(m => `<option value="${m.code}">${m.kind === 'part' ? '⋯ ' : ''}${m.name}${m.aud === 'obchod' ? ' (obchodu)' : ''}</option>`).join('');
 fs.writeFileSync(path.join(PREV, 'index.html'), `<!doctype html><html lang="cs"><meta charset="utf-8"><title>Okla.cz – e-maily</title>
 <style>body{margin:0;font:14px/1.4 'Open Sans',Arial,sans-serif;background:#e6ebf2;color:#212121}header{position:sticky;top:0;background:#fff;padding:12px 20px;border-bottom:1px solid #dfe3e8;display:flex;gap:16px;align-items:center;z-index:2}
 select{font:inherit;padding:6px 8px;border:1px solid #c8cfd8;border-radius:8px;max-width:520px}main{display:flex;gap:20px;padding:20px;align-items:flex-start;overflow-x:auto}
-figure{margin:0}figcaption{font-weight:700;margin:0 0 6px}iframe{border:0;background:#fff;box-shadow:0 0 7px rgba(0,0,0,.16);border-radius:8px}.dark iframe{filter:invert(1) hue-rotate(180deg)}#subj{color:#4d4d4d}</style>
+figure{margin:0}figcaption{font-weight:700;margin:0 0 6px}iframe{border:0;background:#fff;box-shadow:0 0 7px rgba(0,0,0,.16);border-radius:8px}#subj{color:#4d4d4d}</style>
 <header><strong>E-maily Okla.cz</strong><select id="s">${opt}</select><span id="subj"></span></header>
 <main><figure><figcaption>PC (640 px)</figcaption><iframe id="a" width="640" height="1400"></iframe></figure>
 <figure><figcaption>Mobil 375 px</figcaption><iframe id="b" width="375" height="1400"></iframe></figure>
-<figure><figcaption>Mobil 320 px</figcaption><iframe id="c" width="320" height="1400"></iframe></figure>
-<figure class="dark"><figcaption>Vynucený tmavý režim (Gmail/Outlook)</figcaption><iframe id="d" width="375" height="1400"></iframe></figure></main>
+<figure><figcaption>Mobil 320 px</figcaption><iframe id="c" width="320" height="1400"></iframe></figure></main>
 <script>const M=${JSON.stringify(Object.fromEntries(manifest.map(m => [m.code, m.subject || ''])))};
-const s=document.getElementById('s');function go(){const c=s.value;for(const i of 'abcd')document.getElementById(i).src=c+'.html';document.getElementById('subj').textContent=M[c]?'Předmět: '+M[c]:'';location.hash=c}
+const s=document.getElementById('s');function go(){const c=s.value;for(const i of 'abc')document.getElementById(i).src=c+'.html';document.getElementById('subj').textContent=M[c]?'Předmět: '+M[c]:'';location.hash=c}
 s.onchange=go;if(location.hash)s.value=location.hash.slice(1);go();</script></html>`);
 // postup vložení do Shoptetu (jeden řádek na e-mail)
 const ADMIN = { system: id => `/admin/detail-emailu-systemove-akce/?id=${id}`, status: id => `/admin/sablony-emailu-objednavky-detail/?statusId=${id}`,

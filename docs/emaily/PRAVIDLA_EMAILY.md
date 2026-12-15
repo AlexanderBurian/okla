@@ -34,7 +34,7 @@ a části šablon. Každý nový nebo upravený e-mail se staví z komponent ní
 
 ## 2. Barvy (z `public/v91/core/okla_tokens.css`; upraveno podle zadání 2026-12-15)
 
-E-mail je **bílý**: žádné šedé plochy. Struktura se dělá **modrým zaoblením** (rámečkem), ne pozadím.
+E-mail je **bílý**. Struktura se dělá jednou světle šedou plochou `#f5f5f7` se zaoblením 14 px (jako mobilní košík okla.cz), nikdy rámečkem.
 
 | Role | Hodnota | Použití |
 |---|---|---|
@@ -42,15 +42,15 @@ E-mail je **bílý**: žádné šedé plochy. Struktura se dělá **modrým zaob
 | Nadpisy sekcí | `#00275a` | H2 („Vaše objednávka“…) a údaj v hlavičce vpravo, jako u Alzy |
 | Popisky | `#4d4d4d` | meta řádek, popisky v tabulkách, malý text (téměř černá, 8,5 : 1) |
 | Odkaz | `#0859d8` | odkazy, linkové ikony |
-| Modré zaoblení | `#0859d8`, 1 px, rádius 14 px | dlaždice a boxy (platba, kupón, přihlášení, postup), bílé uvnitř |
 | Hlavní tlačítko | `#0859d8`, text `#ffffff`, kapsle (rádius 999 px), přes celou šířku, 17 px tučně | jako „Pokračovat“ v mobilním košíku; jedno na e-mail |
-| Karta produktu | `#f5f5f7`, rádius 14 px, bez rámečku | **jen** seznam produktů a jeho souhrn (jako 1. krok košíku na mobilu); nikde jinde šedá plocha |
+| Šedá plocha | `#f5f5f7`, rádius 14 px, bez rámečku | karty produktů, souhrn, dlaždice a info boxy (jako mobilní košík) |
 | Cena celkem | `#0859d8`, 20 px tučně | jako „K úhradě“ v košíku |
 | Dělicí linka | `#dfe3e8`, 1 px | pod meta řádkem, nad sekcemi, nad podpisem |
 | Stav | barevný tučný text 15 px nad H1, bez rámečku a výplně (jako „Připravujeme“ u Alzy) | oranžová `#b35400` Připravujeme / Čeká na platbu / Čeká na schválení; zelená `#2f800a` Odesláno / Zaplaceno / Schváleno; modrá `#0859d8` nové zprávy pro obchod; červená `#c51718` Zrušeno |
 
 Zakázáno:
-- šedé nebo barevné pozadí dlaždic a boxů (šedá `#f5f5f7` patří jen kartám produktů);
+- **modrý rámeček (outline) kdekoli**: plochy jsou jen šedé `#f5f5f7` bez rámečku (rozhodnutí 2026-12-15);
+- jiná šedá nebo barevná výplň než `#f5f5f7` a modré tlačítko;
 - `#0094e7` samotné;
 - text na žluté jiný než černý;
 - šedý text světlejší než `#4d4d4d`;
@@ -98,10 +98,18 @@ Zakázáno:
 4. **H1 a úvodní odstavec:** oslovení „Dobrý den,“ a dvě až tři věty o tom, co se stalo a co bude dál.
 5. **Hlavní tlačítko:** modrá kapsle přes celou šířku jako na mobilním webu, buňka `bgcolor`
    s odkazem `display:block` uvnitř (funguje i bez CSS), výška 54 px, nejvýš jedno na e-mail.
-6. **Dlaždice:** tři bílé dlaždice s modrým zaoblením, linkovou ikonou 32 px a černým popiskem. Jsou to odkazy na rozcestník
-   (sledování, moje objednávky, podpora…).
+6. **Dlaždice (jako u Alzy):** šedá plocha, barevný piktogram 44 px vlevo, vpravo tučný podtržený
+   odkaz `#00275a` 14 px. Na šířku tři vedle sebe (max. 184 px), na mobilu pod sebou přes celou šířku
+   (media dotaz v bloku stylu; Gmail ho nečte a dá je pod sebe po 184 px na střed). Odkaz je zvlášť
+   na piktogramu a zvlášť na textu: TinyMCE odkaz obalující tabulku zahodí. Sady:
+   objednávka a stavy: Sledovat objednávku · Moje objednávky · Zákaznická podpora;
+   odeslání: Vrácení zboží · Reklamace · Zákaznická podpora; registrace: Moje objednávky · Doprava
+   a platba · Zákaznická podpora; opuštěný košík: Doprava a platba · Obchodní podmínky · Zákaznická podpora.
 7. **H2 sekce** s linkou nahoře pro oddělení bloků.
-8. **Info box:** bílý box s modrým zaoblením pro platební údaje, kupón a přihlašovací údaje.
+8. **Info box:** šedá plocha s nadpisem, před kterým je piktogram 44 px (`h3i`): Platba převodem (05),
+   Přihlašovací údaje (09), Jak postupovat (08), Sledování u dopravce (07), Faktura v příloze (04),
+   Už jste zaplatili? (15). Kupón má piktogram 56 px na střed. E-maily bez dlaždic a boxů mají
+   piktogram 56 px nad nadpisem (`hero`): ověření e-mailu a newsletter (11), nové heslo (09), doklad (04).
 9. **Tabulka popisek–hodnota:** popisek `#6e6e6e` 13 px (šířka 120 px, v adresách 80 px), hodnota `#212121` 15 px.
 10. **Podpis:** sdílená část `signature`, ve všech e-mailech stejná: „S přáním pěkného dne,“ a tučně
     „Zákaznická podpora Okla.cz“, pod tím kontakt info@okla.cz a odkazy Doprava a platba · Reklamace ·
@@ -120,12 +128,15 @@ Zakázáno:
 
 - Jen PNG nebo JPG s absolutní `https://` adresou, atributy `width` a `height`, `alt`
   a `style="display:block;border:0"`. Žádné SVG, žádné obrázky na pozadí, žádný text v obrázku.
-- Ikony jsou **čisté linkové piktogramy** (tah 1,7 na mřížce 24, zakulacené konce) v modré `#0859d8`
-  na průhledném pozadí. Modrá zůstane vidět na bílé i v tmavém režimu; černá by tam zmizela.
-  - Leží v `public/v91/img/email/linka-*.png` (96×96, zobrazené na 32 px): truck, clipboard, chat,
-    return, shield, card.
-  - Odkazují se přes jsDelivr s **pevným SHA commitu** (`cf26f7e…`), nikdy přes `@main`.
-  - Starší plné ikony `ikona-*.png` se nepoužívají.
+- **Piktogramy** jsou barevné 3D ikony od uživatele (`D:\Okla-retro-15-piktogramu.zip`, 512 px):
+  `public/v91/img/email/pikto-NN-nazev.png`, oříznuté a zmenšené na 120×120, zobrazené 40–56 px,
+  přes jsDelivr s pevným SHA (`@6c77cbe…`). 01 sledovat objednávku, 02 upravit objednávku (= Moje
+  objednávky), 03 stornovat objednávku, 04 faktura, 05 platba, 06 expedice (= Doprava a platba),
+  07 sledování zásilky, 08 vrácení zboží, 09 bezpečný nákup, 10 záruka (= Reklamace), 11 e-mail,
+  12 zákaznická podpora, 13 výměna zboží, 14 termín doručení, 15 refundace.
+  - 03, 13 a 14 zatím nikde nejsou: Shoptet nemá zákaznické storno, výměnu ani termín doručení
+    jako proměnnou. Odkaz na neexistující funkci se nevymýšlí.
+  - Linkové ikony `linka-*.png` a plné `ikona-*.png` se už nepoužívají.
 - **Logo** je aktuální logo webu „okla.cz“ s obloukem, v hlavičce vlevo nahoře:
   `public/v91/img/email/logo-okla-email.png` (348×148 na bílém podkladu, zobrazené 116×49, jsDelivr
   `@bd171dc…`). „Logo pro e-maily“ v Shoptetu se nahradí průhledným `docs/emaily/email-logo-prazdne.png`.
@@ -147,22 +158,15 @@ Zakázáno:
   - `/klient/objednavky/` (přesměruje na přihlášení)
   - `/kosik/`
 
-## 8. Tmavý režim
+## 8. Jen světlá varianta
 
-- Gmail a Outlook tmavý režim vynucují inverzí barev, kterou nejde vypnout. Proto:
-  - text nikdy nepatří do obrázku;
-  - linkové ikony a rámečky jsou modré, takže jsou čitelné na bílé i na tmavé;
-  - tlačítko má plnou modrou výplň s bílým textem a inverzi přežije;
-  - štítky stavu jsou jen rámeček a text, bez výplně.
-- Test: každý e-mail se v náhledu zobrazí i s filtrem `invert(1) hue-rotate(180deg)` (simulace
-  Gmailu a Outlooku) a zkontroluje se čitelnost.
-- **Logo** nesmí mít průhledné pozadí s tmavými částmi: v tmavém režimu by zmizelo. Proto
-  `logo-okla-email.png` leží na bílém podkladu. Karty produktů `#f5f5f7` se v tmavém režimu převrátí
-  na tmavě šedé a text zůstane čitelný (ověřeno simulací).
-- Odkazy, které vkládá Shoptet, a patička obalu mají barvu Moderny `#f5756c`. Každý fragment proto končí
-  blokem `<style>a:not([style]),a[style*="f5756c"]{color:#0859d8 !important}</style>`. Klienti, kteří
-  `<style>` v těle čtou (Apple Mail, iOS, Thunderbird, Outlook.com), je přebarví na modrou; Gmail je
-  nechá lososové. Naše vlastní odkazy mají barvu vždy inline.
+- E-maily mají jedinou, pevnou bílou variantu; tmavá se nenavrhuje ani netestuje (rozhodnutí 2026-12-15).
+- Blok stylu začíná `:root{color-scheme:light only;supported-color-schemes:light only}`. Apple Mail
+  a iOS pak e-mail neztmaví. Gmail a Outlook ztmavují podle nastavení uživatele samy a obsah e-mailu
+  jim to zakázat neumí; proto logo leží na bílém podkladu a text nikdy není v obrázku.
+- Odkazy, které vkládá Shoptet, a patička obalu mají barvu Moderny `#f5756c`. Blok stylu je přebarví
+  na `#0859d8` (Apple Mail, iOS, Thunderbird, Outlook.com); Gmail je nechá lososové. Naše vlastní
+  odkazy mají barvu vždy inline.
 
 ## 9. Předměty
 
@@ -176,7 +180,7 @@ Zakázáno:
    - `docs/emaily/out/*.html`: fragment k vložení do Shoptetu;
    - `docs/emaily/nahled/*.html`: náhled v obalu Moderna s ukázkovými daty;
    - `docs/emaily/nahled/index.html`: galerie.
-2. Zkontroluj náhled na 640, 375 a 320 px a v tmavém režimu (galerie `nahled/index.html`). Kontrola
+2. Zkontroluj náhled na 640, 375 a 320 px (galerie `nahled/index.html`). Kontrola
    `lint` musí projít bez chyb. Hlídá proměnné mimo originál, `#0094e7`, MSO podmínky, flex/grid,
    obrázky bez rozměrů a `alt`, relativní odkazy, písmo pod 12 px a odkazy „zde“.
 3. Test editorem: v otevřené šabloně v adminu spusť pro každý fragment `tinymce.activeEditor.setContent()`
