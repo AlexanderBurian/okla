@@ -25,61 +25,78 @@ html.okla-ty-page body #content .content-inner:not(#okla-ty-a#okla-ty-b#okla-ty-
 html.okla-ty-page body #content .okla-ty-src{display:none!important}
 
 /* the column */
-html.okla-ty-page body #content .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){
   --ty-ink:#0b2540;--ty-text:#46556a;--ty-mute:#5b6b80;--ty-dash:#cfd4db;--ty-blue:var(--oks-blue,#0859d8);
   box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:100%;max-width:520px;margin:0 auto;padding:28px 0 40px;
   font-family:"Open Sans",Arial,sans-serif;color:var(--ty-ink);text-align:center;background:#fff}
-html.okla-ty-page body #content .okla-ty *{box-sizing:border-box!important}
-html.okla-ty-page body #content .okla-ty :where(h1,h2,p,dl,dt,dd){margin:0!important;padding:0!important}
-html.okla-ty-page body #content .okla-ty :is(h1,h2)::before,
-html.okla-ty-page body #content .okla-ty :is(h1,h2)::after{content:none!important;display:none!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty *{box-sizing:border-box!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty :where(h1,h2,p,dl,dt,dd){margin:0!important;padding:0!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty :is(h1,h2)::before,
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty :is(h1,h2)::after{content:none!important;display:none!important}
 
 /* line icons: always outlined, whatever site-wide svg rules say */
-html.okla-ty-page body #content .okla-ty svg.okla-ty-ic{display:block!important;flex:none!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;overflow:visible!important}
-html.okla-ty-page body #content .okla-ty svg.okla-ty-ic path{fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty svg.okla-ty-ic{display:block!important;flex:none!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;overflow:visible!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty svg.okla-ty-ic path{fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 
 /* the check mark: the ring goes round in one smooth stroke, then the tick follows on */
-html.okla-ty-page body #content .okla-ty__pic{display:block!important;width:112px!important;height:112px!important;margin:0 0 22px!important;padding:0!important;border:0!important;background:none!important}
-html.okla-ty-page body #content svg.okla-ty__success{display:block!important;width:112px!important;height:112px!important;overflow:visible!important;fill:none!important;color:var(--ty-blue)!important}
-html.okla-ty-page body #content .okla-ty__success-ring{fill:none!important;stroke:currentColor!important;stroke-width:12!important;stroke-linecap:round!important;stroke-dasharray:1!important;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:128px 128px;animation:oklaTyRing .9s cubic-bezier(.65,0,.35,1) .15s forwards}
-html.okla-ty-page body #content .okla-ty__success-check{fill:none!important;stroke:currentColor!important;stroke-width:20!important;stroke-linecap:round!important;stroke-linejoin:round!important;stroke-dasharray:1!important;stroke-dashoffset:1;animation:oklaTyCheck .55s cubic-bezier(.65,0,.35,1) 1s forwards}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__pic{display:block!important;width:112px!important;height:112px!important;margin:0 0 22px!important;padding:0!important;border:0!important;background:none!important}
+html.okla-ty-page body :is(#content,.okla-co) svg.okla-ty__success{display:block!important;width:112px!important;height:112px!important;overflow:visible!important;fill:none!important;color:var(--ty-blue)!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__success-ring{fill:none!important;stroke:currentColor!important;stroke-width:12!important;stroke-linecap:round!important;stroke-dasharray:1!important;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:128px 128px;animation:oklaTyRing .9s cubic-bezier(.65,0,.35,1) .15s forwards}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__success-check{fill:none!important;stroke:currentColor!important;stroke-width:20!important;stroke-linecap:round!important;stroke-linejoin:round!important;stroke-dasharray:1!important;stroke-dashoffset:1;animation:oklaTyCheck .55s cubic-bezier(.65,0,.35,1) 1s forwards}
 @keyframes oklaTyRing{to{stroke-dashoffset:0}}
 @keyframes oklaTyCheck{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){html.okla-ty-page body #content :is(.okla-ty__success-ring,.okla-ty__success-check){animation:none!important;stroke-dashoffset:0!important}}
+@media(prefers-reduced-motion:reduce){html.okla-ty-page body :is(#content,.okla-co) :is(.okla-ty__success-ring,.okla-ty__success-check){animation:none!important;stroke-dashoffset:0!important}}
 
 /* the message */
-html.okla-ty-page body #content .okla-ty h1.okla-ty__title{margin:0 0 10px!important;border:0!important;background:none!important;font:800 24px/1.25 "Open Sans",Arial,sans-serif!important;color:var(--ty-ink)!important;-webkit-text-fill-color:var(--ty-ink)!important;text-transform:none!important;letter-spacing:0!important;text-align:center!important}
-html.okla-ty-page body #content .okla-ty__lead{margin:0 0 26px!important;font:400 15px/1.55 "Open Sans",Arial,sans-serif!important;color:var(--ty-text)!important}
-html.okla-ty-page body #content .okla-ty__lead strong{font-weight:700!important;color:var(--ty-ink)!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty h1.okla-ty__title{margin:0 0 10px!important;border:0!important;background:none!important;font:800 24px/1.25 "Open Sans",Arial,sans-serif!important;color:var(--ty-ink)!important;-webkit-text-fill-color:var(--ty-ink)!important;text-transform:none!important;letter-spacing:0!important;text-align:center!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__lead{margin:0 0 26px!important;font:400 15px/1.55 "Open Sans",Arial,sans-serif!important;color:var(--ty-text)!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__lead strong{font-weight:700!important;color:var(--ty-ink)!important}
 
 /* the lines: label on the left, value on the right, dashed lines between (as in the phone cart) */
-html.okla-ty-page body #content .okla-ty__list{display:block!important;width:100%!important;border-top:1px dashed var(--ty-dash)!important;text-align:left!important}
-html.okla-ty-page body #content .okla-ty__row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;min-height:48px!important;padding:10px 0!important;border-bottom:1px dashed var(--ty-dash)!important}
-html.okla-ty-page body #content .okla-ty__row dt{flex:none!important;font:400 14px/1.35 "Open Sans",Arial,sans-serif!important;color:var(--ty-mute)!important}
-html.okla-ty-page body #content .okla-ty__row dd{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;font:600 14px/1.4 "Open Sans",Arial,sans-serif!important;color:var(--ty-ink)!important;text-align:right!important}
-html.okla-ty-page body #content .okla-ty__row--copy dd span{font-weight:700!important;font-variant-numeric:tabular-nums!important;overflow-wrap:anywhere!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__list{display:block!important;width:100%!important;border-top:1px dashed var(--ty-dash)!important;text-align:left!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;min-height:48px!important;padding:10px 0!important;border-bottom:1px dashed var(--ty-dash)!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__row dt{flex:none!important;font:400 14px/1.35 "Open Sans",Arial,sans-serif!important;color:var(--ty-mute)!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__row dd{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;font:600 14px/1.4 "Open Sans",Arial,sans-serif!important;color:var(--ty-ink)!important;text-align:right!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__row--copy dd span{font-weight:700!important;font-variant-numeric:tabular-nums!important;overflow-wrap:anywhere!important}
 
 /* bank transfer: the heading, the QR straight on the white page, one line under it */
-html.okla-ty-page body #content .okla-ty h2.okla-ty__h{margin:34px 0 16px!important;border:0!important;background:none!important;font:800 19px/1.25 "Open Sans",Arial,sans-serif!important;color:var(--ty-ink)!important;-webkit-text-fill-color:var(--ty-ink)!important;text-transform:none!important;text-align:center!important}
-html.okla-ty-page body #content .okla-ty__qr{display:grid!important;place-items:center!important;width:var(--qr,224px)!important;height:var(--qr,224px)!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
-html.okla-ty-page body #content .okla-ty__qr svg.okla-ty__qrsvg{display:block!important;width:var(--qr,224px)!important;height:var(--qr,224px)!important;max-width:none!important;shape-rendering:crispEdges!important;background:none!important}
-html.okla-ty-page body #content .okla-ty__qr svg.okla-ty__qrsvg path{fill:#000!important;stroke:none!important}
-html.okla-ty-page body #content .okla-ty__qr.is-failed{width:auto!important;height:auto!important;font:400 13px/1.45 "Open Sans",Arial,sans-serif!important;color:var(--ty-text)!important}
-html.okla-ty-page body #content .okla-ty__note{margin:14px 0 18px!important;font:400 13px/1.45 "Open Sans",Arial,sans-serif!important;color:var(--ty-mute)!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty h2.okla-ty__h{margin:34px 0 16px!important;border:0!important;background:none!important;font:800 19px/1.25 "Open Sans",Arial,sans-serif!important;color:var(--ty-ink)!important;-webkit-text-fill-color:var(--ty-ink)!important;text-transform:none!important;text-align:center!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__qr{display:grid!important;place-items:center!important;width:var(--qr,224px)!important;height:var(--qr,224px)!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__qr svg.okla-ty__qrsvg{display:block!important;width:var(--qr,224px)!important;height:var(--qr,224px)!important;max-width:none!important;shape-rendering:crispEdges!important;background:none!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__qr svg.okla-ty__qrsvg path{fill:#000!important;stroke:none!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__qr.is-failed{width:auto!important;height:auto!important;font:400 13px/1.45 "Open Sans",Arial,sans-serif!important;color:var(--ty-text)!important}
+html.okla-ty-page body :is(#content,.okla-co) .okla-ty__note{margin:14px 0 18px!important;font:400 13px/1.45 "Open Sans",Arial,sans-serif!important;color:var(--ty-mute)!important}
 
 /* copy buttons: a plain blue pictogram, a green tick for a moment after copying */
-html.okla-ty-page body #content button.okla-ty__copy{display:grid!important;place-items:center!important;flex:none!important;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;margin:0 -6px 0 0!important;padding:0!important;border:0!important;border-radius:8px!important;background:none!important;box-shadow:none!important;color:var(--ty-blue)!important;cursor:pointer!important}
-html.okla-ty-page body #content button.okla-ty__copy svg.okla-ty__copied{display:none!important;color:#3a9a0c!important}
-html.okla-ty-page body #content button.okla-ty__copy.is-done svg.okla-ty__cp{display:none!important}
-html.okla-ty-page body #content button.okla-ty__copy.is-done svg.okla-ty__copied{display:block!important}
+html.okla-ty-page body :is(#content,.okla-co) button.okla-ty__copy{display:grid!important;place-items:center!important;flex:none!important;width:32px!important;height:32px!important;min-width:0!important;min-height:0!important;margin:0 -6px 0 0!important;padding:0!important;border:0!important;border-radius:8px!important;background:none!important;box-shadow:none!important;color:var(--ty-blue)!important;cursor:pointer!important}
+html.okla-ty-page body :is(#content,.okla-co) button.okla-ty__copy svg.okla-ty__copied{display:none!important;color:#3a9a0c!important}
+html.okla-ty-page body :is(#content,.okla-co) button.okla-ty__copy.is-done svg.okla-ty__cp{display:none!important}
+html.okla-ty-page body :is(#content,.okla-co) button.okla-ty__copy.is-done svg.okla-ty__copied{display:block!important}
 
 /* the way on, as the cart's "Pokračovat": a full-width blue pill */
-html.okla-ty-page body #content a.okla-ty__btn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:54px!important;margin:30px 0 0!important;padding:0 24px!important;border:0!important;border-radius:999px!important;background:var(--ty-blue)!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:600 17px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
-html.okla-ty-page body #content a.okla-ty__btn:is(:hover,:active,:focus){background:var(--ty-blue)!important;color:#fff!important}
-html.okla-ty-page body #content a.okla-ty__help{display:inline-flex!important;align-items:center!important;gap:6px!important;margin:18px 0 0!important;color:var(--ty-mute)!important;-webkit-text-fill-color:var(--ty-mute)!important;font:400 13px/1.35 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
-html.okla-ty-page body #content a.okla-ty__help:hover span{text-decoration:underline!important}
-html.okla-ty-page body #content a.okla-ty__help svg.okla-ty-ic{width:16px!important;height:16px!important;stroke-width:1.8!important}
+html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__btn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:54px!important;margin:30px 0 0!important;padding:0 24px!important;border:0!important;border-radius:999px!important;background:var(--ty-blue)!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:600 17px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
+html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__btn:is(:hover,:active,:focus){background:var(--ty-blue)!important;color:#fff!important}
+html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help{display:inline-flex!important;align-items:center!important;gap:6px!important;margin:18px 0 0!important;color:var(--ty-mute)!important;-webkit-text-fill-color:var(--ty-mute)!important;font:400 13px/1.35 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
+html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help:hover span{text-decoration:underline!important}
+html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help svg.okla-ty-ic{width:16px!important;height:16px!important;stroke-width:1.8!important}
 
 @media(min-width:768px){
-  html.okla-ty-page body #content .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){padding:56px 0 72px}
+  html.okla-ty-page body :is(#content,.okla-co) .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){padding:56px 0 72px}
+}
+
+/* PC: split like the order steps (okla_thank_you.js builds the .okla-co shell, its look is okla_checkout_split.css) -
+   the thank-you column on the white left under the logo, on the left like the steps' form; delivery, payment and
+   total are in the summary on the right, so the left does not repeat them */
+@media(min-width:992px){
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){align-items:flex-start;max-width:none;margin:0;padding:36px 0 0;text-align:left}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__pic{width:72px!important;height:72px!important;margin:0 0 18px!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty svg.okla-ty__success{width:72px!important;height:72px!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty h1.okla-ty__title{font-size:24px!important;text-align:left!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__lead{margin:0 0 8px!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__list--facts{display:none!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty h2.okla-ty__h{margin:28px 0 16px!important;font-size:20px!important;font-weight:600!important;text-align:left!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__qr{margin:0!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__note{margin:14px 0 16px!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty a.okla-ty__btn{align-self:flex-start!important;width:auto!important;min-width:220px!important;height:48px!important;margin:28px 0 0!important;border-radius:8px!important;font-size:16px!important}
+  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty a.okla-ty__help{margin:16px 0 0!important}
 }

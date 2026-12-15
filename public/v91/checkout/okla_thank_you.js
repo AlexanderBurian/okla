@@ -119,7 +119,7 @@
    '<h1 id="okla-ty-title" class="okla-ty__title">Děkujeme za objednávku</h1>'+
    '<p class="okla-ty__lead">'+(number?'Objednávku č. <strong>'+esc(number)+'</strong> jsme přijali.':'Objednávku jsme přijali.')+' Potvrzení jsme vám poslali e-mailem.</p>';
   var line=function(label,value){return value?'<div class="okla-ty__row"><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>':''};
-  if(ship||payName||total)html+='<dl class="okla-ty__list">'+line('Doprava',ship)+line('Platba',payName)+line('Celkem',total)+'</dl>';
+  if(ship||payName||total)html+='<dl class="okla-ty__list okla-ty__list--facts">'+line('Doprava',ship)+line('Platba',payName)+line('Celkem',total)+'</dl>';
   if(pay){
    var row=function(label,value,copy){return '<div class="okla-ty__row okla-ty__row--copy"><dt>'+label+'</dt><dd><span>'+esc(value)+'</span>'+
     '<button type="button" class="okla-ty__copy" data-copy="'+esc(copy)+'" aria-label="Zkopírovat: '+label+'" title="Zkopírovat">'+svg(IC.copy,'okla-ty__cp')+svg(IC.check,'okla-ty__copied')+'</button></dd></div>'};
@@ -152,8 +152,50 @@
    }
   });
   document.documentElement.classList.add('okla-ty-page');
+  if(PC&&PC.matches)split(sec,s,rows,{ship:ship,payName:payName,total:total});
   if(pay)drawQr(sec.querySelector('.okla-ty__qr'));
   sec.addEventListener('click',copyClick);
+ }
+ /* PC: the page split like the order steps (the same .okla-co shell and look as okla_checkout_split.js / .css) - the
+    white left half holds the logo and the thank-you column, the grey right half the ordered products and the totals */
+ var PC=window.matchMedia?window.matchMedia('(min-width:992px)'):null;
+ function itemsFromTables(){
+  var out=[];
+  [].forEach.call(document.querySelectorAll('#content table'),function(t){
+   if(!t.querySelector('img'))return;
+   [].forEach.call(t.rows||[],function(r){
+    var img=r.querySelector('img');if(!img)return;
+    var cells=[].slice.call(r.cells).map(txt).filter(Boolean);
+    var price=cells.filter(function(c){return /kč|czk/i.test(c)}).pop()||'';
+    var qty=((cells.filter(function(c){return /^\d+\s*(ks|x|×)?$/i.test(c)})[0]||'1').match(/\d+/)||['1'])[0];
+    var name=cells.filter(function(c){return c!==price&&!/^\d+\s*(ks|x|×)?$/i.test(c)})[0]||'';
+    if(name)out.push({name:name,img:img.getAttribute('data-src')||img.getAttribute('src')||'',qty:qty,price:price});
+   });
+  });
+  return out;
+ }
+ function split(sec,s,rows,f){
+  var items=(s.items&&s.items.length)?s.items:itemsFromTables();
+  var count=0,h='<div class="okla-co__items">';
+  items.forEach(function(it){
+   var q=parseInt(it.qty,10)||1;count+=q;
+   h+='<div class="okla-co__item"><span class="okla-co__pic">'+(it.img?'<img alt="" src="'+esc(it.img)+'">':'')+'<b class="okla-co__qty">'+q+'</b></span>'+
+    '<span class="okla-co__name">'+esc(it.name+(it.variant?' – '+it.variant:''))+'</span><span class="okla-co__price">'+esc(it.price||'')+'</span></div>';
+  });
+  h+='</div><div class="okla-co__rows">';
+  if(count&&s.goods)h+='<div class="okla-co__row"><span>Mezisoučet · '+count+' '+(count===1?'položka':(count<=4?'položky':'položek'))+'</span><span>'+esc(s.goods)+'</span></div>';
+  var line=function(label,name,price){return name?'<div class="okla-co__row"><span>'+label+' <small>'+esc(name)+'</small></span><span>'+esc(price||'')+'</span></div>':''};
+  h+=line('Doprava',f.ship,s.shipping&&s.shipping.price)+line('Platba',f.payName,s.payment&&s.payment.price);
+  h+='</div>'+(f.total?'<div class="okla-co__total"><span>Celkem</span><span><small>CZK</small> '+esc(f.total)+'</span></div>':'');
+  var l=document.querySelector('#header .site-name img, #header .logo img, #header a[href="/"] img'),src=l?(l.currentSrc||l.src):'';
+  var co=document.createElement('div');co.className='okla-co okla-co--ty';
+  co.innerHTML='<div class="okla-co__main"><div class="okla-co__col">'+
+   '<a class="okla-co__logo" href="/" aria-label="Okla.cz">'+(src?'<img alt="Okla.cz" src="'+esc(src)+'">':'Okla.cz')+'</a>'+
+   '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a></div>'+
+   '</div></div><aside class="okla-co__side" aria-label="Souhrn objednávky">'+h+'</aside>';
+  var col=co.querySelector('.okla-co__col');col.insertBefore(sec,col.querySelector('.okla-co__legal'));
+  document.body.insertBefore(co,document.body.firstChild);
+  document.documentElement.classList.add('okla-co-on');
  }
  /* The QR code as crisp squares: whole-pixel modules, one black path straight on the page (no background of its own),
     no smoothing between modules. */
