@@ -5,11 +5,13 @@
 (function(){
  'use strict';
  if(window.__oklaHomeBrandsV3)return;window.__oklaHomeBrandsV3=true;
- /* the homepage (its own island, after the news) and every category page (inside the content's island, right under the
-    category's long description at its end, okla_category_seo.js - kept there when the shop draws the listing anew) */
+ /* the homepage (its own island, after the news), every category page (inside the content's island, right under the
+    category's long description at its end, okla_category_seo.js - kept there when the shop draws the listing anew) and
+    "O nás" (inside the grey brands card of the page text, .os-brands, in place of its list of brand names) */
  var HOME=location.pathname==='/'||location.pathname==='';
  var CAT=!HOME&&/(^|\s)type-category(\s|$)/.test(document.body&&document.body.className||'');
- if(!HOME&&!CAT)return;
+ var ABOUT=!HOME&&!CAT&&/(^|\s)in-o-nas(\s|$)/.test(document.body&&document.body.className||'');
+ if(!HOME&&!CAT&&!ABOUT)return;
  var brands=[
   ['ANENG','aneng.svg'],['Benetech','benetech.png'],['Flipper Devices','flipper.svg'],
   ['HABOTEST','habotest.svg'],['LAFVIN','lafvin.png'],['LILYGO','lilygo-wordmark.webp'],
@@ -19,7 +21,7 @@
  var NS='http://www.w3.org/2000/svg';
  function chevron(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p);return s}
  var strip=null;
- function anchorOf(){return HOME?document.getElementById('okla-news-v55'):document.querySelector('#content .okla-cat-about')}
+ function anchorOf(){return HOME?document.getElementById('okla-news-v55'):ABOUT?document.querySelector('#content .os--about .os-brands'):document.querySelector('#content .okla-cat-about')}
  function mount(){
   var news=anchorOf();
   if(!news||!news.parentNode)return false;
@@ -31,7 +33,7 @@
   if(had){if(CAT&&news.nextElementSibling!==had)news.after(had);return true}
   var base=window.__oklaAssetBase||'';
   var section=document.createElement('section');section.id='okla-brands-v1';strip=section;section.setAttribute('aria-label','Značky v nabídce');
-  var title=document.createElement('h2');title.className='okla-brands__title';title.textContent='Značky';section.appendChild(title);
+  if(!ABOUT){var title=document.createElement('h2');title.className='okla-brands__title';title.textContent='Značky';section.appendChild(title)}
   var shell=document.createElement('div');shell.className='okla-slider-shell okla-brands__shell';
   var viewport=document.createElement('div');viewport.className='okla-slider-viewport okla-brands__viewport';
   var track=document.createElement('div');track.className='okla-slider-track okla-brands__track';
@@ -49,7 +51,8 @@
   left.className='okla-slider-prev';right.className='okla-slider-next';
   left.setAttribute('aria-label','Předchozí značky');right.setAttribute('aria-label','Další značky');
   left.appendChild(chevron('m15 18-6-6 6-6'));right.appendChild(chevron('m9 18 6-6-6-6'));controls.append(left,right);
-  viewport.appendChild(track);shell.append(viewport,controls);section.appendChild(shell);news.after(section);
+  viewport.appendChild(track);shell.append(viewport,controls);section.appendChild(shell);
+  if(ABOUT){news.classList.add('os-brands--slider');news.appendChild(section)}else news.after(section);
 
   var host=shell.closest('main#content')||section,busy=false,dir='',fallback=null,step=0;
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
