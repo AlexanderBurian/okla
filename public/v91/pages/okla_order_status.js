@@ -58,12 +58,21 @@
  };
 
  var STEPS=[
-  {label:'Objednáno',icon:'received'},
-  {label:'Zpracování',icon:'processing'},
-  {label:'Expedováno',icon:'shipped'},
-  {label:'V přepravě',icon:'transit'},
-  {label:'Doručeno',icon:'delivered'}
+  {label:'Objednáno',icon:'received',img:'objednano'},
+  {label:'Zpracování',icon:'processing',img:'zpracovani'},
+  {label:'Expedováno',icon:'shipped',img:'expedovano'},
+  {label:'V přepravě',icon:'transit',img:'v-preprave'},
+  {label:'Doručeno',icon:'delivered',img:'doruceno'}
  ];
+ /* Okla's 3D pictograms (192 px, shown at 52-56 px); the line icon stays as the fallback without the asset base. */
+ function pikto(name){
+  var base=window.__oklaAssetBase;
+  if(!base)return null;
+  var im=document.createElement('img');
+  im.src=base+'v91/img/stav/stav-'+name+'.png';im.alt='';im.width=56;im.height=56;im.decoding='async';
+  im.className='okla-os-pikto';
+  return im;
+ }
 
  /* status phrase (normalized) -> step reached; first match wins */
  var STATUS_MAP=[
@@ -266,6 +275,20 @@
   head.appendChild(badge);
   card.appendChild(head);
 
+  if(order.cancelled){
+   /* a cancelled order has no timeline: one clear line instead of five greyed-out steps */
+   var cx=el('div','okla-os-cancel');
+   var cp=pikto('zruseno');if(cp)cx.appendChild(cp);
+   var ct=el('div','okla-os-cancel__text');
+   ct.appendChild(el('strong',null,'Objednávka byla zrušena'));
+   ct.appendChild(el('span',null,'Máte-li k ní dotaz, rádi vám pomůžeme.'));
+   cx.appendChild(ct);
+   card.appendChild(cx);
+   sec.appendChild(card);
+   appendHistoryLogin(sec);
+   return sec;
+  }
+
   var ol=el('ol','okla-os-steps');
   STEPS.forEach(function(step,i){
    var li=el('li','okla-os-step');
@@ -274,7 +297,8 @@
    else if(i===order.currentStep)li.classList.add('is-active');
    else li.classList.add('is-upcoming');
    var dot=el('span','okla-os-step__dot');
-   dot.appendChild(svg(ICONS[step.icon]));
+   var pk=pikto(step.img);
+   dot.appendChild(pk||svg(ICONS[step.icon]));
    li.appendChild(dot);
    var info=el('span','okla-os-step__info');
    info.appendChild(el('span','okla-os-step__label',step.label));
@@ -284,13 +308,14 @@
   card.appendChild(ol);
 
   var track=el('div','okla-os-track');
-  var btn=el('a','okla-os-track__btn');
-  btn.href=order.trackingUrl||'#';
-  if(order.trackingUrl){btn.target='_blank';btn.rel='noopener'}
-  btn.appendChild(document.createTextNode('Sledovat zásilku'));
-  btn.appendChild(svg(['M5 12h14','M13 6l6 6-6 6']));
-  if(!order.trackingUrl){btn.setAttribute('aria-disabled','true');btn.style.opacity='.5';btn.style.pointerEvents='none'}
-  track.appendChild(btn);
+  /* the button only when there is a parcel to follow (no greyed-out dead button) */
+  if(order.trackingUrl){
+   var btn=el('a','okla-os-track__btn');
+   btn.href=order.trackingUrl;btn.target='_blank';btn.rel='noopener';
+   btn.appendChild(document.createTextNode('Sledovat zásilku'));
+   btn.appendChild(svg(['M5 12h14','M13 6l6 6-6 6']));
+   track.appendChild(btn);
+  }
   var note=el('span','okla-os-track__note');
   if(order.trackingUrl){
    note.appendChild(document.createTextNode('Doprava: '));
@@ -303,14 +328,7 @@
 
   sec.appendChild(card);
 
-  /* A quick path to the complaint / return form, pre-filled with this order. */
-  var rk=el('p','okla-os-rk');
-  var rka=el('a','okla-os-rk__link','Něco je špatně? Reklamovat objednávku');
-  rka.href='/reklamace/'+((order.number&&order.number!=='—')?('?order='+encodeURIComponent(order.number)):'');
-  rka.rel='nofollow';
-  rka.appendChild(svg(['M5 12h14','M13 6l6 6-6 6']));
-  rk.appendChild(rka);
-  sec.appendChild(rk);
+  /* (no complaint shortcut here: complaints are not promoted where nothing went wrong - owner's rule 2026-12-15) */
 
   if(order.demo){
    var hint=el('p','okla-os-note');
