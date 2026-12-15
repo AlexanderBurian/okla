@@ -192,3 +192,14 @@ Zakázáno:
    (2026-12-15: všech 39 fragmentů prošlo beze změny struktury i proměnných.)
 4. Před uložením do Shoptetu ulož zálohu původního obsahu (`zalohy/emaily/`).
 5. Vlož fragment do editoru přes *Zdrojový kód* (ne vizuálně). Ulož a pošli si testovací objednávku.
+
+## 11. Stav v Shoptetu (2026-12-15)
+
+- Obal **Moderna** je aktivní (dříve Gotika); „Logo pro e-maily“ je aktuální logo okla.cz
+  (`email-logo-okla-shoptet.png`, 400 × 186). Původní stav: `Allegro_TVCmall_Handoff/eshop/zalohy/emaily/`.
+- Uloženo a ověřeno zpětným načtením: 27 systémových e-mailů, 6 částí šablon, stav Vyřízena,
+  3 informační e-maily. Stavy Vyřizuje se a Stornována nejsou založené (založení by mohlo
+  spustit nové e-maily zákazníkům).
+- Jak se ukládá: systémové e-maily POST na stránku detailu (`X-Inertia`, FormData `dataLanguage, sendIndividual=0,
+  code, content, title, action=update, __csrf__`); části, stavy a informační e-maily přes formulář stránky
+  a odkaz „Uložit“ (`a.submit-js`), přímý POST vrací 403. Obsah vždy nejdřív projde `tinymce.setContent/getContent`.
