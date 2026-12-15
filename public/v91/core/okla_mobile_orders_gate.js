@@ -1,6 +1,7 @@
 /* Okla.cz – phones: "Objednávky" in the bottom bar always opens the account's order list (/klient/objednavky/). A guest is
    sent by the shop to /login/?backTo=/klient/objednavky/; there this shows a "Pouze pro přihlášené" page first (title,
-   search, picture, "Přihlásit" / "Nová registrace") instead of the bare form - "Přihlásit" then shows the sign-in form.
+   search, picture, "Přihlásit" / "Nová registrace") instead of the sign-in page - "Přihlásit" then shows the sign-in page
+   (okla_auth_pages.js builds it; its rules wait while html.okla-og-on is set).
    Styles: okla_mobile_app.css (.okla-og). */
 (function(){
  'use strict';
@@ -33,7 +34,7 @@
   var go=el('button','okla-og__btn','Přihlásit');go.type='button';
   go.addEventListener('click',function(){
    document.documentElement.classList.remove('okla-og-on');window.scrollTo(0,0);
-   var i=main.querySelector('input[type=email],input[name=email]');if(i)i.focus();
+   var i=document.querySelector('#loginEmail');if(i&&i.offsetParent)i.focus();
   });
   var reg=el('a','okla-og__btn','Nová registrace');reg.href='/registrace/';
   s.append(go,reg);
