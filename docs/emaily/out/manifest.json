@@ -1,0 +1,304 @@
+[
+  {
+    "kind": "system",
+    "id": 1,
+    "code": "order",
+    "name": "Oznámení o objednávce zákazníkovi",
+    "aud": "zakaznik",
+    "subject": "Objednávka #ORDER_CODE# přijata – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 27,
+    "code": "orderAdmin",
+    "name": "Oznámení o objednávce e-shopu",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Objednávka #ORDER_CODE#"
+  },
+  {
+    "kind": "system",
+    "id": 8,
+    "code": "registration",
+    "name": "Oznámení o registraci zákazníkovi",
+    "aud": "zakaznik",
+    "subject": "Vítejte na #WEBSITE_NAME# – registrace dokončena"
+  },
+  {
+    "kind": "system",
+    "id": 46,
+    "code": "registrationWithAuthorization",
+    "name": "Oznámení o čekající autorizaci zákazníka",
+    "aud": "zakaznik",
+    "subject": "Registraci jsme přijali – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 9,
+    "code": "registrationAdmin",
+    "name": "Oznámení o registraci e-shopu",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Oznámení o registraci zákazníka"
+  },
+  {
+    "kind": "system",
+    "id": 23,
+    "code": "registrationConfirmed",
+    "name": "Oznámení schválené registrace zákazníka",
+    "aud": "zakaznik",
+    "subject": "Váš účet je schválený – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 16,
+    "code": "forgottenPassword",
+    "name": "Zapomenuté heslo",
+    "aud": "zakaznik",
+    "subject": "Nastavení nového hesla – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 11,
+    "code": "contact",
+    "name": "Kontaktní formulář",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Kontaktní formulář"
+  },
+  {
+    "kind": "system",
+    "id": 10,
+    "code": "productQuestion",
+    "name": "Dotaz k produktu",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Dotaz k produktu"
+  },
+  {
+    "kind": "system",
+    "id": 12,
+    "code": "discussion",
+    "name": "Diskuze",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Příspěvek k produktu"
+  },
+  {
+    "kind": "system",
+    "id": 53,
+    "code": "articleDiscussion",
+    "name": "Diskuze ke stránkám",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Příspěvek ke stránce"
+  },
+  {
+    "kind": "system",
+    "id": 56,
+    "code": "sectionArticleDiscussion",
+    "name": "Diskuze k článkům",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Příspěvek k článku"
+  },
+  {
+    "kind": "system",
+    "id": 19,
+    "code": "newsletterRegistration",
+    "name": "Přihlášení k odběru newsletteru",
+    "aud": "zakaznik",
+    "subject": "Odběr novinek potvrzen – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 17,
+    "code": "discountCoupon",
+    "name": "Slevový kupón",
+    "aud": "zakaznik",
+    "subject": "Slevový kupón na další nákup – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 14,
+    "code": "affiliateRegistrationAdmin",
+    "name": "Oznámení o registraci affiliate partnera e-shopu",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Oznámení o registraci affiliate zákazníka"
+  },
+  {
+    "kind": "system",
+    "id": 15,
+    "code": "affiliateRegistration",
+    "name": "Oznámení o registraci affiliate partnera zákazníkovi",
+    "aud": "zakaznik",
+    "subject": "Vítejte v affiliate programu – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 24,
+    "code": "verifyEmail",
+    "name": "Ověřit e-mail",
+    "aud": "zakaznik",
+    "subject": "Ověřte svůj e-mail – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 31,
+    "code": "productRatingRequest",
+    "name": "Žádost o hodnocení produktu nebo obchodu zákazníkovi",
+    "aud": "zakaznik",
+    "subject": "Jak jste spokojeni s nákupem? – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 33,
+    "code": "watchdog",
+    "name": "Hlídací pes",
+    "aud": "zakaznik",
+    "subject": "Hlídací pes: změna u hlídaného produktu – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 36,
+    "code": "abandonedCart",
+    "name": "Opuštěný košík",
+    "aud": "zakaznik",
+    "subject": "Váš košík na vás čeká – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 40,
+    "code": "productRatingConfirm",
+    "name": "Oznámení o přijatém hodnocení zákazníkovi",
+    "aud": "zakaznik",
+    "subject": "Děkujeme za hodnocení – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 50,
+    "code": "requestForPayments",
+    "name": "Výzva k platbě",
+    "aud": "zakaznik",
+    "subject": "Výzva k platbě – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 52,
+    "code": "sentShipment",
+    "name": "Odeslaná zásilka",
+    "aud": "zakaznik",
+    "subject": "Zásilka je na cestě – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 68,
+    "code": "sentReturnShipment",
+    "name": "Odeslaný štítek zpětné zásilky",
+    "aud": "zakaznik",
+    "subject": "Štítek pro vrácení zásilky – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 59,
+    "code": "orderStorefrontDetail",
+    "name": "Detail objednávky pro zákazníka",
+    "aud": "zakaznik",
+    "subject": "Detail objednávky #ORDER_CODE# – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 62,
+    "code": "orderWithdrawalCustomer",
+    "name": "Oznámení o vrácení zboží pro zákazníka",
+    "aud": "zakaznik",
+    "subject": "Žádost o vrácení #ORDER_WITHDRAWAL_CODE# přijata – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "system",
+    "id": 65,
+    "code": "orderWithdrawalAdmin",
+    "name": "Oznámení o vrácení zboží pro admina",
+    "aud": "obchod",
+    "subject": "[#WEBSITE_NAME#] Vrácení produktů #ORDER_WITHDRAWAL_CODE#"
+  },
+  {
+    "kind": "status",
+    "id": "-3&id=1",
+    "code": "status-vyrizena",
+    "name": "Stav: Vyřízena",
+    "aud": "zakaznik",
+    "subject": "Platba přijata, faktura k objednávce – Okla.cz"
+  },
+  {
+    "kind": "status",
+    "id": "-2",
+    "code": "status-vyrizuje-se",
+    "name": "Stav: Vyřizuje se (NOVÝ – zatím se neposílá)",
+    "aud": "zakaznik",
+    "optional": true,
+    "subject": "Objednávku připravujeme – Okla.cz"
+  },
+  {
+    "kind": "status",
+    "id": "-4",
+    "code": "status-stornovana",
+    "name": "Stav: Stornována (NOVÝ – zatím se neposílá)",
+    "aud": "zakaznik",
+    "optional": true,
+    "subject": "Objednávka byla zrušena – Okla.cz"
+  },
+  {
+    "kind": "info",
+    "id": 1,
+    "code": "info-doklad",
+    "name": "Informační: Odeslání dokladu",
+    "aud": "zakaznik",
+    "subject": "Doklad z Okla.cz"
+  },
+  {
+    "kind": "info",
+    "id": 10,
+    "code": "info-dekujeme",
+    "name": "Informační: Děkujeme za Váš nákup",
+    "aud": "zakaznik",
+    "subject": "Děkujeme za nákup – Okla.cz"
+  },
+  {
+    "kind": "info",
+    "id": 13,
+    "code": "info-zasilka",
+    "name": "Informační: Odeslaná zásilka",
+    "aud": "zakaznik",
+    "subject": "Zásilka je na cestě – #WEBSITE_NAME#"
+  },
+  {
+    "kind": "part",
+    "id": 3,
+    "code": "signature",
+    "name": "Část: Podpis emailu"
+  },
+  {
+    "kind": "part",
+    "id": 7,
+    "code": "billingAddress",
+    "name": "Část: Fakturační údaje"
+  },
+  {
+    "kind": "part",
+    "id": 4,
+    "code": "shippingAddress",
+    "name": "Část: Doručovací údaje"
+  },
+  {
+    "kind": "part",
+    "id": 18,
+    "code": "affiliateBillingAddress",
+    "name": "Část: Fakturační údaje affiliate partnera"
+  },
+  {
+    "kind": "part",
+    "id": 21,
+    "code": "billingInfo",
+    "name": "Část: Informace pro platbu převodem"
+  },
+  {
+    "kind": "part",
+    "id": 22,
+    "code": "changePasswordInfo",
+    "name": "Část: Info o změně hesla"
+  }
+]

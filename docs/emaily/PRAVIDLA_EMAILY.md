@@ -94,7 +94,7 @@ Zakázáno:
    (sledování, moje objednávky, podpora…).
 7. **H2 sekce** s linkou nahoře pro oddělení bloků.
 8. **Info box:** šedý box pro platební údaje, kupón a přihlašovací údaje.
-9. **Tabulka popisek–hodnota:** popisek `#6e6e6e` 13 px (šířka 110 px), hodnota `#212121` 15 px.
+9. **Tabulka popisek–hodnota:** popisek `#6e6e6e` 13 px (šířka 120 px, v adresách 80 px), hodnota `#212121` 15 px.
 10. **Podpis:** sdílená část `signature`, která je ve všech e-mailech stejná. Obsahuje pozdrav, tým,
     kontakt info@okla.cz a odkazy Doprava a platba · Reklamace · Vrácení zboží.
 
@@ -129,6 +129,12 @@ Zakázáno:
   - štítky stavu mají světlou výplň a tmavý text, po inverzi naopak, a obojí je čitelné.
 - Test: každý e-mail se v náhledu zobrazí i s filtrem `invert(1) hue-rotate(180deg)` (simulace
   Gmailu a Outlooku) a zkontroluje se čitelnost.
+- **Logo** obalu nesmí mít průhledné pozadí s tmavými částmi: v tmavém režimu by na tmavém podkladu
+  zmizelo. Pro e-maily se nahrává `docs/emaily/email-logo-bile-pozadi.png` (logo na bílém podkladu).
+- Odkazy, které vkládá Shoptet, a patička obalu mají barvu Moderny `#f5756c`. Každý fragment proto končí
+  blokem `<style>a:not([style]),a[style*="f5756c"]{color:#0859d8 !important}</style>`. Klienti, kteří
+  `<style>` v těle čtou (Apple Mail, iOS, Thunderbird, Outlook.com), je přebarví na modrou; Gmail je
+  nechá lososové. Naše vlastní odkazy mají barvu vždy inline.
 
 ## 9. Předměty
 
@@ -142,7 +148,12 @@ Zakázáno:
    - `docs/emaily/out/*.html`: fragment k vložení do Shoptetu;
    - `docs/emaily/nahled/*.html`: náhled v obalu Moderna s ukázkovými daty;
    - `docs/emaily/nahled/index.html`: galerie.
-2. Zkontroluj náhled na 600, 375 a 320 px a v tmavém režimu. Kontrola `lint` ve skriptu musí projít
-   bez chyb.
-3. Před uložením do Shoptetu ulož zálohu původního obsahu (`zalohy/emaily/`).
-4. Vlož fragment do editoru přes *Zdrojový kód* (ne vizuálně). Ulož a pošli si testovací objednávku.
+2. Zkontroluj náhled na 640, 375 a 320 px a v tmavém režimu (galerie `nahled/index.html`). Kontrola
+   `lint` musí projít bez chyb. Hlídá proměnné mimo originál, `#0094e7`, MSO podmínky, flex/grid,
+   obrázky bez rozměrů a `alt`, relativní odkazy, písmo pod 12 px a odkazy „zde“.
+3. Test editorem: v otevřené šabloně v adminu spusť pro každý fragment `tinymce.activeEditor.setContent()`
+   a `getContent()`, výsledek ulož do složky a spusť `node docs/emaily/build.mjs --tiny <složka>`.
+   Náhled pak ukazuje přesně to, co Shoptet uloží. Původní obsah editoru vrať a stránku neukládej.
+   (2026-12-15: všech 39 fragmentů prošlo beze změny struktury i proměnných.)
+4. Před uložením do Shoptetu ulož zálohu původního obsahu (`zalohy/emaily/`).
+5. Vlož fragment do editoru přes *Zdrojový kód* (ne vizuálně). Ulož a pošli si testovací objednávku.
