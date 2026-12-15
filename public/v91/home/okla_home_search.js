@@ -67,7 +67,6 @@
   +'.okla-hsearch__btn:hover{background:#0859d8}'
   +'.okla-hsearch__res{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;box-sizing:border-box;width:100%;max-width:680px;margin:0 auto;background:#fff;border:1px solid #e6ebf2;border-radius:12px;box-shadow:0 14px 34px rgba(18,41,68,.16);overflow:hidden;max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}'
   +'.okla-hsearch__res.is-open{display:block}'
-  +'.okla-hsearch__res--inline{position:static;max-width:none;max-height:none;margin:-4px 0 14px;box-shadow:0 6px 18px rgba(18,41,68,.10)}'
   +'.okla-hsearch__item{display:flex;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;border-top:1px solid #eef0f3}'
   +'.okla-hsearch__item:first-child{border-top:0}'
   +'.okla-hsearch__item:active{background:#f3f9fe}'
@@ -124,7 +123,7 @@
  }
 
  /* live results for a search form: products from the first letter, Enter / "Zobrazit všechny výsledky" run the shop's
-    own search. Used by the header search (build) and by the phone's Katalog and Objednávky search fields. */
+    own search. Used by the header search (build). */
  function live(form,input,box,scope){
   form.addEventListener('submit',function(e){e.preventDefault();runSearch(input.value);});
   var timer=null;
@@ -162,13 +161,6 @@
  function ensureCss(){if(!document.getElementById('okla-hsearch-style')){var st=document.createElement('style');st.id='okla-hsearch-style';st.textContent=CSS;document.head.appendChild(st);}}
  /* the phone header (okla_mobile_shell.js) puts this same search into its floating unit on the other pages */
  window.oklaHomeSearchBuild=function(){ensureCss();return build();};
- /* an existing search form (Katalog panel, Objednávky): live results in a list right under it */
- window.oklaLiveSearch=function(form){
-  var input=form&&form.querySelector('input');if(!input||form.__oklaLive)return;form.__oklaLive=1;ensureCss();
-  var box=document.createElement('div');box.className='okla-hsearch__res okla-hsearch__res--inline';box.setAttribute('role','listbox');box.setAttribute('aria-label','Našeptávač');
-  form.parentNode.insertBefore(box,form.nextSibling);
-  live(form,input,box,{contains:function(n){return form.contains(n)||box.contains(n)}});
- };
 
  function mount(){
   if(!isHome())return true;

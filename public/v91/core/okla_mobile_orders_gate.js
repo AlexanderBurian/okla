@@ -27,7 +27,7 @@
   var f=el('form','okla-og__search');f.action='/vyhledavani/';f.method='get';f.setAttribute('role','search');
   f.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var q=el('input');q.type='search';q.name='string';q.placeholder='Hledat zboží, značku, kategorii…';q.setAttribute('aria-label','Hledat');f.appendChild(q);
-  s.appendChild(f);if(window.oklaLiveSearch)window.oklaLiveSearch(f); /* live product results, as in the header search */
+  s.appendChild(f);if(window.oklaSearchDrop)window.oklaSearchDrop(f); /* the results over the whole screen, as in the header search */
   var art=el('div','okla-og__art');var img=el('img');img.src=(window.__oklaAssetBase||'')+'v91/img/picto/01-objednavky.png';img.alt='';img.width=84;img.height=84;art.appendChild(img);s.appendChild(art);
   var h=el('h2','okla-og__head','Pouze pro přihlášené');h.id='okla-og-t';s.appendChild(h);
   s.appendChild(el('p','okla-og__text','Pro zobrazení objednávek se prosím přihlaste. Nemáte ještě účet?'));

@@ -38,7 +38,9 @@ html body .okla-m-toast.is-visible{opacity:1!important;transform:translate(-50%,
 
 /* ---------- Product page: buy bar that appears when the native button scrolls away (bottom is set from the bottom nav height in JS) ---------- */
 html body .okla-m-buybar{position:fixed!important;left:0!important;right:0!important;top:0;bottom:auto;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:14px!important;box-sizing:border-box!important;padding:12px 16px!important;border-bottom:1px solid #e6ebf2!important;box-shadow:0 4px 14px rgba(4,23,43,.08)!important;transform:translateY(-110%)!important;visibility:hidden!important;transition:transform .24s ease,visibility .24s ease!important}
-html body .okla-m-buybar.is-visible{transform:none!important;visibility:visible!important}
+/* shown only over the product itself: a panel over the page (Katalog, Menu, the cart, the AI chat - html.okla-m-popup) or
+   the search's results (okla-m-sdrop-on) send it away */
+html:not(.okla-m-popup):not(.okla-m-sdrop-on) body .okla-m-buybar.is-visible{transform:none!important;visibility:visible!important}
 html body .okla-m-buybar__price{font:var(--okla-price-bold,800) 18px/1.2 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
 html body .okla-m-buybar__btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:48px!important;min-width:0!important;margin:0!important;padding:0 16px!important;border:0!important;border-radius:24px!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;box-shadow:none!important;font:700 15px/1 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 html body .okla-m-buybar__btn:active{background:var(--oks-blue,#0859d8)!important}
@@ -147,6 +149,10 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
   html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close svg{display:block;width:24px;height:24px}
   html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close:active{background:#eef0f3}
   html.okla-m-sdrop-on body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close{display:inline-flex}
+  html body > button.okla-m-sdrop__x{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:10px;z-index:2147483001;display:none;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:#fff;color:#0b2540;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  html body > button.okla-m-sdrop__x svg{display:block;width:24px;height:24px}
+  html body > button.okla-m-sdrop__x:active{background:#eef0f3}
+  html.okla-m-sdrop-on body > button.okla-m-sdrop__x{display:inline-flex}
   html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header .okm61-top > :is(.okla-m-lang,a.okla-m-login){display:none!important}
   html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header{box-shadow:none!important;transform:none!important}
 }

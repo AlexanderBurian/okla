@@ -112,7 +112,7 @@
   var top = h.querySelector('.okm61-top');
   if (!top) return;
   var here = h.querySelector(':scope > .okla-hsearch');
-  if (here) { bindDrop(here); return; }
+  if (here) { bindDrop(here.querySelector('input')); return; }
   var sec = document.querySelector('.okla-hsearch');
   if (!sec) {
    /* pages other than the homepage: the same search, built by okla_home_search.js, shown only in the floating unit */
@@ -123,13 +123,15 @@
   }
   if (stuck) setSticky(false, false);
   h.appendChild(sec);
-  bindDrop(sec);
+  bindDrop(sec.querySelector('input'));
  }
 
  /* Tapping into the header's search opens the suggestions over the whole screen, as before: quick picks and
     recommended products while the field is empty, the matching products as you type. The panel starts right under
     the field (floating header or the page's top alike), covers the bottom bar and the chat bubble, and a cross takes
-    the place of "Přihlásit se" / the flag in the logo row while it is open. */
+    the place of "Přihlásit se" / the flag in the logo row while it is open. The search fields of the Katalog panel
+    and of Objednávky open the very same panel, right under their own field (window.oklaSearchDrop); in the Katalog
+    panel its own cross at the top closes the search first. */
  var drop = null, dim = null, sInput = null;
  function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
  function products() {
@@ -186,21 +188,29 @@
   var root = document.documentElement;
   if (!drop || on === root.classList.contains('okla-m-sdrop-on')) return;
   if (on) {
-   var h = document.getElementById('okla-v61-header');
-   /* the header in the page but partly scrolled away: back to the top first, so the field is whole */
-   if (h && !stuck && h.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
-   var top = h ? Math.round(h.getBoundingClientRect().bottom) : 112;
+   var h = document.getElementById('okla-v61-header'), top;
+   if (h && h.contains(sInput)) {
+    /* the header in the page but partly scrolled away: back to the top first, so the field is whole */
+    if (!stuck && h.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+    top = Math.round(h.getBoundingClientRect().bottom);
+   } else {
+    /* a search field of its own (Katalog panel, Objednávky): the results start right under that field */
+    var f = sInput.closest('form') || sInput, r = f.getBoundingClientRect();
+    /* no header in sight (the sign-in page of Objednávky): a cross of its own, where the logo row has it */
+    if (!sInput.closest('#okla-v61-drawer') && !(h && h.getBoundingClientRect().height)) ownX();
+    if (r.top < 0) { window.scrollBy(0, r.top - 12); r = f.getBoundingClientRect(); }
+    top = Math.round(r.bottom + 8);
+   }
    drop.style.top = top + 'px';
    dim.style.top = top + 'px';
    dropRender(sInput.value);
   }
   root.classList.toggle('okla-m-sdrop-on', on);
  }
- function bindDrop(sec) {
-  var inp = sec && sec.querySelector('input');
+ function bindDrop(inp) {
   if (!inp || inp.__oklaDrop) return;
   inp.__oklaDrop = true;
-  sInput = inp;
+  sInput = sInput || inp;
   var h = document.getElementById('okla-v61-header'), topRow = h && h.querySelector('.okm61-top');
   if (topRow && !topRow.querySelector('.okla-m-sbar__close')) {
    var x = el('button', 'okla-m-sbar__close');
@@ -218,10 +228,29 @@
    dim.addEventListener('click', function () { sInput.blur(); dropOpen(false); });
    document.body.append(dim, drop);
   }
-  inp.addEventListener('focus', function () { holdHeader = Date.now(); dropOpen(true); });
+  inp.addEventListener('focus', function () { if (!narrow.matches) return; sInput = inp; holdHeader = Date.now(); dropOpen(true); });
   inp.addEventListener('input', function () { if (document.documentElement.classList.contains('okla-m-sdrop-on')) dropRender(inp.value); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.blur(); dropOpen(false); } });
  }
+ function ownX() {
+  if (document.querySelector('body > .okla-m-sdrop__x')) return;
+  var x = el('button', 'okla-m-sdrop__x');
+  x.type = 'button';
+  x.setAttribute('aria-label', 'Zavřít hledání');
+  x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  x.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  x.addEventListener('click', function () { sInput.value = ''; sInput.blur(); dropOpen(false); });
+  document.body.appendChild(x);
+ }
+ window.oklaSearchDrop = function (form) { bindDrop(form && form.querySelector('input')); };
+ /* the Katalog panel's cross closes an open search first (as the cross in the logo row does), the panel itself on
+    the next tap */
+ document.addEventListener('click', function (e) {
+  if (!document.documentElement.classList.contains('okla-m-sdrop-on') || !sInput || !sInput.closest('#okla-v61-drawer')) return;
+  if (!(e.target.closest && e.target.closest('#okla-v61-drawer .okm61-drawer-close'))) return;
+  e.preventDefault(); e.stopPropagation();
+  sInput.value = ''; sInput.blur(); dropOpen(false);
+ }, true);
  function headerFocused() {
   var a = document.activeElement, h = document.getElementById('okla-v61-header');
   return !!(a && h && h.contains(a) && a.tagName === 'INPUT');
@@ -298,6 +327,7 @@
   if (on === popupWas) return;
   popupWas = on;
   document.documentElement.classList.toggle('okla-m-popup', on);
+  if (!on && sInput && sInput.closest('#okla-v61-drawer')) { sInput.blur(); dropOpen(false); }
   popupHold = Date.now() + 700;
  }
  if (window.MutationObserver) {

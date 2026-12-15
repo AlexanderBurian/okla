@@ -11,7 +11,7 @@
   f.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var q=document.createElement('input');q.type='search';q.name='string';q.placeholder='Hledat v katalogu…';q.setAttribute('aria-label','Hledat');f.appendChild(q);
   var t=body.querySelector('.okla-tb-cats-title');body.insertBefore(f,t?t.nextSibling:body.firstChild);
-  if(window.oklaLiveSearch)window.oklaLiveSearch(f); /* live product results, as in the header search */
+  if(window.oklaSearchDrop)window.oklaSearchDrop(f); /* the results over the whole screen, as in the header search */
  }
  document.addEventListener('click',function(e){
   var b=e.target&&e.target.closest&&e.target.closest('#okla-v61-bottom .okm61-bottom-action[data-okm61-kind="catalog"]');
