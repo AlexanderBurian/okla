@@ -54,8 +54,8 @@ https://www.okla.cz/admin/vzhled-emailu/ → šablona **Moderna** a jako „Logo
 | E-mail | Admin | Předmět | Soubor |
 |---|---|---|---|
 | Stav: Vyřízena | https://www.okla.cz/admin/sablony-emailu-objednavky-detail/?statusId=-3&id=1 | `Platba přijata, faktura k objednávce – Okla.cz` | `out/status-vyrizena.html` |
-| Stav: Vyřizuje se (NOVÝ – zatím se neposílá) | https://www.okla.cz/admin/sablony-emailu-objednavky-detail/?statusId=-2 | `Objednávku připravujeme – Okla.cz` | `out/status-vyrizuje-se.html` |
-| Stav: Stornována (NOVÝ – zatím se neposílá) | https://www.okla.cz/admin/sablony-emailu-objednavky-detail/?statusId=-4 | `Objednávka byla zrušena – Okla.cz` | `out/status-stornovana.html` |
+| Stav: Vyřizuje se | https://www.okla.cz/admin/sablony-emailu-objednavky-detail/?statusId=-2&id=2 | `Objednávku připravujeme – Okla.cz` | `out/status-vyrizuje-se.html` |
+| Stav: Stornována | https://www.okla.cz/admin/sablony-emailu-objednavky-detail/?statusId=-4&id=5 | `Objednávka byla zrušena – Okla.cz` | `out/status-stornovana.html` |
 
 ## 4. Informační e-maily
 

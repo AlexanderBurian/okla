@@ -353,13 +353,13 @@ add({ kind: 'status', id: '-3&id=1', code: 'status-vyrizena', name: 'Stav: Vyř�
     box(h3i('04-faktura', 'Faktura v&nbsp;příloze') + p('Fakturu najdete v&nbsp;příloze tohoto e-mailu ve formátu PDF.', { size: 14, lh: 21, m: '0' })) +
     p('O&nbsp;odeslání zásilky vás budeme informovat dalším e-mailem.') +
     tiles([TILE.track('#ORDER_CODE#'), TILE.orders, TILE.support]) + SIGN_STATIC) });
-add({ kind: 'status', id: '-2', code: 'status-vyrizuje-se', name: 'Stav: Vyřizuje se (NOVÝ – zatím se neposílá)', aud: 'zakaznik', optional: true,
+add({ kind: 'status', id: '-2&id=2', code: 'status-vyrizuje-se', name: 'Stav: Vyřizuje se', aud: 'zakaznik',
   subject: 'Objednávku připravujeme – Okla.cz',
   body: end(pre('Vaši objednávku právě připravujeme.') + orderMeta('#ORDER_CODE#', '') + badge('prep', 'Připravujeme') +
     h1('Objednávku připravujeme') +
     p('Dobrý den,<br>vaši objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> právě připravujeme. Jakmile zásilku předáme dopravci, pošleme vám e-mail s&nbsp;odkazem na její sledování.') +
     tiles([TILE.track('#ORDER_CODE#'), TILE.orders, TILE.support]) + SIGN_STATIC) });
-add({ kind: 'status', id: '-4', code: 'status-stornovana', name: 'Stav: Stornována (NOVÝ – zatím se neposílá)', aud: 'zakaznik', optional: true,
+add({ kind: 'status', id: '-4&id=5', code: 'status-stornovana', name: 'Stav: Stornována', aud: 'zakaznik',
   subject: 'Objednávka byla zrušena – Okla.cz',
   body: end(pre('Vaše objednávka byla zrušena.') + orderMeta('#ORDER_CODE#', '') + badge('bad', 'Zrušeno') +
     h1('Objednávka byla zrušena') +

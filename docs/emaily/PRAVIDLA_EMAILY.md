@@ -198,8 +198,8 @@ Zakázáno:
 - Obal **Moderna** je aktivní (dříve Gotika); „Logo pro e-maily“ je aktuální logo okla.cz
   (`email-logo-okla-shoptet.png`, 400 × 186). Původní stav: `Allegro_TVCmall_Handoff/eshop/zalohy/emaily/`.
 - Uloženo a ověřeno zpětným načtením: 27 systémových e-mailů, 6 částí šablon, stav Vyřízena,
-  3 informační e-maily. Stavy Vyřizuje se a Stornována nejsou založené (založení by mohlo
-  spustit nové e-maily zákazníkům).
+  3 informační e-maily. Stavy Vyřizuje se (`?statusId=-2&id=2`) a Stornována (`?statusId=-4&id=5`)
+  založené na pokyn uživatele, bez příloh.
 - Jak se ukládá: systémové e-maily POST na stránku detailu (`X-Inertia`, FormData `dataLanguage, sendIndividual=0,
   code, content, title, action=update, __csrf__`); části, stavy a informační e-maily přes formulář stránky
   a odkaz „Uložit“ (`a.submit-js`), přímý POST vrací 403. Obsah vždy nejdřív projde `tinymce.setContent/getContent`.

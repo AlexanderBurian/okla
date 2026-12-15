@@ -225,20 +225,18 @@
   },
   {
     "kind": "status",
-    "id": "-2",
+    "id": "-2&id=2",
     "code": "status-vyrizuje-se",
-    "name": "Stav: Vyřizuje se (NOVÝ – zatím se neposílá)",
+    "name": "Stav: Vyřizuje se",
     "aud": "zakaznik",
-    "optional": true,
     "subject": "Objednávku připravujeme – Okla.cz"
   },
   {
     "kind": "status",
-    "id": "-4",
+    "id": "-4&id=5",
     "code": "status-stornovana",
-    "name": "Stav: Stornována (NOVÝ – zatím se neposílá)",
+    "name": "Stav: Stornována",
     "aud": "zakaznik",
-    "optional": true,
     "subject": "Objednávka byla zrušena – Okla.cz"
   },
   {
