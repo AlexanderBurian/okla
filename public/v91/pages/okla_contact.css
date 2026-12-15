@@ -29,9 +29,9 @@ html body #content .oka-contact .oka-c-btn{display:inline-flex;align-items:cente
 html body #content .oka-contact .oka-c-ask .oka-c-btn{width:100%}
 html body #content .oka-contact .oka-c-btn--wide{width:100%;height:46px;font-size:15px}
 
-/* the quick links: a soft grey panel as wide as the content under it (the form and the operator), with even room above
-   and below - not across the window */
-html body #content .oka-contact .oka-c-band{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:56px 0;padding:34px 24px 30px;border-radius:16px;background:#f7f8fa}
+/* the quick links: a soft grey band across the whole width of the content card (edge to edge of the white island, not
+   across the window), with even room above and below */
+html body #content .oka-contact .oka-c-band{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:56px -76px;padding:36px 76px 32px;background:#f7f8fa}
 html body #content .oka-contact .oka-c-quick{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--blue)!important;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none!important}
 html body #content .oka-contact .oka-c-line{width:52px;height:52px;fill:none;stroke:#4a5260;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 html body #content .oka-contact .oka-c-line .oka-c-wheel{fill:var(--band)}
@@ -84,7 +84,7 @@ html body #content .oka-contact .oka-c-faq__a{padding:0 18px 16px 48px;font-size
  html body #content .oka-contact .oka-c-ask{padding:18px 16px}
  html body #content .oka-contact .oka-c-ask h3{font-size:17px!important;margin-bottom:14px!important}
  html body #content .oka-contact .oka-c-btn{font-size:13.5px;padding:0 10px}
- html body #content .oka-contact .oka-c-band{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px;margin:36px 0;padding:26px 12px;border-radius:14px}
+ html body #content .oka-contact .oka-c-band{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px;margin:36px -26px;padding:28px 26px}
  html body #content .oka-contact .oka-c-quick:last-child{grid-column:1/-1}
  html body #content .oka-contact .oka-c-line{width:44px;height:44px}
  html body #content .oka-contact .oka-c-bottom{grid-template-columns:1fr;gap:30px;margin-bottom:40px}
