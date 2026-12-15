@@ -4,7 +4,7 @@ Vygenerováno skriptem `build.mjs`. U každého řádku: otevřít adresu v admi
 
 ## 0. Vzhled obalu (nejdřív)
 
-https://www.okla.cz/admin/vzhled-emailu/ → šablona **Moderna** a jako „Logo pro e-maily“ nahrát `email-logo-okla-shoptet.png` (aktuální logo okla.cz, 400 × 186, Shoptet ho ukáže na 200 px). Hotovo 2026-12-15.
+https://www.okla.cz/admin/vzhled-emailu/ → šablona **Moderna** a jako logo pro e-maily nahrát `email-logo-prazdne.png` (průhledné 200 × 1 px). Logo okla.cz je v hlavičce každého e-mailu vlevo nahoře; bez této výměny by se nad ním ukázalo ještě staré logo obalu.
 
 ## 1. Části šablon (sdílené, vložit první)
 

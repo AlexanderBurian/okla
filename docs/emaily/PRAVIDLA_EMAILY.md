@@ -195,8 +195,9 @@ Zakázáno:
 
 ## 11. Stav v Shoptetu (2026-12-15)
 
-- Obal **Moderna** je aktivní (dříve Gotika); „Logo pro e-maily“ je aktuální logo okla.cz
-  (`email-logo-okla-shoptet.png`, 400 × 186). Původní stav: `Allegro_TVCmall_Handoff/eshop/zalohy/emaily/`.
+- Obal **Moderna** je aktivní (dříve Gotika). „Logo pro e-maily“ je průhledné `email-logo-prazdne.png` (200 × 1):
+  Shoptet umí logo jen uprostřed (Moderna i Gotika mají buňku loga 200 px na střed), ale logo musí být
+  **vždy vlevo nahoře a údaje vpravo** (pokyn uživatele). Logo okla.cz je proto v hlavičce obsahu každého e-mailu. Původní stav: `Allegro_TVCmall_Handoff/eshop/zalohy/emaily/`.
 - Uloženo a ověřeno zpětným načtením: 27 systémových e-mailů, 6 částí šablon, stav Vyřízena,
   3 informační e-maily. Stavy Vyřizuje se (`?statusId=-2&id=2`) a Stornována (`?statusId=-4&id=5`)
   založené na pokyn uživatele, bez příloh.

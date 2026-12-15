@@ -37,12 +37,17 @@ const a = (href, label, color = C.link, weight = 400) =>
 const pre = text =>
   `<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:#ffffff;opacity:0">${text}</div>`;
 
-// Logo dává nativně Shoptet (Vzhled emailů → Logo pro e-maily, Moderna ho ukáže nahoře uprostřed, 200 px).
-// Hlavička obsahu je proto jen řádek k objednávce: vlevo „Objednávka: X“, vpravo datum nebo číslo zásilky.
+// hlavička jako u Alzy: logo vlevo nahoře, vpravo údaj k e-mailu (číslo objednávky, zásilky…) a pod ním doplněk
+// (logo obalu Shoptetu se proto nahrazuje prázdným obrázkem, viz PRAVIDLA_EMAILY.md)
+const LOGO = 'https://cdn.jsdelivr.net/gh/AlexanderBurian/okla@bd171dc234f7f8e33ce91e93eb5712024f795791/public/v91/img/email/logo-okla-email.png';
 const meta = (main, sub = '') =>
   `<table class="okla-hdr" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse"><tr>` +
-  `<td valign="bottom" style="padding:0 0 12px;border-bottom:1px solid ${C.line};${font(15, 21, C.navy)}">${main}</td>` +
-  `<td align="right" valign="bottom" style="padding:0 0 12px;border-bottom:1px solid ${C.line};${font(13, 21, C.muted)}">${sub}</td></tr></table>`;
+  `<td valign="middle" width="124" style="width:124px;padding:0 8px 14px 0;border-bottom:1px solid ${C.line}">` +
+  `<a href="${WEB}/" style="display:block;text-decoration:none"><img src="${LOGO}" width="116" height="49" alt="Okla.cz" style="display:block;border:0;width:116px;height:49px"></a></td>` +
+  `<td align="right" valign="middle" style="padding:0 0 14px;border-bottom:1px solid ${C.line};${font(15, 21, C.navy)}">${main}` +
+  (sub ? `<br><span style="${font(13, 19, C.muted)}">${sub}</span>` : '') + `</td></tr></table>`;
+const HDR_DEFAULT = meta(a(WEB + '/kontakt/', 'Zákaznická podpora', C.link, 700));
+const HDR_SHOP = meta(`<span style="${font(13, 19, C.muted)}">Oznámení pro obchod</span>`);
 
 // stav barevným textem jako u Alzy („Připravujeme“ oranžově): barva nese náladu, slovo význam
 const STATUS = { prep: '#b35400', warn: '#b35400', ok: '#2f800a', info: '#0859d8', bad: '#c51718' };
@@ -167,7 +172,13 @@ const end = html => html + linkFix;
 // ---------- e-maily ----------
 // kind: system | status | info | part ; id = id v Shoptetu ; aud: zakaznik | obchod
 const E = [];
-const add = (o) => E.push(o);
+const add = (o) => {
+  if (o.kind !== 'part' && !o.body.includes('okla-hdr')) {
+    const hdr = o.aud === 'obchod' ? HDR_SHOP : HDR_DEFAULT;
+    o.body = o.body.startsWith('<div style="display:none') ? o.body.replace(/^(<div style="display:none[^>]*>[\s\S]*?<\/div>)/, `$1${hdr}`) : hdr + o.body;
+  }
+  E.push(o);
+};
 
 add({ kind: 'system', id: 1, code: 'order', name: 'Oznámení o objednávce zákazníkovi', aud: 'zakaznik',
   subject: 'Objednávka #ORDER_CODE# přijata – #WEBSITE_NAME#',
@@ -473,7 +484,7 @@ function wrap(fragment, title) {
   const i = wrapperRaw.indexOf('<h1>Objednávka na');
   const j = wrapperRaw.indexOf('</td>', wrapperRaw.indexOf('S přátelskými'));
   return wrapperRaw.slice(0, i).replace('<title>Okla.cz</title>', `<title>${title}</title>`)
-    .replace(/https:\/\/cdn\.myshoptet\.com\/usr\/www\.okla\.cz\/user\/logos\/email-logo\.png[^"]*/, '../email-logo-okla-shoptet.png') + fragment + wrapperRaw.slice(j);
+    .replace(/https:\/\/cdn\.myshoptet\.com\/usr\/www\.okla\.cz\/user\/logos\/email-logo\.png[^"]*/, '../email-logo-prazdne.png') + fragment + wrapperRaw.slice(j);
 }
 
 // ---------- výstup ----------
@@ -514,7 +525,7 @@ const ADMIN = { system: id => `/admin/detail-emailu-systemove-akce/?id=${id}`, s
   info: id => `/admin/informacni-email-detail/?id=${id}`, part: id => `/admin/cast-sablony-detail/?id=${id}` };
 const GROUP = { part: '1. Části šablon (sdílené, vložit první)', system: '2. Systémové akce', status: '3. Stavy objednávek', info: '4. Informační e-maily' };
 let md = '# Vložení e-mailů do Shoptetu\n\nVygenerováno skriptem `build.mjs`. U každého řádku: otevřít adresu v adminu → Předmět přepsat → v editoru *Nástroje → Zdrojový kód* nahradit celý obsah souborem z `out/` → Uložit.\n' +
-  '\n## 0. Vzhled obalu (nejdřív)\n\nhttps://www.okla.cz/admin/vzhled-emailu/ → šablona **Moderna** a jako „Logo pro e-maily“ nahrát `email-logo-okla-shoptet.png` (aktuální logo okla.cz, 400 × 186, Shoptet ho ukáže na 200 px). Hotovo 2026-12-15.\n';
+  '\n## 0. Vzhled obalu (nejdřív)\n\nhttps://www.okla.cz/admin/vzhled-emailu/ → šablona **Moderna** a jako logo pro e-maily nahrát `email-logo-prazdne.png` (průhledné 200 × 1 px). Logo okla.cz je v hlavičce každého e-mailu vlevo nahoře; bez této výměny by se nad ním ukázalo ještě staré logo obalu.\n';
 for (const k of ['part', 'system', 'status', 'info']) {
   md += `\n## ${GROUP[k]}\n\n| E-mail | Admin | Předmět | Soubor |\n|---|---|---|---|\n`;
   for (const e of E.filter(x => x.kind === k)) md += `| ${e.name}${e.aud === 'obchod' ? ' *(obchodu)*' : ''} | https://www.okla.cz${ADMIN[k](e.id)} | ${e.subject ? '`' + e.subject + '`' : '–'} | \`out/${e.code}.html\` |\n`;
