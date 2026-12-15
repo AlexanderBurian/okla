@@ -77,7 +77,10 @@ html body.type-category .unveil-button.btn:hover{background:#053a8c!important;bo
 /* Phones only: Shoptet renders the filter trigger in the sidebar; JS moves that original node (not a clone) into the
    main listing hook, so its native filtering handlers remain intact. The PC has no such button over the listing. */
 @media(max-width:767px){
-html body.type-category #filters-wrapper{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:44px!important;margin:14px 0 22px!important;clear:both!important}
+html body.type-category #filters-wrapper{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;width:100%!important;min-height:44px!important;margin:14px 0 22px!important;clear:both!important}
+/* the opened filter (Shoptet's .filters-wrapper, under the button) takes the whole width; as a flex item in a row it
+   shrank to its content and squeezed the price slider and the choices into a narrow column */
+html body.type-category #filters-wrapper>.filters-wrapper{width:100%!important;max-width:none!important;flex:none!important;box-sizing:border-box!important}
 html body.type-category #filters-wrapper>.filters-unveil-button-wrapper{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;margin:0!important;padding:0!important}
 html body.type-category #filters-wrapper .unveil-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:156px!important;min-height:42px!important;margin:0!important;padding:0 20px!important;white-space:nowrap!important}
 }

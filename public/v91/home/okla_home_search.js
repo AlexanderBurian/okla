@@ -67,6 +67,7 @@
   +'.okla-hsearch__btn:hover{background:#0859d8}'
   +'.okla-hsearch__res{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;box-sizing:border-box;width:100%;max-width:680px;margin:0 auto;background:#fff;border:1px solid #e6ebf2;border-radius:12px;box-shadow:0 14px 34px rgba(18,41,68,.16);overflow:hidden;max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}'
   +'.okla-hsearch__res.is-open{display:block}'
+  +'.okla-hsearch__res--inline{position:static;max-width:none;max-height:none;margin:-4px 0 14px;box-shadow:0 6px 18px rgba(18,41,68,.10)}'
   +'.okla-hsearch__item{display:flex;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;border-top:1px solid #eef0f3}'
   +'.okla-hsearch__item:first-child{border-top:0}'
   +'.okla-hsearch__item:active{background:#f3f9fe}'
@@ -122,6 +123,27 @@
    .catch(function(){/* aborted / offline: leave as-is */});
  }
 
+ /* live results for a search form: products from the first letter, Enter / "Zobrazit všechny výsledky" run the shop's
+    own search. Used by the header search (build) and by the phone's Katalog and Objednávky search fields. */
+ function live(form,input,box,scope){
+  form.addEventListener('submit',function(e){e.preventDefault();runSearch(input.value);});
+  var timer=null;
+  function query(){
+   var term=input.value.trim();
+   if(!term){box.classList.remove('is-open');box.innerHTML='';return;}
+   var local=localSearch(term);          /* from the very first letter */
+   if(local!==null){renderItems(box,local,term);return;}
+   if(term.length>=3)fetchResults(box,term);   /* catalogue missing: use endpoint (3+ chars) */
+   else{box.classList.remove('is-open');box.innerHTML='';}
+  }
+  input.setAttribute('autocomplete','off');input.setAttribute('enterkeyhint','search');
+  input.addEventListener('input',function(){if(timer)clearTimeout(timer);timer=setTimeout(query,110);});
+  input.addEventListener('focus',function(){if(input.value.trim())query();});
+  box.addEventListener('click',function(e){var all=e.target.closest('[data-okla-all]');if(all){e.preventDefault();runSearch(input.value);}});
+  document.addEventListener('click',function(e){if(!scope.contains(e.target))box.classList.remove('is-open');});
+  input.addEventListener('keydown',function(e){if(e.key==='Escape')box.classList.remove('is-open');});
+ }
+
  function build(){
   var sec=document.createElement('section');
   sec.className='okla-hsearch';
@@ -132,25 +154,7 @@
    +'<button class="okla-hsearch__btn" type="submit">Hledat</button>'
    +'</form>'
    +'<div class="okla-hsearch__res" role="listbox" aria-label="Našeptávač"></div>';
-  var form=sec.querySelector('form'),input=sec.querySelector('input'),box=sec.querySelector('.okla-hsearch__res');
-
-  form.addEventListener('submit',function(e){e.preventDefault();runSearch(input.value);});
-
-  var timer=null;
-  function query(){
-   var term=input.value.trim();
-   if(!term){box.classList.remove('is-open');box.innerHTML='';return;}
-   var local=localSearch(term);          /* from the very first letter */
-   if(local!==null){renderItems(box,local,term);return;}
-   if(term.length>=3)fetchResults(box,term);   /* catalogue missing: use endpoint (3+ chars) */
-   else{box.classList.remove('is-open');box.innerHTML='';}
-  }
-  input.addEventListener('input',function(){if(timer)clearTimeout(timer);timer=setTimeout(query,110);});
-  input.addEventListener('focus',function(){if(input.value.trim())query();});
-
-  box.addEventListener('click',function(e){var all=e.target.closest('[data-okla-all]');if(all){e.preventDefault();runSearch(input.value);}});
-  document.addEventListener('click',function(e){if(!sec.contains(e.target))box.classList.remove('is-open');});
-  input.addEventListener('keydown',function(e){if(e.key==='Escape')box.classList.remove('is-open');});
+  live(sec.querySelector('form'),sec.querySelector('input'),sec.querySelector('.okla-hsearch__res'),sec);
 
   return sec;
  }
@@ -158,6 +162,13 @@
  function ensureCss(){if(!document.getElementById('okla-hsearch-style')){var st=document.createElement('style');st.id='okla-hsearch-style';st.textContent=CSS;document.head.appendChild(st);}}
  /* the phone header (okla_mobile_shell.js) puts this same search into its floating unit on the other pages */
  window.oklaHomeSearchBuild=function(){ensureCss();return build();};
+ /* an existing search form (Katalog panel, Objednávky): live results in a list right under it */
+ window.oklaLiveSearch=function(form){
+  var input=form&&form.querySelector('input');if(!input||form.__oklaLive)return;form.__oklaLive=1;ensureCss();
+  var box=document.createElement('div');box.className='okla-hsearch__res okla-hsearch__res--inline';box.setAttribute('role','listbox');box.setAttribute('aria-label','Našeptávač');
+  form.parentNode.insertBefore(box,form.nextSibling);
+  live(form,input,box,{contains:function(n){return form.contains(n)||box.contains(n)}});
+ };
 
  function mount(){
   if(!isHome())return true;

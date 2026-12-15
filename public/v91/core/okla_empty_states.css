@@ -113,8 +113,7 @@ html body.type-search:not(#okla-sr-a#okla-sr-b) main#content{padding-bottom:64px
   html body.type-search:not(#okla-sr-a#okla-sr-b) main#content{padding-top:13px!important}
 }
 
-/* Empty cart (okla_empty_states.js), on phones and PC alike, as on Alza: the order steps on top (Košík current), in the
-   middle a picture, "Váš košík je prázdný" and "Začít nakupovat", at the bottom left "Využít slevový / dárkový
+/* Empty cart (okla_empty_states.js), on phones and PC alike, as on Alza: no order steps; in the middle a picture, "Váš košík je prázdný" and "Začít nakupovat", at the bottom left "Využít slevový / dárkový
    poukaz" and the "Zpět k nákupu" button - no category list, no search, no help box, no recommendations. */
 html body .okla-cart-empty{display:none}
 @media all{
@@ -122,20 +121,6 @@ html body .okla-cart-empty{display:none}
   html body.in-kosik #content :is(.okla-cart-recs,.okla-recs,.cart-recommendations):not(#okce-a#okce-b#okce-c#okce-d#okce-e#okce-f){display:none!important}
   html body .okla-cart-empty:not(#okce-a#okce-b#okce-c){display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:4px 0 24px}
   html body .okla-cart-empty__main:not(#okce-a#okce-b#okce-c){display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 0 44px}
-  /* the steps: a filled blue disc for the cart, outlined discs for the next two, lines between */
-  html body .okla-ce-steps:not(#okce-a#okce-b#okce-c){display:flex;align-items:center;gap:0;margin:0;padding:0;list-style:none}
-  html body .okla-ce-step:not(#okce-a#okce-b#okce-c){display:flex;align-items:center;gap:9px;margin:0;padding:0;list-style:none;color:#0b2540;font:600 14px/1.2 "Open Sans",Arial,sans-serif;white-space:nowrap}
-  html body .okla-ce-step::before{content:none!important}
-  html body .okla-ce-step+.okla-ce-step:not(#okce-a#okce-b#okce-c)::before{content:""!important;display:block!important;width:34px;height:2px;margin:0 12px 0 4px;border-radius:1px;background:#d5dbe3}
-  html body .okla-ce-step__dot:not(#okce-a#okce-b#okce-c){display:grid;place-items:center;flex:none;width:34px;height:34px;border:1.5px solid #cdd2da;border-radius:50%;background:#fff;color:#5b6b80;box-sizing:border-box}
-  html body .okla-ce-step__dot svg:not(#okce-a#okce-b#okce-c){display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  html body .okla-ce-step.is-current:not(#okce-a#okce-b#okce-c){color:var(--oks-blue,#0859d8)}
-  html body .okla-ce-step.is-current .okla-ce-step__dot:not(#okce-a#okce-b#okce-c){border-color:var(--oks-blue,#0859d8);background:var(--oks-blue,#0859d8);color:#fff}
-  html body .okla-ce-short:not(#okce-a#okce-b#okce-c){display:none}
-  
-  
-  
-  
   /* the picture: a shopping cart (a cut-out) in a light grey circle */
   html body .okla-cart-empty__pic{display:flex;align-items:center;justify-content:center;width:184px;height:184px;margin:0 0 24px;padding:30px;box-sizing:border-box;overflow:hidden;border:0;border-radius:50%;background:#eef0f3;box-shadow:none;-webkit-user-select:none;user-select:none}
   html body .okla-cart-empty__pic img{-webkit-user-select:none!important;user-select:none!important;-webkit-user-drag:none!important;-webkit-touch-callout:none!important;pointer-events:none!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;object-fit:contain!important;transform:none!important;filter:none!important}
@@ -155,15 +140,10 @@ html.okla-cart-is-empty body.in-kosik #okla-cart-recs:not(#okce-a#okce-b#okce-c)
 }
 /* phones: the short step names (Košík, Doprava, Údaje), shorter lines between them */
 @media(max-width:767px){
-  html body .okla-ce-long:not(#okce-a#okce-b#okce-c){display:none}
-  html body .okla-ce-short:not(#okce-a#okce-b#okce-c#okce-d){display:inline}
-  html body .okla-ce-step+.okla-ce-step:not(#okce-a#okce-b#okce-c#okce-d)::before{flex:1 1 auto;width:auto;min-width:14px;margin:0 8px}
-  html body .okla-ce-step+.okla-ce-step:not(#okce-a#okce-b#okce-c){flex:1 1 auto}
-  html body .okla-ce-step__dot:not(#okce-a#okce-b#okce-c#okce-d){width:30px;height:30px}
   html body .okla-cart-empty__main:not(#okce-a#okce-b#okce-c#okce-d){padding:36px 0 40px}
 }
 
-/* the empty cart with more air between its parts (the steps, the picture, the message, the button, the code) */
+/* the empty cart with more air between its parts (the picture, the message, the button, the code) */
 html body .okla-cart-empty__main:not(#okce-a#okce-b#okce-c#okce-d#okce-e){padding-top:56px!important;padding-bottom:56px!important}
 html body .okla-cart-empty__pic:not(#okce-a#okce-b#okce-c#okce-d#okce-e){margin-bottom:32px!important}
 html body .okla-cart-empty__title:not(#okce-a#okce-b#okce-c#okce-d#okce-e){margin-bottom:24px!important}

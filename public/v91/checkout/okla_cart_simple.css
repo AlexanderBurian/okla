@@ -699,7 +699,7 @@ html body.in-kosik #content#content table.cart-table td.p-total .price-final[dat
 }
 
 /* No AI assistant anywhere in the order process (the loader does not start it here; this hides it if it ever is). */
-html body.ordering-process okla-ai-chat,html.okla-ty-page okla-ai-chat{display:none!important}
+html body.ordering-process okla-ai-chat{display:none!important}
 
 /* Cart and checkout: no hover background on the remove crosses, the coupon link, the quantity buttons or
    "Zpět do obchodu" (the light hover fill of empty buttons is switched off on ordering pages in
@@ -739,8 +739,6 @@ html body.ordering-process:not(.in-kosik) #content#content .cart-row>.col-md-4{b
   html body.ordering-process:not(.in-kosik) #content#content#content .cart-row>.col-md-8>.cart-content{padding-left:0!important;padding-right:0!important}
   html body.ordering-process:not(.in-kosik) #content#content#content .cart-row>.col-md-4{border-left:0!important;border-right:0!important}
   html body.ordering-process:not(.in-kosik) #content#content#content .cart-row>.col-md-4 :is(.cart-content,.order-summary,.order-summary-inner,.checkout-box,.cart-items){margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
-  /* thank-you page */
-  html.okla-ty-page body #content .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c){padding-left:0!important;padding-right:0!important}
 }
 
 /* Phones: the cart page is white all the way down (no grey page under and around its blocks) */

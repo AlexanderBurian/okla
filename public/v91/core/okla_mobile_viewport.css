@@ -26,6 +26,10 @@
  html.okla-vv-ready body :is(#okla-v61-drawer,.okla-gal,#okla-cart-modal,.okla-ro,.okla-langdlg,.okla-search-overlay){
   box-sizing:border-box!important;height:var(--okla-vv-height)!important;min-height:0!important;max-height:var(--okla-vv-height)!important;
  }
+ /* the Katalog panel while the keyboard is open: iOS moves the visible part of the page when the search field gets the
+    keyboard, so a panel as tall as that visible part left the page showing under it; it covers the whole screen instead
+    (its list scrolls inside, the keyboard simply lies over its lower part) */
+ html.okla-vv-ready.okla-vv-keyboard body #okla-v61-drawer{top:0!important;bottom:0!important;height:auto!important;max-height:none!important}
  html.okla-vv-ready body #okla-v61-drawer .okm61-drawer-panel{
   box-sizing:border-box!important;height:100%!important;min-height:0!important;max-height:100%!important;
  }

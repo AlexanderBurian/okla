@@ -21,11 +21,6 @@
   #okla-v61-drawer .okla-cd-sub .okm61-cat-row-chevron{color:#9aa6b5!important}
   @media(prefers-reduced-motion:reduce){#okla-v61-drawer .okla-cd-sub{transition:none!important}}
 }
-/* the subcategories indented under their category's name (stronger than the panel's own row rules) */
-@media(max-width:767px){
-  html body #okla-v61-drawer .okla-cd-sub .okm61-cat-row:not(#ocd-a#ocd-b#ocd-c#ocd-d#ocd-e#ocd-f#ocd-g#ocd-h#ocd-i#ocd-j#ocd-k#ocd-l){padding:8px 16px 8px 70px!important;min-height:52px!important}
-}
-
 /* 2026-12-13: an opened group keeps the card's grey (no white band inside the grey card) */
 @media (max-width:991px){
  html body #okla-v61-drawer:not(#ocg1#ocg2#ocg3#ocg4#ocg5#ocg6#ocg7#ocg8#ocg9#ocg10#ocg11#ocg12#ocg13#ocg14#ocg15#ocg16#ocg17#ocg18#ocg19#ocg20#ocg21#ocg22#ocg23#ocg24#ocg25#ocg26#ocg27#ocg28#ocg29#ocg30) .okm61-drawer-list .okla-cd-sub,html body #okla-v61-drawer:not(#ocg1#ocg2#ocg3#ocg4#ocg5#ocg6#ocg7#ocg8#ocg9#ocg10#ocg11#ocg12#ocg13#ocg14#ocg15#ocg16#ocg17#ocg18#ocg19#ocg20#ocg21#ocg22#ocg23#ocg24#ocg25#ocg26#ocg27#ocg28#ocg29#ocg30) .okm61-drawer-list .okla-cd-sub .okm61-cat-row:active{background:transparent!important}

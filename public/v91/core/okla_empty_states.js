@@ -85,19 +85,9 @@
   syncWrapperGap();
   window.addEventListener('resize',syncWrapperGap,{passive:true});
   setTimeout(syncWrapperGap,250);setTimeout(syncWrapperGap,1200);
-  /* the order steps on top (the cart is the current one) and the cart picture and the message in the middle - no
-     discount code; "Začít nakupovat" is the one way on */
+  /* the cart picture and the message in the middle - no order steps, no discount code; "Začít nakupovat" is the one
+     way on */
   var hero=el('section','okla-cart-empty');
-  var SVG=function(d){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'};
-  var steps=el('ol','okla-ce-steps');steps.setAttribute('aria-label','Kroky objednávky');
-  [['Košík','Košík','M3 4.5h2.2l2.1 10.2a1.6 1.6 0 0 0 1.6 1.3h8.3a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1M9.5 20h.01M17 20h.01'],
-   ['Doprava a platba','Doprava','M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7M6.5 17a1.8 1.8 0 1 0 0 .01M17 17a1.8 1.8 0 1 0 0 .01'],
-   ['Dodací údaje','Údaje','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0']].forEach(function(st,i){
-   var li=el('li','okla-ce-step'+(i===0?' is-current':''));if(i===0)li.setAttribute('aria-current','step');
-   li.innerHTML='<span class="okla-ce-step__dot">'+SVG(st[2])+'</span><span class="okla-ce-step__name"><span class="okla-ce-long">'+st[0]+'</span><span class="okla-ce-short">'+st[1]+'</span></span>';
-   steps.appendChild(li);
-  });
-  hero.appendChild(steps);
   var main=el('div','okla-cart-empty__main');
   var pic=el('div','okla-cart-empty__pic');pic.setAttribute('aria-hidden','true');
   pic.innerHTML='<img src="'+(window.__oklaAssetBase||'')+'v91/img/okla-cart-empty.webp" alt="" width="440" height="440" loading="eager" decoding="async">';

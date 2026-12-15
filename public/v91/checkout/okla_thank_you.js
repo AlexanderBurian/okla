@@ -1,17 +1,14 @@
-/* Okla – the thank-you page after an order is sent (/objednavka/dekujeme/), one calm white panel like the empty cart
-   (okla_empty_states.js), on phones and PC alike:
-   - on top the order steps (Košík, Doprava a platba, Dodací údaje), all three done;
-   - in the middle a picture (a parcel with a check mark), "Děkujeme za objednávku", one line with the order number, a
-     small block with the delivery (with the pickup point's name), the payment method and the total, for a plain bank
-     transfer ("Převodem") a payment card with a QR payment (Czech "QR Platba", SPAYD) for the shop's account, the amount
-     to pay and the variable symbol (the order number, as Shoptet uses it) plus the same details to type in by hand, and
-     "Pokračovat v nákupu";
-   - at the bottom left the way to support.
+/* Okla – the thank-you page after an order is sent (/objednavka/dekujeme/), as plain as the order steps: one white
+   page, no menus, no bottom bar, no boxes - a check mark, "Děkujeme za objednávku", the order number, three short lines
+   (delivery with the pickup point's name, payment, total) between dashed lines, and for a plain bank transfer
+   ("Převodem") the QR payment (Czech "QR Platba", SPAYD; the QR straight on the page, never on a background of its
+   own) with the amount, the account, the IBAN and the variable symbol (the order number, as Shoptet uses it) to copy,
+   then "Pokračovat v nákupu" and the way to support.
    The payment method and the amount to pay are read from Shoptet's own table; the delivery and its pickup point from
    what the checkout showed (okla_order_snapshot.js, kept in this browser tab), Shoptet's table otherwise. Nothing is
    invented. Cash on delivery, card / Apple Pay / Google Pay and payment-gateway transfers (paid automatically) get no
-   payment card. Shoptet's heading, number line and tables are hidden; anything else it puts on the page (conversion
-   scripts, a registration offer) stays where it is. */
+   QR. Shoptet's heading, number line and tables are hidden; anything else it puts on the page (conversion scripts, a
+   registration offer) stays where it is. */
 (function(){
  'use strict';
  if(window.__oklaThankYouV1)return;window.__oklaThankYouV1=true;
@@ -117,45 +114,27 @@
   var payName=factValue(rows,/^platb|zpusob platby/)||(s.payment&&s.payment.name)||'';
   var total=factValue(rows,/uhrad|celkem/)||s.total||'';
 
-  var STEP=function(d){return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+d+'"/></svg>'};
   var html='<section class="okla-ty'+(pay?' okla-ty--pay':'')+'" aria-labelledby="okla-ty-title">'+
-   '<ol class="okla-ty__steps" aria-label="Kroky objednávky">'+
-    [['Košík','Košík'],['Doprava a platba','Doprava'],['Dodací údaje','Údaje']].map(function(st){
-     return '<li class="okla-ty__step is-done"><span class="okla-ty__dot">'+STEP(IC.check)+'</span><span class="okla-ty__sname"><span class="okla-ty__long">'+st[0]+'</span><span class="okla-ty__short">'+st[1]+'</span></span></li>'}).join('')+
-   '</ol>'+
-   '<div class="okla-ty__main">'+
-    '<div class="okla-ty__pic" aria-hidden="true"><svg class="okla-ty__success" viewBox="0 0 256 256" preserveAspectRatio="xMidYMid meet"><circle class="okla-ty__success-ring" cx="128" cy="128" r="92" pathLength="1"/><path class="okla-ty__success-check" d="M78 130 112 164 181 95" pathLength="1"/></svg></div>'+
-    '<h1 id="okla-ty-title" class="okla-ty__title">Děkujeme za objednávku</h1>'+
-    '<p class="okla-ty__lead">'+(number?'Objednávku č. <strong>'+esc(number)+'</strong> jsme přijali':'Objednávku jsme přijali')+' a už na ní pracujeme. Potvrzení jsme vám poslali e-mailem.</p>';
-  if(ship||payName||total){
-   var fact=function(label,value){return value?'<div class="okla-ty__fact"><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>':''};
-   html+='<dl class="okla-ty__facts">'+fact('Doprava',ship)+fact('Platba',payName)+fact('Celkem',total)+'</dl>';
-  }
+   '<div class="okla-ty__pic" aria-hidden="true"><svg class="okla-ty__success" viewBox="0 0 256 256" preserveAspectRatio="xMidYMid meet"><circle class="okla-ty__success-ring" cx="128" cy="128" r="92" pathLength="1"/><path class="okla-ty__success-check" d="M78 130 112 164 181 95" pathLength="1"/></svg></div>'+
+   '<h1 id="okla-ty-title" class="okla-ty__title">Děkujeme za objednávku</h1>'+
+   '<p class="okla-ty__lead">'+(number?'Objednávku č. <strong>'+esc(number)+'</strong> jsme přijali.':'Objednávku jsme přijali.')+' Potvrzení jsme vám poslali e-mailem.</p>';
+  var line=function(label,value){return value?'<div class="okla-ty__row"><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>':''};
+  if(ship||payName||total)html+='<dl class="okla-ty__list">'+line('Doprava',ship)+line('Platba',payName)+line('Celkem',total)+'</dl>';
   if(pay){
-   var row=function(label,value,copy,big){return '<div class="okla-ty__prow'+(big?' okla-ty__prow--big':'')+'"><dt>'+label+'</dt><dd><span class="okla-ty__pval">'+esc(value)+'</span>'+
+   var row=function(label,value,copy){return '<div class="okla-ty__row okla-ty__row--copy"><dt>'+label+'</dt><dd><span>'+esc(value)+'</span>'+
     '<button type="button" class="okla-ty__copy" data-copy="'+esc(copy)+'" aria-label="Zkopírovat: '+label+'" title="Zkopírovat">'+svg(IC.copy,'okla-ty__cp')+svg(IC.check,'okla-ty__copied')+'</button></dd></div>'};
-   html+='<div class="okla-ty__pay">'+
-    '<div class="okla-ty__payhead">'+
-     '<div><h2 class="okla-ty__h">Zaplaťte převodem</h2><p class="okla-ty__paylead">Uhraďte objednávku přes QR kód, nebo zadejte platbu ručně.</p></div>'+
-    '</div>'+
-    '<div class="okla-ty__paybody">'+
-     '<figure class="okla-ty__qrbox">'+
-      '<div class="okla-ty__qr" data-spd="'+esc(pay.spd)+'" role="img" aria-label="QR kód pro platbu '+esc(pay.amountText)+'"></div>'+
-      '<figcaption>Naskenujte v aplikaci své banky</figcaption>'+
-     '</figure>'+
-     '<dl class="okla-ty__pdl">'+
-      row('Částka k úhradě',pay.amountText,pay.amount.replace('.',','),true)+
-      row('Číslo účtu',BANK.account,BANK.account)+
-      row('IBAN',BANK.iban.replace(/(.{4})/g,'$1 ').trim(),BANK.iban)+
-      row('Variabilní symbol',pay.vs,pay.vs)+
-     '</dl>'+
-    '</div>'+
-    '<p class="okla-ty__paynote">QR kód pro platbu najdete i v potvrzovacím e-mailu.</p>'+
-   '</div>';
+   html+='<h2 class="okla-ty__h">Zaplaťte převodem</h2>'+
+    '<div class="okla-ty__qr" data-spd="'+esc(pay.spd)+'" role="img" aria-label="QR kód pro platbu '+esc(pay.amountText)+'"></div>'+
+    '<p class="okla-ty__note">Naskenujte QR kód v aplikaci své banky, nebo zadejte platbu ručně.</p>'+
+    '<dl class="okla-ty__list">'+
+     row('Částka',pay.amountText,pay.amount.replace('.',','))+
+     row('Číslo účtu',BANK.account,BANK.account)+
+     row('IBAN',BANK.iban.replace(/(.{4})/g,'$1 ').trim(),BANK.iban)+
+     row('Variabilní symbol',pay.vs,pay.vs)+
+    '</dl>';
   }
   html+='<a class="okla-ty__btn" href="/">Pokračovat v nákupu</a>'+
-   '</div>'+
-   '<div class="okla-ty__foot"><a class="okla-ty__help" href="/kontakt/">'+svg(IC.help)+'<span>Potřebujete s objednávkou pomoct? Napište nám</span></a></div>'+
+   '<a class="okla-ty__help" href="/kontakt/">'+svg(IC.help)+'<span>Potřebujete s objednávkou pomoct? Napište nám</span></a>'+
   '</section>';
 
   var box=document.createElement('div');box.innerHTML=html;var sec=box.firstChild;
@@ -176,7 +155,8 @@
   if(pay)drawQr(sec.querySelector('.okla-ty__qr'));
   sec.addEventListener('click',copyClick);
  }
- /* The QR code as crisp squares: whole-pixel modules, one path, black on white, no smoothing between modules. */
+ /* The QR code as crisp squares: whole-pixel modules, one black path straight on the page (no background of its own),
+    no smoothing between modules. */
  function drawQr(box){
   if(!box)return;
   function paint(){
@@ -193,12 +173,12 @@
       c+=run-1;
      }
     }
-    box.innerHTML='<svg class="okla-ty__qrsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" aria-hidden="true"><rect width="'+n+'" height="'+n+'" fill="#ffffff"/><path fill="#000000" d="'+d+'"/></svg>';
+    box.innerHTML='<svg class="okla-ty__qrsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges" aria-hidden="true"><path fill="#000000" d="'+d+'"/></svg>';
     box.style.setProperty('--qr',css.toFixed(3)+'px');
     box.classList.add('is-ready');
    }catch(e){fail()}
   }
-  function fail(){box.classList.add('is-failed');box.innerHTML='<span>QR kód se nepodařilo zobrazit. Použijte prosím údaje vedle.</span>'}
+  function fail(){box.classList.add('is-failed');box.innerHTML='<span>QR kód se nepodařilo zobrazit. Použijte prosím údaje níže.</span>'}
   if(window.qrcode)return paint();
   var s=document.createElement('script');s.src=QR_LIB;s.async=true;s.onload=function(){window.qrcode?paint():fail()};s.onerror=fail;
   document.head.appendChild(s);
