@@ -101,19 +101,22 @@ Zakázáno:
 6. **Dlaždice (jako u Alzy):** šedá plocha, barevný piktogram 44 px vlevo, vpravo tučný podtržený
    odkaz `#00275a` 14 px. Na šířku tři vedle sebe (max. 184 px), na mobilu pod sebou přes celou šířku
    (media dotaz v bloku stylu; Gmail ho nečte a dá je pod sebe po 184 px na střed). Odkaz je zvlášť
-   na piktogramu a zvlášť na textu: TinyMCE odkaz obalující tabulku zahodí. Sady:
-   objednávka a stavy: Sledovat objednávku · Moje objednávky · Zákaznická podpora;
-   odeslání: Vrácení zboží · Reklamace · Zákaznická podpora; registrace: Moje objednávky · Doprava
+   na piktogramu a zvlášť na textu: TinyMCE odkaz obalující tabulku zahodí. **Vždy přesně tři dlaždice**
+   (kvůli symetrii, pokyn uživatele). **Reklamace, vrácení zboží ani vrácení peněz nepropagovat**, jen
+   v e-mailech, které jsou přímo o vrácení (žádost o vrácení, štítek pro vrácení). Sady:
+   objednávka, všechny stavy včetně storna: Sledovat objednávku · Moje objednávky · Zákaznická podpora;
+   odeslání: Moje objednávky · Doprava a platba · Zákaznická podpora (sledování je v tlačítku);
+   žádost o vrácení: Vrácení zboží · Moje objednávky · Zákaznická podpora; registrace: Moje objednávky · Doprava
    a platba · Zákaznická podpora; opuštěný košík: Doprava a platba · Obchodní podmínky · Zákaznická podpora.
 7. **H2 sekce** s linkou nahoře pro oddělení bloků.
 8. **Info box:** šedá plocha s nadpisem, před kterým je piktogram 44 px (`h3i`): Platba převodem (05),
    Přihlašovací údaje (09), Jak postupovat (08), Sledování u dopravce (07), Faktura v příloze (04),
-   Už jste zaplatili? (15). Kupón má piktogram 56 px na střed. E-maily bez dlaždic a boxů mají
+   Kupón má piktogram 56 px na střed. E-maily bez dlaždic a boxů mají
    piktogram 56 px nad nadpisem (`hero`): ověření e-mailu a newsletter (11), nové heslo (09), doklad (04).
 9. **Tabulka popisek–hodnota:** popisek `#6e6e6e` 13 px (šířka 120 px, v adresách 80 px), hodnota `#212121` 15 px.
 10. **Podpis:** sdílená část `signature`, ve všech e-mailech stejná: „S přáním pěkného dne,“ a tučně
-    „Zákaznická podpora Okla.cz“, pod tím kontakt info@okla.cz a odkazy Doprava a platba · Reklamace ·
-    Vrácení zboží.
+    „Zákaznická podpora Okla.cz“, pod tím kontakt info@okla.cz a odkazy Doprava a platba · Obchodní podmínky ·
+    Moje objednávky.
 12. **Seznam produktů (jako 1. krok košíku na mobilu):** `#TEMPLATE.orderContent#` (a `#ABANDONED_CART#`,
     `#FAVORITE_PRODUCT#`) je obalený `<div class="okla-oc">` s šedou kartou `#f5f5f7`, rádius 14 px.
     Markup řádků skládá Shoptet, takže zbytek dělá blok `<style>`: každý produkt vlastní karta

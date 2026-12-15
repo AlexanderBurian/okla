@@ -147,7 +147,7 @@ const SIGN_INNER =
   `<p style="margin:0;${font(15, 23, C.text)}">S přáním pěkného dne,</p>` +
   `<p style="margin:0;${font(15, 23, C.ink, 700)}">Zákaznická podpora Okla.cz</p>` +
   `<p style="margin:12px 0 0;${font(13, 19, C.muted)}">Potřebujete poradit? Napište nám na ${a('mailto:info@okla.cz', 'info@okla.cz')} nebo přes ${a(WEB + '/kontakt/', 'kontaktní formulář')}.</p>` +
-  `<p style="margin:6px 0 0;${font(13, 19, C.muted)}">${a(WEB + '/doprava-a-platba/', 'Doprava a&nbsp;platba')} &nbsp;·&nbsp; ${a(WEB + '/reklamacni-rad/', 'Reklamace')} &nbsp;·&nbsp; ${a(WEB + '/vraceni-zbozi-a-odstoupeni/', 'Vrácení zboží')}</p>`;
+  `<p style="margin:6px 0 0;${font(13, 19, C.muted)}">${a(WEB + '/doprava-a-platba/', 'Doprava a&nbsp;platba')} &nbsp;·&nbsp; ${a(WEB + '/obchodni-podminky/', 'Obchodní podmínky')} &nbsp;·&nbsp; ${a(WEB + '/klient/objednavky/', 'Moje objednávky')}</p>`;
 const signBlock = inner => T(`<tr><td style="padding:24px 0 0;border-top:1px solid ${C.line}">${inner}</td></tr>`, 'margin:28px 0 0');
 const SIGN = blk('#EMAIL.signature#');            // sdílená část „Podpis emailu“
 const SIGN_STATIC = signBlock(SIGN_INNER);         // kde akce proměnnou podpisu nemá
@@ -323,7 +323,7 @@ const shipped = (orderVar, shipVar, detailVar) =>
   p(`Dobrý den,<br>zásilku č.&nbsp;${shipVar} z&nbsp;objednávky č.&nbsp;${orderVar} jsme právě předali dopravci. Můžete se těšit na doručení.`) +
   btn(`${WEB}/stav-objednavky/?code=${orderVar}&amp;status=expedovano&amp;t=${shipVar}`, 'Sledovat zásilku') +
   box(h3i('07-sledovani-zasilky', 'Sledování u&nbsp;dopravce') + `<p style="margin:0;${font(14, 21, C.ink)};word-break:break-all">${detailVar}</p>`, '12px 0 0') +
-  tiles([TILE.ret, TILE.claim, TILE.support]);
+  tiles([TILE.orders, TILE.ship, TILE.support]);
 
 add({ kind: 'system', id: 52, code: 'sentShipment', name: 'Odeslaná zásilka', aud: 'zakaznik',
   subject: 'Zásilka je na cestě – #WEBSITE_NAME#',
@@ -374,9 +374,8 @@ add({ kind: 'status', id: '-4&id=5', code: 'status-stornovana', name: 'Stav: Sto
   subject: 'Objednávka byla zrušena – Okla.cz',
   body: end(pre('Vaše objednávka byla zrušena.') + orderMeta('#ORDER_CODE#', '') + badge('bad', 'Zrušeno') +
     h1('Objednávka byla zrušena') +
-    p('Dobrý den,<br>objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> jsme zrušili.') +
-    box(h3i('15-refundace', 'Už jste zaplatili?') + p(`Peníze vám vrátíme. Pokud máte k&nbsp;objednávce otázku, napište nám na ${a('mailto:info@okla.cz', 'info@okla.cz')}.`, { size: 14, lh: 21, m: '0' })) +
-    tiles([TILE.orders, TILE.support]) + SIGN_STATIC) });
+    p('Dobrý den,<br>objednávku č.&nbsp;<strong style="color:#212121">#ORDER_CODE#</strong> jsme zrušili. Máte-li k&nbsp;ní jakýkoli dotaz, rádi vám pomůžeme.') +
+    tiles([TILE.track('#ORDER_CODE#'), TILE.orders, TILE.support]) + SIGN_STATIC) });
 
 // informační e-maily (posílají se ručně z objednávky)
 add({ kind: 'info', id: 1, code: 'info-doklad', name: 'Informační: Odeslání dokladu', aud: 'zakaznik',
