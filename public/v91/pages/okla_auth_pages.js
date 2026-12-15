@@ -48,10 +48,10 @@
  }
 
  /* Login (/login/), PC and phone alike, after the reference: the Okla logo on top, one narrow column in the middle
-    ("Přihlásit se", a line with the registration link, one card, "Další možnosti přihlášení"), the legal line at the
+    ("Přihlásit se", a line with the registration link, one card, the other ways right under it), the legal line at the
     bottom. The card holds the way the visitor signed in last time on this device ("Naposledy použito"): a social
     provider as one blue "Pokračovat přes …" button, or the e-mail with just the password to type; with nothing
-    remembered it holds the e-mail form. Everything else waits under "Další možnosti přihlášení".
+    remembered it holds the e-mail form. The other ways are listed right under the card.
     Shoptet's own form is moved into the column as it is (action, CSRF token, honeypot, validation, password
     toggle); the social buttons are okla_login_social.js's. */
  var LAST='oklaLastLogin';
@@ -72,10 +72,7 @@
    var reg=mk('a',null,'vytvořte účet');reg.href='/registrace/';reg.rel='nofollow';
    sub.appendChild(reg);sub.appendChild(document.createTextNode('.'));li.appendChild(sub);
    var card=mk('div','okla-li__card');li.appendChild(card);
-   var more=mk('button','okla-li__more','Další možnosti přihlášení');more.type='button';more.setAttribute('aria-expanded','false');
-   var opts=mk('div','okla-li__opts');opts.id='okla-li-opts';opts.hidden=true;more.setAttribute('aria-controls',opts.id);
-   more.addEventListener('click',function(){var o=opts.hidden;opts.hidden=!o;more.setAttribute('aria-expanded',String(o));if(o)more.hidden=true});
-   li.appendChild(more);li.appendChild(opts);
+   var opts=mk('div','okla-li__opts');li.appendChild(opts);
    main.parentNode.insertBefore(li,main.nextSibling);
    var lg=mk('p','okla-li__legal');
    lg.innerHTML='Přihlášením souhlasíte s <a href="/obchodni-podminky/">obchodními podmínkami</a> a <a href="/podminky-ochrany-osobnich-udaju/">zásadami ochrany osobních údajů</a>.';
@@ -105,7 +102,7 @@
    main.classList.add('okla-li__hidden');
    root.classList.add('okla-li-on');
   }
-  /* the social buttons (built by okla_login_social.js inside the form) move under "Další možnosti"; the one used
+  /* the social buttons (built by okla_login_social.js inside the form) move under the card; the one used
      last becomes the card */
   var wrap=document.querySelector('.okla-login-social-wrap');
   var opts2=li.querySelector('.okla-li__opts'),card2=li.querySelector('.okla-li__card');
@@ -120,7 +117,7 @@
      w2.appendChild(av);w2.appendChild(mk('b',null,lst.m));card2.appendChild(w2);
      var go=mk('a','okla-li__go','Pokračovat přes '+lst.m);go.href=btn.getAttribute('href');go.rel='nofollow';card2.appendChild(go);
      btn.remove();
-     /* the e-mail form goes under "Další možnosti" too */
+     /* the e-mail form goes under the card too */
      opts2.appendChild(form);
     }else if(!form.parentNode.closest('.okla-li')){card2.appendChild(form)}
    }
