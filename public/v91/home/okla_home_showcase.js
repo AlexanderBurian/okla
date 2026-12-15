@@ -175,16 +175,16 @@
   var dl=window.dataLayer||[];
   for(var i=dl.length-1;i>=0;i--){var s=dl[i]&&dl[i].shoptet;if(s&&s.cartInfo&&+s.cartInfo.freeShippingFrom>0){
    var cur=(s.currencyInfo&&(s.currencyInfo.symbol||s.currencyInfo.code))||'Kč';return kc(+s.cartInfo.freeShippingFrom)+' '+cur}}
-  return '2 000 Kč';
+  return ''; /* no limit set in Shoptet: delivery is free for every order */
  }
  function buildTrust(){
   var sec=el('section');sec.id='okla-trust';own(sec);
   var head=el('div','okt-head');head.append(img(base+'v91/img/promo/storewide-gift.webp','','okt-gift'),el('h2','okt-title',t({cs:'Nakupujte s klidem',sk:'Nakupujte s pokojom',en:'Shop with confidence',hu:'Vásároljon nyugodtan'})));
   var list=el('ul','okt-list');var lim=freeFrom();
   /* phones: one short line under each title, so the four cells stay even */
-  var SHORT=[{cs:'od '+lim,sk:'od '+lim,en:'from '+lim,hu:lim+' felett'},{cs:'v pracovní dny',sk:'v pracovné dni',en:'on working days',hu:'munkanapokon'},
+  var SHORT=[lim?{cs:'od '+lim,sk:'od '+lim,en:'from '+lim,hu:lim+' felett'}:{cs:'u každé objednávky',sk:'pri každej objednávke',en:'on every order',hu:'minden rendelésnél'},{cs:'v pracovní dny',sk:'v pracovné dni',en:'on working days',hu:'munkanapokon'},
    {cs:'reklamace online',sk:'reklamácia online',en:'claims online',hu:'online reklamáció'},{cs:'bez udání důvodu',sk:'bez udania dôvodu',en:'no reason needed',hu:'indoklás nélkül'}];
-  [[{cs:'Doprava zdarma',sk:'Doprava zadarmo',en:'Free delivery',hu:'Ingyenes szállítás'},{cs:'Při nákupu od '+lim+'.',sk:'Pri nákupe od '+lim+'.',en:'On orders from '+lim+'.',hu:lim+' feletti rendelésnél.'}],
+  [[{cs:'Doprava zdarma',sk:'Doprava zadarmo',en:'Free delivery',hu:'Ingyenes szállítás'},lim?{cs:'Při nákupu od '+lim+'.',sk:'Pri nákupe od '+lim+'.',en:'On orders from '+lim+'.',hu:lim+' feletti rendelésnél.'}:{cs:'U každé objednávky, bez minimální částky.',sk:'Pri každej objednávke, bez minimálnej sumy.',en:'On every order, no minimum.',hu:'Minden rendelésnél, minimális összeg nélkül.'}],
    [{cs:'Odeslání do 24 h',sk:'Odoslanie do 24 h',en:'Shipped in 24 h',hu:'Feladás 24 órán belül'},{cs:'Zpravidla v pracovní dny. Číslo zásilky vám přijde e-mailem.',sk:'Spravidla v pracovné dni. Číslo zásielky vám príde e-mailom.',en:'Usually on working days. The tracking number comes by email.',hu:'Általában munkanapokon. A csomagszámot e-mailben küldjük.'}],
    [{cs:'2 roky záruka',sk:'2 roky záruka',en:'2-year warranty',hu:'2 év garancia'},{cs:'Na zboží pro spotřebitele. Reklamaci vyřídíte online.',sk:'Na tovar pre spotrebiteľov. Reklamáciu vybavíte online.',en:'On consumer goods. Claims are handled online.',hu:'Fogyasztói termékekre. A reklamációt online intézheti.'}],
    [{cs:'Vrácení do 14 dnů',sk:'Vrátenie do 14 dní',en:'14-day returns',hu:'14 napos visszaküldés'},{cs:'Bez udání důvodu. Zboží můžete rozbalit a vyzkoušet.',sk:'Bez udania dôvodu. Tovar môžete rozbaliť a vyskúšať.',en:'No reason needed. You can unpack and try the goods.',hu:'Indoklás nélkül. A terméket kibonthatja és kipróbálhatja.'}]
