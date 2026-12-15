@@ -62,6 +62,9 @@ html body #okla-footer-shell[data-okla-bb] #okla-footer-news form:not(#ofb-a#ofb
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){flex:1 1 auto!important;min-width:0!important;height:40px!important;font-size:14px!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(button,input[type=submit]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){height:40px!important;padding:0 16px!important;font-size:13.5px!important;white-space:nowrap!important}
 html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){padding-top:18px!important;padding-bottom:18px!important}
+/* the operator line under the copyright: smaller and quieter, the e-mail a plain link */
+html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright .okla-op:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){display:block!important;margin-top:4px!important;font-size:12px!important;line-height:1.5!important;color:#5a6472!important}
+html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright .okla-op a:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){color:inherit!important;text-decoration:underline!important}
 @media(min-width:992px){
   html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){grid-row:2!important}
   html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){margin-bottom:24px!important}

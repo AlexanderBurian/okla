@@ -73,8 +73,14 @@
   var nt=el('p','okla-footer-news__head','Odebírejte novinky');
   var em=nf.querySelector('input[type=email],input[name=email]');if(em&&!em.getAttribute('placeholder'))em.setAttribute('placeholder','Váš e-mail');
   row.append(nt,nf);links.appendChild(row);
-  /* the copyright line: the sign, the year, the shop's name and the rights */
-  var cr=shell.querySelector('.footer-bottom .copyright'),ct='© '+new Date().getFullYear()+' Okla.cz. Všechna práva vyhrazena.';if(cr&&cr.textContent!==ct)cr.textContent=ct;
+  /* the copyright line: the sign, the year, the shop's name and the rights; under it the operator,
+     its address, IČO and e-mail, so every page says who runs the shop (same data as the legal pages) */
+  var cr=shell.querySelector('.footer-bottom .copyright'),ct='© '+new Date().getFullYear()+' Okla.cz. Všechna práva vyhrazena.';
+  if(cr&&!cr.querySelector('.okla-op')){
+   cr.textContent=ct;
+   var op=el('span','okla-op','Kratas Pro s.r.o., Petržílkova 2583/15, 158 00 Praha 5, IČO 23695340, '),ma=el('a','','info@okla.cz');
+   ma.href='mailto:info@okla.cz';op.appendChild(ma);cr.appendChild(op);
+  }
   /* the payment logos with the carriers: out of the copyright line, a row of their own under the columns */
   var pay=shell.querySelector('.okla-pay');
   if(pay){
