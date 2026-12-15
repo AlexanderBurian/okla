@@ -64,21 +64,28 @@
   {label:'V přepravě',icon:'transit',img:'v-preprave'},
   {label:'Doručeno',icon:'delivered',img:'doruceno'}
  ];
- /* Okla's own flat pictograms (filled, two tones, no outlines): .a is the main colour (currentColor), .b the light
-    second tone (--okp2), set per state in the CSS. 48 x 48 grid. */
- var PIKTO={
-  objednano:'<rect class="b" x="9" y="7" width="30" height="37" rx="5"/><rect class="a" x="16.5" y="3" width="15" height="9" rx="3.5"/><rect class="a" x="15" y="19" width="18" height="3.6" rx="1.8"/><rect class="a" x="15" y="26.5" width="18" height="3.6" rx="1.8"/><rect class="a" x="15" y="34" width="11" height="3.6" rx="1.8"/>',
-  zpracovani:'<rect class="b" x="5" y="9" width="38" height="10" rx="3"/><path class="a" d="M8 19h32v19a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z"/><rect fill="#fff" x="17" y="25" width="14" height="4.4" rx="2.2"/><rect class="a" x="20.5" y="9" width="7" height="10"/>',
-  expedovano:'<rect class="a" x="4" y="8" width="34" height="9" rx="3"/><path class="b" d="M7 17h28v17a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z"/><circle fill="#fff" cx="35" cy="35" r="12"/><circle class="a" cx="35" cy="35" r="9.5"/><path d="m30.5 35.2 3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
-  'v-preprave':'<rect class="a" x="2" y="10" width="28" height="23" rx="4"/><path class="b" d="M30 17h8.6a3 3 0 0 1 2.4 1.2l4.4 5.9a3 3 0 0 1 .6 1.8V31a2 2 0 0 1-2 2H30z"/><path fill="#fff" d="M33 20.5h5l3.3 4.5H33z"/><circle fill="#fff" cx="12" cy="35" r="7"/><circle class="a" cx="12" cy="35" r="5"/><circle fill="#fff" cx="12" cy="35" r="1.8"/><circle fill="#fff" cx="37" cy="35" r="7"/><circle class="a" cx="37" cy="35" r="5"/><circle fill="#fff" cx="37" cy="35" r="1.8"/>',
-  doruceno:'<path class="b" d="M21.4 5.2a4 4 0 0 1 5.2 0l15 12.9a4 4 0 0 1 1.4 3V39a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V21.1a4 4 0 0 1 1.4-3z"/><circle class="a" cx="24" cy="28" r="10.5"/><path d="m19 28.2 3.5 3.5 6.6-7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
-  zruseno:'<rect class="b" x="7" y="5" width="28" height="36" rx="5"/><rect class="a" x="13" y="13" width="16" height="3.6" rx="1.8"/><rect class="a" x="13" y="20.5" width="11" height="3.6" rx="1.8"/><circle fill="#fff" cx="35" cy="35" r="12"/><circle fill="#c51718" cx="35" cy="35" r="9.5"/><path d="m31.2 31.2 7.6 7.6m0-7.6-7.6 7.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>'
+ /* The way of an order exactly as in the header's "Stav objednávky" panel (okla_header_panels.js: "Jak to probíhá"):
+    the same four steps, texts and solid pictograms, round tiles on one vertical line. */
+ var F=function(d){return '<path fill-rule="evenodd" d="'+d+'"/>'};
+ var TL_ICON={
+  orders:F('M9 2h6a1.5 1.5 0 0 1 1.5 1.5V4H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1.5v-.5A1.5 1.5 0 0 1 9 2Zm.5 2v1.6h5V4ZM15.8 10.2l-5 5-2.6-2.6-1.4 1.4 4 4 6.4-6.4Z'),
+  box:F('M12 2.6 20 6.6 12 10.6 4 6.6Z')+F('M3.3 8 11.1 11.9v9.4L3.3 17.4Z')+F('M20.7 8 12.9 11.9v9.4l7.8-3.9Z'),
+  truck:F('M2 6.5A1.5 1.5 0 0 1 3.5 5h9A1.5 1.5 0 0 1 14 6.5V8h3.3c.47 0 .9.22 1.2.6l2.2 2.9c.2.26.3.58.3.9v2.1a1.5 1.5 0 0 1-1.5 1.5h-16A1.5 1.5 0 0 1 2 14.5ZM15.6 9.8v2.8h3.5l-2.1-2.8Z')+F('M7 16.7a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm10 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z'),
+  home:F('M12 2.8 2 11.2h2.8V21h5.4v-6.2h3.6V21h5.4v-9.8H22Z'),
+  cross:F('M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z')
  };
- function pikto(name){
-  if(!PIKTO[name])return null;
-  var box=document.createElement('span');
-  box.innerHTML='<svg class="okla-os-pikto" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+PIKTO[name]+'</svg>';
-  return box.firstChild;
+ var TL_STEPS=[
+  ['orders','Objednáno','Potvrzení vám přijde e-mailem hned po objednání.'],
+  ['box','Zpracování','Zboží připravíme a zabalíme na našem skladu v Ostravě.'],
+  ['truck','Expedováno','Odesíláme zpravidla do 24 hodin v pracovní dny. Číslo zásilky vám přijde e-mailem.'],
+  ['home','Doručeno','Zásilku převezmete na výdejním místě nebo od kurýra.']
+ ];
+ /* the order's five states onto the four steps: "V přepravě" is still the shipped step */
+ var TL_OF=[0,1,2,2,3];
+ function tlTile(ic){
+  var t=el('span','okla-os-tl__tile');
+  t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+TL_ICON[ic]+'</svg>';
+  return t;
  }
  /* the carrier's logo instead of its name (logos already in v91/img/pickup) */
  var CARRIER_LOGO={zasilkovna:'logo-zasilkovna.svg',packeta:'logo-zasilkovna.svg',dpd:'logo-dpd.svg'};
@@ -295,10 +302,10 @@
   if(order.cancelled){
    /* a cancelled order has no timeline: one clear line instead of five greyed-out steps */
    var cx=el('div','okla-os-cancel');
-   var cp=pikto('zruseno');if(cp)cx.appendChild(cp);
+   cx.appendChild(tlTile('cross'));
    var ct=el('div','okla-os-cancel__text');
    ct.appendChild(el('strong',null,'Objednávka byla zrušena'));
-   ct.appendChild(el('span',null,'Máte-li k ní dotaz, rádi vám pomůžeme.'));
+   ct.appendChild(el('span',null,'Máte-li k ní jakýkoli dotaz, rádi vám pomůžeme.'));
    cx.appendChild(ct);
    card.appendChild(cx);
    sec.appendChild(card);
@@ -306,20 +313,16 @@
    return sec;
   }
 
-  var ol=el('ol','okla-os-steps');
-  STEPS.forEach(function(step,i){
-   var li=el('li','okla-os-step');
-   if(order.cancelled)li.classList.add('is-upcoming');
-   else if(i<order.currentStep)li.classList.add('is-done');
-   else if(i===order.currentStep)li.classList.add('is-active');
-   else li.classList.add('is-upcoming');
-   var dot=el('span','okla-os-step__dot');
-   var pk=pikto(step.img);
-   dot.appendChild(pk||svg(ICONS[step.icon]));
-   li.appendChild(dot);
-   var info=el('span','okla-os-step__info');
-   info.appendChild(el('span','okla-os-step__label',step.label));
-   li.appendChild(info);
+  var ol=el('ol','okla-os-tl');
+  var cur=TL_OF[Math.max(0,Math.min(4,order.currentStep|0))];
+  TL_STEPS.forEach(function(st,i){
+   var li=el('li','okla-os-tl__step '+(i<cur?'is-done':i===cur?'is-active':'is-upcoming'));
+   if(i===cur)li.setAttribute('aria-current','step');
+   li.appendChild(tlTile(st[0]));
+   var tx=el('span','okla-os-tl__text');
+   tx.appendChild(el('span','okla-os-tl__name',st[1]));
+   tx.appendChild(el('span','okla-os-tl__line',st[2]));
+   li.appendChild(tx);
    ol.appendChild(li);
   });
   card.appendChild(ol);
