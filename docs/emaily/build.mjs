@@ -21,6 +21,7 @@ const C = {
   ink: '#1d1d1f', text: '#1d1d1f', muted: '#4d4d4d', link: '#0859d8', cta: '#0859d8',
   card: '#f5f5f7',                             // karta produktu a souhrn jako v mobilním košíku
   line: '#dfe3e8',                              // tenké dělicí linky; modrý rámeček se nepoužívá nikde
+  dash: '#cfd4db',                              // přerušovaná linka jako v mobilním košíku (1px dashed): nad podpisem a v boxu platby
   navy: '#00275a',                             // nadpisy sekcí a číslo objednávky v hlavičce (jako Alza)
 };
 const FT = "'Open Sans',Arial,Helvetica,sans-serif";
@@ -141,14 +142,14 @@ const ocCss =
   `${OC}>div:last-of-type strong{font-size:20px !important;line-height:28px !important;color:${C.link} !important}` +
   `${OC}>div:last-of-type td+td div,${OC}>div:last-of-type tr+tr div{font-size:12px !important;line-height:17px !important;color:${C.muted} !important}`;
 // jen světlá varianta: Apple Mail a iOS e-mail neztmaví (Gmail a Outlook ztmavují podle sebe, to obsah neovlivní)
-const linkFix = `<style>:root{color-scheme:light only;supported-color-schemes:light only}a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-oc a:not([style]){color:${C.ink} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important;mix-blend-mode:multiply;filter:brightness(1.04)}body,div[style*="#F2F2F2"],div[style*="#f2f2f2"]{background-color:#fafafa !important}@media (max-width:480px){.okla-t{display:block !important;max-width:none !important}}${ocCss}</style>`;
+const linkFix = `<style>:root{color-scheme:light only;supported-color-schemes:light only}a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-oc a:not([style]){color:${C.ink} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important}body,div[style*="#F2F2F2"],div[style*="#f2f2f2"]{background-color:#fafafa !important}@media (max-width:480px){.okla-t{display:block !important;max-width:none !important}}${ocCss}</style>`;
 
 const SIGN_INNER =
   `<p style="margin:0;${font(15, 23, C.text)}">S přáním pěkného dne,</p>` +
   `<p style="margin:0;${font(15, 23, C.ink, 700)}">Zákaznická podpora Okla.cz</p>` +
   `<p style="margin:12px 0 0;${font(13, 19, C.muted)}">Potřebujete poradit? Napište nám na ${a('mailto:info@okla.cz', 'info@okla.cz')} nebo přes ${a(WEB + '/kontakt/', 'kontaktní formulář')}.</p>` +
   `<p style="margin:6px 0 0;${font(13, 19, C.muted)}">${a(WEB + '/doprava-a-platba/', 'Doprava a&nbsp;platba')} &nbsp;·&nbsp; ${a(WEB + '/obchodni-podminky/', 'Obchodní podmínky')} &nbsp;·&nbsp; ${a(WEB + '/klient/objednavky/', 'Moje objednávky')}</p>`;
-const signBlock = inner => T(`<tr><td style="padding:24px 0 0;border-top:1px solid ${C.line}">${inner}</td></tr>`, 'margin:28px 0 0');
+const signBlock = inner => T(`<tr><td style="padding:24px 0 0;border-top:1px dashed ${C.dash}">${inner}</td></tr>`, 'margin:28px 0 0');
 const SIGN = blk('#EMAIL.signature#');            // sdílená část „Podpis emailu“
 const SIGN_STATIC = signBlock(SIGN_INNER);         // kde akce proměnnou podpisu nemá
 
@@ -404,9 +405,11 @@ add({ kind: 'part', id: 18, code: 'affiliateBillingAddress', name: 'Část: Fakt
   ['Firma', '#COMPANY#'], ['IČ', '#COMPANY_ID#'], ['DIČ', '#VAT_ID#']], L) });
 add({ kind: 'part', id: 21, code: 'billingInfo', name: 'Část: Informace pro platbu převodem', body:
   box(h3i('05-platba', 'Platba převodem') + p('Celkovou částku pošlete na náš účet s&nbsp;těmito údaji:', { size: 14, lh: 21, m: '0 0 8px' }) +
-    kv([['Číslo účtu', '<strong>#BANK_ACCOUNT#</strong>'], ['Variabilní symbol', '<strong>#VARIABLE_SYMBOL#</strong>']], 130) +
-    `<div class="okla-qr" style="margin:16px 0 0;text-align:center">#QR_CODE#</div>` +
-    `<p style="margin:6px 0 0;text-align:center;${font(13, 19, C.muted)}">QR kód naskenujte v&nbsp;aplikaci své banky.</p>`) });
+    `<div style="margin:12px 0 0;border-top:1px dashed ${C.dash};padding:10px 0 0">` +
+    kv([['Číslo účtu', '<strong>#BANK_ACCOUNT#</strong>'], ['Variabilní symbol', '<strong>#VARIABLE_SYMBOL#</strong>']], 130) + `</div>`) +
+  // QR nikdy nemá vlastní pozadí: leží přímo na bílém e-mailu pod boxem, bez šedé plochy, rámečku a filtrů
+  `<div class="okla-qr" style="margin:16px 0 0;text-align:center">#QR_CODE#</div>` +
+  `<p style="margin:6px 0 0;text-align:center;${font(13, 19, C.muted)}">QR kód naskenujte v&nbsp;aplikaci své banky.</p>` });
 add({ kind: 'part', id: 22, code: 'changePasswordInfo', name: 'Část: Info o změně hesla', body:
   small(`Z&nbsp;bezpečnostních důvodů si prosím vygenerované heslo změňte na vlastní v&nbsp;${a('#ACCOUNT_SETTINGS_URL#', 'nastavení účtu')}.`, '12px 0 0') });
 

@@ -45,7 +45,8 @@ E-mail je **bílý**. Struktura se dělá jednou světle šedou plochou `#f5f5f7
 | Hlavní tlačítko | `#0859d8`, text `#ffffff`, kapsle (rádius 999 px), přes celou šířku, 17 px tučně | jako „Pokračovat“ v mobilním košíku; jedno na e-mail |
 | Šedá plocha | `#f5f5f7`, rádius 14 px, bez rámečku | karty produktů, souhrn, dlaždice a info boxy (jako mobilní košík) |
 | Cena celkem | `#0859d8`, 20 px tučně | jako „K úhradě“ v košíku |
-| Dělicí linka | `#dfe3e8`, 1 px | pod meta řádkem, nad sekcemi, nad podpisem |
+| Dělicí linka | `#dfe3e8`, 1 px | pod meta řádkem a nad sekcemi |
+| Přerušovaná linka | `1px dashed #cfd4db` (jako mobilní košík) | občas: nad podpisem a v boxu Platba převodem nad údaji k platbě |
 | Stav | barevný tučný text 15 px nad H1, bez rámečku a výplně (jako „Připravujeme“ u Alzy) | oranžová `#b35400` Připravujeme / Čeká na platbu / Čeká na schválení; zelená `#2f800a` Odesláno / Zaplaceno / Schváleno; modrá `#0859d8` nové zprávy pro obchod; červená `#c51718` Zrušeno |
 
 Zakázáno:
@@ -127,8 +128,11 @@ Zakázáno:
 13. **Pozadí obalu:** Moderna má kolem karty šedou `#F2F2F2` a pod kartou patičku „E-mail odeslán
     z Okla.cz“. Rozvržení i stín karty (jde dolů) zůstávají, jak je dává Shoptet; blok stylu jen zesvětlí
     šedou na `#fafafa`. Gmail styl nečte a nechá `#F2F2F2`.
-11. **QR platba:** `#QR_CODE#` v bloku `<div class="okla-qr">` uprostřed boxu „Platba převodem“ s popiskem.
-    Blok `<style>` ho zvětší na 200 px a prolne s šedým boxem (`mix-blend-mode:multiply` + `brightness(1.04)`), takže QR nemá bílý čtverec; Gmail styl ignoruje a ukáže velikost, kterou dodá Shoptet.
+11. **QR platba:** `#QR_CODE#` v bloku `<div class="okla-qr">` **pod** šedým boxem „Platba převodem“, přímo na bílém
+    e-mailu, s popiskem. **QR kód nikdy nemá vlastní pozadí** (pokyn uživatele 2026-12-15): žádná šedá plocha, rámeček,
+    podložka ani filtr. Blok `<style>` ho jen zvětší na 200 px.
+    Shoptet QR (i `#BANK_ACCOUNT#`) vyplní, jen když má měna CZK v `Nastavení → Měny → CZK` vyplněný bankovní účet
+    a IBAN. Bez nich je QR i číslo účtu prázdné (stav 2026-12-15).
 
 ## 6. Obrázky a ikony
 
