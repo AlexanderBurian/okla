@@ -47,86 +47,95 @@
   });
  }
 
- /* Login: the card is centred in the whole viewport (CSS pads the bottom by
-    the logo bar height) and, on phones, scaled up as a whole from its 330 px
-    design so it spans the full screen width (capped for small tablets). */
- function layoutLogin(){
+ /* Login (/login/), PC and phone alike, after the reference: the Okla logo on top, one narrow column in the middle
+    ("Přihlásit se", a line with the registration link, one card, "Další možnosti přihlášení"), the legal line at the
+    bottom. The card holds the way the visitor signed in last time on this device ("Naposledy použito"): a social
+    provider as one blue "Pokračovat přes …" button, or the e-mail with just the password to type; with nothing
+    remembered it holds the e-mail form. Everything else waits under "Další možnosti přihlášení".
+    Shoptet's own form is moved into the column as it is (action, CSRF token, honeypot, validation, password
+    toggle); the social buttons are okla_login_social.js's. */
+ var LAST='oklaLastLogin';
+ function lastGet(){try{var v=JSON.parse(localStorage.getItem(LAST)||'null');return v&&v.m?v:null}catch(e){return null}}
+ function lastSet(v){try{localStorage.setItem(LAST,JSON.stringify(v))}catch(e){}}
+ function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+ function loginPage(){
   if(!/(^|\s)in-login(\s|$)/.test(document.body.className))return;
-  var root=document.documentElement,bar=document.querySelector('.okla-auth-top');
-  root.style.setProperty('--okla-auth-top-h',(bar?bar.offsetHeight:0)+'px');
-  var vw=root.clientWidth||window.innerWidth;
-  var z=vw<768?Math.min(vw/330,1.35):1;
-  root.style.setProperty('--okla-auth-zoom',String(Math.max(z,0.8)));
- }
-
-
- /* PC login: the left half is a white wall with columns of our products drifting up without end (photos taken
-    from the live home page, each product once, cached for the visit); the right half holds the sign-in card
-    with the registration offer under it. Phones keep the plain card. Motion stops for "reduce motion". */
- function loginWall(){
-  if(!/(^|\s)in-login(\s|$)/.test(document.body.className))return;
-  if(document.documentElement.classList.contains('okla-os-login-combo'))return;
-  if(!matchMedia('(min-width:992px)').matches||document.querySelector('.okla-login-wall'))return;
-  var wall=document.createElement('div');wall.className='okla-login-wall';wall.setAttribute('aria-hidden','true');
-  document.body.appendChild(wall);document.documentElement.classList.add('okla-lw-on');
-  [].forEach.call(document.querySelectorAll('main#content button,main#content .btn'),function(b){b.style.removeProperty('border-radius');b.style.removeProperty('-webkit-border-radius')});
-  var h1=document.querySelector('main#content .content-inner h1');if(h1)h1.textContent='Vítejte zpět';
-  if(!document.querySelector('.okla-lw-legal')){var lg=document.createElement('p');lg.className='okla-lw-legal';
+  var root=document.documentElement;
+  if(root.classList.contains('okla-os-login-combo'))return;
+  var form=document.getElementById('formLogin'),main=document.querySelector('main#content');
+  if(!form||!main)return;
+  var li=document.querySelector('.okla-li');
+  if(!li){
+   li=mk('div','okla-li');
+   li.appendChild(mk('h1','okla-li__h','Přihlásit se'));
+   var sub=mk('p','okla-li__sub','Přihlaste se, nebo si ');
+   var reg=mk('a',null,'vytvořte účet');reg.href='/registrace/';reg.rel='nofollow';
+   sub.appendChild(reg);sub.appendChild(document.createTextNode('.'));li.appendChild(sub);
+   var card=mk('div','okla-li__card');li.appendChild(card);
+   var more=mk('button','okla-li__more','Další možnosti přihlášení');more.type='button';more.setAttribute('aria-expanded','false');
+   var opts=mk('div','okla-li__opts');opts.id='okla-li-opts';opts.hidden=true;more.setAttribute('aria-controls',opts.id);
+   more.addEventListener('click',function(){var o=opts.hidden;opts.hidden=!o;more.setAttribute('aria-expanded',String(o));if(o)more.hidden=true});
+   li.appendChild(more);li.appendChild(opts);
+   main.parentNode.insertBefore(li,main.nextSibling);
+   var lg=mk('p','okla-li__legal');
    lg.innerHTML='Přihlášením souhlasíte s <a href="/obchodni-podminky/">obchodními podmínkami</a> a <a href="/podminky-ochrany-osobnich-udaju/">zásadami ochrany osobních údajů</a>.';
-   document.body.appendChild(lg);}
-  function build(items){
-   if(!items||items.length<6)return;
-   var cols=3,frag=document.createDocumentFragment();
-   for(var c=0;c<cols;c++){
-    var col=document.createElement('div');col.className='okla-lw-col okla-lw-col--'+c;
-    var run=document.createElement('div');run.className='okla-lw-run';
-    var mine=items.filter(function(_,i){return i%cols===c});
-    if(mine.length<4)mine=mine.concat(items.slice(0,4-mine.length));
-    [0,1].forEach(function(){mine.forEach(function(it){
-     var a=document.createElement('a');a.className='okla-lw-tile';a.href=it.h;a.tabIndex=-1;
-     var img=document.createElement('img');img.src=it.s;img.alt='';img.decoding='async';img.loading='eager';
-     a.appendChild(img);run.appendChild(a);
-    })});
-    col.appendChild(run);frag.appendChild(col);
-   }
-   wall.appendChild(frag);requestAnimationFrame(function(){wall.classList.add('is-ready')});
+   (document.querySelector('.overall-wrapper')||document.body).appendChild(lg);
+   /* remember the way in: the e-mail on submit, the provider on its button */
+   form.addEventListener('submit',function(){var em=form.querySelector('input[name="email"]');if(em&&em.value.trim())lastSet({m:'email',e:em.value.trim()})});
+   li.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/action/Social/login/"]');if(!a)return;var m=(a.getAttribute('href').match(/provider=([A-Za-z]+)/)||[])[1];if(m)lastSet({m:m})});
+   /* the e-mail form: no "Nová registrace" (it is in the line above), Zapomenuté heslo under the password */
+   var alt=form.querySelector('.alternative-links');
+   if(alt)[].forEach.call(alt.querySelectorAll('a[href*="/registrace/"]'),function(x){x.remove()});
+   var last=lastGet(),emailGroup=form.querySelector('#loginEmail')&&form.querySelector('#loginEmail').closest('.form-group');
+   if(last&&last.m==='email'&&last.e&&emailGroup){
+    card.classList.add('okla-li__card--last');card.appendChild(mk('span','okla-li__tag','Naposledy použito'));
+    var who=mk('div','okla-li__who');who.appendChild(mk('span','okla-li__av',last.e.charAt(0).toUpperCase()));who.appendChild(mk('b',null,last.e));
+    card.appendChild(who);
+    form.querySelector('#loginEmail').value=last.e;emailGroup.classList.add('okla-li__hidden');
+    card.appendChild(form);
+    var other=mk('button','okla-li__opt okla-li__opt--plain','Přihlásit se jiným e-mailem');other.type='button';
+    other.addEventListener('click',function(){
+     emailGroup.classList.remove('okla-li__hidden');form.querySelector('#loginEmail').value='';who.remove();
+     card.classList.remove('okla-li__card--last');var t=card.querySelector('.okla-li__tag');if(t)t.remove();other.remove();
+     form.querySelector('#loginEmail').focus();
+    });
+    opts.appendChild(other);
+   }else if(!(last&&last.m!=='email')){card.appendChild(form)}
+   li.__last=last;
+   main.classList.add('okla-li__hidden');
+   root.classList.add('okla-li-on');
   }
-  try{var c=sessionStorage.getItem('oklaLoginWall');if(c){build(JSON.parse(c));return}}catch(e){}
-  fetch('/',{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(html){
-   var doc=new DOMParser().parseFromString(html,'text/html'),seen={},items=[];
-   [].slice.call(doc.querySelectorAll('.products .product')).forEach(function(p){
-    var m=p.querySelector('[data-micro-product-id]'),id=m&&m.getAttribute('data-micro-product-id');
-    var img=p.querySelector('a.image img'),a=p.querySelector('a.image');
-    var s=img&&(img.getAttribute('data-src')||img.getAttribute('src')||'').trim();
-    if(!id||seen[id]||!s||/^data:/.test(s)||!a)return;seen[id]=1;items.push({s:s,h:a.getAttribute('href')});
-   });
-   items=items.slice(0,28);
-   try{sessionStorage.setItem('oklaLoginWall',JSON.stringify(items))}catch(e){}
-   build(items);
-  }).catch(function(){});
- }
- /* the registration offer under the sign-in card (the plain "Nová registrace" link goes) */
- function loginRegister(){
-  if(!/(^|\s)in-login(\s|$)/.test(document.body.className))return;
-  if(document.documentElement.classList.contains('okla-os-login-combo')||document.querySelector('.okla-login-reg'))return;
-  var inner=document.querySelector('main#content .content-inner');if(!inner||!inner.querySelector('#formLogin'))return;
-  var box=document.createElement('div');box.className='okla-login-reg';
-  var h=document.createElement('p');h.className='okla-login-reg__title';h.textContent='Ještě nemáte účet?';
-  var t=document.createElement('p');t.className='okla-login-reg__text';t.textContent='Registrace zabere minutu. Uvidíte stav objednávek, faktury a rychleji vyřídíte reklamaci.';
-  var a=document.createElement('a');a.className='okla-login-reg__btn';a.href='/registrace/';a.rel='nofollow';a.textContent='Vytvořit účet';
-  box.appendChild(h);box.appendChild(t);box.appendChild(a);inner.appendChild(box);
-  document.documentElement.classList.add('okla-lr-on');
+  /* the social buttons (built by okla_login_social.js inside the form) move under "Další možnosti"; the one used
+     last becomes the card */
+  var wrap=document.querySelector('.okla-login-social-wrap');
+  var opts2=li.querySelector('.okla-li__opts'),card2=li.querySelector('.okla-li__card');
+  if(wrap&&wrap.parentNode!==opts2){
+   var lst=li.__last;
+   if(lst&&lst.m!=='email'){
+    var btn=wrap.querySelector('.okla-social-'+lst.m.toLowerCase());
+    if(btn){
+     card2.classList.add('okla-li__card--last');card2.appendChild(mk('span','okla-li__tag','Naposledy použito'));
+     var w2=mk('div','okla-li__who'),av=mk('span','okla-li__av okla-li__av--brand');
+     var ic=btn.querySelector('svg');if(ic)av.appendChild(ic.cloneNode(true));
+     w2.appendChild(av);w2.appendChild(mk('b',null,lst.m));card2.appendChild(w2);
+     var go=mk('a','okla-li__go','Pokračovat přes '+lst.m);go.href=btn.getAttribute('href');go.rel='nofollow';card2.appendChild(go);
+     btn.remove();
+     /* the e-mail form goes under "Další možnosti" too */
+     opts2.appendChild(form);
+    }else if(!form.parentNode.closest('.okla-li')){card2.appendChild(form)}
+   }
+   opts2.insertBefore(wrap,opts2.firstChild);
+  }
+  /* a remembered provider that this page no longer offers: the e-mail form in the card */
+  if(!form.closest('.okla-li')&&li.__last&&li.__last.m!=='email'&&!wrap)setTimeout(function(){if(!form.closest('.okla-li'))card2.appendChild(form)},2000);
  }
  var logoDone=false;
  function run(){
   if(!isAuth())return;
   if(!logoDone)logoDone=logoBar();
   simplifyRegistration();
-  layoutLogin();
-  loginRegister();
-  loginWall();
+  loginPage();
  }
- window.addEventListener('resize',function(){if(isAuth())layoutLogin();});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
  window.addEventListener('load',run,{once:true});
  [200,600,1400].forEach(function(t){setTimeout(run,t);});

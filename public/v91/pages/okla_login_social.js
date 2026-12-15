@@ -54,6 +54,8 @@
    a.setAttribute('aria-label',(onReg()?'Registrovat se přes ':'Přihlásit se přes ')+p);
    if(ICONS[p]){a.innerHTML=ICONS[p];}
    else{a.className+=' okla-social-btn--text';a.textContent=p;}   /* unknown provider: show its name */
+   /* the login page lists them one under another, each with its words (okla_auth_pages.js) */
+   if(!onReg()&&ICONS[p]){var t=document.createElement('span');t.className='okla-social-btn__t';t.textContent='Pokračovat přes '+p;a.appendChild(t);}
    row.appendChild(a);
   });
   wrap.appendChild(label);wrap.appendChild(row);
@@ -73,7 +75,9 @@
   }
   if(!conts.length)return false;
   conts.forEach(function(cont){
-   if(cont.querySelector('.okla-login-social'))return;
+   /* once per container: the login page moves the row out of it (okla_auth_pages.js) */
+   if(cont.querySelector('.okla-login-social')||cont.getAttribute('data-okla-social'))return;
+   cont.setAttribute('data-okla-social','1');
    var providers=detectProviders(cont);
    if(!providers.length)return;   /* nothing configured: leave the native UI as-is */
    cont.__oklaProviders=providers;
