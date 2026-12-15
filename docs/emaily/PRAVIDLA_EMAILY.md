@@ -121,9 +121,9 @@ Zakázáno:
     doprava, platba a souhrn jedna karta pod nimi, „Cena celkem“ modře 20 px. Produkt se pozná podle
     inline `font-size:11px` na řádku (souhrnné řádky ho nemají). Gmail styl nečte a ukáže celý seznam
     v jedné šedé kartě se standardními řádky Shoptetu.
-13. **Patička obalu** („E-mail odeslán z Okla.cz“, prvek hned za `.body-section`): blok stylu ji udělá
-    bílou se silným stínem nahoře (`box-shadow:0 -12px 24px -4px rgba(0,0,0,.28)`). Gmail styl nečte
-    a nechá ji na šedém pozadí obalu.
+13. **Pozadí obalu:** Moderna má kolem karty šedou `#F2F2F2` a pod kartou patičku „E-mail odeslán
+    z Okla.cz“. Rozvržení i stín karty (jde dolů) zůstávají, jak je dává Shoptet; blok stylu jen zesvětlí
+    šedou na `#fafafa`. Gmail styl nečte a nechá `#F2F2F2`.
 11. **QR platba:** `#QR_CODE#` v bloku `<div class="okla-qr">` uprostřed boxu „Platba převodem“ s popiskem.
     Blok `<style>` ho zvětší na 200 px a prolne s šedým boxem (`mix-blend-mode:multiply` + `brightness(1.04)`), takže QR nemá bílý čtverec; Gmail styl ignoruje a ukáže velikost, kterou dodá Shoptet.
 

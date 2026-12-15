@@ -141,7 +141,7 @@ const ocCss =
   `${OC}>div:last-of-type strong{font-size:20px !important;line-height:28px !important;color:${C.link} !important}` +
   `${OC}>div:last-of-type td+td div,${OC}>div:last-of-type tr+tr div{font-size:12px !important;line-height:17px !important;color:${C.muted} !important}`;
 // jen světlá varianta: Apple Mail a iOS e-mail neztmaví (Gmail a Outlook ztmavují podle sebe, to obsah neovlivní)
-const linkFix = `<style>:root{color-scheme:light only;supported-color-schemes:light only}a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-oc a:not([style]){color:${C.ink} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important;mix-blend-mode:multiply;filter:brightness(1.04)}.body-section+div{background:#ffffff !important;box-shadow:0 -12px 24px -4px rgba(0,0,0,.28) !important;padding:12px 0 18px !important}@media (max-width:480px){.okla-t{display:block !important;max-width:none !important}}${ocCss}</style>`;
+const linkFix = `<style>:root{color-scheme:light only;supported-color-schemes:light only}a:not([style]),a[style*="f5756c"]{color:${C.link} !important}.okla-oc a:not([style]){color:${C.ink} !important}.okla-qr img{width:200px !important;height:auto !important;max-width:100% !important;mix-blend-mode:multiply;filter:brightness(1.04)}body,div[style*="#F2F2F2"],div[style*="#f2f2f2"]{background-color:#fafafa !important}@media (max-width:480px){.okla-t{display:block !important;max-width:none !important}}${ocCss}</style>`;
 
 const SIGN_INNER =
   `<p style="margin:0;${font(15, 23, C.text)}">S přáním pěkného dne,</p>` +
