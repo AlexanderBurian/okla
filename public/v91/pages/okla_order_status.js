@@ -64,13 +64,30 @@
   {label:'V přepravě',icon:'transit',img:'v-preprave'},
   {label:'Doručeno',icon:'delivered',img:'doruceno'}
  ];
- /* Okla's 3D pictograms (192 px, shown at 52-56 px); the line icon stays as the fallback without the asset base. */
+ /* Okla's own flat pictograms (filled, two tones, no outlines): .a is the main colour (currentColor), .b the light
+    second tone (--okp2), set per state in the CSS. 48 x 48 grid. */
+ var PIKTO={
+  objednano:'<rect class="b" x="9" y="7" width="30" height="37" rx="5"/><rect class="a" x="16.5" y="3" width="15" height="9" rx="3.5"/><rect class="a" x="15" y="19" width="18" height="3.6" rx="1.8"/><rect class="a" x="15" y="26.5" width="18" height="3.6" rx="1.8"/><rect class="a" x="15" y="34" width="11" height="3.6" rx="1.8"/>',
+  zpracovani:'<rect class="b" x="5" y="9" width="38" height="10" rx="3"/><path class="a" d="M8 19h32v19a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z"/><rect fill="#fff" x="17" y="25" width="14" height="4.4" rx="2.2"/><rect class="a" x="20.5" y="9" width="7" height="10"/>',
+  expedovano:'<rect class="a" x="4" y="8" width="34" height="9" rx="3"/><path class="b" d="M7 17h28v17a5 5 0 0 1-5 5H12a5 5 0 0 1-5-5z"/><circle fill="#fff" cx="35" cy="35" r="12"/><circle class="a" cx="35" cy="35" r="9.5"/><path d="m30.5 35.2 3.2 3.2 6-6.4" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  'v-preprave':'<rect class="a" x="2" y="10" width="28" height="23" rx="4"/><path class="b" d="M30 17h8.6a3 3 0 0 1 2.4 1.2l4.4 5.9a3 3 0 0 1 .6 1.8V31a2 2 0 0 1-2 2H30z"/><path fill="#fff" d="M33 20.5h5l3.3 4.5H33z"/><circle fill="#fff" cx="12" cy="35" r="7"/><circle class="a" cx="12" cy="35" r="5"/><circle fill="#fff" cx="12" cy="35" r="1.8"/><circle fill="#fff" cx="37" cy="35" r="7"/><circle class="a" cx="37" cy="35" r="5"/><circle fill="#fff" cx="37" cy="35" r="1.8"/>',
+  doruceno:'<path class="b" d="M21.4 5.2a4 4 0 0 1 5.2 0l15 12.9a4 4 0 0 1 1.4 3V39a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V21.1a4 4 0 0 1 1.4-3z"/><circle class="a" cx="24" cy="28" r="10.5"/><path d="m19 28.2 3.5 3.5 6.6-7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
+  zruseno:'<rect class="b" x="7" y="5" width="28" height="36" rx="5"/><rect class="a" x="13" y="13" width="16" height="3.6" rx="1.8"/><rect class="a" x="13" y="20.5" width="11" height="3.6" rx="1.8"/><circle fill="#fff" cx="35" cy="35" r="12"/><circle fill="#c51718" cx="35" cy="35" r="9.5"/><path d="m31.2 31.2 7.6 7.6m0-7.6-7.6 7.6" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>'
+ };
  function pikto(name){
-  var base=window.__oklaAssetBase;
-  if(!base)return null;
+  if(!PIKTO[name])return null;
+  var box=document.createElement('span');
+  box.innerHTML='<svg class="okla-os-pikto" viewBox="0 0 48 48" aria-hidden="true" focusable="false">'+PIKTO[name]+'</svg>';
+  return box.firstChild;
+ }
+ /* the carrier's logo instead of its name (logos already in v91/img/pickup) */
+ var CARRIER_LOGO={zasilkovna:'logo-zasilkovna.svg',packeta:'logo-zasilkovna.svg',dpd:'logo-dpd.svg'};
+ function carrierMark(name){
+  var key=String(name||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
+  var file=CARRIER_LOGO[key],base=window.__oklaAssetBase;
+  if(!file||!base)return el('b',null,name);
   var im=document.createElement('img');
-  im.src=base+'v91/img/stav/stav-'+name+'.png';im.alt='';im.width=56;im.height=56;im.decoding='async';
-  im.className='okla-os-pikto';
+  im.src=base+'v91/img/pickup/'+file;im.alt=name;im.className='okla-os-carrier';im.decoding='async';
   return im;
  }
 
@@ -317,12 +334,8 @@
    track.appendChild(btn);
   }
   var note=el('span','okla-os-track__note');
-  if(order.trackingUrl){
-   note.appendChild(document.createTextNode('Doprava: '));
-   note.appendChild(el('b',null,order.carrier));
-  }else{
-   note.appendChild(document.createTextNode(order.carrier+' · číslo zásilky zatím není k dispozici'));
-  }
+  note.appendChild(carrierMark(order.carrier));
+  if(!order.trackingUrl)note.appendChild(el('span',null,'Číslo zásilky zatím není k dispozici'));
   track.appendChild(note);
   card.appendChild(track);
 
