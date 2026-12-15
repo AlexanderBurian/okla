@@ -1,36 +1,53 @@
 /* Okla cart page, in the layout of a modern checkout: product rows as cards, a quantity stepper, a summary card.
    Loaded only on ordering pages. The top bar and the step underline are removed. */
 
+body.in-kosik .cart-header{border-bottom:0;margin-bottom:8px}
 
-body.in-kosik table.cart-table tr.removeable td{padding:16px 12px;border:0;vertical-align:middle}
-body.in-kosik table.cart-table tr.removeable td:first-child{padding-left:16px}
-body.in-kosik table.cart-table tr.removeable td:last-child{padding-right:16px}
+
+body.in-kosik table.cart-table tr.removeable td{padding:16px 12px;border:0;vertical-align:middle;background:#fff}
+body.in-kosik table.cart-table tr.removeable td:first-child{border-radius:14px 0 0 14px;padding-left:16px}
+body.in-kosik table.cart-table tr.removeable td:last-child{border-radius:0 14px 14px 0;padding-right:16px}
 body.in-kosik .cart-p-image img{width:88px;height:88px;}
-body.in-kosik .p-name a.main-link{font-size:16px;font-weight:600;line-height:1.35;color:#0b2540;text-decoration:none}
+body.in-kosik .p-name a.main-link{font-size:16px;font-weight:600;line-height:1.35;color:#0b2540;text-transform:none;text-decoration:none}
 body.in-kosik .p-name a.main-link:hover{color:var(--oks-blue,#0859d8);text-decoration:underline}
-body.in-kosik .availability-label{font-size:14px}
+body.in-kosik .availability-label{font-size:14px;font-weight:600}
 body.in-kosik .p-quantity .p-label,body.in-kosik .p-availability .p-label{display:none}
 body.in-kosik .quantity-form{margin:0;}
 
 body.in-kosik .quantity-form input.amount{color:#0b2540;appearance:textfield}
 
-body.in-kosik .quantity-form .quantity>button{align-items:center;justify-content:center;width:42px;border:0;color:#0b2540;font-size:20px;cursor:pointer}
+body.in-kosik .quantity-form .quantity>button{display:inline-flex!important;align-items:center;justify-content:center;width:42px;border:0;color:#0b2540;font-size:20px;font-weight:600;cursor:pointer}
 
 body.in-kosik .p-price{font-size:14px;color:#6b7280;white-space:nowrap}
 body.in-kosik .p-total{font-size:18px;font-weight:700;color:#0b2540;text-align:right;white-space:nowrap}
-body.in-kosik .remove-item{cursor:pointer}
+body.in-kosik .remove-item{width:32px;height:32px;border-radius:50%;cursor:pointer}
 
 body.in-kosik .box.box-sm{padding:22px;}
-body.in-kosik .next-step{flex-direction:column}
-body.in-kosik .next-step .btn{width:100%}
+body.in-kosik .next-step{display:flex;flex-direction:column;gap:12px}
+body.in-kosik .next-step .btn{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border-radius:10px;font-size:16px;font-weight:700}
+body.in-kosik .next-step-forward{background:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important;color:#fff!important}
+body.in-kosik .next-step-back{background:#fff;border:1px solid #0b2540;color:#0b2540}
+@media(max-width:767px){
+ body.in-kosik table.cart-table tr.removeable{gap:8px 12px;}
+ body.in-kosik table.cart-table tr.removeable td{padding:0!important;border-radius:0!important}
+ body.in-kosik .p-availability,body.in-kosik .p-price{display:none}
+ body.in-kosik .p-quantity{grid-column:2}
+ body.in-kosik .p-total{grid-column:3;grid-row:1;align-self:start}
+}
+body.in-kosik table.cart-table td.cart-p-image{width:84px}
+body.in-kosik table.cart-table td.p-name{width:auto!important}
 
 
 body.in-kosik table.cart-table td.p-price{display:none!important}
+body.in-kosik table.cart-table td.p-total{width:120px}
 body.ordering-process .cart-header *{border:0!important;box-shadow:none!important}
 body.in-kosik .cart-row>.col-md-8{flex:0 0 68%;max-width:68%}
 body.in-kosik .cart-row>.col-md-4{flex:0 0 32%;max-width:32%}
 
 body.in-kosik table.cart-table{max-width:none!important}
+body.in-kosik table.cart-table td.p-availability{width:90px}
+body.in-kosik table.cart-table td.p-quantity{width:140px}
+body.in-kosik .cart-content{padding-right:0!important}
 
 /* Checkout steps as one connected track: a green line fills and each step turns green as the customer moves on. */
 body.ordering-process .cart-header{position:relative;counter-reset:okla-step;list-style:none}
@@ -42,6 +59,9 @@ body.ordering-process .cart-header .step strong,body.ordering-process .cart-head
 body.ordering-process .cart-header .step::before{counter-increment:okla-step;}
 
 body.in-krok-1 .cart-header .step-1::before,body.in-krok-2 .cart-header .step-1::before,body.in-krok-2 .cart-header .step-2::before{content:"";background:var(--oks-blue-hover,#0751c6) url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\'%3E%3Cpath d=\'M5 12.5l4.2 4.2L19 7\' fill=\'none\' stroke=\'%23fff\' stroke-width=\'3\' stroke-linecap=\'round\' stroke-linejoin=\'round\'/%3E%3C/svg%3E") center/16px 16px no-repeat;}
+
+
+body.in-krok-1 .cart-header::after{width:calc(100%/3)}
 body.in-krok-2 .cart-header::after{width:calc(100%*2/3)}
 @keyframes okla-step-pulse{0%,100%{box-shadow:0 0 0 6px rgba(7,75,182,.18)}50%{box-shadow:0 0 0 10px rgba(7,75,182,.06)}}
 

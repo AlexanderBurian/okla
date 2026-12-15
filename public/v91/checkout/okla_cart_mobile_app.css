@@ -5,6 +5,7 @@
    Phone only (max-width 767px). */
 @media (max-width:767px){
 html body.in-kosik:not(#ocm1#ocm2#ocm3#ocm4#ocm5#ocm6#ocm7#ocm8#ocm9#ocm10#ocm11#ocm12#ocm13#ocm14#ocm15#ocm16#ocm17#ocm18#ocm19#ocm20#ocm21#ocm22#ocm23#ocm24#ocm25#ocm26#ocm27#ocm28#ocm29#ocm30#ocm31#ocm32#ocm33#ocm34#ocm35#ocm36#ocm37#ocm38#ocm39#ocm40),html body.in-kosik :is(.overall-wrapper,#content-wrapper,.content-wrapper-in,main#content,.content-inner,.cart-wrapper,.cart-inner,.cart-row,.cart-content,.col-md-8):not(#ocm1#ocm2#ocm3#ocm4#ocm5#ocm6#ocm7#ocm8#ocm9#ocm10#ocm11#ocm12#ocm13#ocm14#ocm15#ocm16#ocm17#ocm18#ocm19#ocm20#ocm21#ocm22#ocm23#ocm24#ocm25#ocm26#ocm27#ocm28#ocm29#ocm30#ocm31#ocm32#ocm33#ocm34#ocm35#ocm36#ocm37#ocm38#ocm39#ocm40){background:#fff!important;background-color:#fff!important}
+html:has(body.in-kosik):not(#ocm1#ocm2#ocm3#ocm4#ocm5#ocm6#ocm7#ocm8#ocm9#ocm10#ocm11#ocm12#ocm13#ocm14#ocm15#ocm16#ocm17#ocm18#ocm19#ocm20#ocm21#ocm22#ocm23#ocm24#ocm25#ocm26#ocm27#ocm28#ocm29#ocm30#ocm31#ocm32#ocm33#ocm34#ocm35#ocm36#ocm37#ocm38#ocm39#ocm40){background:#fff!important}
 
 /* title instead of the steps */
 html body.in-kosik main#content ol.cart-header:not(#ocm1#ocm2#ocm3#ocm4#ocm5#ocm6#ocm7#ocm8#ocm9#ocm10#ocm11#ocm12#ocm13#ocm14#ocm15#ocm16#ocm17#ocm18#ocm19#ocm20#ocm21#ocm22#ocm23#ocm24#ocm25#ocm26#ocm27#ocm28#ocm29#ocm30#ocm31#ocm32#ocm33#ocm34#ocm35#ocm36#ocm37#ocm38#ocm39#ocm40){display:none!important}

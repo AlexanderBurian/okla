@@ -43,6 +43,7 @@ html body.in-kosik .okla-coupon__row{
 }
 html body.in-kosik input.okla-coupon__input{
  box-sizing:border-box!important;
+ outline:0!important;
  background:#fff!important;
 }
 html body.in-kosik input.okla-coupon__input:focus{
@@ -74,6 +75,9 @@ html body.ordering-process #content#content .okla-step-nav{
  padding-top:24px!important;
  padding-bottom:24px!important;
  box-sizing:border-box!important;
+}
+html body.ordering-process #content#content .okla-step-nav .next-step{
+ align-items:center!important;
 }
 
 /* Missing Zasilkovna pickup point: inline, close to the native picker link. */
@@ -113,14 +117,27 @@ html body.ordering-process #content#content .okla-step-nav .next-step .btn:is(.n
    the text; on very narrow phones the buttons stack (forward on top). */
 @media(max-width:767px){
  html body.ordering-process #content#content .okla-step-nav .next-step{
+  display:grid!important;
   grid-template-columns:max-content minmax(0,1fr)!important;
+  gap:10px!important;
+  align-items:stretch!important;
  }
  html body.ordering-process #content#content .okla-step-nav .next-step .btn{
+  width:100%!important;
   min-width:0!important;
+  font-size:14px!important;
+  letter-spacing:.02em!important;
  }
  html body.ordering-process #content#content .okla-step-nav .next-step .btn span{
   letter-spacing:.02em!important;
   white-space:nowrap!important;
+ }
+ html body.ordering-process #content#content .okla-step-nav .next-step .btn.next-step-back{
+  padding:0 12px!important;
+  gap:8px!important;
+ }
+ html body.ordering-process #content#content .okla-step-nav .next-step .btn:is(.next-step-forward,.next-step-finish){
+  padding:0 32px 0 14px!important;
  }
  html body.ordering-process #content#content .okla-step-nav .next-step .btn:is(.next-step-forward,.next-step-finish)::after{
   right:14px!important;
