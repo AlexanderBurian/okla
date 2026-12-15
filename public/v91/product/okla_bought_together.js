@@ -21,25 +21,9 @@
  var SHORT={'Flipper Zero a příslušenství':'Flipper Zero','Měřicí přístroje':'Měřicí přístroje','Vývojové desky a moduly':'Vývojové desky','Počítačové příslušenství':'PC příslušenství','Měřicí technika a nářadí':'Měřicí technika','Elektronické multitooly':'Multitooly','Chytrá elektronika':'Chytrá elektronika','Designové gadgety':'Gadgety','Endoskopy a inspekční kamery':'Endoskopy','Praktické vychytávky':'Vychytávky','Projektory a obraz':'Projektory'};
  function label(c){return SHORT[c]||c}
 
- /* real product cards of a shop page, cached 10 minutes (same key and format as okla_detail.js) */
- function liveCards(path){
-  var key='okla-related:'+path,cached=null;
-  try{cached=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
-  if(cached&&cached.t>Date.now()-600000)return Promise.resolve(cached.cards);
-  return fetch(path,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
-   var doc=new DOMParser().parseFromString(html,'text/html');
-   var cards=[].slice.call(doc.querySelectorAll('.products .product')).filter(function(c){return c.querySelector('a.name, a.image')&&!c.closest('.products-inline,#productsTop')}).map(function(c){
-    var a=c.querySelector('a.name')||c.querySelector('a.image');return {url:pathOf(a.getAttribute('href')),html:c.outerHTML};
-   });
-   try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),cards:cards}))}catch(e){}
-   return cards;
-  }).catch(function(){return []});
- }
- function cardFrom(r){
-  var t=document.createElement('template');t.innerHTML=r.html.trim();var card=t.content.firstElementChild;
-  if(card){delete card.dataset.oklaCardsDone;card.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
-  return card;
- }
+ /* real product cards of a shop page (okla_detail.js: cached 10 minutes, photos loaded late and at low priority) */
+ function liveCards(path){return window.oklaShopCards?window.oklaShopCards.load(path):Promise.resolve([])}
+ function cardFrom(r){return window.oklaShopCards?window.oklaShopCards.card(r.html):null}
  function pick(lists,first){
   var here=location.pathname,seen={},out=[];seen[here]=1;
   var all=[].concat.apply([],lists),byUrl={};all.forEach(function(c){byUrl[c.url]=byUrl[c.url]||c});

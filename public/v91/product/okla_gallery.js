@@ -178,6 +178,8 @@
   t.forEach(function(a,i){
    if(a.classList.contains('highlighted'))start=i;
    var s=el('div','okla-mg__slide'),im=el('img');im.src=a.href;im.alt=i?'':alt;im.draggable=false;im.decoding='async';
+   /* the product's own photo first and foremost (search engines and the browser alike); the other views later */
+   if(i){im.loading='lazy';im.setAttribute('fetchpriority','low')}else{im.loading='eager';im.setAttribute('fetchpriority','high')}
    s.appendChild(im);track.appendChild(s);
   });
   box.appendChild(track);pi.insertBefore(box,pi.firstChild);

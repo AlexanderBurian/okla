@@ -456,26 +456,6 @@ function productActions(buy,micro){
   var name=h1?(h1.textContent||'').replace(/\s+/g,' ').trim():'';
   return {fromPage:true,code:sku,name:name,brand:brand,parameters:{},defaultCategory:cat?cat.name:'',categoryHref:cat?cat.href:'',url:location.pathname,imageDesc:name};
  }
- /* "Mohlo by vás zajímat": real product cards from the shop (the product's category first, then the homepage
-    sections), so links, images, prices, stock and the cart button are always current. Cached per category for
-    10 minutes. Nothing is shown when the shop cannot be read (never stale catalogue products). */
- function liveCards(path){
-  var key='okla-related:'+path,cached=null;
-  try{cached=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
-  if(cached&&cached.t>Date.now()-600000)return Promise.resolve(cached.cards);
-  return fetch(path,{credentials:'same-origin'}).then(r=>r.ok?r.text():'').then(function(html){
-   var doc=new DOMParser().parseFromString(html,'text/html');
-   var cards=qa('.products .product',doc).filter(c=>q('a.name, a.image',c)&&!c.closest('.products-inline,#productsTop')).map(c=>{
-    var a=q('a.name',c)||q('a.image',c);return {url:new URL(a.getAttribute('href'),location.origin).pathname,html:c.outerHTML};
-   });
-   try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),cards:cards}))}catch(e){}
-   return cards;
-  }).catch(()=>[]);
- }
- function relatedCarousel(p,detail){
-  /* no product carousels on the site any more (the owner's wish, 2026-12) */
-  return;
- }
  function init(){
   var detail=q('#content .p-detail'),form=q('#product-detail-form',detail||document),top=q('.row.product-top',detail||document)||q('.row.product-top',document),sku=q('[itemprop="sku"]',form||document)?.getAttribute('content')||q('.p-code>span:last-child',detail||document)?.textContent?.trim();
   if(!detail||!form||!top||!sku)return;
@@ -539,7 +519,7 @@ function productActions(buy,micro){
    configureAvailability(form,buy,btn);
    var availability=q('.availability-value',buy);if(availability){new MutationObserver(()=>configureAvailability(form,buy,btn)).observe(availability,{characterData:true,childList:true,subtree:true})}
    form.addEventListener('submit',function(ev){if(stockStatus(form,buy)===false){ev.preventDefault();ev.stopImmediatePropagation()}},true);
-   paramsTab(p,detail);formatDetailPrice(buy);wireBuyLinks(buy);buyBenefits(buy);reviewSection(detail);formatTabs();relatedCarousel(p,detail);trustBar(detail);
+   paramsTab(p,detail);formatDetailPrice(buy);wireBuyLinks(buy);buyBenefits(buy);reviewSection(detail);formatTabs();trustBar(detail);
    detail.dataset.ok89Complete='1';document.body.classList.add('ok89-detail');
   }
  }
@@ -573,9 +553,14 @@ function productActions(buy,micro){
  }
  function cardFrom(html){
   var t=document.createElement('template');t.innerHTML=html.trim();var card=t.content.firstElementChild;
-  if(card){delete card.dataset.oklaCardsDone;card.removeAttribute('data-okla-clone');card.removeAttribute('data-okla-loop');card.querySelectorAll('img[data-src]').forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')})}
+  if(card){delete card.dataset.oklaCardsDone;card.removeAttribute('data-okla-clone');card.removeAttribute('data-okla-loop');
+   /* another product's photo never competes with this page's own one: loaded late, low priority (a category page's
+      first card arrives with fetchpriority="high") */
+   card.querySelectorAll('img').forEach(function(i){if(i.hasAttribute('data-src')){i.src=i.getAttribute('data-src');i.removeAttribute('data-src')}i.loading='lazy';i.decoding='async';i.setAttribute('fetchpriority','low')})}
   return card;
  }
+ /* one source of real shop cards for every product row (okla_bought_together.js too) */
+ window.oklaShopCards={load:liveCards,card:cardFrom};
  /* the cards of several lists in order, each product once, never the product of this page */
  function pick(lists){
   var seen={},out=[];seen[location.pathname]=1;
