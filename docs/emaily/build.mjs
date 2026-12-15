@@ -111,7 +111,7 @@ const ocCss =
   `${PROD}{background:${C.card};border-radius:14px;margin:0 0 8px !important;padding:6px 16px !important}` +
   `${OC} .mj-column-per-23{width:80px !important;max-width:80px !important}` +
   `${OC} .mj-column-per-23 td{width:68px !important;padding:6px 0 !important}` +
-  `${OC} .mj-column-per-23 img{border-radius:8px;background:#ffffff}` +
+  `${OC} .mj-column-per-23 img{mix-blend-mode:multiply;background:none !important}` +   // jako košík: bílé pozadí fotky splyne s šedou kartou
   `${OC} .mj-column-per-77{width:calc(100% - 84px) !important;max-width:calc(100% - 84px) !important}` +
   `${OC} .mj-column-per-77 div{font-family:${FT} !important;font-size:13px !important;line-height:19px !important;color:${C.muted} !important}` +
   `${OC} .mj-column-per-77 strong,${OC} .mj-column-per-77 strong a{font-size:15px !important;line-height:20px !important;color:${C.ink} !important}` +

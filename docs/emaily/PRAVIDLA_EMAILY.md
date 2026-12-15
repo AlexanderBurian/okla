@@ -109,7 +109,7 @@ Zakázáno:
 12. **Seznam produktů (jako 1. krok košíku na mobilu):** `#TEMPLATE.orderContent#` (a `#ABANDONED_CART#`,
     `#FAVORITE_PRODUCT#`) je obalený `<div class="okla-oc">` s šedou kartou `#f5f5f7`, rádius 14 px.
     Markup řádků skládá Shoptet, takže zbytek dělá blok `<style>`: každý produkt vlastní karta
-    (obrázek 68 px se zaoblením, název 15 px tučně, popisky 13 px `#4d4d4d`, cena vpravo 18 px tučně),
+    (obrázek 68 px bez bílého podkladu, `mix-blend-mode:multiply` jako v košíku, takže bílé pozadí fotky splyne s kartou; název 15 px tučně, popisky 13 px `#4d4d4d`, cena vpravo 18 px tučně),
     doprava, platba a souhrn jedna karta pod nimi, „Cena celkem“ modře 20 px. Produkt se pozná podle
     inline `font-size:11px` na řádku (souhrnné řádky ho nemají). Gmail styl nečte a ukáže celý seznam
     v jedné šedé kartě se standardními řádky Shoptetu.
