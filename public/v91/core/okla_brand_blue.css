@@ -21,9 +21,27 @@ html body :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-c
 /* the outer footer band stays clear: the footer sits in the site's width like the content above it */
 html body #footer:not(#okf-a#okf-b#okf-c){background-color:transparent!important}
 
-/* PC header: the search reaches a little further left (the yellow tag logo is narrower than the old one) */
-@media(min-width:992px){html:not(.okla-desktop-sticky) body #header#header .header-top>.search:not(#okhs-a#okhs-b){margin-left:0!important;width:calc(100% + 12px)!important;max-width:none!important}}
-/* PC sticky (pop-up) header: the search starts right after the logo (24px of air), its right edge stays */
-@media(min-width:992px){html.okla-desktop-sticky body #header#header .header-top>.search:not(#okhs-a#okhs-b){margin-left:-83px!important;width:calc(100% + 54px)!important;max-width:none!important}}
+
+
+
+
 /* PC: the footer card with the same rounding as the content card above it (6px) */
 @media(min-width:768px){html body #footer #okla-footer-shell:not(#okfr-a#okfr-b#okfr-c){border-radius:6px!important}}
+
+/* Compact logo: reserve a real grid column rather than borrowing space from the search. */
+@media(min-width:992px){
+ html body #header#header .header-top>.site-name-wrapper:not(#okhs-a#okhs-b){width:132px!important;max-width:132px!important;min-width:0!important;overflow:visible!important}
+ html body #header#header .header-top>.site-name-wrapper :is(.site-name,a){max-width:100%!important;min-width:0!important}
+ html body #header#header .header-top>.site-name-wrapper img:not(#okhs-a#okhs-b){display:block!important;width:132px!important;max-width:100%!important;height:auto!important;max-height:36px!important;object-fit:contain!important;object-position:left center!important;transform:none!important}
+ html.okla-header-template103 body #header#header .header-top{grid-template-columns:132px minmax(0,1fr) max-content!important;column-gap:16px!important}
+ html.okla-desktop-sticky body #header#header .header-top>.site-name-wrapper:not(#okhs-a#okhs-b){width:112px!important;max-width:112px!important}
+ html.okla-desktop-sticky body #header#header .header-top>.site-name-wrapper img:not(#okhs-a#okhs-b){width:112px!important;max-height:30px!important}
+ html.okla-desktop-sticky.okla-header-template103 body #header#header .header-top{grid-template-columns:112px minmax(0,1fr) max-content!important;column-gap:16px!important}
+ html:not(.okla-desktop-sticky) body #header#header .header-top>.search:not(#okhs-a#okhs-b),html.okla-desktop-sticky body #header#header .header-top>.search:not(#okhs-a#okhs-b){margin-left:0!important;margin-right:0!important;width:100%!important;max-width:100%!important;min-width:0!important;justify-self:stretch!important}
+}
+@media(min-width:768px) and (max-width:991px){
+ html body #header#header .header-top>.site-name-wrapper img:not(#okhs-a#okhs-b){display:block!important;width:120px!important;max-width:100%!important;height:auto!important;max-height:33px!important;object-fit:contain!important;transform:none!important}
+}
+@media(max-width:767px){
+ html body #header #okla-v61-header .okm61-logo img:not(#okhs-a#okhs-b#okhs-c#okhs-d#okhs-e#okhs-f#okhs-g#okhs-h#okhs-i#okhs-j#okhs-k#okhs-l#okhs-m#okhs-n#okhs-o){width:112px!important;max-width:100%!important;height:auto!important;max-height:30px!important;object-fit:contain!important;transform:none!important}
+}

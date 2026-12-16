@@ -210,6 +210,7 @@ if(window.__oklaApiUrl){try{fetch(window.__oklaApiUrl+'/health',{mode:'cors',cac
   var url=logoUrl();
   document.querySelectorAll(targets).forEach(function(im){
    if(im.getAttribute('src')!==url){im.removeAttribute('srcset');im.removeAttribute('sizes');im.setAttribute('src',url)}
+   if(im.matches(nativeSelector+',#okla-v61-header .okm61-logo img')){if(im.getAttribute('loading')!=='eager')im.setAttribute('loading','eager');if(im.getAttribute('fetchpriority')!=='high')im.setAttribute('fetchpriority','high');if(im.getAttribute('decoding')!=='async')im.setAttribute('decoding','async')}
    if(im.getAttribute('alt')!=='Okla.cz')im.setAttribute('alt','Okla.cz');
   });
  }
@@ -218,7 +219,7 @@ if(window.__oklaApiUrl){try{fetch(window.__oklaApiUrl+'/health',{mode:'cors',cac
   if(!window.MutationObserver||!document.body)return;
   var pending=false;
   new MutationObserver(function(changes){
-   if(pending||!changes.some(function(m){return m.type==='childList'||(m.target.matches&&m.target.matches(targets))}))return;
+   if(pending||!changes.some(function(m){if(m.type==='attributes')return m.target.matches&&m.target.matches(targets);return Array.prototype.some.call(m.addedNodes,function(n){return n.nodeType===1&&(n.matches(targets)||n.querySelector(targets))})}))return;
    pending=true;requestAnimationFrame(function(){pending=false;fixLogo()});
   }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset']});
  }
