@@ -17,7 +17,7 @@ SRC = r'''/* Okla – THE product card, one look for every product on the site: 
    former price struck through, the occasion and the saving), the stock with a dot, and the "Do košíku" button across
    the card. okla_card.js adds the rating, the sale box and the circle to the shop's cards and builds our own cards.
    Where a row of cards stands on a grey ground the photo's box is white instead. */
-:root{
+:root{--okla-edge-arrow-w:8px;--okla-edge-arrow-h:17px;
   --okc-img-bg:transparent;      /* the photo's box: none - the product on the card's own ground */
   --okc-img-pad:0%;              /* room around the product in its box */
   --okc-img-base:1.08;           /* the product at rest a little bigger than its box's frame (its photo has white margins) */
@@ -185,11 +185,11 @@ html body .btn:not(#okw-a#okw-b){font-weight:600!important}
   html body .okla-slider-shell>.okla-slider-controls>.okla-slider-next@G,html body #okla-cart-recs .ocr-arrow--next@G,html body #okla-cart-recs .ocr-arrow:last-of-type@G{right:6px!important;left:auto!important}
   /* rows of products whose arrows meet the content's edge: the Datart tab, 1:1 in our blue - a flat 24 x 64 block
      flush with the edge, a white solid triangle in it (not the bands, whose arrows sit elsewhere) */
-  html body .okla-slider-shell>.okla-slider-controls>:is(.okla-slider-prev,.okla-slider-next)@G:not(#okc17#okc18),html body #okla-cart-recs .ocr-arrow@G:not(#okc17#okc18){width:24px!important;height:64px!important;margin:-32px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-color:#0859d8!important;background-position:center!important;background-size:9px 15px!important;background-repeat:no-repeat!important;color:#fff!important}
+  html body .okla-slider-shell>.okla-slider-controls>:is(.okla-slider-prev,.okla-slider-next)@G:not(#okc17#okc18),html body #okla-cart-recs .ocr-arrow@G:not(#okc17#okc18){width:24px!important;height:64px!important;margin:-32px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background-color:#0859d8!important;background-position:center!important;background-size:var(--okla-edge-arrow-w,8px) var(--okla-edge-arrow-h,17px)!important;background-repeat:no-repeat!important;color:#fff!important}
   html body .okla-slider-shell>.okla-slider-controls>:is(.okla-slider-prev:hover,.okla-slider-next)@G:not(#okc17#okc18):hover,html body #okla-cart-recs .ocr-arrow@G:not(#okc17#okc18):hover{background-color:#0751c6!important;box-shadow:none!important}
   html body .okla-slider-shell>.okla-slider-controls>:is(.okla-slider-prev,.okla-slider-next)@G svg:not(#okc17#okc18),html body #okla-cart-recs .ocr-arrow@G svg:not(#okc17#okc18){display:none!important}
-  html body .okla-slider-shell>.okla-slider-controls>.okla-slider-prev@G:not(#okc17#okc18),html body #okla-cart-recs :is(.ocr-arrow--prev,.ocr-arrow:first-of-type)@G:not(#okc17#okc18){left:-1px!important;right:auto!important;width:25px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M9 0L0 7.5 9 15z' fill='%23fff'/%3E%3C/svg%3E")!important}
-  html body .okla-slider-shell>.okla-slider-controls>.okla-slider-next@G:not(#okc17#okc18),html body #okla-cart-recs :is(.ocr-arrow--next,.ocr-arrow:last-of-type)@G:not(#okc17#okc18){right:-1px!important;left:auto!important;width:25px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 15'%3E%3Cpath d='M0 0l9 7.5L0 15z' fill='%23fff'/%3E%3C/svg%3E")!important}
+  html body .okla-slider-shell>.okla-slider-controls>.okla-slider-prev@G:not(#okc17#okc18),html body #okla-cart-recs :is(.ocr-arrow--prev,.ocr-arrow:first-of-type)@G:not(#okc17#okc18){left:-1px!important;right:auto!important;width:25px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 17'%3E%3Cpath d='M0 0L8 8.5 0 17z' transform='translate(8 0) scale(-1 1)' fill='%23fff'/%3E%3C/svg%3E")!important}
+  html body .okla-slider-shell>.okla-slider-controls>.okla-slider-next@G:not(#okc17#okc18),html body #okla-cart-recs :is(.ocr-arrow--next,.ocr-arrow:last-of-type)@G:not(#okc17#okc18){right:-1px!important;left:auto!important;width:25px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 17'%3E%3Cpath d='M0 0L8 8.5 0 17z' fill='%23fff'/%3E%3C/svg%3E")!important}
   html body.type-index #content .olg-band .olg-arrow--prev@G{left:-6px!important}
   html body.type-index #content .olg-band .olg-arrow--next@G{right:10px!important}
   html body.type-index #content .olg-band .olg-arrow@G{top:50%!important}
