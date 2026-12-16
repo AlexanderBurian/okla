@@ -194,23 +194,36 @@ if(window.__oklaApiUrl){try{fetch(window.__oklaApiUrl+'/health',{mode:'cors',cac
  }
  if(!patchSlider()){var sTries=0,sTimer=setInterval(function(){if(patchSlider()||++sTries>60)clearInterval(sTimer)},250);}
 })();
-/* The shop's uploaded logo (user/logos/…) is missing on the live site, so the header shows a broken image. We serve the
-   Okla logo from the bundle instead and repoint every logo image to it — the desktop header, the mobile header and any
-   copy it makes. Runs now and on later DOM changes (the mobile header is built after load). */
+/* The native Shoptet shop logo is authoritative; custom headers, menus and the chat share it.
+   The verified current logo is the fallback when the native header has not mounted yet. */
 (function(){
- var logoUrl=base+'v91/img/okla-logo.png';
+ var fallback='https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png';
+ var nativeSelector='#header .site-name img,#header .site-name-wrapper img,#header [data-testid="linkWebsiteLogo"] img';
+ var targets=nativeSelector+',#okla-v61-header .okm61-logo img,#header .okm61-logo img,img.okla-mm-logo,img[src*="/v91/img/okla-logo.png"]';
+ function logoUrl(){
+  var img=document.querySelector(nativeSelector),src=img&&img.getAttribute('src');
+  if(src){try{var u=new URL(src,location.href);if(u.protocol==='https:'&&(u.hostname===location.hostname||u.hostname==='cdn.myshoptet.com')&&u.pathname.indexOf('/user/logos/')!==-1&&!/preforma-logo/i.test(u.pathname))return u.href}catch(e){}}
+  return fallback;
+ }
+ window.oklaShopLogoUrl=logoUrl;
  function fixLogo(){
-  var imgs=document.querySelectorAll('img[src*="/user/logos/"],img[src*="preforma-logo"],#okla-v61-header .okm61-logo img,#header .okm61-logo img');
-  for(var i=0;i<imgs.length;i++){var im=imgs[i];if(im.getAttribute('src')!==logoUrl){im.removeAttribute('srcset');im.src=logoUrl;im.alt=im.alt||'Okla.cz'}}
+  var url=logoUrl();
+  document.querySelectorAll(targets).forEach(function(im){
+   if(im.getAttribute('src')!==url){im.removeAttribute('srcset');im.removeAttribute('sizes');im.setAttribute('src',url)}
+   if(im.getAttribute('alt')!=='Okla.cz')im.setAttribute('alt','Okla.cz');
+  });
  }
  function start(){
   fixLogo();
   if(!window.MutationObserver||!document.body)return;
   var pending=false;
-  new MutationObserver(function(){if(pending)return;pending=true;requestAnimationFrame(function(){pending=false;fixLogo()})}).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(changes){
+   if(pending||!changes.some(function(m){return m.type==='childList'||(m.target.matches&&m.target.matches(targets))}))return;
+   pending=true;requestAnimationFrame(function(){pending=false;fixLogo()});
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset']});
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
- window.addEventListener('load',fixLogo);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ window.addEventListener('load',fixLogo,{once:true});
 })();
 /* State classes on <html> for the stylesheets: the cookie bar is shown (okla-cookiebar-open), the phone menu drawer is
    open (okla-drawer-open), the cart panel is open (okla-cartmodal-open). These used to be body:has(...) rules - and a

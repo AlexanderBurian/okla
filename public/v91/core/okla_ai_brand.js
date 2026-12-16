@@ -5,7 +5,7 @@
 if(window.__oklaAiBrandV91)return;
 window.__oklaAiBrandV91=true;
 var base=window.__oklaAssetBase||'';
-var logo=base+'ai/v1/assets/okla-brand-logo.png';
+function logo(){return typeof window.oklaShopLogoUrl==='function'?window.oklaShopLogoUrl():'https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png'}
 var avatar=base+'ai/v1/assets/okla-assistant-avatar.png';
 
 function patch(host){
@@ -27,7 +27,7 @@ function patch(host){
 
  function apply(){
   var brand=root.querySelector('.brand-mini img');
-  if(brand&&brand.getAttribute('src')!==logo){brand.src=logo;brand.removeAttribute('hidden')}
+  if(brand&&brand.getAttribute('src')!==logo()){brand.removeAttribute('srcset');brand.src=logo();brand.removeAttribute('hidden')}
   var welcome=root.querySelector('.welcome');
   if(welcome){welcome.removeAttribute('aria-labelledby');welcome.setAttribute('aria-label','Okla.cz')}
   root.querySelectorAll('.welcome-brand,.welcome-title').forEach(function(node){node.remove()});

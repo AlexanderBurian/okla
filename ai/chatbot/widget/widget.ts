@@ -27,7 +27,7 @@ import {
     locationOrigin: window.location.origin
   };
   const assetUrl = resolveRobotAssetUrl(assetOptions);
-  const brandLogoUrl = resolveWidgetAssetUrl(assetOptions, "assets/okla-brand-logo.png");
+  const brandLogoUrl = "https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png";
   const assistantAvatarUrl = resolveWidgetAssetUrl(assetOptions, "assets/okla-assistant-avatar.png");
   let teardown = () => undefined;
 

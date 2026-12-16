@@ -64,8 +64,8 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: 34px;
-        height: 34px;
+        width: 116px;
+        height: 30px;
         background: transparent;
         transform: translate(-50%, -50%);
         display: none;
@@ -379,7 +379,7 @@
         <div class="topbar-group">
           <button class="top-action info-control" type="button" aria-label="${Tx.info}" title="${Tx.info}">${se}</button>
         </div>
-        <span class="brand-mini" aria-hidden="true"><img data-robot-image src="${x}" alt=""></span>
+        <span class="brand-mini" aria-hidden="true"><img src="https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png" alt=""></span>
         <div class="topbar-group">
           <button class="top-action expand" type="button" aria-label="${Tx.expand}" aria-pressed="false" title="${Tx.expand}">${re}</button>
           <button class="top-action collapse" type="button" aria-label="${Tx.close}" title="${Tx.close}">${le}${ce}</button>

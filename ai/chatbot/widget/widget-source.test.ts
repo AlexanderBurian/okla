@@ -68,7 +68,7 @@ describe("geometrie widgetu", () => {
 
   it("používá skutečné logo Okla, samostatný avatar a mobilní textarea bez zoomu", async () => {
     const source = await readFile("./widget/widget.ts", "utf8");
-    expect(source).toContain('assets/okla-brand-logo.png');
+    expect(source).toContain('https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png');
     expect(source).toContain('assets/okla-assistant-avatar.png');
     expect(source).not.toContain('<h2 class="welcome-title"');
     expect(source).not.toContain('<span class="welcome-logo"');

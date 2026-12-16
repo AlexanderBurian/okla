@@ -130,7 +130,7 @@
   body.replaceChildren();build(body);
   if(head){
    head.replaceChildren();
-   var logo=el('img','okla-mm-logo');logo.src=(window.__oklaAssetBase||'')+'v91/img/okla-logo.png';logo.alt='Okla.cz';
+   var logo=el('img','okla-mm-logo');logo.src=(typeof window.oklaShopLogoUrl==="function"?window.oklaShopLogoUrl():"https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png");logo.alt='Okla.cz';
    head.appendChild(logo);
   }
   overlay.classList.add('okla-mm-open');
