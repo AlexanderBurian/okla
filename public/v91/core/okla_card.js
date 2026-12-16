@@ -1,26 +1,9 @@
-/* Okla – the product card (okla_card.css), one look everywhere: the photo, the rating, the name, the price (red; or,
-   for a product the shop has really reduced, the dark sale box with its former price and the saving; for the shop's
-   new products the "NOVINKA" tag), the stock and
-   the "Do košíku" button.
-   - The shop's own Shoptet cards (rows, grids) get what their markup lacks: the rating row (only the shop's real
-     reviews - "Bez hodnocení" otherwise, never made-up stars), the sale box and the yellow saving circle (only when the
-     card shows a real former price higher than the price; the saving computed from the two), and a "Do košíku"
-     button where the listing has none (adds by the product's code through the shop's own cart).
-   - window.oklaCardBuild(d) makes the same card for our own blocks (the homepage bands, the "added to cart" dialog,
-     the cart's suggestions); window.oklaCardUpdate(card,d) changes its price / stock / rating when real ones arrive.
-   - A row standing on a grey ground gets .okc-on-grey (white photo boxes). */
+/* Okla – shared product card: real ratings, ordinary prices, stock and cart controls. */
 (function(){
  'use strict';
  if(window.__oklaCardV2)return;window.__oklaCardV2=1;
- /* the sale box's line: the occasion, then the saving */
- /* the sale tag's occasion: "BLACK FRIDAY" only in its own days (20 November - 1 December, the dark tag), the rest of
-    the year "SUPER CENA" in Alza's red variant (a yellow line over a red block) */
- var SALE_NOW=new Date(),SALE_BF=(SALE_NOW.getMonth()===10&&SALE_NOW.getDate()>=20)||(SALE_NOW.getMonth()===11&&SALE_NOW.getDate()<=1);
- var SALE_LABEL=SALE_BF?'BLACK FRIDAY':'SUPER CENA',SALE_CLS=SALE_BF?'':' okc-sale--super';
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
- /* the sale tag's prices the Alza way: '2 590,-' */
- function kd(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+',-'}
  function num(v){var s=String(v==null?'':v).replace(/\s| /g,'').replace(/[^\d,.-]/g,'').replace(',','.');var n=parseFloat(s);return isFinite(n)?n:0}
  /* the rating row: real reviews only */
  function rating(value,count){
@@ -30,31 +13,6 @@
   else r.appendChild(el('span','okc-rating__count','Bez hodnocení'));
   return r;
  }
- function pct(now,was){return was>now&&now>0?Math.round((was-now)/was*100):0}
- /* the sale box: the price big, the former price struck through, the occasion and the saving */
- function saleBox(now,was){
-  var p=pct(now,was),box=el('div','okc-sale'+SALE_CLS);
-  var top=el('div','okc-sale__prices');top.append(el('span','okc-sale__now',kd(now)),el('span','okc-sale__was',kd(was)));
-  box.append(top,el('div','okc-sale__bar',SALE_LABEL+' -'+p+' %'));
-  return box;
- }
- /* the shop's "Akční zboží" without a real former price: the same box, the price and the occasion only (no struck
-    price, no saving - none is claimed) */
- function plainBox(now){var box=el('div','okc-sale okc-sale--plain'+SALE_CLS),top=el('div','okc-sale__prices');top.appendChild(el('span','okc-sale__now',kd(now)));box.append(top,el('div','okc-sale__bar',SALE_LABEL));return box}
- /* the shop's new products (a "Novinka" flag, or a product row under the "Novinky" heading - products, not the
-    articles): the same tag, "NOVINKA", in light cyan over dark navy */
- function newBox(now){var box=el('div','okc-sale okc-sale--plain okc-sale--new'),top=el('div','okc-sale__prices');top.appendChild(el('span','okc-sale__now',kd(now)));box.append(top,el('div','okc-sale__bar','NOVINKA'));return box}
- function isNew(prod){
-  if(prod.querySelector('.flag-new'))return true;
-  var shell=prod.closest('.okla-slider-shell'),h=shell&&shell.previousElementSibling;
-  return !!(h&&h.classList.contains('homepage-group-title')&&/^\s*novinky/i.test(h.textContent||''));
- }
- function isAction(prod){
-  if(prod.querySelector('.flag-action'))return true;
-  var shell=prod.closest('.okla-slider-shell'),h=shell&&shell.previousElementSibling;
-  return !!(h&&h.classList.contains('homepage-group-title')&&/akční/i.test(h.textContent||''));
- }
- function disc(now,was){return el('span','okc-disc','-'+pct(now,was)+' %')}
  function addButton(code,href){
   var b=el('button','btn btn-cart okc-add');b.type='button';b.appendChild(el('span','','Do košíku'));
   b.addEventListener('click',function(e){
@@ -129,13 +87,12 @@
  };
  window.oklaCardUpdate=function(card,d){
   if(!card)return;
-  var pb=card.querySelector('.okc-pricebox'),pic=card.querySelector('.okc-pic');
+  var pb=card.querySelector('.okc-pricebox');
   if(d.price>0){
-   pb.textContent='';var old=card.querySelector('.okc-disc');if(old)old.remove();
-   if(d.old>d.price){card.classList.add('okc-is-sale');pb.appendChild(saleBox(d.price,d.old));pic.appendChild(disc(d.price,d.old))}
-   else if(d.action){card.classList.add('okc-is-sale');pb.appendChild(plainBox(d.price))}
-   else if(d.isNew){card.classList.add('okc-is-sale');pb.appendChild(newBox(d.price))}
-   else{card.classList.remove('okc-is-sale');pb.appendChild(el('div','okc-price',kc(d.price)))}
+   pb.textContent='';
+   card.classList.remove('okc-is-sale');
+   pb.appendChild(el('div','okc-price',kc(d.price)));
+   if(d.old>d.price)pb.appendChild(el('span','okc-price-old',kc(d.old)));
   }
   if(d.count!=null&&d.count>0){var r=card.querySelector('.okc-rating');if(r)r.replaceWith(rating(d.rating,d.count))}
   if(d.stock!=null){var s=card.querySelector('.okc-stock');s.textContent=d.stock||'';s.className='okc-stock'+(d.stockClass?' '+d.stockClass:'')}
@@ -155,9 +112,7 @@
   if(!now){var pf=p.querySelector('.price-final');now=pf?num(pf.textContent):0}
   var std=p.querySelector('.price-standard:not(.price-standard-wrapper-placeholder)'),was=std?num(std.textContent):0;
   var prices=p.querySelector('.prices');
-  if(now&&was>now&&prices){prod.classList.add('okc-is-sale');prices.parentNode.insertBefore(saleBox(now,was),prices.nextSibling);var img=p.querySelector('a.image');if(img)img.appendChild(disc(now,was))}
-  else if(now&&prices&&isAction(prod)){prod.classList.add('okc-is-sale');prices.parentNode.insertBefore(plainBox(now),prices.nextSibling)}
-  else if(now&&prices&&isNew(prod)){prod.classList.add('okc-is-sale');prices.parentNode.insertBefore(newBox(now),prices.nextSibling)}
+  if(now>0&&was>now&&prices)prices.appendChild(el('span','okc-price-old',kc(was)));
   /* a product the shop does not sell now (Shoptet: "Viditelný, nelze objednat" - its listing gives only a "Detail" link
      and an out-of-stock offer): no cart button and no availability line - the card shows the product and its price only */
   var offerEl=p.querySelector('[data-micro="offer"]'),tl=p.querySelector('.p-tools a.btn');
