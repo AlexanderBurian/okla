@@ -13,19 +13,20 @@
 
  function summary(side){
   var box=document.getElementById('summary-box');if(!box)return;
-  var items=[].slice.call(box.querySelectorAll('.cart-items .cart-item')),count=0,psum=0,xh='',h='<div class="okla-co__items">';
+  var items=[].slice.call(box.querySelectorAll('.cart-items .cart-item')),count=0,psum=0,productRows=0,xh='',h='';
   var xname={};(window.OKLA_CO_EXTRAS||[]).forEach(function(x){xname[x.name]=1});
   items.forEach(function(it){
    var img=it.querySelector('img'),a=it.querySelector('.cart-item-name a')||it.querySelector('.cart-item-name');
    var pr=txt(it.querySelector('.cart-item-price'));
    /* an extra (express dispatch, extra protection) is its own line under the subtotal, not a product */
    if(xname[txt(a)]){xh+='<div class="okla-co__row"><span>'+esc(txt(a))+'</span><span>'+esc(pr)+'</span></div>';return}
+   productRows++;
    psum+=parseInt(pr.replace(/[^0-9]/g,''),10)||0;
    var q=parseInt(txt(it.querySelector('.cart-item-amount')),10)||1;count+=q;
    h+='<div class="okla-co__item"><span class="okla-co__pic">'+(img?'<img alt="" src="'+esc(img.currentSrc||img.src)+'">':'')+'<b class="okla-co__qty">'+q+'</b></span>'+
     '<span class="okla-co__name">'+esc(txt(a))+'</span><span class="okla-co__price">'+esc(txt(it.querySelector('.cart-item-price')))+'</span></div>';
   });
-  h+='</div><div class="okla-co__rows">';
+  h='<div class="okla-co__items'+(productRows>5?' okla-co__items--scroll':'')+'">'+h+'</div><div class="okla-co__rows">';
   var goods=box.querySelector('.okla-goods-total-label > div:last-child')||box.querySelector('.order-summary-item.helper > div:last-child');
   var gtxt=xh?String(psum).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0Kč':txt(goods);
   h+='<div class="okla-co__row"><span>Mezisoučet · '+count+' '+plural(count)+'</span><span>'+esc(gtxt)+'</span></div>'+xh;
