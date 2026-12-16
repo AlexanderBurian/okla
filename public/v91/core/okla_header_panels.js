@@ -50,22 +50,22 @@
     contact form (the same as on the contact page) */
  var T2={
   cs:{how:'Jak to probíhá',steps:[['Objednáno','Potvrzení vám přijde e-mailem hned po objednání.'],['Zpracování','Zboží připravíme a zabalíme na našem skladu v Ostravě.'],['Expedováno','Odesíláme zpravidla do 24 hodin v pracovní dny. Číslo zásilky vám přijde e-mailem.'],['Doručeno','Zásilku převezmete na výdejním místě nebo od kurýra.']],
-   facts:[['truck','Doprava zdarma','u každé objednávky'],['back','Vrácení zboží','do 14 dnů'],['shield','Reklamace','24 měsíců']],
+   facts:[['truck','Doprava','cena dle způsobu dopravy'],['back','Vrácení zboží','do 14 dnů'],['shield','Reklamace','24 měsíců']],
    hours:'Podpora: Po–Pá 9:00–17:00',fTitle:'Kontaktní formulář',fName:'Jméno a příjmení',fNamePh:'Jan Novák',fMail:'E-mail',fMailPh:'vas@email.cz',fTopic:'Téma',
    topics:['Dotaz k objednávce','Poradenství s výběrem','Reklamace nebo vrácení','Velkoobchod / spolupráce','Jiné'],fMsg:'Zpráva',fMsgPh:'S čím vám můžeme pomoci?',
    consent:'Souhlasím se zpracováním uvedených údajů za účelem vyřízení dotazu.',send:'Odeslat zprávu',sending:'Odesílám…',sent:'Zpráva byla odeslána. Ozveme se vám co nejdříve.',fail:'Zprávu se nepodařilo odeslat. Napište nám prosím na '},
   sk:{how:'Ako to prebieha',steps:[['Objednané','Potvrdenie vám príde e-mailom hneď po objednaní.'],['Spracovanie','Tovar pripravíme a zabalíme na našom sklade v Ostrave.'],['Expedované','Odosielame spravidla do 24 hodín v pracovné dni. Číslo zásielky vám príde e-mailom.'],['Doručené','Zásielku prevezmete na výdajnom mieste alebo od kuriéra.']],
-   facts:[['truck','Doprava zadarmo','pri každej objednávke'],['back','Vrátenie tovaru','do 14 dní'],['shield','Reklamácia','24 mesiacov']],
+   facts:[['truck','Doprava','cena podľa spôsobu dopravy'],['back','Vrátenie tovaru','do 14 dní'],['shield','Reklamácia','24 mesiacov']],
    hours:'Podpora: Po–Pi 9:00–17:00',fTitle:'Kontaktný formulár',fName:'Meno a priezvisko',fNamePh:'Ján Novák',fMail:'E-mail',fMailPh:'vas@email.sk',fTopic:'Téma',
    topics:['Otázka k objednávke','Poradenstvo s výberom','Reklamácia alebo vrátenie','Veľkoobchod / spolupráca','Iné'],fMsg:'Správa',fMsgPh:'S čím vám môžeme pomôcť?',
    consent:'Súhlasím so spracovaním uvedených údajov na účel vybavenia otázky.',send:'Odoslať správu',sending:'Odosielam…',sent:'Správa bola odoslaná. Ozveme sa vám čo najskôr.',fail:'Správu sa nepodarilo odoslať. Napíšte nám prosím na '},
   en:{how:'How it goes',steps:[['Ordered','You get the confirmation by e-mail right after ordering.'],['Processing','We prepare and pack the goods in our warehouse in Ostrava.'],['Shipped','We usually ship within 24 hours on working days. The parcel number comes by e-mail.'],['Delivered','You pick the parcel up at a pick-up point or from the courier.']],
-   facts:[['truck','Free delivery','on every order'],['back','Returns','within 14 days'],['shield','Complaints','24 months']],
+   facts:[['truck','Delivery','cost depends on delivery method'],['back','Returns','within 14 days'],['shield','Complaints','24 months']],
    hours:'Support: Mon–Fri 9:00–17:00',fTitle:'Contact form',fName:'Full name',fNamePh:'Jan Novák',fMail:'E-mail',fMailPh:'you@email.com',fTopic:'Topic',
    topics:['Question about an order','Help with choosing','Complaint or return','Wholesale / cooperation','Other'],fMsg:'Message',fMsgPh:'How can we help?',
    consent:'I agree to the processing of the details above to handle my question.',send:'Send message',sending:'Sending…',sent:'The message has been sent. We will get back to you soon.',fail:'The message could not be sent. Please write to us at '},
   hu:{how:'Hogyan zajlik',steps:[['Megrendelve','A visszaigazolást a rendelés után azonnal e-mailben küldjük.'],['Feldolgozás','Az árut ostravai raktárunkban készítjük elő és csomagoljuk.'],['Feladva','Munkanapokon általában 24 órán belül feladjuk. A csomagszámot e-mailben küldjük.'],['Kézbesítve','A csomagot átvételi ponton vagy a futártól veszi át.']],
-   facts:[['truck','Ingyenes szállítás','minden rendelésnél'],['back','Visszaküldés','14 napon belül'],['shield','Reklamáció','24 hónap']],
+   facts:[['truck','Szállítás','díj a választott mód szerint'],['back','Visszaküldés','14 napon belül'],['shield','Reklamáció','24 hónap']],
    hours:'Ügyfélszolgálat: H–P 9:00–17:00',fTitle:'Kapcsolatfelvételi űrlap',fName:'Teljes név',fNamePh:'Kovács Anna',fMail:'E-mail',fMailPh:'on@email.hu',fTopic:'Téma',
    topics:['Kérdés a rendelésről','Segítség a választásban','Reklamáció vagy visszaküldés','Nagykereskedelem / együttműködés','Egyéb'],fMsg:'Üzenet',fMsgPh:'Miben segíthetünk?',
    consent:'Hozzájárulok a fenti adatok kezeléséhez a kérdés megválaszolása céljából.',send:'Üzenet küldése',sending:'Küldés…',sent:'Az üzenetet elküldtük. Hamarosan jelentkezünk.',fail:'Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk: '}
@@ -100,7 +100,7 @@
     name, one line under it), at the bottom two buttons side by side */
  var panels={},current=null,closing=0;
  var SHIP={cs:['Ještě {x} do dopravy zdarma','Doprava je na nás'],sk:['Ešte {x} do dopravy zadarmo','Doprava je na nás'],en:['{x} more to free delivery','Delivery is on us'],hu:['Még {x} az ingyenes szállításig','A szállítást mi álljuk']};
- var LIMIT=0; /* delivery is free for every order (a limit set in Shoptet, cartInfo.freeShippingFrom, still wins) */
+ var LIMIT=0; /* zero means no confirmed free-delivery threshold */
  function money(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function amount(s){var m=String(s||'').replace(/\s+/g,' ').match(/(\d[\d\s .]*(?:,\d+)?)/);return m?parseFloat(m[1].replace(/[\s .]/g,'').replace(',','.')):0}
  /* what is in the cart now: the header cart's own total (Shoptet keeps it current), else the shop's data layer */
@@ -113,7 +113,10 @@
  function shipLimit(){try{var dl=window.dataLayer||[];for(var i=dl.length-1;i>=0;i--){var c=dl[i]&&dl[i].shoptet&&dl[i].shoptet.cartInfo;if(c&&+c.freeShippingFrom>0)return +c.freeShippingFrom}}catch(e){}return LIMIT}
  function drawShip(p){
   var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs',w=SHIP[l]||SHIP.cs;
-  var sum=cartSum(),limit=shipLimit(),left=Math.max(0,limit-sum),done=left<=0;
+  var sum=cartSum(),limit=shipLimit();
+  if(!(limit>0)){p.ship.hidden=true;return;}
+  p.ship.hidden=false;
+  var left=Math.max(0,limit-sum),done=left<=0;
   var txt=p.ship.querySelector('.okla-cpn__ship-text');txt.textContent='';
   if(done)txt.textContent=w[1];
   else{var parts=w[0].split('{x}'),b=el('strong',null,money(left));txt.append(document.createTextNode(parts[0]),b,document.createTextNode(parts[1]||''))}

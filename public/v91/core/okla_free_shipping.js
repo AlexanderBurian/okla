@@ -11,8 +11,8 @@
   if (window.__oklaFreeShippingV1) return;
   window.__oklaFreeShippingV1 = true;
 
-  /* free delivery from (Kč), used while no limit is set in Shoptet */
-  var LIMIT = 0; /* delivery (Zásilkovna) is free for every order: the bar shows "Doprava je na nás" */
+  /* Zero means no confirmed free-delivery threshold; hide the bar. */
+  var LIMIT = 0;
 
   var TEXT = {
     cs: {left: 'Ještě {x} do dopravy zdarma', done: 'Doprava je na nás'},
@@ -75,12 +75,11 @@
       /* the shop's own limit: Shoptet's remaining amount */
       state.limit = own;
       var left = leftFromNote(document.querySelector('.extras-wrapper .extra.delivery'));
-      if (left === null && ci.info.leftToFreeShipping) left = Math.max(0, +ci.info.leftToFreeShipping.priceLeft || 0);
+      if (left === null && ci.info.leftToFreeShipping && ci.info.leftToFreeShipping.priceLeft != null && isFinite(+ci.info.leftToFreeShipping.priceLeft)) left = Math.max(0, +ci.info.leftToFreeShipping.priceLeft);
       state.left = left;
     } else {
       state.limit = LIMIT;
-      var goods = goodsTotal(ci);
-      state.left = goods === null ? null : Math.max(0, LIMIT - goods);
+      state.left = null;
     }
   }
 

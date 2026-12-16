@@ -14,7 +14,7 @@
  'use strict';
  if(window.oklaCartPanel)return;
  var PC=window.matchMedia('(min-width:992px)');
- var LIMIT=0; /* delivery is free for every order (a limit set in Shoptet, cartInfo.freeShippingFrom, still wins) */
+ var LIMIT=0; /* zero means no confirmed free-delivery threshold */
  var T={
   cs:{title:'Košík',empty:'Košík je prázdný',loading:'Načítám košík…',error:'Košík se nepodařilo načíst',total:'Celkem',go:'Pokračovat do košíku',stay:'Pokračovat v nákupu',acc:'Doplňte si k nákupu',add:'Přidat',adding:'Přidávám…',remove:'Odebrat z košíku',less:'Ubrat kus',more:'Přidat kus',close:'Zavřít',left:'Ještě {x} do dopravy zdarma',done:'Doprava je na nás'},
   sk:{title:'Košík',empty:'Košík je prázdny',loading:'Načítavam košík…',error:'Košík sa nepodarilo načítať',total:'Celkom',go:'Pokračovať do košíka',stay:'Pokračovať v nákupe',acc:'Doplňte si k nákupu',add:'Pridať',adding:'Pridávam…',remove:'Odobrať z košíka',less:'Ubrať kus',more:'Pridať kus',close:'Zavrieť',left:'Ešte {x} do dopravy zadarmo',done:'Doprava je na nás'},
@@ -165,7 +165,9 @@
  function ship(sum){
   var w=t(),info=null;
   try{var dl=window.dataLayer||[];for(var i=dl.length-1;i>=0;i--){var s=dl[i]&&dl[i].shoptet;if(s&&s.cartInfo){info=s.cartInfo;break}}}catch(e){}
-  var limit=info&&+info.freeShippingFrom>0?+info.freeShippingFrom:LIMIT,left=Math.max(0,limit-sum),done=left<=0;
+  var limit=info&&+info.freeShippingFrom>0?+info.freeShippingFrom:LIMIT;
+  if(!(limit>0)){refs.ship.hidden=true;return;}
+  var left=Math.max(0,limit-sum),done=left<=0;
   var p=refs.ship.querySelector('.okla-cpn__ship-text');p.textContent='';
   if(done)p.textContent=w.done;
   else{var parts=w.left.split('{x}'),b=el('strong',null,money(left));p.append(document.createTextNode(parts[0]),b,document.createTextNode(parts[1]||''))}
