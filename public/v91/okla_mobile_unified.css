@@ -251,7 +251,7 @@ body #header #okla-v61-header .okm61-logo img{max-width:148px!important;max-heig
 /* okla_mobile_v72.js */
 
 @media(max-width:767px){
-/* Alza-inspired soft horizontal header wash: nearly white on the right */
+/* Soft horizontal header wash: nearly white on the right */
 body #header #okla-v61-header,
 body.okla-v65-white-header #header #okla-v61-header,
 body.okla-v66-show-header #header #okla-v61-header,
@@ -442,7 +442,7 @@ html body {padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))!important
 
 
 /* okla_mobile_v77.js */
-/* OKLA V77 — exact requested Alza-style product tiles. Mobile only.
+/* OKLA V77 — compact product tiles. Mobile only.
    No changes to product data or native Shoptet add-to-cart handlers. */
 @media (max-width: 767px) {
   :root {

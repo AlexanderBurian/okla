@@ -115,7 +115,7 @@
   if(review)review.style.setProperty('display',name==='review'?'':'none','important');
   if(content)content.style.setProperty('display',name==='review'?'none':'','important');
  }
- /* Alza-style tabs: retain native Shoptet tab links, markup and event handlers. */
+ /* Product tabs: retain native Shoptet tab links, markup and event handlers. */
  function formatTabs(){
   var tabs=q('ul.p-detail-tabs');
   if(!tabs||tabs.dataset.ok97Formatted==='1')return;

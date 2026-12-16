@@ -1,4 +1,4 @@
-/* OKLA V79 | Desktop Alza-inspired 5-card carousel.
+/* OKLA V79 | Desktop 5-card carousel.
    Only >=992px cards are restyled. Tablet 3, mobile 2 preserved.
    Native Shoptet product/pricing data and add-to-cart handlers untouched. */
 @media (min-width: 992px) {

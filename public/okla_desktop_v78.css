@@ -1,4 +1,4 @@
-/* OKLA V78 – desktop-only Alza-like product tiles, native Shoptet controls preserved. */
+/* OKLA V78 – desktop-only compact product tiles, native Shoptet controls preserved. */
 @media (min-width: 992px) {
   :root {
     --okla-d-card-gap: 24px;

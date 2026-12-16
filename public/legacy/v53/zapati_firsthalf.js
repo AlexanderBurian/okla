@@ -22,7 +22,7 @@ body.type-index #content-wrapper main#content{background:linear-gradient(180deg,
 @media(min-width:992px){body.type-index #content-wrapper{margin-top:-30px!important}body:not(.type-index) #content-wrapper{margin-top:0!important}}
 /* OKLA v11 / jednotna typografie v cele sablone */
 body,body button,body input,body select,body textarea,#header,#navigation,#content-wrapper,#content,.sidebar,.footer,#footer{font-family:'Roboto','Segoe UI',Arial,sans-serif!important}
-/* OKLA v11 / homepage slider and Alza-inspired card system */
+/* OKLA v11 / homepage slider and product card system */
 #content .homepage-group-title.okla-slider-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;clear:both!important;margin:30px 0 18px!important;font-size:24px!important;font-weight:700!important;letter-spacing:-.35px!important;color:#132c4a!important}
 #content .okla-slider-shell{position:relative!important;display:block!important;width:100%!important;max-width:100%!important;margin:0 0 32px!important;padding:0!important;overflow:visible!important;box-sizing:border-box!important}#content .okla-slider-viewport{position:relative!important;width:100%!important;max-width:100%!important;margin:0!important;padding:9px 7px 14px!important;box-sizing:border-box!important;overflow:hidden!important;touch-action:pan-y!important;contain:layout style!important;border-radius:10px!important}
 #content .okla-slider-shell>.okla-slider-controls{position:absolute!important;z-index:30!important;top:0!important;right:-20px!important;bottom:0!important;left:-20px!important;width:auto!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:0!important;padding:0!important;margin:0!important;pointer-events:none!important;box-sizing:border-box!important}
@@ -34,7 +34,7 @@ body,body button,body input,body select,body textarea,#header,#navigation,#conte
 #content .products.products-block.okla-slider-track>.product{flex:0 0 var(--okla-card-width,calc((100% - 64px)/5))!important;width:var(--okla-card-width,calc((100% - 64px)/5))!important;min-width:0!important;max-width:none!important;float:none!important;clear:none!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important;box-sizing:border-box!important;position:relative!important}
 #content .okla-slider-track>.product:before,#content .okla-slider-track>.product:after{content:none!important;display:none!important}
 #content .okla-slider-track>.product .p{display:flex!important;flex-direction:column!important;align-items:stretch!important;position:relative!important;width:100%!important;height:100%!important;min-width:0!important;margin:0!important;padding:14px 12px 20px!important;border:1px solid transparent!important;border-radius:9px!important;box-sizing:border-box!important;background:#fff!important;box-shadow:0 2px 12px transparent!important;text-align:center!important;transition:box-shadow .2s ease!important;transform:none!important;z-index:0!important}
-/* Alza-inspired hover - only shadow, never translation. */
+/* Card hover - only shadow, never translation. */
 @media(hover:hover) and (pointer:fine){#content .okla-slider-track>.product:hover{z-index:3!important}#content .okla-slider-track>.product .p:hover{z-index:3!important;box-shadow:0 2px 12px rgba(0,0,0,.20)!important;transform:none!important}}
 #content .okla-slider-track>.product .p:focus-within{z-index:3!important;border-color:#b8cbe4!important;box-shadow:0 1px 9px rgba(0,0,0,.13)!important}
 @media(prefers-reduced-motion:reduce){#content .okla-slider-track>.product .p{transition:none!important}}
@@ -82,7 +82,7 @@ body,body button,body input,body select,body textarea,#header,#navigation,#conte
 :root{--okla-site-width:1258px;--okla-site-gutter:40px}
 @media(min-width:992px){body .overall-wrapper>.container,body .overall-wrapper>#header>.container.navigation-wrapper,body .overall-wrapper>.top-navigation-bar>.container,body #footer>.container{width:calc(100% - 80px)!important;max-width:var(--okla-site-width)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}body .overall-wrapper>#content-wrapper.container{width:calc(100% - 80px)!important;max-width:var(--okla-site-width)!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}}
 @media(min-width:768px) and (max-width:991px){body .overall-wrapper>.container,body .overall-wrapper>#header>.container.navigation-wrapper,body .overall-wrapper>.top-navigation-bar>.container{width:calc(100% - 36px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}}
-/* V14 — header aligned like Alza: logo | centered wide search | cart. No structure changes on mobile. */
+/* V14 — header alignment: logo | centered wide search | cart. No structure changes on mobile. */
 @media(min-width:992px){body #header .header-top{display:grid!important;grid-template-columns:minmax(190px,1fr) minmax(320px,620px) minmax(155px,1fr)!important;gap:clamp(16px,2vw,35px)!important;align-items:center!important;min-height:90px!important;padding:12px 0!important;box-sizing:border-box!important}body #header .header-top>.site-name-wrapper{grid-column:1!important;justify-self:start!important;align-self:center!important;float:none!important;width:100%!important;max-width:255px!important;margin:0!important;padding:0!important}body #header .site-name-wrapper .site-name{float:none!important;width:auto!important;max-width:100%!important;margin:0!important}body #header .site-name-wrapper .site-name img{max-width:230px!important;max-height:75px!important;width:auto!important;height:auto!important;object-fit:contain!important}body #header .header-top>.search{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;grid-column:2!important;justify-self:center!important;align-self:center!important;float:none!important;display:block!important;width:100%!important;min-width:0!important;max-width:620px!important;margin:0!important;padding:0!important}body #header .header-top>.navigation-buttons{position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;grid-column:3!important;justify-self:end!important;align-self:center!important;float:none!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;width:auto!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important}}
 /* Desktop / tablet search; focus ring belongs to the full editable search box. */
 @media(min-width:768px){body #header .search{min-width:0!important}body #header .search form.search-form{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;min-width:0!important;margin:0!important;padding:0!important;float:none!important}body #header .search form.search-form fieldset{display:flex!important;position:relative!important;align-items:center!important;gap:4px!important;width:100%!important;min-width:0!important;height:54px!important;min-height:54px!important;margin:0!important;padding:4px!important;border:1px solid #cbdff1!important;border-radius:12px!important;background:#fff!important;box-shadow:0 0 0 3px #eaf4fc!important;box-sizing:border-box!important;overflow:visible!important;float:none!important;transition:border-color .16s ease,box-shadow .16s ease!important}body #header .search form.search-form fieldset:before{content:''!important;position:absolute!important;left:17px!important;top:50%!important;transform:translateY(-50%)!important;width:19px!important;height:19px!important;pointer-events:none!important;z-index:2!important;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23154783' stroke-width='2.3' stroke-linecap='round'%3E%3Ccircle cx='10.7' cy='10.7' r='6.6'/%3E%3Cpath d='m15.7 15.7 5 5'/%3E%3C/svg%3E") center/contain no-repeat!important}body #header .search form.search-form fieldset:focus-within{border-color:#1685d7!important;box-shadow:0 0 0 3px rgba(25,143,218,.18)!important;outline:0!important}body #header .search form.search-form .query-input{display:block!important;position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;float:none!important;flex:1 1 auto!important;width:0!important;min-width:0!important;max-width:none!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 10px 0 44px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#163955!important;font:400 14px/1.3 'Roboto','Segoe UI',Arial,sans-serif!important;box-shadow:none!important;outline:0!important;box-sizing:border-box!important;appearance:none!important;-webkit-appearance:none!important}body #header .search form.search-form .query-input:focus,body #header .search form.search-form .query-input:focus-visible{outline:0!important;border:0!important;box-shadow:none!important}body #header .search form.search-form .query-input::placeholder{color:#8b9caf!important;opacity:1!important}body #header .search form.search-form button[type=submit]{display:inline-flex!important;position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;flex:0 0 91px!important;align-items:center!important;justify-content:center!important;width:91px!important;min-width:91px!important;max-width:91px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0 12px!important;border:0!important;border-radius:8px!important;background:#008ddd!important;color:#fff!important;box-shadow:none!important;text-shadow:none!important;font:700 14px/1 'Roboto','Segoe UI',Arial,sans-serif!important;text-transform:none!important;cursor:pointer!important;transition:background-color .15s ease!important}body #header .search form.search-form button[type=submit]:hover{background:#067bc5!important}body #header .search form.search-form button[type=submit]:focus-visible{outline:3px solid #124c9b!important;outline-offset:2px!important}body #header .search .search-whisperer{z-index:200!important}body #header .search form.search-form fieldset .search-whisperer{flex:0 0 0!important;width:0!important;min-width:0!important;max-width:0!important;margin:0!important;padding:0!important}body #header .search form.search-form fieldset .search-whisperer:not(:empty){width:auto!important;max-width:none!important;flex:none!important}}
@@ -120,7 +120,7 @@ body,body button,body input,body select,body textarea,#header,#navigation,#conte
 #content-wrapper aside.sidebar.sidebar-left #categories .topic>a.okla-category-with-icon:hover .okla-cat-svg{color:#164780!important}
 }
 #content-wrapper aside.sidebar.sidebar-left #categories .topic>a.okla-category-with-icon:focus-visible{outline:2px solid #164780!important;outline-offset:2px!important}
-/* OKLA V23 – five visible desktop product cards with balanced Alza-style proportions. */
+/* OKLA V23 – five visible desktop product cards with balanced card proportions. */
 @media(min-width:992px){
 #content .products.products-block.okla-slider-track{gap:14px!important}
 #content .okla-slider-track>.product .p{padding:11px 9px 16px!important}
@@ -169,7 +169,7 @@ body.type-index #content-wrapper main#content{background:linear-gradient(180deg,
 #content .banners-row{gap:10px!important;margin-bottom:15px!important}
 #content .next-to-carousel-banners{gap:10px!important}
 }
-/* OKLA V26: No top utility strip, functional compact Alza-like header actions. */
+/* OKLA V26: No top utility strip, functional compact header actions. */
 body .top-navigation-bar{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
 body #header{border-top:0!important}
 @media(min-width:992px){
@@ -284,7 +284,7 @@ body #header .navigation-buttons .okla-header-account .okla-header-icon{width:39
 body #header .navigation-buttons .okla-header-account .okla-header-copy strong{font-size:14px!important;line-height:17px!important}
 body #header .navigation-buttons .okla-header-account .okla-header-copy small{font-size:11.5px!important}
 }
-/* OKLA V29: crisp Alza-inspired utility row; native buttons, no hover backgrounds or animations. */
+/* OKLA V29: crisp utility row; native buttons, no hover backgrounds or animations. */
 @media(min-width:992px){
 body #header .header-top>.navigation-buttons.okla-header-ready{display:flex!important;align-items:center!important;justify-content:flex-end!important;column-gap:0!important;gap:0!important;width:100%!important;max-width:440px!important;height:58px!important;margin:0!important;padding:0!important}
 body #header .navigation-buttons .okla-header-account{position:relative!important;display:flex!important;flex:0 0 auto!important;grid-column:auto!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;width:auto!important;max-width:none!important;min-width:0!important;height:49px!important;min-height:49px!important;margin:0!important;padding:0 15px 0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;color:#173f76!important;box-shadow:none!important;transform:none!important;transition:none!important;opacity:1!important;filter:none!important}
@@ -323,7 +323,7 @@ body #header .navigation-buttons .okla-header-support{flex-basis:58px!important;
 body #header .navigation-buttons .cart-count{min-width:100px!important;padding-left:8px!important}
 body #header .navigation-buttons .cart-count .cart-price{font-size:11px!important}
 }
-/* OKLA V30 – true flat Alza-like header, no inherited Shoptet button hover surfaces. */
+/* OKLA V30 – flat header, no inherited Shoptet button hover surfaces. */
 @media(min-width:992px){
 body #header .header-top>.navigation-buttons.okla-header-ready{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:0!important;column-gap:0!important;width:100%!important;max-width:428px!important;min-width:0!important;height:56px!important;min-height:56px!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
 body #header .header-top>.navigation-buttons.okla-header-ready>a,
@@ -376,7 +376,7 @@ body #header .header-top>.navigation-buttons.okla-header-ready .cart-count .cart
 body #header .header-top>.navigation-buttons .okla-header-shortcut{display:none!important}
 body #header .header-top>.navigation-buttons .okla-header-chevron{display:none!important}
 }
-/* OKLA V31 – measured 1:1 Alza screenshot composition (account | order bag | heart | CZ flag | gray cart). */
+/* OKLA V31 – header composition (account | order bag | heart | CZ flag | gray cart). */
 @media(min-width:992px){
 body #header .header-top>.navigation-buttons.okla-header-ready{display:flex!important;flex-direction:row!important;justify-content:flex-end!important;align-items:center!important;gap:0!important;column-gap:0!important;width:100%!important;max-width:350px!important;min-width:0!important;min-height:54px!important;height:54px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 body #header .header-top>.navigation-buttons.okla-header-ready>*{box-sizing:border-box!important;vertical-align:middle!important}
@@ -460,7 +460,7 @@ body #header .header-top>.navigation-buttons.okla-header-ready>.okla-header-favo
 }
 #content .product .p .okla-fav-toggle[aria-pressed=true] svg path{fill:#123c75!important;stroke:#123c75!important}
 #content .product .p .okla-fav-toggle[aria-pressed=false] svg path{fill:none!important;stroke:#123c75!important}
-/* OKLA V33: Alza-style compact horizontal warranty showcase – real HTML and interactive carousel, not an image. */
+/* OKLA V33: compact horizontal warranty showcase – real HTML and interactive carousel, not an image. */
 #content .okla-warranty-strip{display:grid!important;grid-template-columns:minmax(220px,31%) minmax(0,1fr)!important;align-items:center!important;gap:17px!important;position:relative!important;width:100%!important;min-width:0!important;min-height:147px!important;max-width:100%!important;margin:25px 0 28px!important;padding:14px 17px!important;box-sizing:border-box!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#eef3fc!important;background-image:linear-gradient(100deg,#eff5ff 0%,#edf3fc 55%,#eaf1fd 100%)!important;color:#102b56!important;box-shadow:none!important}
 #content .okla-warranty-intro{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:8px!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0 0 0 2px!important;background:transparent!important}
 #content .okla-warranty-main-icon{display:none!important}
@@ -547,7 +547,7 @@ body #header .header-top>.navigation-buttons.okla-header-ready>.okla-header-favo
 #content .okla-warranty-intro{padding-left:0!important;margin-left:0!important}
 #content .okla-warranty-more{margin-left:0!important}
 }
-/* OKLA V36 – fully padded, premium two-year warranty band inspired by the visual layout, not Alza brands. */
+/* OKLA V36 – fully padded, premium two-year warranty band with a compact visual layout. */
 #content .okla-warranty-strip{display:grid!important;grid-template-columns:minmax(246px,30%) minmax(0,1fr)!important;align-items:center!important;gap:15px!important;box-sizing:border-box!important;min-height:218px!important;max-width:none!important;margin-top:30px!important;margin-bottom:34px!important;padding:24px 0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:#eef3fd!important;background-image:linear-gradient(98deg,#eff5fe 0%,#edf3fd 62%,#edf2fc 100%)!important}
 #content .okla-warranty-intro{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:13px!important;min-height:0!important;min-width:0!important;margin:0!important;padding:0 12px 0 27px!important;text-align:left!important}
 #content .okla-warranty-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important;text-align:left!important}
@@ -667,7 +667,7 @@ body #header .navigation-buttons .okla-exact-header>.okla-header-orders,body #he
 @media(min-width:992px) and (max-width:1199px){
 body #header .navigation-buttons .okla-exact-header{width:334px!important;min-width:334px!important;max-width:334px!important;flex-basis:334px!important}
 }
-/* OKLA V42: uniform Alza-like proportions across all right-side icon cells. */
+/* OKLA V42: uniform proportions across all right-side icon cells. */
 @media(min-width:992px){
 body #header .navigation-buttons .okla-exact-header{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:342px!important;min-width:342px!important;max-width:342px!important;flex-basis:342px!important;height:54px!important}
 body #header .navigation-buttons .okla-exact-header>.okla-header-account{width:156px!important;min-width:156px!important;max-width:156px!important;flex:0 0 156px!important;height:46px!important;min-height:46px!important;align-self:center!important}
@@ -791,7 +791,7 @@ body.type-detail #content .okla-detail-favorite.is-active svg{fill:#174793!impor
 }
 
 
-/* OKLA V49: one vertical-center control pair per product slider, consistent Alza-like navigation. */
+/* OKLA V49: one vertical-center control pair per product slider, consistent slider navigation. */
 #content .okla-slider-shell{position:relative!important;isolation:isolate!important}
 #content .okla-slider-shell>.okla-slider-controls{
  position:absolute!important;z-index:90!important;top:0!important;bottom:0!important;

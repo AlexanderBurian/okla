@@ -78,7 +78,7 @@ html body.ok89-detail #content .p-detail .p-info-wrapper :is(.add-to-favourites,
 html body.ok89-detail #content .p-detail .p-info-wrapper :is(.link-icons,.social-buttons-wrapper){display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:20px!important;margin:0 0 16px!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper :is(.link-icons,.social-buttons-wrapper) a{padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-transform:none!important;font:400 13px/1.4 var(--okd-font)!important;color:var(--okd-muted)!important}
 html body.ok89-detail #content .p-detail .ok86-micro{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:6px 16px!important;padding:13px 0!important;margin:0!important;border-top:1px solid #E5E5E5!important;color:var(--okd-muted)!important;font:400 12px/1.4 var(--okd-font)!important}
-/* 6b. Favourites: plain link with heart icon, no bordered button (Alza secondary action). */
+/* 6b. Favourites: plain link with heart icon, no bordered button. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .okla-detail-favorite{display:inline-flex!important;align-items:center!important;gap:8px!important;min-height:24px!important;margin:12px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:var(--okd-blue)!important;font:400 14px/1.4 var(--okd-font)!important;cursor:pointer!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .okla-detail-favorite svg{display:block!important;width:18px!important;height:18px!important;flex:0 0 18px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
 /* 6c. Product-page slider cards use the homepage slider classes; unavailable button is grey and disabled. */
@@ -197,7 +197,7 @@ html body.ok89-detail #content .ok86-related .okla-slider-track .p-tools .btn-ca
 html body.ok89-detail #content .ok86-related .okla-slider-track .p-tools .btn-cart.add-to-cart-button span{color:#16478B!important}
 /* 8d. One separator between the rating block and the carousel: the review block no longer draws its own bottom line (the carousel draws its top line). */
 html body.ok89-detail #content .ok97-review-block{border-bottom:0!important}
-/* 8e. Tabs as on Alza: unselected tabs sit on a light grey box, the selected one stays white with the blue top bar. */
+/* 8e. Product tabs: unselected tabs sit on a light grey box, the selected one stays white with the blue top bar. */
 html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:#F5F6F8!important;border-color:#DDE3EA!important}
 html body.ok89-detail #content ul.p-detail-tabs>li:not(.active)>a{background:#F5F6F8!important;color:#4A4A4A!important}
 /* 8f. Trust bar is not shown on product pages (the legal facts stay in the cart and on the legal pages). */
@@ -243,7 +243,7 @@ html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){border-top:1px s
 html body.ok89-detail #content .ok86-related{max-width:none!important}
 html body.ok89-detail #content .ok86-related .okla-slider-track{--okla-card-width:186px!important;justify-content:space-between!important}
 }
-/* 8s. Tabs as on Alza: 44 px tall, 15 px dark-grey labels with 16 px side padding, solid home icon, 4 px gaps. */
+/* 8s. Product tabs: 44 px tall, 15 px dark-grey labels with 16 px side padding, solid home icon, 4 px gaps. */
 html body.ok89-detail #content ul.p-detail-tabs{gap:4px!important}
 html body.ok89-detail #content ul.p-detail-tabs>li>a{min-height:44px!important;height:44px!important;padding:0 16px!important;font:400 15px/44px var(--okd-font)!important;color:#333!important}
 html body.ok89-detail #content ul.p-detail-tabs>li.active>a{min-height:44px!important;height:44px!important;padding:0 16px!important;color:#1A1A1A!important}
@@ -253,7 +253,7 @@ html body.ok89-detail #content .ok99-tab-house{font-size:20px!important;font-wei
 html body.ok89-detail #content-wrapper{overflow:visible!important}
 html body.ok89-detail #content-wrapper .content-wrapper-in{border-radius:14px!important;overflow:hidden!important}
 html body.ok89-detail #content-wrapper::before{top:-4px!important;left:0!important;right:0!important;height:4px!important;border-radius:14px 14px 0 0 / 4px 4px 0 0!important}
-/* 8u. Tabs as on Alza: tab row starts 32 px inside the sheet, tabs have 4 px rounded top corners,
+/* 8u. Product tabs: tab row starts 32 px inside the sheet, tabs have 4 px rounded top corners,
    and the home tab uses a solid house drawn as a mask in the label colour (dark when selected, grey otherwise). */
 @media(min-width:992px){
 html body.ok89-detail #content .p-detail-tabs-wrapper .shp-tabs-row{padding-left:32px!important}
@@ -262,7 +262,7 @@ html body.ok89-detail #content ul.p-detail-tabs>li{border-radius:4px 4px 0 0!imp
 html body.ok89-detail #content ul.p-detail-tabs>li>a{border-radius:4px 4px 0 0!important}
 html body.ok89-detail #content .ok99-tab-house{display:inline-block!important;width:18px!important;height:18px!important;font-size:0!important;line-height:0!important;vertical-align:middle!important;background-color:#4A4A4A!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%203%202%2012h3v9h6v-6h2v6h6v-9h3z%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%203%202%2012h3v9h6v-6h2v6h6v-9h3z%27%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important}
 html body.ok89-detail #content ul.p-detail-tabs>li.active .ok99-tab-house{background-color:#1A1A1A!important}
-/* 8v. Alza comparison (1:1 measure): tabs have square corners, 41 px tall incl. the 3 px cap, 4-5 px between tabs. */
+/* 8v. Tab dimensions: tabs have square corners, 41 px tall incl. the 3 px cap, 4-5 px between tabs. */
 html body.ok89-detail #content ul.p-detail-tabs>li{border-radius:0!important}
 html body.ok89-detail #content ul.p-detail-tabs>li>a{border-radius:0!important;height:41px!important;min-height:41px!important;font:400 15px/41px var(--okd-font)!important}
 html body.ok89-detail #content ul.p-detail-tabs>li.active>a{height:41px!important;min-height:41px!important;line-height:41px!important}
@@ -302,7 +302,7 @@ html body.ok89-detail #content .ok86-related .okla-slider-track>.product:hover .
 html body.ok89-detail #content .ok86-related .okla-slider-track>.product:hover .p-tools .btn-cart.add-to-cart-button:not(:hover) span,html body.ok89-detail #content .ok86-related .okla-slider-track>.product .p:focus-within .p-tools .btn-cart.add-to-cart-button:not(:hover) span{color:#16438C!important}
 /* 8am. Cart button transition as on homepage: background and outline fade over 0.18 s; the label and glyph change at once, as on homepage. */
 html body.ok89-detail #content .ok86-related .okla-slider-track .p-tools .btn-cart.add-to-cart-button{transition:background-color 0.18s,border-color 0.18s!important}
-/* 8an. Buy box rhythm after Alza (more air between the blocks). Only the right-hand purchase column changes. */
+/* 8an. Buy box spacing (more air between the blocks). Only the right-hand purchase column changes. */
 html body.ok89-detail #content .p-detail .p-detail-inner-header{margin-bottom:20px!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper>.p-short-description{margin-bottom:14px!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper>.ok86-description-link{margin-bottom:24px!important}

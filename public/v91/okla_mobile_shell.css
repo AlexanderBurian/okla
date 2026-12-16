@@ -48,7 +48,7 @@ html body .okla-m-search__price{color:#092f64!important;font:800 15px/1.2 Roboto
 html body .okla-m-search__all{display:block!important;width:100%!important;height:48px!important;margin:18px 0 0!important;padding:0 16px!important;border:0!important;border-radius:25px!important;background:#16478B!important;color:#fff!important;font:700 15px/1 Roboto,Arial,sans-serif!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent!important}
 html body .okla-m-search__all:active{background:#0F3A6E!important}
 
-/* ---------- Product page: flat white sheet like Alza, the header band is the only gradient ---------- */
+/* ---------- Product page: flat white sheet, the header band is the only gradient ---------- */
 html body.ok89-detail #content-wrapper{border-top:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;background-image:none!important}
 html body.ok89-detail #content-wrapper::before{display:none!important;content:none!important}
 

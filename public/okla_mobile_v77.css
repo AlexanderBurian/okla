@@ -1,4 +1,4 @@
-/* OKLA V77 — exact requested Alza-style product tiles. Mobile only.
+/* OKLA V77 — compact product tiles. Mobile only.
    No changes to product data or native Shoptet add-to-cart handlers. */
 @media (max-width: 767px) {
   :root {
