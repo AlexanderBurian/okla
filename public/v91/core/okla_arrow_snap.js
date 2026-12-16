@@ -1,5 +1,5 @@
 /* OKLA – the arrows of the product rows (the blue tabs at the content's edge) on whole screen pixels.
-   The PC page is zoomed proportionally (--okla-dz, e.g. 0.8578 at 1647 px), so the 21 x 84 tab and its 8 x 17 triangle
+   The PC page is zoomed proportionally (--okla-dz, e.g. 0.8578 at 1647 px), so the 19 x 94 tab and its original 9 x 15 triangle
    land on fractions of a pixel and their edges smear. Here each tab gets a size that is a whole number of screen
    pixels, sits right against the content's edge (the island's outline, then the tab, no white
    pixel between them), and its triangle gets whole pixels too: as many free pixels above as below it, and across it
@@ -15,13 +15,13 @@
  var OVER=1;
  function set(el,k,v){el.style.setProperty(k,v,'important')}
  /* the tab's sizes from the page's zoom (read from its parent, so the tab's own zoom does not matter) */
- function prepare(b,tw,th){
+ function prepare(b,tw,th,bw,bh){
   if(!b.offsetParent)return null;
   var next=b.classList.contains('okla-slider-next')||b.classList.contains('ocr-arrow--next')||(b.classList.contains('ocr-arrow')&&!b.previousElementSibling);
   var z=(b.parentElement&&b.parentElement.currentCSSZoom)||1;
-  var W=Math.max(14,Math.round(21*z)),TW=Math.max(6,Math.round(tw*z)),TH=Math.max(11,Math.round(th*z));
+  var W=Math.max(12,Math.round(bw*z)),TW=Math.max(6,Math.round(tw*z)),TH=Math.max(11,Math.round(th*z));
   if(TH%2===0)TH+=1;                       /* odd: the tip on a pixel row of its own */
-  var H=Math.round(84*z);if((H-TH)%2)H+=1;  /* as many pixels above the triangle as below it */
+  var H=Math.max(TH+2,Math.round(bh*z));if((H-TH)%2)H+=1;  /* as many pixels above the triangle as below it */
   var free=W-TW;
   /* across: centred, then 1 px toward the tip (as before: calc(50% -/+ 1px)); the two tabs mirror each other exactly */
   var px=Math.floor(free/2)-1,tx=next?free-px:px,ty=(H-TH)/2,mt=-Math.round(H/2);
@@ -63,8 +63,8 @@
  function run(){
   if(window.innerWidth<992)return;
   island();
-  var cs=getComputedStyle(document.documentElement),tw=parseFloat(cs.getPropertyValue('--okla-edge-arrow-w'))||8,th=parseFloat(cs.getPropertyValue('--okla-edge-arrow-h'))||17;
-  var list=[].map.call(document.querySelectorAll(SEL),function(b){return prepare(b,tw,th)}).filter(Boolean);
+  var cs=getComputedStyle(document.documentElement),tw=parseFloat(cs.getPropertyValue('--okla-edge-arrow-w'))||9,th=parseFloat(cs.getPropertyValue('--okla-edge-arrow-h'))||15,bw=parseFloat(cs.getPropertyValue('--okla-edge-tab-w'))||19,bh=parseFloat(cs.getPropertyValue('--okla-edge-tab-h'))||94;
+  var list=[].map.call(document.querySelectorAll(SEL),function(b){return prepare(b,tw,th,bw,bh)}).filter(Boolean);
   list.forEach(size);
   var rects=list.map(function(t){return t.b.getBoundingClientRect()});
   list.forEach(function(t,i){place(t,rects[i])});
