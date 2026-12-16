@@ -26,7 +26,7 @@ SRC = r'''/* Okla – THE product card, one look for every product on the site: 
   --okc-gap:12px;--okc-label-size:12px;--okc-label-lh:16px;--okc-old:#6b7280;--okc-old-size:13px;
   --okc-name:#1d252c;--okc-name-size:14px;--okc-name-lh:20px;--okc-name-w:400;
   --okc-star:#f5a623;--okc-star-off:#d5dae1;--okc-rate-size:13px;
-  --okc-price:#0b2540;--okc-price-size:22px;--okc-price-lh:28px;--okc-price-w:var(--okla-price-bold);
+  --okc-price:var(--oks-red,#c51718);--okc-price-size:22px;--okc-price-lh:28px;--okc-price-w:var(--okla-price-bold);
   /* default seasonal price tag tokens */
   --okc-sale-bg:#212121;--okc-sale-now:#fff;--okc-sale-was:#bcbcbc;--okc-sale-bar:#fee956;--okc-sale-bar-fg:#212121;
   --okc-sale-now-size:26px;--okc-sale-was-size:15px;--okc-sale-bar-size:14px;
@@ -63,17 +63,7 @@ html body .okc-rating .okc-rating__count@G{white-space:nowrap!important;overflow
 /* PC: six cards to a row - the stars and the rating text a size smaller, so "Bez hodnocení" fits whole */
 @media(min-width:768px){html body .okc-rating .okc-stars@G:not(#okc17#okc18){width:72px!important;height:14px!important;-webkit-mask-size:14.4px 14px!important;mask-size:14.4px 14px!important}html body .okc-rating@G:not(#okc17#okc18){gap:5px!important;font-size:12px!important}}
 /* Base sale price layout; individual campaign variants below. */
-html body .okc-sale@G{--okc-promo-bg:#ffb95c;--okc-promo-ink:#142c49;--okc-promo-accent:#163653;display:inline-flex!important;flex-direction:column!important;align-items:stretch!important;align-self:center!important;gap:0!important;width:max-content!important;min-width:min(8.2em,100%)!important;max-width:100%!important;box-sizing:border-box!important;margin:0 auto!important;padding:.3em .76em calc(.24em + 4px)!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:11px!important;overflow:hidden!important;background:linear-gradient(to bottom,var(--okc-promo-bg) 0%,var(--okc-promo-bg) calc(100% - 4px),var(--okc-promo-accent) calc(100% - 4px),var(--okc-promo-accent) 100%)!important;background-clip:border-box!important;filter:none!important;text-align:center!important;font:var(--okla-bold) var(--okc-tag)/1 'Okla Roboto',Roboto,Arial,sans-serif!important;font-variation-settings:normal!important}
-html body .okc-sale--super@G{--okc-promo-bg:#ffc526;--okc-promo-ink:#142c49;--okc-promo-accent:#163653}
-html body .okc-sale--new@G{--okc-promo-bg:#ffe37d;--okc-promo-ink:#142c49;--okc-promo-accent:#163653}
-html body .okc-sale .okc-sale__bar@G{order:-1!important;display:block!important;box-sizing:border-box!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:var(--okc-promo-ink)!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;font-size:.73em!important;line-height:1.1!important;letter-spacing:.01em!important;white-space:normal!important;text-align:center!important}
-html body .okc-sale .okc-sale__bar@G::before{content:none!important;display:none!important}
-html body .okc-sale .okc-sale__prices@G{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important;gap:.1em!important;margin:0!important;padding:.09em 0 0!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important}
-html body .okc-sale .okc-sale__now@G{display:block!important;color:var(--okc-promo-ink)!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;font-size:1.68em!important;line-height:1.06!important;font-weight:var(--okla-bold)!important;letter-spacing:-.025em!important;white-space:nowrap!important;font-variant-numeric:tabular-nums!important}
-html body .okc-sale .okc-sale__was@G{position:relative!important;display:inline-block!important;margin:0!important;color:var(--okc-promo-ink)!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;font-size:.8em!important;line-height:1.1!important;text-decoration:line-through!important;text-decoration-thickness:1px!important;white-space:nowrap!important}
-html body .okc-sale .okc-sale__was@G::after{content:none!important;display:none!important}
-html body .okc-sale--plain .okc-sale__prices@G{padding:.09em 0 0!important}
-html body .okc-disc@G{position:absolute!important;top:8px!important;right:8px!important;left:auto!important;z-index:3!important;display:grid!important;place-items:center!important;width:auto!important;min-width:var(--okc-disc)!important;height:26px!important;padding:0 6px 3px!important;box-sizing:border-box!important;border-radius:8px!important;background:linear-gradient(to bottom,#ffc526 0%,#ffc526 calc(100% - 3px),#163653 calc(100% - 3px),#163653 100%)!important;color:#142c49!important;-webkit-text-fill-color:currentColor!important;font:600 13px/1 var(--okc-font)!important;letter-spacing:-.02em!important;box-shadow:none!important;border:0!important;outline:0!important}
+html body .okc-price-old@G{display:block!important;margin:0!important;padding:0!important;color:#6b7280!important;-webkit-text-fill-color:currentColor!important;font:400 var(--okc-old-size)/1.2 var(--okc-font)!important;text-align:center!important;text-decoration:line-through!important;white-space:nowrap!important;background:transparent!important;border:0!important;box-shadow:none!important}
 html body .okc-add@G{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:auto!important;min-width:0!important;max-width:100%!important;height:var(--okc-btn-h)!important;min-height:0!important;margin:0!important;padding:0 14px!important;border:1px solid var(--okc-btn-line)!important;border-radius:var(--okc-btn-radius)!important;background:var(--okc-btn-bg)!important;background-image:none!important;color:var(--okc-btn-fg)!important;-webkit-text-fill-color:currentColor!important;font:600 var(--okc-btn-size)/14px var(--okc-font)!important;letter-spacing:normal!important;text-transform:none!important;box-shadow:none!important;transform:none!important;filter:none!important;cursor:pointer!important;overflow:visible!important;transition:background-color .15s,border-color .15s!important}
 html body .okc-add@G:hover,html body .okc-add@G:focus-visible{background:var(--okc-btn-hover-bg)!important;border-color:var(--okc-btn-hover-line)!important;color:var(--okc-btn-hover-fg)!important;box-shadow:none!important;transform:none!important}
 /* the cart pictogram on every "Do košíku" is the homepage's own (the solid cart, okla_product_commerce.css, 20 px),
@@ -97,7 +87,7 @@ html body .okc-add.is-busy@G{opacity:.6!important}
 @C>.p:hover,@C:hover>.p{box-shadow:none!important;transform:none!important;border-color:transparent!important}
 @C>.p :is(.p-in,.p-in-in,.p-bottom,.p-bottom>div){display:contents!important}
 /* none of the parts grows (some older rules let the price fill the card's free height); the button goes to the bottom */
-@C>.p :is(.okc-rating,a.name,.prices,.okc-sale,.availability,.p-tools){flex:0 0 auto!important;align-self:stretch!important}
+@C>.p :is(.okc-rating,a.name,.prices,.availability,.p-tools){flex:0 0 auto!important;align-self:stretch!important}
 @C>.p>.p-tools,@C>.p .p-tools{margin-top:auto!important}
 /* the photo's box */
 @C>.p>a.image{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;order:0!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1/1!important;margin:0 0 14px!important;padding:var(--okc-img-pad)!important;border:0!important;border-radius:var(--okc-radius)!important;background:var(--okc-img-bg)!important;overflow:hidden!important;box-shadow:none!important}
@@ -113,8 +103,8 @@ html body .okc-add.is-busy@G{opacity:.6!important}
 @C .prices .price-final,@C .prices .price-final strong{display:block!important;margin:0!important;padding:0!important;color:var(--okc-price)!important;font:var(--okc-price-w) var(--okc-price-size)/var(--okc-price-lh) var(--okc-font)!important;letter-spacing:-.01em!important;text-align:center!important;white-space:nowrap!important;transform:none!important;position:static!important}
 @C .prices .price-standard{display:none!important}
 @C .prices .price-final,@C .prices .price-final strong{height:auto!important;min-height:0!important;max-height:none!important}
-@C.okc-is-sale .prices{display:none!important}
-@C .okc-sale{order:3!important;margin:0 auto 12px!important}
+
+
 @C .availability{order:4!important;display:block!important;height:auto!important;min-height:var(--okc-stock-lh)!important;max-height:none!important;margin:0 var(--okc-x) 14px!important;padding:0!important;font:var(--okc-stock-w) var(--okc-stock-size)/var(--okc-stock-lh) var(--okc-font)!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 @C .availability span{font:inherit!important}
 @C .availability span:not([style*="color"]){color:var(--okc-name)!important}
