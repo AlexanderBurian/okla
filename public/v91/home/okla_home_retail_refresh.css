@@ -22,9 +22,11 @@ html body.type-index #content .okla-hero__cta{box-shadow:none!important}
  }
 }
 
-/* Shadows on the homepage: headings and product rows have none (they sit on the page as they are); the other UI
+/* Shadows on the homepage: the product rows (with their headings on PC) and the other UI
    blocks (sign-in offer, brands, warranty, the LILYGO card) a short, soft one. */
-@media(min-width:768px){html body.type-index #content#content>:is(.homepage-group-title,.okla-slider-shell):not(#okr-a#okr-b#okr-c#okr-d#okr-e){box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}}
+@media(min-width:768px){html body.type-index #content#content>.okla-slider-shell:not(#okr-a#okr-b#okr-c#okr-d#okr-e){box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}}
+/* the heading joins its row as one island only on PC; on tablets it is plain text above the row (no box, no line) */
+@media(min-width:992px){html body.type-index #content#content>.homepage-group-title:not(#okr-a#okr-b#okr-c#okr-d#okr-e){box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}}
 html body.type-index #content#content>:is(#okla-signin-strip,#okla-brands-v1,#okla-warranty):not(#okr-a#okr-b#okr-c#okr-d),
 html body.type-index #content #okla-promo-deals .okla-campaign__card--lilygo:not(#okr-a#okr-b#okr-c#okr-d){
   box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important

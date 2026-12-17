@@ -249,3 +249,9 @@ html body #content#content>.homepage-group-title+.okla-slider-shell{--oks-edge:1
 html body #footer:not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24),
 html body #footer :is(#okla-footer-shell,#okla-footer-content,#okla-footer-links,.footer-bottom,.container,.footer-rows,.custom-footer):not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24){background:#fbfbfb!important;background-color:#fbfbfb!important}
 }
+
+/* PC: an island holding a row of products has its fine outline on its own outermost pixel (not 1 px outside it), so
+   the blue arrow tabs at the island's edge cover it and meet the page directly - no grey sliver beside them */
+@media(min-width:992px){
+  html body #content-wrapper.content-wrapper:has(.okla-slider-controls):not(#oae31#oae32#oae33#oae34#oae35#oae36#oae37#oae38#oae39#oae40#oae41#oae42#oae43#oae44#oae45#oae46#oae47#oae48#oae49#oae50#oae51#oae52#oae53#oae54#oae55#oae56#oae57#oae58#oae59#oae60){outline-offset:-1px!important}
+}

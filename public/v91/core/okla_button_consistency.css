@@ -303,24 +303,6 @@ html body .menu-helper>span{
   line-height:1.2!important;
   font-weight:600!important;
 }
-
-/* Product-carousel arrows use the homepage geometry everywhere. They are
-   deliberate exceptions to the sitewide rounded-button rule and stay
-   attached to the corresponding viewport edge. */
-html body #content .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#okla_slider_prev_a#okla_slider_prev_b#okla_slider_prev_c#okla_slider_prev_d){
-  border-radius:0 6px 6px 0!important;
-}
-html body #content .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#okla_slider_next_a#okla_slider_next_b#okla_slider_next_c#okla_slider_next_d){
-  border-radius:6px 0 0 6px!important;
-}
-html body #content .okla-slider-shell>.okla-slider-controls>button:is(.okla-slider-prev,.okla-slider-next):not(#okla_slider_hover_a#okla_slider_hover_b#okla_slider_hover_c#okla_slider_hover_d):is(:hover,:focus){
-  background:#053a8c!important;
-  color:#fff!important;
-}
-
-
-
-
 /* Quantity steppers are neutral controls, not hover actions. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>button:is(.decrease,.increase):not(#okla_qty_hover_a#okla_qty_hover_b#okla_qty_hover_c#okla_qty_hover_d):hover{
   background:transparent!important;background-image:none!important;color:#7a8696!important;
