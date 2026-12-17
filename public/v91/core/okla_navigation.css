@@ -62,8 +62,7 @@ html body .breadcrumbs .navigation-bullet,
 html body .breadcrumbs .navigation-bullet.ok91-generated-bullet{
  display:inline-flex!important;visibility:visible!important;opacity:1!important;
  align-items:center!important;justify-content:center!important;flex:0 0 9px!important;
- width:9px!important;min-width:9px!important;max-width:9px!important;height:18px!important;
- margin:0 5px!important;padding:0!important;color:#8995a5!important;font-size:0!important;
+ width:9px!important;min-width:9px!important;max-width:9px!important;height:18px!important;padding:0!important;color:#8995a5!important;font-size:0!important;
  line-height:1!important;background:transparent!important;border:0!important;box-shadow:none!important;
 }
 html body .breadcrumbs .navigation-bullet .ok91-chevron{visibility:visible!important;opacity:1!important;

@@ -5,7 +5,6 @@ html body #header .header-top .navigation-buttons>.okla-exact-header>.okla-heade
 @media (min-width:992px){
   html.okla-header-template103 body #header .header-top{
     display:grid!important;
-    grid-template-columns:minmax(130px,190px) minmax(160px,1fr) max-content!important;
     column-gap:clamp(10px,1.15vw,16px)!important;
     align-items:center!important;
     justify-items:stretch!important;

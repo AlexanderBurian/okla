@@ -16,9 +16,7 @@ html body #header #okla-v61-header .okla-m-search-open svg{stroke-width:2.1!impo
 /* ---------- Floating header: the header row and the search come down together on scroll-up, go on scroll-down ---------- */
 html body .okla-m-header-spacer{display:block!important}
 html body #okla-v69-floating{display:none!important}
-html body #header #okla-v61-header.okla-m-instant{transition:none!important}
 html.okla-m-stuck body #header #okla-v61-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:520!important;background:#fff!important}
-html.okla-m-stuck.okla-m-hidden body #header #okla-v61-header{transform:translateY(-105%)!important;transition:none!important}
 /* Product pages never use the floating mobile header. This is also a CSS
    safety net if an old class survives browser back/forward cache restoration. */
 html.okla-m-no-sticky body .okla-m-header-spacer{display:none!important;height:0!important}
@@ -62,15 +60,9 @@ html body .okla-m-buybar__icon{flex:0 0 20px!important;width:20px!important;heig
   html body .okla-m-lang-sheet:not(#okms-a){opacity:1!important;transform:none!important;clip-path:inset(0 0 100% 0 round 12px);transition:clip-path .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s!important}
   html body .okla-m-lang-sheet.is-open:not(#okms-a){clip-path:inset(0 0 0 0 round 12px);transition:clip-path .5s cubic-bezier(.22,1,.36,1),visibility 0s!important}
 }
-@media(max-width:767px){
-  /* switching between the page's header and the floating one happens with no motion at all (it flashed: the slower
-     transitions above outranked the instant switch, so the header slid in and out while it was being hidden) */
-  html body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i) #header #okla-v61-header.okla-m-instant,
-  html body:not(#okms-a#okms-b#okms-c#okms-d#okms-e#okms-f#okms-g#okms-h#okms-i) #header #okla-v61-header.okla-m-instant *{transition:none!important}
-}
 /* One authoritative mobile header geometry. Normal and floating states intentionally share every dimension. */
 @media(max-width:767px){
-  html body #header #okla-v61-header{padding:0 10px 8px!important;background:#fff!important;box-shadow:0 2px 9px rgba(16,24,40,.065)!important;transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .28s ease!important}
+  html body #header #okla-v61-header{padding:0 10px 8px!important;transition:transform .52s cubic-bezier(.22,1,.36,1),box-shadow .28s ease!important}
   html.okla-m-attop body #header #okla-v61-header{box-shadow:none!important}
   html body #header #okla-v61-header .okm61-top{margin:0!important;padding:0!important;box-sizing:border-box!important}
   html body #header #okla-v61-header .okm61-logo{display:flex!important}
@@ -109,7 +101,7 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
   /* the content's own top padding used to sit above the search: with the search in the header the first banner keeps its old place (14 px under the field) */
   html body.type-index:has(#okla-v61-header > .okla-hsearch):not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #content{padding-top:0!important}
   html body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{display:none!important}
-  html.okla-m-stuck:not(.okla-m-no-sticky) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{display:block!important;margin-top:8px!important}
+  html.okla-m-stuck:not(.okla-m-no-sticky) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{display:block!important;}
   html.okla-m-stuck body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{transition:transform .66s cubic-bezier(.22,.8,.24,1),box-shadow .5s ease!important;will-change:transform}
   /* like Alza: the whole unit (logo row and search) one plain white, with a soft shadow along its bottom edge */
   html.okla-m-stuck:not(.okla-m-hidden) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{background:#fff!important;box-shadow:0 6px 12px -4px rgba(16,24,40,.18),0 1px 0 rgba(16,24,40,.06)!important}
@@ -163,7 +155,7 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
 @media(max-width:767px){
   html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-top{height:48px!important;min-height:48px!important;align-items:center!important}
   html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo{height:auto!important;align-items:center!important;align-self:center!important}
-  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo img{max-height:40px!important;height:40px!important;width:auto!important;margin:0!important}
+  html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header .okm61-logo img{margin:0!important}
   html body:not(#ohr1#ohr2#ohr3#ohr4#ohr5#ohr6#ohr7#ohr8#ohr9#ohr10#ohr11#ohr12#ohr13#ohr14#ohr15#ohr16#ohr17#ohr18#ohr19#ohr20#ohr21#ohr22#ohr23#ohr24#ohr25#ohr26#ohr27#ohr28#ohr29#ohr30#ohr31#ohr32#ohr33#ohr34#ohr35#ohr36#ohr37#ohr38#ohr39#ohr40#ohr41#ohr42#ohr43#ohr44) #header #okla-v61-header .okm61-top > :is(.okla-m-lang,a.okla-m-login,button.okla-m-sbar__close){align-self:center!important;margin-top:0!important;margin-bottom:0!important}
   html body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header > .okla-hsearch{margin-top:12px!important}
   html.okla-m-stuck:not(.okla-m-no-sticky) body:not(#ohl1#ohl2#ohl3#ohl4#ohl5#ohl6#ohl7#ohl8#ohl9#ohl10#ohl11#ohl12#ohl13#ohl14) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{margin-top:12px!important}

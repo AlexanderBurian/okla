@@ -10,12 +10,7 @@
     min-height:76px!important;padding:10px 0!important;
   }
   html body #header .header-top>.site-name-wrapper{
-    grid-column:1!important;min-width:0!important;width:100%!important;
-    max-width:180px!important;margin:0!important;
-  }
-  html body #header .header-top>.site-name-wrapper img{
-    display:block!important;width:auto!important;height:auto!important;
-    max-width:100%!important;max-height:49px!important;object-fit:contain!important;
+    grid-column:1!important;margin:0!important;
   }
   html body #header .header-top>.search{
     grid-column:2!important;justify-self:stretch!important;
@@ -71,10 +66,6 @@
   html body #header .header-top>.site-name-wrapper{
     display:block!important;grid-column:1!important;width:145px!important;max-width:145px!important;margin:0!important;
   }
-  html body #header .header-top>.site-name-wrapper img{
-    width:auto!important;height:auto!important;max-width:100%!important;
-    max-height:44px!important;object-fit:contain!important;
-  }
   html body #header .header-top>.search{grid-column:2!important;
   }
   html body #header .header-top>.navigation-buttons.okla-header-ready{grid-column:3!important;align-items:center!important;
@@ -122,7 +113,6 @@
   html body #content-wrapper main#content .content-inner :is(h1,h2,h3,p,li){
     overflow-wrap:break-word;
   }
-  html body .oka-contact :is(.oka-c-wrap,.oka-c-card,.oka-c-form__inner),
   html body .okla-newsroom :is(.nr-wrap,.nr-card,.nr-card__body){
     min-width:0!important;box-sizing:border-box!important;
   }

@@ -4,6 +4,13 @@
  if(window.__oklaCardV2)return;window.__oklaCardV2=1;
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
+ /* a product the shop has really reduced: "Ušetříte 300 Kč", a green tag on the photo's top left (one per card) */
+ function saveTag(box,now,was){
+  if(!box)return;var t=box.querySelector(':scope>.okc-save');
+  if(!(now>0&&was>now)){if(t)t.remove();return}
+  if(!t){t=el('span','okc-save');box.appendChild(t)}
+  t.textContent='Ušetříte '+kc(was-now);
+ }
  function num(v){var s=String(v==null?'':v).replace(/\s| /g,'').replace(/[^\d,.-]/g,'').replace(',','.');var n=parseFloat(s);return isFinite(n)?n:0}
  /* the rating row: real reviews only */
  function rating(value,count){
@@ -93,6 +100,7 @@
    card.classList.remove('okc-is-sale');
    pb.appendChild(el('div','okc-price',kc(d.price)));
    if(d.old>d.price)pb.appendChild(el('span','okc-price-old',kc(d.old)));
+   saveTag(card.querySelector('.okc-pic'),d.price,d.old);
   }
   if(d.count!=null&&d.count>0){var r=card.querySelector('.okc-rating');if(r)r.replaceWith(rating(d.rating,d.count))}
   if(d.stock!=null){var s=card.querySelector('.okc-stock');s.textContent=d.stock||'';s.className='okc-stock'+(d.stockClass?' '+d.stockClass:'')}
@@ -113,6 +121,7 @@
   var std=p.querySelector('.price-standard:not(.price-standard-wrapper-placeholder)'),was=std?num(std.textContent):0;
   var prices=p.querySelector('.prices');
   if(now>0&&was>now&&prices)prices.appendChild(el('span','okc-price-old',kc(was)));
+  saveTag(p.querySelector(':scope>a.image'),now,was);
   /* a product the shop does not sell now (Shoptet: "Viditelný, nelze objednat" - its listing gives only a "Detail" link
      and an out-of-stock offer): no cart button and no availability line - the card shows the product and its price only */
   var offerEl=p.querySelector('[data-micro="offer"]'),tl=p.querySelector('.p-tools a.btn');

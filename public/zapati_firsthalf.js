@@ -197,7 +197,7 @@ if(window.__oklaApiUrl){try{fetch(window.__oklaApiUrl+'/health',{mode:'cors',cac
 /* The native Shoptet shop logo is authoritative; custom headers, menus and the chat share it.
    The verified current logo is the fallback when the native header has not mounted yet. */
 (function(){
- var fallback='https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png';
+ var fallback='https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla-logo-2026-upload.png';
  var nativeSelector='#header .site-name img,#header .site-name-wrapper img,#header [data-testid="linkWebsiteLogo"] img';
  var targets=nativeSelector+',#okla-v61-header .okm61-logo img,#header .okm61-logo img,img.okla-mm-logo,img[src*="/v91/img/okla-logo.png"]';
  function logoUrl(){

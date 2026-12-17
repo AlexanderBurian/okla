@@ -24,7 +24,7 @@
 @media(min-width:992px){
   #okla-cat-feature:not(#ocf-a#ocf-b#ocf-c#ocf-d#ocf-e#ocf-f#ocf-g#ocf-h#ocf-i#ocf-j){padding:20px 40px!important}
   #okla-cat-feature .okla-slider-viewport:not(#ocf-a#ocf-b#ocf-c#ocf-d#ocf-e#ocf-f#ocf-g#ocf-h#ocf-i#ocf-j){padding:0!important}
-  html body #okla-cat-feature .okla-slider-track.okla-slider-track:not(#ocf-a#ocf-b#ocf-c#ocf-d#ocf-e#ocf-f#ocf-g#ocf-h#ocf-i#ocf-j){--okla-card-width:calc((100% - 48px) / 5)!important;column-gap:12px!important;gap:12px!important;width:calc(125% + 3px)!important;max-width:none!important;min-width:0!important;padding:0!important}
+  html body #okla-cat-feature .okla-slider-track.okla-slider-track:not(#ocf-a#ocf-b#ocf-c#ocf-d#ocf-e#ocf-f#ocf-g#ocf-h#ocf-i#ocf-j){column-gap:12px!important;gap:12px!important;max-width:none!important;min-width:0!important;padding:0!important}
 }
 @media(min-width:768px) and (max-width:991px){
   #okla-cat-feature:not(#ocf-a#ocf-b#ocf-c#ocf-d#ocf-e#ocf-f#ocf-g#ocf-h#ocf-i#ocf-j){padding:20px 40px!important}
@@ -46,16 +46,14 @@
    the two arrow tabs flush with the band's edges (their frame is a pixel wider than the band), not a pixel over them */
 @media(min-width:992px){
   html body #okla-cat-feature .okla-slider-track.okla-slider-track:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){--okla-card-width:calc((100% - 36px) / 4)!important;width:100%!important}
-  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){left:1px!important;right:auto!important;margin-left:0!important;margin-right:0!important}
-  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){right:1px!important;left:auto!important;margin-left:0!important;margin-right:0!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){right:auto!important;margin-left:0!important;margin-right:0!important}
+  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#ocg-a#ocg-b#ocg-c#ocg-d#ocg-e#ocg-f#ocg-g#ocg-h#ocg-i#ocg-j#ocg-k#ocg-l#ocg-m#ocg-n#ocg-o#ocg-p#ocg-q#ocg-r#ocg-s#ocg-t#ocg-u#ocg-v#ocg-w#ocg-x){left:auto!important;margin-left:0!important;margin-right:0!important}
 }
 /* PC: the band reaches the island's very edge (over the content column's 1 px edge), and the arrow tabs sit over the
    island's own outline - so beside a tab there is no sliver of white or of the outline, only the page */
 @media(min-width:992px){
-  html body #okla-cat-feature:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l){margin-left:-21px!important;margin-right:-21px!important}
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l){z-index:7!important}
   html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-prev:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l#och-m#och-n#och-o#och-p#och-q#och-r#och-s#och-t#och-u#och-v#och-w#och-x#och-y){left:0!important}
-  html body #okla-cat-feature .okla-slider-shell>.okla-slider-controls>button.okla-slider-next:not(#och-a#och-b#och-c#och-d#och-e#och-f#och-g#och-h#och-i#och-j#och-k#och-l#och-m#och-n#och-o#och-p#och-q#och-r#och-s#och-t#och-u#och-v#och-w#och-x#och-y){right:0!important}
 }
 
 /* PC: the arrow tabs halfway down the cards (centred on their own height), and the right one reaching the island's

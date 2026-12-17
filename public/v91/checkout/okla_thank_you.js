@@ -198,7 +198,7 @@
   var co=document.createElement('div');co.className='okla-co okla-co--ty';
   co.innerHTML='<div class="okla-co__main"><div class="okla-co__col">'+
    '<a class="okla-co__logo" href="/" aria-label="Okla.cz">'+(src?'<img alt="Okla.cz" src="'+esc(src)+'">':'Okla.cz')+'</a>'+
-   '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a></div>'+
+   '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a><span class="okla-co__company">Kratas Pro s.r.o. · IČO 23695340 · DIČ CZ23695340</span></div>'+
    '</div></div><aside class="okla-co__side" aria-label="Souhrn objednávky">'+h+'</aside>';
   var col=co.querySelector('.okla-co__col');col.insertBefore(sec,col.querySelector('.okla-co__legal'));
   document.body.insertBefore(co,document.body.firstChild);

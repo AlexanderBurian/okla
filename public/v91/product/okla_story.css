@@ -20,14 +20,13 @@
 html body #content .os{--os-ink:#1d1d1f;--os-grey:#6e6e73;--os-card:#eef0f3;--os-r:28px;max-width:1180px!important;margin:0 auto!important;padding:8px 0 24px!important;color:var(--os-ink)!important;font-size:17px!important;line-height:1.6!important;text-align:left!important;-webkit-font-smoothing:antialiased}
 html body #content .os :where(section){padding:0;border:0;background:none;box-shadow:none}
 html body #content .os h2,html body #content .os h3,html body #content .os h4{margin:0!important;padding:0!important;border:0!important;color:inherit!important;font-weight:700!important;letter-spacing:-.022em!important;background:none;text-align:inherit!important}
-html body #content .os p{margin:0 0 14px!important;color:inherit!important;font-size:inherit!important;line-height:inherit!important}
+html body #content .os p{color:inherit!important;font-size:inherit!important;line-height:inherit!important}
 html body #content .os img{display:block!important;max-width:100%!important;border:0!important;box-shadow:none!important;background:none!important}
 html body #content .os ul,html body #content .os ol{margin:0!important;padding:0!important;list-style:none!important}
 html body #content .os li{margin:0!important;padding:0!important;background:none!important}
 html body #content .os li::before{content:none!important}
 
 /* gradient words */
-html body #content .os .os-grad{background:linear-gradient(90deg,#8e5cf7 0%,#d4588f 38%,#f0661c 70%,#e48a12 100%)!important;-webkit-background-clip:text!important}
 html body #content .os .os-dim{color:var(--os-grey)!important;-webkit-text-fill-color:var(--os-grey)!important}
 
 /* hero */

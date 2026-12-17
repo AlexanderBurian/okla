@@ -10,7 +10,7 @@
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-li::after{content:none!important;display:none!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-link,
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-li:is(:first-child,:last-child) .okcb-link{
-    display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:auto!important;min-height:50px!important;padding:0!important;
+    display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;width:auto!important;padding:0!important;
     color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:700 16.5px/1 "Open Sans",Arial,sans-serif!important;letter-spacing:-.005em!important;
     text-align:left!important;white-space:nowrap!important;background:transparent!important;transition:color .15s ease!important
   }

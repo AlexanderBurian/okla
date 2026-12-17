@@ -92,7 +92,7 @@
 
 /* the card width the slider counts its step with (5 places on PC, 3 on a tablet): the site-wide card rule
    (okla_cards_everywhere.css: four in a row) would leave a fifth card peeking in and the step out of line */
-@media(min-width:992px){html body #okla-cat-more .okla-slider-track.okla-slider-track:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){--okla-card-width:calc((100% - 56px) / 5)!important;column-gap:14px!important;gap:14px!important;width:calc(125% + 3.5px)!important;max-width:none!important;min-width:0!important;padding-left:0!important;padding-right:0!important}
+@media(min-width:992px){html body #okla-cat-more .okla-slider-track.okla-slider-track:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){column-gap:14px!important;gap:14px!important;max-width:none!important;min-width:0!important;padding-left:0!important;padding-right:0!important}
   html body #okla-cat-more .okla-slider-viewport:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){padding-left:0!important;padding-right:0!important}}
 @media(min-width:768px) and (max-width:991px){html body #okla-cat-more .okla-slider-track.okla-slider-track:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){--okla-card-width:calc((100% - 28px) / 3)!important;column-gap:14px!important;gap:14px!important}}
 

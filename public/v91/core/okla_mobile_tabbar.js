@@ -37,7 +37,7 @@
 
  function logo(){
   var img=document.createElement('img');img.className='okla-mm-logo';
-  img.src=(typeof window.oklaShopLogoUrl==="function"?window.oklaShopLogoUrl():"https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png");img.alt='Okla.cz';
+  img.src=(typeof window.oklaShopLogoUrl==="function"?window.oklaShopLogoUrl():"https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla-logo-2026-upload.png");img.alt='Okla.cz';
   return img;
  }
 

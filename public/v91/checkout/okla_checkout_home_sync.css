@@ -177,10 +177,6 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
     width:min(1404px,calc(100% - 40px))!important;
     max-width:1404px!important;
   }
-  html body.in-kosik #okla-cart-recs .ocr-title{
-    font-family:inherit!important;
-    font-size:22px!important;
-  }
   html body.in-kosik #okla-cart-recs .ocr-card{
     padding:12px 10px 14px!important;
     border:1px solid transparent!important;
@@ -188,10 +184,6 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
     background:#fff!important;
   }
   /* no whole-card hover: one product style with the homepage (only the button and the name react) */
-  html body.in-kosik #okla-cart-recs .ocr-form .btn-cart{
-    font-size:15px!important;
-    font-weight:600!important;
-  }
 }
 
 /* Mobile: the same single content rail as the homepage, no accidental horizontal overflow. */

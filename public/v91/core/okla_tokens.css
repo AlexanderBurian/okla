@@ -28,12 +28,15 @@
   --oks-tile-hover:#e6ebf2;
   --oks-radius:8px;
   --oks-radius-tile:10px;
-  /* chips (row filters, category sorting, facets): Alza's filter chips - white pill, grey line, dark text; the picked
-     one pale blue with a navy line (the line drawn inside, so nothing moves) */
+  /* chips (row filters, category sorting, facets) and the product page's variant list: white, a grey line, dark text;
+     the picked one stays white with our blue line (drawn inside, so nothing moves) and blue text; pointing at the picked
+     one fills it pale blue */
   --oks-chip-h:34px;
   --oks-chip-line:#cdd2da;
   --oks-chip-hover:#eef0f3;
-  --oks-chip-on-bg:#e8f0fc;
-  --oks-chip-on-line:#1d3c78;
+  --oks-chip-on-bg:#fff;
+  --oks-chip-on-line:var(--oks-blue,#0859d8);
+  --oks-chip-on-ink:#0642a1;
+  --oks-chip-on-hover:#e3edfc;
   --oks-chip-font:500 13.5px/1 "Open Sans",Arial,sans-serif;
 }

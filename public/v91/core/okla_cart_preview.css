@@ -4,13 +4,8 @@
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account,
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count{
     height:52px!important;
-    min-height:52px!important;
-    align-self:center!important;
     align-items:center!important;
-    transform:none!important;
     top:auto!important;
-    margin-top:0!important;
-    margin-bottom:0!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons .okla-header-account .okla-header-copy{
     display:flex!important;

@@ -149,16 +149,27 @@
 
  var PAY_ICONS=[
   {match:/hotov/i,paths:['M2.5 6.5h19v11h-19z','M12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z']},
-  {match:/převod/i,paths:['M3 9.5 12 4l9 5.5','M4.5 10v8.5M9.5 10v8.5M14.5 10v8.5M19.5 10v8.5','M3 20.5h18']},
-  {match:/dobírk/i,paths:['M3.5 7.5 12 4.5l8.5 3v9L12 19.5l-8.5-3z','M3.5 7.5 12 10.5l8.5-3','M12 10.5v9']}
+  {match:/převod/i,picto:'pay-prevod'},
+  {match:/dobírk/i,picto:'pay-dobirka'}
  ];
+ /* bank transfer and cash on delivery have no logo of the shop's own: our pictogram takes the place and the look of
+    the card / Apple Pay / Google Pay logos (Shoptet's .payment-logo, before the price) */
+ function addPicto(row,name){
+  var label=row.querySelector('label');
+  if(!label||label.querySelector('.payment-logo'))return;
+  var box=el('span','payment-logo okla-pay-picto'),img=document.createElement('img');
+  img.src=(window.__oklaAssetBase||'')+'v91/img/picto/'+name+'.webp';img.alt='';img.width=36;img.height=36;img.decoding='async';
+  box.appendChild(img);
+  label.insertBefore(box,label.querySelector('.payment-shipping-price'));
+ }
 
  function addPaymentIcons(){
   document.querySelectorAll('.co-payment-method .radio-wrapper').forEach(function(row){
-   if(row.querySelector('.okla-pay-icon'))return;
+   if(row.querySelector('.okla-pay-icon,.okla-pay-picto'))return;
    var txt=row.textContent||'';
    for(var i=0;i<PAY_ICONS.length;i++){
     if(!PAY_ICONS[i].match.test(txt))continue;
+    if(PAY_ICONS[i].picto){addPicto(row,PAY_ICONS[i].picto);break}
     var wrap=el('span','okla-pay-icon');
     wrap.setAttribute('aria-hidden','true');
     wrap.appendChild(svgPaths(PAY_ICONS[i].paths));

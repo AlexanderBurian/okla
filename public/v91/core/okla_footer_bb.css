@@ -17,7 +17,7 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pi
 /* the icons' row goes; the newsletter strip in its place, a line under it: the short text on the left, the long
    e-mail field and the button on the right */
 html body #okla-footer-shell[data-okla-bb] #okla-footer-benefits:not(#ofb-a#ofb-b#ofb-c){display:none!important}
-html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c){display:flex!important;align-items:center!important;border:0!important;background:transparent!important}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c){display:flex!important;align-items:center!important;background:transparent!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news .okla-footer-news__head:not(#ofb-a#ofb-b#ofb-c){flex:none!important;max-width:none!important;margin:0!important;color:#082e66!important;font-weight:600!important;line-height:1.3!important;white-space:nowrap!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form:not(#ofb-a#ofb-b#ofb-c){display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):not(#ofb-a#ofb-b#ofb-c){margin:0!important;padding:0 14px!important;background:#fff!important;color:#111827!important;font:400 14px/1 'Open Sans',Arial,sans-serif!important}

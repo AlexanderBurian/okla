@@ -71,11 +71,9 @@ html.okla-cpn-lock:not(#ocpn-a#ocpn-b),html.okla-cm-lock:not(#ocpn-a#ocpn-b){scr
 .okla-cpn__total span{color:#0b2540;font:500 17px/1.2 "Open Sans",Arial,sans-serif}
 .okla-cpn__total strong{color:var(--oks-blue,#0859d8);font:var(--okla-price-bold,800) 26px/1.1 "Open Sans",Arial,sans-serif}
 .okla-cpn__foot.is-empty .okla-cpn__total,.okla-cpn__foot.is-empty .okla-cpn__go{display:none}
-.okla-cpn .okla-cpn__go{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border-radius:10px;background:var(--oks-blue,#0859d8);color:#fff;font:600 16px/1 "Open Sans",Arial,sans-serif;text-decoration:none}
+.okla-cpn .okla-cpn__go{background:var(--oks-blue,#0859d8);color:#fff;}
 .okla-cpn .okla-cpn__go:hover{background:var(--oks-blue-hover,#0751c6);color:#fff}
 .okla-cpn__go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.okla-cpn .okla-cpn__stay{height:40px;margin:0;padding:0;border:0;background:transparent;color:var(--oks-blue,#0859d8);font:500 14px/1 "Open Sans",Arial,sans-serif;cursor:pointer;box-shadow:none}
-.okla-cpn .okla-cpn__stay:hover{background:transparent;text-decoration:underline}
 @media (max-width:991px){.okla-cpn{display:none!important}}
 
 /* the prices in the weight of every price on the site (a strong elsewhere on the page must not thin them) */

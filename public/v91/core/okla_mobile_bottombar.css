@@ -21,12 +21,11 @@
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h)>.okm61-bottom-action::before,
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h)>.okm61-bottom-action::after{content:none!important;display:none!important}
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h)>.okm61-bottom-action>svg{
-    display:block!important;flex:none!important;margin:0!important;color:inherit!important;stroke:currentColor!important;transform:none!important
+    display:block!important;flex:none!important;margin:0!important;transform:none!important
   }
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h)>.okm61-bottom-action>span{
     display:block!important;position:static!important;max-width:100%!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;
-    overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;opacity:1!important;visibility:visible!important;clip:auto!important;clip-path:none!important;
-    color:inherit!important;-webkit-text-fill-color:currentColor!important;font:600 11px/1.15 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;transform:none!important
+    overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;opacity:1!important;visibility:visible!important;clip:auto!important;clip-path:none!important;letter-spacing:0!important;transform:none!important
   }
   /* the cart's count */
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h)>.okm61-bottom-action>.okla-tb-count{

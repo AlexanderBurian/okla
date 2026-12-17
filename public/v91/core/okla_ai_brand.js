@@ -5,7 +5,7 @@
 if(window.__oklaAiBrandV91)return;
 window.__oklaAiBrandV91=true;
 var base=window.__oklaAssetBase||'';
-function logo(){return typeof window.oklaShopLogoUrl==='function'?window.oklaShopLogoUrl():'https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla_logo_jemna_sipka.png'}
+function logo(){return typeof window.oklaShopLogoUrl==='function'?window.oklaShopLogoUrl():'https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla-logo-2026-upload.png'}
 var avatar=base+'ai/v1/assets/okla-assistant-avatar.png';
 
 function patch(host){

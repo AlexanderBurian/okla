@@ -74,8 +74,7 @@ html body.ordering-process:not(.in-kosik) .co-payment-method .radio-wrapper{
 }
 html body.ordering-process:not(.in-kosik) .radio-wrapper.active,
 html body.ordering-process:not(.in-kosik) .radio-wrapper.checked,
-html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:checked){
-  border-color:var(--oks-blue-hover,#0751c6)!important;background:#eef0f3!important;box-shadow:none!important
+html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:checked){box-shadow:none!important
 }
 html body.ordering-process:not(.in-kosik) .radio-wrapper :is(.payment-shipping-price,.payment-shipping-price *),
 html body.ordering-process:not(.in-kosik) .shipping-billing-summary :is(.price,strong){
@@ -129,7 +128,7 @@ html body.ordering-process .cart-header .step,
 html body.ordering-process .cart-header .step:first-of-type{
   position:relative!important;display:grid!important;grid-template-columns:34px auto!important;
   align-items:center!important;gap:9px!important;width:auto!important;height:58px!important;min-width:0!important;
-  margin:0!important;padding:0!important;clip-path:none!important;background:transparent!important;
+  margin:0!important;padding:0!important;background:transparent!important;
   color:#6b7280!important;font-size:14px!important;font-weight:600!important;white-space:nowrap!important
 }
 html body.ordering-process .cart-header .step:not(:last-child){padding-right:54px!important}
@@ -167,12 +166,9 @@ html body.in-kosik .okla-alza-total{
   column-gap:22px!important;row-gap:4px!important;
   }
 html body.in-kosik .okla-alza-total__label{
-  grid-column:1!important;margin:0!important;text-align:right!important;font-size:13px!important;
-  font-weight:400!important;line-height:1.2!important;color:#2c3845!important
-}
+  grid-column:1!important;margin:0!important;text-align:right!important;line-height:1.2!important;}
 html body.in-kosik .okla-alza-total__value{
-  grid-column:2!important;margin:0!important;text-align:right!important;line-height:1.15!important
-}
+  grid-column:2!important;text-align:right!important;}
 
 /* Delivery/payment recap: products first, then transport/payment and totals. */
 
@@ -373,8 +369,7 @@ html body.ordering-process #content#content .okla-step-nav .next-step .btn:is(.n
     bottom:54px!important;width:calc(100% + 32px)!important;margin:16px -16px 0!important;padding:12px 16px!important
   }
   html body.in-kosik #content#content .okla-step-nav .next-step{
-    grid-template-columns:auto minmax(0,1fr)!important;gap:8px!important
-  }
+    grid-template-columns:auto minmax(0,1fr)!important;}
   html body.in-kosik .okla-alza-total{grid-column:1/-1!important;grid-row:1!important;align-items:flex-end!important}
   html body.in-kosik #content#content .okla-step-nav .next-step .next-step-back{grid-column:1!important;grid-row:2!important}
   html body.in-kosik #content#content .okla-step-nav .next-step .next-step-forward{grid-column:2!important;grid-row:2!important}

@@ -12,7 +12,8 @@ html body #okla-bought-together .okla-bt__chips:not(#obt-a#obt-b#obt-c#obt-d#obt
 html body #okla-bought-together .okla-bt__chips::-webkit-scrollbar{display:none}
 html body #okla-bought-together .okla-bt__chip:not(#obt-a#obt-b#obt-c#obt-d#obt-e){flex:none!important;height:34px!important;min-height:0!important;margin:0!important;padding:0 14px!important;border:1px solid #cdd2da!important;border-radius:16px!important;background:#fff!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:500 13.5px/1 "Open Sans",Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;white-space:nowrap!important;box-shadow:none!important;cursor:pointer!important;transition:border-color .15s ease!important}
 html body #okla-bought-together .okla-bt__chip:not(#obt-a#obt-b#obt-c#obt-d#obt-e):hover{border-color:#9aa6b5!important;background:#fff!important}
-html body #okla-bought-together .okla-bt__chip.is-active:not(#obt-a#obt-b#obt-c#obt-d#obt-e){border:2px solid #0642a1!important;padding:0 13px!important;font-weight:600!important;color:#0642a1!important;-webkit-text-fill-color:#0642a1!important}
+html body #okla-bought-together .okla-bt__chip.is-active:not(#obt-a#obt-b#obt-c#obt-d#obt-e){border:2px solid var(--oks-chip-on-line,#0859d8)!important;background:#fff!important;padding:0 13px!important;font-weight:600!important;color:#0642a1!important;-webkit-text-fill-color:#0642a1!important}
+html body #okla-bought-together .okla-bt__chip.is-active:not(#obt-a#obt-b#obt-c#obt-d#obt-e):hover{background:var(--oks-chip-on-hover,#e3edfc)!important}
 @media(max-width:767px){
   html body #okla-bought-together .okla-bt__chips:not(#obt-a#obt-b#obt-c#obt-d#obt-e){margin-left:-14px!important;margin-right:-14px!important;padding:2px 14px!important}
 }

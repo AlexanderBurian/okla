@@ -17,9 +17,8 @@ html body.type-index #content .okla-slider-shell .okla-slider-track>.product{iso
 html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p,
 html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p:hover,
 html body.type-index #content .okla-slider-shell .okla-slider-track>.product:hover .p{
- box-sizing:border-box!important;position:relative!important;isolation:isolate!important;
- background:#fff!important;border:1px solid transparent!important;box-shadow:none!important;
- border-radius:10px!important;transform:none!important;overflow:visible!important;
+ box-sizing:border-box!important;position:relative!important;isolation:isolate!important;border:1px solid transparent!important;
+ border-radius:10px!important;transform:none!important;
  transition:none!important;padding-bottom:12px!important;
 }
 html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p::after{position:absolute!important;

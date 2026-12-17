@@ -3,7 +3,6 @@
 @media (max-width:767px) {
   /* Match the light-blue upper header in browser/standalone safe areas where
      supported; the main page body remains white. */
-  html { background-color:#e6ebf2!important; }
 
   /* Hide the native and bespoke footers ONLY on mobile cart / checkout,
      or while the fullscreen menu or search drawer is open. */

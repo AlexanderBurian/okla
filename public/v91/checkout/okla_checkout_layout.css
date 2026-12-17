@@ -27,7 +27,7 @@ html body.in-krok-2 .co-contact-information .btn,html body.in-krok-2 .co-contact
 html body.in-krok-2 #order-form label{text-transform:none;font-size:12px;letter-spacing:0;font-weight:700;color:#0b2540;margin:0 0 8px}
 html body.in-krok-2 #order-form .required-asterisk{color:#e0112b}
 html body.in-krok-2 .form-control,html body.in-krok-2 input.form-control,html body.in-krok-2 select.form-control{height:46px!important;border:1px solid #cdd2da!important;border-radius:6px!important;background:#fff}
-html body.in-krok-2 .co-contact-information fieldset,html body.in-krok-2 .co-billing-address{display:flex;flex-wrap:wrap;gap:16px 20px}
+html body.in-krok-2 .co-contact-information fieldset,html body.in-krok-2 .co-billing-address{display:flex;flex-wrap:wrap;}
 html body.in-krok-2 .co-contact-information .form-group,html body.in-krok-2 .co-billing-address .form-group{flex:1 1 calc(50% - 10px);min-width:0;margin:0}
 html body.in-krok-2 .form-legend{text-align:left;font-size:12px;color:#6b7280}
 html body.ordering-process:not(.in-kosik) .radio-wrapper input[type=radio]{opacity:0!important;appearance:none!important;-webkit-appearance:none!important}
@@ -93,7 +93,6 @@ html body.in-kosik .okla-coupon__row{width:100%!important;max-width:100%!importa
 html body.in-kosik .okla-coupon__btn{flex:0 0 auto!important;white-space:nowrap}
 /* Round 8: straight row lines; the cart block sits 24 px to the right; the checkout buttons and the order button fit; form rows keep a gap; the step pictogram is not repeated in the heading. */
 
-html body.in-kosik table.cart-table tr.removeable,html body.in-kosik table.cart-table tr.removeable>td{border-radius:0!important}
 html body.in-kosik .cart-content{padding-left:24px!important;box-sizing:border-box}
 
 html body.in-krok-2 #order-form .form-group{margin:0 0 16px!important}
