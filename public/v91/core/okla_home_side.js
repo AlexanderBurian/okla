@@ -234,8 +234,8 @@
  }
 
  /* PC windows whose margins are too narrow for the side art (laptops, smaller monitors): the page keeps the same
-    backdrop anyway - the header's white turning into the light blue behind the top of the content, then slowly into our
-    grey (2026-12-17: the blue was missing there). A plain layer (#okla-pod-backdrop), as with the art. */
+    backdrop of every other page anyway - the header's white turning slowly and evenly into our grey (2026-12-17: these
+    windows had no gradient at all; no blue there, by the owner's wish). A plain layer (#okla-pod-backdrop). */
  function fallbackBackground(){
   var root=document.documentElement;
   if(!window.matchMedia||!matchMedia('(min-width:992px)').matches||offPage()){dropFallback();return}
@@ -244,9 +244,8 @@
   if(!bg){bg=document.createElement('div');bg.id='okla-pod-backdrop';bg.setAttribute('aria-hidden','true');document.body.insertBefore(bg,document.body.firstChild)}
   bg.setAttribute('data-okla-fallback','1');root.classList.add('okla-bd-fallback');
   var fade=document.getElementById('okla-page-fade');if(fade)fade.remove();root.classList.remove('okla-page-fade');
-  var hold=520,OUT=440,stops=['#ffffff 0px','#ffffff 30px','#f3f9fe 110px','#e3f1fd 190px','#cfe7fb 280px','#c2e3fa 370px',SPOT_BLUE+' 460px',SPOT_BLUE+' '+hold+'px'];
-  ease(stops,SPOT_BLUE,GREY,hold,hold+OUT,32);
-  bg.style.top=hb+'px';bg.style.height=(hold+OUT)+'px';
+  var stops=[];ease(stops,'#ffffff',GREY,0,FADE,32);
+  bg.style.top=hb+'px';bg.style.height=FADE+'px';
   bg.style.backgroundImage='linear-gradient(180deg,'+stops.join(',')+')';
  }
  function dropFallback(){
