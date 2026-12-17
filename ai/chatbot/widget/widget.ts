@@ -405,7 +405,7 @@ import {
 
       /* Okla.cz desktop support portrait. Keep the existing launcher and mobile rules intact. */
       @media (min-width: 992px) and (hover: hover) and (pointer: fine) {
-        .launcher { width: 68px; height: 68px; box-shadow: 0 2px 8px rgba(13, 49, 95, .15); }
+        .launcher { width: 74px; height: 74px; box-shadow: 0 2px 8px rgba(13, 49, 95, .15); }
         .launcher:hover { box-shadow: 0 4px 12px rgba(13, 49, 95, .23); }
         .launcher::before {
           content: "";
