@@ -1,6 +1,6 @@
-/* Okla V123 – "Reklamace a vrácení zboží" form. A dedicated, fully functional
-   complaint / return form on /reklamace/ (a page the shop has not created, so we
-   take over the Shoptet 404). It submits automatically to Shoptet's own mail form
+/* Okla V123 – "Reklamace a vrácení zboží" form. The page /reklamace/ is Shoptet's own
+   (Stránky > Reklamace a vrácení zboží: title and text); this adds the form into its
+   slot (.okla-rk-slot / [data-okla-reklamace]). It submits automatically to Shoptet's own mail form
    action (/action/MailForm/SendEmail/, formId 1 – the same endpoint the contact
    form uses), so the shop receives every claim by e-mail with no extra backend.
 
@@ -84,10 +84,7 @@
   var pType=qp('type');
   if(!TYPE_LABEL[pType])pType='';
   return ''+
-  '<section class="okla-rk" aria-labelledby="okla-rk-title">'+
-   '<h1 class="okla-rk__title" id="okla-rk-title">Reklamace a vrácení zboží</h1>'+
-   '<p class="okla-rk__lead">Vyplňte formulář a my se vám ozveme nejpozději do 3 pracovních dnů. '+
-     'Postup i lhůty najdete v <a href="'+POLICY+'">reklamačním řádu</a>.</p>'+
+  '<section class="okla-rk" aria-label="Formulář reklamace">'+
    '<div class="okla-rk__ref-wrap"><span class="okla-rk__ref">Číslo požadavku: <b>'+esc(ref)+'</b></span></div>'+
 
    '<form class="okla-rk__card" id="okla-rk-form" novalidate>'+
@@ -315,22 +312,13 @@
 
  function mount(){
   if(document.querySelector('.okla-rk'))return true;
-  var target=document.querySelector('[data-okla-reklamace]');
-  var onPage=/^\/reklamace(\/|$)/.test(location.pathname);
-  if(!target&&!onPage)return false;
-  var host=target||document.querySelector('#content .content-inner')||document.querySelector('#content')||document.body;
-  if(!host)return false;
+  var target=document.querySelector('.okla-rk-slot,[data-okla-reklamace]');
+  if(!target)return false;
   var ref=makeRef();
   var wrap=document.createElement('div');
-  wrap.innerHTML=buildHTML(ref);
+  wrap.innerHTML=buildHTML(ref,true);
   var node=wrap.firstChild;
-  if(target){
-   target.appendChild(node);
-  }else{
-   document.documentElement.classList.add('okla-rk-takeover');
-   host.insertBefore(node,host.firstChild);
-   document.title='Reklamace a vrácení zboží · Okla.cz';
-  }
+  target.innerHTML='';target.appendChild(node);
   wire(node,ref);
   return true;
  }

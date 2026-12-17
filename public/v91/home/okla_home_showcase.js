@@ -6,7 +6,7 @@
       photos of their products from okla_subcats.js; a category with few subcategories is filled up with its own
       products), and next to it a blue panel "Objevte nápady a inspiraci…" leading to the magazine;
    3. #okla-trust (lower, right above the "Novinky" magazine): "Nakupujte s klidem" - the yellow gift and four true promises of the
-      shop (free delivery from the shop's own limit, dispatch within 24 hours, the 2-year warranty, 14-day returns).
+      shop, written in Shoptet (Titulní strana > text); this only moves it into place.
    No zoom on hover anywhere here.
    Phones: the same sections, laid out for a narrow screen (cards one under another, tiles in a grid, the panel's
    pictures in a row under its text). Texts in Czech, Slovak, English and Hungarian like the rest of the web; the
@@ -177,19 +177,19 @@
    var cur=(s.currencyInfo&&(s.currencyInfo.symbol||s.currencyInfo.code))||'Kč';return kc(+s.cartInfo.freeShippingFrom)+' '+cur}}
   return ''; /* no confirmed free-delivery limit: show standard delivery information */
  }
+ /* "Nakupujte s klidem" is Shoptet's own (Titulní strana > text, section #okla-trust): moved here from the welcome text.
+    With a free-delivery limit set in the shop, the first promise says so. */
  function buildTrust(){
-  var sec=el('section');sec.id='okla-trust';own(sec);
-  var head=el('div','okt-head');head.append(img(base+'v91/img/promo/storewide-gift.webp','','okt-gift'),el('h2','okt-title',t({cs:'Nakupujte s klidem',sk:'Nakupujte s pokojom',en:'Shop with confidence',hu:'Vásároljon nyugodtan'})));
-  var list=el('ul','okt-list');var lim=freeFrom();
-  /* phones: one short line under each title, so the four cells stay even */
-  var SHORT=[lim?{cs:'od '+lim,sk:'od '+lim,en:'from '+lim,hu:lim+' felett'}:{cs:'dle způsobu dopravy',sk:'podľa spôsobu dopravy',en:'by delivery method',hu:'szállítási módtól függően'},{cs:'v pracovní dny',sk:'v pracovné dni',en:'on working days',hu:'munkanapokon'},
-   {cs:'reklamace online',sk:'reklamácia online',en:'claims online',hu:'online reklamáció'},{cs:'bez udání důvodu',sk:'bez udania dôvodu',en:'no reason needed',hu:'indoklás nélkül'}];
-  [[lim?{cs:'Doprava zdarma',sk:'Doprava zadarmo',en:'Free delivery',hu:'Ingyenes szállítás'}:{cs:'Doprava',sk:'Doprava',en:'Delivery',hu:'Szállítás'},lim?{cs:'Při nákupu od '+lim+'.',sk:'Pri nákupe od '+lim+'.',en:'On orders from '+lim+'.',hu:lim+' feletti rendelésnél.'}:{cs:'Cena dopravy podle zvoleného způsobu, zobrazí se v košíku.',sk:'Cena podľa zvoleného spôsobu dopravy sa zobrazí v košíku.',en:'Delivery cost depends on the selected method and is shown at checkout.',hu:'A szállítási díj a választott módtól függ, és a pénztárnál látható.'}],
-   [{cs:'Odeslání do 24 h',sk:'Odoslanie do 24 h',en:'Shipped in 24 h',hu:'Feladás 24 órán belül'},{cs:'Zpravidla v pracovní dny. Číslo zásilky vám přijde e-mailem.',sk:'Spravidla v pracovné dni. Číslo zásielky vám príde e-mailom.',en:'Usually on working days. The tracking number comes by email.',hu:'Általában munkanapokon. A csomagszámot e-mailben küldjük.'}],
-   [{cs:'2 roky záruka',sk:'2 roky záruka',en:'2-year warranty',hu:'2 év garancia'},{cs:'Na zboží pro spotřebitele. Reklamaci vyřídíte online.',sk:'Na tovar pre spotrebiteľov. Reklamáciu vybavíte online.',en:'On consumer goods. Claims are handled online.',hu:'Fogyasztói termékekre. A reklamációt online intézheti.'}],
-   [{cs:'Vrácení do 14 dnů',sk:'Vrátenie do 14 dní',en:'14-day returns',hu:'14 napos visszaküldés'},{cs:'Bez udání důvodu. Zboží můžete rozbalit a vyzkoušet.',sk:'Bez udania dôvodu. Tovar môžete rozbaliť a vyskúšať.',en:'No reason needed. You can unpack and try the goods.',hu:'Indoklás nélkül. A terméket kibonthatja és kipróbálhatja.'}]
-  ].forEach(function(x,i){var li=el('li','okt-item');li.append(el('strong','okt-item__title',t(x[0])),el('span','okt-item__text',t(x[1])),el('span','okt-item__short',t(SHORT[i])));list.appendChild(li)});
-  sec.append(head,list);return sec;
+  var sec=document.querySelector('.welcome #okla-trust');if(!sec)return null;
+  var lim=freeFrom(),it=sec.querySelector('.okt-item');
+  if(lim&&it){
+   var q=function(c){return it.querySelector(c)||{}};
+   q('.okt-item__title').textContent=t({cs:'Doprava zdarma',sk:'Doprava zadarmo',en:'Free delivery',hu:'Ingyenes szállítás'});
+   q('.okt-item__text').textContent=t({cs:'Při nákupu od '+lim+'.',sk:'Pri nákupe od '+lim+'.',en:'On orders from '+lim+'.',hu:lim+' feletti rendelésnél.'});
+   q('.okt-item__short').textContent=t({cs:'od '+lim,sk:'od '+lim,en:'from '+lim,hu:lim+' felett'});
+   own(it);
+  }
+  return sec;
  }
 
  /* ---------- placement, kept when other scripts re-order the homepage ---------- */
@@ -220,6 +220,7 @@
    var s=spots(main);
    if(parts.gifts&&s.gifts!==parts.gifts&&circles.parentNode===main)put(parts.gifts,circles.nextElementSibling);
    if(s.explore&&s.explore!==parts.explore&&parts.explore.nextElementSibling!==s.explore)put(parts.explore,s.explore);
+   if(!parts.trust)return;
    if(s.trust){if(parts.trust.nextElementSibling!==s.trust)put(parts.trust,s.trust)}
    else if(parts.trust.parentNode!==main)put(parts.trust,null);
   }

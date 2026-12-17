@@ -1,24 +1,17 @@
-/* Okla V123 – "Reklamace a vrácení zboží". A dedicated, high-quality complaint /
-   return form. Takes over /reklamace/ (a CMS page the shop has not created, so
-   Shoptet renders a 404 behind us). Submits to Shoptet's native MailForm action,
-   so the shop receives it by e-mail with no extra backend. Brand blue var(--oks-blue,#0859d8),
+/* Okla V123 – "Reklamace a vrácení zboží". The page /reklamace/ (title and lead) is
+   Shoptet's own; okla_reklamace.js puts the complaint / return form into its slot. It
+   submits to Shoptet's native MailForm action. Brand blue var(--oks-blue,#0859d8),
    with stable radio cards and button styling, same language as account pages. */
-
-html.okla-rk-takeover #content .content-inner > *:not(.okla-rk){display:none!important}
-html.okla-rk-takeover .breadcrumbs,
-html.okla-rk-takeover #navigation .breadcrumbs,
-html.okla-rk-takeover nav.breadcrumb,
-html.okla-rk-takeover .breadcrumbs-wrapper,
-html.okla-rk-takeover .breadcrumb{display:none!important}
 
 html body .okla-rk{
   box-sizing:border-box;margin:30px auto 10px;padding:0 0 8px;color:#0b2540;
 }
 html body .okla-rk *,html body .okla-rk *:before,html body .okla-rk *:after{box-sizing:border-box}
 
-html body .okla-rk__title{font-size:30px;line-height:1.15;
-  text-align:center;margin:0 0 10px;color:#0b2540;
-}
+/* the page's title and lead are Shoptet's own (the page Reklamace a vrácení zboží): centred above the form */
+html body #content .pageArticleDetail:has(.okla-rk-slot){max-width:800px;margin:0 auto}
+html body #content .pageArticleDetail:has(.okla-rk-slot)>header h1{text-align:center;font-size:30px;line-height:1.15;margin:36px 0 10px;color:#0b2540}
+html body .okla-rk-slot__wait{text-align:center;color:#56657a}
 html body .okla-rk__lead{
   text-align:center;font-size:15px;line-height:1.6;color:#56657a;max-width:600px;margin:0 auto 26px;
 }
@@ -157,11 +150,8 @@ html body .okla-rk__done-links .is-ghost:hover{background:#eef0f3}
 /* Mobile */
 @media(max-width:760px){
   html body .okla-rk{margin:16px 16px 0;}
-  html body .okla-rk__title{font-size:25px}
   html body .okla-rk__grid{grid-template-columns:minmax(0,1fr)}
   html body .okla-rk__choices{grid-template-columns:minmax(0,1fr)!important}
-  /* No footer on mobile on the complaint page. */
-  html.okla-rk-takeover #footer{display:none!important}
 }
 
 /* ===================== V2: roomier, sectioned layout =====================
@@ -172,7 +162,7 @@ html body .okla-rk__done-links .is-ghost:hover{background:#eef0f3}
    (20px ring, 2px border, 10px dot at 5px) so the dot sits exactly in the
    centre on any screen. Selectors carry one extra class because
    okla_button_consistency.css (loaded later) styles these controls too. */
-html body .okla-rk{max-width:800px;margin-top:36px}
+html body .okla-rk{max-width:800px;margin-top:0}
 html body .okla-rk__lead{margin-bottom:22px}
 html body .okla-rk__ref{margin-bottom:28px}
 html body .okla-rk .okla-rk__card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:0}
@@ -238,7 +228,7 @@ html body .okla-rk .okla-rk__done.is-on{
   padding:36px 28px 32px;background:#fff;border:1px solid #e6ebf2;border-radius:20px;
 }
 @media(max-width:760px){
-  html body .okla-rk{margin-top:18px}
+  html body .okla-rk{margin-top:0}
   html body .okla-rk .okla-rk__step{padding:22px 18px 24px;margin-bottom:14px;border-radius:16px}
   html body .okla-rk .okla-rk__legend{margin-bottom:20px;padding-bottom:14px;font-size:17px}
   html body .okla-rk .okla-rk__grid{gap:18px}

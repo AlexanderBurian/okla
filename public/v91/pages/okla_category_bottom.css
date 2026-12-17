@@ -46,7 +46,6 @@
 @media(min-width:768px){
   html body.type-category #content .category-top:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){padding-top:30px!important}
   html body.type-category #content .category-top .category-title:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){margin:0 0 16px!important}
-  html body.type-category #content .okla-cat-intro:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){margin:0 0 32px!important;line-height:1.7!important}
   html body.type-category #content .category-top ul.subcategories.okla-subcats:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){gap:16px!important;margin:0!important}
   /* the same air between the head (subcategories) and the sorting row everywhere: 32 px under the head when there is
      no best sellers band, the band's own 32 px above and under it when there is one */

@@ -1,4 +1,4 @@
-/* Okla – homepage deal cards (Best Buy style, one heading per card) and, for guests, a sign-in strip among the product rows.
+/* Okla – homepage deal cards (Best Buy style, one heading per card) and, for guests, the sign-in strip (written in Shoptet) among the product rows.
    Cards: our measuring instruments - title, what it measures, a cut-out photo of the product (the shop's own photo),
    the price and a "Nakoupit" button. The price written here is only the first paint: once the row comes into view the
    real price is read from each product page, and a product that no longer exists drops out. No discounts are claimed.
@@ -67,29 +67,9 @@
   for(var i=0;i<dl.length;i++){var c=dl[i]&&dl[i].shoptet&&dl[i].shoptet.customer;if(c)return c.registered===false}
   return !!document.querySelector('a[href^="/login/"]');
  }
- function buildSignin(){
-  /* Best Buy style: a heading, four true benefits of an Okla account with ticks, two buttons */
-  var box=el('section');box.id='okla-signin-strip';box.setAttribute('aria-label','Zákaznický účet');
-  /* account pictogram (PC): shown next to the sign-in text, Best Buy style */
-  var av=document.createElementNS('http://www.w3.org/2000/svg','svg');av.setAttribute('viewBox','0 0 24 24');av.setAttribute('aria-hidden','true');av.setAttribute('class','oks-avatar');av.innerHTML='<circle cx="12" cy="8" r="3.4"/><path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5"/>';
-  box.appendChild(av);
-  var main=el('div','oks-main');
-  main.appendChild(el('h2','oks-title','Přihlaste se pro více výhod'));
-  /* PC: the benefits as one plain line (no ticks) */
-  main.appendChild(el('p','oks-sub','Doživotní sleva 5 % na všechny nákupy, přehled objednávek, sledování zásilky a snadná reklamace.'));
-  /* Mobile: the same benefits as a ticked list */
-  var ul=el('ul','oks-list');
-  ['Doživotní sleva 5 %','Přehled objednávek','Sledování zásilky','Snadná reklamace'].forEach(function(t){
-   var li=el('li','oks-item');
-   var ic=document.createElementNS('http://www.w3.org/2000/svg','svg');ic.setAttribute('viewBox','0 0 24 24');ic.setAttribute('aria-hidden','true');ic.setAttribute('class','oks-tick');ic.innerHTML='<path d="m5 12.5 4.2 4.2L19 7"/>';
-   li.append(ic,document.createTextNode(t));ul.appendChild(li);
-  });
-  main.appendChild(ul);
-  var act=el('div','oks-actions');
-  var a1=el('a','oks-btn oks-btn--primary','Přihlásit se');a1.href='/login/?backTo=%2F';
-  var a2=el('a','oks-btn oks-btn--ghost','Vytvořit účet');a2.href='/registrace/';
-  act.append(a1,a2);box.append(main,act);return box;
- }
+ /* the sign-in strip is Shoptet's own (Titulní strana > text, section #okla-signin-strip): moved among the product
+    rows for guests, taken away for a signed-in customer */
+ function nativeSignin(){return document.querySelector('.welcome #okla-signin-strip')}
  /* where the cards go: before the warranty strip, else before the third product heading, else before the magazine */
  function dealsRef(main){
   var w=main.querySelector(':scope>#okla-warranty');if(w)return w;
@@ -111,10 +91,11 @@
   var circles=document.getElementById('okla-cat-circles');if(!circles||!circles.parentNode)return false;
   var main=circles.parentNode;
   if(main.querySelectorAll(':scope>.okla-slider-shell').length<2&&tries<60)return false;
+  if(!nativeSignin()&&document.readyState==='loading'&&tries<60)return false;
   var ref=dealsRef(main);if(!ref)return false;
   var deals=buildDeals(DEALS,'okla-deals','Měřicí přístroje Okla.cz');main.insertBefore(deals,ref);livePrices(deals);
   var flip=buildDeals(FLIPPER,'okla-flipper','Flipper Zero a Flipper ONE'),fr=flipRef(main);if(fr)main.insertBefore(flip,fr);else main.appendChild(flip);livePrices(flip);
-  var strip=guest()?buildSignin():null;if(strip)place(strip);
+  var strip=nativeSignin();if(strip&&!guest()){strip.remove();strip=null}if(strip)place(strip);
   function fix(){
    if(deals.parentNode!==main)return;
    var r=dealsRef(main);if(r&&r!==deals&&!before(deals,r))main.insertBefore(deals,r);

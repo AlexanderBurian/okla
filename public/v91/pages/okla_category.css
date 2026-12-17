@@ -23,24 +23,10 @@ html body.type-category #content .listItemsTotal:not(#ocat-a#ocat-b#ocat-c#ocat-
   html body.type-category #content .listSorting__controls:not(#ocat-a#ocat-b#ocat-c#ocat-d#ocat-e){width:100%!important;max-width:100%!important}
 }
 
-/* --- the definition under the title --- */
-html body.type-category #content .okla-cat-intro:not(#ocat-a#ocat-b#ocat-c){max-width:860px;margin:6px 0 18px;padding:0;color:#46556a;font:400 15px/1.55 "Open Sans",Arial,sans-serif}
-
-/* --- the about block under the products --- */
-html body.type-category #content .okla-cat-about:not(#ocat-a#ocat-b#ocat-c){clear:both;max-width:860px;margin:32px 0 8px;padding:24px 0 0;border-top:1px solid #e6ebf2;color:#46556a;font:400 14.5px/1.65 "Open Sans",Arial,sans-serif}
-html body.type-category #content .okla-cat-about h2:not(#ocat-a#ocat-b#ocat-c){margin:0 0 10px;padding:0;color:#0b2540;font:600 19px/1.3 "Open Sans",Arial,sans-serif;text-transform:none;letter-spacing:0}
-html body.type-category #content .okla-cat-about p:not(#ocat-a#ocat-b#ocat-c){margin:0 0 10px;color:#46556a}
-@media(max-width:767px){
-  html body.type-category #content .okla-cat-intro:not(#ocat-a#ocat-b#ocat-c){font-size:14px;margin:4px 0 14px}
-  html body.type-category #content .okla-cat-about:not(#ocat-a#ocat-b#ocat-c){margin-top:24px;padding-top:18px;font-size:14px}
-}
-
 /* --- the title: larger and stronger --- */
 html body.type-category #content .category-top h1:not(#ocat-a#ocat-b#ocat-c#ocat-d#ocat-e){margin:0 0 4px!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:600 36px/1.2 "Open Sans",Arial,sans-serif!important;letter-spacing:-.01em!important}
-html body.type-category #content .okla-cat-about h2:not(#ocat-a#ocat-b#ocat-c#ocat-d){font-size:21px!important;font-weight:600!important}
 @media(max-width:767px){
   html body.type-category #content .category-top h1:not(#ocat-a#ocat-b#ocat-c#ocat-d#ocat-e){font-size:28px!important}
-  html body.type-category #content .okla-cat-about h2:not(#ocat-a#ocat-b#ocat-c#ocat-d){font-size:18px!important}
 }
 
 /* --- the banner at the top of a category (okla_category_seo.js): headline, two lines, "Kup teď"; the category's own

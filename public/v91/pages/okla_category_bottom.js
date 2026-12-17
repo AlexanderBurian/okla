@@ -57,7 +57,7 @@
  function articles(sec){
   var A=window.oklaArticles;if(!A)return;
   var title=((document.querySelector('#content .category-title')||{}).textContent||'');
-  var key=words(title+' '+((document.querySelector('#content .okla-cat-intro')||{}).textContent||''));
+  var key=words(title+' '+((document.querySelector('#content .category-perex')||{}).textContent||''));
   function draw(list){
    if(!list||list.length<3||sec.querySelector('.okla-catmore__news'))return;
    var scored=shuffle(list).map(function(a){var w=words(a.title+' '+(a.label||'')+' '+(a.desc||''));return {a:a,s:key.filter(function(k){return w.indexOf(k)>-1}).length}});
