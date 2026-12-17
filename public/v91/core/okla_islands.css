@@ -151,7 +151,7 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
    own); the gap under the menu (above the hero) and the joins of two-part islands stay as they are */
 @media(min-width:992px){
   html body.type-index #content#content>*:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i){margin-top:32px!important;margin-bottom:0!important}
-  html body.type-index #content#content>:is(.homepage-group-title+.okla-slider-shell,.banners-row+#okla-cat-circles):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i){margin-top:-1px!important;margin-bottom:-2px!important}
+  html body.type-index #content#content>:is(.homepage-group-title+.okla-slider-shell,.banners-row+#okla-cat-circles):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i){margin-top:-3px!important;margin-bottom:-2px!important}
   /* (they lie 2 px over the part above them, so 2 px less below keeps the next gap at 26 px) */
   html body.type-index #content#content>.homepage-group-title+*:not(.okla-slider-shell):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i){margin-top:0!important}
   html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i){margin-top:38px!important}

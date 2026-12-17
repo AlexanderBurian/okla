@@ -7,8 +7,8 @@ html body :is(.okla-dbb__price,.okla-m-buybar__price,.p-info-wrapper .price-fina
 /* the one other exception (2026-12-17, the shop's wish): the rows of cards on the homepage and under a product carry
    the price tag of a big electronics store - a large black price, the former price struck through in grey under it.
    Category, brand and search grids keep the red. */
-html body #content :is(.okla-slider-track,.products-related)>.product :is(.price-final,.price-final strong):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_){color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;-webkit-text-stroke:0!important}
-html body #content :is(.okla-slider-track,.products-related)>.product .price-final strong:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_){font-size:24px!important;line-height:30px!important;letter-spacing:-.3px!important}
+html body #content :is(.okla-slider-track,.products-related)>.product :is(.price-final,.price-final strong):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;-webkit-text-stroke:0!important}
+html body #content :is(.okla-slider-track,.products-related)>.product .price-final strong:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_){font-size:24px!important;font-weight:700!important;line-height:30px!important;letter-spacing:-.3px!important}
 html body #content :is(.okla-slider-track,.products-related)>.product .okc-price-old:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_){margin-top:2px!important;color:#6b7280!important;-webkit-text-fill-color:#6b7280!important;font-size:14px!important}
 /* on the yellow promo badges (the shop's yellow, #ffd400) the price stays black: red on yellow does not read */
 html body :is(.okla-promo__price,.okla-promo__price *):not(#opy1#opy2#opy3#opy4#opy5#opy6#opy7#opy8#opy9#opy10#opy11#opy12#opy13#opy14#opy15#opy16#opy17#opy18#opy19#opy20#opy21#opy22#opy23#opy24#opy25#opy26#opy27#opy28#opy29#opy30#opy31#opy32#opy33#opy34#opy35#opy36#opy37#opy38#opy39#opy40){color:#111!important;-webkit-text-fill-color:#111!important}

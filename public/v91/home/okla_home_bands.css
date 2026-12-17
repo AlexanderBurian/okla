@@ -54,21 +54,8 @@ html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-name{
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-card:hover .olg-name{text-decoration:underline!important}
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-stock{display:block!important;color:#2f800a!important}
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-price{display:block!important;white-space:nowrap!important}
-/* the arrows: round, white, over the row's ends; gone at that end */
-html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-arrow{
-  position:absolute!important;top:50%!important;z-index:2!important;align-items:center!important;justify-content:center!important;
-  width:40px!important;height:40px!important;margin:-20px 0 0!important;padding:0!important;border:0!important;border-radius:50%!important;
-  background:#fff!important;box-shadow:0 2px 10px rgba(0,0,0,.35)!important;cursor:pointer!important;opacity:0!important;transition:opacity .2s ease!important;
-}
-html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-row:hover .olg-arrow,
-html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-arrow:focus-visible{opacity:1!important}
-html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-arrow--prev{left:-8px!important}
-html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-arrow--next{right:10px!important}
-html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-arrow svg{width:20px!important;height:20px!important;fill:none!important;stroke:#0b2540!important;stroke-width:2.4!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-/* the arrows in the middle of the cards' height (the shared arrow style places them by --okc-arrow-top) */
+/* the arrows: the blue edge tabs of every row, hidden at the row's ends (okla_card.css) */
 html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-row{--okc-arrow-top:50%}
-html body.type-index #content .olg-band.olg-at-start:not(#olg-a#olg-b#olg-c) .olg-arrow--prev,
-html body.type-index #content .olg-band.olg-at-end:not(#olg-a#olg-b#olg-c) .olg-arrow--next{opacity:0!important;pointer-events:none!important}
 /* tablets: three cards */
 @media(max-width:991px){
   html body.type-index #content .olg-band:not(#olg-a#olg-b#olg-c) .olg-hero{flex-basis:32%!important}

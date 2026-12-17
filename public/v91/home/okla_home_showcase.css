@@ -1,8 +1,7 @@
 /* ---------- shared card look ---------- */
 html body.type-index #content :is(#okla-gifts .okg-card,#okla-explore .oke-card,#okla-trust):not(#oks-a#oks-b#oks-c){
   box-sizing:border-box!important;background:#fff!important;border:0!important;border-radius:8px!important;
-  outline:1.333px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important;
-  box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important;color:#0b2540!important;
+  color:#0b2540!important;
 }
 html body.type-index #content :is(#okla-gifts .okg-title,#okla-explore .oke-title,#okla-trust .okt-title):not(#oks-a#oks-b#oks-c){
   margin:0!important;padding:0!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;
@@ -66,19 +65,11 @@ html body.type-index #content #okla-explore .okcc-name{
 }
 html body.type-index #content #okla-explore .okcc-item:hover .okcc-name{text-decoration:underline;text-underline-offset:3px}
 html body.type-index #content #okla-explore .okcc-item:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px!important;border-radius:12px}
-/* the arrows: a white round button with a dark chevron and a soft shadow, over the tiles' right (and left) end */
-html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c){
-  position:absolute!important;top:50%!important;z-index:2!important;display:grid!important;place-items:center!important;width:46px!important;height:46px!important;min-height:0!important;
-  margin:-23px 0 0!important;padding:0!important;border:1px solid #e5e5ea!important;border-radius:50%!important;background:#fff!important;color:#0b2540!important;
-  box-shadow:0 2px 8px rgba(16,24,40,.16)!important;cursor:pointer!important;transition:box-shadow .15s ease!important
-}
-html body.type-index #content #okla-explore .oke-arrow::before{content:"";width:9px;height:9px;border:solid #0b2540;border-width:0 2.4px 2.4px 0;transform:rotate(-45deg);margin-left:-3px}
-html body.type-index #content #okla-explore .oke-arrow--prev::before{transform:rotate(135deg);margin-left:3px}
+/* the arrows: the blue edge tabs of every row (okla_card.css), in the middle of the tiles; the left one flush with the card's edge (28 px left of the tiles) */
+html body.type-index #content #okla-explore .oke-tiles-wrap{--okc-arrow-top:50%}
+html body.type-index #content #okla-explore .oke-arrow--prev{--oks-edge:28px}
 html body.type-index #content #okla-explore .oke-arrow[hidden]:not(#oks-a#oks-b#oks-c){display:none!important}
-html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):hover{box-shadow:0 3px 12px rgba(16,24,40,.24)!important}
 html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px!important}
-html body.type-index #content #okla-explore .oke-arrow--prev:not(#oks-a#oks-b#oks-c){left:-16px!important}
-html body.type-index #content #okla-explore .oke-arrow--next:not(#oks-a#oks-b#oks-c){right:6px!important}
 
 /* the inspiration panel: the colours and layout of its model - a violet-to-blue text block, two violet squares in
    the middle and a tall deep violet one on the right, products large in them, a white button */
@@ -202,10 +193,10 @@ html body.type-index #content #okla-trust .okt-item__text{display:block;color:#3
   html body.type-index #content #okla-trust .okt-item__short:not(#osm1#osm2#osm3#osm4#osm5#osm6){display:block!important;color:#3f4b59;font:400 13px/1.35 "Open Sans",Arial,sans-serif}
 }
 
-/* phones: "Nakupujte s klidem" as a card like "Značky" (inside the page's margins, light outline, soft shadow) */
+/* phones: "Nakupujte s klidem" as a card like "Značky" (inside the page's margins; no line, no shadow) */
 @media(max-width:767px){
   html body.type-index #content #okla-trust:not(#osn1#osn2#osn3#osn4#osn5#osn6#osn7){
-    width:auto!important;max-width:none!important;margin:30px 0 0!important;border:1px solid var(--oks-line,#e6ebf2)!important;outline:0!important;border-radius:8px!important;
+    width:auto!important;max-width:none!important;margin:30px 0 0!important;border:0!important;outline:0!important;border-radius:8px!important;
     box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important
   }
 }
