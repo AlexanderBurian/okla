@@ -24,7 +24,7 @@ html body.type-index #content #okla-promo-deals{
 #okla-promo-deals .okla-campaign__flipper-copy{position:absolute!important;z-index:4!important;left:7.2%!important;top:145px!important;width:34%!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important}
 #okla-promo-deals .okla-campaign__brand{margin:0 0 7px!important;font-size:31px!important;line-height:1!important;letter-spacing:-.035em!important;color:#fff!important}
 #okla-promo-deals .okla-campaign__kicker{margin:0!important;font-size:13px!important;font-weight:600!important;line-height:1.25!important;letter-spacing:.005em!important}
-#okla-promo-deals .okla-campaign__kicker-hot{color:#ffdf00!important}
+#okla-promo-deals .okla-campaign__kicker-hot{color:#ffe033!important}
 #okla-promo-deals .okla-campaign__kicker-cool{color:#ddecff!important}
 #okla-promo-deals .okla-campaign__text{margin:18px 0 24px!important;font-size:17px!important;font-weight:400!important;line-height:1.32!important;letter-spacing:-.01em!important;color:#fff!important}
 #okla-promo-deals .okla-campaign__card--flipper .okla-campaign__cta{height:41px!important;min-height:41px!important;padding:0 20px!important;border:1px solid rgba(255,255,255,.62)!important;background:rgba(0,0,0,.12)!important;color:#fff!important;font-size:12px!important;font-weight:600!important;letter-spacing:.025em!important;box-shadow:none!important;cursor:default!important;backdrop-filter:blur(2px)!important}
@@ -40,7 +40,7 @@ html body.type-index #content #okla-promo-deals{
 #okla-promo-deals .okla-campaign__lilygo-brand{margin:0 0 5px!important;font-size:15px!important;font-weight:600!important;letter-spacing:-.01em!important;color:#1d1d1f!important}
 #okla-promo-deals .okla-campaign__lilygo-brand em{color:#5b4dff!important;font-style:italic!important;font-weight:700!important}
 #okla-promo-deals .okla-campaign__lilygo-title{margin:0!important;overflow-wrap:anywhere!important;font-size:27px!important;line-height:1.05!important;letter-spacing:-.03em!important}
-#okla-promo-deals .okla-campaign__lilygo-text{margin:9px auto 13px!important;max-width:440px!important;font-size:13px!important;font-weight:400!important;line-height:1.35!important;color:#3a4652!important}
+#okla-promo-deals .okla-campaign__lilygo-text{margin:9px auto 13px!important;max-width:440px!important;font-size:13px!important;font-weight:400!important;line-height:1.35!important;color:#3f4b59!important}
 #okla-promo-deals .okla-campaign__lilygo-hand{position:absolute!important;z-index:2!important;left:50%!important;bottom:-75px!important;width:235px!important;height:auto!important;max-width:none!important;transform:translateX(-50%)!important;filter:drop-shadow(0 14px 14px rgba(30,42,55,.08))!important;margin:0!important}
 #okla-promo-deals .okla-campaign__terms{position:absolute!important;z-index:5!important;right:6%!important;bottom:80px!important;width:125px!important;margin:0!important;color:#555d66!important;font-size:9px!important;line-height:1.18!important}
 

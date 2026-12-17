@@ -10,7 +10,7 @@ html body #content .okla-empty-search{
 }
 html body #content .okla-empty-search input{
   flex:1 1 auto!important;width:100%!important;height:52px!important;min-height:52px!important;margin:0!important;padding:0 60px 0 18px!important;box-sizing:border-box!important;
-  border:1px solid #d5dbe3!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;outline:0!important;
+  border:1px solid #cdd2da!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;outline:0!important;
   font:400 16px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;-webkit-appearance:none;appearance:none;
 }
 html body #content .okla-empty-search input::placeholder{color:#8995a5!important;opacity:1!important}
@@ -30,7 +30,7 @@ html body #content .okla-empty-chip{
   font:600 14px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;text-decoration:none!important;text-transform:none!important;
   transition:background-color .15s ease,color .15s ease!important;
 }
-html body #content .okla-empty-chip:is(:hover,:focus-visible){background:#eaf3fc!important;color:#0642a1!important}
+html body #content .okla-empty-chip:is(:hover,:focus-visible){background:#e6ebf2!important;color:#0642a1!important}
 html body #content .okla-empty-chip::before,html body #content .okla-empty-chip::after{content:none!important;display:none!important}
 
 /* ---------- 404 (the card itself is okla_404.css) ---------- */
@@ -46,7 +46,7 @@ html body.in-vyhledavani #content .okla-empty-card{
   font-family:"Open Sans",Arial,sans-serif!important;
 }
 html body.in-vyhledavani #content .okla-empty-icon{
-  display:grid!important;place-items:center!important;width:72px!important;height:72px!important;margin:0 auto 16px!important;border-radius:50%!important;background:#eaf3fc!important;
+  display:grid!important;place-items:center!important;width:72px!important;height:72px!important;margin:0 auto 16px!important;border-radius:50%!important;background:#e6ebf2!important;
 }
 html body.in-vyhledavani #content .okla-empty-icon::before{
   content:""!important;width:34px!important;height:34px!important;
@@ -69,8 +69,8 @@ html body .cart-empty .empty-cart-boxes ul li a{
   border-radius:999px!important;background:#eef0f3!important;
   font:600 14px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;text-decoration:none!important;text-transform:none!important;
 }
-html body .cart-empty .empty-cart-boxes ul li a:is(:hover,:focus-visible){background:#eaf3fc!important;color:#0642a1!important}
-html body .cart-empty .empty-cart-boxes .search-form input:not([type="submit"]){height:48px!important;border-radius:12px!important;border:1px solid #d5dbe3!important;box-shadow:none!important}
+html body .cart-empty .empty-cart-boxes ul li a:is(:hover,:focus-visible){background:#e6ebf2!important;color:#0642a1!important}
+html body .cart-empty .empty-cart-boxes .search-form input:not([type="submit"]){height:48px!important;border-radius:12px!important;border:1px solid #cdd2da!important;box-shadow:none!important}
 html body .cart-empty .empty-cart-boxes .search-form button[type="submit"]{height:48px!important;border-radius:12px!important;padding:0 20px!important}
 
 /* ---------- forgotten password: just the form, no sidebar ---------- */

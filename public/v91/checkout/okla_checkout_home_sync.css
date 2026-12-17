@@ -7,7 +7,7 @@ html body.ordering-process{
   --okla-surface:#fff;
   --okla-line:#e6ebf2;
   --okla-ink:#081d3a;
-  --okla-muted:#5b6b80;
+  --okla-muted:#56657a;
   --okla-blue:var(--oks-blue,#0859d8);
   --okla-blue-hover:var(--oks-blue-hover,#0751c6);
   --okla-radius:8px;
@@ -34,7 +34,7 @@ html body.ordering-process .overall-wrapper{background:var(--okla-page)!importan
   }
   html body.ordering-process #content-wrapper.content-wrapper::before{
     height:4px!important;
-    background:#0646ab!important;
+    background:#0642a1!important;
     border-radius:var(--okla-radius) var(--okla-radius) 0 0!important;
   }
 }
@@ -67,7 +67,7 @@ html body.ordering-process #content#content ol.cart-header>li.step:not(:last-chi
   width:34px!important;
   height:2px!important;
   margin:0 10px!important;
-  background:#d5dbe3!important;
+  background:#cdd2da!important;
 }
 html body.ordering-process #content#content ol.cart-header>li.step.active{color:var(--okla-blue)!important}
 
@@ -97,8 +97,8 @@ html body.in-kosik #content#content table.cart-table .p-total .price-final{
 }
 html body.in-kosik #content#content .quantity-form{
   height:38px!important;
-  border:1px solid #d5dbe3!important;
-  border-radius:5px!important;
+  border:1px solid #cdd2da!important;
+  border-radius:6px!important;
   background:#fff!important;
   box-shadow:none!important;
 }
@@ -135,7 +135,7 @@ html body.ordering-process #content#content .okla-step-nav .next-step button[typ
   height:44px!important;
   padding:0 22px!important;
   border:1px solid var(--okla-blue)!important;
-  border-radius:5px!important;
+  border-radius:6px!important;
   background:var(--okla-blue)!important;
   color:#fff!important;
   -webkit-text-fill-color:#fff!important;

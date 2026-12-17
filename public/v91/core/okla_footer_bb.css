@@ -10,7 +10,7 @@ html body #okla-footer-shell[data-okla-bb] #okla-footer-promo[data-okla-bb-moved
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map:not(#ofb-a#ofb-b#ofb-c){display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#0b2540!important;text-decoration:none!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__head:not(#ofb-a#ofb-b#ofb-c){display:block!important;margin:0 0 6px!important;color:#082e66!important;font-size:15px!important;font-weight:600!important;line-height:1.3!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__svg:not(#ofb-a#ofb-b#ofb-c){display:block!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;overflow:visible!important}
-html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path:not(#ofb-a#ofb-b#ofb-c){fill:#e6e8ec!important;stroke:#fff!important;stroke-width:1.2!important;stroke-linejoin:round!important}
+html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path:not(#ofb-a#ofb-b#ofb-c){fill:#e5e5ea!important;stroke:#fff!important;stroke-width:1.2!important;stroke-linejoin:round!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins path:not(#ofb-a#ofb-b#ofb-c){fill:var(--oks-blue,#0859d8)!important;stroke:var(--oks-blue,#0859d8)!important;stroke-width:1.6!important;stroke-linejoin:round!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins circle:not(#ofb-a#ofb-b#ofb-c){fill:#0b2540!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins text:not(#ofb-a#ofb-b#ofb-c){fill:#fff!important;font:700 8px/1 'Open Sans',Arial,sans-serif!important;letter-spacing:0!important}
@@ -32,7 +32,7 @@ html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow .okla-pay:not(#of
 html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow .okla-pay__item--carrier:not(#ofb-a#ofb-b#ofb-c){width:auto!important;min-width:0!important;padding:0 4px!important;border:0!important;background:transparent!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow img.okla-carrier:not(#ofb-a#ofb-b#ofb-c){display:block!important;width:auto!important;height:20px!important;max-width:none!important;margin:0!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow img.okla-carrier--zasilkovna:not(#ofb-a#ofb-b#ofb-c){height:19px!important}
-html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c){border:0!important;border-top:1px solid var(--oks-line,#dfe3e8)!important;box-shadow:none!important}
+html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c){border:0!important;border-top:1px solid var(--oks-line,#e6ebf2)!important;box-shadow:none!important}
 html body #signature:not(#ofb-a#ofb-b#ofb-c) a{display:none!important}
 html body #signature:not(#ofb-a#ofb-b#ofb-c){width:0!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;font-size:0!important}
 
@@ -63,7 +63,7 @@ html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(button,input[type=submit]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){height:40px!important;padding:0 16px!important;font-size:13.5px!important;white-space:nowrap!important}
 html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){padding-top:18px!important;padding-bottom:18px!important}
 /* the operator line under the copyright: smaller and quieter, the e-mail a plain link */
-html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright .okla-op:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){display:block!important;margin-top:4px!important;font-size:12px!important;line-height:1.5!important;color:#5a6472!important}
+html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright .okla-op:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){display:block!important;margin-top:4px!important;font-size:12px!important;line-height:1.5!important;color:#5a6473!important}
 html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright .okla-op a:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){color:inherit!important;text-decoration:underline!important}
 @media(min-width:992px){
   html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){grid-row:2!important}
@@ -83,7 +83,7 @@ html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright .okla-op a:
   html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){grid-column:1/4!important}
   html body #okla-footer-shell[data-okla-bb] #okla-footer-news form:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){flex:1 1 auto!important;max-width:none!important}
 }
-html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){box-shadow:none!important;border:1px solid #c3cbd5!important;border-radius:6px!important}
+html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){box-shadow:none!important;border:1px solid #cdd2da!important;border-radius:6px!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type=email],input[name=email]):is(:hover,:focus):not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e#ofb-f){border:2px solid var(--oks-blue,#0859d8)!important;box-shadow:none!important;outline:0!important}
 
 /* PC: the shop on a phone (okla_footer_bb.js) in the empty room under the pickup map, in its middle; its lower third out of sight below the footer's line (the window ends at the content's bottom) */
@@ -102,4 +102,4 @@ html body #okla-footer-shell[data-okla-bb] #okla-footer-news form :is(input[type
   html body #okla-footer-phone img:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f#ofq-g#ofq-h#ofq-i#ofq-j#ofq-k#ofq-l){display:block!important;max-width:none!important;height:auto!important;margin:0!important}
 }
 /* the footer's bottom strip (copyright) nearly white everywhere */
-html body #footer :is(.footer-bottom,.container.footer-bottom):not(#ofr-a#ofr-b#ofr-c#ofr-d#ofr-e#ofr-f#ofr-g#ofr-h#ofr-i#ofr-j#ofr-k#ofr-l#ofr-m#ofr-n#ofr-o#ofr-p){background:#fdfdfe!important;background-color:#fdfdfe!important}
+html body #footer :is(.footer-bottom,.container.footer-bottom):not(#ofr-a#ofr-b#ofr-c#ofr-d#ofr-e#ofr-f#ofr-g#ofr-h#ofr-i#ofr-j#ofr-k#ofr-l#ofr-m#ofr-n#ofr-o#ofr-p){background:#fbfbfb!important;background-color:#fbfbfb!important}

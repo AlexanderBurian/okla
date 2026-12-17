@@ -18,13 +18,13 @@ html.okla-ord-ready body .okla-ord-head{
   position:relative;padding:16px 48px 16px 20px;cursor:pointer;
   font-family:"Open Sans",Arial,sans-serif;
 }
-html.okla-ord-ready body .okla-ord-head:focus-visible{outline:0;background:#e5e8ec}
+html.okla-ord-ready body .okla-ord-head:focus-visible{outline:0;background:#e6ebf2}
 html.okla-ord-ready body .okla-ord-head__main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:120px}
 html.okla-ord-ready body .okla-ord-head__num{font:800 15px/1.2 "Open Sans",Arial,sans-serif;color:#0b2540;letter-spacing:-.1px}
 html.okla-ord-ready body .okla-ord-head__date{font:400 12.5px/1.2 "Open Sans",Arial,sans-serif;color:#7a8696}
 html.okla-ord-ready body .okla-ord-head__thumbs{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 html.okla-ord-ready body .okla-ord-head__thumbs[hidden]{display:none!important}
-html.okla-ord-ready body .okla-ord-head__thumb{display:block;width:38px;height:38px;object-fit:contain;border:1px solid #e5e8ec;border-radius:8px;background:#fff;padding:2px}
+html.okla-ord-ready body .okla-ord-head__thumb{display:block;width:38px;height:38px;object-fit:contain;border:1px solid #e6ebf2;border-radius:8px;background:#fff;padding:2px}
 html.okla-ord-ready body .okla-ord-head__status{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;font:600 13px/1 "Open Sans",Arial,sans-serif;color:#46556a}
 html.okla-ord-ready body .okla-ord-head__dot{width:8px;height:8px;border-radius:50%;background:var(--oks-blue,#0859d8);flex:none}
 html.okla-ord-ready body .okla-ord-head__status.is-delivered .okla-ord-head__dot{background:#27a052}
@@ -35,7 +35,7 @@ html.okla-ord-ready body .okla-ord-chev{width:18px;height:18px;fill:none;stroke:
 html.okla-ord-ready body .okla-ord-card.is-open .okla-ord-chev{transform:rotate(180deg)}
 
 /* ---- Opened body: sections split by light rules ---- */
-html.okla-ord-ready body .okla-ord-body{display:none;padding:0 20px 8px;background:#f5f6f8;border-radius:0 0 14px 14px}
+html.okla-ord-ready body .okla-ord-body{display:none;padding:0 20px 8px;background:#eef0f3;border-radius:0 0 14px 14px}
 html.okla-ord-ready body .okla-ord-card.is-open .okla-ord-body{display:block;animation:okla-ord-reveal .2s ease}
 @keyframes okla-ord-reveal{from{opacity:0}to{opacity:1}}
 html.okla-ord-ready body .okla-ord-sec{padding:16px 2px;border-top:1px solid #e6ebf2}
@@ -45,11 +45,11 @@ html.okla-ord-ready body .okla-ord-status__label{display:block;margin:0 0 12px;f
 html.okla-ord-ready body .okla-ord-status__cancel{display:inline-flex;align-items:center;height:28px;padding:0 13px;border-radius:999px;background:#fdeaec;color:#c0344a;border:1px solid #f5c6ce;font:700 12.5px/1 "Open Sans",Arial,sans-serif}
 html.okla-ord-ready body .okla-ord-steps{list-style:none;margin:0;padding:0;display:flex;align-items:flex-start}
 html.okla-ord-ready body .okla-ord-step{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-html.okla-ord-ready body .okla-ord-step:before{content:"";position:absolute;top:6px;left:-50%;right:50%;height:2.5px;border-radius:3px;background:#dde5ef}
+html.okla-ord-ready body .okla-ord-step:before{content:"";position:absolute;top:6px;left:-50%;right:50%;height:2.5px;border-radius:4px;background:#d7deea}
 html.okla-ord-ready body .okla-ord-step:first-child:before{display:none}
 html.okla-ord-ready body .okla-ord-step.is-done:before,
 html.okla-ord-ready body .okla-ord-step.is-active:before{background:var(--oks-blue,#0859d8)}
-html.okla-ord-ready body .okla-ord-step__dot{position:relative;z-index:1;width:15px;height:15px;border-radius:50%;background:#fff;border:2.5px solid #dde5ef;flex:none}
+html.okla-ord-ready body .okla-ord-step__dot{position:relative;z-index:1;width:15px;height:15px;border-radius:50%;background:#fff;border:2.5px solid #d7deea;flex:none}
 html.okla-ord-ready body .okla-ord-step.is-done .okla-ord-step__dot{background:var(--oks-blue,#0859d8);border-color:var(--oks-blue,#0859d8)}
 html.okla-ord-ready body .okla-ord-step.is-active .okla-ord-step__dot{border-color:var(--oks-blue,#0859d8);box-shadow:0 0 0 4px rgba(8,85,208,.15)}
 html.okla-ord-ready body .okla-ord-step__t{font:600 11.5px/1.25 "Open Sans",Arial,sans-serif;color:#46556a}
@@ -75,7 +75,7 @@ html.okla-ord-ready body .okla-ord-details__grid{display:grid;grid-template-colu
 html.okla-ord-ready body .okla-ord-detail-card{min-width:0;padding:15px 16px;border:0;border-radius:10px;background:#fff}
 html.okla-ord-ready body .okla-ord-detail-card__title{margin:0 0 9px;color:#0b2540;font:800 13px/1.25 "Open Sans",Arial,sans-serif}
 html.okla-ord-ready body .okla-ord-detail-card__lines{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-html.okla-ord-ready body .okla-ord-detail-card__lines li{margin:0;color:#5b6b80;font:400 12.5px/1.4 "Open Sans",Arial,sans-serif;overflow-wrap:anywhere}
+html.okla-ord-ready body .okla-ord-detail-card__lines li{margin:0;color:#56657a;font:400 12.5px/1.4 "Open Sans",Arial,sans-serif;overflow-wrap:anywhere}
 
 /* ---- Shipping price and the actual box / pickup point / address ---- */
 html.okla-ord-ready body .okla-ord-shipping__title{margin:0 0 12px;color:#0b2540;font:800 13px/1.25 "Open Sans",Arial,sans-serif}
@@ -97,12 +97,12 @@ html.okla-ord-ready body .okla-ord-btn svg{width:16px;height:16px;fill:none;stro
 /* Green with black text – "Sledovat zásilku" */
 html.okla-ord-ready body .okla-ord-btn--track{background:var(--oks-blue,#0859d8);border-color:var(--oks-blue,#0859d8);color:#fff}
 html.okla-ord-ready body .okla-ord-btn--track:hover{background:var(--oks-blue,#0859d8);border-color:var(--oks-blue,#0859d8)}
-html.okla-ord-ready body .okla-ord-btn--rk{background:#fff;border-color:#d63b4a;color:#c52f3e!important}
-html.okla-ord-ready body .okla-ord-btn--rk:hover{background:#fff1f3;border-color:#bd2f3e;color:#a92532!important}
+html.okla-ord-ready body .okla-ord-btn--rk{background:#fff;border-color:#d63b4a;color:#bd2f3e!important}
+html.okla-ord-ready body .okla-ord-btn--rk:hover{background:#fdeaec;border-color:#bd2f3e;color:#a92532!important}
 html.okla-ord-ready body .okla-ord-btn--invoice{background:#fff;border-color:#cdd2da;color:#173a5b!important}
-html.okla-ord-ready body .okla-ord-btn--invoice:hover{background:#eef0f3;border-color:#aeb9c5;color:#102a54!important}
+html.okla-ord-ready body .okla-ord-btn--invoice:hover{background:#eef0f3;border-color:#aeb9c5;color:#00275a!important}
 html.okla-ord-ready body .okla-ord-btn--invoice.is-disabled,
-html.okla-ord-ready body .okla-ord-btn--invoice:disabled{background:#e5e8ec;border-color:#e5e8ec;color:#929aa3!important;cursor:not-allowed;pointer-events:none;opacity:1}
+html.okla-ord-ready body .okla-ord-btn--invoice:disabled{background:#e6ebf2;border-color:#e6ebf2;color:#929aa3!important;cursor:not-allowed;pointer-events:none;opacity:1}
 
 html.okla-ord-ready body .okla-ord-loading{display:flex;align-items:center;gap:10px;color:#56657a;font:400 13.5px/1 "Open Sans",Arial,sans-serif}
 html.okla-ord-ready body .okla-ord-note{margin:0;color:#56657a;font-size:13.5px}
@@ -134,7 +134,7 @@ html body .okla-ord-modal__btn{
   transition:background-color .15s ease,border-color .15s ease;
 }
 html body .okla-ord-modal__cancel{background:#fff;border-color:#d7deea;color:#0b2540}
-html body .okla-ord-modal__cancel:hover{background:#f5f6f8}
+html body .okla-ord-modal__cancel:hover{background:#eef0f3}
 html body .okla-ord-modal__ok{background:#e0112b;border-color:#e0112b;color:#fff}
 html body .okla-ord-modal__ok:hover{background:#c20f26;border-color:#c20f26}
 
@@ -162,7 +162,7 @@ html body .okla-ord-modal__ok:hover{background:#c20f26;border-color:#c20f26}
     gap:10px;text-align:left;
   }
   html.okla-ord-ready body .okla-ord-step:before{
-    top:-10px;bottom:auto;left:6px;right:auto;width:2.5px;height:20px;border-radius:3px;
+    top:-10px;bottom:auto;left:6px;right:auto;width:2.5px;height:20px;border-radius:4px;
   }
   html.okla-ord-ready body .okla-ord-step__t{font-size:11.5px;line-height:1.25}
 }

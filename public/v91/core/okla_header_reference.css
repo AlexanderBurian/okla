@@ -20,13 +20,13 @@
   html.okla-header-reference body #header .header-top>.search form.search-form fieldset{
     position:relative!important;display:flex!important;
     gap:0!important;max-height:51px!important;padding:0 5px 0 0!important;
-    border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:8px!important;
-    background:#f5f6f8!important;background-image:none!important;
+    border:1px solid var(--oks-line,#e6ebf2)!important;border-radius:8px!important;
+    background:#eef0f3!important;background-image:none!important;
     box-shadow:none!important;outline:none!important;
     overflow:visible!important;
   }
   html.okla-header-reference body #header .header-top>.search form.search-form fieldset:focus-within{
-    border-color:#a5b7cb!important;background:#f5f6f8!important;
+    border-color:#a5b7cb!important;background:#eef0f3!important;
     box-shadow:0 0 0 2px rgba(99,136,195,.15)!important;
   }
   html.okla-header-reference body #header .header-top>.search form.search-form input.query-input{
@@ -36,7 +36,7 @@
     margin:0!important;padding:0 12px!important;border:0!important;
     border-radius:8px!important;background:transparent!important;
     box-shadow:none!important;outline:none!important;
-    font:400 14px/1.35 "Open Sans",Arial,sans-serif!important;color:#202020!important;
+    font:400 14px/1.35 "Open Sans",Arial,sans-serif!important;color:#1d1d1f!important;
     text-indent:0!important;appearance:none!important;
   }
   html.okla-header-reference body #header .header-top>.search form.search-form input.query-input::placeholder{
@@ -70,22 +70,22 @@ html.okla-header-reference body #header .header-top>.navigation-buttons>.okla-mo
   }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account:is(:hover,:focus,:active){
     border:0!important;border-radius:0!important;box-shadow:none!important;
-    background:transparent!important;outline:0!important;color:#202020!important;
+    background:transparent!important;outline:0!important;color:#1d1d1f!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons .okla-header-account .okla-header-icon{
     width:24px!important;min-width:24px!important;
     max-width:24px!important;min-height:29px!important;
     max-height:29px!important;border:0!important;border-radius:0!important;
     padding:0!important;background:transparent!important;
-    box-shadow:none!important;color:#202020!important;
+    box-shadow:none!important;color:#1d1d1f!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons .okla-header-account .okla-header-icon svg{
     width:23px!important;height:29px!important;display:block!important;
-    fill:none!important;stroke:#202020!important;stroke-width:1.45!important;
+    fill:none!important;stroke:#1d1d1f!important;stroke-width:1.45!important;
     stroke-linecap:round!important;stroke-linejoin:round!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons .okla-header-account .okla-header-icon svg path{
-    fill:none!important;stroke:#202020!important;stroke-width:1.45!important;
+    fill:none!important;stroke:#1d1d1f!important;stroke-width:1.45!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons .okla-header-account .okla-header-copy{
     flex-direction:column!important;
@@ -100,8 +100,8 @@ html.okla-header-reference body #header .header-top>.navigation-buttons>.okla-mo
     flex:0 0 12px!important;width:12px!important;min-width:12px!important;
     max-width:12px!important;height:12px!important;min-height:12px!important;
     padding:0!important;
-    border:0!important;border-right:1.7px solid #202020!important;
-    border-bottom:1.7px solid #202020!important;border-radius:0!important;
+    border:0!important;border-right:1.7px solid #1d1d1f!important;
+    border-bottom:1.7px solid #1d1d1f!important;border-radius:0!important;
     background:transparent!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-locale{border-radius:0!important;
@@ -122,7 +122,7 @@ html.okla-header-reference body #header .header-top>.navigation-buttons>.okla-mo
   }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count .okla-cart-symbol{
     max-width:33px!important;
-    color:#202020!important;
+    color:#1d1d1f!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count .okla-cart-symbol svg,
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count .okla-cart-symbol svg path{
@@ -135,7 +135,7 @@ html.okla-header-reference body #header .header-top>.navigation-buttons>.okla-mo
     position:relative!important;display:inline-flex!important;visibility:visible!important;
     align-items:center!important;flex:0 0 auto!important;width:auto!important;
     max-width:none!important;margin:0!important;padding:0!important;
-    white-space:nowrap!important;color:#202020!important;
+    white-space:nowrap!important;color:#1d1d1f!important;
     font:700 16px/1.25 "Open Sans",Arial,sans-serif!important;opacity:1!important;
   }
   /* The original theme creates additional pseudo-chevron/icons. Display only
@@ -237,7 +237,7 @@ html.okla-header-reference body #header .header-top>.navigation-buttons>.okla-mo
     padding:0!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons .okla-header-account .okla-header-copy strong {
-    color:#202020!important;
+    color:#1d1d1f!important;
     white-space:nowrap!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons > .okla-exact-header > a.cart-count {

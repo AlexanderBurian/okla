@@ -29,7 +29,7 @@ html body .okla-os-card{
 html body .okla-os-head{
   display:flex;align-items:center;justify-content:space-between;gap:18px 24px;flex-wrap:wrap;
   padding:16px 20px;
-  background:radial-gradient(ellipse at 10% 20%,#eaf3fc 0%,transparent 60%),#f5f6f8;
+  background:radial-gradient(ellipse at 10% 20%,#e6ebf2 0%,transparent 60%),#eef0f3;
   border:1px solid #e6ebf2;border-radius:12px;
   margin:0 0 28px;
 }
@@ -41,7 +41,7 @@ html body .okla-os-badge{
   display:inline-flex;align-items:center;gap:8px;
   height:34px;padding:0 16px;border-radius:999px;
   font-size:13px;font-weight:700;white-space:nowrap;
-  background:#eaf3fc;color:#0646ab;border:1px solid #bbe0f9;
+  background:#e6ebf2;color:#0642a1;border:1px solid #bbe0f9;
 }
 html body .okla-os-badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--oks-blue,#0859d8)}
 html body .okla-os-badge.is-delivered{background:#e8f7ec;color:#1b7a3d;border-color:#bfe8cc}
@@ -61,7 +61,7 @@ html body .okla-os-step{
 }
 /* connector line between dots */
 html body .okla-os-step:before{
-  content:"";position:absolute;top:21px;left:-50%;right:50%;height:3px;border-radius:3px;
+  content:"";position:absolute;top:21px;left:-50%;right:50%;height:3px;border-radius:4px;
   background:#e6ebf2;z-index:0;
 }
 html body .okla-os-step:first-child:before{display:none}
@@ -179,7 +179,7 @@ html body .okla-os-lookup__icon svg{fill:none;stroke-linecap:round;stroke-linejo
    so drop the blue tile and the stroke we set for line icons. */
 html body .okla-os-lookup__icon{
   width:74px;height:74px;border-radius:18px;margin:0 0 20px;
-  background:#f5f6f8;border:1px solid #e6ebf2;box-shadow:0 2px 8px rgba(6,29,58,.05);color:inherit;
+  background:#eef0f3;border:1px solid #e6ebf2;box-shadow:0 2px 8px rgba(6,29,58,.05);color:inherit;
 }
 html body .okla-os-lookup__icon svg{width:46px;height:46px;stroke:none;stroke-width:0}
 
@@ -231,7 +231,7 @@ html.okla-os-login-combo body #content#content .okla-order-status{
   box-sizing:border-box!important;width:auto!important;max-width:480px!important;margin:36px auto 0!important;padding:0!important;
 }
 html.okla-os-login-combo .okla-order-status .okla-os-title{
-  text-align:center;font-family:"Open Sans",sans-serif;font-size:26px;line-height:1.25;font-weight:700;margin:0 0 14px;
+  text-align:center;font-family:"Open Sans",Arial,sans-serif;font-size:26px;line-height:1.25;font-weight:700;margin:0 0 14px;
 }
 html.okla-os-login-combo body .okla-os-card--open{
   background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;text-align:center!important;
@@ -259,9 +259,9 @@ html.okla-os-login-combo body #content#content .content-inner h1{font-size:24px!
 @media(min-width:768px){
   html body .okla-order-status .okla-os-history-login{
     display:block!important;box-sizing:border-box;max-width:560px;margin:22px auto 0;
-    padding:22px 24px;border:1px solid #e6ebf2;border-radius:14px;background:#f9fbfe;text-align:center;
+    padding:22px 24px;border:1px solid #e6ebf2;border-radius:14px;background:#fbfbfb;text-align:center;
   }
-  html body .okla-order-status .okla-os-history-title{margin:0 0 7px;font:750 18px/1.3 "Open Sans",sans-serif;color:#102a54}
+  html body .okla-order-status .okla-os-history-title{margin:0 0 7px;font:750 18px/1.3 "Open Sans",sans-serif;color:#00275a}
   html body .okla-order-status .okla-os-history-text{margin:0 0 16px;font:400 14px/1.55 "Open Sans",Arial,sans-serif;color:#56657a}
   html body .okla-order-status .okla-os-history-button{
     display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;
@@ -293,7 +293,7 @@ html:not(.okla-os-login-combo) body #content .okla-order-status:not(#_a#_b#_c#_d
 html:not(.okla-os-login-combo) body #content .okla-os-title:not(#_a#_b#_c#_d){font-size:30px!important;margin:0 0 24px!important}
 html:not(.okla-os-login-combo) body #content .okla-os-card:not(.okla-os-card--open):not(#_a#_b#_c#_d){border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
 
-html:not(.okla-os-login-combo) body #content .okla-os-head:not(#_a#_b#_c#_d){background:#f5f5f7!important;border:0!important;padding:20px 24px!important;margin:0 0 36px!important}
+html:not(.okla-os-login-combo) body #content .okla-os-head:not(#_a#_b#_c#_d){background:#eef0f3!important;border:0!important;padding:20px 24px!important;margin:0 0 36px!important}
 html:not(.okla-os-login-combo) body #content .okla-os-head__label:not(#_a#_b#_c#_d){font-size:15px!important;color:#4d4d4d!important}
 html:not(.okla-os-login-combo) body #content .okla-os-head__num:not(#_a#_b#_c#_d){font-size:26px!important;color:#1d1d1f!important}
 html:not(.okla-os-login-combo) body #content .okla-os-head__date:not(#_a#_b#_c#_d){font-size:15px!important;color:#4d4d4d!important}
@@ -308,13 +308,13 @@ html:not(.okla-os-login-combo) body #content .okla-os-track__note:not(#_a#_b#_c#
 html:not(.okla-os-login-combo) body #content .okla-os-carrier:not(#_a#_b#_c#_d){display:block;height:26px!important;width:auto!important;max-width:150px}
 
 /* cancelled order: one line with the pictogram instead of a timeline */
-html:not(.okla-os-login-combo) body #content .okla-os-cancel:not(#_a#_b#_c#_d){display:flex;align-items:center;gap:18px;background:#f5f5f7;border-radius:12px;padding:18px 22px}
+html:not(.okla-os-login-combo) body #content .okla-os-cancel:not(#_a#_b#_c#_d){display:flex;align-items:center;gap:18px;background:#eef0f3;border-radius:12px;padding:18px 22px}
 html:not(.okla-os-login-combo) body #content .okla-os-cancel__text{display:flex;flex-direction:column;gap:4px}
 html:not(.okla-os-login-combo) body #content .okla-os-cancel__text strong{font-size:18px;color:#1d1d1f;font-weight:800}
 html:not(.okla-os-login-combo) body #content .okla-os-cancel__text span{font-size:15px;color:#4d4d4d;line-height:1.5}
 
 /* "Your earlier orders" box: grey area, no outline */
-html:not(.okla-os-login-combo) body #content .okla-order-status .okla-os-history-login:not(#_a#_b#_c#_d){border:0!important;background:#f5f5f7!important;max-width:none!important;margin:36px 0 0!important;text-align:left!important}
+html:not(.okla-os-login-combo) body #content .okla-order-status .okla-os-history-login:not(#_a#_b#_c#_d){border:0!important;background:#eef0f3!important;max-width:none!important;margin:36px 0 0!important;text-align:left!important}
 
 @media(max-width:767px){
   html:not(.okla-os-login-combo) body #content .okla-order-status:not(#_a#_b#_c#_d){padding:4px 0 4px!important}
@@ -332,18 +332,18 @@ html:not(.okla-os-login-combo) body #content .okla-os-tl:not(#_a#_b#_c#_d){list-
 html:not(.okla-os-login-combo) body #content .okla-os-tl__step:not(#_a#_b#_c#_d){position:relative;display:grid!important;grid-template-columns:48px minmax(0,1fr);gap:0 16px;align-items:start;margin:0!important;padding:0 0 24px!important;list-style:none!important;background:none!important}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__step:not(#_a#_b#_c#_d)::marker{content:none}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__step:not(#_a#_b#_c#_d):last-child{padding-bottom:0!important}
-html:not(.okla-os-login-combo) body #content .okla-os-tl__step:not(#_a#_b#_c#_d)::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:#c9d6ea}
+html:not(.okla-os-login-combo) body #content .okla-os-tl__step:not(#_a#_b#_c#_d)::before{content:"";position:absolute;left:23px;top:48px;bottom:0;width:2px;background:#c8d2e5}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-done:not(#_a#_b#_c#_d)::before{background:var(--oks-blue,#0859d8)}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__step:not(#_a#_b#_c#_d):last-child::before{display:none}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__tile:not(#_a#_b#_c#_d),html:not(.okla-os-login-combo) body #content .okla-os-cancel .okla-os-tl__tile:not(#_a#_b#_c#_d){position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-sizing:border-box;background:#fff;border:2px solid var(--oks-blue,#0859d8);color:var(--oks-blue,#0859d8)}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__tile svg:not(#_a#_b#_c#_d){display:block;width:22px!important;height:22px!important;fill:currentColor!important;stroke:none!important}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-active .okla-os-tl__tile:not(#_a#_b#_c#_d){background:var(--oks-blue,#0859d8);color:#fff}
-html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-upcoming .okla-os-tl__tile:not(#_a#_b#_c#_d){border-color:#d3d9e1;color:#a7b0bc}
+html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-upcoming .okla-os-tl__tile:not(#_a#_b#_c#_d){border-color:#cdd2da;color:#a7b0bc}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__text:not(#_a#_b#_c#_d){display:flex;flex-direction:column;gap:3px;padding-top:3px;min-width:0}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__name:not(#_a#_b#_c#_d){color:#0b2540;font:600 16px/1.35 "Open Sans",Arial,sans-serif}
 html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-active .okla-os-tl__name:not(#_a#_b#_c#_d){color:var(--oks-blue,#0859d8);font-weight:700}
-html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-upcoming .okla-os-tl__name:not(#_a#_b#_c#_d){color:#6e7a8a}
-html:not(.okla-os-login-combo) body #content .okla-os-tl__line:not(#_a#_b#_c#_d){color:#5b6b80;font:400 14px/1.45 "Open Sans",Arial,sans-serif}
+html:not(.okla-os-login-combo) body #content .okla-os-tl__step.is-upcoming .okla-os-tl__name:not(#_a#_b#_c#_d){color:#747b89}
+html:not(.okla-os-login-combo) body #content .okla-os-tl__line:not(#_a#_b#_c#_d){color:#56657a;font:400 14px/1.45 "Open Sans",Arial,sans-serif}
 html:not(.okla-os-login-combo) body #content .okla-os-cancel .okla-os-tl__tile:not(#_a#_b#_c#_d){background:#c51718;border-color:#c51718;color:#fff;flex:none}
 /* "Přihlásit se a zobrazit objednávky": a plain white button on the grey box, no blue outline */
 html body #content .okla-order-status .okla-os-history-button:not(#_a#_b#_c#_d){border:0!important;box-shadow:none!important;outline:0;background:#fff!important;color:#0b2540!important}

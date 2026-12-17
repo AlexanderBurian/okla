@@ -58,11 +58,11 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product{font-fam
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .okla-ratings .stars{min-height:16px!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) a.name{word-break:normal!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) a.name:hover{color:#0d356b!important;text-decoration:underline!important}
-#content .okla-cards:not(#okla-cards-a#okla-cards-b) .availability{width:100%!important;color:#d72828!important}
+#content .okla-cards:not(#okla-cards-a#okla-cards-b) .availability{width:100%!important;color:#d71920!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .p-bottom{width:100%!important;flex:none!important;margin-top:auto!important;padding:0!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .p-bottom>div{flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;width:100%!important;gap:0!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .prices{flex-direction:column!important;justify-content:flex-start!important;align-items:center!important;max-width:100%!important;box-sizing:border-box!important}
-#content .okla-cards:not(#okla-cards-a#okla-cards-b) .prices:before{align-items:center!important;justify-content:center!important;flex:0 0 25px!important;width:100%!important;height:25px!important;background:#062b60!important;color:#fff!important;font-size:11px!important;font-weight:800!important;letter-spacing:.2px!important;line-height:25px!important}
+#content .okla-cards:not(#okla-cards-a#okla-cards-b) .prices:before{align-items:center!important;justify-content:center!important;flex:0 0 25px!important;width:100%!important;height:25px!important;background:#082e66!important;color:#fff!important;font-size:11px!important;font-weight:800!important;letter-spacing:.2px!important;line-height:25px!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .price,
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .price-final{display:flex!important;align-items:center!important;justify-content:center!important;flex:1!important;width:100%!important;min-height:0!important;height:auto!important;padding:0 4px!important;margin:0!important;border:0!important;background:none!important;text-align:center!important;box-sizing:border-box!important}
 #content .okla-cards:not(#okla-cards-a#okla-cards-b) .price-final strong{width:100%!important}
@@ -90,7 +90,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product{font-fam
 }
 @media(hover:hover) and (pointer:fine){
   #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product:hover .p,
-  #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p:hover{border-color:var(--oks-line,#dfe3e8)!important;border-radius:9px!important;box-shadow:0 3px 14px rgba(18,36,56,.16)!important;transform:none!important}
+  #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p:hover{border-color:var(--oks-line,#e6ebf2)!important;border-radius:8px!important;box-shadow:0 3px 14px rgba(18,36,56,.16)!important;transform:none!important}
 }
 
 /* ===== from v91/okla_mobile_unified.css ===== */
@@ -99,7 +99,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product{font-fam
   #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b) .ratings-wrapper{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;flex-wrap:nowrap!important;min-width:0!important;width:100%!important;min-height:19px!important;height:auto!important;gap:2px!important;margin:0 0 6px!important;padding:0!important;color:#6f8192!important;font-size:10px!important;line-height:15px!important;white-space:nowrap!important}
   #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b) .ratings-wrapper .stars-placeholder{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:2px!important;white-space:nowrap!important;font-size:10px!important}
   #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b) a.name{word-break:normal!important}
-  #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b) .availability{color:#d21c26!important}
+  #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b) .availability{color:#d71920!important}
 }
 @media(max-width:767px){
   #content .okla-cards.okla-cards.okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product{position:relative!important}
@@ -168,7 +168,7 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product{font-fam
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .okv74-hide-unavailable{display: none !important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p-bottom{position: static !important;flex-direction: column !important;align-items: stretch !important;width: 100% !important;min-width: 0 !important;max-width: 100% !important;height: auto !important;min-height: 0 !important;margin: auto 0 0 !important;padding: 0 !important;transform: none !important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .prices{flex-direction: column !important;align-items: stretch !important;justify-content: flex-start !important;box-sizing: border-box !important;min-width: 0 !important;max-width: 100% !important;}
-  html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .prices::before{position: static !important;flex: 0 0 auto !important;align-items: center !important;justify-content: center !important;box-sizing: border-box !important;width: 100% !important;height: auto !important;min-height: 0 !important;max-height: none !important;margin: 0 !important;padding: 8px !important;border: 0 !important;border-radius: 6px 6px 0 0 !important;background: var(--okla-card-navy) !important;color: #FFFFFF !important;font-family: "Open Sans", "Segoe UI", Arial, sans-serif !important;font-size: 14px !important;font-weight: 700 !important;line-height: 20px !important;letter-spacing:0 !important;text-align: center !important}
+  html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .prices::before{position: static !important;flex: 0 0 auto !important;align-items: center !important;justify-content: center !important;box-sizing: border-box !important;width: 100% !important;height: auto !important;min-height: 0 !important;max-height: none !important;margin: 0 !important;padding: 8px !important;border: 0 !important;border-radius: 6px 6px 0 0 !important;background: var(--okla-card-navy) !important;color: #FFFFFF !important;font-family: "Open Sans",Arial,sans-serif !important;font-size: 14px !important;font-weight: 700 !important;line-height: 20px !important;letter-spacing:0 !important;text-align: center !important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-final{flex: 0 0 auto !important;align-items: center !important;justify-content: center !important;box-sizing: border-box !important;min-width: 0 !important;max-width: 100% !important;overflow: hidden !important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .price-final strong{width: auto !important;max-width: 100% !important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p-tools{flex-direction: row !important;min-width: 0 !important;border-radius: 0 !important}
@@ -181,14 +181,14 @@ html body #content .okla-cards:not(#okla-cards-a#okla-cards-b)>.product{font-fam
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product{position:relative!important}
 }
 @media(min-width:992px){
-  html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b){--ok89-ink:#0642A1;--ok89-hover:#eaf3fc}
+  html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b){--ok89-ink:#0642A1;--ok89-hover:#e6ebf2}
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product{isolation:isolate!important;overflow:visible!important}
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p,
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p:hover,
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product:hover .p{box-sizing:border-box!important;position:relative!important;isolation:isolate!important;background:#fff!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:10px!important;transform:none!important;overflow:visible!important;transition:none!important;padding-bottom:12px!important}
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p::after{content:''!important;display:block!important;position:absolute!important;border:1px solid transparent!important;box-shadow:none!important;background:none!important;transition:border-color .16s ease,box-shadow .16s ease!important;z-index:3!important}
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product:hover .p::after,
-  html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p:focus-within::after{border-color:#E0E0E0!important;box-shadow:0 4px 12px rgba(0,0,0,.08)!important}
+  html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p:focus-within::after{border-color:#e5e5e5!important;box-shadow:0 4px 12px rgba(0,0,0,.08)!important}
 
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .ok89-decor-stars{vertical-align:middle!important;flex:none!important;white-space:nowrap!important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .ratings-wrapper .ok89-decor-stars svg{flex:0 0 13px!important;stroke-width:.5px!important;}
@@ -222,7 +222,7 @@ html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-card
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product:hover .p-tools{position:static!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;width:100%!important;padding:16px 0 0!important;transform:none!important;transition:none!important}
   html body:not(.okla-cards-none) #content .okla-cards:not(#okla-cards-a#okla-cards-b) .product .p-tools form{justify-content:center!important;align-items:center!important}
 
-  html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p::after{inset:0 -5px -28px -5px!important;border-radius:9px!important;pointer-events:none!important}
+  html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product .p::after{inset:0 -5px -28px -5px!important;border-radius:8px!important;pointer-events:none!important}
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product:hover .p::after,
   html body:not(.okla-cards-none) #content .okla-cards.okla-cards:not(#okla-cards-a#okla-cards-b)>.product:focus-within .p::after{border-color:#E5E5E5!important;box-shadow:0 2px 10px rgba(0,0,0,.10)!important}
 }

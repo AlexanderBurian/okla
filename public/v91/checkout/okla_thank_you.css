@@ -26,7 +26,7 @@ html.okla-ty-page body #content .okla-ty-src{display:none!important}
 
 /* the column */
 html.okla-ty-page body :is(#content,.okla-co) .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){
-  --ty-ink:#0b2540;--ty-text:#46556a;--ty-mute:#5b6b80;--ty-dash:#cfd4db;--ty-blue:var(--oks-blue,#0859d8);
+  --ty-ink:#0b2540;--ty-text:#46556a;--ty-mute:#56657a;--ty-dash:#cdd2da;--ty-blue:var(--oks-blue,#0859d8);
   box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:100%;max-width:520px;margin:0 auto;padding:28px 0 40px;
   font-family:"Open Sans",Arial,sans-serif;color:var(--ty-ink);text-align:center;background:#fff}
 html.okla-ty-page body :is(#content,.okla-co) .okla-ty *{box-sizing:border-box!important}

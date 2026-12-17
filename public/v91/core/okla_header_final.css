@@ -179,7 +179,7 @@
    margin:0!important;padding:0!important;top:auto!important;
    transform:none!important;white-space:nowrap!important;
    font:700 15px/30px "Open Sans",Arial,sans-serif!important;
-   line-height:30px!important;color:#1e1e1e!important;
+   line-height:30px!important;color:#1d1d1f!important;
  }
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count>.okla-reference-cart-chevron{
    visibility:visible!important;
@@ -191,8 +191,8 @@
    margin:-5px 0 0 2px!important;
    padding:0!important;
    border:0!important;
-   border-right:1.7px solid #778aa5!important;
-   border-bottom:1.7px solid #778aa5!important;
+   border-right:1.7px solid #7389a7!important;
+   border-bottom:1.7px solid #7389a7!important;
    border-radius:0!important;
    background:transparent!important;
    transform:rotate(45deg)!important;

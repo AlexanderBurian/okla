@@ -1,7 +1,7 @@
 /* Okla logo blue (var(--oks-blue,#0859d8)): the parts that still came in Shoptet's own template blue (#1076b7) - links, the sort tabs,
    the active photo thumbnail, "Načíst další", pagination, "Nahoru". Our own files carry the logo blue at the source. */
 html body a{color:var(--oks-blue,#0859d8)}
-html body a:hover{color:#0646ab}
+html body a:hover{color:#0642a1}
 html body .listSorting__control--current:not(#okb-a){color:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important}
 html body .p-thumbnail.highlighted::before{background-color:var(--oks-blue,#0859d8)!important}
 html body .loadMore__button:not(#okb-a){color:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important}

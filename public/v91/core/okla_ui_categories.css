@@ -14,13 +14,13 @@ html body.ordering-process :is(.next-step-forward,.next-step-finish):not(#ouc-a#
   color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;text-shadow:none!important;
   font-weight:700!important;text-transform:none!important;letter-spacing:0!important}
 html body.ordering-process :is(.next-step-forward,.next-step-finish):not(#ouc-a#ouc-b#ouc-c#ouc-d#ouc-e#ouc-f#ouc-g#ouc-h#ouc-i#ouc-j):is(:hover,:focus-visible){border-color:var(--oks-blue,#0859d8)!important;background:var(--oks-blue,#0859d8)!important;background-color:var(--oks-blue,#0859d8)!important}
-html body.ordering-process :is(.next-step-forward,.next-step-finish):not(#ouc-a#ouc-b#ouc-c#ouc-d#ouc-e#ouc-f#ouc-g#ouc-h#ouc-i#ouc-j):active{border-color:#0646ab!important;background:#0646ab!important;background-color:#0646ab!important}
+html body.ordering-process :is(.next-step-forward,.next-step-finish):not(#ouc-a#ouc-b#ouc-c#ouc-d#ouc-e#ouc-f#ouc-g#ouc-h#ouc-i#ouc-j):active{border-color:#0642a1!important;background:#0642a1!important;background-color:#0642a1!important}
 html body.ordering-process :is(.next-step-forward,.next-step-finish):not(#ouc-a#ouc-b#ouc-c#ouc-d#ouc-e#ouc-f#ouc-g#ouc-h#ouc-i#ouc-j) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body.ordering-process :is(.next-step-forward,.next-step-finish):not(#ouc-a#ouc-b#ouc-c#ouc-d#ouc-e#ouc-f#ouc-g#ouc-h#ouc-i#ouc-j)::after{border-color:#fff!important}
 
 /* 2. checkout: back */
 html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-back:not(#ouc-a#ouc-b#ouc-c#ouc-d#ouc-e#ouc-f#ouc-g#ouc-h#ouc-i#ouc-j){
-  border:0!important;background:none!important;box-shadow:none!important;color:#164194!important;-webkit-text-fill-color:#164194!important;
+  border:0!important;background:none!important;box-shadow:none!important;color:#0642a1!important;-webkit-text-fill-color:#0642a1!important;
   font-weight:600!important;text-transform:none!important;letter-spacing:0!important}
 html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-back:not(#ouc-a#ouc-b#ouc-c#ouc-d#ouc-e#ouc-f#ouc-g#ouc-h#ouc-i#ouc-j):hover{text-decoration:underline!important;text-underline-offset:3px!important}
 

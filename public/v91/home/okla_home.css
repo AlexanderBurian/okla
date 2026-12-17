@@ -11,7 +11,7 @@
 }
 /* Desktop product cards: canonical CTA and hover. */
 @media(min-width:992px){
-html body.type-index #content .okla-slider-shell{--ok89-ink:#0642A1;--ok89-hover:#eaf3fc;}
+html body.type-index #content .okla-slider-shell{--ok89-ink:#0642A1;--ok89-hover:#e6ebf2;}
 
 html body.type-index #content .okla-slider-shell .okla-slider-track>.product{isolation:isolate!important;overflow:visible!important;}
 html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p,
@@ -28,7 +28,7 @@ html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p:
 }
 html body.type-index #content .okla-slider-shell .okla-slider-track>.product:hover .p::after,
 html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p:focus-within::after{
- border-color:#E0E0E0!important;box-shadow:0 4px 12px rgba(0,0,0,.08)!important;
+ border-color:#e5e5e5!important;box-shadow:0 4px 12px rgba(0,0,0,.08)!important;
 }
 
 html body.type-index #content .okla-slider-shell .product .ratings-wrapper .ok89-decor-stars{
@@ -104,7 +104,7 @@ html body.type-index #content .okla-slider-shell .product .ratings-wrapper .ok89
   html body.type-index #content .okla-slider-shell .product .p-tools form{justify-content:center!important;align-items:center!important
   }
   html body.type-index #content .okla-slider-shell .okla-slider-track>.product .p::after{
-    inset:0 -5px -28px -5px!important;border-radius:9px!important;pointer-events:none!important
+    inset:0 -5px -28px -5px!important;border-radius:8px!important;pointer-events:none!important
   }
   html body.type-index #content .okla-slider-shell .okla-slider-track>.product:hover .p::after,
   html body.type-index #content .okla-slider-shell .okla-slider-track>.product:focus-within .p::after{

@@ -94,7 +94,7 @@
   }
   html.okla-desktop-sticky body #header .header-top>.search form.search-form fieldset {
     padding:2px!important;
-    border-radius:7px!important;
+    border-radius:8px!important;
   }
   html.okla-desktop-sticky body #header .header-top>.search form.search-form input.query-input {
     min-height:0!important;

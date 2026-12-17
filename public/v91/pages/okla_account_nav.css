@@ -25,7 +25,7 @@
     column-gap:15px!important;
     min-height:52px!important;
     padding:10px 12px!important;
-    border-radius:9px!important;
+    border-radius:8px!important;
     font-size:15px!important;
     line-height:1.3!important;
   }
@@ -69,7 +69,7 @@ html.okla-acc-polished body .okla-acc-shell__main #content > .content-inner{
 }
 /* ============ ROOT CAUSE of the double line (proven) ============
    1) legacy/v53/zapati_firsthalf.js: `#content-wrapper aside.sidebar.sidebar-left
-      {border-right:1px solid #d5dbe3!important}` – specificity (1,2,1).
+      {border-right:1px solid #cdd2da!important}` – specificity (1,2,1).
    2) okla_sidebar.css: `html body #content-wrapper aside.sidebar.sidebar-left
       {width/max-width/flex:250.75px!important}` – specificity (1,2,3), ≥992px.
    V125 squeezes that sidebar into a 220px grid column with class-only rules
@@ -107,12 +107,12 @@ html body #okla-acc-pop{display:none}
   /* The menu button at the top of the account content. */
   html body .okla-acc-trigger{
     display:flex!important;align-items:center;gap:11px;width:100%;box-sizing:border-box;
-    margin:0 0 18px;padding:13px 16px;border:1px solid var(--oks-line,#dfe3e8);border-radius:11px;
+    margin:0 0 18px;padding:13px 16px;border:1px solid var(--oks-line,#e6ebf2);border-radius:11px;
     background:#fff;color:#173a5b;font:700 14.5px/1.2 "Open Sans",Arial,sans-serif;cursor:pointer;
     -webkit-tap-highlight-color:transparent;
   }
-  html body .okla-acc-trigger:active{background:#f5f6f8}
-  html body .okla-acc-trigger__ic{display:grid;place-items:center;width:24px;height:24px;flex:none;color:var(--oks-soft-ink,#063f99)}
+  html body .okla-acc-trigger:active{background:#eef0f3}
+  html body .okla-acc-trigger__ic{display:grid;place-items:center;width:24px;height:24px;flex:none;color:var(--oks-soft-ink,#0642a1)}
   html body .okla-acc-trigger__ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   html body .okla-acc-trigger__label{flex:1 1 auto;text-align:left}
   html body .okla-acc-trigger__chev{flex:none;color:#6f8192}
@@ -127,7 +127,7 @@ html body #okla-acc-pop{display:none}
   html body #okla-acc-pop .okla-acc-pop__panel{
     position:absolute!important;top:0!important;bottom:0!important;right:0!important;left:0!important;
     width:100%!important;max-width:100%!important;box-sizing:border-box!important;overflow:auto!important;
-    background:#fff!important;box-shadow:-3px 0 16px #152f4a36!important;
+    background:#fff!important;box-shadow:-3px 0 16px #172e4d36!important;
     transform:translateX(100%);transition:transform .34s cubic-bezier(.22,1,.36,1);will-change:transform;
   }
   html body #okla-acc-pop.is-open .okla-acc-pop__panel{transform:translateX(0)}

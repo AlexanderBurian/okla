@@ -48,7 +48,7 @@ body.in-vyhledavani .okla-side-art,body.in-kontakty .okla-side-art,body.ordering
 .okla-side-price{position:absolute;z-index:2;display:inline-flex;flex-direction:column;align-items:flex-start;gap:.8cqw;
   padding:3.2cqw 5.6cqw 3.4cqw 9.8cqw;border-radius:2.8cqw;background:#ffd800;color:#0b2540;
   box-shadow:0 1.8cqw 4.4cqw rgba(11,37,64,.22),inset 0 -0.7cqw 0 rgba(0,0,0,.06);transform:rotate(-5deg);line-height:1;white-space:nowrap}
-.okla-side-price::before{content:"";position:absolute;left:3.6cqw;top:50%;width:2.9cqw;height:2.9cqw;margin-top:-1.45cqw;border-radius:50%;background:#eaf3fc;box-shadow:inset 0 .35cqw .6cqw rgba(0,0,0,.25)}
+.okla-side-price::before{content:"";position:absolute;left:3.6cqw;top:50%;width:2.9cqw;height:2.9cqw;margin-top:-1.45cqw;border-radius:50%;background:#e6ebf2;box-shadow:inset 0 .35cqw .6cqw rgba(0,0,0,.25)}
 .okla-side-price__label{font-size:4.3cqw;font-weight:700;letter-spacing:0;opacity:.85}
 .okla-side-price__value{font-size:11.8cqw;letter-spacing:-.02em}
 /* where each tag sits */
@@ -88,7 +88,7 @@ html body .okla-side-art--pod:not(#osp-a#osp-b#osp-c#osp-d){transform:none!impor
 .okla-side-art--pod .okla-side-pod__title{display:block;color:#fff;font:800 min(8cqw,30px)/1.15 "Open Sans",Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 14px rgba(0,30,90,.25)}
 .okla-side-art--pod .okla-side-pod__sub{display:block;color:#e3f1fd;font:400 min(4.4cqw,17px)/1.35 "Open Sans",Arial,sans-serif;text-wrap:balance}
 /* "Kup teď": a real button - yellow, pointer, lighter when pointed at, pressed down when clicked, a focus ring */
-.okla-side-art--pod a.okla-side-pod__btn{display:inline-flex;align-items:center;justify-content:center;margin-top:min(1.8cqw,8px);height:min(10.6cqw,44px);padding:0 min(6.6cqw,26px);border-radius:min(1.8cqw,8px);background:#ffd400;color:#0b2540;-webkit-text-fill-color:#0b2540;font:800 min(4.7cqw,17px)/1 "Open Sans",Arial,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:0 6px 18px rgba(0,30,90,.3);transition:background-color .15s ease,transform .1s ease,box-shadow .15s ease;pointer-events:auto}
+.okla-side-art--pod a.okla-side-pod__btn{display:inline-flex;align-items:center;justify-content:center;margin-top:min(1.8cqw,8px);height:min(10.6cqw,44px);padding:0 min(6.6cqw,26px);border-radius:min(1.8cqw,8px);background:#ffd538;color:#0b2540;-webkit-text-fill-color:#0b2540;font:800 min(4.7cqw,17px)/1 "Open Sans",Arial,sans-serif;white-space:nowrap;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none;box-shadow:0 6px 18px rgba(0,30,90,.3);transition:background-color .15s ease,transform .1s ease,box-shadow .15s ease;pointer-events:auto}
 .okla-side-art--pod a.okla-side-pod__btn:hover{background:#ffe033;box-shadow:0 8px 22px rgba(0,30,90,.36)}
 .okla-side-art--pod a.okla-side-pod__btn:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(0,30,90,.3)}
 .okla-side-art--pod a.okla-side-pod__btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -132,9 +132,9 @@ html.okla-measure-pod:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f#osp-g),html.okla-
 @media(min-width:992px){
   html body .okla-side-art.okla-side-art--promo:not(#oksa-x#oksa-y#oksa-z){transform:none!important;clip-path:none!important;overflow:visible!important}
   .okla-side-art--promo .okla-promo{position:relative;height:100%;container-type:size;pointer-events:none}
-  .okla-side-art--promo .okla-promo__head{position:absolute;left:0;right:0;top:0;height:24%;display:flex;flex-direction:column;padding:4cqw 4cqw 4cqw;border-radius:2cqw;background:#ffd400;box-sizing:border-box;pointer-events:auto}
+  .okla-side-art--promo .okla-promo__head{position:absolute;left:0;right:0;top:0;height:24%;display:flex;flex-direction:column;padding:4cqw 4cqw 4cqw;border-radius:2cqw;background:#ffd538;box-sizing:border-box;pointer-events:auto}
   .okla-side-art--promo .okla-promo__kicker{flex:none;display:block;margin:0 0 3.4cqw;color:#0b2540;font:800 7.6cqw/1 "Open Sans",Arial,sans-serif;letter-spacing:.3em;text-indent:.3em;text-align:center}
-  .okla-side-art--promo .okla-promo__plate{flex:1 1 auto;display:flex;padding:0 2.6cqw 2.6cqw;background:repeating-linear-gradient(-45deg,#ffd400 0 2.6cqw,#0b2540 2.6cqw 5.2cqw);box-sizing:border-box}
+  .okla-side-art--promo .okla-promo__plate{flex:1 1 auto;display:flex;padding:0 2.6cqw 2.6cqw;background:repeating-linear-gradient(-45deg,#ffd538 0 2.6cqw,#0b2540 2.6cqw 5.2cqw);box-sizing:border-box}
   .okla-side-art--promo .okla-promo__title{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:0 2cqw;background:#0b2540;color:#fff;font:800 15cqw/.95 "Open Sans",Arial,sans-serif;letter-spacing:-.035em;text-align:center}
   .okla-side-art--promo .okla-promo__items{position:absolute;left:0;right:0;top:25%;bottom:14%;display:flex;flex-direction:column;justify-content:center;gap:9cqw}
   .okla-side-art--promo .okla-promo__row{display:flex;justify-content:space-between;align-items:flex-start}
@@ -146,10 +146,10 @@ html.okla-measure-pod:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f#osp-g),html.okla-
   .okla-side-art--promo .okla-promo__img{display:block;max-width:100%;max-height:27cqh;width:auto;height:auto;filter:drop-shadow(0 6px 10px rgba(11,37,64,.2));transition:transform .2s ease}
   .okla-side-art--promo .okla-promo__row .okla-promo__pic{max-width:100%}
   .okla-side-art--promo .okla-promo__item--3 .okla-promo__img{max-width:96cqw;max-height:25cqh}
-  .okla-side-art--promo .okla-promo__price{position:absolute;top:-9px;right:-8px;z-index:4;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 7px;border-radius:12px;background:#ffd400;box-shadow:0 2px 8px rgba(11,37,64,.22);font:800 13px/1 "Open Sans",Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;box-sizing:border-box}
+  .okla-side-art--promo .okla-promo__price{position:absolute;top:-9px;right:-8px;z-index:4;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 7px;border-radius:12px;background:#ffd538;box-shadow:0 2px 8px rgba(11,37,64,.22);font:800 13px/1 "Open Sans",Arial,sans-serif;letter-spacing:-.01em;white-space:nowrap;box-sizing:border-box}
   .okla-side-art--promo .okla-promo__item--3 .okla-promo__price{right:auto;left:-8px}
   .okla-side-art--promo .okla-promo__price .okla-side-price__value{font:inherit;letter-spacing:inherit}
-  .okla-side-art--promo a.okla-promo__btn{position:absolute;left:10%;right:10%;top:87%;height:7%;display:flex;align-items:center;justify-content:center;border-radius:2.5cqw;background:#ffd400;color:#0b2540;-webkit-text-fill-color:#0b2540;font:800 8.6cqw/1 "Open Sans",Arial,sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 4px 12px rgba(11,37,64,.16);pointer-events:auto;cursor:pointer;transition:background-color .15s ease,transform .1s ease}
+  .okla-side-art--promo a.okla-promo__btn{position:absolute;left:10%;right:10%;top:87%;height:7%;display:flex;align-items:center;justify-content:center;border-radius:2.5cqw;background:#ffd538;color:#0b2540;-webkit-text-fill-color:#0b2540;font:800 8.6cqw/1 "Open Sans",Arial,sans-serif;white-space:nowrap;text-decoration:none;box-shadow:0 4px 12px rgba(11,37,64,.16);pointer-events:auto;cursor:pointer;transition:background-color .15s ease,transform .1s ease}
   .okla-side-art--promo a.okla-promo__btn:hover{background:#ffe033}
   .okla-side-art--promo a.okla-promo__btn:active{transform:translateY(1px)}
   .okla-side-art--promo a:focus-visible{outline:2px solid var(--oks-blue,#0859d8);outline-offset:2px;border-radius:6px}

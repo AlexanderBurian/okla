@@ -14,13 +14,13 @@ html body #footer,
 html body #okla-footer-shell,
 html body .oka-contact,
 html body .okla-rich{
-  font-family:'Open Sans',Arial,sans-serif!important;
+  font-family:"Open Sans",Arial,sans-serif!important;
 }
 html body *:not(svg):not(.fa):not(.fas):not(.far):not(.fab):not(.material-icons):not(.material-symbols-outlined):not([class^="icon-"]):not([class*=" icon-"]):not([class^="shp-icon"]):not([class*=" shp-icon"]){
-  font-family:'Open Sans',Arial,sans-serif!important;
+  font-family:"Open Sans",Arial,sans-serif!important;
 }
 html body :is(input,textarea,select,button)::placeholder{
-  font-family:'Open Sans',Arial,sans-serif!important;
+  font-family:"Open Sans",Arial,sans-serif!important;
 }
 /* Sections whose styles live in the shop's own HTML (the homepage "Novinky" block, the warranty box) name the old
    typeface with ID selectors - they get Open Sans too. */
@@ -39,7 +39,7 @@ html body #content#content#content .okn-heading *:not(svg),
 html body #content#content#content #okla-warranty *:not(svg),
 html body #content#content#content #okla-warranty-strip *:not(svg),
 html body #content#content#content .okla-warranty-strip *:not(svg){
-  font-family:'Open Sans',Arial,sans-serif!important;
+  font-family:"Open Sans",Arial,sans-serif!important;
 }
 /* Explicitly counter old, more-specific Roboto / Segoe declarations. */
 html body .oka-contact :is(h1,h2,h3,h4,h5,h6,p,a,button,span,div),
@@ -47,7 +47,7 @@ html body .okla-rich :is(h1,h2,h3,h4,h5,h6,p,a,button,span,div),
 html body #okla-footer-shell :is(h1,h2,h3,h4,h5,h6,p,a,button,span,div),
 html body #content .products-block .product :is(a,button,span,strong),
 html body #content .okla-slider-shell .product :is(a,button,span,strong){
-  font-family:'Open Sans',Arial,sans-serif!important;
+  font-family:"Open Sans",Arial,sans-serif!important;
 }
 /* Restrict the black text override to CTAs confirmed to have green backgrounds.
    Do not recolor Okla's blue add-to-cart buttons. */
@@ -55,7 +55,7 @@ html body .okla-green-cta,
 html body .okla-green-cta:is(:hover,:focus,:active),
 html body .okla-green-cta :is(span,strong,b,small),
 html body .okla-green-cta:is(:hover,:focus,:active) :is(span,strong,b,small){
-  color:#101010!important;
-  -webkit-text-fill-color:#101010!important;
+  color:#111111!important;
+  -webkit-text-fill-color:#111111!important;
   text-shadow:none!important;
 }

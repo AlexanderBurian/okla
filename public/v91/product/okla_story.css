@@ -17,7 +17,7 @@
    Highlighted words: .os-grad (and its old variants) are plain Okla blue; no gradients.
    Panels that would only repeat other parts of the page (similar products, FAQ) are not part of it. */
 
-html body #content .os{--os-ink:#1d1d1f;--os-grey:#6e6e73;--os-card:#f5f5f7;--os-r:28px;max-width:1180px!important;margin:0 auto!important;padding:8px 0 24px!important;color:var(--os-ink)!important;font-size:17px!important;line-height:1.6!important;text-align:left!important;-webkit-font-smoothing:antialiased}
+html body #content .os{--os-ink:#1d1d1f;--os-grey:#6e6e73;--os-card:#eef0f3;--os-r:28px;max-width:1180px!important;margin:0 auto!important;padding:8px 0 24px!important;color:var(--os-ink)!important;font-size:17px!important;line-height:1.6!important;text-align:left!important;-webkit-font-smoothing:antialiased}
 html body #content .os :where(section){padding:0;border:0;background:none;box-shadow:none}
 html body #content .os h2,html body #content .os h3,html body #content .os h4{margin:0!important;padding:0!important;border:0!important;color:inherit!important;font-weight:700!important;letter-spacing:-.022em!important;background:none;text-align:inherit!important}
 html body #content .os p{margin:0 0 14px!important;color:inherit!important;font-size:inherit!important;line-height:inherit!important}
@@ -74,7 +74,7 @@ html body #content .os-steps{border-radius:var(--os-r)!important;border:1px soli
 html body #content .os-steps h3,html body #content .os-specs h3,html body #content .os-box h3{font-size:28px!important}
 html body #content .os-steps ol{counter-reset:os}
 html body #content .os-steps li{counter-increment:os;display:grid!important;grid-template-columns:44px minmax(0,1fr);gap:14px;font-size:16px;line-height:1.55}
-html body #content .os-steps li::before{content:counter(os)!important;display:flex!important;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#2496dc;color:#fff;font-weight:700;font-size:15px}
+html body #content .os-steps li::before{content:counter(os)!important;display:flex!important;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#0094e7;color:#fff;font-weight:700;font-size:15px}
 
 /* parameters */
 html body #content .os-specs dl{margin:0!important;border-top:1px solid #e5e5ea}
@@ -116,7 +116,7 @@ html body #content .os-section-title p{max-width:720px;color:var(--os-grey)!impo
 @media (max-width:640px){html body #content .os-clips{grid-template-columns:minmax(0,1fr)}}
 /* lists: ticks (split cards), chips (text cards), facts (guides) */
 html body #content .os-ticks li{position:relative;padding-left:30px!important;font-size:16px;line-height:1.5}
-html body #content .os-ticks li::before{content:""!important;position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#2496dc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+html body #content .os-ticks li::before{content:""!important;position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:#0094e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
 html body #content .os-chips{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px}
 html body #content .os-chips li{padding:8px 14px!important;border-radius:999px;background:#fff!important;font-size:14px;line-height:1.35;color:var(--os-ink)}
 html body #content .os-card--text{min-height:0;justify-content:flex-start}

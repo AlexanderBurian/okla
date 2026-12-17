@@ -11,6 +11,6 @@ html body:is(.in-login,.in-registrace) .okla-login-social>a:hover,html body:is(.
 html body:is(.in-login,.in-registrace) .okla-login-social>a:active{background:#f3f9fe!important}
 html body:is(.in-login,.in-registrace) .okla-login-social svg{width:24px!important;height:24px!important;display:block!important}
 /* A provider we have no brand icon for just shows its name. */
-html body:is(.in-login,.in-registrace) .okla-login-social>a.okla-social-btn--text{color:#1a1a1a!important;font:600 13px/1.2 "Open Sans",Arial,sans-serif!important}
+html body:is(.in-login,.in-registrace) .okla-login-social>a.okla-social-btn--text{color:#1d1d1f!important;font:600 13px/1.2 "Open Sans",Arial,sans-serif!important}
 /* Hide the shop's own single Seznam button and the "nebo" divider it sat under. */
 html body:is(.in-login,.in-registrace) .okla-login-native-hidden{display:none!important}

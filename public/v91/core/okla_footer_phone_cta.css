@@ -1,5 +1,5 @@
 /* Praha on the footer's map in the same white as the other regions */
-html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path.is-prague:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){fill:#e6e8ec!important}
+html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path.is-prague:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){fill:#e5e5ea!important}
 /* "Jazyk webu" moved under the first column (PC): room above it */
 @media(min-width:992px){html body #okla-footer-links .okla-lang-head.okla-lang-head--left:not(#ofl-a#ofl-b#ofl-c){margin-top:26px!important}}
 #okla-fpc .okla-fpc__title{display:block;margin:0 0 6px;color:#0b2540;font:700 18px/1.25 "Open Sans",Arial,sans-serif}
@@ -34,10 +34,10 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__re
 
 /* phones: the footer on a quiet light grey, its lowest part (the copyright) lighter under a hairline - no heavy grey band */
 @media(max-width:991px){
-  html body #footer :is(#okla-footer-shell,#okla-footer-content,#okla-footer-links,.footer-rows,.custom-footer,.container:not(.footer-bottom)):not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){background-color:#f3f5f8!important}
+  html body #footer :is(#okla-footer-shell,#okla-footer-content,#okla-footer-links,.footer-rows,.custom-footer,.container:not(.footer-bottom)):not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){background-color:#eef0f3!important}
   /* the pick-up map one step darker than the light grey, so its regions still read */
-  html body #footer #okla-footer-shell .okla-footer-map .okla-footer-map__regions path:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){fill:#e3e7ed!important;stroke:#f3f5f8!important}
-  html body #footer #okla-footer-shell .footer-bottom:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){background:#fafbfc!important;background-image:none!important;border-top-color:#e1e5eb!important}
+  html body #footer #okla-footer-shell .okla-footer-map .okla-footer-map__regions path:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){fill:#e6ebf2!important;stroke:#eef0f3!important}
+  html body #footer #okla-footer-shell .footer-bottom:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8#ofz9#ofz10#ofz11#ofz12#ofz13#ofz14#ofz15#ofz16#ofz17#ofz18){background:#fbfbfb!important;background-image:none!important;border-top-color:#e6ebf2!important}
   /* the room under the footer (kept free for the bottom bar) in the same grey */
-  html body footer#footer:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8){box-shadow:0 120px 0 0 #fafbfc!important}
+  html body footer#footer:not(#ofz1#ofz2#ofz3#ofz4#ofz5#ofz6#ofz7#ofz8){box-shadow:0 120px 0 0 #fbfbfb!important}
 }

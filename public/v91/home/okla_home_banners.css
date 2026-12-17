@@ -55,7 +55,7 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
  /* Compact neutral pagination: dots for waiting banners, a long pill for the
     banner that is playing now. */
  .okla-hero__dots{position:relative;z-index:4;align-items:center;justify-content:center;gap:8px;margin-top:8px;min-height:11px}
- .okla-hero__dots button{display:block;flex:0 0 9px;width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#c3cbd5;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease}
+ .okla-hero__dots button{display:block;flex:0 0 9px;width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#cdd2da;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease}
  .okla-hero__dots button[aria-current="true"]{flex-basis:42px;width:42px;background:#aeb9c5;box-shadow:none;transform:none}
  .okla-hero__dots button:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
  /* the dots stay small, but a finger hits them: an invisible 32 px tall target around each */
@@ -91,7 +91,7 @@ html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!im
   html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__lead{line-height:1.45!important}
   html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__cta{height:48px!important;padding:0 28px!important;margin-top:10px!important;font-size:16px!important}
   html body.type-index #content .okla-hero__dots:not(#okhb-a){gap:12px!important;margin-top:18px!important;margin-bottom:0!important;min-height:14px!important}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a) button{flex:0 0 14px!important;width:14px!important;height:14px!important;background:#c3cbd5!important}
+  html body.type-index #content .okla-hero__dots:not(#okhb-a) button{flex:0 0 14px!important;width:14px!important;height:14px!important;background:#cdd2da!important}
   html body.type-index #content .okla-hero__dots:not(#okhb-a) button[aria-current="true"]{flex-basis:64px!important;width:64px!important;background:#aeb9c5!important}
 }
 @media (min-width:768px){

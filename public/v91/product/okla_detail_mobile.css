@@ -27,7 +27,7 @@
   html body.ok89-detail #content #okla-v74-more {
     display: flex !important; align-items: center !important; justify-content: center !important; gap: 7px !important;
     width: 100% !important; min-height: 42px !important; margin: 12px 0 25px !important; padding: 9px 12px !important;
-    border: 0 !important; border-radius: 4px !important; background: transparent !important; color: #0646ab !important;
+    border: 0 !important; border-radius: 4px !important; background: transparent !important; color: #0642a1 !important;
     font: 700 13px/1.35 "Open Sans", Arial, sans-serif !important; text-align: center !important; cursor: pointer !important;
   }
   html body.ok89-detail #content #okla-v74-more svg {
@@ -37,7 +37,7 @@
 
   /* 5. Header: one simple gradient, in every state, with no extra band below it */
   html body.ok89-detail #header#header #okla-v61-header#okla-v61-header {
-    background: linear-gradient(180deg, #eaf3fc 0%, #ffffff 100%) !important; box-shadow: none !important;
+    background: linear-gradient(180deg, #e6ebf2 0%, #ffffff 100%) !important; box-shadow: none !important;
   }
   html body.ok89-detail #header#header #okla-v61-header#okla-v61-header::after { content: none !important; display: none !important; }
 

@@ -32,7 +32,7 @@
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h)>.okm61-bottom-action>.okla-tb-count{
     position:absolute!important;right:auto!important;bottom:auto!important;
     display:block!important;min-width:18px!important;height:18px!important;margin:0!important;padding:0 5px!important;box-sizing:border-box!important;
-    border:2px solid #fff!important;border-radius:9px!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+    border:2px solid #fff!important;border-radius:8px!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
     font:700 10px/14px "Open Sans",Arial,sans-serif!important;text-align:center!important;transform:none!important;box-shadow:none!important
   }
   html.okla-tb-on body #okla-v61-bottom:not(#obb-a#obb-b#obb-c#obb-d#obb-e#obb-f#obb-g#obb-h)>.okm61-bottom-action>.okla-tb-count[hidden]{display:none!important}
@@ -55,10 +55,10 @@
    about 20 px in a 22 px box, #505050, 11 px under the bar's top edge, nothing behind them; the names 12 px, a shade
    darker, 7 px under the pictogram; the current item (and the one pressed or pointed at) turns Okla blue, its name bold */
 @media(max-width:767px){
-  html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l){border-top:1px solid #e6e6e6!important;box-shadow:0 -2px 6px rgba(0,0,0,.035)!important}
-  html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l)>.okm61-bottom-action{justify-content:flex-start!important;gap:4px!important;padding:9px 0 0!important;color:#505050!important;-webkit-text-fill-color:#505050!important}
+  html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l){border-top:1px solid #e5e5e5!important;box-shadow:0 -2px 6px rgba(0,0,0,.035)!important}
+  html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l)>.okm61-bottom-action{justify-content:flex-start!important;gap:4px!important;padding:9px 0 0!important;color:#4d4d4d!important;-webkit-text-fill-color:#4d4d4d!important}
   html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l)>.okm61-bottom-action>svg{box-sizing:border-box!important;width:22px!important;height:22px!important;padding:0!important;border-radius:0!important;
-    fill:currentColor!important;stroke:none!important;color:#505050!important;background:none!important;transition:color .15s ease!important}
+    fill:currentColor!important;stroke:none!important;color:#4d4d4d!important;background:none!important;transition:color .15s ease!important}
   html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l)>.okm61-bottom-action>span{font:500 12px/15px "Open Sans",Arial,sans-serif!important;color:#454545!important;-webkit-text-fill-color:#454545!important;transition:color .15s ease!important}
   html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l)>.okm61-bottom-action:is(.is-active,.is-panel,:hover,:active,:focus-visible)>svg{color:var(--oks-blue,#0859d8)!important;background:none!important}
   html.okla-tb-on body #okla-v61-bottom:not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l)>.okm61-bottom-action:is(.is-active,.is-panel,:hover,:active,:focus-visible)>span{color:var(--oks-blue,#0859d8)!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important}
@@ -67,7 +67,7 @@
 }
 /* while a panel (Katalog / Menu) is open only its item is blue: the page's own item goes back to the plain colours */
 @media(max-width:767px){
-  html.okla-tb-on body #okla-v61-bottom:has(>.okm61-bottom-action.is-panel):not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l#obd-m)>.okm61-bottom-action.is-active:not(.is-panel)>svg{color:#505050!important}
+  html.okla-tb-on body #okla-v61-bottom:has(>.okm61-bottom-action.is-panel):not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l#obd-m)>.okm61-bottom-action.is-active:not(.is-panel)>svg{color:#4d4d4d!important}
   html.okla-tb-on body #okla-v61-bottom:has(>.okm61-bottom-action.is-panel):not(#obd-a#obd-b#obd-c#obd-d#obd-e#obd-f#obd-g#obd-h#obd-i#obd-j#obd-k#obd-l#obd-m)>.okm61-bottom-action.is-active:not(.is-panel)>span{color:#454545!important;-webkit-text-fill-color:#454545!important;font-weight:500!important}
 }
 /* the narrowest phones: the names a pixel smaller, so "Objednávky" stays whole */

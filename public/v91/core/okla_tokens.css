@@ -6,23 +6,23 @@
   --oks-blue:#0859d8;            /* the logo blue: links, arrows of the product rows, the menu's active item */
   --oks-blue-hover:#0751c6;
   --oks-attn:#0571de;            /* what should catch the eye (buy buttons, the Dostupnost ribbon): a mix of #0094e7 and the logo blue, white text 4.75:1 */
-  --oks-attn-hover:#0461c4;
+  --oks-attn-hover:#0462c4;
   /* the one hover of empty (outlined) buttons and tiles: a soft blue field with deep blue text */
   --oks-soft:#d9e4f9;
-  --oks-soft-ink:#063f99;
+  --oks-soft-ink:#0642a1;
   /* the one background of the shop's coloured bands and banners (category banner, adviser band, hero cut-outs):
      navy on the left, the bright blue, a fresh teal in the far corner */
   --oks-grad:linear-gradient(131deg,#00227b 0%,#0440b7 35%,#285af0 68%,#06bbc2 100%);
   --oks-grad-flat:#0440b7;       /* the same band where a gradient cannot be drawn */
   /* text (as on Alza) */
-  --oks-ink:#212121;
+  --oks-ink:#1d1d1f;
   --oks-ink-2:#6e6e6e;
   --oks-navy:#00275a;
   --oks-red:#c51718;
-  --oks-green:#398000;
+  --oks-green:#2f800a;
   --oks-amber:#b35400;
   /* surfaces */
-  --oks-line:#dfe3e8;            /* the 1 px frame of the white islands */
+  --oks-line:#e6ebf2;            /* the 1 px frame of the white islands */
   --oks-island-edge:0 0 7px rgba(0,0,0,.16); /* the white islands' edge (as on Alza): no line, a soft neutral shadow on every side */
   --oks-tile:#eef0f3;            /* a grey tile (the menu's subcategories and products) */
   --oks-tile-hover:#e6ebf2;
@@ -31,8 +31,8 @@
   /* chips (row filters, category sorting, facets): Alza's filter chips - white pill, grey line, dark text; the picked
      one pale blue with a navy line (the line drawn inside, so nothing moves) */
   --oks-chip-h:34px;
-  --oks-chip-line:#c8cfd8;
-  --oks-chip-hover:#f3f5f8;
+  --oks-chip-line:#cdd2da;
+  --oks-chip-hover:#eef0f3;
   --oks-chip-on-bg:#e8f0fc;
   --oks-chip-on-line:#1d3c78;
   --oks-chip-font:500 13.5px/1 "Open Sans",Arial,sans-serif;

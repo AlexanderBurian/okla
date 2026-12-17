@@ -11,8 +11,8 @@ html body.in-kosik .okla-coupon__title strong{font-weight:800}
 
 html body.in-kosik .okla-coupon__input{height:44px;border:0;border-radius:999px;background:#fff;color:#0b2540;}
 html body.in-kosik .okla-coupon__input::placeholder{color:#6b7280}
-html body.ordering-process .cart-header::before{top:65px;border-radius:3px;background-image:none;}
-html body.ordering-process .cart-header::after{top:65px;border-radius:3px;background-image:none;}
+html body.ordering-process .cart-header::before{top:65px;border-radius:4px;background-image:none;}
+html body.ordering-process .cart-header::after{top:65px;border-radius:4px;background-image:none;}
 html body.ordering-process .cart-header .step::before{border-width:4px;border-style:solid;}
 html body.in-kosik .cart-header .step-1::before,html body.in-krok-1 .cart-header .step-2::before,html body.in-krok-2 .cart-header .step-3::before{animation:none}
 html body.in-krok-1 .cart-header .step-1::before,html body.in-krok-2 .cart-header .step-1::before,html body.in-krok-2 .cart-header .step-2::before{box-shadow:none}

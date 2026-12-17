@@ -22,7 +22,7 @@
     margin:0 0 12px!important;font:800 26px/1.25 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;text-align:center!important;letter-spacing:-.2px!important;
   }
   html.okla-os-login-combo body:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f#ofc-g#ofc-h) #content#content#content .okla-os-lookup__intro{
-    margin:0 0 22px!important;font:400 15px/1.55 "Open Sans",Arial,sans-serif!important;color:#3d4b5f!important;text-align:center!important;
+    margin:0 0 22px!important;font:400 15px/1.55 "Open Sans",Arial,sans-serif!important;color:#3a4557!important;text-align:center!important;
   }
   html.okla-os-login-combo body:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f#ofc-g#ofc-h) #content#content#content .okla-os-lookup__form{gap:16px!important}
   html.okla-os-login-combo body:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f#ofc-g#ofc-h) #content#content#content .okla-os-field{gap:7px!important}
@@ -65,5 +65,5 @@
   }
   html.okla-os-pure-login body:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f#ofc-g#ofc-h) #content#content#content .content-inner h1{font-size:26px!important}
   /* "Přihlásit přes" and the social buttons: quieter */
-  html:is(.okla-os-login-combo,.okla-os-pure-login) body:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f#ofc-g#ofc-h) #content#content#content .social-login-buttons :is(a,button){border-radius:8px!important;border-color:var(--oks-line,#dfe3e8)!important}
+  html:is(.okla-os-login-combo,.okla-os-pure-login) body:not(#ofc-a#ofc-b#ofc-c#ofc-d#ofc-e#ofc-f#ofc-g#ofc-h) #content#content#content .social-login-buttons :is(a,button){border-radius:8px!important;border-color:var(--oks-line,#e6ebf2)!important}
 }

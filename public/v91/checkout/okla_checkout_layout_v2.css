@@ -15,7 +15,7 @@
     align-items:start!important;column-gap:0!important;row-gap:0!important;
     /* the card's inner padding: the right panel reaches its right edge */
     margin-right:-20px!important;
-    background:linear-gradient(to right,transparent calc(100% - 340px),#e6ebf2 calc(100% - 340px),#e6ebf2 calc(100% - 339px),#f5f6f8 calc(100% - 339px))!important;
+    background:linear-gradient(to right,transparent calc(100% - 340px),#e6ebf2 calc(100% - 340px),#e6ebf2 calc(100% - 339px),#eef0f3 calc(100% - 339px))!important;
   }
 
   /* --- step 1: items left, summary + buttons right --- */

@@ -6,7 +6,7 @@ html.okla-gal-open okla-ai-chat{display:none!important}
 .okla-gal[hidden]{display:none!important}
 .okla-gal:focus{outline:none}
 
-.okla-gal__bar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 20px;background:#f5f6f8;color:#0b2540}
+.okla-gal__bar{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px;padding:0 20px;background:#eef0f3;color:#0b2540}
 .okla-gal__logo{justify-self:start;display:block;height:30px;width:auto}
 .okla-gal__count{min-width:60px;text-align:center;font-size:16px;font-weight:700;letter-spacing:.02em;color:#0b2540}
 .okla-gal .okla-gal__close{justify-self:end;display:grid;place-items:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#0b2540;cursor:pointer;box-shadow:none}
@@ -34,7 +34,7 @@ html.okla-gal-open okla-ai-chat{display:none!important}
 .okla-gal .okla-gal__thumb img{display:block;width:100%!important;height:100%!important;min-width:0;min-height:0;max-width:none;max-height:none;object-fit:contain}
 /* they are buttons: the shop's own button states (a grey fill and frame on hover, focus, press) must not reach them */
 html body .okla-gal button.okla-gal__thumb:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f),html body .okla-gal button.okla-gal__thumb:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):hover,html body .okla-gal button.okla-gal__thumb:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):focus,html body .okla-gal button.okla-gal__thumb:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):active{border:1px solid transparent!important;background:#fff!important;box-shadow:none!important;transform:none!important;transition:none!important}
-html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f),html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):hover,html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):focus,html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):active{border-color:#5b6b80!important}
+html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f),html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):hover,html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):focus,html body .okla-gal button.okla-gal__thumb.is-active:not(#ogt-a#ogt-b#ogt-c#ogt-d#ogt-e#ogt-f):active{border-color:#56657a!important}
 .okla-gal .okla-gal__thumb:focus-visible{outline:2px solid var(--oks-blue,#0859d8);outline-offset:2px}
 /* centred when the row fits, scrolls from the first one when it does not */
 .okla-gal .okla-gal__thumb:first-child{margin-left:auto}
@@ -62,7 +62,7 @@ html body #content .p-detail .p-image{cursor:zoom-in}
 html body #content .p-detail .p-image button.okla-pnav{display:none!important}
 @media(max-width:767px){
   html body #content .p-detail .p-image:not(#okla-pn-a#okla-pn-b){position:relative!important}
-  html body #content .p-detail .p-image button.okla-pnav:not(#okla-pn-a#okla-pn-b){position:absolute!important;top:50%!important;z-index:5!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:0!important;min-height:0!important;margin:-19px 0 0!important;padding:0!important;border:1px solid var(--oks-line,#dfe3e8)!important;border-radius:50%!important;background:rgba(255,255,255,.95)!important;box-shadow:0 1px 4px rgba(16,24,40,.12)!important;color:#0b2540!important;-webkit-tap-highlight-color:transparent;cursor:pointer}
+  html body #content .p-detail .p-image button.okla-pnav:not(#okla-pn-a#okla-pn-b){position:absolute!important;top:50%!important;z-index:5!important;display:grid!important;place-items:center!important;width:38px!important;height:38px!important;min-width:0!important;min-height:0!important;margin:-19px 0 0!important;padding:0!important;border:1px solid var(--oks-line,#e6ebf2)!important;border-radius:50%!important;background:rgba(255,255,255,.95)!important;box-shadow:0 1px 4px rgba(16,24,40,.12)!important;color:#0b2540!important;-webkit-tap-highlight-color:transparent;cursor:pointer}
   html body #content .p-detail .p-image button.okla-pnav--prev:not(#okla-pn-a#okla-pn-b){left:2px!important;right:auto!important}
   html body #content .p-detail .p-image button.okla-pnav--next:not(#okla-pn-a#okla-pn-b){right:2px!important;left:auto!important}
   html body #content .p-detail .p-image button.okla-pnav:not(#okla-pn-a#okla-pn-b):active{background:#eef0f3!important}

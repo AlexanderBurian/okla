@@ -29,7 +29,7 @@ html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#o
 @media(max-width:767px){html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){margin-top:12px!important;margin-bottom:22px!important}}
 
 /* the footer: on phones a very light grey ground; on PC the strip under its line (the copyright) very light grey */
-@media(max-width:991px){html body #footer :is(#okla-footer-shell,.footer-bottom,#okla-footer-content):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fdfdfe!important}}
+@media(max-width:991px){html body #footer :is(#okla-footer-shell,.footer-bottom,#okla-footer-content):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#fbfbfb!important}}
 
 /* (the newsletter field's own hover drew a 2 px border - now the same 1 px edge + 1 px inside as every field; the
    newsroom's borderless search fields get the 2 px inside) */
@@ -42,8 +42,8 @@ html body .okla-newsroom :is(input,select):is(:hover,:focus,:focus-visible):not(
    their blue edge comes on hover and while typing) ===== */
 html body #content :is(.ok97-review-summary,.ok97-review-block,.ok97-review-empty):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important}
 html body #content .ok97-review-form:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#eef0f3!important}
-html body #content :is(.oka-c-form__inner,.oka-stat,.okla-rk__step,.okla-rk__consent,.okla-rk__actions):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#f5f6f8!important}
-html body #content .ohb-checklist li:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#f5f6f8!important}
+html body #content :is(.oka-c-form__inner,.oka-stat,.okla-rk__step,.okla-rk__consent,.okla-rk__actions):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#eef0f3!important}
+html body #content .ohb-checklist li:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#eef0f3!important}
 html body #content :is(.ok97-review-form,.oka-c-form__inner,.okla-rk__step,.okla-rk__consent) :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:transparent!important;background:#fff!important}
 
 /* Okla's green (#2f800a, the shop owner's choice) for every green thing: stock, "added to cart", success marks */
@@ -89,12 +89,12 @@ html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#
 html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n)::before,html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n)::after{content:none!important;display:none!important}
 html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n) img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;margin:0!important;padding:6px!important;box-sizing:border-box!important;
   object-fit:contain!important;border:2px solid transparent!important;border-radius:12px!important;box-shadow:none!important;transition:border-color .15s ease!important}
-html body #content a.p-thumbnail.highlighted:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n) img{border-color:#5b6b80!important}
-html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n):not(.highlighted):hover img{border-color:#c3cbd5!important}
+html body #content a.p-thumbnail.highlighted:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n) img{border-color:#56657a!important}
+html body #content a.p-thumbnail:not(#oth-a#oth-b#oth-c#oth-d#oth-e#oth-f#oth-g#oth-h#oth-i#oth-j#oth-k#oth-l#oth-m#oth-n):not(.highlighted):hover img{border-color:#cdd2da!important}
 
 /* the header's search field: the one field with no blue edge - under the pointer and while typing it keeps its own
    light grey edge */
-html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oug-a#oug-b#oug-c#oug-d#oug-e#oug-f#oug-g#oug-h#oug-i#oug-j#oug-k#oug-l#oug-m#oug-n#oug-o#oug-p){border-color:var(--oks-line,#dfe3e8)!important;box-shadow:none!important;outline:0!important}
+html body :is(#header fieldset:has(.query-input),.okla-hsearch__form):is(:hover,:focus-within):not(#oug-a#oug-b#oug-c#oug-d#oug-e#oug-f#oug-g#oug-h#oug-i#oug-j#oug-k#oug-l#oug-m#oug-n#oug-o#oug-p){border-color:var(--oks-line,#e6ebf2)!important;box-shadow:none!important;outline:0!important}
 /* phones and tablets: the product's photo strip is 100 px high, so each tile is exactly that (it was 116 px and its
    bottom was cut off) */
 @media(max-width:991px){

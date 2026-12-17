@@ -8,7 +8,7 @@
    float:none!important;
    border:0!important;
    isolation:isolate!important;
-   background:#0646ab!important;
+   background:#0642a1!important;
    color:#fff!important;
    box-shadow:0 5px 16px rgba(25,64,125,.09)!important;
  }
@@ -37,7 +37,7 @@
    max-width:100%!important;
    margin:0 0 14px!important;
    font:400 12.5px/1.5 "Open Sans",Arial,sans-serif!important;
-   color:#eaf3fc!important;
+   color:#e6ebf2!important;
    opacity:1!important;
    visibility:visible!important;
  }
@@ -135,7 +135,7 @@
    margin:0!important;
    box-sizing:border-box!important;
    border:1px solid rgba(255,255,255,.45)!important;
-   border-radius:9px!important;
+   border-radius:8px!important;
    background:#fff!important;
    color:#0649b2!important;
    font:700 11px/1.25 "Open Sans",Arial,sans-serif!important;
