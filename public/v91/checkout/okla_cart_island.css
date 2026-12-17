@@ -131,7 +131,6 @@
 @media (min-width:1024px){
   html body.in-krok-1 #content#content .cart-inner:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:grid!important;grid-template-columns:minmax(0,1fr) 360px!important;gap:0!important;
     width:calc(100% + 40px)!important;max-width:none!important;margin:24px -20px 24px!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;
-    outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important;
     background:linear-gradient(to right,#fff calc(100% - 360px),#e6ebf2 calc(100% - 360px),#e6ebf2 calc(100% - 359px),#fff calc(100% - 359px))!important}
   html body.in-krok-1 #content#content .cart-inner :is(#checkoutSidebar,#checkoutSidebar>.cart-content,#checkoutSidebar .order-summary,#summary-box):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:contents!important}
   /* the left: the step's own content, then the recap */
@@ -156,10 +155,6 @@
   html body.in-krok-1 #content#content .cart-inner>.okla-step-help:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
 }
 
-/* the order steps' islands on PC (the cart, its suggestions, step 2): a firm outline - the light one was lost on the blue */
-@media (min-width:1024px){
-  html body:is(.in-kosik,.in-krok-1,.in-krok-2) #content#content .cart-inner:not(.cart-empty):not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n){outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important}
-}
 /* the recap's delivery and payment with the site's own pictograms (okla_picto.js: the truck and the card - dark solid
    shapes, navy), not line icons */
 html body.ordering-process #content#content .okla-recap-card .recapitulation-shipping-billing:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l#oci-m#oci-n)::before{background:#0b2540!important;background-image:none!important;border:0!important;border-radius:0!important;
@@ -254,7 +249,6 @@ html body.in-krok-2 #content#content .okla-recap-card .order-recapitulation .rec
    cards, edges or lines of their own inside (phones unchanged) ===== */
 @media (min-width:1024px){
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t){display:block!important;width:calc(100% + 40px)!important;max-width:none!important;margin:24px -20px 24px!important;padding:0!important;border:0!important;border-radius:16px!important;overflow:hidden!important;
-    outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important;
     background:linear-gradient(to right,#fff calc(100% - 360px),#e6ebf2 calc(100% - 360px),#e6ebf2 calc(100% - 359px),#fff calc(100% - 359px))!important}
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t) #order-form{margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
   html body.in-krok-2 #content#content .cart-inner:not(#ok3-a#ok3-b#ok3-c#ok3-d#ok3-e#ok3-f#ok3-g#ok3-h#ok3-i#ok3-j#ok3-k#ok3-l#ok3-m#ok3-n#ok3-o#ok3-p#ok3-q#ok3-r#ok3-s#ok3-t) #order-form>.cart-row{display:grid!important;grid-template-columns:minmax(0,1fr) 360px!important;align-items:stretch!important;margin:0!important;padding:0!important}
@@ -382,10 +376,9 @@ html body.in-kosik #content#content .cart-inner:not(.cart-empty):not(#ocs-a#ocs-
 }
 
 /* PC: the empty cart the same island as the full one - as wide (20 px past the content on each side), the same
-   rounding, the same fine outline and soft shadow, the same room above */
+   rounding, the same room above */
 @media (min-width:992px){
   html body.in-kosik #content#content :is(.cart-inner.cart-empty,.cart-inner:has(.okla-cart-empty)):not(#oce-a#oce-b#oce-c#oce-d#oce-e#oce-f#oce-g#oce-h#oce-i#oce-j#oce-k#oce-l#oce-m#oce-n#oce-o#oce-p#oce-q#oce-r#oce-s#oce-t#oce-u#oce-v){
     width:calc(100% + 40px)!important;max-width:none!important;margin:8px -20px 24px!important;box-sizing:border-box!important;
-    border:0!important;border-radius:16px!important;background:#fff!important;
-    outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important;box-shadow:0 1px 3px rgba(11,37,64,.06)!important}
+    border:0!important;border-radius:16px!important;background:#fff!important;}
 }

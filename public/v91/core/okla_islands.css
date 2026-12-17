@@ -29,12 +29,12 @@
   /* the islands */
   html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c),
   html body.type-index #content#content>#okla-cat-circles:not(#okis-a#okis-b#okis-c),
-  html body.type-index #content#content>#okla-deals:not(#okis-a#okis-b#okis-c),
+  html body.type-index #content#content>:is(#okla-deals,#okla-flipper):not(#okis-a#okis-b#okis-c),
   html body.type-index #content#content>#okla-news-v55:not(#okis-a#okis-b#okis-c),
   html body.type-index #content#content>#okla-signin-strip:not(#okis-a#okis-b#okis-c){background:#fff!important;border:0!important;border-radius:8px!important;box-sizing:border-box!important}
   html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c){padding:0 0 4px!important}
   html body.type-index #content#content>#okla-cat-circles:not(#okis-a#okis-b#okis-c){padding:24px 20px!important}
-  html body.type-index #content#content>#okla-deals:not(#okis-a#okis-b#okis-c){padding:16px!important}
+  html body.type-index #content#content>:is(#okla-deals,#okla-flipper):not(#okis-a#okis-b#okis-c){padding:16px!important}
   html body.type-index #content#content>#okla-news-v55:not(#okis-a#okis-b#okis-c){padding:24px 24px 28px!important}
   html body.type-index #content#content>#okla-news-v55:not(#okis-a#okis-b#okis-c) .okn-bottom{top:31px!important;right:24px!important}
   html body.type-index #content#content>#okla-signin-strip:not(#okis-a#okis-b#okis-c){padding:22px 28px!important}
@@ -57,7 +57,7 @@
   /* soft shadows under the islands (like DATART): a thin one, mostly below; joined islands carry it only on their
      lower part, so the seam stays invisible */
   html body #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c),
-  html body.type-index #content#content>:is(.banners-row,#okla-cat-circles,#okla-deals,#okla-news-v55,#okla-warranty):not(#okis-a#okis-b#okis-c),
+  html body.type-index #content#content>:is(.banners-row,#okla-cat-circles,#okla-deals,#okla-flipper,#okla-news-v55,#okla-warranty):not(#okis-a#okis-b#okis-c),
   html body.type-index #content#content>.homepage-group-title+.okla-slider-shell:not(#okis-a#okis-b#okis-c),
   html body #footer #okla-footer-shell:not(#okis-a#okis-b#okis-c#okis-d){box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important}
   html body.type-index #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c){box-shadow:none!important}
@@ -147,57 +147,6 @@ html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#o
    not shown; error notes stay */
 html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){display:none!important}
 
-/* PC: every island has the same fine grey outline as the category's content (1px var(--oks-line,#dfe3e8), okla_sidebar_clean.css; on the sign-in and sign-up pages around their card) - an
-   outline (no change of size, drawn above the content, so a banner reaching the edge does not hide it); an island made
-   of two parts (a heading over its slider, the banners over the category circles) is cut where they meet, so the
-   outline runs around both as one */
-@media(min-width:992px){
-  html body:not(.type-index):not(.type-category):not(.ordering-process):not(.in-login):not(.in-registrace) #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g),
-  html body #content :is(#okla-deals,#okla-warranty,#okla-signin-strip,#okla-news-v55,#okla-brands-v1,.okla-campaign__card--lilygo):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important}
-  /* the order status page (Shoptet serves it with the sign-in page's classes): its white island outlined too */
-  html body.in-login #content:has(>.okla-order-status):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important}
-  /* the sign-in and sign-up pages: their white card outlined like every island */
-  html body.in-login #content:not(:has(>.okla-order-status))>.content-inner:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g),html body.in-registrace #content>.content-inner:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important}
-  /* the category: the white island holding the sidebar and the content - its outline on the content's own border */
-  /* (drawn by a layer over the island's own content: the outline alone was painted under the grey sidebar, so the
-     island had no line on its left) */
-  html body.type-category #content-wrapper .content-wrapper-in:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:0!important;position:relative!important}
-  html body.type-category #content-wrapper .content-wrapper-in:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g)::after{content:""!important;position:absolute!important;inset:0!important;z-index:6!important;border:1px solid var(--oks-line,#e6ebf2)!important;border-radius:inherit!important;pointer-events:none!important}
-  /* the cart (PC): its island and the suggestions island under it outlined like every island */
-  html body.in-kosik #content .cart-inner:not(.cart-empty):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important}
-  /* two-part islands: the upper part without its bottom line, the lower part without its top line; the lower part
-     (2px over the upper one) is cut 1px inside its top so no sliver of its shadow shows at fractional zoom */
-  html body.type-index #content#content>:is(.homepage-group-title,.banners-row):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g),
-  html body #footer #okla-footer-shell:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline:1px solid var(--oks-line,#e6ebf2)!important;outline-offset:0!important;clip-path:inset(-12px -12px 0 -12px)!important}
-  /* no line where a heading meets its row: outlines are painted above everything, so cut at the join they could still
-     show as a thin grey line (with the page zoomed on laptops, a fraction of a pixel). The heading and its row draw
-     their frame themselves instead - the heading's without a bottom edge, the row's without a top edge - and no outline */
-  html body #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l),html body #content#content>.homepage-group-title+.okla-slider-shell:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){outline:0!important;position:relative!important}
-  html body #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){clip-path:inset(-12px -12px 0 -12px)!important}
-  html body #content#content>.homepage-group-title+.okla-slider-shell:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){clip-path:inset(1px -12px -12px -12px)!important;top:-2px!important;z-index:3!important}
-  html body #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l)::after{content:''!important;position:absolute!important;inset:-1px -1px 0 -1px!important;width:auto!important;height:auto!important;margin:0!important;border:1px solid var(--oks-line,#e6ebf2)!important;border-bottom:0!important;border-radius:8px 8px 0 0!important;background:none!important;pointer-events:none!important;z-index:3!important;display:block!important}
-  /* the two parts' shadows still met under the heading as a thin grey line (laptops, page zoomed): the heading's last
-     4 px are painted white over them */
-  html body #content#content>.homepage-group-title:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l)::before{content:''!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;height:4px!important;margin:0!important;border:0!important;background:#fff!important;pointer-events:none!important;z-index:5!important;display:block!important}
-  html body #content#content>.homepage-group-title+.okla-slider-shell:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l)::before{content:''!important;position:absolute!important;inset:0 -1px -1px -1px!important;width:auto!important;height:auto!important;margin:0!important;border:1px solid var(--oks-line,#e6ebf2)!important;border-top:0!important;border-radius:0 0 8px 8px!important;background:none!important;pointer-events:none!important;z-index:3!important;display:block!important}
-  /* the hero banner and the category circles under it: the same - no line under the banner's dots; and the banner
-     reaches the island's very edge (it covers the frame by 1 px at the sides and the top, the frame being drawn under
-     it, so no light column shows between the dark banner and the page; no shadow of its own either - its soft light-blue
-     halo looked like a missing pixel) */
-  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l),html body.type-index #content#content>.banners-row+#okla-cat-circles:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){outline:0!important;position:relative!important}
-  /* each part's shadow cut where they meet (it fell onto the other part as a line); the lower part lies 2 px over the
-     upper one, so its white covers the join even at a fraction of a pixel */
-  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){clip-path:inset(-12px -12px 0 -12px)!important}
-  html body.type-index #content#content>.banners-row+#okla-cat-circles:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){clip-path:inset(1px -12px -12px -12px)!important;top:-2px!important;z-index:3!important}
-  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){overflow:visible!important}
-  html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l)::after{content:''!important;position:absolute!important;inset:-1px -1px 0 -1px!important;margin:0!important;border:1px solid var(--oks-line,#e6ebf2)!important;border-bottom:0!important;border-radius:8px 8px 0 0!important;background:none!important;pointer-events:none!important;z-index:0!important;display:block!important}
-  html body.type-index #content#content>.banners-row+#okla-cat-circles:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l)::before{content:''!important;position:absolute!important;inset:0 -1px -1px -1px!important;margin:0!important;border:1px solid var(--oks-line,#e6ebf2)!important;border-top:0!important;border-radius:0 0 8px 8px!important;background:none!important;pointer-events:none!important;z-index:3!important;display:block!important}
-  html body.type-index #content#content>.banners-row #carousel .okla-hero:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){position:relative!important;z-index:1!important;margin:-1px -1px 0!important;width:calc(100% + 2px)!important;max-width:none!important;border-radius:8px 8px 0 0!important;box-shadow:none!important}
-  /* the upper part is drawn over the lower one, so the lower part's top line (cut at a fraction of a pixel) never shows through at the join */
-  html body.type-index #content#content>:is(.homepage-group-title,.banners-row):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){z-index:2!important}
-  html body.type-index #content#content>:is(.homepage-group-title+.okla-slider-shell,.banners-row+#okla-cat-circles):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){outline-offset:0!important}
-}
-
 /* PC: a little more air between the homepage islands - 26 px (it was 21 px, and the bands and the deal cards had their
    own); the gap under the menu (above the hero) and the joins of two-part islands stay as they are */
 @media(min-width:992px){
@@ -218,15 +167,10 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
   /* with the breadcrumbs row between: that row 16 px higher, so the island starts at the same place */
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c#okis-d){margin-top:-16px!important}
 }
-/* phones: more air between the homepage's blocks too (30 px), and the two white blocks that melted into the page - the
-   LILYGO promo card and the sign-in strip - get a light outline */
+/* phones: more air between the homepage's blocks too (30 px) */
 @media(max-width:767px){
   html body.type-index #content#content>*:not(.okla-hsearch):not(h1):not(.banners-row):not(#okla-cat-circles):not(#okla-v61-dots):not(#okla-v61-categories):not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i){margin-top:30px!important}
   html body.type-index #content#content>.homepage-group-title+*:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l#okis-m#okis-n#okis-o){margin-top:0!important}
-  html body.type-index #content #okla-promo-deals .okla-campaign__card--lilygo:not(#okis-a#okis-b#okis-c#okis-d#okis-e),
-  html body.type-index #content #okla-signin-strip:not(#okis-a#okis-b#okis-c#okis-d#okis-e){border:1px solid var(--oks-line,#e6ebf2)!important}
-  /* the brands island: the same line as the sign-in strip (its shadow alone was too faint) */
-  html body.type-index #content #okla-brands-v1:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g){box-sizing:border-box!important}
 }
 
 /* phones: the warranty strip is the manul and the button only - on a short grey strip the manul (a little smaller)
@@ -239,8 +183,6 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l) .okla-warranty-button{width:auto!important;min-width:210px!important;margin:0 auto!important}
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l) .okla-warranty-button::before{right:auto!important;left:50%!important;transform:translateX(-50%)!important;width:118px!important;height:114px!important}
 }
-/* the frame above is drawn 1 px outside the row (::before at -1px): the row's tab arrows cover it, no light line beside them (okla_card.css) */
-html body #content#content>.homepage-group-title+.okla-slider-shell{--oks-edge:1px}
 /* product pages: the breadcrumb starts where the product does (the photo's left edge, 44 px inside the island), not at
    the island's edge */
 @media(min-width:992px){
@@ -253,8 +195,3 @@ html body #footer:not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#
 html body #footer :is(#okla-footer-shell,#okla-footer-content,#okla-footer-links,.footer-bottom,.container,.footer-rows,.custom-footer):not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24){background:#fbfbfb!important;background-color:#fbfbfb!important}
 }
 
-/* PC: an island holding a row of products has its fine outline on its own outermost pixel (not 1 px outside it), so
-   the blue arrow tabs at the island's edge cover it and meet the page directly - no grey sliver beside them */
-@media(min-width:992px){
-  html body #content-wrapper.content-wrapper:has(.okla-slider-controls):not(#oae31#oae32#oae33#oae34#oae35#oae36#oae37#oae38#oae39#oae40#oae41#oae42#oae43#oae44#oae45#oae46#oae47#oae48#oae49#oae50#oae51#oae52#oae53#oae54#oae55#oae56#oae57#oae58#oae59#oae60){outline-offset:-1px!important}
-}

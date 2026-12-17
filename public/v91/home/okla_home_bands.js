@@ -118,7 +118,7 @@
   if(where==='news')return main.querySelector(':scope>#okla-news-v55');
   var n=+String(where).replace('row','')||2,h=main.querySelectorAll(':scope>.homepage-group-title');return h.length>=n?h[n-1]:null;
  }
- function before(node,r){var n=node.nextElementSibling;while(n&&n!==r&&/^(okla-deals|okla-signin-strip|okla-promo-deals)$/.test(n.id))n=n.nextElementSibling;return n===r}
+ function before(node,r){var n=node.nextElementSibling;while(n&&n!==r&&/^(okla-deals|okla-flipper|okla-signin-strip|okla-promo-deals)$/.test(n.id))n=n.nextElementSibling;return n===r}
  function mount(B){
   if(document.getElementById(B.id))return true;
   var circles=document.getElementById('okla-cat-circles');if(!circles||!circles.parentNode)return false;

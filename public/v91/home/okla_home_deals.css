@@ -2,50 +2,50 @@
    cards across the full content width, a bright deep blue with a faint line pattern, a big heading in the site's
    font (Open Sans 800), a big product, the price line and a small white
    button. Phones: the cards scroll sideways. */
-html body.type-index #content #okla-deals:not(#okd-a#okd-b){
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b){
   display:block!important;width:auto!important;margin:8px 0 40px!important;padding:0!important;overflow:visible!important;
   border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;
 }
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-track{
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-track{
   display:grid!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 48px)/4)!important;gap:16px!important;
   margin:0!important;padding:0!important;overflow-x:auto!important;overscroll-behavior-inline:contain!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important;
 }
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-track::-webkit-scrollbar{display:none!important}
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-card{
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-track::-webkit-scrollbar{display:none!important}
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-card{
   position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;aspect-ratio:272/346!important;margin:0!important;padding:16px 16px 18px!important;overflow:hidden!important;
   border:0!important;border-radius:6px!important;color:#081d3a!important;scroll-snap-align:start!important;box-shadow:none!important;
   background:#eef0f3!important;
 }
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-title{
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-title{
   margin:0!important;padding:0!important;
   font:700 clamp(26px,2.2vw,32px)/1.1 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;
 }
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-claim{margin:4px 0 0!important;padding:0!important;color:var(--oks-blue,#0859d8)!important;font:600 clamp(15px,1.25vw,17px)/1.25 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important}
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-image{position:relative!important;display:block!important;flex:1 1 auto!important;min-height:150px!important;margin:14px 0 14px!important;text-decoration:none!important}
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-image img{
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-claim{margin:4px 0 0!important;padding:0!important;color:var(--oks-blue,#0859d8)!important;font:600 clamp(15px,1.25vw,17px)/1.25 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important}
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-image{position:relative!important;display:block!important;flex:1 1 auto!important;min-height:150px!important;margin:14px 0 14px!important;text-decoration:none!important}
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-image img{
   position:absolute!important;inset:0!important;display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;margin:auto!important;object-fit:contain!important;
   filter:drop-shadow(0 10px 12px rgba(8,29,58,.18))!important;
 }
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-copy{min-height:0!important;margin:0 0 14px!important;padding:0!important;color:#3f4b59!important;font:400 14px/1.4 "Open Sans",Arial,sans-serif!important}
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-copy strong{white-space:nowrap!important}
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-button{
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-copy{min-height:0!important;margin:0 0 14px!important;padding:0!important;color:#3f4b59!important;font:400 14px/1.4 "Open Sans",Arial,sans-serif!important}
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-copy strong{white-space:nowrap!important}
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-button{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;width:max-content!important;height:32px!important;min-height:0!important;margin:0!important;padding:0 14px!important;
   border:0!important;
   font:700 12.5px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;box-shadow:none!important;transition:background-color .15s ease!important;
 }
-html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-button:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:3px!important}
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-button:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:3px!important}
 @media(hover:hover){
-  html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-button:hover{background:var(--oks-blue,#0859d8)!important}
+  html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-button:hover{background:var(--oks-blue,#0859d8)!important}
 }
 @media(max-width:991px){
-  html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-track{grid-auto-columns:calc((100% - 16px)/2)!important}
+  html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-track{grid-auto-columns:calc((100% - 16px)/2)!important}
 }
 @media(max-width:767px){
-  html body.type-index #content #okla-deals:not(#okd-a#okd-b){margin:4px -14px 30px!important}
-  html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-track{grid-auto-columns:minmax(250px,74vw)!important;gap:12px!important;padding:0 14px!important;scroll-padding-inline:14px!important}
-  html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-card{aspect-ratio:auto!important;height:400px!important}
-  html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-title{font-size:27px!important}
-  html body.type-index #content #okla-deals:not(#okd-a#okd-b) .okd-claim{font-size:15px!important}
+  html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b){margin:4px -14px 30px!important}
+  html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-track{grid-auto-columns:minmax(250px,74vw)!important;gap:12px!important;padding:0 14px!important;scroll-padding-inline:14px!important}
+  html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-card{aspect-ratio:auto!important;height:400px!important}
+  html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-title{font-size:27px!important}
+  html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b) .okd-claim{font-size:15px!important}
 }
 
 /* the sign-in strip (guests only), Best Buy style. PC: account pictogram + heading + the benefits on one plain line +
@@ -91,4 +91,4 @@ html body.type-index #content #okla-signin-strip:not(#oks-a#oks-b) .oks-btn:focu
 }
 
 /* no zoom on the product pictures, in any state */
-html body.type-index #content #okla-deals:not(#okd-a#okd-b#okd-c) .okd-image img{transform:none!important;transition:none!important}
+html body.type-index #content :is(#okla-deals,#okla-flipper):not(#okd-a#okd-b#okd-c) .okd-image img{transform:none!important;transition:none!important}
