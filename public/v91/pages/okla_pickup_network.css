@@ -1,27 +1,32 @@
-/* OKLA – /prodejni-sit/ "Výdejní místa a boxy" (okla_pickup_network.js): the site's look - navy text, Okla blue, light
+/* OKLA – /prodejni-sit/ "Výdejní místa a boxy": texts written in Shoptet (Stránky > Prodejní síť), the map
+   drawn by okla_pickup_network.js. The site's look - navy text, Okla blue, light
    grey only where it helps, Open Sans; calm like a shop's pickup map (filter column, plain list, map) and three carrier
    cards with real photos. No small capital labels, no icon tiles.
    (Generated from a template: every rule starts with the page's root and a 4-id guard.) */
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){display:block!important;margin:0!important;padding:44px 36px 56px!important;color:#111!important;font-family:"Open Sans",Arial,sans-serif!important;text-align:left!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){display:block!important;margin:0!important;padding:0 36px 56px!important;color:#111!important;font-family:"Open Sans",Arial,sans-serif!important;text-align:left!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) *{box-sizing:border-box}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3,p,ul,li,fieldset,legend){margin:0;padding:0;border:0;background:none;letter-spacing:0;list-style:none}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3)::before,html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(h1,h2,h3)::after,html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) li::before{content:none!important;display:none!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 
 /* the page uses the whole white island: the CMS text column (.content-inner, max 800px, centred) is lifted here only */
-html.okla-pn-page body #content .content-inner:not(#okpn5#okpn6#okpn7#okpn8){max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+html:has(.okpn) body #content .content-inner:not(#okpn5#okpn6#okpn7#okpn8){max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
 
 /* head */
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head{max-width:860px;margin:0 0 48px}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head h1{margin:0 0 28px!important;color:#111!important;font:700 34px/1.2 "Open Sans",Arial,sans-serif!important;text-align:left!important}
+/* the page's title (Shoptet's h1) */
+html body #content .pageArticleDetail:not(#okpn1#okpn2#okpn3#okpn4):has(.okpn)>header{max-width:932px;padding:44px 36px 0}
+html body #content .pageArticleDetail:not(#okpn1#okpn2#okpn3#okpn4):has(.okpn)>header h1{margin:0 0 28px!important;color:#111!important;font:700 34px/1.2 "Open Sans",Arial,sans-serif!important;text-align:left!important}
+html body #content .pageArticleDetail:not(#okpn1#okpn2#okpn3#okpn4):has(.okpn)>header h1::before,html body #content .pageArticleDetail:not(#okpn1#okpn2#okpn3#okpn4):has(.okpn)>header h1::after{content:none!important;display:none!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks{display:grid;gap:22px}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks li{display:flex;align-items:flex-start;gap:12px;color:#111;font:400 15.5px/1.5 "Open Sans",Arial,sans-serif}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks li[hidden]{display:none}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-dot{flex:0 0 8px;width:8px;height:8px;margin:8px 0 0;border-radius:50%;background:var(--oks-blue,#0859d8)}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks li{position:relative;padding-left:20px;color:#111;font:400 15.5px/1.5 "Open Sans",Arial,sans-serif}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks li::after{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:50%;background:var(--oks-blue,#0859d8)}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-checks b{font-weight:600}
 
 /* finder */
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-finder{position:relative;border:1px solid var(--oks-line,#dfe3e8);border-radius:12px;background:#fff;scroll-margin-top:90px}
+/* until the map is drawn */
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-finder__wait{padding:40px 18px;color:#555;font:400 15px/1.5 "Open Sans",Arial,sans-serif;text-align:center}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search{position:relative;display:flex;align-items:center;gap:10px;height:56px;margin:0;padding:0 18px;border-bottom:1px solid var(--oks-line,#dfe3e8)}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search[hidden]{display:none}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search>svg{flex:0 0 20px;width:20px;height:20px;color:#555;stroke-width:2.2}
@@ -104,7 +109,7 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__body{display:
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card h3{margin:0 0 16px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) :is(.okpn-chip,.okpn-card__t,.okpn-radio,.okpn-sugg button):is(:hover,:focus,:active){background:none!important;box-shadow:none!important;opacity:1!important;transform:none!important;filter:none!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-item:not(.is-sel):is(:hover,:focus,:active){background:none!important}
-html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__t{display:inline-flex;align-items:center;height:40px;margin:0;padding:0;border:0;background:none;color:#111;font:700 18px/1.3 "Open Sans",Arial,sans-serif;cursor:pointer;text-align:left}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__t{display:inline-flex;text-decoration:none;align-items:center;height:40px;margin:0;padding:0;border:0;background:none;color:#111;font:700 18px/1.3 "Open Sans",Arial,sans-serif;cursor:pointer;text-align:left}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__t:focus-visible{outline:2px solid var(--oks-blue,#0859d8);outline-offset:4px}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__logo{display:block;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important;filter:none!important;transform:none!important;scale:none!important}
 html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card--zas .okpn-card__logo{height:32px!important}
@@ -119,8 +124,9 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__price{color:#
 
 /* tablet and phone */
 @media(max-width:991px){
-  html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){padding:24px 4px 40px!important}
-  html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-head h1{font-size:28px!important}
+  html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4){padding:0 4px 40px!important}
+  html body #content .pageArticleDetail:not(#okpn1#okpn2#okpn3#okpn4):has(.okpn)>header{padding:24px 4px 0}
+  html body #content .pageArticleDetail:not(#okpn1#okpn2#okpn3#okpn4):has(.okpn)>header h1{font-size:28px!important}
   html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-body{grid-template-columns:1fr;min-height:0}
   html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-side{display:flex;flex-wrap:wrap;gap:14px 24px;padding:14px 16px;border-right:0;border-bottom:1px solid var(--oks-line,#dfe3e8);border-radius:0}
   html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4):not(.is-own) .okpn-side{border-radius:12px 12px 0 0}

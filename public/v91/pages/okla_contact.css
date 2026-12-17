@@ -2,11 +2,11 @@
    on the right plain text tiles with a thin border and two small cards with one button each; then a grey band of
    quick links with outline icons. Below: the form beside the operator's details and the common questions (the
    shop's one FAQ look). Thin 1px borders, small radii, no shadows, no gradients, no hover effects.
-   Rendered by okla_contact.js on /kontakt/. */
+   The content and the form are Shoptet's own (Stránky > Kontakt, with #FORM[code=contact]#); this only lays them out. */
 
 html body #content .oka-contact{--ink:#1d252c;--mut:#51606f;--line:#cdd2da;--band:#eef0f3;--blue:var(--oks-blue,#0859d8);display:block;max-width:none;margin:0;padding:58px 56px 60px;color:var(--ink);background:#fff;text-align:left}
 html body #content .oka-contact *,html body #content .oka-contact *::before,html body #content .oka-contact *::after{box-sizing:border-box}
-html body #content .oka-contact :is(h1,h2,h3,p,dl,dt,dd,label,figure){margin:0;padding:0}
+html body #content .oka-contact :is(h1,h2,h3,p,label,figure,fieldset){margin:0;padding:0}
 html body #content .oka-contact a{color:var(--blue);text-decoration:none}
 html body #content .oka-contact .oka-c-h2{font-size:24px!important;line-height:1.25!important;font-weight:700!important;letter-spacing:0!important;text-align:left!important;margin:0 0 26px!important}
 html body #content .oka-contact .oka-c-h3{font-size:19px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;color:var(--ink)!important;text-align:left!important;margin:0 0 20px!important}
@@ -14,7 +14,7 @@ html body #content .oka-contact .oka-c-h3{font-size:19px!important;line-height:1
 /* top: heading and cut-out photo | tiles and the two cards */
 html body #content .oka-contact .oka-c-top{display:grid;grid-template-columns:312px minmax(0,1fr);gap:0 104px;align-items:start}
 /* the page title stays for search engines and screen readers, not on screen (the phone stands there alone) */
-html body #content .oka-contact .oka-c-intro h1{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+html body #content .pageArticleDetail:has(.oka-contact)>header{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
 /* the phone reaches down behind the grey band, which covers its lower part (like Best Buy's photo) */
 html body #content .oka-contact .oka-c-intro{position:relative;z-index:1}
 html body #content .oka-contact .oka-c-photo{display:block;width:100%;margin:4px 0 -150px;background:none;border-radius:0}
@@ -27,7 +27,6 @@ html body #content .oka-contact .oka-c-ask{display:flex;flex-direction:column;al
 html body #content .oka-contact .oka-c-ask h3{font-size:19px!important;line-height:1.3!important;font-weight:700!important;letter-spacing:0!important;margin:0 0 20px!important}
 html body #content .oka-contact .oka-c-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border:0;border-radius:4px;background:var(--blue);color:#fff!important;font-size:14px;font-weight:700;line-height:1;text-decoration:none!important;cursor:pointer;box-shadow:none;white-space:nowrap}
 html body #content .oka-contact .oka-c-ask .oka-c-btn{width:100%}
-html body #content .oka-contact .oka-c-btn--wide{width:100%;height:46px;font-size:15px}
 
 /* the quick links: a soft grey band across the whole width of the content card (edge to edge of the white island, not
    across the window), with even room above and below */
@@ -39,24 +38,30 @@ html body #content .oka-contact .oka-c-line .oka-c-wheel{fill:var(--band)}
 /* form + operator */
 html body #content .oka-contact .oka-c-bottom{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;align-items:start;margin:0 0 56px}
 html body #content .oka-contact .oka-c-form{scroll-margin-top:110px}
-html body #content .oka-contact .oka-c-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-html body #content .oka-contact .oka-c-field{display:flex;flex-direction:column;gap:6px;margin:0 0 16px}
-html body #content .oka-contact .oka-c-field label{font-size:14px;font-weight:700;color:var(--ink)}
-html body #content .oka-contact .oka-c-field :is(input,select,textarea){height:44px;padding:0 12px;border:1px solid var(--line)!important;border-radius:4px!important;background:#fff!important;font-size:15px;color:var(--ink);box-shadow:none}
-html body #content .oka-contact .oka-c-field textarea{height:auto;min-height:140px;padding:11px 12px;line-height:1.55;resize:vertical}
-html body #content .oka-contact .oka-c-field :is(input,select,textarea):focus{outline:none;border-color:var(--blue)!important;box-shadow:0 0 0 1px var(--blue)}
-html body #content .oka-contact .oka-c-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 18px;color:var(--mut);font-size:13.5px;line-height:1.45;cursor:pointer}
-html body #content .oka-contact .oka-c-consent input{flex:0 0 18px;width:18px;height:18px;margin:1px 0 0;cursor:pointer}
-html body #content .oka-contact .oka-c-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
-html body #content .oka-contact .oka-c-form__status{min-height:20px;margin:12px 0 0;font-size:14px;font-weight:600}
-html body #content .oka-contact .oka-c-form__status:empty{display:none}
-html body #content .oka-contact .oka-c-form__status.is-success{color:#238048}
-html body #content .oka-contact .oka-c-form__status.is-error{color:#c0344a}
-html body #content .oka-contact .oka-c-form__status a{color:inherit;text-decoration:underline}
+/* Shoptet's own contact form (#FORM[code=contact]#), in the look of the page */
+html body #content .oka-contact .oka-c-form>p:empty{display:none}
+html body #content .oka-contact .oka-c-form p:not(.label){margin:0 0 18px;font-size:15px;line-height:1.55;color:var(--mut)}
+html body #content .oka-contact .oka-c-form form{width:auto!important;max-width:none!important;margin:0!important;float:none!important}
+html body #content .oka-contact .oka-c-form fieldset{border:0;min-width:0}
+html body #content .oka-contact .oka-c-form .form-group{display:flex;flex-direction:column;gap:6px;margin:0 0 16px;padding:0}
+html body #content .oka-contact .oka-c-form .smart-label-wrapper label{position:static;transform:none;margin:0;padding:0;background:none;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink);pointer-events:auto}
+html body #content .oka-contact .oka-c-form .form-control{width:100%;height:44px;padding:0 12px;border:1px solid var(--line)!important;border-radius:4px!important;background:#fff!important;font-size:15px;color:var(--ink);box-shadow:none}
+html body #content .oka-contact .oka-c-form textarea.form-control{height:auto;min-height:140px;padding:11px 12px;line-height:1.55;resize:vertical}
+html body #content .oka-contact .oka-c-form .form-control:focus{outline:none;border-color:var(--blue)!important;box-shadow:0 0 0 1px var(--blue)}
+html body #content .oka-contact .oka-c-form .form-control.short{max-width:220px}
+/* the security check: a light grey box */
+html body #content .oka-contact .oka-c-form fieldset.box{margin:4px 0 18px;padding:18px 18px 4px;border-radius:6px;background:var(--band)}
+html body #content .oka-contact .oka-c-form fieldset.box h2{margin:0 0 12px;font-size:15px!important;line-height:1.3!important;font-weight:700!important;color:var(--ink)!important;text-align:left!important}
+html body #content .oka-contact .oka-c-form fieldset.box h2::before,html body #content .oka-contact .oka-c-form fieldset.box h2::after{content:none;display:none}
+html body #content .oka-contact .oka-c-form .captcha-image img{display:block;border-radius:4px}
+html body #content .oka-contact .oka-c-form .consents .label{margin:2px 0 0;color:var(--mut);font-size:13.5px;line-height:1.45}
+html body #content .oka-contact .oka-c-form .consents .label a{text-decoration:underline}
+/* the send button: this form's own, the shop's buttons elsewhere stay as they are */
+html body #content .oka-contact .oka-c-form .submit-wrapper .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;height:46px;padding:0 16px;border:0;border-radius:4px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;line-height:1;text-transform:none;box-shadow:none}
 html body #content .oka-contact .oka-c-fact{padding:13px 0;border-top:1px solid #e6ebf2}
 html body #content .oka-contact .oka-c-fact:first-child{border-top:0;padding-top:0}
-html body #content .oka-contact .oka-c-fact dt{font-size:13.5px;font-weight:400;color:var(--mut);margin:0 0 3px}
-html body #content .oka-contact .oka-c-fact dd{font-size:15px;line-height:1.5;color:var(--ink)}
+html body #content .oka-contact .oka-c-fact__l{font-size:13.5px;font-weight:400;color:var(--mut);margin:0 0 3px}
+html body #content .oka-contact .oka-c-fact__v{font-size:15px;line-height:1.5;color:var(--ink)}
 
 /* common questions: the shop's one FAQ look (white rows, thin border, blue chevron on the left) */
 html body #content .oka-contact .oka-c-faq{max-width:900px}
@@ -74,7 +79,6 @@ html body #content .oka-contact .oka-c-faq__a{padding:0 18px 16px 48px;font-size
 @media(max-width:860px){
  html body #content .oka-contact{padding:32px 16px 40px}
  html body #content .oka-contact .oka-c-top{grid-template-columns:1fr;gap:0}
- html body #content .oka-contact .oka-c-intro h1{font-size:22px!important;margin-bottom:18px!important}
  html body #content .oka-contact .oka-c-photo{display:none}
  html body #content .oka-contact .oka-c-h2{font-size:20px!important;margin-bottom:16px!important}
  html body #content .oka-contact .oka-c-h3{font-size:18px!important;margin-bottom:14px!important}
@@ -88,7 +92,6 @@ html body #content .oka-contact .oka-c-faq__a{padding:0 18px 16px 48px;font-size
  html body #content .oka-contact .oka-c-quick:last-child{grid-column:1/-1}
  html body #content .oka-contact .oka-c-line{width:44px;height:44px}
  html body #content .oka-contact .oka-c-bottom{grid-template-columns:1fr;gap:30px;margin-bottom:40px}
- html body #content .oka-contact .oka-c-row{grid-template-columns:1fr;gap:0}
  html body #content .oka-contact .oka-c-faq__item summary{padding:12px 14px;font-size:15px}
  html body #content .oka-contact .oka-c-faq__a{padding:0 14px 14px 44px;font-size:15px}
 }
@@ -96,22 +99,21 @@ html body #content .oka-contact .oka-c-faq__a{padding:0 18px 16px 48px;font-size
  html body #content .oka-contact .oka-c-asks{grid-template-columns:1fr}
 }
 
-/* ---------------- Takeover ---------------- */
+/* ---------------- The page ---------------- */
 /* the island must not clip the full-width band on this page */
-html.okla-contact-takeover body #content-wrapper.content-wrapper:not(#okc-a#okc-b#okc-c#okc-d){overflow:visible!important;clip-path:none!important}
-html.okla-contact-takeover #content .content-inner > *:not(.oka-contact){display:none!important}
-html.okla-contact-takeover #content .content-inner{padding:0!important;max-width:none!important;width:auto!important}
-html.okla-contact-takeover .breadcrumbs,
-html.okla-contact-takeover .breadcrumbs-wrapper,
-html.okla-contact-takeover #navigation .breadcrumbs,
-html.okla-contact-takeover nav.breadcrumb,
-html.okla-contact-takeover .breadcrumb{display:none!important}
+html:has(.oka-contact) body #content-wrapper.content-wrapper:not(#okc-a#okc-b#okc-c#okc-d){overflow:visible!important;clip-path:none!important}
+html:has(.oka-contact) #content .content-inner,html:has(.oka-contact) #content .pageArticleDetail,html:has(.oka-contact) #content .pageArticleDetail>[itemprop=about]{margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
+html:has(.oka-contact) .breadcrumbs,
+html:has(.oka-contact) .breadcrumbs-wrapper,
+html:has(.oka-contact) #navigation .breadcrumbs,
+html:has(.oka-contact) nav.breadcrumb,
+html:has(.oka-contact) .breadcrumb{display:none!important}
 
 /* Contact page on phones/tablets: replace the general blue header gradient
    with the same calm grey used by the contact-page intro. */
 @media(max-width:991px){
- html.okla-contact-takeover body #header#header,
- html.okla-contact-takeover body #header#header #okla-v61-header#okla-v61-header{
+ html:has(.oka-contact) body #header#header,
+ html:has(.oka-contact) body #header#header #okla-v61-header#okla-v61-header{
   background:#eef0f3!important;
   background-color:#eef0f3!important;
   background-image:none!important;

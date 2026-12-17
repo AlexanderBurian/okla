@@ -422,8 +422,8 @@ var BUNDLES=[
  ['11-complaint','complaint',['v91/pages/okla_reklamace.css','v91/pages/okla_reklamace.js']],
  ['12-orders','orders',['v91/pages/okla_orders.css','v91/pages/okla_orders.js']],
  ['13-about','about',['v91/product/okla_story.css','v91/home/okla_home_brands.css','v91/pages/okla_about.css','v91/home/okla_home_brands.js','v91/core/okla_articles.js','v91/pages/okla_about.js']],
- ['14-how-to-buy','howToBuy',['v91/pages/okla_how_to_buy.css','v91/pages/okla_how_to_buy.js']],
- ['15-contact','contact',['v91/pages/okla_contact.css','v91/pages/okla_contact.js']],
+ ['14-how-to-buy','howToBuy',['v91/pages/okla_how_to_buy.css']],
+ ['15-contact','contact',['v91/pages/okla_contact.css']],
  ['16-account','account',['v91/pages/okla_account.css','v91/pages/okla_account.js','v91/pages/okla_account_polish.css','v91/pages/okla_account_polish.js','v91/pages/okla_account_nav.css','v91/pages/okla_account_nav.js','v91/pages/okla_account_discounts.css','v91/pages/okla_account_discounts.js']],
  /* Login and registration: social sign-in row, isolated page (logo + card) */
  ['17-sign-in','signIn',['v91/pages/okla_login_social.css','v91/pages/okla_login_social.js','v91/pages/okla_auth_pages.css','v91/pages/okla_auth_pages.js']],
@@ -577,6 +577,8 @@ window.oklaOpenAi=function(){
  var n=0;(function wait(){if(go())return;if(++n<80)setTimeout(wait,125);else location.href='/kontakt/'})();
  return true;
 };
+/* links to #okla-chat (the contact page, written in Shoptet) open the assistant */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#okla-chat"]');if(a&&window.oklaOpenAi()!==false)e.preventDefault()});
 
 /* The homepage always opens at its top: a reload restored the previous scroll position while the page was still being
    put together under the curtain (other heights), so it opened somewhere further down. (Back/forward from the browser's

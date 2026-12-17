@@ -1,5 +1,6 @@
-/* OKLA – /prodejni-sit/ "Výdejní místa a boxy": the pickup network page (takes over the empty CMS page).
-   - a short head with three check lines (the number of Zásilkovna places and the delivery price come live from the shop);
+/* OKLA – /prodejni-sit/ "Výdejní místa a boxy": the page's texts (title, check lines, carrier cards) are written in Shoptet
+   (Stránky > Prodejní síť); this script draws only what cannot be written there:
+   - the live figures in the check lines (the number of Zásilkovna places, the delivery price);
    - a finder: carrier (Zásilkovna, One by Allegro, DPD Pickup) and country (CZ, SK, HU, PL) on the left, the list of places
      and the map on the right, drawn by Okla itself (MapLibre over Shoptet's map tiles, places in clusters, the nearest
      places in the list, search by town / street / place):
@@ -7,7 +8,6 @@
        DPD Pickup (CZ, SK, HU, PL) and One Boxes by Allegro (part of DPD Pickup, Czechia only) from DPD's documented public
        export for e-shops (pickup.dpd.cz/api/getAll, see pickup.dpd.cz/integrace), loaded per country only when chosen;
        Zásilkovna abroad links to Packeta's official map, because the shop's Zásilkovna delivery covers Czechia only;
-   - three cards about the carriers.
    Loaded only on /prodejni-sit/ (the loader is at the end of core/okla_header_panels.js). */
 (function(){
  'use strict';
@@ -33,66 +33,46 @@
  var VIEW={cz:{center:[15.47,49.82],zoom:6.2},sk:{center:[19.6,48.7],zoom:6.4},hu:{center:[19.4,47.15],zoom:6.2},pl:{center:[19.3,52.05],zoom:5.4}};
 
  var T={
-  cs:{h1:'Výdejní místa a boxy',
+  cs:{
    c1n:function(n){return 'Vyzvedněte si objednávku na jednom z <b>více než '+n+' míst Zásilkovny</b> v Česku.'},
-   c1:'Vyzvedněte si objednávku na <b>výdejním místě nebo v Z-BOXu Zásilkovny</b> v Česku.',
    c2free:'<b>Doprava na výdejní místo Zásilkovny je zdarma.</b>',c2p:function(p){return 'Doprava na výdejní místo Zásilkovny za <b>'+p+'</b>.'},
-   c3:'Na mapě najdete také místa <b>DPD Pickup</b> v Česku, na Slovensku, v Maďarsku a v Polsku a <b>One Boxy od Allegra</b> v Česku. Do nich zatím nedoručujeme: objednávky z Okla.cz doručujeme jen přes Zásilkovnu v Česku.',
    search:'Vyhledat adresu nebo místo…',carrier:'Přepravce',country:'Země',list:'Seznam míst',
    cn:{cz:'Česko',sk:'Slovensko',hu:'Maďarsko',pl:'Polsko'},cin:{cz:'v Česku',sk:'na Slovensku',hu:'v Maďarsku',pl:'v Polsku'},
    box:'Z-BOX',dbox:'Výdejní box',today:'Dnes',closed:'zavřeno',nonstop:'nonstop',point:'Výdejní místo',off:'Dočasně mimo provoz',free:'Zdarma',loading:'Načítám místa…',none:'Tady jsme žádné místo nenašli.',
    err:'Místa se nepodařilo načíst. Zkuste to prosím znovu.',places:'Místa',towns:'Obce a adresy',
    oneNote:'One Boxy od Allegra jsou jen v Česku a patří do sítě DPD Pickup.',
    abroadT:function(c){return 'Zásilkovna '+c},abroad:'Do této země zatím nedoručujeme. Výdejní místa a Z-BOXy Zásilkovny v ní najdete na oficiální mapě Packeta.',open:'Otevřít mapu Zásilkovny',
-   know:'Přepravci',price:'Cena za doručení',soon:'připravujeme',show:'Zobrazit na mapě',
-   zas:['Obsluhovaná výdejní místa i Z-BOXy','Vyzvednutí s kódem z SMS nebo z aplikace'],
-   one:['Samoobslužné One Boxy','Součást sítě DPD Pickup v Česku'],
-   dpd:['Pobočky DPD Pickup i samoobslužné boxy','Česko, Slovensko, Maďarsko a Polsko']},
-  sk:{h1:'Výdajné miesta a boxy',
+   },
+  sk:{
    c1n:function(n){return 'Vyzdvihnite si objednávku na jednom z <b>viac ako '+n+' miest Zásielkovne</b> v Česku.'},
-   c1:'Vyzdvihnite si objednávku na <b>výdajnom mieste alebo v Z-BOXe Zásielkovne</b> v Česku.',
    c2free:'<b>Doprava na výdajné miesto Zásielkovne je zadarmo.</b>',c2p:function(p){return 'Doprava na výdajné miesto Zásielkovne za <b>'+p+'</b>.'},
-   c3:'Na mape nájdete aj miesta <b>DPD Pickup</b> v Česku, na Slovensku, v Maďarsku a v Poľsku a <b>One Boxy od Allegra</b> v Česku. Do nich zatiaľ nedoručujeme: objednávky z Okla.cz doručujeme len cez Zásielkovňu v Česku.',
    search:'Vyhľadať adresu alebo miesto…',carrier:'Prepravca',country:'Krajina',list:'Zoznam miest',
    cn:{cz:'Česko',sk:'Slovensko',hu:'Maďarsko',pl:'Poľsko'},cin:{cz:'v Česku',sk:'na Slovensku',hu:'v Maďarsku',pl:'v Poľsku'},
    box:'Z-BOX',dbox:'Výdajný box',today:'Dnes',closed:'zatvorené',nonstop:'nonstop',point:'Výdajné miesto',off:'Dočasne mimo prevádzky',free:'Zadarmo',loading:'Načítavam miesta…',none:'Tu sme žiadne miesto nenašli.',
    err:'Miesta sa nepodarilo načítať. Skúste to prosím znova.',places:'Miesta',towns:'Obce a adresy',
    oneNote:'One Boxy od Allegra sú len v Česku a patria do siete DPD Pickup.',
    abroadT:function(c){return 'Zásielkovňa '+c},abroad:'Do tejto krajiny zatiaľ nedoručujeme. Výdajné miesta a Z-BOXy Zásielkovne v nej nájdete na oficiálnej mape Packeta.',open:'Otvoriť mapu Zásielkovne',
-   know:'Prepravcovia',price:'Cena za doručenie',soon:'pripravujeme',show:'Zobraziť na mape',
-   zas:['Obsluhované výdajné miesta aj Z-BOXy','Vyzdvihnutie s kódom z SMS alebo z aplikácie'],
-   one:['Samoobslužné One Boxy','Súčasť siete DPD Pickup v Česku'],
-   dpd:['Pobočky DPD Pickup aj samoobslužné boxy','Česko, Slovensko, Maďarsko a Poľsko']},
-  en:{h1:'Pickup points and lockers',
+   },
+  en:{
    c1n:function(n){return 'Collect your order at one of <b>more than '+n+' Zásilkovna places</b> in Czechia.'},
-   c1:'Collect your order at a <b>Zásilkovna pickup point or Z-BOX</b> in Czechia.',
    c2free:'<b>Delivery to a Zásilkovna pickup point is free.</b>',c2p:function(p){return 'Delivery to a Zásilkovna pickup point for <b>'+p+'</b>.'},
-   c3:'The map also shows <b>DPD Pickup</b> places in Czechia, Slovakia, Hungary and Poland and <b>One Boxes by Allegro</b> in Czechia. We do not deliver to them yet: Okla.cz orders are delivered only via Zásilkovna in Czechia.',
    search:'Search an address or place…',carrier:'Carrier',country:'Country',list:'Places',
    cn:{cz:'Czechia',sk:'Slovakia',hu:'Hungary',pl:'Poland'},cin:{cz:'in Czechia',sk:'in Slovakia',hu:'in Hungary',pl:'in Poland'},
    box:'Z-BOX',dbox:'Locker',today:'Today',closed:'closed',nonstop:'open 24/7',point:'Pickup point',off:'Temporarily closed',free:'Free',loading:'Loading places…',none:'No place found here.',
    err:'The places could not be loaded. Please try again.',places:'Places',towns:'Towns and addresses',
    oneNote:'One Boxes by Allegro are in Czechia only and belong to the DPD Pickup network.',
    abroadT:function(c){return 'Zásilkovna in '+c},abroad:'We do not deliver to this country yet. Zásilkovna pickup points and Z-BOXes here are on the official Packeta map.',open:'Open the Zásilkovna map',
-   know:'Carriers',price:'Delivery price',soon:'coming soon',show:'Show on the map',
-   zas:['Staffed pickup points and Z-BOXes','Pick up with the code from the SMS or the app'],
-   one:['Self-service One Boxes','Part of the DPD Pickup network in Czechia'],
-   dpd:['DPD Pickup shops and self-service lockers','Czechia, Slovakia, Hungary and Poland']},
-  hu:{h1:'Átvételi pontok és csomagautomaták',
+   },
+  hu:{
    c1n:function(n){return 'Vegye át rendelését a <b>több mint '+n+' Zásilkovna-pont</b> egyikén Csehországban.'},
-   c1:'Vegye át rendelését egy <b>Zásilkovna átvételi ponton vagy Z-BOX-ban</b> Csehországban.',
    c2free:'<b>A szállítás Zásilkovna átvételi pontra ingyenes.</b>',c2p:function(p){return 'Szállítás Zásilkovna átvételi pontra <b>'+p+'</b>.'},
-   c3:'A térképen a <b>DPD Pickup</b> pontjai is megtalálhatók Csehországban, Szlovákiában, Magyarországon és Lengyelországban, valamint az <b>Allegro One Boxai</b> Csehországban. Ezekre egyelőre nem szállítunk: az Okla.cz rendeléseit csak a Zásilkovna csehországi hálózatán keresztül kézbesítjük.',
    search:'Cím vagy hely keresése…',carrier:'Futárszolgálat',country:'Ország',list:'Helyek listája',
    cn:{cz:'Csehország',sk:'Szlovákia',hu:'Magyarország',pl:'Lengyelország'},cin:{cz:'Csehországban',sk:'Szlovákiában',hu:'Magyarországon',pl:'Lengyelországban'},
    box:'Z-BOX',dbox:'Csomagautomata',today:'Ma',closed:'zárva',nonstop:'non-stop',point:'Átvételi pont',off:'Átmenetileg zárva',free:'Ingyenes',loading:'Helyek betöltése…',none:'Itt nem találtunk helyet.',
    err:'A helyeket nem sikerült betölteni. Kérjük, próbálja újra.',places:'Helyek',towns:'Települések és címek',
    oneNote:'Az Allegro One Boxai csak Csehországban vannak, és a DPD Pickup hálózat részei.',
    abroadT:function(c){return 'Zásilkovna – '+c},abroad:'Ebbe az országba egyelőre nem szállítunk. Az ország Zásilkovna (Packeta) átvételi pontjai és Z-BOX-ai a Packeta hivatalos térképén találhatók.',open:'A Packeta térkép megnyitása',
-   know:'Szállítók',price:'Szállítási díj',soon:'hamarosan',show:'Megjelenítés a térképen',
-   zas:['Személyes átvételi pontok és Z-BOX-ok','Átvétel az SMS-ben vagy az alkalmazásban kapott kóddal'],
-   one:['One Box csomagautomaták','A DPD Pickup hálózat része Csehországban'],
-   dpd:['DPD Pickup üzletek és csomagautomaták','Csehország, Szlovákia, Magyarország és Lengyelország']}
+   }
  };
  var LANG=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs';
  var X=T[LANG]||T.cs;
@@ -109,13 +89,8 @@
 
  /* ---------- the page ---------- */
  var state={carrier:'zas',country:'cz'};
- var root=el('section','okpn');root.setAttribute('aria-labelledby','okpn-h1');
- root.innerHTML=
-  '<header class="okpn-head">'+
-   '<h1 id="okpn-h1">'+esc(X.h1)+'</h1>'+
-   '<ul class="okpn-checks"><li data-k="c1"><i class="okpn-dot" aria-hidden="true"></i><span>'+X.c1+'</span></li><li data-k="c2" hidden><i class="okpn-dot" aria-hidden="true"></i><span></span></li><li><i class="okpn-dot" aria-hidden="true"></i><span>'+X.c3+'</span></li></ul>'+
-  '</header>'+
-  '<div class="okpn-finder" id="okpn-finder">'+
+ var root=null;
+ var FINDER=
    '<div class="okpn-search">'+IC.search+'<input type="search" autocomplete="off" spellcheck="false" placeholder="'+esc(X.search)+'" aria-label="'+esc(X.search)+'"><div class="okpn-sugg" role="listbox" hidden></div></div>'+
    '<div class="okpn-body">'+
     '<aside class="okpn-side">'+
@@ -134,30 +109,16 @@
      '</div>'+
      '<div class="okpn-ext" hidden></div>'+
     '</div>'+
-   '</div>'+
-  '</div>'+
-  '<div class="okpn-know"><h2>'+esc(X.know)+'</h2><div class="okpn-cards">'+
-   card('zas','Zásilkovna','zasilkovna.webp',X.zas)+card('dpd','DPD Pickup','dpd-pickup.webp',X.dpd)+card('one','One by Allegro','one-box.webp',X.one)+
-  '</div></div>';
+   '</div>';
 
  function logo(k,name,cls){var l=LOGO[k];return '<img class="'+cls+'" src="'+(window.__oklaAssetBase||'')+'v91/img/pickup/'+l[0]+'" alt="'+esc(name)+'" width="'+l[1]+'" height="'+l[2]+'" decoding="async">'}
  function radio(k,name,on){return '<label class="okpn-radio okpn-radio--'+k+'"><input type="radio" name="okpn-carrier" value="'+k+'"'+(on?' checked':'')+'><span class="okpn-radio__dot"></span>'+logo(k,name,'okpn-radio__logo')+'</label>'}
- /* photos: official ones from zasilkovna.cz, dpd.com and Allegro's press kit */
- function card(k,name,photo,bul){
-  var pr=k==='zas'?'<span class="okpn-card__price" data-live="zas">…</span>':(PRICE[k]?'<span class="okpn-card__price">'+esc(PRICE[k])+'</span>':'');
-  var pic=photo?'<div class="okpn-card__pic"><img src="'+(window.__oklaAssetBase||'')+'v91/img/pickup/'+photo+'" alt="" width="720" height="450" loading="lazy" decoding="async"></div>':'';
-  return '<article class="okpn-card okpn-card--'+k+(photo?'':' okpn-card--nopic')+'">'+pic+'<div class="okpn-card__body">'+
-   '<h3><button type="button" class="okpn-card__t" data-carrier="'+k+'">'+logo(k,name,'okpn-card__logo')+'</button></h3>'+
-   '<ul>'+bul.map(function(b){return '<li>'+esc(b)+'</li>'}).join('')+'</ul>'+
-   (pr?'<p class="okpn-card__pl"><b>'+esc(X.price)+'</b>'+pr+'</p>':'')+'</div></article>';
- }
-
  function mount(){
-  if(document.querySelector('.okpn'))return true;
-  var art=document.querySelector('#content article.pageArticleDetail')||document.querySelector('#content article');
-  if(!art)return false;
-  art.parentNode.insertBefore(root,art);art.hidden=true;art.style.display='none';
-  document.documentElement.classList.add('okla-pn-page');
+  root=document.querySelector('#content .okpn');
+  var finder=root&&root.querySelector('.okpn-finder');
+  if(!finder)return false;
+  if(finder.querySelector('.okpn-body'))return true;
+  finder.innerHTML=FINDER;
   wire();return true;
  }
 
@@ -169,8 +130,8 @@
  function wire(){
   root.querySelectorAll('input[name=okpn-carrier]').forEach(function(r){r.addEventListener('change',function(){setCarrier(r.value)})});
   root.querySelectorAll('.okpn-chip').forEach(function(b){b.addEventListener('click',function(){setCountry(b.getAttribute('data-c'))})});
-  root.querySelectorAll('.okpn-card__t').forEach(function(b){b.addEventListener('click',function(){
-   var k=b.getAttribute('data-carrier');var r=root.querySelector('input[name=okpn-carrier][value='+k+']');if(r)r.checked=true;setCarrier(k);
+  root.querySelectorAll('.okpn-card__t').forEach(function(b){b.addEventListener('click',function(e){
+   e.preventDefault();var k=(b.className.match(/okpn-card__t--(\w+)/)||[])[1];if(!k)return;var r=root.querySelector('input[name=okpn-carrier][value='+k+']');if(r)r.checked=true;setCarrier(k);
    var f=$('#okpn-finder');f&&f.scrollIntoView({behavior:'smooth',block:'start'});
   })});
   wireSearch();
@@ -205,14 +166,14 @@
   }).catch(function(){});
   getJSON(API+'index/?carrierKey=s119&quadKey=1').then(function(p){
    var n=(p.data||[]).reduce(function(a,d){return a+(d.size||(d.id?1:0))},0);
-   if(n>=500){var li=root.querySelector('[data-k=c1] span');li.innerHTML=X.c1n(round100(n))}
+   if(n>=500){var li=root.querySelector('.okpn-c1');if(li)li.innerHTML=X.c1n(round100(n))}
   }).catch(function(){});
   getJSON(API+'findByLocation/?carrierKey=s119&lng='+VIEW.cz.center[0]+'&lat='+VIEW.cz.center[1]).then(function(p){
    var pt=(p.pickupPoints||[])[0];if(!pt||!pt.priceWithTaxFormatted)return;
    priceLabel=pt.priceWithTaxFormatted;var free=/zdarma|zadarmo|free|ingyen/i.test(priceLabel);
-   var li=root.querySelector('[data-k=c2]');li.querySelector('span').innerHTML=free?X.c2free:X.c2p(esc(priceLabel));li.hidden=false;
-   var cp=root.querySelector('[data-live=zas]');if(cp)cp.textContent=free?X.free.toLowerCase():priceLabel;
-  }).catch(function(){var cp=root.querySelector('[data-live=zas]');if(cp)cp.textContent=''});
+   var c1=root.querySelector('.okpn-c1'),li=root.querySelector('.okpn-c2');if(!li&&c1){li=document.createElement('li');li.className='okpn-c2';c1.parentNode.insertBefore(li,c1.nextSibling)}if(li)li.innerHTML=free?X.c2free:X.c2p(esc(priceLabel));
+   var cp=root.querySelector('.okpn-live-zas');if(cp)cp.textContent=free?X.free.toLowerCase():priceLabel;
+  }).catch(function(){});
  }
 
  /* ---------- DPD Pickup data: DPD's documented public export for e-shops (pickup.dpd.cz/integrace), loaded per country on demand ---------- */
