@@ -448,9 +448,9 @@ var BUNDLES=[
  /* Homepage editorial blocks, the search field typing example searches */
  ['29-home-magazine','home',['v91/home/okla_news_home_datart.css','v91/home/okla_news_home_alza.css','v91/home/okla_home_brands.css','v91/home/okla_home_brands.js','v91/home/okla_home_showcase.css','v91/home/okla_home_showcase.js','v91/home/okla_home_retail_refresh.css','v91/home/okla_home_retail_refresh.js','v91/home/okla_search_typing.js','v91/home/okla_home_mobile.css']],
  /* Category pages: sorting as round chips, the category's definition and its about text */
- ['30-category','category',['v91/pages/okla_category.css','v91/home/okla_home_brands.css','v91/pages/okla_category_seo.js','v91/core/okla_articles.js','v91/pages/okla_category_feature.css','v91/pages/okla_category_feature.js','v91/pages/okla_cat_duo.css','v91/pages/okla_cat_duo.js','v91/pages/okla_category_bottom.css','v91/pages/okla_category_bottom.js','v91/pages/okla_cat_facets.css','v91/pages/okla_cat_facets.js','v91/home/okla_home_brands.js','v91/pages/okla_brand_page.js']],
+ ['30-category','category',['v91/pages/okla_category.css','v91/home/okla_home_brands.css','v91/pages/okla_category_seo.js','v91/core/okla_articles.js','v91/pages/okla_category_feature.css','v91/pages/okla_category_feature.js','v91/pages/okla_cat_duo.css','v91/pages/okla_cat_duo.js','v91/pages/okla_category_bottom.css','v91/pages/okla_category_bottom.js','v91/pages/okla_cat_facets.css','v91/pages/okla_cat_facets.js','v91/home/okla_home_brands.js','v91/pages/okla_brand_page.js','v91/pages/okla_cat_side_v2.css']],
  /* The original storefront's own stylesheet (legacy v53): after every page's own bundles, where its <style> used to be added */
- ['31-legacy-css','all',['legacy/v53/zapati_firsthalf.css']],
+ ['31-legacy-css','all',['legacy/v53/zapati_firsthalf.css','v91/core/okla_energy.css']],
  /* Not needed for the first view: search, login popup, cart drawer, footer (loaded after the page is shown) */
  ['99-later','all',['v91/core/okla_photo2.css','v91/core/okla_photo2.js','v91/core/okla_search.css','v91/core/okla_search.js','v91/core/okla_login_popup.css','v91/core/okla_login_popup.js','v91/core/okla_cart_modal.css','v91/core/okla_cart_modal.js','okla_footer.js','v91/core/okla_footer_bb.css','v91/core/okla_footer_bb.js','v91/core/okla_footer_phone_cta.css','v91/core/okla_footer_phone_cta.js']]
 ];

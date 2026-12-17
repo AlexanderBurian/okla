@@ -1,7 +1,7 @@
 /* OKLA – PC category pages: the left column as on the big marketplaces. Under "Kategorie" a "Filtry" panel built from the
    shop's own filters, so every choice really filters (each one is a plain link to the filtered listing - the shop's
    own address for it): quick picks, then sections that fold - Typ (the category's subcategories), Dostupnost (in stock, with its count), Značka (the
-   category's brands with their counts, the first five and "Více"), Cena (a slider, from - to, and three price bands worked out
+   category's brands with their counts, the first five and "Více"), Cena (shown first: a slider, from - to with a magnifier button, and three price bands worked out
    from the category's own cheapest and dearest product). At the end of the column a few links that help with a
    purchase, as on the big shops. The shop's own filter box and "Top 10 produktů" are not shown (okla_cat_facets.css).
    Phones have no left column. */
@@ -82,6 +82,40 @@
   if(bands.length){var c0=bands[0],on0=curMin===c0.min&&curMax===c0.max;chip(on0?priceUrl(null):priceUrl(c0.min,c0.max),bands[0].label,on0)}
   if(chips.children.length)box.appendChild(chips);
 
+  /* Cena first, right under the quick picks (2026-12-17): the most used filter */
+  if(catMax>catMin){
+   var s3=section('Cena (Kč)',true);
+   var f=el('form','okla-fac-price');f.noValidate=true;
+   var i1=el('input');i1.type='number';i1.inputMode='numeric';i1.min=0;i1.placeholder='od';i1.setAttribute('aria-label','Cena od');if(curMin!=null)i1.value=curMin;
+   var i2=el('input');i2.type='number';i2.inputMode='numeric';i2.min=0;i2.placeholder='do';i2.setAttribute('aria-label','Cena do');if(curMax!=null)i2.value=curMax;
+   var go=el('button','okla-fac-price__go');go.type='submit';go.setAttribute('aria-label','Filtrovat podle ceny');go.title='Filtrovat podle ceny';
+   go.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+   f.append(i1,el('span','okla-fac-price__dash','–'),i2,go);
+   f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var lo=i1.value===''?catMin:Math.max(0,Math.floor(+i1.value)),hi=i2.value===''?catMax:Math.max(0,Math.ceil(+i2.value));
+    if(hi<lo){var t=lo;lo=hi;hi=t}
+    soft(priceUrl(lo,hi));
+   });
+   /* the slider (two handles over one track, as the big shops have): dragging fills in "od" and "do", letting go
+      filters */
+   var step=Math.max(1,Math.round((catMax-catMin)/100)),rg=el('div','okla-fac-range'),track=el('span','okla-fac-range__track'),fill=el('span','okla-fac-range__fill');
+   function knob(v,label){var r=el('input','okla-fac-range__in');r.type='range';r.min=catMin;r.max=catMax;r.step=step;r.value=v;r.setAttribute('aria-label',label);return r}
+   var r1=knob(curMin!=null?Math.max(catMin,curMin):catMin,'Cena od'),r2=knob(curMax!=null?Math.min(catMax,curMax):catMax,'Cena do');
+   function paint(){var lo=+r1.value,hi=+r2.value,span=catMax-catMin;fill.style.left=((lo-catMin)/span*100)+'%';fill.style.right=((catMax-hi)/span*100)+'%'}
+   function slide(e){
+    if(+r1.value>+r2.value){if(e.target===r1)r1.value=r2.value;else r2.value=r1.value}
+    i1.value=+r1.value>catMin?r1.value:'';i2.value=+r2.value<catMax?r2.value:'';paint();
+   }
+   function done(){var lo=+r1.value,hi=+r2.value;soft(lo<=catMin&&hi>=catMax?priceUrl(null):priceUrl(lo,hi))}
+   [r1,r2].forEach(function(r){r.addEventListener('input',slide);r.addEventListener('change',done)});
+   rg.append(track,fill,r1,r2);paint();
+   s3.body.appendChild(rg);
+   s3.body.appendChild(f);
+   bands.forEach(function(x){var on=curMin===x.min&&curMax===x.max;s3.body.appendChild(option(on?priceUrl(null):priceUrl(x.min,x.max),x.label,null,on,true))});
+   box.appendChild(s3.s);
+  }
+
   /* Typ: the category's subcategories (from the categories list in this column) - a plain page load to the
      subcategory, the one shown ticked; "Vše" is the whole category */
   var act=side.querySelector('.box-categories .categories.active'),top=act&&act.querySelector('.topic a[href]'),kids=act?[].slice.call(act.querySelectorAll(':scope>ul>li>a[href]')):[];
@@ -111,37 +145,6 @@
     s2.body.appendChild(more);
    }
    box.appendChild(s2.s);
-  }
-  if(catMax>catMin){
-   var s3=section('Cena (Kč)',true);
-   var f=el('form','okla-fac-price');f.noValidate=true;
-   var i1=el('input');i1.type='number';i1.inputMode='numeric';i1.min=0;i1.placeholder='od';i1.setAttribute('aria-label','Cena od');if(curMin!=null)i1.value=curMin;
-   var i2=el('input');i2.type='number';i2.inputMode='numeric';i2.min=0;i2.placeholder='do';i2.setAttribute('aria-label','Cena do');if(curMax!=null)i2.value=curMax;
-   var go=el('button','okla-fac-price__go','Použít');go.type='submit';
-   f.append(i1,el('span','okla-fac-price__dash','–'),i2,go);
-   f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var lo=i1.value===''?catMin:Math.max(0,Math.floor(+i1.value)),hi=i2.value===''?catMax:Math.max(0,Math.ceil(+i2.value));
-    if(hi<lo){var t=lo;lo=hi;hi=t}
-    soft(priceUrl(lo,hi));
-   });
-   /* the slider (two handles over one track, as the big shops have): dragging fills in "od" and "do", letting go
-      filters */
-   var step=Math.max(1,Math.round((catMax-catMin)/100)),rg=el('div','okla-fac-range'),track=el('span','okla-fac-range__track'),fill=el('span','okla-fac-range__fill');
-   function knob(v,label){var r=el('input','okla-fac-range__in');r.type='range';r.min=catMin;r.max=catMax;r.step=step;r.value=v;r.setAttribute('aria-label',label);return r}
-   var r1=knob(curMin!=null?Math.max(catMin,curMin):catMin,'Cena od'),r2=knob(curMax!=null?Math.min(catMax,curMax):catMax,'Cena do');
-   function paint(){var lo=+r1.value,hi=+r2.value,span=catMax-catMin;fill.style.left=((lo-catMin)/span*100)+'%';fill.style.right=((catMax-hi)/span*100)+'%'}
-   function slide(e){
-    if(+r1.value>+r2.value){if(e.target===r1)r1.value=r2.value;else r2.value=r1.value}
-    i1.value=+r1.value>catMin?r1.value:'';i2.value=+r2.value<catMax?r2.value:'';paint();
-   }
-   function done(){var lo=+r1.value,hi=+r2.value;soft(lo<=catMin&&hi>=catMax?priceUrl(null):priceUrl(lo,hi))}
-   [r1,r2].forEach(function(r){r.addEventListener('input',slide);r.addEventListener('change',done)});
-   rg.append(track,fill,r1,r2);paint();
-   s3.body.appendChild(rg);
-   s3.body.appendChild(f);
-   bands.forEach(function(x){var on=curMin===x.min&&curMax===x.max;s3.body.appendChild(option(on?priceUrl(null):priceUrl(x.min,x.max),x.label,null,on,true))});
-   box.appendChild(s3.s);
   }
   /* any filter on: one link back to the whole category */
   if(filtered){
