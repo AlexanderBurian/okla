@@ -21,45 +21,14 @@
    night with a few snowflakes; on the right a lilac pod in a Christmas garland under a column of light, and on it the
    category's own best-selling products (their shop photos freed of their white, each a link to the product). The products and the price come from the
    shop itself (the category sorted by "Nejprodávanější"), so the banner never shows anything the category does not sell.
-   Czech texts are written for each category; the other languages get the category's name and the starting price.
+   The Czech texts are the category's own: a hidden section in its second description in Shoptet
+   (data-okla-native="catban"), moved into the banner; the other languages get the category's name and the starting price.
    A category without products gets no banner. */
 (function(){
  'use strict';
  if(window.__oklaCatBannerV1)return;window.__oklaCatBannerV1=true;
  var b=document.body;
  if(!b||!/(^|\s)type-category(\s|$)/.test(b.className))return;
- /* headline, first line ({p} = the starting price), second line */
- var T={
-  '/vyvojove-desky/':['Vývojové desky a moduly. Postavte si vlastní.','ESP32 desky, kapesní počítače a LoRa již od {p}.','Od startovací sady po hotový kapesní počítač.'],
-  '/multitooly/':['Kapesní počítače a multitooly. Laboratoř do kapsy.','T-Deck, Cardputer, T-Embed i Flipper již od {p}.','Rádio, NFC, klávesnice i displej v jednom zařízení.'],
-  '/esp32/':['ESP32 a vývojové desky. Postavte si vlastní.','Desky LILYGO, M5Stack a Waveshare již od {p}.','S displejem, klávesnicí nebo jako startovací sada.'],
-  '/lora-moduly/':['LoRa a rádiové moduly. Ať si zařízení povídají.','LoRa moduly LILYGO již od {p}.','Pro senzory, měření na dálku i vlastní IoT projekty.'],
-  '/chytra-elektronika/':['Chytrá elektronika. Pomocník na každý den.','Chytré brýle s překladem již od {p}.','Brýle, které hrají, překládají i fotí.'],
-  '/chytre-bryle/':['Chytré brýle. Překladatel na nose.','Brýle s překladem a kamerou již od {p}.','Hudba, hovory a překlad přímo v obroučkách.'],
-  '/merici-pristroje/':['Měřicí přístroje. Přesně na každou práci.','Multimetry, vlhkoměry a teploměry již od {p}.','Pro dílnu, stavbu i domácnost.'],
-  '/multimetry/':['Multimetry a elektrická měření. Bez dohadů.','Multimetry, osciloskopy a testery již od {p}.','Napětí, proud, součástky i USB nabíjení pod kontrolou.'],
-  '/dalkomery/':['Dálkoměry, luxmetry a hlukoměry. V číslech.','Dálkoměry, luxmetry a hlukoměry již od {p}.','Laserem na desítky metrů, světlo i hluk na displeji.'],
-  '/infracervene-teplomery/':['Infračervené teploměry. Na dálku a hned.','Bezkontaktní teploměry již od {p}.','Radiátor, motor i jídlo změříte bez dotyku.'],
-  '/tloustkomery/':['Tloušťkoměry a měřítka. Na desetinu milimetru.','Posuvná měřítka a tloušťkoměry již od {p}.','Pro dílnu, modeláře i kontrolu laku auta.'],
-  '/vlhkomery/':['Vlhkoměry. Víte, na čem jste.','Vlhkoměry dřeva a zdiva již od {p}.','Palivové dřevo, podlahy, omítky i zdivo.'],
-  '/kvalita-vody/':['Kvalita vody. V číslech.','pH metry a testery vody již od {p}.','Akvária, bazény, pitná voda i hydroponie.'],
-  '/anemometry/':['Anemometry. Změřte vítr i průvan.','Digitální anemometry již od {p}.','Pro větrání, klimatizace i venkovní měření.'],
-  '/mikroskopy/':['Mikroskopy. Svět zblízka.','Digitální mikroskopy již od {p}.','Pro děti, sběratele i opravy elektroniky.'],
-  '/endoskopy/':['Endoskopy. Podívejte se, kam nevidíte.','Inspekční kamery s displejem i Wi-Fi již od {p}.','Do motoru, potrubí i za zeď.'],
-  '/endoskopy-s-displejem/':['Endoskopy s displejem. Obraz hned v ruce.','Inspekční kamery s vlastním displejem již od {p}.','Bez telefonu, s kabelem až 5 m.'],
-  '/wifi-endoskopy/':['Wi-Fi endoskopy. Obraz v telefonu.','Endoskopy pro telefon již od {p}.','Kamera 5,5 mm na 5 m kabelu.'],
-  '/pocitacove-prislusenstvi/':['Počítačové příslušenství. Malé věci, velká pomoc.','Huby, adaptéry a tiskárny již od {p}.','K notebooku, k televizi i na cesty.'],
-  '/termotiskarny/':['Termotiskárny a termopapír. Kdykoli a kdekoli.','Kapesní termotiskárna a papír již od {p}.','Štítky, poznámky i obrázky bez inkoustu.'],
-  '/usb-adaptery/':['USB huby a adaptéry. Víc portů, méně starostí.','USB huby a adaptéry již od {p}.','Pro notebook, tablet i síťové připojení.'],
-  '/auto-diagnostika/':['Diagnostika auta. V telefonu.','OBD2 diagnostika již od {p}.','Chybové kódy a data z motoru přes Bluetooth.'],
-  '/designove-gadgety/':['Designové gadgety. Na stůl i do pokoje.','Pixelové displeje a hodiny již od {p}.','Čas, animace i vlastní pixel art.'],
-  '/pixelove-displeje-a-hodiny/':['Pixelové displeje. Retro, které baví.','Pixelové hodiny a displeje již od {p}.','Budík, animace i vlastní obrázky.'],
-  '/autoelektronika/':['Autoelektronika. Chytřejší auto.','CarPlay adaptéry a OBD2 diagnostika již od {p}.','Bezdrátové CarPlay i chybové kódy motoru v telefonu.'],
-  '/bezdratovy-prenos-obrazu/':['Bezdrátový přenos obrazu. Jednoduše.','Bezdrátové HDMI adaptéry již od {p}.','Zapojíte do HDMI a promítáte z telefonu.'],
-  '/flipper-zero/':['Flipper Zero a příslušenství. Ať zvládne víc.','Flipper Zero, sady a doplňky již od {p}.','Wi-Fi Devboard, pouzdro i prototypovací desky.'],
-  '/spotrebni-material/':['Spotřební materiál. Vždy po ruce.','Termální papír již od {p}.','Role 57 × 25 mm pro kapesní tiskárny a dětské fotoaparáty.'],
-  '/moduly-a-adaptery/':['Moduly a adaptéry. Víc možností.','Rozšíření pro Flipper Zero již od {p}.','Wi-Fi deska pro vývoj a ladění.']
- };
  var L={
   cs:{from:'již od',only:'za',buy:'Kup teď'},
   sk:{from:'už od',only:'za',buy:'Kúp teraz',line:function(p){return 'Už od '+p+'.'}},
@@ -216,7 +185,7 @@
  }
 
  function build(){
-  var lg=lang(),S=L[lg]||L.cs,t=T[base];
+  var lg=lang(),S=L[lg]||L.cs,nat=document.querySelector('#content [data-okla-native="catban"]');
   var h1=document.querySelector('#content h1');
   var price=data.min?money(data.min,data.cur):'';
   var sec=el('section','okla-catban okla-catban--xmas');sec.id='okla-catban';
@@ -230,11 +199,14 @@
   });
   sec.appendChild(fx);
   var tx=el('div','okla-catban__tx');
-  if(lg==='cs'&&t){
-   tx.appendChild(el('p','okla-catban__h',t[0]));
-   var l1=price?t[1].replace(data.total>1?'{p}':'již od {p}',data.total>1?price:'za '+price):t[1].replace(/ již od \{p\}/,'');
-   tx.appendChild(el('p','okla-catban__l',l1));
-   tx.appendChild(el('p','okla-catban__l',t[2]));
+  if(lg==='cs'&&nat){
+   /* the category's own texts (a hidden section in its second description in Shoptet); the first line gets the
+      starting price before its full stop */
+   [].slice.call(nat.querySelectorAll('p')).forEach(function(p){
+    if(p.classList.contains('okla-catban__l--price')&&price)p.textContent=p.textContent.replace(/\.?\s*$/,(data.total>1?' již od ':' za ')+price+'.');
+    tx.appendChild(p);
+   });
+   var box=nat.parentNode;box.removeChild(nat);if(!box.children.length&&!box.textContent.trim())box.parentNode.removeChild(box);
   }else{
    tx.appendChild(el('p','okla-catban__h',h1?h1.textContent.trim():''));
    if(price&&S.line)tx.appendChild(el('p','okla-catban__l',S.line(price)));
