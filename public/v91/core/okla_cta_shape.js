@@ -18,7 +18,7 @@
  var CARD_SEL='.okc-add,.product .p-tools .btn-cart,.product .p-tools .add-to-cart-button,#okla-cart-recs .ocr-btn';
  function isCard(b){return b.matches(CARD_SEL)&&!b.closest('#product-detail-form')}
  /* every button gets the same corner */
- var RADIUS_SEL='.btn-primary,.btn-conversion,.btn-cart,.add-to-cart-button,.okla-green-cta,.okla-m-buybar__btn,.okla-dbb__btn,#okla-cart-preview .okla-cp__go,.next-step-forward,.next-step-finish,.okla-ord-btn--track,.btn:not(.okla-hsearch__btn),.okla-hero__cta,.okla-warranty-button,.okn-button,.okla-promo-btn,.oka-c-btn,.ohb-btn,.okla-social-btn,.okla-os-lookup__btn,.okla-rk__submit,#okla-cart-drawer .okla-cd__btn,.loadMore__button,.okla-lang-pill';
+ var RADIUS_SEL='.btn-primary,.btn-conversion,.btn-cart,.add-to-cart-button,.okla-green-cta,.okla-m-buybar__btn,.okla-dbb__btn,#okla-cart-preview .okla-cp__go,.next-step-forward,.next-step-finish,.okla-ord-btn--track,.btn:not(.okla-hsearch__btn),.okla-hero__cta,.okla-warranty-button,.okn-button,.oka-c-btn,.ohb-btn,.okla-social-btn,.okla-os-lookup__btn,.okla-rk__submit,#okla-cart-drawer .okla-cd__btn,.loadMore__button,.okla-lang-pill';
  /* only the real add-to-cart buttons get the cart icon */
  var ICON_SEL='.btn-cart,.add-to-cart-button';
  /* the phone's top bar while scrolling a product: the words alone, no pictogram (the shop's wish, 2026-12-12) */

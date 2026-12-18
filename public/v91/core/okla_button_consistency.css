@@ -289,11 +289,7 @@ html body .siteCookies.js-siteCookies .siteCookies__buttonWrap .siteCookies__but
   color:#fff!important;
 }
 
-/* Footer action remains a white/very lightly tinted button. */
-html body #okla-footer-promo .okla-promo-btn:is(:hover,:active,:focus){
-  background:#fff!important;
-  color:var(--oks-blue-hover,#0751c6)!important;
-}
+ 
 
 /* Keep Shoptet's responsive “Více” helper compact. This final layer wins over
    later header typography shorthands without affecting the category links. */

@@ -4,7 +4,7 @@
    copyright line with DPD and Zásilkovna. The footer's blue block goes. */
 html body #okla-footer-shell[data-okla-bb] #okla-footer-content:not(#ofb-a#ofb-b#ofb-c){display:flex!important;flex-direction:column!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-links:not(#ofb-a#ofb-b#ofb-c){order:2!important;margin:0 0 40px!important}
-html body #okla-footer-shell[data-okla-bb] #okla-footer-promo[data-okla-bb-moved]:not(#ofb-a#ofb-b#ofb-c){display:none!important}
+
 /* the map of the pickup points (as "Kde nás najdete?"): white land, light region borders, navy pins; its heading
    in the footer's own colour (#082e66); the map grows to the left and stays purely informative */
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map:not(#ofb-a#ofb-b#ofb-c){display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:#0b2540!important;text-decoration:none!important}
@@ -14,9 +14,7 @@ html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__re
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins path:not(#ofb-a#ofb-b#ofb-c){fill:var(--oks-blue,#0859d8)!important;stroke:var(--oks-blue,#0859d8)!important;stroke-width:1.6!important;stroke-linejoin:round!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins circle:not(#ofb-a#ofb-b#ofb-c){fill:#0b2540!important}
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__pins text:not(#ofb-a#ofb-b#ofb-c){fill:#fff!important;font:700 8px/1 'Open Sans',Arial,sans-serif!important;letter-spacing:0!important}
-/* the icons' row goes; the newsletter strip in its place, a line under it: the short text on the left, the long
-   e-mail field and the button on the right */
-html body #okla-footer-shell[data-okla-bb] #okla-footer-benefits:not(#ofb-a#ofb-b#ofb-c){display:none!important}
+ 
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c){display:flex!important;align-items:center!important;background:transparent!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news .okla-footer-news__head:not(#ofb-a#ofb-b#ofb-c){flex:none!important;max-width:none!important;margin:0!important;color:#082e66!important;font-weight:600!important;line-height:1.3!important;white-space:nowrap!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-news form:not(#ofb-a#ofb-b#ofb-c){display:flex!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
@@ -65,6 +63,10 @@ html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c
 /* the operator line under the copyright: smaller and quieter, the e-mail a plain link */
 html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright .okla-op:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){display:block!important;margin-top:4px!important;font-size:12px!important;line-height:1.5!important;color:#5a6473!important}
 html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright .okla-op a:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){color:inherit!important;text-decoration:underline!important}
+/* Shoptet's copyright line as Shoptet writes it: the name not bold; its cookie link stays in the page (the
+   footer's own "Nastavení cookies" opens the settings through it), the column shows the one link */
+html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright strong:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){font-weight:inherit!important}
+html body #okla-footer-shell[data-okla-bb] .footer-bottom .copyright>.cookies-settings:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){display:none!important}
 @media(min-width:992px){
   html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){grid-row:2!important}
   html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){margin-bottom:24px!important}
