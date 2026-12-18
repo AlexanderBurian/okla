@@ -1,6 +1,8 @@
 /* Okla – homepage deal cards (Best Buy style, one heading per card) and, for guests, the sign-in strip (written in Shoptet) among the product rows.
-   Cards: our measuring instruments - title, what it measures, a cut-out photo of the product (the shop's own photo),
-   the price and a "Nakoupit" button. The price written here is only the first paint: once the row comes into view the
+   Cards: our measuring instruments and the Flipper family - title, what it measures, a cut-out photo of the product
+   (the shop's own photo), the price and a "Nakoupit" button. The cards are Shoptet's own content: hidden sections
+   data-okla-native="okla-deals" / "okla-flipper" in Titulní strana > text; here they are only moved and the photo becomes a link.
+   The price written in Shoptet is only the first paint: once the row comes into view the
    real price is read from each product page, and a product that no longer exists drops out. No discounts are claimed.
    Placement: the cards lower on the page (after the first two product sliders, before the warranty strip); the
    sign-in strip among the product rows (before the first extra row, after the shop's own rows). Both are kept in place when other scripts re-order the sections. */
@@ -8,36 +10,21 @@
  'use strict';
  if(window.__oklaHomeDealsV1)return;window.__oklaHomeDealsV1=true;
  if(location.pathname!=='/'&&location.pathname!=='')return;
- var base=window.__oklaAssetBase||'';
- var DEALS=[
-  {url:'/fnirsi-fnb58/',img:'fnb58',title:'Nabíjí rychle?',claim:'Výkon USB-C nabíječky',price:2489,alt:'FNIRSI FNB58 USB tester rychlého nabíjení',copy:'za USB tester, který změří napětí, proud i výkon nabíječky.'},
-  {url:'/fnirsi-lcr-p1/',img:'lcrp1',title:'Vadný díl?',claim:'Tranzistory i kondenzátory',price:1289,alt:'FNIRSI LCR-P1 tester součástek',copy:'za tester, který sám pozná součástku a změří její hodnoty.'},
-  {url:'/aneng-th104/',img:'th104',title:'Kde uniká teplo?',claim:'Teplota povrchů na dálku',price:489,alt:'ANENG TH104 bezkontaktní infračervený teploměr',copy:'za bezkontaktní teploměr s barevným displejem pro rychlé hledání úniků tepla.'},
-  {url:'/fnirsi-wmt-10/',img:'wmt10',title:'Suchá zeď?',claim:'Vlhkost zdiva i dřeva',price:1189,alt:'FNIRSI WMT-10 bezkontaktní vlhkoměr dřeva a zdiva',copy:'za bezkontaktní vlhkoměr dřeva a zdiva – měří bez vpichů, jen přiložením.'},
- ];
- /* the same cards lower on the page for the Flipper family: the three Flipper Zero sets and Flipper ONE (names, prices and
-    photos are the shop's own; a product not in stock gets "Zobrazit" in place of "Nakoupit") */
- var FLIPPER=[
-  {url:'/flipper-zero-multitool/',img:'flipper-zero',title:'Jeden do kapsy?',claim:'Flipper Zero',price:5290,alt:'Flipper Zero kapesní multitool',copy:'za kapesní multitool pro NFC, RFID a Sub-GHz.'},
-  {url:'/flipper-zero-wi-fi-sada/',img:'flipper-wifi',title:'I přes Wi-Fi?',claim:'Flipper Zero + Wi-Fi Devboard',price:6590,alt:'Flipper Zero + Wi-Fi Devboard originální sada',copy:'za originální sadu Flipper Zero s Wi-Fi modulem ESP32-S2.'},
-  {url:'/flipper-zero-full-set/',img:'flipper-fullset',title:'Všechno najednou?',claim:'Flipper Zero Full Set',price:7890,alt:'Flipper Zero Full Set',copy:'za Flipper Zero, Wi-Fi Devboard, SD kartu a pouzdro v jedné sadě.'},
-  {url:'/flipper-one/',img:'flipper-one',title:'Ještě víc?',claim:'Flipper ONE',price:13990,alt:'Flipper ONE linuxový síťový multitool',copy:'za otevřený linuxový síťový multitool.',button:'Zobrazit'},
- ];
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
- function buildDeals(list,id,label){
-  var sec=el('section');sec.id=id;sec.setAttribute('aria-label',label);
-  var track=el('div','okd-track');
-  list.forEach(function(d){
-   var card=el('article','okd-card');card.setAttribute('data-url',d.url);
-   var t=el('h2','okd-title',d.title),c=el('p','okd-claim',d.claim);
-   var il=el('a','okd-image');il.href=d.url;il.tabIndex=-1;il.setAttribute('aria-hidden','true');
-   var img=el('img');img.src=base+'v91/img/deals/'+d.img+'.webp';img.alt='';img.loading='lazy';img.decoding='async';il.appendChild(img);
-   var p=el('p','okd-copy'),s=el('strong','okd-price',kc(d.price));p.append(s,' '+d.copy);
-   var bt=d.button||'Nakoupit',b=el('a','okd-button',bt);b.href=d.url;b.setAttribute('aria-label',bt+' – '+d.alt);
-   card.append(t,c,il,p,b);track.appendChild(card);
+ /* a node as another element (attributes and children kept) */
+ function swap(n,tag){var e=document.createElement(tag);for(var i=0;i<n.attributes.length;i++)e.setAttribute(n.attributes[i].name,n.attributes[i].value);while(n.firstChild)e.appendChild(n.firstChild);n.parentNode.replaceChild(e,n);return e}
+ function adoptDeals(sec){
+  sec.id=sec.getAttribute('data-okla-native');sec.removeAttribute('data-okla-native');sec.removeAttribute('hidden');sec.classList.remove('okla-hp-native');
+  [].forEach.call(sec.querySelectorAll('.okd-card'),function(card){
+   var b=card.querySelector('a.okd-button');if(!b){card.remove();return}
+   var url=b.getAttribute('href');card.setAttribute('data-url',url);
+   if(b.parentNode!==card&&b.parentNode.tagName==='P'){var p=b.parentNode;p.parentNode.replaceChild(b,p)}
+   if(b.title){b.setAttribute('aria-label',b.textContent.trim()+' – '+b.title);b.removeAttribute('title')}
+   var il=card.querySelector('.okd-image');if(il&&il.tagName!=='A'){il=swap(il,'a');il.href=url;il.tabIndex=-1;il.setAttribute('aria-hidden','true')}
+   var img=il&&il.querySelector('img');if(img)img.decoding='async';
   });
-  sec.appendChild(track);return sec;
+  return sec;
  }
  /* the real price from the product page (same shop), once, when the row comes near the screen */
  function livePrices(sec){
@@ -87,19 +74,19 @@
  function before(node,r){var n=node.nextElementSibling;while(n&&n!==r&&/^(okla-deals|okla-flipper|okla-signin-strip|okla-promo-deals|okla-lilygo|okla-tech)$/.test(n.id))n=n.nextElementSibling;return n===r}
  function place(strip){var main=document.getElementById('okla-cat-circles').parentNode,r=stripRef(main);if(r)main.insertBefore(strip,r);else main.appendChild(strip)}
  function mount(){
-  if(document.getElementById('okla-deals'))return true;
+  var deals=document.querySelector('[data-okla-native="okla-deals"]'),flip=document.querySelector('[data-okla-native="okla-flipper"]');
+  if(!deals&&document.readyState==='loading'&&tries<60)return false;
   var circles=document.getElementById('okla-cat-circles');if(!circles||!circles.parentNode)return false;
   var main=circles.parentNode;
   if(main.querySelectorAll(':scope>.okla-slider-shell').length<2&&tries<60)return false;
   if(!nativeSignin()&&document.readyState==='loading'&&tries<60)return false;
   var ref=dealsRef(main);if(!ref)return false;
-  var deals=buildDeals(DEALS,'okla-deals','Měřicí přístroje Okla.cz');main.insertBefore(deals,ref);livePrices(deals);
-  var flip=buildDeals(FLIPPER,'okla-flipper','Flipper Zero a Flipper ONE'),fr=flipRef(main);if(fr)main.insertBefore(flip,fr);else main.appendChild(flip);livePrices(flip);
+  if(deals){adoptDeals(deals);main.insertBefore(deals,ref);livePrices(deals)}
+  if(flip){adoptDeals(flip);var fr=flipRef(main);if(fr)main.insertBefore(flip,fr);else main.appendChild(flip);livePrices(flip)}
   var strip=nativeSignin();if(strip&&!guest()){strip.remove();strip=null}if(strip)place(strip);
   function fix(){
-   if(deals.parentNode!==main)return;
-   var r=dealsRef(main);if(r&&r!==deals&&!before(deals,r))main.insertBefore(deals,r);
-   if(flip.parentNode===main){var f2=flipRef(main);if(f2?!before(flip,f2):main.lastElementChild!==flip){if(f2)main.insertBefore(flip,f2);else main.appendChild(flip)}}
+   if(deals&&deals.parentNode===main){var r=dealsRef(main);if(r&&r!==deals&&!before(deals,r))main.insertBefore(deals,r)}
+   if(flip&&flip.parentNode===main){var f2=flipRef(main);if(f2?!before(flip,f2):main.lastElementChild!==flip){if(f2)main.insertBefore(flip,f2);else main.appendChild(flip)}}
    if(strip&&strip.parentNode===main){var sr=stripRef(main);if(sr?!before(strip,sr):main.lastElementChild!==strip)place(strip)}
   }
   if(window.MutationObserver)new MutationObserver(fix).observe(main,{childList:true});

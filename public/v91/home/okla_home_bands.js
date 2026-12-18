@@ -2,8 +2,10 @@
    with a heading, a line under it, a link and a name at the bottom; on the right a row of product cards (the shared
    card look, okla_card.css). Two bands: pocket ESP32 devices (after the first product row) and measuring instruments
    with endoscopes - the big, good-looking ones (before the fourth product row).
-   The products' photos are the shop's own, cut to one square frame (v91/img/lilygo). The price written here is only
-   the first paint: once a band comes near the screen the real price and stock are read from each product page, and a
+   The bands are Shoptet's own content: hidden sections data-okla-native="okla-lilygo" / "okla-tech" in Titulní strana > text (heading,
+   line, link, photo and the product cards with their names and prices). Here they are only moved among the product
+   rows, the photo panel becomes one link and the arrows are added. The products' photos are the shop's own, cut to
+   one square frame (v91/img/lilygo). The price written in Shoptet is only the first paint: once a band comes near the screen the real price and stock are read from each product page, and a
    product that no longer exists drops out. No discounts are claimed.
    PC: five cards at a time, round arrows move the row by a whole screen of cards. Phones: the photo above as a wide
    picture with the text on it, the cards below as a sideways row (endless, okla_mobile_loop.js). */
@@ -11,62 +13,26 @@
  'use strict';
  if(window.__oklaHomeBands)return;window.__oklaHomeBands=true;
  if(location.pathname!=='/'&&location.pathname!=='')return;
- var base=window.__oklaAssetBase||'';
- var BANDS=[
-  {id:'okla-lilygo',label:'Kapesní zařízení s ESP32',photo:'v91/img/promo/okla-lilygo-band.webp',pos:'32% 60%',
-   title:'Elektronika do kapsy',sub:'Zařízení s ESP32 od LilyGO, M5Stack a Waveshare pro tvůrce a vývojáře',
-   cta:'Nakupovat',href:'/vyvojove-desky/',mark:'ESP32',where:'row2',
-   items:[
-    ['/lilygo-t-deck-plus/','tdeck','LILYGO T-Deck Plus – kapesní komunikátor ESP32',2890],
-    ['/lilygo-t-embed-cc1101/','tembed','LILYGO T-Embed CC1101 – ESP32-S3 multitool',2590],
-    ['/m5stack-cardputer-adv/','cardputer','M5Stack Cardputer ADV – mini počítač s klávesnicí',1389],
-    ['/lilygo-t-dongle-s3-plus/','tdongle','LILYGO T-Dongle S3 Plus',1089],
-    ['/lilygo-t-display-s3-amoled/','tdisplay','LILYGO T-Display S3 AMOLED',2389],
-    ['/waveshare-esp32-c3/','wsc3','Waveshare ESP32-C3 s 0,71″ kulatým displejem',789],
-    ['/lilygo-t-deck-plus-868/','tdeck868','LILYGO T-Deck Plus 868 MHz s externí anténou',3189],
-    ['/lilygo-t-embed-cc1101-plus/','tembedplus','LILYGO T-Embed CC1101 Plus s externí anténou',3289],
-    ['/lilygo-t-encoder-pro/','tencoder','LILYGO T-Encoder Pro AMOLED',1989],
-    ['/flipper-zero-wi-fi-devboard/','fzwifi','Flipper Zero Wi-Fi Devboard',1489],
-    ['/lilygo-t-lora-c6/','tlora','LILYGO T-LoRa C6 868 MHz',1189],
-    ['/lafvin-esp32-s3-starter-kit/','lafvin','LAFVIN ESP32-S3-WROOM Super Starter Kit',1489],
-    ['/lilygo-fabgl-vga32/','fabgl','LILYGO FabGL VGA32 Q127',789]
-   ]},
-  {id:'okla-tech',label:'Měřicí technika a endoskopy',photo:'v91/img/promo/okla-measure-band.webp',pos:'45% 52%',
-   title:'Měřicí technika a endoskopy',sub:'Přesné přístroje pro dílnu, stavbu i domov',
-   cta:'Nakupovat',href:'/merici-pristroje/',mark:'Měření a inspekce',where:'row4',
-   items:[
-    ['/endoskop-p80/','p80','P80 průmyslový endoskop 4,3″ – 5 m',789],
-    ['/fnirsi-wmt-10/','wmt10','FNIRSI WMT-10 bezkontaktní vlhkoměr',1189],
-    ['/aneng-616/','a616','ANENG 616 digitální multimetr 6000 counts',589],
-    ['/inspekcni-kamera-b313/','b313','B313 inspekční kamera se dvěma objektivy 5 m',1289],
-    ['/benetech-gm8902/','gm8902','Benetech GM8902 anemometr s oddělenou sondou',1189],
-    ['/aneng-th104/','th104','ANENG barevný infračervený teploměr',489],
-    ['/fnirsi-lcr-p1/','lcrp1','FNIRSI LCR-P1 tester součástek',1289],
-    ['/aneng-g50/','g50','ANENG G50 zelený laserový dálkoměr 50 m',789]
-   ]}
- ];
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
- function build(B){
-  var sec=el('section','olg-band');sec.id=B.id;sec.setAttribute('aria-label',B.label);
-  /* the photo panel */
-  var hero=el('a','olg-hero');hero.href=B.href;
-  var img=el('img','olg-photo');img.src=base+B.photo;img.alt='';img.loading='lazy';img.decoding='async';img.draggable=false;sec.style.setProperty('--olg-pos',B.pos);
+ /* a node as another element (attributes and children kept) */
+ function swap(n,tag){var e=document.createElement(tag);for(var i=0;i<n.attributes.length;i++)e.setAttribute(n.attributes[i].name,n.attributes[i].value);while(n.firstChild)e.appendChild(n.firstChild);n.parentNode.replaceChild(e,n);return e}
+ function adopt(sec){
+  sec.id=sec.getAttribute('data-okla-native');sec.removeAttribute('data-okla-native');sec.removeAttribute('hidden');sec.classList.remove('okla-hp-native');
+  sec.style.setProperty('--olg-pos',sec.getAttribute('data-okla-pos')||'50% 50%');
+  /* the photo panel: one link */
+  var hero=sec.querySelector('.olg-hero');if(hero&&hero.tagName!=='A'){hero=swap(hero,'a');hero.href=hero.getAttribute('data-okla-href')||'#';hero.removeAttribute('data-okla-href')}
+  var img=sec.querySelector('.olg-photo');
   /* if the photo cannot be loaded the band stays, the panel then plain dark */
-  img.addEventListener('error',function(){img.remove()});
-  var copy=el('div','olg-copy');
-  copy.append(el('h2','olg-title',B.title),el('p','olg-sub',B.sub),el('span','olg-cta',B.cta));
-  var mark=el('span','olg-mark',B.mark);mark.setAttribute('aria-hidden','true');
-  hero.append(img,copy,mark);
+  if(img){img.decoding='async';img.draggable=false;img.addEventListener('error',function(){img.remove()})}
+  [].forEach.call(sec.querySelectorAll('p.olg-cta,p.olg-mark'),function(n){swap(n,'span')});
+  var mark=sec.querySelector('.olg-mark');if(mark)mark.setAttribute('aria-hidden','true');
   /* the cards */
-  var wrap=el('div','olg-row');
-  var track=el('div','olg-track');
-  B.items.forEach(function(it){
-   var a=el('a','olg-card');a.href=it[0];a.setAttribute('data-url',it[0]);
-   var pic=el('span','olg-pic');var im=el('img');im.src=base+'v91/img/lilygo/'+it[1]+'.webp';im.alt=it[2];im.width=480;im.height=480;im.loading='lazy';im.decoding='async';im.draggable=false;pic.appendChild(im);
-   var body=el('span','olg-body');
-   body.append(el('span','olg-name',it[2]),el('span','olg-stock'),el('span','olg-price',kc(it[3])));
-   a.append(pic,body);track.appendChild(a);
+  var wrap=sec.querySelector('.olg-row'),track=sec.querySelector('.olg-track');if(!wrap||!track)return null;
+  [].forEach.call(track.querySelectorAll('a.olg-card'),function(a){
+   a.setAttribute('data-url',a.getAttribute('href'));
+   var body=a.querySelector('.olg-body');if(body&&!body.querySelector('.olg-stock'))body.insertBefore(el('span','olg-stock'),body.querySelector('.olg-price'));
+   var im=a.querySelector('img');if(im){im.decoding='async';im.draggable=false}
   });
   var prev=el('button','olg-arrow olg-arrow--prev');prev.type='button';prev.setAttribute('aria-label','Předchozí produkty');
   var next=el('button','olg-arrow olg-arrow--next');next.type='button';next.setAttribute('aria-label','Další produkty');
@@ -79,8 +45,7 @@
   prev.addEventListener('click',function(){go(-1)});next.addEventListener('click',function(){go(1)});
   function ends(){var x=track.scrollLeft,m=track.scrollWidth-track.clientWidth;sec.classList.toggle('olg-at-start',x<4);sec.classList.toggle('olg-at-end',x>m-4)}
   track.addEventListener('scroll',function(){requestAnimationFrame(ends)},{passive:true});
-  wrap.append(track,prev,next);
-  sec.append(hero,wrap);
+  wrap.append(prev,next);
   sec.__ends=ends;
   return sec;
  }
@@ -119,15 +84,16 @@
   var n=+String(where).replace('row','')||2,h=main.querySelectorAll(':scope>.homepage-group-title');return h.length>=n?h[n-1]:null;
  }
  function before(node,r){var n=node.nextElementSibling;while(n&&n!==r&&/^(okla-deals|okla-flipper|okla-signin-strip|okla-promo-deals)$/.test(n.id))n=n.nextElementSibling;return n===r}
- function mount(B){
-  if(document.getElementById(B.id))return true;
+ function mount(id){
+  var sec=document.querySelector('[data-okla-native="'+id+'"]');if(!sec)return document.readyState!=='loading';
   var circles=document.getElementById('okla-cat-circles');if(!circles||!circles.parentNode)return false;
-  var main=circles.parentNode,r=ref(main,B.where);if(!r)return false;
-  var sec=build(B);main.insertBefore(sec,r);live(sec);requestAnimationFrame(sec.__ends);
-  function fix(){if(sec.parentNode!==main)return;var rr=ref(main,B.where);if(rr&&!before(sec,rr))main.insertBefore(sec,rr)}
+  var main=circles.parentNode,where=sec.getAttribute('data-okla-where'),r=ref(main,where);if(!r)return false;
+  if(!adopt(sec))return true;
+  main.insertBefore(sec,r);live(sec);requestAnimationFrame(sec.__ends);
+  function fix(){if(sec.parentNode!==main)return;var rr=ref(main,where);if(rr&&!before(sec,rr))main.insertBefore(sec,rr)}
   if(window.MutationObserver)new MutationObserver(fix).observe(main,{childList:true});
   setTimeout(fix,300);setTimeout(fix,1500);
   return true;
  }
- BANDS.forEach(function(B){var tries=0;(function tick(){if(mount(B))return;if(++tries<100)setTimeout(tick,120)})()});
+ ['okla-lilygo','okla-tech'].forEach(function(id){var tries=0;(function tick(){if(mount(id))return;if(++tries<100)setTimeout(tick,120)})()});
 })();
