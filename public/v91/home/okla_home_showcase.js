@@ -4,7 +4,9 @@
    2. #okla-explore (right above the "Novinky" product row): a white card "Vyberte techniku podle oboru" with chips of
       four categories and round tiles of its subcategories (names from Shoptet's menu,
       photos of their products from okla_subcats.js; a category with few subcategories is filled up with its own
-      products), and next to it a blue panel "Objevte nápady a inspiraci…" leading to the magazine;
+      products), and next to it a blue panel leading to the magazine. The heading, the chips (links to the
+      categories), the panel's text, button and pictures are written in Shoptet (Titulní strana > text, the hidden
+      section data-okla-native="okla-explore"); this turns the chip links into tabs and fills the tiles;
    3. #okla-trust (lower, right above the "Novinky" magazine): "Nakupujte s klidem" - the yellow gift and four true promises of the
       shop, written in Shoptet (Titulní strana > text); this only moves it into place.
    No zoom on hover anywhere here.
@@ -21,7 +23,6 @@
  function t(o){return o[L]||o.cs}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  function own(e){e.setAttribute('data-okla-i18n-skip','');return e}
- function img(src,alt,cls){var i=el('img',cls);i.src=src;i.alt=alt||'';i.loading='lazy';i.decoding='async';return i}
 
  /* ---------- 1. gift cards ----------
     The tiles are Shoptet's own banners (Bannery > Doplňkové bannery, position "Patička" - the only homepage position
@@ -57,12 +58,11 @@
  }
 
  /* ---------- 2. explore by field + inspiration panel ---------- */
- var FIELDS=[
-  {cat:'/merici-pristroje/',chip:{cs:'Měření',sk:'Meranie',en:'Measuring',hu:'Mérés'}},
-  {cat:'/vyvojove-desky/',chip:{cs:'Vývojové desky',sk:'Vývojové dosky',en:'Dev boards',hu:'Fejlesztői lapok'}},
-  {cat:'/pocitacove-prislusenstvi/',more:['/mikroskopy/','/chytra-elektronika/','/autoelektronika/','/endoskopy/','/vyvojove-desky/','/merici-pristroje/'],chip:{cs:'PC příslušenství',sk:'PC príslušenstvo',en:'PC accessories',hu:'PC-kiegészítők'}},
-  {cat:'/flipper-zero/',more:['/chytra-elektronika/','/pocitacove-prislusenstvi/','/mikroskopy/','/vyvojove-desky/','/endoskopy/','/autoelektronika/','/merici-pristroje/'],chip:{cs:'Flipper Zero',sk:'Flipper Zero',en:'Flipper Zero',hu:'Flipper Zero'}}
- ];
+ /* a category with few products of its own is filled up from these (the chips themselves are Shoptet's links) */
+ var MORE={
+  '/pocitacove-prislusenstvi/':['/mikroskopy/','/chytra-elektronika/','/autoelektronika/','/endoskopy/','/vyvojove-desky/','/merici-pristroje/'],
+  '/flipper-zero/':['/chytra-elektronika/','/pocitacove-prislusenstvi/','/mikroskopy/','/vyvojove-desky/','/endoskopy/','/autoelektronika/','/merici-pristroje/']
+ };
  var TILE_COUNT=16;  /* up to 16 tiles: the subcategories, filled up with the category's products (phones show the first six) */
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
  /* Shoptet's listing photos are 100 px; the same address gives a sharper one for the round tiles */
@@ -117,11 +117,15 @@
   box.addEventListener('dragstart',function(e){e.preventDefault()});
  }
  function buildExplore(){
-  var sec=el('section');sec.id='okla-explore';
-  var card=el('div','oke-card');
-  card.appendChild(own(el('h2','oke-title',t({cs:'Vyberte techniku podle oboru',sk:'Vyberte techniku podľa odboru',en:'Find tech for your field',hu:'Válasszon technikát szakterület szerint'}))));
-  /* the site's own chips (okla_card.css: .okla-row-chips .okla-bt__chip) */
+  var sec=document.querySelector('[data-okla-native="okla-explore"]');if(!sec)return null;
+  sec.id='okla-explore';sec.removeAttribute('data-okla-native');sec.removeAttribute('hidden');sec.classList.remove('okla-hp-native');
+  if(!sec.className)sec.removeAttribute('class');
+  var card=sec.querySelector('.oke-card'),panel=sec.querySelector('.oke-panel');
+  /* the chip links become the site's own chips (okla_card.css: .okla-row-chips .okla-bt__chip), working as tabs */
+  var links=[].slice.call(sec.querySelectorAll('.oke-chips a[href]'));
+  var FIELDS=links.map(function(l){var h=path(l.getAttribute('href'));return {cat:h,label:l.textContent.trim(),more:MORE[h]}});
   var chips=el('div','okla-row-chips okla-bt__chips oke-chips');chips.setAttribute('role','tablist');
+  var old=sec.querySelector('.oke-chips');if(old)old.replaceWith(chips);else card.appendChild(chips);
   var body=el('div','oke-body');
   var tiles=el('div','oke-tiles');tiles.setAttribute('role','tabpanel');
   /* PC: the shop's blue arrow tabs to move the tiles (the next one glued to the card's right edge) */
@@ -144,24 +148,18 @@
    if(started)fillTiles(tiles,f);
   }
   FIELDS.forEach(function(f,i){
-   var b=own(el('button','okla-bt__chip okla-button--empty oke-chip',t(f.chip)));b.type='button';b.setAttribute('role','tab');
+   var b=el('button','okla-bt__chip okla-button--empty oke-chip',f.label);b.type='button';b.setAttribute('role','tab');
    b.addEventListener('click',function(){choose(i)});chips.appendChild(b);
   });
-  card.append(chips,body);
+  card.appendChild(body);
   dragScroll(tiles);
-  /* the inspiration panel */
-  var panel=el('div','oke-panel');
-  var txt=el('div','oke-panel__text');
-  var h=own(el('p','oke-panel__title'));var em=el('em',null,t({cs:'Nevíte, co vybrat?',sk:'Neviete, čo vybrať?',en:'Not sure what to pick?',hu:'Nem tudja, mit válasszon?'}));
-  h.append(em,document.createTextNode(t({cs:' Naše návody vám poradí.',sk:' Naše návody vám poradia.',en:' Our guides will help.',hu:' Útmutatóink segítenek.'})));
-  var btn=own(el('a','oke-panel__btn',t({cs:'Přečíst návody',sk:'Prečítať návody',en:'Read the guides',hu:'Útmutatók olvasása'})));btn.href='/nase-novinky/';
-  txt.append(h,btn);panel.appendChild(txt);
-  [['oke-shot oke-shot--a','v91/img/gifts/panel-tv15.webp','/yesido-tv15/',{cs:'YESIDO TV15 bezdrátový HDMI adaptér',sk:'YESIDO TV15 bezdrôtový HDMI adaptér',en:'YESIDO TV15 wireless HDMI adapter',hu:'YESIDO TV15 vezeték nélküli HDMI adapter'}],
-   ['oke-shot oke-shot--b','v91/img/gifts/panel-tdeckplus.webp','/lilygo-t-deck-plus/',{cs:'LILYGO T-Deck Plus',sk:'LILYGO T-Deck Plus',en:'LILYGO T-Deck Plus',hu:'LILYGO T-Deck Plus'}],
-   ['oke-shot oke-shot--c','v91/img/gifts/panel-g50.webp','/aneng-g50/',{cs:'ANENG G50 zelený laserový dálkoměr 50 m',sk:'ANENG G50 zelený laserový diaľkomer 50 m',en:'ANENG G50 green laser distance meter 50 m',hu:'ANENG G50 zöld lézeres távolságmérő 50 m'}]].forEach(function(s){
-   var a=el('a',s[0]);a.href=s[2];a.setAttribute('aria-label',t(s[3]));a.appendChild(img(base+s[1],''));panel.appendChild(a);
-  });
-  sec.append(card,panel);
+  /* the panel: the button's paragraph (the editor wraps links) goes, the pictures load late */
+  if(panel){
+   var btn=panel.querySelector('a.oke-panel__btn'),bp=btn&&btn.parentNode;
+   if(bp&&bp.tagName==='P'&&bp.children.length===1){bp.replaceWith(btn)}
+   [].forEach.call(panel.querySelectorAll('.oke-shot img'),function(i){i.loading='lazy';i.decoding='async';i.alt=''});
+  }
+  if(!FIELDS.length)return sec;
   choose(0);
   function start(){if(started)return;started=true;fillTiles(tiles,FIELDS[active])}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();start()}},{rootMargin:'600px'});io.observe(sec)}
@@ -219,7 +217,7 @@
   function fix(){
    var s=spots(main);
    if(parts.gifts&&s.gifts!==parts.gifts&&circles.parentNode===main)put(parts.gifts,circles.nextElementSibling);
-   if(s.explore&&s.explore!==parts.explore&&parts.explore.nextElementSibling!==s.explore)put(parts.explore,s.explore);
+   if(parts.explore&&s.explore&&s.explore!==parts.explore&&parts.explore.nextElementSibling!==s.explore)put(parts.explore,s.explore);
    if(!parts.trust)return;
    if(s.trust){if(parts.trust.nextElementSibling!==s.trust)put(parts.trust,s.trust)}
    else if(parts.trust.parentNode!==main)put(parts.trust,null);
