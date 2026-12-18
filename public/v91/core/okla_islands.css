@@ -51,7 +51,20 @@
   html body #content .product>.p:not(#okis-a#okis-b#okis-c),
   html body #content .product:hover>.p:not(#okis-a#okis-b#okis-c){border-color:transparent!important;box-shadow:none!important}
   /* no blue line drawn over the top of the content (cart and checkout pages) */
-  html body #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c)::before{content:none!important;display:none!important}
+  html body:not(.type-category,.type-product) #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c)::before{content:none!important;display:none!important}
+  /* Desktop catalog/detail: a fine edge only where the white card meets the white-to-grey backdrop.
+     The 440 px mask ends at the solid grey, with no border at the bottom and no layout shift. */
+  html body:is(.type-category,.type-product) #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c)::before{
+    content:""!important;display:block!important;position:absolute!important;
+    top:0!important;right:0!important;bottom:auto!important;left:0!important;
+    width:auto!important;height:440px!important;max-height:100%!important;
+    box-sizing:border-box!important;margin:0!important;padding:0!important;border:0!important;
+    border-radius:8px 8px 0 0!important;background:none!important;
+    box-shadow:inset 0 0 0 1px rgba(11,37,64,.12),inset 0 1px 5px rgba(11,37,64,.055)!important;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.72) 24%,rgba(0,0,0,.30) 62%,transparent 100%)!important;
+    mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.72) 24%,rgba(0,0,0,.30) 62%,transparent 100%)!important;
+    pointer-events:none!important;z-index:10!important;
+  }
   /* the contact page's top block white like the rest of the island */
   html body #content .oka-c-top:not(#okis-a#okis-b#okis-c){background:#fff!important}
   /* soft shadows under the islands (like DATART): a thin one, mostly below; joined islands carry it only on their
