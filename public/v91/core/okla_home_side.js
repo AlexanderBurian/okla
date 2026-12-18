@@ -393,7 +393,38 @@
  /* the art (its pictures and the live price, which reads a whole product page) is made only where it can be shown: a
     wide enough window on a page that has it - never on phones */
  function wanted(){return window.matchMedia('(min-width:768px)').matches&&!offPage()}
- function layout(){layoutArt();pageFade()}
+ function layout(){layoutArt();pageFade();fadeEdges()}
+ /* PC, every page but the homepage: where the page under the header is white, the content's white island would melt into
+    it - it gets the shop's fine outline there, fading out as the page turns grey (the same rate as the white). The white
+    is read from the page's own backdrop layer (or the root's gradient on the legal pages); the island is the outermost
+    white box of the content. */
+ var EDGE_BOXES=['#content-wrapper','#content-wrapper .content-wrapper-in','main#content','#content .cart-inner'];
+ function whiteness(c){var m=c.match(/\d+(\.\d+)?/g);if(!m)return 0;var v=Math.min(+m[0],+m[1],+m[2]);return Math.max(0,Math.min(1,(v-238)/17))}
+ function fadeBand(){
+  var lay=['okla-page-fade','okla-pod-backdrop'].map(function(i){return document.getElementById(i)}).filter(function(e){return e&&e.getBoundingClientRect().height>0})[0];
+  var src,top,scale;
+  if(lay){var r=lay.getBoundingClientRect();src=lay.style.backgroundImage;top=r.top;scale=r.height/(parseFloat(lay.style.height)||r.height)}
+  else{src=getComputedStyle(document.documentElement).backgroundImage;top=-window.pageYOffset;scale=1}
+  if(!/linear-gradient/.test(src||''))return null;
+  var out=[],re=/rgba?\([^)]*\)\s+(-?[\d.]+)px/g,m;
+  while((m=re.exec(src)))out.push([top+parseFloat(m[1])*scale,whiteness(m[0])]);
+  return out.length&&out[0][1]>0.9?out:null;
+ }
+ function fadeEdges(){
+  var old=document.querySelectorAll('.okla-fade-edge');
+  var band=!isHome()&&window.matchMedia&&matchMedia('(min-width:992px)').matches?fadeBand():null;
+  var box=null;
+  if(band)for(var i=0;i<EDGE_BOXES.length&&!box;i++){var c=document.querySelector(EDGE_BOXES[i]);if(c&&getComputedStyle(c).backgroundColor==='rgb(255, 255, 255)'&&c.getBoundingClientRect().height>0)box=c}
+  [].forEach.call(old,function(e){if(e.parentNode!==box)e.remove()});
+  if(!box)return;
+  var r=box.getBoundingClientRect();
+  var stops=band.map(function(s){return 'rgba(0,0,0,'+s[1].toFixed(3)+') '+((s[0]-r.top)/r.height*100).toFixed(3)+'%'});
+  var edge=box.querySelector(':scope>.okla-fade-edge');
+  if(!edge){edge=document.createElement('div');edge.className='okla-fade-edge';edge.setAttribute('aria-hidden','true');box.appendChild(edge);
+   if(getComputedStyle(box).position==='static')box.style.position='relative'}
+  var mask='linear-gradient(180deg,'+stops.join(',')+')';
+  if(edge.style.webkitMaskImage!==mask){edge.style.webkitMaskImage=mask;edge.style.maskImage=mask}
+ }
  function layoutArt(){
   var left=document.getElementById('okla-side-left');
   var right=document.getElementById('okla-side-right');
