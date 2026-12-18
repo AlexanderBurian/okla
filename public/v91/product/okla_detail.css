@@ -119,11 +119,6 @@ html body.ok89-detail #content .ok97-native-reviews :is(.vote-header,.vote-summa
 /* 9. Related slider, same card geometry as homepage but isolated. */
 html body.ok89-detail #content .ok86-related{box-sizing:border-box!important;position:relative!important;width:100%!important;min-width:0!important;margin:40px 0 0!important;padding:32px 0 20px!important;background:#fff!important}
 html body.ok89-detail #content .ok86-related h2{margin:0 0 20px!important;font:700 22px/1.4 var(--okd-font)!important}
-/* 10. Four documented trust facts only; exact original wording. */
-html body.ok89-detail #content .ok86-trust{box-sizing:border-box!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important;width:100%!important;max-width:100%!important;margin:40px 0 24px!important;padding:20px!important;border-radius:8px!important;background:#eef0f3!important}
-html body.ok89-detail #content .ok86-trust>div{display:flex!important;align-items:center!important;gap:9px!important;color:#1d1d1f!important;font:500 12px/1.4 var(--okd-font)!important}
-html body.ok89-detail #content .ok86-trust svg{display:block!important;flex:0 0 22px!important;width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important;stroke:#1D54AA!important;fill:none!important}
-html body.ok89-detail #content .ok86-trust a{color:#1D54AA!important}
 /* 11. Preserve original gold decorative stars in the buy panel. No new rating is invented. */
 html body.ok89-detail #content .p-detail .ok91-decorative-stars{display:inline-flex!important;align-items:center!important;gap:3px!important;color:#B0B5BD!important}
 html body.ok89-detail #content .p-detail .ok91-decorative-stars svg{display:block!important;width:14px!important;height:14px!important;max-width:14px!important;max-height:14px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.6!important}
@@ -143,13 +138,11 @@ html body.ok89-detail #content .p-detail .stars-wrapper.ok91-unrated .stars-plac
  
  
  
- html body.ok89-detail #content .ok86-trust{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:375px){
  html body.ok89-detail #content .p-detail{padding:12px!important}
  
  
- html body.ok89-detail #content .ok86-trust{grid-template-columns:1fr!important}
 }
 /* V99 fixed-size graphic painted by CSS, never a DOM SVG with inherited huge dimensions. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary .ok99-cart-graphic{font-size:0!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M3%204h2.5l2%2010.6h10.1L21%207.5H6%20M10%2020h.01%20M18%2020h.01%27%20fill%3D%27none%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:18px 18px!important}
@@ -169,8 +162,6 @@ html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)
 html body.ok89-detail #content .ok97-review-block{border-bottom:0!important}
 /* 8e. Tabs as on Alza: unselected tabs sit on a light grey box, the selected one stays white with the blue top bar. */
 html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:#eef0f3!important;border-color:var(--oks-line,#e6ebf2)!important}
-/* 8f. Trust bar is not shown on product pages (the legal facts stay in the cart and on the legal pages). */
-html body.ok89-detail #content .ok86-trust{display:none!important}
 /* 8g. Product slider card = homepage card: padding, radius and gold decorative stars. */
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .p{padding:12px 13px 24px!important;border-radius:10px!important}
 html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:2px!important;color:#ffd538!important}
@@ -300,7 +291,7 @@ html body.ok89-detail #content-wrapper::before{display:none!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.btn-conversion.ok99-native-primary{background:var(--okd-green)!important;border-color:var(--okd-green)!important;color:var(--okd-green-ink)!important;max-width:100%!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.btn-conversion.ok99-native-primary:hover:not(:disabled){background:var(--okd-green-hover)!important;border-color:var(--okd-green-hover)!important}
 }
-/* 8be. Buy box: four facts under the buy row (the same facts as the trust strip, placed where the buyer decides). */
+/* 8be. Buy box: four facts under the buy row (Shoptet's Konkurenční výhody, moved where the buyer decides). */
 html body.ok89-detail #content .p-detail .ok86-benefits li{font:400 14px/1.4 "Open Sans","Segoe UI",Arial,sans-serif!important}
 html body.ok89-detail #content .p-detail .ok86-benefits :is(svg,.okla-picto){stroke:#0859d8!important;fill:none!important}
 html body.ok89-detail #content .p-detail .ok86-benefits a:hover{text-decoration:underline!important}

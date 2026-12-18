@@ -83,32 +83,21 @@
   a.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();qa('li.shp-tab',tabs).forEach(n=>n.classList.remove('active'));li.classList.add('active');qa('.tab-pane',content).forEach(n=>n.classList.remove('active','in'));panel.classList.add('active','in');history.replaceState(history.state,'','#ok86-parameters')});
   qa('a.shp-tab-link',tabs).filter(n=>n!==a).forEach(native=>native.addEventListener('click',()=>{li.classList.remove('active');panel.classList.remove('active','in')},false));
  }
- function trustBar(detail){if(q('.ok86-trust'))return;
-  var strip=el('section','ok86-trust');strip.setAttribute('aria-label','Informace k nákupu');
-  var facts=[
-   ['return','Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
-   ['shield','Zákonná odpovědnost za vady 24 měsíců','/reklamacni-rad/'],
-   ['card','Doprava a platba v košíku před objednávkou','/doprava-a-platba/'],
-   ['mail','Kontakt: info@okla.cz','mailto:info@okla.cz']
-  ];
-  facts.forEach(([icon,title,href])=>{var box=el('div');box.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(icon,'ok86-trust__icon'))||'');var a=el('a',null,title);a.href=href;box.append(a);strip.append(box)});
-  var related=q('.ok86-related:not(.okla-bt)');var detailEnd=related||q('.p-detail-tabs-wrapper,.p-details-tabs-wrapper')||detail;
-  detailEnd.after(strip);
- }
- /* Right column under the buy row: four short facts (all linked pages exist on the shop) in two columns, each with a
-    solid pictogram in our blue - the look of the big shops' benefit lists (okla_detail_alza.css). The pictograms are
-    drawn on their own 20 px grid: shown at 20 px every straight edge lies on a pixel edge, so they are as sharp as the
-    text (the truck's window is a hole, so it works on any background). */
+ /* Right column under the buy row: the shop's four benefits. Their text and links are Shoptet's own "Konkurenční výhody"
+    banners (Vzhled a obsah > Bannery > Konkurenční výhody, shown on Stránka produktu), which Shoptet prints under the
+    product. Here they only move under the buy row as a two-column list with a solid pictogram in our blue
+    (okla_detail_alza.css); the banner's longer line stays as the link's tooltip. The pictogram follows the link's target. */
+ var BENEFIT_ICON={'/reklamacni-rad/':'shield','/doprava-a-platba/':'truck','/vraceni-zbozi-a-odstoupeni/':'return','/kontakt/':'mail'};
  function buyBenefits(buy){if(q('.ok86-benefits',buy))return;
+  var nat=q('.benefitBanner.position--benefitProduct');if(!nat)return;
   var list=el('ul','ok86-benefits ok86-benefits--solid');list.setAttribute('aria-label','Informace k nákupu');
-  [
-   ['shield','Záruka 24 měsíců','/reklamacni-rad/'],
-   ['truck','Dopravu vyberete v košíku','/doprava-a-platba/'],
-   ['back','Odstoupení do 14 dnů','/vraceni-zbozi-a-odstoupeni/'],
-   ['mail','Poradíme: info@okla.cz','mailto:info@okla.cz']
-  ].forEach(([ic,title,href])=>{var li=el('li');var pic=ic==='back'?'return':ic;li.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(pic,'ok86-benefit__icon'))||'');var a=el('a',null,title);a.href=href;li.append(a);list.append(li)});
+  qa('.benefitBanner__item',nat).forEach(item=>{var a=q('a.benefitBanner__link',item);var t=a&&q('.benefitBanner__title',a);if(!t)return;
+   var data=q('.benefitBanner__data',a),more=data?data.textContent.replace(/\s+/g,' ').trim():'';
+   var li=el('li');li.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(BENEFIT_ICON[a.getAttribute('href')]||'shield','ok86-benefit__icon'))||'');
+   a.textContent=t.textContent.trim();if(more)a.title=more;li.append(a);list.append(li)});
+  if(!list.children.length)return;
   var anchor=q('.add-to-cart',buy)||q('.p-final-price-wrapper',buy);
-  if(anchor)anchor.after(list);
+  if(anchor){anchor.after(list);nat.remove()}
  }
  function knownUrl(p){return p.url||null}
  /* Buy-box links that work on this shop: print (window.print) and ask (native question page), share and rating are native Shoptet. */
@@ -539,7 +528,7 @@ function productActions(buy,micro){
    configureAvailability(form,buy,btn);
    var availability=q('.availability-value',buy);if(availability){new MutationObserver(()=>configureAvailability(form,buy,btn)).observe(availability,{characterData:true,childList:true,subtree:true})}
    form.addEventListener('submit',function(ev){if(stockStatus(form,buy)===false){ev.preventDefault();ev.stopImmediatePropagation()}},true);
-   paramsTab(p,detail);formatDetailPrice(buy);wireBuyLinks(buy);buyBenefits(buy);reviewSection(detail);formatTabs();relatedCarousel(p,detail);trustBar(detail);
+   paramsTab(p,detail);formatDetailPrice(buy);wireBuyLinks(buy);buyBenefits(buy);reviewSection(detail);formatTabs();relatedCarousel(p,detail);
    detail.dataset.ok89Complete='1';document.body.classList.add('ok89-detail');
   }
  }
