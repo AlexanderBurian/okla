@@ -402,6 +402,21 @@ import {
           padding-right: env(safe-area-inset-right);
         }
       }
+
+      /* Okla.cz desktop support portrait. Keep the existing launcher and mobile rules intact. */
+      @media (min-width: 992px) and (hover: hover) and (pointer: fine) {
+        .launcher { width: 81px; height: 81px; box-shadow: 0 2px 8px rgba(13, 49, 95, .15); }
+        .launcher:hover { box-shadow: 0 4px 12px rgba(13, 49, 95, .23); }
+        .launcher::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          pointer-events: none;
+          border-radius: 50%;
+          background: url("${new URL("okla-support-portrait.webp",assetUrl).href}") center / cover no-repeat;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
       }

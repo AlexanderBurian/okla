@@ -75,4 +75,12 @@ describe("geometrie widgetu", () => {
     expect(source).toContain('avatarImage.src = assistantAvatarUrl;');
   });
 
+  it("uses the original portrait only on desktop with mouse input", async () => {
+    const source = await readFile("./widget/widget.ts", "utf8");
+    expect(source).toContain("@media (min-width: 992px) and (hover: hover) and (pointer: fine)");
+    expect(source).toContain('new URL("okla-support-portrait.webp",assetUrl).href');
+    expect(source).toContain(".launcher::before");
+    expect(source).toContain("pointer-events: none;");
+  });
+
 });
