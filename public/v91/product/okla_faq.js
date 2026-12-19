@@ -13,9 +13,26 @@
  /* @end */
  var base=window.__oklaAssetBase||'';
  function slug(){var m=location.pathname.match(/^\/([a-z0-9-]+)\/?$/);return m?m[1]:''}
- function has(){var s=slug();return !!s&&FAQ.indexOf(s)>-1}
+ /* the questions written in Shoptet: a hidden section at the end of the product's description,
+    <section data-okla-native="faq" hidden><h2>Časté dotazy</h2><div><h3>question</h3><p>answer</p>…</div>…</section>;
+    read once and taken out of the description (the FAQ tab shows them). Without it, the file above is used. */
+ var nat=null;
+ function native(){
+  if(nat)return nat;
+  var sec=document.querySelector('[data-okla-native="faq"]');if(!sec)return null;
+  var list=[].map.call(sec.querySelectorAll('h3'),function(h){
+   var q=h.textContent.replace(/\s+/g,' ').trim(),ps=[],n=h.nextElementSibling;
+   while(n&&n.tagName!=='H3'){if(n.tagName==='P'){var t=n.textContent.replace(/\s+/g,' ').trim();if(t)ps.push(t)}n=n.nextElementSibling}
+   return q&&ps.length?[q,ps.join('\n\n')]:null;
+  }).filter(Boolean);
+  if(!list.length)return null;
+  if(sec.parentNode)sec.parentNode.removeChild(sec);
+  nat=list;return nat;
+ }
+ function has(){if(native())return true;var s=slug();return !!s&&FAQ.indexOf(s)>-1}
  var data=null;
  function load(){
+  if(!data&&native())data=Promise.resolve(nat);
   if(!data)data=fetch(base+'v91/faq/'+slug()+'.json',{mode:'cors'}).then(function(r){if(!r.ok)throw 0;return r.json()});
   return data;
  }

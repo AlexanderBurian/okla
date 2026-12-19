@@ -32,18 +32,27 @@
   var had=strip||document.getElementById('okla-brands-v1');
   if(had){if(CAT&&news.nextElementSibling!==had)news.after(had);return true}
   var base=window.__oklaAssetBase||'';
+  /* homepage: the title, the brands, their links and logos are Shoptet's own (Titulní strana > text, the hidden
+     section [data-okla-native="okla-brands"]); this only builds the slider from them. Without it the list above is used. */
+  var nat=HOME?document.querySelector('.welcome [data-okla-native="okla-brands"]'):null,natTitle='',natList=null;
+  if(nat){
+   var nh=nat.querySelector('h2');natTitle=nh?nh.textContent.trim():'';
+   natList=[].map.call(nat.querySelectorAll('a[href]'),function(a){var im=a.querySelector('img');return im?[im.getAttribute('alt')||a.textContent.trim(),null,a.getAttribute('href'),im.getAttribute('src')]:null}).filter(Boolean);
+   if(!natList.length)natList=null;
+   nat.remove();
+  }
   var section=document.createElement('section');section.id='okla-brands-v1';strip=section;section.setAttribute('aria-label','Značky v nabídce');
-  if(!ABOUT){var title=document.createElement('h2');title.className='okla-brands__title';title.textContent='Značky';section.appendChild(title)}
+  if(!ABOUT){var title=document.createElement('h2');title.className='okla-brands__title';title.textContent=natTitle||'Značky';section.appendChild(title)}
   var shell=document.createElement('div');shell.className='okla-slider-shell okla-brands__shell';
   var viewport=document.createElement('div');viewport.className='okla-slider-viewport okla-brands__viewport';
   var track=document.createElement('div');track.className='okla-slider-track okla-brands__track';
-  brands.forEach(function(entry){
+  (natList||brands).forEach(function(entry){
    var brand=entry[0],file=entry[1];
-   var link=document.createElement('a');link.className='okla-brands__item';link.href='/znacka/'+String(brand).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';link.setAttribute('data-brand',brand);link.setAttribute('aria-label','Produkty značky '+brand);
+   var link=document.createElement('a');link.className='okla-brands__item';link.href=entry[2]||'/znacka/'+String(brand).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/';link.setAttribute('data-brand',brand);link.setAttribute('aria-label','Produkty značky '+brand);
    /* every logo fetched at once (quietly, after the page's own pictures): lazy ones in a sideways row only started when
       swiped to and popped in late; each fades in once it has loaded */
    var logo=document.createElement('img');logo.className='okla-brands__logo';logo.loading='eager';logo.setAttribute('fetchpriority','low');logo.decoding='async';logo.draggable=false;logo.alt=brand;
-   (function(img){function shown(){img.classList.add('is-loaded')}img.addEventListener('load',shown,{once:true});img.addEventListener('error',shown,{once:true});img.src=base+'v91/img/brands/'+file;if(img.complete)shown()})(logo);
+   (function(img){function shown(){img.classList.add('is-loaded')}img.addEventListener('load',shown,{once:true});img.addEventListener('error',shown,{once:true});img.src=entry[3]||base+'v91/img/brands/'+file;if(img.complete)shown()})(logo);
    link.appendChild(logo);track.appendChild(link);
   });
   var controls=document.createElement('span');controls.className='okla-slider-controls';

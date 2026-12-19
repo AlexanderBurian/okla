@@ -29,3 +29,6 @@ html body #content .okla-faq .okla-faq__ai p:last-child:not(#ofq-a#ofq-b#ofq-c#o
   html body #content .okla-faq .okla-faq__ai p:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){font-size:15px!important}
   html body #content .okla-faq .okla-faq__ai p:last-child:not(#ofq-a#ofq-b#ofq-c#ofq-d#ofq-e#ofq-f){margin-bottom:14px!important}
 }
+
+/* the questions written in Shoptet (a hidden section at the end of the description) never show there: okla_faq.js moves them into the FAQ tab */
+[data-okla-native="faq"]{display:none!important}
