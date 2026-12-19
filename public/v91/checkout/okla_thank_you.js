@@ -1,5 +1,5 @@
 /* Okla – the thank-you page after an order is sent (/objednavka/dekujeme/), as plain as the order steps: one white
-   page, no menus, no bottom bar, no boxes - a check mark, "Děkujeme za objednávku", the order number, three short lines
+   page, no menus, no bottom bar, no boxes - "Děkujeme za objednávku", the order number, three short lines
    (delivery with the pickup point's name, payment, total) between dashed lines, and for a plain bank transfer
    ("Převodem") the QR payment (Czech "QR Platba", SPAYD; the QR straight on the page, never on a background of its
    own) with the amount, the account, the IBAN and the variable symbol (the order number, as Shoptet uses it) to copy,
@@ -122,7 +122,6 @@
   var total=factValue(rows,/uhrad|celkem/)||s.total||'';
 
   var html='<section class="okla-ty'+(pay?' okla-ty--pay':'')+'" aria-labelledby="okla-ty-title">'+
-   '<div class="okla-ty__pic" aria-hidden="true"><svg class="okla-ty__success" viewBox="0 0 256 256" preserveAspectRatio="xMidYMid meet"><circle class="okla-ty__success-ring" cx="128" cy="128" r="92" pathLength="1"/><path class="okla-ty__success-check" d="M78 130 112 164 181 95" pathLength="1"/></svg></div>'+
    '<h1 id="okla-ty-title" class="okla-ty__title">Děkujeme za objednávku</h1>'+
    '<p class="okla-ty__lead">'+(number?'Objednávku č. <strong>'+esc(number)+'</strong> jsme přijali.':'Objednávku jsme přijali.')+' Potvrzení jsme vám poslali e-mailem.</p>';
   var line=function(label,value){return value?'<div class="okla-ty__row"><dt>'+label+'</dt><dd>'+esc(value)+'</dd></div>':''};

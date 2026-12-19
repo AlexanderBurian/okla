@@ -137,3 +137,44 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-side-links .okla-side-link__title svg{display:none!important}
   html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-side-links .okla-side-link__desc{font:400 12.5px/1.4 "Open Sans",Arial,sans-serif!important;color:#5a6473!important;-webkit-text-fill-color:#5a6473!important}
 }
+
+/* Phones and tablets: Shoptet's own filter (#filters, opened with "Otevřít filtr") drawn 1:1 as the PC "Filtry" panel
+   above: the same section headings (bold 13.5 px, thin #e6ebf2 lines between them), the same options (an 18 px
+   rounded square, Okla blue #0859d8 with a white tick when on, the name and its count in brackets), the same price
+   slider (a grey track, the range in blue, 18 px handles) - every option Shoptet offers stays. "Zavřít filtr" is held
+   above the tab bar while the filter is open. In a cascade layer: a layered !important beats the older unlayered
+   !important rules (the round checkboxes, the small centred "Cena"). */
+@layer okla-filters-m{
+ @media(max-width:991px){
+  html body #filters-wrapper #filters{padding:0!important;font-family:"Open Sans",Arial,sans-serif!important;color:#1d2733!important}
+  html body #filters :is(.slider-wrapper,.filter-section){margin:0!important;padding:0 0 12px!important;border:0!important;border-top:1px solid #e6ebf2!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+  html body #filters .slider-wrapper{border-top:0!important}
+  html body #filters :is(.filter-sections,#category-filter-hover){margin:0!important;padding:0!important}
+  html body #filters :is(.slider-wrapper,.filter-section) h4,html body #filters .filter-section-boolean::before{display:block!important;margin:0!important;padding:12px 0!important;border:0!important;background:none!important;color:#1d2733!important;-webkit-text-fill-color:#1d2733!important;font:700 13.5px/1.3 "Open Sans",Arial,sans-serif!important;text-align:left!important;text-transform:none!important;letter-spacing:0!important}
+  html body #filters :is(.slider-wrapper,.filter-section) h4 span{font:inherit!important;color:inherit!important;-webkit-text-fill-color:inherit!important}
+  html body #filters .slider-wrapper h4 span::after{content:" (Kč)"}
+  html body #filters .filter-section-boolean::before{content:"Dostupnost"}
+  /* the price: from - to, then the slider */
+  html body #filters .slider-header{display:flex!important;justify-content:space-between!important;margin:0 0 10px!important;color:#1d2733!important;-webkit-text-fill-color:#1d2733!important;font:400 13.5px/1.3 "Open Sans",Arial,sans-serif!important}
+  html body #filters .slider-header :is(.from,.to),html body #filters .slider-header :is(.from,.to) *{white-space:nowrap!important;color:inherit!important;-webkit-text-fill-color:inherit!important;font:inherit!important}
+  html body #filters .slider-content{margin:4px 9px 2px!important;padding:0!important}
+  html body #filters #slider.ui-slider{position:relative!important;height:4px!important;margin:7px 0!important;border:0!important;border-radius:2px!important;background:#e6ebf2!important;box-shadow:none!important}
+  html body #filters #slider .ui-slider-range{top:0!important;height:4px!important;border:0!important;border-radius:2px!important;background:#0859d8!important}
+  html body #filters #slider .ui-slider-handle{top:-7px!important;width:18px!important;height:18px!important;margin-left:-9px!important;transform:none!important;border:2px solid #0859d8!important;border-radius:50%!important;background:#fff!important;box-shadow:none!important;box-sizing:border-box!important;outline:0!important}
+  /* an option: the square, the name, its count */
+  html body #filters .filter-section :is(fieldset,form,.param-filter-top){margin:0!important;padding:0!important;border:0!important;background:none!important}
+  html body #filters .filter-section fieldset>div:has(>input[type=checkbox]){display:flex!important;align-items:center!important;gap:10px!important;margin:0!important;padding:5px 0!important;min-height:0!important}
+  html body #filters .filter-section input[type=checkbox]{appearance:none!important;-webkit-appearance:none!important;display:block!important;flex:none!important;position:static!important;width:18px!important;height:18px!important;margin:0!important;padding:0!important;border:1.5px solid #b9c4d2!important;border-radius:4px!important;background:#fff center/12px 12px no-repeat!important;box-shadow:none!important;box-sizing:border-box!important;opacity:1!important;cursor:pointer!important}
+  html body #filters .filter-section input[type=checkbox]:checked{border-color:#0859d8!important;background-color:#0859d8!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E")!important}
+  html body #filters .filter-section input[type=checkbox]:disabled{background-color:#eef0f3!important}
+  html body #filters .filter-section input[type=checkbox]:disabled+label{opacity:.55!important}
+  html body #filters .filter-section label.filter-label{display:flex!important;flex:1 1 auto!important;align-items:center!important;justify-content:flex-start!important;gap:6px!important;min-height:0!important;margin:0!important;padding:0!important;color:#1d2733!important;-webkit-text-fill-color:#1d2733!important;font:400 13.5px/1.3 "Open Sans",Arial,sans-serif!important;text-align:left!important;cursor:pointer!important}
+  html body #filters .filter-section label.filter-label::before,html body #filters .filter-section label.filter-label::after{display:none!important;content:none!important}
+  html body #filters .filter-section .filter-count{flex:none!important;margin:0!important;padding:0!important;background:none!important;color:#7a8696!important;-webkit-text-fill-color:#7a8696!important;font:400 12.5px/1.3 "Open Sans",Arial,sans-serif!important}
+  html body #filters .filter-section .filter-count::before{content:"("}
+  html body #filters .filter-section .filter-count::after{content:")"}
+  /* "Zavřít filtr" stays at hand while the open filter is scrolled */
+  html body #filters-wrapper:has(#filters.visible) .filters-unveil-button-wrapper .unveil-button{width:100%!important;margin:0!important}
+  html body #filters-wrapper:has(#filters.visible) .filters-unveil-button-wrapper{position:sticky!important;bottom:calc(52px + env(safe-area-inset-bottom,0px))!important;z-index:20!important;margin:8px -10px 0!important;width:auto!important;max-width:none!important;box-sizing:border-box!important;justify-content:center!important;padding:10px!important;background:#fff!important;box-shadow:0 -8px 16px -12px rgba(16,24,40,.28)!important}
+ }
+}

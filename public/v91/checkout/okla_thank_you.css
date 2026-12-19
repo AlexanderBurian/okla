@@ -38,15 +38,6 @@ html.okla-ty-page body :is(#content,.okla-co) .okla-ty :is(h1,h2)::after{content
 html.okla-ty-page body :is(#content,.okla-co) .okla-ty svg.okla-ty-ic{display:block!important;flex:none!important;width:20px!important;height:20px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;overflow:visible!important}
 html.okla-ty-page body :is(#content,.okla-co) .okla-ty svg.okla-ty-ic path{fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 
-/* the check mark: the ring goes round in one smooth stroke, then the tick follows on */
-html.okla-ty-page body :is(#content,.okla-co) .okla-ty__pic{display:block!important;width:112px!important;height:112px!important;margin:0 0 22px!important;padding:0!important;border:0!important;background:none!important}
-html.okla-ty-page body :is(#content,.okla-co) svg.okla-ty__success{display:block!important;width:112px!important;height:112px!important;overflow:visible!important;fill:none!important;color:var(--ty-blue)!important}
-html.okla-ty-page body :is(#content,.okla-co) .okla-ty__success-ring{fill:none!important;stroke:currentColor!important;stroke-width:12!important;stroke-linecap:round!important;stroke-dasharray:1!important;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:128px 128px;animation:oklaTyRing .9s cubic-bezier(.65,0,.35,1) .15s forwards}
-html.okla-ty-page body :is(#content,.okla-co) .okla-ty__success-check{fill:none!important;stroke:currentColor!important;stroke-width:20!important;stroke-linecap:round!important;stroke-linejoin:round!important;stroke-dasharray:1!important;stroke-dashoffset:1;animation:oklaTyCheck .55s cubic-bezier(.65,0,.35,1) 1s forwards}
-@keyframes oklaTyRing{to{stroke-dashoffset:0}}
-@keyframes oklaTyCheck{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){html.okla-ty-page body :is(#content,.okla-co) :is(.okla-ty__success-ring,.okla-ty__success-check){animation:none!important;stroke-dashoffset:0!important}}
-
 /* the message */
 html.okla-ty-page body :is(#content,.okla-co) .okla-ty h1.okla-ty__title{margin:0 0 10px!important;border:0!important;background:none!important;font:800 24px/1.25 "Open Sans",Arial,sans-serif!important;color:var(--ty-ink)!important;-webkit-text-fill-color:var(--ty-ink)!important;text-transform:none!important;letter-spacing:0!important;text-align:center!important}
 html.okla-ty-page body :is(#content,.okla-co) .okla-ty__lead{margin:0 0 26px!important;font:400 15px/1.55 "Open Sans",Arial,sans-serif!important;color:var(--ty-text)!important}
@@ -89,8 +80,6 @@ html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help svg.okla-ty__helpi
    total are in the summary on the right, so the left does not repeat them */
 @media(min-width:992px){
   html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){align-items:flex-start;max-width:none;margin:0;padding:36px 0 0;text-align:left}
-  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__pic{width:72px!important;height:72px!important;margin:0 0 18px!important}
-  html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty svg.okla-ty__success{width:72px!important;height:72px!important}
   html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty h1.okla-ty__title{font-size:24px!important;text-align:left!important}
   html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__lead{margin:0 0 8px!important}
   html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__list--facts{display:none!important}
