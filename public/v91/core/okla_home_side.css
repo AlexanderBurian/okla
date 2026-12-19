@@ -103,7 +103,9 @@ html body .okla-side-art--pod:not(#osp-a#osp-b#osp-c#osp-d){transform:none!impor
   html:is(.okla-page-fade,.okla-bd-fallback):not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background-color:#eef0f3!important}
   html:is(.okla-page-fade,.okla-bd-fallback) body:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f),html:is(.okla-page-fade,.okla-bd-fallback) body .overall-wrapper:not(#osp-a#osp-b#osp-c#osp-d#osp-e#osp-f){background:transparent!important;background-image:none!important}
   /* the content's island outlined where the page around it is white, the outline fading out with the white (okla_home_side.js fadeEdges) */
-  .okla-fade-edge{position:absolute;inset:0;z-index:6;box-sizing:border-box;border:1px solid var(--oks-line,#e6ebf2);border-radius:inherit;pointer-events:none}
+  /* a soft shadow rather than a line; the layer reaches 24px past the island so the mask fades the shadow too */
+  .okla-fade-edge{position:absolute;inset:-24px;z-index:6;box-sizing:border-box;pointer-events:none}
+  .okla-fade-edge::before{content:"";position:absolute;inset:24px;border-radius:var(--okla-edge-r,10px);box-shadow:0 0 0 1px rgba(9,39,69,.08),0 2px 6px rgba(9,39,69,.10),0 8px 24px rgba(9,39,69,.10)}
   #okla-page-fade{position:absolute;left:0;right:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
 }
 @media(min-width:992px){#okla-page-fade:not(#osp-a){display:block}}

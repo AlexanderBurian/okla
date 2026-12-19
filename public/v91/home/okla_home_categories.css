@@ -72,3 +72,7 @@ html body.type-index .welcome-wrapper .welcome a:not(#okcc-a):hover{color:var(--
 }
 /* the hero is one slide only, on phones and PC - no dots */
 html body.type-index #content :is(.okla-hero__dots,#okla-v61-dots):not(#okcc-a#okcc-b#okcc-c#okcc-d#okcc-e){display:none!important}
+/* phones: the LILYGO band, the four "Nakupujte s klidem" benefits and the sign-in strip get a light outline shadow */
+@media(max-width:767px){
+ html body.type-index #content :is(#okla-lilygo,#okla-trust,#okla-signin-strip):not(#okcc-a#okcc-b#okcc-c#okcc-d#okcc-e#okcc-f#okcc-g#okcc-h#okcc-i#okcc-j){box-shadow:0 0 0 1px rgba(9,39,69,.07),0 2px 10px rgba(9,39,69,.08)!important}
+}
