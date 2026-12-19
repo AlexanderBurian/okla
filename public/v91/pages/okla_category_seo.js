@@ -46,8 +46,10 @@
     shares of the picture, measured on it) */
  var POD={src:'v91/img/catban/okla-pod-xmas.webp',w:1400,h:467,cx:.488,cy:.3643,rx:.372,ry:.1979};
  /* categories where one product says it all: it stands on the pod alone (when the category has it). Endoscopes: the
-    B313 */
- var HERO=[[/^\/(flipper-zero|multitooly)\/$/,/flipper-one/],[/^\/(endoskopy|endoskopy-s-displejem)\/$/,/b313-/]];
+    B313; development boards: the StickS3 and the Flipper One, side by side */
+ var HERO=[[/^\/(flipper-zero|multitooly)\/$/,[/flipper-one/]],[/^\/(endoskopy|endoskopy-s-displejem)\/$/,[/b313-/]],[/^\/vyvojove-desky\/$/,[/m5stack-sticks3/,/flipper-one/]]];
+ /* photos that cannot be cut out cleanly (a white USB plug on the white background) never stand on the pod */
+ var SKIP=[/ec10-c-/];
  var SVGNS='http://www.w3.org/2000/svg';
  /* a six-armed crystal (a line drawing on a 48 grid) */
  var CRYSTAL='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+
@@ -111,27 +113,33 @@
     function sat(p){var o=p*4;return Math.max(d[o],d[o+1],d[o+2])-Math.min(d[o],d[o+1],d[o+2])}
     /* the background: white-ish (light and grey - the shadow under a product is light grey) reaching the edges */
     function soft(p){return mn(p)>=190&&sat(p)<=22}
-    function push(p){if(!bg[p]&&soft(p)){bg[p]=1;q[qt++]=p}}
+    /* it spreads only where the colour runs on smoothly: a light grey part of the product (a USB plug's metal, a white
+       panel) begins with a step and is left alone, while the soft shadow fades in gently and goes with the white */
+    function push(p,f){if(!bg[p]&&soft(p)&&(f===undefined||Math.abs(mn(p)-mn(f))<=7)){bg[p]=1;q[qt++]=p}}
     for(x=0;x<W;x++){push(x);push((H-1)*W+x)}
     for(y=0;y<H;y++){push(y*W);push(y*W+W-1)}
-    while(qh<qt){p=q[qh++];x=p%W;y=(p-x)/W;if(x>0)push(p-1);if(x<W-1)push(p+1);if(y>0)push(p-W);if(y<H-1)push(p+W)}
+    while(qh<qt){p=q[qh++];x=p%W;y=(p-x)/W;if(x>0)push(p-1,p);if(x<W-1)push(p+1,p);if(y>0)push(p-W,p);if(y<H-1)push(p+W,p)}
     for(y=ylim;y<H;y++)for(x=0;x<W;x++)bg[y*W+x]=1;
     /* the enclosed white: each patch of white not reached from the edges, with what walls it in */
     var seen=new Uint8Array(N);
     function white(p){return mn(p)>=214&&sat(p)<=16}
     for(i=0;i<N;i++){
      if(bg[i]||seen[i]||!white(i))continue;
-     qh=0;qt=0;q[qt++]=i;seen[i]=1;var cs=0,bs=0,bn=0,rx0=W,rx1=-1,ry0=H,ry1=-1;
+     qh=0;qt=0;q[qt++]=i;seen[i]=1;var cs=0,bs=0,bn=0,rx0=W,rx1=-1,ry0=H,ry1=-1,rmin={},rmax={},cmin={},cmax={};
      while(qh<qt){
       p=q[qh++];x=p%W;y=(p-x)/W;cs+=mn(p);if(x<rx0)rx0=x;if(x>rx1)rx1=x;if(y<ry0)ry0=y;if(y>ry1)ry1=y;
+      if(!(y in rmin)||x<rmin[y])rmin[y]=x;if(!(y in rmax)||x>rmax[y])rmax[y]=x;if(!(x in cmin)||y<cmin[x])cmin[x]=y;if(!(x in cmax)||y>cmax[x])cmax[x]=y;
       var nb=[x>0?p-1:-1,x<W-1?p+1:-1,y>0?p-W:-1,y<H-1?p+W:-1];
       for(var k=0;k<4;k++){var n=nb[k];if(n<0)continue;if(seen[n])continue;if(!bg[n]&&white(n)){seen[n]=1;q[qt++]=n}else if(!bg[n]){bs+=mn(n);bn++}}
      }
      if(qt<4)continue;
      var cm=cs/qt,bm=bn?bs/bn:255;
-     /* a filled rectangle (a display, a label, a white panel - most of its box covered) is the product itself, not the
-        photo seen through it: a gap in a coil or a frame is never that regular */
-     var bw=rx1-rx0+1,bh=ry1-ry0+1;if(qt>=150&&qt/(bw*bh)>=.72)continue;
+     /* a solid white shape (a display - tilted too -, a label, a white panel: each row and each column of it is white
+        nearly all the way across, text on it aside) is the product itself, not the photo seen through it: a gap in a
+        coil or a frame is never that solid. A big one is the photo's own white inside a thin frame drawn round it, and
+        goes */
+     var bw=rx1-rx0+1,bh=ry1-ry0+1,sr=0,sc=0,kk;for(kk in rmin)sr+=rmax[kk]-rmin[kk]+1;for(kk in cmin)sc+=cmax[kk]-cmin[kk]+1;
+     if(qt>=150&&qt<=N*.3&&bw<W*.75&&bh<H*.75&&qt/sr>=.7&&qt/sc>=.7)continue;
      /* the photo's white seen through the product: walled in by dark (a coil, a frame - a clear lens), or as white as
         the background itself */
      if((bm<150&&cm>=228)||(bm<165&&cm>=236)||(cm>=250.5&&bm<205)||(cm>=252&&bm<215))for(k=0;k<qt;k++)bg[q[k]]=1;
@@ -247,8 +255,8 @@
   });
   function choose(){
    var ok=[],hero=null;HERO.forEach(function(h){if(h[0].test(base))hero=h[1]});
-   if(hero)res.forEach(function(r,ix){if(r&&!ok.length&&hero.test(r.src))ok.push([cands[ix],r])});
-   if(!ok.length)res.forEach(function(r,ix){if(r&&r.whole&&ok.length<3)ok.push([cands[ix],r])});
+   if(hero)hero.forEach(function(h){var hit=-1;res.forEach(function(r,ix){if(hit<0&&r&&h.test(r.src))hit=ix});if(hit>=0)ok.push([cands[hit],res[hit]])});
+   if(!ok.length)res.forEach(function(r,ix){if(r&&r.whole&&ok.length<3&&!SKIP.some(function(k){return k.test(r.src)}))ok.push([cands[ix],r])});
    if(!ok.length){var best=null;res.forEach(function(r,ix){if(r&&(!best||r.score>best[1].score))best=[cands[ix],r]});if(best)ok=[best]}
    ok.forEach(function(o){
     var p=o[0],a=el('a','okla-catban__pic is-ready');a.href=p.href;a.setAttribute('aria-label',p.name);
