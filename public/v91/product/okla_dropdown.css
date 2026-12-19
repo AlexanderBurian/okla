@@ -66,3 +66,45 @@ html body #content#content .p-info-wrapper .okla-dd.has-picks:not(#odd-a#odd-b#o
  html body #content#content .p-info-wrapper .okla-dd:not(#odd-a#odd-b#odd-c#odd-d#odd-e#odd-f#odd-g#odd-h#odd-i#odd-j#odd-k#odd-l#odd-m#odd-n#odd-o#odd-p) .okla-dd__opt{margin:0 10px!important;padding:10px 10px 10px 48px!important}
  html body #content#content .p-info-wrapper .okla-dd:not(#odd-a#odd-b#odd-c#odd-d#odd-e#odd-f#odd-g#odd-h#odd-i#odd-j#odd-k#odd-l#odd-m#odd-n#odd-o#odd-p) .okla-dd__opt:has(.okla-dd__othumb){padding-left:8px!important}
 }
+
+/* 2026-12-20 - Apple's configurator look (okla_dropdown.js renders .okla-dd--cards): no outer card any more - a bold
+   heading, under it each option a big white rounded card in a thin grey frame, the picture on the left, the name with
+   the stock and a note under it, the price difference on the right; the chosen card in a 2 px Okla-blue frame (drawn
+   inside, so nothing moves). Several chosen (the products to add): each chosen card framed. In a cascade layer: a
+   layered !important beats the older unlayered !important rules of the drop-down. */
+@layer okla-dd-cards{
+ html body .okla-dd.okla-dd--cards{display:block!important;position:static!important;margin:0 0 20px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+ html body .okla-dd.okla-dd--cards::before,html body .okla-dd.okla-dd--cards::after{content:none!important;display:none!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__head{display:block!important;width:auto!important;height:auto!important;min-height:0!important;margin:0 0 12px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:default!important;pointer-events:none!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__head :is(.okla-dd__icon,.okla-dd__chev,.okla-dd__value){display:none!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__head .okla-dd__text{display:block!important;margin:0!important;padding:0!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__head .okla-dd__label{display:block!important;margin:0!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;font:600 19px/1.25 "Open Sans",Arial,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list{display:flex!important;flex-direction:column!important;gap:12px!important;position:static!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[hidden]{display:flex!important}
+ /* a card */
+ html body .okla-dd.okla-dd--cards .okla-dd__opt{display:flex!important;align-items:center!important;gap:16px!important;width:100%!important;min-height:84px!important;height:auto!important;margin:0!important;padding:14px 20px 14px 14px!important;border:1px solid #d2d2d7!important;border-radius:12px!important;background:#fff!important;background-image:none!important;box-shadow:none!important;box-sizing:border-box!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;text-align:left!important;text-decoration:none!important;cursor:pointer!important;transition:border-color .15s ease,box-shadow .15s ease!important;filter:none!important;transform:none!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__opt:hover{border-color:#86868b!important;background:#fff!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__opt.is-selected{border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important;background:#fff!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__opt.is-disabled{opacity:.5!important;cursor:default!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__opt:focus-visible{outline:2px solid #0859d8!important;outline-offset:3px!important}
+ /* the picture */
+ html body .okla-dd.okla-dd--cards .okla-dd__othumb{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 56px!important;width:56px!important;height:56px!important;min-width:56px!important;margin:0!important;padding:0!important;border:0!important;border-radius:8px!important;background:#fff!important;overflow:hidden!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__othumb>*{width:56px!important;height:56px!important;border:0!important;border-radius:0!important;background:#fff!important}
+ /* the name, the stock and a note under it */
+ html body .okla-dd.okla-dd--cards .okla-dd__obody{display:flex!important;flex-direction:column!important;gap:3px!important;flex:1 1 auto!important;min-width:0!important;margin:0!important;padding:0!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__otop{display:block!important;margin:0!important;padding:0!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__oname{display:block!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;font:600 16px/1.3 "Open Sans",Arial,sans-serif!important;white-space:normal!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__oline{display:flex!important;flex-wrap:wrap!important;gap:2px 8px!important;margin:0!important;padding:0!important;font:400 13px/1.35 "Open Sans",Arial,sans-serif!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__onote{color:#6e6e73!important;-webkit-text-fill-color:#6e6e73!important;font:inherit!important}
+ html body .okla-dd.okla-dd--cards .okla-dd__ostock{font:inherit!important}
+ /* the price difference on the right */
+ html body .okla-dd.okla-dd--cards .okla-dd__odiff{flex:none!important;margin:0 0 0 8px!important;padding:0!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;font:400 16px/1.3 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
+ /* no tick box: the frame says what is chosen */
+ html body .okla-dd.okla-dd--cards .okla-dd__omark{display:none!important}
+ @media(max-width:767px){
+  html body .okla-dd.okla-dd--cards .okla-dd__opt{gap:12px!important;min-height:76px!important;padding:12px 16px 12px 12px!important}
+  html body .okla-dd.okla-dd--cards .okla-dd__othumb,html body .okla-dd.okla-dd--cards .okla-dd__othumb>*{flex-basis:48px!important;width:48px!important;height:48px!important;min-width:48px!important}
+  html body .okla-dd.okla-dd--cards .okla-dd__oname{font-size:15px!important}
+  html body .okla-dd.okla-dd--cards .okla-dd__odiff{font-size:15px!important}
+ }
+}
