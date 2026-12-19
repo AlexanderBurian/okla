@@ -130,3 +130,22 @@ html body #content .okla-cat-faq .okla-catfaq__ai p:not(#ocf-a#ocf-b#ocf-c#ocf-d
   html body #content .okla-cat-faq .okla-catfaq__ai:not(#ocf-a#ocf-b#ocf-c#ocf-d){padding:0 14px 0 44px}
 }
 @media(prefers-reduced-motion:reduce){html body #content .okla-cat-faq .okla-catfaq__a,html body #content .okla-cat-faq .okla-catfaq__chev{transition:none!important}}
+
+/* 2026-12-20 - the shop's four benefits under the listing (instead of the articles slider; okla_category_bottom.js):
+   four tiles in the look of the category tiles above them (light grey, rounded 10 px) - the blue pictogram, the bold
+   title, the longer line in grey under it; four in a row on a PC, two by two on a phone */
+html body #okla-cat-more ul.okla-catben{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:0!important;padding:0!important;list-style:none!important}
+html body #okla-cat-more ul.okla-catben>li.okla-catben__item{display:block!important;margin:0!important;padding:0!important;list-style:none!important}
+html body #okla-cat-more ul.okla-catben>li.okla-catben__item::before{content:none!important;display:none!important}
+html body #okla-cat-more a.okla-catben__link{display:flex!important;align-items:center!important;gap:12px!important;height:100%!important;min-height:72px!important;margin:0!important;padding:14px 16px!important;border:0!important;border-radius:10px!important;background:#eef0f3!important;box-shadow:none!important;box-sizing:border-box!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;text-decoration:none!important;transition:background-color .15s ease!important}
+html body #okla-cat-more a.okla-catben__link:hover{background:#e6e9ee!important}
+html body #okla-cat-more .okla-catben__icon{flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;color:#0859d8!important}
+html body #okla-cat-more .okla-catben__text{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
+html body #okla-cat-more .okla-catben__title{display:block!important;margin:0!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;font:600 15px/1.3 "Open Sans",Arial,sans-serif!important}
+html body #okla-cat-more .okla-catben__desc{display:block!important;margin:0!important;color:#5a6473!important;-webkit-text-fill-color:#5a6473!important;font:400 13px/1.35 "Open Sans",Arial,sans-serif!important}
+@media(max-width:991px){
+ html body #okla-cat-more ul.okla-catben{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ html body #okla-cat-more a.okla-catben__link{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:12px!important}
+ html body #okla-cat-more .okla-catben__title{font-size:14px!important}
+ html body #okla-cat-more .okla-catben__desc{font-size:12.5px!important}
+}
