@@ -151,3 +151,13 @@ html body #content #okla-trust.okla-trust--cat .okt-item__short{display:block!im
  html body #content #okla-trust.okla-trust--cat .okt-list{grid-template-columns:1fr 1fr!important;gap:8px!important}
  html body #content #okla-trust.okla-trust--cat .okt-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important}
 }
+
+/* 2026-12-20 - the "Články a návody" slider's arrows: our usual slider arrows (the product rows' look - 44 px white
+   circle, light grey outline, soft shadow, the thin dark chevron) and centred on the slider's height */
+@layer okla-catmore-arrows{
+ html body #okla-cat-more .okla-catmore__slider button.okla-catmore__arrow{top:50%!important;bottom:auto!important;width:var(--okla-arrow-d,44px)!important;min-width:var(--okla-arrow-d,44px)!important;height:var(--okla-arrow-d,44px)!important;min-height:var(--okla-arrow-d,44px)!important;margin:0!important;padding:0!important;border:1px solid #e5e5ea!important;border-radius:50%!important;background-color:#fff!important;background-position:center!important;background-size:10px 16px!important;background-repeat:no-repeat!important;box-shadow:0 2px 8px rgba(16,24,40,.16)!important;color:#0b2540!important;transform:translateY(-50%)!important;transition:box-shadow .15s ease,opacity .15s ease!important}
+ html body #okla-cat-more .okla-catmore__slider button.okla-catmore__arrow:hover{background-color:#fff!important;box-shadow:0 3px 12px rgba(16,24,40,.24)!important}
+ html body #okla-cat-more .okla-catmore__slider button.okla-catmore__arrow svg{display:none!important}
+ html body #okla-cat-more .okla-catmore__slider button.okla-catmore__arrow--prev{left:-22px!important;right:auto!important;background-position:calc(50% - 1px) 50%!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M8 2L2 8l6 6' fill='none' stroke='%230b2540' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+ html body #okla-cat-more .okla-catmore__slider button.okla-catmore__arrow--next{right:-22px!important;left:auto!important;background-position:calc(50% + 1px) 50%!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M2 2l6 6-6 6' fill='none' stroke='%230b2540' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
+}
