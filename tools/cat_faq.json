@@ -1,0 +1,148 @@
+{
+"748": [
+ ["Co všechno Flipper Zero umí?", "Flipper Zero je kapesní multitool pro rádiové a bezdrátové technologie. Čte a ukládá infračervené signály ovladačů, pracuje se Sub-GHz rádiem, NFC a 125kHz RFID čipy a přes GPIO piny se dá připojit k vlastní elektronice."],
+ ["Otevře Flipper Zero vrata nebo auto?", "Vrata s pevným kódem u vlastního ovladače často ano. Většina aut a novějších vrat ale používá plovoucí (rolling) kód, který oficiální firmware neuloží ani nevyšle."],
+ ["Dá se s ním zkopírovat platební karta?", "Ne. Z bankovní karty přečte jen veřejné údaje a platit s ní nejde. Napodobit umí jen jednoduché čipy bez šifrování, typicky 125kHz přístupové čipy nebo některé NFC štítky."],
+ ["K čemu je Wi-Fi Devboard?", "Flipper Zero sám Wi-Fi nemá. Devboard s ESP32 se zasune do GPIO konektoru, přidá Wi-Fi a slouží hlavně k ladění firmwaru a k vlastním projektům. Prodáváme ho samostatně i v sadě s Flipperem."],
+ ["Jaký je rozdíl mezi Flipper Zero a Flipper One?", "Flipper Zero je kapesní nástroj s mikrokontrolérem pro Sub-GHz, NFC, RFID a infračervené ovládání. Flipper One je podle oznámených parametrů linuxový počítač zaměřený na sítě a zatím se neprodává."]
+],
+"727": [
+ ["Jaký měřicí přístroj si vybrat?", "Podle toho, co měříte: vlhkost dřeva a zdí změří vlhkoměr, tloušťku laku na autě tloušťkoměr, teplotu povrchu na dálku infračervený teploměr, napětí a proud multimetr. Každá podkategorie má vlastní přehled a u produktů najdete časté dotazy."],
+ ["Jsou přístroje vhodné i pro začátečníky?", "Ano. Většina má automatické rozsahy a ovládání několika tlačítky. Důležité je měřit podle návodu, třeba u vlhkoměru zvolit správnou skupinu dřevin."],
+ ["Dodáváte k přístrojům baterie a český návod?", "Co je v balení, uvádíme u každého produktu. Pokud baterie součástí nejsou, jde o běžné typy (AAA nebo 9V), které koupíte všude."],
+ ["Mají přístroje záruku?", "Ano, na veškeré zboží dáváme záruku 24 měsíců a nákup můžete do 14 dnů vrátit bez udání důvodu."]
+],
+"752": [
+ ["Co znamená True RMS a potřebuji ho?", "True RMS měří skutečnou efektivní hodnotu i u zkresleného průběhu, třeba za stmívačem, měničem nebo spínaným zdrojem. Pro domácí elektroinstalaci a elektroniku se vyplatí, běžné multimetry v takových obvodech ukazují zkreslené hodnoty."],
+ ["Najdu multimetrem fázi v zásuvce nebo ve zdi?", "Multimetry s funkcí NCV (třeba ANENG 616) ukážou napětí bezkontaktně. Jde ale jen o orientační test, před prací na vedení vždy vypněte jistič a napětí ověřte měřením."],
+ ["Jaký je rozdíl mezi multimetrem a osciloskopem?", "Multimetr ukáže jedno číslo, například napětí nebo odpor. Osciloskop vykreslí průběh signálu v čase, takže uvidíte rušení, PWM nebo tvar signálu. Přístroje jako FNIRSI 2C23T nebo ANENG AOS03 spojují obojí."],
+ ["Čím otestuji USB nabíječku a kabel?", "USB testerem FNIRSI FNB58. Ukáže napětí, proud a výkon nabíjení a rozpozná protokoly rychlého nabíjení, takže poznáte, jestli nabíječka a kabel dávají slibovaný výkon."],
+ ["Jak změřím SMD součástky?", "Nejpohodlněji LCR pinzetou ANENG GN702, která součástku chytí přímo na desce, nebo testerem FNIRSI LCR-P1, který součástku sám rozpozná a změří."]
+],
+"755": [
+ ["Jak přesný je laserový dálkoměr?", "Na běžné vzdálenosti v interiéru měří na milimetry. Přesnost klesá na velkou vzdálenost a na lesklém nebo průhledném povrchu, měřte proto na matný neprůhledný cíl."],
+ ["Spočítá dálkoměr plochu a objem místnosti?", "Ano. ANENG B60 i G50 změří délku, šířku a výšku a plochu nebo objem dopočítají. Hodí se při objednávce podlahy, malování nebo dimenzování topení."],
+ ["Proč zelený laser?", "Zelený bod je pro lidské oko výrazně lépe viditelný než červený, hlavně ve světlé místnosti a venku. Proto má ANENG G50 zelený laser."],
+ ["K čemu je luxmetr?", "Luxmetr Benetech GM1010 měří intenzitu osvětlení v luxech. Ověříte s ním, jestli má pracovní stůl, dílna nebo kancelář dost světla, nebo porovnáte svítidla a žárovky."],
+ ["Co změří hlukoměr?", "Hlukoměr Benetech GM1351 nebo TASI TA650A měří hladinu hluku v decibelech. Hodí se na kontrolu hluku od sousedů, techniky, v dílně nebo na akcích."]
+],
+"758": [
+ ["Jak funguje infračervený teploměr?", "Měří tepelné záření povrchu na dálku, bez dotyku. Ukáže teplotu povrchu, ne teplotu vzduchu ani vnitřku předmětu."],
+ ["Změřím s ním teplotu člověka?", "Ne. Teploměry ANENG TH06 a TH104 jsou technické, určené pro povrchy, třeba topení, motory, elektroniku nebo vaření. Na měření tělesné teploty slouží lékařské teploměry."],
+ ["Proč ukazuje na lesklém kovu nesmysly?", "Lesklé plochy vyzařují málo a odrážejí okolí, takže teploměr ukazuje nižší hodnotu. Pomůže na místo nalepit matnou pásku nebo nastavit emisivitu, pokud ji přístroj umožňuje."],
+ ["Jak daleko můžu měřit?", "Čím dál měříte, tím větší plochu teploměr průměruje. Na malé předměty měřte zblízka, laserový bod ukazuje jen střed měřené plochy."]
+],
+"764": [
+ ["Jaký je rozdíl mezi hrotovým a bezkontaktním vlhkoměrem?", "Hrotový (MT10, GM610, HT67) měří přes zapíchnuté hroty a zanechá drobné vpichy. Bezkontaktní FNIRSI WMT-10 se jen přiloží, takže se hodí na nábytek a hotové podlahy."],
+ ["Poznám, jestli je palivové dřevo suché?", "Ano. Za suché palivové dřevo se obvykle považuje vlhkost pod 20 %. Měřte na čerstvě rozštípnuté ploše uprostřed polena, povrch bývá sušší než jádro."],
+ ["Proč se volí skupina dřevin?", "Různé dřeviny vedou proud jinak, proto mají vlhkoměry několik skupin dřevin. Správnou skupinu najdete v tabulce v návodu, bez ní může být výsledek zkreslený."],
+ ["Změřím i vlhkost zdi nebo betonu?", "Benetech GM605 a HABOTEST HT67 mají režimy i pro stavební materiály. Hodnoty u zdiva berte jako srovnávací: měřte suché a podezřelé místo a porovnejte je."],
+ ["K čemu je externí sonda?", "Benetech GM620 má sondu na kabelu, takže změříte i hůř přístupná místa nebo hlubší vrstvy bez toho, abyste přístroj tlačili do materiálu."]
+],
+"767": [
+ ["Co anemometr měří?", "Rychlost proudění vzduchu a obvykle i teplotu. Používá se na kontrolu větrání, klimatizace a rekuperace, v modelářství, při létání s drony nebo na lodi."],
+ ["Jaký je rozdíl mezi WT87A a WT87B?", "WT87B má navíc Bluetooth, takže naměřené hodnoty vidíte a ukládáte v telefonu. Jinak jde o podobné vrtulkové anemometry."],
+ ["K čemu je oddělená sonda?", "Benetech GM8902 má vrtulku na kabelu. Vložíte ji do vyústky nebo potrubí a displej máte pořád před sebou."],
+ ["Změřím s ním průtok vzduchu z vyústky?", "Ano, některé modely z rychlosti a zadané plochy vyústky dopočítají průtok v m³ za minutu nebo hodinu. Která to umí, najdete u parametrů produktu."]
+],
+"761": [
+ ["Poznám tloušťkoměrem přelakované auto?", "Ano, to je jeho hlavní použití. Díl s výrazně vyšší hodnotou než zbytek karoserie byl nejspíš opravován, měřte proto na více místech každého dílu a porovnávejte."],
+ ["Změří lak i na hliníku?", "Ano. Benetech GM200A i HW-300 měří nemagnetické vrstvy na oceli i na hliníku. HW-300 podklad v režimu AUTO rozpozná sám."],
+ ["Změřím lak na plastovém nárazníku?", "Ne. Tloušťkoměry potřebují kovový podklad. Na plastu, karbonu nebo laminátu tloušťku laku neurčí."],
+ ["Poškodí měření lak?", "Ne. Měření je nedestruktivní, sonda se jen přiloží kolmo k čistému povrchu."],
+ ["Na co je digitální posuvné měřítko?", "QST EXPRESS měří vnější a vnitřní rozměry a hloubku do 150 mm s rozlišením 0,01 mm. Hodí se do dílny, k 3D tisku i ke kontrole šroubů a součástek."]
+],
+"818": [
+ ["Poznám testerem, jestli je voda pitná?", "Ne. Testery změří pH, TDS, vodivost a teplotu, ale nezjistí bakterie, dusičnany, těžké kovy ani chlór. Na rozbor pitné vody je potřeba laboratoř."],
+ ["Co znamenají hodnoty TDS a EC?", "EC je elektrická vodivost vody, TDS je z ní odvozené množství rozpuštěných látek v ppm. Obě ukážou, kolik je ve vodě solí a minerálů, ale ne o jaké látky jde."],
+ ["Změřím chlór v bazénu?", "Ne, chlór tyto přístroje neměří. V bazénu ale pohlídáte pH, které ovlivňuje účinnost chlóru, obvykle se doporučuje držet ho zhruba mezi 7,2 a 7,6."],
+ ["Musím pH metr kalibrovat?", "Ano. Elektroda se časem posouvá, proto ji občas kalibrujte v kalibračních pufrech podle návodu. Bez kalibrace může pH ukazovat odchylku."]
+],
+"770": [
+ ["Jaký mikroskop vybrat?", "USB mikroskop zobrazuje obraz na počítači a hodí se ke kontrole pájení a plošných spojů. Mikroskop s displejem HM020 funguje samostatně bez počítače a ukládá snímky. Dětský ruční mikroskop je lehký a jednoduchý na první pozorování přírody."],
+ ["Je zvětšení 1000× jako u laboratorního mikroskopu?", "Ne tak úplně. U digitálních mikroskopů jde o celkové zvětšení na obrazovce, které závisí i na velikosti monitoru. Na pájené spoje, mince nebo textil stačí, buňky a bakterie jimi ale neuvidíte."],
+ ["Funguje USB mikroskop s telefonem?", "S Androidem ano, pokud telefon umí připojit USB zařízení (OTG). S iPhonem nepočítejte."],
+ ["Hodí se mikroskop na opravy elektroniky?", "Ano. LED osvětlení a obraz na velké obrazovce odhalí studené spoje, můstky cínu nebo popisky na čipech, které pouhým okem nepřečtete."]
+],
+"730": [
+ ["Jaký endoskop vybrat?", "Endoskop s vlastním displejem (P80, B313) funguje samostatně bez telefonu. Wi-Fi endoskop F220 posílá obraz do telefonu bezdrátově, USB endoskop NK-5001 Pro se do telefonu zapojí kabelem."],
+ ["Kam se kamera vejde?", "Kamery o průměru 5,5 mm projdou do dutin ve stěně, pod podlahovou lištu, do užších trubek nebo otvorem po zapalovací svíčce. Širší sondy se hodí do odpadů a větších prostor."],
+ ["Prostrčím kameru odpadem?", "Ano. Polotuhý kabel drží tvar a dá se tlačit dopředu. Hlavu kamery ale nejde na dálku natáčet, v ostrých kolenech se může zaseknout."],
+ ["Je kamera vodotěsná?", "Hlava kamery a kabel jsou obvykle vodotěsné, takže je můžete ponořit do vody nebo odpadu. Displej, telefon ani rukojeť do vody nepatří. Stupeň krytí najdete u parametrů produktu."],
+ ["Co dělá kamera se dvěma objektivy?", "B313 má přední a boční kameru, mezi kterými přepínáte. Boční pohled ukáže stěnu trubky nebo dutiny, kterou přední kamera nevidí."]
+],
+"782": [
+ ["Potřebuji k endoskopu s displejem telefon?", "Ne. P80 i B313 mají vlastní 4,3″ displej, akumulátor a ukládají fotky i video, takže fungují úplně samostatně."],
+ ["Jaký je rozdíl mezi P80 a B313?", "B313 má dva objektivy, přední a boční, a přepínáte mezi nimi. P80 má jednu kameru s 8mm sondou. Obě mají kabel 5 m."],
+ ["Ukládá endoskop fotky a video?", "Ano, záznamy se ukládají na paměťovou kartu a do počítače je přenesete kabelem nebo čtečkou karet."],
+ ["Prostrčím sondu odpadem nebo do motoru?", "Ano. Polotuhý kabel drží tvar a dá se tlačit dopředu. Hlavu kamery ale nejde na dálku natáčet, v ostrých kolenech odpadu se může zaseknout. Motor kontrolujte jen vychladlý."]
+],
+"785": [
+ ["Funguje endoskop s iPhonem i Androidem?", "Ano. Wi-Fi endoskop F220 posílá obraz do aplikace v telefonu, takže nezáleží na konektoru. USB endoskop NK-5001 Pro má konektory Lightning, USB-C i klasické USB."],
+ ["Budu mít během používání internet?", "Přes Wi-Fi ne. Telefon se připojí přímo k Wi-Fi síti endoskopu, internet může jít jen přes mobilní data."],
+ ["Potřebuje endoskop vlastní baterii?", "USB endoskop se napájí z telefonu přes konektor. Wi-Fi endoskop má vlastní akumulátor, protože s telefonem není spojený kabelem."],
+ ["Kam se vejde kamera o průměru 5,5 mm?", "Do dutin ve stěně, pod podlahovou lištu, do menších trubek nebo otvorem po zapalovací svíčce do válce motoru."]
+],
+"721": [
+ ["Potřebuji k vývojové desce zkušenosti s programováním?", "Na začátek stačí základy. Desky ESP32 se programují v Arduino IDE, PlatformIO nebo MicroPythonu a k většině existují hotové příklady. Pro úplné začátečníky je nejlepší startovací sada LAFVIN."],
+ ["Co je ESP32?", "Mikrokontrolér s Wi-Fi a Bluetooth LE. Je levný, výkonný a má velkou komunitu, proto na něm stojí většina desek M5Stack a LILYGO."],
+ ["Jaký je rozdíl mezi deskou a kapesním počítačem?", "Holá deska se připojuje k vlastní elektronice. Kapesní počítače jako M5Stack Cardputer nebo LILYGO T-Deck mají displej, klávesnici a baterii, takže je můžete rovnou používat."],
+ ["Co je LoRa a Meshtastic?", "LoRa je rádio na velkou vzdálenost s malou spotřebou. Meshtastic na něm staví síť, ve které si posíláte zprávy bez mobilního signálu a internetu. V Česku se používá pásmo 868 MHz."],
+ ["Je součástí kabel USB-C?", "Co je v balení, uvádíme u každého produktu. Na nahrávání programů potřebujete datový kabel USB-C, ne jen nabíjecí."]
+],
+"776": [
+ ["Kterou ESP32 desku vybrat na začátek?", "Pro úplné začátky startovací sadu LAFVIN ESP32-S3 se součástkami a návody. Pokud chcete rovnou displej, sáhněte po LILYGO T-Display S3 AMOLED nebo M5Stack StickS3."],
+ ["Jaký je rozdíl mezi ESP32-S3, C3 a C6?", "ESP32-S3 je výkonnější dvoujádro s podporou displejů a USB. C3 je úsporná jednojádrová varianta. C6 má navíc Wi-Fi 6 a rádio pro Zigbee a Thread. Všechny mají Wi-Fi jen v pásmu 2,4 GHz."],
+ ["V čem se desky programují?", "V Arduino IDE, ESP-IDF, PlatformIO nebo MicroPythonu. M5Stack má navíc vizuální prostředí UiFlow2, kde se program skládá z bloků."],
+ ["Mohu desku napájet z baterie?", "Desky jako LILYGO T-Display S3 mají konektor na Li-Po článek a nabíjení. U ostatních záleží na modelu, napájení najdete u parametrů produktu."]
+],
+"773": [
+ ["Co je kapesní počítač s ESP32?", "Malé zařízení s displejem, klávesnicí nebo ovládacím kolečkem a baterií, které programujete jako vývojovou desku. Nejde o náhradu notebooku s Windows nebo Linuxem."],
+ ["Jaký je rozdíl mezi Cardputerem a T-Deckem?", "M5Stack Cardputer ADV je velikosti platební karty s malou klávesnicí. LILYGO T-Deck Plus má větší dotykový displej, klávesnici, GPS a LoRa rádio, takže se hodí na Meshtastic."],
+ ["Co umí T-Embed CC1101?", "Má rádio CC1101 pro Sub-GHz pásma, NFC, infračervený vysílač a ovládací kolečko. S firmwarem jako Bruce slouží podobně jako Flipper Zero."],
+ ["Funguje to jako Flipper Zero?", "V mnoha věcech ano, třeba Sub-GHz, IR nebo NFC u modelů, které to hardwarově mají. Flipper Zero má ale nejvyladěnější oficiální firmware a největší komunitu."]
+],
+"779": [
+ ["Co je Meshtastic?", "Otevřený firmware, který z LoRa zařízení udělá komunikátor. Zprávy se šíří přes ostatní uzly sítě, takže fungují bez mobilního signálu a internetu."],
+ ["Jaké pásmo potřebuji v Česku?", "868 MHz. Na něm běží evropské sítě Meshtastic i MeshCore, zařízení pro jiná pásma by se s nimi nedomluvila."],
+ ["Napíšu zprávu bez telefonu?", "S LILYGO T-Deck Plus nebo M5Stack Cardputer Mesh Kit ano, mají vlastní klávesnici a displej. Holá deska jako T-Lora C6 se ovládá z telefonu přes Bluetooth nebo z vlastního programu."],
+ ["Jak daleko LoRa dosáhne?", "Záleží na terénu a anténě. Ve městě obvykle stovky metrů až jednotky kilometrů, s přímou viditelností z kopce i desítky kilometrů. Externí anténa dosah výrazně zlepší."]
+],
+"733": [
+ ["Funguje USB-C hub s MacBookem?", "Ano. USB-C hub 5v1 funguje bez ovladačů, notebook přes něj můžete současně nabíjet a používat porty i čtečky karet. Port notebooku musí podporovat přenos dat."],
+ ["Potřebuje termotiskárna inkoust?", "Ne. Termotiskárna X18 tiskne teplem na termální papír, takže žádný inkoust ani toner nekupujete. Tisk je jen černobílý."],
+ ["Promítnu obraz z telefonu na televizi?", "Ano, bezdrátovým HDMI adaptérem YESIDO TV15. S iPhonem funguje přes AirPlay, s většinou Androidů a s Windows přes Miracast."],
+ ["Jak připojím notebook bez síťového portu ke kabelu?", "Adaptérem USB-C na RJ45, který přidá gigabitový Ethernet. Kabelové připojení bývá stabilnější než Wi-Fi."]
+],
+"794": [
+ ["Potřebuje hub ovladače?", "Ne. Huby i adaptér na Ethernet fungují ve Windows i macOS bez instalace, po zasunutí se rovnou rozpoznají."],
+ ["Přes který hub připojím víc disků najednou?", "ONTEN OTN-8108 má 7 portů USB 3.0. Pro více disků nebo náročnější zařízení se vyplatí hub napájet vlastním adaptérem."],
+ ["Připojím přes hub monitor?", "USB-C hub 5v1 HDMI ani Ethernet nemá, nabízí 2× USB 3.0, čtečky SD a microSD a USB-C pro nabíjení. Na síťový kabel použijte adaptér USB-C na RJ45."],
+ ["Jakou rychlost má adaptér na Ethernet?", "Gigabitovou, tedy až 1 000 Mb/s. Skutečná rychlost záleží na vašem připojení a routeru."]
+],
+"791": [
+ ["Potřebuje termotiskárna inkoust nebo toner?", "Ne. Tiskne teplem tiskové hlavy na termální papír, takže nic dalšího nekupujete. Tisk je jednobarevný, černý na bílém."],
+ ["Jaký papír do tiskárny X18 koupit?", "Termální role šířky 57 mm, pro X18 se uvádějí role 57 × 25 mm. Máme obyčejný i samolepicí termopapír, ze kterého rovnou vzniknou nálepky."],
+ ["Vytisknu na ní fotku?", "Ano, ale jen černobíle a zrnitě, podobně jako novinový tisk. Lépe vypadají poznámky, seznamy, štítky a jednoduchá grafika."],
+ ["Jak dlouho vydrží potisk termopapíru?", "Termotisk časem bledne, rychleji na slunci a v teple. Na dlouhodobé archivování se nehodí, na poznámky a štítky ano."],
+ ["Jak se tiskárna připojuje?", "S telefonem přes Bluetooth, nabíjí se přes USB-C a má vestavěnou baterii, takže tiskne i bez kabelu."]
+],
+"724": [
+ ["Jaký je rozdíl mezi brýlemi A2 a F62?", "A2 mají kameru, záznam videa a 16GB úložiště. F62 kameru nemají a slouží k poslechu, hovorům a překladu v aplikaci."],
+ ["Překládají chytré brýle bez telefonu?", "Ne. Překlad běží v mobilní aplikaci a brýle jsou s telefonem spojené přes Bluetooth."],
+ ["Co je pixelový displej ID32?", "Stolní LED displej, který ukazuje hodiny, animace a další obrazovky v pixelovém stylu. Napájí se přes USB-C a jas lze ztlumit na noc."],
+ ["Slyším s brýlemi okolí?", "Ano. Reproduktory v nožičkách jsou otevřené a nezakrývají uši. Při vyšší hlasitosti ale zvuk mohou slyšet i lidé kolem vás."]
+],
+"749": [
+ ["Mají chytré brýle kameru?", "A2 ano, natáčejí video a mají 16GB úložiště. F62 kameru nemají a jsou určené pro poslech, hovory a překlad."],
+ ["Překládají brýle samy bez telefonu?", "Ne. Překlad běží v mobilní aplikaci, brýle slouží jako sluchátka a mikrofon spárované přes Bluetooth."],
+ ["Dá se s brýlemi telefonovat?", "Ano. Přes Bluetooth přijímají hovory, zvuk jde z reproduktorů v nožičkách a hlas snímá vestavěný mikrofon."],
+ ["Slyším s brýlemi okolí?", "Ano. Reproduktory jsou otevřené a nic nezakrývá uši. Při vyšší hlasitosti ale zvuk mohou slyšet i lidé kolem vás."]
+],
+"739": [
+ ["Funguje OBD2 diagnostika s mým autem?", "Většinou ano, pokud má auto zásuvku OBD2. V Evropě je povinná u benzínových aut od roku 2001 a u dieselů od roku 2004, u starších vozů může komunikace chybět."],
+ ["Zhasnu diagnostikou kontrolku motoru?", "Ano. KINGBOLEN Ediag přečte chybové kódy, vyhledá jejich význam a umí je smazat. Pokud ale závada trvá, řídicí jednotka chybu po čase znovu zapíše."],
+ ["Poznám přelakované ojeté auto?", "Ano, tloušťkoměrem laku Benetech GM200A nebo HW-300. Díl s výrazně vyšší hodnotou než zbytek karoserie byl nejspíš opravován."],
+ ["Jak funguje bezdrátový CarPlay adaptér?", "Adaptér EC10-C se zapojí do USB portu auta, které už má kabelový CarPlay nebo Android Auto. Telefon se pak připojí bezdrátově a kabel nepotřebujete."]
+]
+}

@@ -15,9 +15,9 @@
  html body .sidebar-left .box-categories .pageElement__heading span{padding:0!important;font:inherit!important;color:inherit!important}
 
  /* main categories */
- html body .sidebar-left .box-categories #categories>.categories{margin:0 8px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+ html body .sidebar-left .box-categories #categories>.categories{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
  html body .sidebar-left .box-categories #categories>.categories>.topic{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
- html body .sidebar-left .box-categories #categories>.categories>.topic>a{display:flex!important;align-items:center!important;gap:10px!important;min-height:0!important;margin:0!important;padding:5px 8px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font:400 14px/1.3 'Open Sans',sans-serif!important;color:#0b2540!important;text-decoration:none!important}
+ html body .sidebar-left .box-categories #categories>.categories>.topic>a{display:flex!important;align-items:center!important;gap:10px!important;min-height:0!important;margin:0!important;padding:5px 16px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font:400 14px/1.3 'Open Sans',sans-serif!important;color:#0b2540!important;text-decoration:none!important}
  html body .sidebar-left .box-categories #categories>.categories>.topic>a::before{content:none!important;display:none!important}
  html body .sidebar-left .box-categories #categories>.categories>.topic>a:hover{background:#f5f6f8!important}
  html body .sidebar-left .box-categories #categories .okla-cat-photo-holder{flex:0 0 30px!important;width:30px!important;height:30px!important;margin:0!important;padding:0!important;background:transparent!important;display:flex!important;align-items:center!important;justify-content:center!important}
@@ -39,7 +39,7 @@
  html body .sidebar-left .box-categories #categories>.categories>ul::before,
  html body .sidebar-left .box-categories #categories>.categories>ul::after{content:none!important;display:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li{margin:0!important;padding:0!important;border:0!important;background:transparent!important;list-style:none!important}
- html body .sidebar-left .box-categories #categories>.categories>ul>li>a{display:block!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px 8px 5px 48px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font:400 13.5px/1.35 'Open Sans',sans-serif!important;color:#2b3340!important;text-decoration:none!important}
+ html body .sidebar-left .box-categories #categories>.categories>ul>li>a{display:block!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px 16px 5px 56px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font:400 13.5px/1.35 'Open Sans',sans-serif!important;color:#2b3340!important;text-decoration:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::before,
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::after{content:none!important;display:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a:hover{background:#f5f6f8!important;color:#0b2540!important}

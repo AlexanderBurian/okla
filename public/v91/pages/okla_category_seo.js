@@ -136,10 +136,10 @@
      var cm=cs/qt,bm=bn?bs/bn:255;
      /* a solid white shape (a display - tilted too -, a label, a white panel: each row and each column of it is white
         nearly all the way across, text on it aside) is the product itself, not the photo seen through it: a gap in a
-        coil or a frame is never that solid. A big one is the photo's own white inside a thin frame drawn round it, and
-        goes */
+        coil or a frame is never that solid. A small one (a strap hole in a corner) is a window onto the background
+        and goes, and so does a big one, which is the photo's own white inside a thin frame drawn round it */
      var bw=rx1-rx0+1,bh=ry1-ry0+1,sr=0,sc=0,kk;for(kk in rmin)sr+=rmax[kk]-rmin[kk]+1;for(kk in cmin)sc+=cmax[kk]-cmin[kk]+1;
-     if(qt>=150&&qt<=N*.3&&bw<W*.75&&bh<H*.75&&qt/sr>=.7&&qt/sc>=.7)continue;
+     if(qt>=N*.015&&qt<=N*.3&&bw<W*.75&&bh<H*.75&&qt/sr>=.7&&qt/sc>=.7)continue;
      /* the photo's white seen through the product: walled in by dark (a coil, a frame - a clear lens), or as white as
         the background itself */
      if((bm<150&&cm>=228)||(bm<165&&cm>=236)||(cm>=250.5&&bm<205)||(cm>=252&&bm<215))for(k=0;k<qt;k++)bg[q[k]]=1;

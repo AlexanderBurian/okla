@@ -1,8 +1,8 @@
 /* OKLA – under a category's listing, as on the big shops (from the top down):
    1. other categories picked at random - the same tiles with a product photo as the category's own subcategories
       (okla_subcats: names from the shop's menu, photos from their products);
-   2. three of the shop's articles (window.oklaArticles reads Shoptet's own article list): a large one on the left,
-      two small ones on the right, "Více článků" to the magazine; the ones that fit the category come first;
+   2. the shop's articles (window.oklaArticles reads Shoptet's own article list) in a slider of same-size cards,
+      "Více článků" to the magazine; the ones that fit the category come first;
    3. a row of products picked at random from other categories - the shop's own cards in the homepage's endless slider
       (window.__oklaSliderFor).
    Built once the visitor comes near the end of the listing; kept in place when the shop draws the content anew. */
@@ -53,7 +53,7 @@
   });
  }
 
- /* 2. three articles */
+ /* 2. the articles: a plain slider of same-size cards (photo, label, title), the ones that fit the category first */
  function articles(sec){
   var A=window.oklaArticles;if(!A)return;
   var title=((document.querySelector('#content .category-title')||{}).textContent||'');
@@ -62,24 +62,34 @@
    if(!list||list.length<3||sec.querySelector('.okla-catmore__news'))return;
    var scored=shuffle(list).map(function(a){var w=words(a.title+' '+(a.label||'')+' '+(a.desc||''));return {a:a,s:key.filter(function(k){return w.indexOf(k)>-1}).length}});
    scored.sort(function(x,y){return y.s-x.s});
-   var three=scored.slice(0,3).map(function(x){return x.a});
+   var pick=scored.slice(0,10).map(function(x){return x.a});
    var box=el('div','okla-catmore__news');
    var head=el('div','okla-catmore__head');
    head.append(el('h2','okla-catmore__title','Články a návody'));
    var more=el('a','okla-catmore__more','Více článků');more.href='/nase-novinky/';head.appendChild(more);
-   var grid=el('div','okla-catmore__grid');
-   three.forEach(function(a,i){
-    var card=el('article','okla-catmore__art'+(i===0?' is-big':''));
+   var shell=el('div','okla-catmore__slider'),track=el('div','okla-catmore__track');
+   pick.forEach(function(a){
+    var card=el('article','okla-catmore__art');
     var pic=el('a','okla-catmore__pic');pic.href=a.href;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');
     if(a.img){var img=el('img');img.src=a.img;img.alt='';img.loading='lazy';img.decoding='async';pic.appendChild(img)}
     var body=el('div','okla-catmore__body');
     if(a.label)body.appendChild(el('span','okla-catmore__label',a.label));
     var t=el('a','okla-catmore__name',a.title);t.href=a.href;body.appendChild(t);
-    if(i===0&&a.desc)body.appendChild(el('p','okla-catmore__desc',a.desc));
-    card.append(pic,body);grid.appendChild(card);
+    card.append(pic,body);track.appendChild(card);
    });
-   box.append(head,grid);
+   function arrow(dir,label){
+    var btn=el('button','okla-catmore__arrow okla-catmore__arrow--'+(dir<0?'prev':'next'));btn.type='button';btn.setAttribute('aria-label',label);
+    btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(dir<0?'m15 6-6 6 6 6':'m9 6 6 6-6 6')+'"/></svg>';
+    btn.addEventListener('click',function(){var c=track.firstElementChild,step=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0):track.clientWidth;track.scrollBy({left:dir*step,behavior:'smooth'})});
+    return btn;
+   }
+   var prev=arrow(-1,'Předchozí články'),next=arrow(1,'Další články');
+   function state(){var m=track.scrollWidth-track.clientWidth;prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=m-2;shell.classList.toggle('is-static',m<=2)}
+   track.addEventListener('scroll',state,{passive:true});window.addEventListener('resize',state);
+   shell.append(prev,track,next);
+   box.append(head,shell);
    sec.querySelector('.okla-catmore__news-slot').appendChild(box);
+   requestAnimationFrame(state);
   }
   var c=A.cached&&A.cached();if(c)draw(c);
   if(A.load)A.load(function(list){draw(list)});
@@ -114,4 +124,46 @@
   return true;
  }
  var n=0;(function tick(){if(run())return;if(++n<60)setTimeout(tick,200)})();
+})();
+
+/* Okla category - "Časté dotazy" under the listing, written natively in Shoptet as the category's second description:
+   <section class="okla-cat-faq" data-okla-native="catfaq"><h2>Časté dotazy</h2><h3>question</h3><p>answer</p>…</section>.
+   Readable as it is; here each question becomes a light row that opens to its answer (the look of the product FAQ),
+   and the same questions go to search engines as FAQPage data. */
+(function(){
+ 'use strict';
+ if(window.__oklaCatFaq)return;window.__oklaCatFaq=1;
+ var NS='http://www.w3.org/2000/svg';
+ function run(){
+  var sec=document.querySelector('#content [data-okla-native="catfaq"]');
+  if(!sec||sec.getAttribute('data-okla-done'))return !!sec;
+  sec.setAttribute('data-okla-done','1');
+  var list=[],box=document.createElement('div');box.className='okla-catfaq__list';
+  [].forEach.call(sec.querySelectorAll('h3'),function(h,i){
+   var q=h.textContent.replace(/\s+/g,' ').trim(),ps=[],n=h.nextElementSibling;
+   while(n&&n.tagName!=='H3'){if(n.tagName==='P'&&n.textContent.trim())ps.push(n);n=n.nextElementSibling}
+   if(!q||!ps.length)return;
+   list.push([q,ps.map(function(p){return p.textContent.replace(/\s+/g,' ').trim()}).join(' ')]);
+   var item=document.createElement('div');item.className='okla-catfaq__item';
+   var hh=document.createElement('h3');hh.className='okla-catfaq__h';
+   var b=document.createElement('button');b.type='button';b.className='okla-catfaq__q';b.id='okla-catfaq-q'+i;
+   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','okla-catfaq-a'+i);
+   var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');s.setAttribute('class','okla-catfaq__chev');
+   var pa=document.createElementNS(NS,'path');pa.setAttribute('d','m6 9 6 6 6-6');s.appendChild(pa);
+   var qt=document.createElement('span');qt.className='okla-catfaq__qt';qt.textContent=q;
+   b.append(s,qt);hh.appendChild(b);
+   var a=document.createElement('div');a.className='okla-catfaq__a';a.id='okla-catfaq-a'+i;a.setAttribute('role','region');a.setAttribute('aria-labelledby',b.id);
+   var ai=document.createElement('div');ai.className='okla-catfaq__ai';ps.forEach(function(p){ai.appendChild(p)});a.appendChild(ai);
+   b.addEventListener('click',function(){var o=item.classList.toggle('is-open');b.setAttribute('aria-expanded',o?'true':'false')});
+   item.append(hh,a);box.appendChild(item);h.parentNode.removeChild(h);
+  });
+  if(!list.length)return true;
+  sec.appendChild(box);
+  var ld=document.createElement('script');ld.type='application/ld+json';
+  ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:list.map(function(x){return {'@type':'Question',name:x[0],acceptedAnswer:{'@type':'Answer',text:x[1]}}})});
+  document.head.appendChild(ld);
+  return true;
+ }
+ if(!/(^|\s)type-category(\s|$)/.test(document.body&&document.body.className||''))return;
+ var n=0;(function t(){if(run()||++n>40)return;setTimeout(t,150)})();
 })();
