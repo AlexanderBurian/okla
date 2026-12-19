@@ -98,7 +98,8 @@
 
  /* 4. "Nakupujte s klidem" (2026-12-20): the homepage's four promises (Shoptet's own Titulní strana text, section
     #okla-trust, okla_home_showcase.js) also on the category pages, in place of Shoptet's plain "Konkurenční výhody"
-    links above the footer (Články a návody, Stav objednávky, ...). The section is read from the homepage once per
+    links above the footer (Články a návody, Stav objednávky, ...) - as a smaller version at the end of the content's
+    own part. The section is read from the homepage once per
     visit (kept in sessionStorage), so a change made in Shoptet shows here too; until it is known the links stay. On a
     PC those links already sit in the left column (okla_cat_facets.js), there the section only joins the page. */
  var TRUST_KEY='okla-trust-html:'+(document.documentElement.lang||'cs');
@@ -117,8 +118,13 @@
    if(document.getElementById('okla-trust'))return;
    var box=document.createElement('div');box.innerHTML=html;var sec=box.firstElementChild;if(!sec)return;
    sec.classList.add('okla-trust--cat');sec.classList.remove('okla-hp-native');
-   var nat=wrap.querySelector(':scope>.benefitBanner.position--benefitCategory');
-   if(nat){nat.replaceWith(sec)}else inner.after(sec);
+   /* a smaller version at the end of the content's own part (right of the category column), inside its island;
+      Shoptet's links above the footer go */
+   var host=document.querySelector('#content .category-content-wrapper')||document.getElementById('content');if(!host)return;
+   host.appendChild(sec);
+   /* stays the last thing there when other parts (the questions, the tiles) come in after it */
+   if(window.MutationObserver)new MutationObserver(function(){if(sec.parentNode===host&&host.lastElementChild!==sec)host.appendChild(sec)}).observe(host,{childList:true});
+   var nat=wrap.querySelector(':scope>.benefitBanner.position--benefitCategory');if(nat)nat.remove();
   });
  }
 
