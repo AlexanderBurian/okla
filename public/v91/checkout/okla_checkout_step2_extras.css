@@ -2,13 +2,10 @@
    beats every unlayered !important one, so the older checkout rules need no counter-weight here. */
 @layer okla-step2{
  /* phones and tablets: in steps 1 and 2 the bar floats above the tab bar (as "Pokračovat" does in the cart) and keeps
-    "‹ Zpět" on the left; only the review-request checkbox waits for the bar's own place under the form, and there it
-    lines up on the left with "Zpět" */
+    "‹ Zpět" on the left (the review-request checkbox sits with the other checkboxes above, okla_checkout_step2_extras.js) */
  @media(max-width:991px){
   html body:is(.in-krok-1,.in-krok-2) .cart-inner .okla-step-nav{position:sticky!important;top:auto!important;bottom:calc(52px + env(safe-area-inset-bottom,0px))!important;z-index:20!important;margin:14px -10px 18px!important;padding:10px!important;background:#fff!important;border:0!important;box-shadow:none!important}
   html body:is(.in-krok-1,.in-krok-2) .cart-inner .okla-step-nav.okla-co-float{box-shadow:0 -8px 16px -12px rgba(16,24,40,.28)!important}
-  html body .okla-step-nav.okla-co-float .consents{display:none!important}
-  html body .okla-step-nav .consents,html body .okla-step-nav .consents label{text-align:left!important}
   html body .okla-step-nav.okla-co-float .next-step{display:flex!important;align-items:center!important;gap:16px!important}
   html body .okla-step-nav.okla-co-float .next-step-back{display:flex!important;flex:none!important}
   html body .okla-step-nav.okla-co-float :is(#submit-order,.next-step-finish,#orderFormButton,.next-step-forward){flex:1 1 auto!important;max-width:none!important;margin:0!important}
