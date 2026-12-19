@@ -34,16 +34,24 @@
  /* the open category: just blue */
  html body .sidebar-left .box-categories #categories>.categories:is(.expanded,.active)>.topic>a{color:#0859d8!important;font-weight:600!important}
 
- /* subcategories: an indented text list, no pictures */
+ /* subcategories: an indented text list, no pictures; their grey (hover, current) spans the whole row, the text keeps its indent */
  html body .sidebar-left .box-categories #categories>.categories>ul{margin:0 0 6px!important;padding:0!important;background:transparent!important;border:0!important;list-style:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul::before,
  html body .sidebar-left .box-categories #categories>.categories>ul::after{content:none!important;display:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li{margin:0!important;padding:0!important;border:0!important;background:transparent!important;list-style:none!important}
- html body .sidebar-left .box-categories #categories>.categories>ul>li>a{display:block!important;min-height:0!important;height:auto!important;margin:0 0 0 40px!important;padding:5px 8px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font:400 13.5px/1.35 'Open Sans',sans-serif!important;color:#2b3340!important;text-decoration:none!important}
+ html body .sidebar-left .box-categories #categories>.categories>ul>li>a{display:block!important;min-height:0!important;height:auto!important;margin:0!important;padding:5px 8px 5px 48px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;font:400 13.5px/1.35 'Open Sans',sans-serif!important;color:#2b3340!important;text-decoration:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::before,
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::after{content:none!important;display:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a:hover{background:#f5f6f8!important;color:#0b2540!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li.active>a{background:#eef0f3!important;color:#0859d8!important;font-weight:600!important}
  html body .sidebar-left .box-categories #categories .okla-side-sub__img{display:none!important}
 }
+}
+
+/* sorting buttons (Nejlevnější, Nejdražší, ...): white inside, always - the chosen one has the blue outline, the others
+   only a darker grey edge on hover (no blue fill, no grey fill) */
+@layer okla-sort{
+ html body .listSorting .listSorting__control,html body .listSorting .listSorting__control:hover,html body .listSorting .listSorting__control:focus{background:#fff!important;box-shadow:none!important}
+ html body .listSorting .listSorting__control:not(.listSorting__control--current):hover{border-color:#8995a5!important;color:#1d1d1f!important}
+ html body .listSorting .listSorting__control.listSorting__control--current,html body .listSorting .listSorting__control.listSorting__control--current:hover,html body .listSorting .listSorting__control.listSorting__control--current:focus{background:#fff!important;border:1px solid var(--oks-blue,#0859d8)!important;box-shadow:inset 0 0 0 1px var(--oks-blue,#0859d8)!important;color:var(--oks-blue,#0859d8)!important}
 }

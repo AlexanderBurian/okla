@@ -46,8 +46,8 @@
     shares of the picture, measured on it) */
  var POD={src:'v91/img/catban/okla-pod-xmas.webp',w:1400,h:467,cx:.488,cy:.3643,rx:.372,ry:.1979};
  /* categories where one product says it all: it stands on the pod alone (when the category has it). Endoscopes: the
-    P80 - the B313's first photo shows its back, the circuit board, not the camera */
- var HERO=[[/^\/(flipper-zero|multitooly)\/$/,/flipper-one/],[/^\/(endoskopy|endoskopy-s-displejem)\/$/,/p80-/]];
+    B313 */
+ var HERO=[[/^\/(flipper-zero|multitooly)\/$/,/flipper-one/],[/^\/(endoskopy|endoskopy-s-displejem)\/$/,/b313-/]];
  var SVGNS='http://www.w3.org/2000/svg';
  /* a six-armed crystal (a line drawing on a 48 grid) */
  var CRYSTAL='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+
@@ -121,14 +121,17 @@
     function white(p){return mn(p)>=214&&sat(p)<=16}
     for(i=0;i<N;i++){
      if(bg[i]||seen[i]||!white(i))continue;
-     qh=0;qt=0;q[qt++]=i;seen[i]=1;var cs=0,bs=0,bn=0;
+     qh=0;qt=0;q[qt++]=i;seen[i]=1;var cs=0,bs=0,bn=0,rx0=W,rx1=-1,ry0=H,ry1=-1;
      while(qh<qt){
-      p=q[qh++];x=p%W;y=(p-x)/W;cs+=mn(p);
+      p=q[qh++];x=p%W;y=(p-x)/W;cs+=mn(p);if(x<rx0)rx0=x;if(x>rx1)rx1=x;if(y<ry0)ry0=y;if(y>ry1)ry1=y;
       var nb=[x>0?p-1:-1,x<W-1?p+1:-1,y>0?p-W:-1,y<H-1?p+W:-1];
       for(var k=0;k<4;k++){var n=nb[k];if(n<0)continue;if(seen[n])continue;if(!bg[n]&&white(n)){seen[n]=1;q[qt++]=n}else if(!bg[n]){bs+=mn(n);bn++}}
      }
      if(qt<4)continue;
      var cm=cs/qt,bm=bn?bs/bn:255;
+     /* a filled rectangle (a display, a label, a white panel - most of its box covered) is the product itself, not the
+        photo seen through it: a gap in a coil or a frame is never that regular */
+     var bw=rx1-rx0+1,bh=ry1-ry0+1;if(qt>=150&&qt/(bw*bh)>=.72)continue;
      /* the photo's white seen through the product: walled in by dark (a coil, a frame - a clear lens), or as white as
         the background itself */
      if((bm<150&&cm>=228)||(bm<165&&cm>=236)||(cm>=250.5&&bm<205)||(cm>=252&&bm<215))for(k=0;k<qt;k++)bg[q[k]]=1;
