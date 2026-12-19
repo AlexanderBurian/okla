@@ -1,0 +1,11 @@
+/* Okla – homepage: the text about the shop above Značky, with the hand and phone on the right (okla_home_welcome.js).
+   In a cascade layer: an !important declaration in a layer beats every unlayered !important one. */
+@layer okla-hp-welcome{
+ html[data-okla-lang]:not([data-okla-lang=cs]) body.type-index .okla-hp-welcome{display:none!important}
+ html body.type-index .okla-hp-welcome{position:relative!important;margin:30px 0 0!important;padding:23px 24px 12px!important;border:0!important;border-radius:8px!important;background:#fff!important;overflow:hidden!important;box-sizing:border-box!important}
+ html body.type-index .okla-hp-welcome__phone{display:none!important}
+ @media(min-width:992px){
+  html body.type-index .okla-hp-welcome{display:flex!important;align-items:center!important;min-height:360px!important;padding:28px 400px 20px 32px!important}
+  html body.type-index .okla-hp-welcome__phone{display:block!important;position:absolute!important;right:0!important;bottom:0!important;width:auto!important;height:360px!important;max-width:none!important;margin:0!important;pointer-events:none!important;user-select:none!important}
+ }
+}
