@@ -12,7 +12,7 @@
   if(!card.querySelector('.okla-hp-welcome__phone')&&base){
    var img=document.createElement('img');
    img.className='okla-hp-welcome__phone';img.src=base+'v91/assets/okla-hand-phone.webp';
-   img.alt='Okla.cz v mobilu';img.width=277;img.height=380;img.loading='lazy';img.decoding='async';
+   img.alt='Okla.cz v mobilu';img.width=270;img.height=470;img.loading='lazy';img.decoding='async';
    card.appendChild(img);
   }
   var brands=document.getElementById('okla-news-v55')||document.getElementById('okla-brands-v1');
