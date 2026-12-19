@@ -13,11 +13,12 @@
  html body.type-index .okla-hp-welcome .welcome .okla-hp-native{display:none!important}
  @media(min-width:992px){
   /* the phone may reach over the top edge of the card; the arm comes in from the card's right edge */
-  html body.type-index .okla-hp-welcome{display:flex!important;align-items:center!important;z-index:2!important;overflow:visible!important;min-height:300px!important;padding:36px 440px 32px 40px!important}
-  html body.type-index .okla-hp-welcome .welcome{max-width:none!important}
+  html body.type-index .okla-hp-welcome{display:flex!important;align-items:center!important;z-index:2!important;overflow:visible!important;min-height:310px!important;margin-top:64px!important;padding:36px 390px 32px 40px!important}
+  html body.type-index .okla-hp-welcome .welcome,html body.type-index .okla-hp-welcome .welcome :is(div,p){max-width:none!important}
+  html body.type-index .okla-hp-welcome .welcome{flex:1 1 auto!important;width:100%!important}
   html body.type-index .okla-hp-welcome .welcome .h1{margin:0 0 16px!important;font-size:32px!important;line-height:1.2!important;letter-spacing:-.4px!important}
   html body.type-index .okla-hp-welcome .welcome p{margin:0 0 14px!important;font-size:16px!important;line-height:1.75!important}
   html body.type-index .okla-hp-welcome .welcome p:last-child{margin-bottom:0!important}
-  html body.type-index .okla-hp-welcome__phone{display:block!important;position:absolute!important;right:0!important;bottom:0!important;width:auto!important;height:400px!important;max-width:none!important;margin:0!important;border-bottom-right-radius:8px!important;pointer-events:none!important;user-select:none!important}
+  html body.type-index .okla-hp-welcome__phone{display:block!important;position:absolute!important;right:0!important;bottom:0!important;width:auto!important;height:360px!important;max-width:none!important;margin:0!important;border-bottom-right-radius:8px!important;pointer-events:none!important;user-select:none!important}
  }
 }
