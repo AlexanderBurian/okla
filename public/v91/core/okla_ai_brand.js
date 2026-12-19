@@ -6,7 +6,7 @@ if(window.__oklaAiBrandV91)return;
 window.__oklaAiBrandV91=true;
 var base=window.__oklaAssetBase||'';
 function logo(){return typeof window.oklaShopLogoUrl==='function'?window.oklaShopLogoUrl():'https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla-logo-2026-upload.png'}
-var avatar=base+'ai/v1/assets/okla-assistant-avatar.png';
+var avatar=base+'ai/v1/assets/okla-support-portrait.webp';
 
 function patch(host){
  var root=host&&host.shadowRoot;
@@ -20,7 +20,7 @@ function patch(host){
   +'.welcome{justify-content:center!important;padding-top:30px!important}'
   +'.welcome-input{margin-top:0!important}'
   +'.assistant-avatar{overflow:visible!important;border-radius:0!important;background:transparent!important}'
-  +'.assistant-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}'
+  +'.assistant-avatar img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:50%!important}'
   +'textarea{font-size:16px!important}'
   +'@media(max-width:767px){.panel:not(.open)+.launcher{bottom:calc(var(--okla-mobile-bottom-clearance,68px) + 8px)!important}.panel.open{max-height:var(--okla-vv-height,100dvh)!important}:host(.okla-ai-product-mobile) .panel:not(.open)+.launcher{display:none!important}}';
  root.appendChild(style);
