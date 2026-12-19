@@ -1,5 +1,4 @@
-/* Okla – homepage: the text about the shop (Shoptet's own welcome text, written in the admin) moves a step up, above
-   Značky, and gets a picture on the right: a hand holding a phone with the shop's mobile layout on its screen. */
+/* Okla – homepage: the text about the shop (Shoptet's own welcome text, written in the admin) moves up, above Novinky, and gets a picture on the right: a hand holding a phone with the shop's mobile layout on its screen. */
 (function(){
  'use strict';
  if(window.__oklaHomeWelcome)return;window.__oklaHomeWelcome=true;
@@ -13,10 +12,10 @@
   if(!card.querySelector('.okla-hp-welcome__phone')&&base){
    var img=document.createElement('img');
    img.className='okla-hp-welcome__phone';img.src=base+'v91/assets/okla-hand-phone.webp';
-   img.alt='Okla.cz v mobilu';img.width=356;img.height=380;img.loading='lazy';img.decoding='async';
+   img.alt='Okla.cz v mobilu';img.width=450;img.height=480;img.loading='lazy';img.decoding='async';
    card.appendChild(img);
   }
-  var brands=document.getElementById('okla-brands-v1');
+  var brands=document.getElementById('okla-news-v55')||document.getElementById('okla-brands-v1');
   if(!brands){if(++tries<60)setTimeout(run,250);return}
   if(card.nextElementSibling!==brands){
    var outer=card.closest('.overall-wrapper>.welcome-wrapper');
@@ -26,5 +25,8 @@
    if(outer&&!outer.querySelector('.welcome'))outer.remove();
   }
  }
+ /* other homepage scripts move their sections in later (Flipper goes in right above Novinky), so the place is
+    checked again for a while */
+ var checks=0,iv=setInterval(function(){run();if(++checks>=30)clearInterval(iv)},500);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
 })();
