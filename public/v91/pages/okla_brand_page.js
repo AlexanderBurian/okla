@@ -16,7 +16,11 @@
  };
  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function hero(md,grid,name,count){
+  /* the hero words can live natively at the end of the brand's Shoptet description, in a hidden section */
+  var nat=md.querySelector('[data-okla-native="brand-hero"]'),nh=null;
+  if(nat){var nt=nat.querySelector('h2'),ns=nat.querySelector('p');nh={tag:nt?nt.textContent.trim():'',sub:ns?ns.textContent.trim():''};nat.parentNode.removeChild(nat)}
   var h=HERO[name.toLowerCase()];if(!h||document.querySelector('.okla-bp-hero'))return false;
+  if(nh)h={tag:nh.tag||h.tag,sub:nh.sub||h.sub,imgs:h.imgs};
   var sec=document.createElement('section');sec.className='okla-bp-hero';
   var pics='<div class="okla-bp-hero__pics">'+h.imgs.map(function(i){return '<img class="okla-bp-hero__img okla-bp-hero__img--'+i[2]+'" src="'+base+i[0]+'" alt="'+esc(i[1])+'" decoding="async">'}).join('')+'</div>';
   sec.innerHTML=pics+'<div class="okla-bp-hero__tx"><span class="okla-bp-hero__tag">'+esc(h.tag)+'</span><div class="okla-bp-hero__sub">'+esc(h.sub)+'</div>'+

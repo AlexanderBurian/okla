@@ -96,12 +96,16 @@ function mount(){
   var style=document.createElement('style');style.id='okla-newsroom-styles';style.textContent=CSS;document.head.appendChild(style);
  }
  document.body.classList.add('okla-newsroom-page');
+ /* the lead lives natively in the Novinky section's Shoptet description */
+ var leadEl=content.querySelector('[data-okla-native="nr-lead"]');
+ var lead=leadEl?leadEl.innerHTML.trim():'Průvodci a návody k produktům z nabídky Okla.cz. Hledejte podle slova nebo kategorie.';
+ if(leadEl){var lw=leadEl.parentNode;lw.removeChild(leadEl);if(lw!==content&&!lw.textContent.trim()&&!lw.querySelector('img'))lw.parentNode.removeChild(lw)}
  var root=document.createElement('section');
  root.className='okla-newsroom';
  root.setAttribute('aria-label','Novinky a návody Okla.cz');
  root.innerHTML='<header class="nr-hero">'
   +'<h1 class="nr-title">Novinky a návody</h1>'
-  +'<p class="nr-lead">Průvodci a návody k produktům z nabídky Okla.cz. Hledejte podle slova nebo kategorie.</p>'
+  +'<p class="nr-lead">'+lead+'</p>'
   +'<div class="nr-controls">'
   +'<label class="nr-field"><span class="nr-sr">Hledat článek</span><input type="search" placeholder="Hledat článek" autocomplete="off">'+ICON.search+'</label>'
   +'<label class="nr-field"><span class="nr-sr">Kategorie</span><select data-filter="category"><option value="">Všechny kategorie</option></select>'+ICON.chevron+'</label>'
