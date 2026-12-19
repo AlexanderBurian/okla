@@ -178,3 +178,18 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   html body #filters-wrapper:has(#filters.visible) .filters-unveil-button-wrapper{position:sticky!important;bottom:calc(52px + env(safe-area-inset-bottom,0px))!important;z-index:20!important;margin:8px -10px 0!important;width:auto!important;max-width:none!important;box-sizing:border-box!important;justify-content:center!important;padding:10px!important;background:#fff!important;box-shadow:0 -8px 16px -12px rgba(16,24,40,.28)!important}
  }
 }
+
+/* 2026-12-20 - tablets (768-991 px), the left column's category list: the PC rules above start at 992 px, so here the
+   shop's own ones showed - most names 6 px in light blue, the chosen category on a blue-grey band with a blue stripe
+   on its left that ran past the column's edge. Now every name 14 px in the text colour; the chosen one (and a hovered
+   one) on a neutral grey, rounded, inside the column; no stripe. */
+@layer okla-cat-tablet{
+ @media(min-width:768px) and (max-width:991px){
+  html body #content-wrapper aside.sidebar-left #categories .topic>a{display:flex!important;align-items:center!important;gap:12px!important;width:auto!important;margin:0!important;padding:6px 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:#1d2433!important;-webkit-text-fill-color:#1d2433!important;text-decoration:none!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a::before,html body #content-wrapper aside.sidebar-left #categories .topic>a::after{content:none!important;display:none!important}
+  html body #content-wrapper aside.sidebar-left #categories .categories{margin-left:0!important;margin-right:0!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-label{flex:1 1 auto!important;min-width:0!important;color:#1d2433!important;-webkit-text-fill-color:#1d2433!important;font:400 14px/1.3 "Open Sans",Arial,sans-serif!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a:hover,html body #content-wrapper aside.sidebar-left #categories .topic.active>a{background:#eef0f3!important;box-shadow:none!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic.active>a .okla-cat-label{font-weight:600!important}
+ }
+}

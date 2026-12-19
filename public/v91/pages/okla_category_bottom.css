@@ -131,21 +131,33 @@ html body #content .okla-cat-faq .okla-catfaq__ai p:not(#ocf-a#ocf-b#ocf-c#ocf-d
 }
 @media(prefers-reduced-motion:reduce){html body #content .okla-cat-faq .okla-catfaq__a,html body #content .okla-cat-faq .okla-catfaq__chev{transition:none!important}}
 
-/* 2026-12-20 - the shop's four benefits under the listing (instead of the articles slider; okla_category_bottom.js):
-   four tiles in the look of the category tiles above them (light grey, rounded 10 px) - the blue pictogram, the bold
-   title, the longer line in grey under it; four in a row on a PC, two by two on a phone */
-html body #okla-cat-more ul.okla-catben{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;margin:0!important;padding:0!important;list-style:none!important}
-html body #okla-cat-more ul.okla-catben>li.okla-catben__item{display:block!important;margin:0!important;padding:0!important;list-style:none!important}
-html body #okla-cat-more ul.okla-catben>li.okla-catben__item::before{content:none!important;display:none!important}
-html body #okla-cat-more a.okla-catben__link{display:flex!important;align-items:center!important;gap:12px!important;height:100%!important;min-height:72px!important;margin:0!important;padding:14px 16px!important;border:0!important;border-radius:10px!important;background:#eef0f3!important;box-shadow:none!important;box-sizing:border-box!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;text-decoration:none!important;transition:background-color .15s ease!important}
-html body #okla-cat-more a.okla-catben__link:hover{background:#e6e9ee!important}
-html body #okla-cat-more .okla-catben__icon{flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;color:#0859d8!important}
-html body #okla-cat-more .okla-catben__text{display:flex!important;flex-direction:column!important;gap:2px!important;min-width:0!important}
-html body #okla-cat-more .okla-catben__title{display:block!important;margin:0!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;font:600 15px/1.3 "Open Sans",Arial,sans-serif!important}
-html body #okla-cat-more .okla-catben__desc{display:block!important;margin:0!important;color:#5a6473!important;-webkit-text-fill-color:#5a6473!important;font:400 13px/1.35 "Open Sans",Arial,sans-serif!important}
+/* 2026-12-20 - "Nakupujte s klidem" on category pages (okla_category_bottom.js, the homepage's #okla-trust read from
+   the homepage): the homepage's look 1:1 (okla_home_showcase.css) - a white card, the yellow gift and the heading on
+   the left, the four promises beside them; under the content island, in place of Shoptet's plain links */
+html body #content-wrapper>#okla-trust.okla-trust--cat{display:grid!important;grid-template-columns:minmax(260px,300px) 1fr!important;gap:28px!important;align-items:center!important;box-sizing:border-box!important;width:auto!important;max-width:none!important;margin:16px 0 0!important;padding:26px 32px!important;border:0!important;border-radius:8px!important;background:#fff!important;box-shadow:var(--oks-island-edge,0 0 7px rgba(0,0,0,.16))!important;color:#0b2540!important;clear:both!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-head{display:flex!important;align-items:center!important;gap:18px!important;min-width:0!important;margin:0!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-gift{flex:none!important;width:96px!important;height:auto!important;filter:none!important;box-shadow:none!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-title{margin:0!important;padding:0!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:700 26px/1.2 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-list{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:24px!important;margin:0!important;padding:0!important;list-style:none!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item{margin:0!important;padding:0!important;min-width:0!important;list-style:none!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item::before{display:none!important;content:none!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item__title{display:block!important;margin:0 0 6px!important;color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;font:700 17px/1.3 "Open Sans",Arial,sans-serif!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item__text{display:block!important;color:#3f4b59!important;-webkit-text-fill-color:#3f4b59!important;font:400 14px/1.45 "Open Sans",Arial,sans-serif!important}
+html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item__short{display:none!important}
+@media(max-width:1199px){
+ html body #content-wrapper>#okla-trust.okla-trust--cat{grid-template-columns:1fr!important;gap:20px!important}
+}
 @media(max-width:991px){
- html body #okla-cat-more ul.okla-catben{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
- html body #okla-cat-more a.okla-catben__link{flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:12px!important}
- html body #okla-cat-more .okla-catben__title{font-size:14px!important}
- html body #okla-cat-more .okla-catben__desc{font-size:12.5px!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat{margin:0!important;border-radius:0!important;box-shadow:none!important;border-top:1px solid #e6ebf2!important}
+}
+@media(max-width:767px){
+ html body #content-wrapper>#okla-trust.okla-trust--cat{display:block!important;padding:26px 16px 28px!important;text-align:center!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat .okt-head{flex-direction:column!important;justify-content:center!important;gap:10px!important;margin:0 0 20px!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat .okt-gift{width:64px!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat .okt-title{font-size:21px!important;text-align:center!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat .okt-list{grid-template-columns:1fr 1fr!important;grid-auto-rows:1fr!important;gap:10px!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:16px 10px!important;border-radius:8px!important;background:#eef0f3!important;text-align:center!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item__title{margin:0 0 4px!important;font-size:15px!important;line-height:1.25!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item__text{display:none!important}
+ html body #content-wrapper>#okla-trust.okla-trust--cat .okt-item__short{display:block!important;color:#3f4b59!important;-webkit-text-fill-color:#3f4b59!important;font:400 13px/1.35 "Open Sans",Arial,sans-serif!important}
 }

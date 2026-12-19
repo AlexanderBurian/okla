@@ -1,7 +1,8 @@
 /* OKLA – under a category's listing, as on the big shops (from the top down):
    1. other categories picked at random - the same tiles with a product photo as the category's own subcategories
       (okla_subcats: names from the shop's menu, photos from their products);
-   2. the shop's four benefits (warranty, shipping, returns, advice) - the same as on a product page;
+   2. the shop's articles (window.oklaArticles reads Shoptet's own article list) in a slider of same-size cards,
+      "Více článků" to the magazine; the ones that fit the category come first;
    3. a row of products picked at random from other categories - the shop's own cards in the homepage's endless slider
       (window.__oklaSliderFor).
    Built once the visitor comes near the end of the listing; kept in place when the shop draws the content anew. */
@@ -52,25 +53,73 @@
   });
  }
 
- /* 2. the shop's four benefits (2026-12-20, instead of the articles slider): the same four as under the buy button on
-    a product page - their titles, longer lines and links are the shop's own "Konkurenční výhody" banners for the
-    product page (okla_detail.js), the pictograms the same ones (okla_picto.js) */
- var BENEFITS=[
-  ['/reklamacni-rad/','shield','Záruka 24 měsíců','Na veškeré zboží.'],
-  ['/doprava-a-platba/','truck','Dopravu vyberete v košíku','Doručení obvykle do 2 dnů.'],
-  ['/vraceni-zbozi-a-odstoupeni/','return','Odstoupení do 14 dnů','Vrácení do 14 dnů bez udání důvodu.'],
-  ['/kontakt/','mail','Poradíme: info@okla.cz','Napište nám, rádi poradíme.']
- ];
- function benefits(sec){
-  var slot=sec.querySelector('.okla-catmore__news-slot');if(!slot||slot.querySelector('.okla-catben'))return;
-  var list=el('ul','okla-catben');list.setAttribute('aria-label','Proč nakoupit na Okla.cz');
-  BENEFITS.forEach(function(x){
-   var li=el('li','okla-catben__item'),a=el('a','okla-catben__link');a.href=x[0];
-   a.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(x[1],'okla-catben__icon'))||'');
-   var t=el('span','okla-catben__text');t.append(el('strong','okla-catben__title',x[2]),el('span','okla-catben__desc',x[3]));
-   a.appendChild(t);li.appendChild(a);list.appendChild(li);
+ /* 2. the articles: a plain slider of same-size cards (photo, label, title), the ones that fit the category first */
+ function articles(sec){
+  var A=window.oklaArticles;if(!A)return;
+  var title=((document.querySelector('#content .category-title')||{}).textContent||'');
+  var key=words(title+' '+((document.querySelector('#content .category-perex')||{}).textContent||''));
+  function draw(list){
+   if(!list||!list.length||sec.querySelector('.okla-catmore__news'))return;
+   var scored=shuffle(list).map(function(a){var w=words(a.title+' '+(a.label||'')+' '+(a.desc||''));return {a:a,s:key.filter(function(k){return w.indexOf(k)>-1}).length}});
+   scored.sort(function(x,y){return y.s-x.s});
+   /* every article, always (the owner's wish, 2026-12-20): the ones that fit the category first */
+   var pick=scored.map(function(x){return x.a});
+   var box=el('div','okla-catmore__news');
+   var head=el('div','okla-catmore__head');
+   head.append(el('h2','okla-catmore__title','Články a návody'));
+   var more=el('a','okla-catmore__more','Více článků');more.href='/nase-novinky/';head.appendChild(more);
+   var shell=el('div','okla-catmore__slider'),track=el('div','okla-catmore__track');
+   pick.forEach(function(a){
+    var card=el('article','okla-catmore__art');
+    var pic=el('a','okla-catmore__pic');pic.href=a.href;pic.tabIndex=-1;pic.setAttribute('aria-hidden','true');
+    if(a.img){var img=el('img');img.src=a.img;img.alt='';img.loading='lazy';img.decoding='async';pic.appendChild(img)}
+    var body=el('div','okla-catmore__body');
+    if(a.label)body.appendChild(el('span','okla-catmore__label',a.label));
+    var t=el('a','okla-catmore__name',a.title);t.href=a.href;body.appendChild(t);
+    card.append(pic,body);track.appendChild(card);
+   });
+   function arrow(dir,label){
+    var btn=el('button','okla-catmore__arrow okla-catmore__arrow--'+(dir<0?'prev':'next'));btn.type='button';btn.setAttribute('aria-label',label);
+    btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(dir<0?'m15 6-6 6 6 6':'m9 6 6 6-6 6')+'"/></svg>';
+    btn.addEventListener('click',function(){var c=track.firstElementChild,step=c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(track).columnGap||0):track.clientWidth;track.scrollBy({left:dir*step,behavior:'smooth'})});
+    return btn;
+   }
+   var prev=arrow(-1,'Předchozí články'),next=arrow(1,'Další články');
+   function state(){var m=track.scrollWidth-track.clientWidth;prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=m-2;shell.classList.toggle('is-static',m<=2)}
+   track.addEventListener('scroll',state,{passive:true});window.addEventListener('resize',state);
+   shell.append(prev,track,next);
+   box.append(head,shell);
+   sec.querySelector('.okla-catmore__news-slot').appendChild(box);
+   requestAnimationFrame(state);
+  }
+  var c=A.cached&&A.cached();if(c)draw(c);
+  if(A.load)A.load(function(list){draw(list)});
+ }
+
+ /* 4. "Nakupujte s klidem" (2026-12-20): the homepage's four promises (Shoptet's own Titulní strana text, section
+    #okla-trust, okla_home_showcase.js) also on the category pages, in place of Shoptet's plain "Konkurenční výhody"
+    links above the footer (Články a návody, Stav objednávky, ...). The section is read from the homepage once per
+    visit (kept in sessionStorage), so a change made in Shoptet shows here too; until it is known the links stay. On a
+    PC those links already sit in the left column (okla_cat_facets.js), there the section only joins the page. */
+ var TRUST_KEY='okla-trust-html:'+(document.documentElement.lang||'cs');
+ function trustHtml(done){
+  try{var c=sessionStorage.getItem(TRUST_KEY);if(c){done(c);return}}catch(e){}
+  fetch('/',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){
+   var d=new DOMParser().parseFromString(html,'text/html'),t=d.querySelector('#okla-trust');if(!t)return;
+   [].forEach.call(t.querySelectorAll('script,style,[style]'),function(n){if(n.tagName==='SCRIPT'||n.tagName==='STYLE')n.remove();else n.removeAttribute('style')});
+   var out=t.outerHTML;try{sessionStorage.setItem(TRUST_KEY,out)}catch(e){}done(out);
+  }).catch(function(){});
+ }
+ function trust(){
+  if(document.getElementById('okla-trust'))return;
+  var wrap=document.getElementById('content-wrapper'),inner=wrap&&wrap.querySelector(':scope>.content-wrapper-in');if(!inner)return;
+  trustHtml(function(html){
+   if(document.getElementById('okla-trust'))return;
+   var box=document.createElement('div');box.innerHTML=html;var sec=box.firstElementChild;if(!sec)return;
+   sec.classList.add('okla-trust--cat');sec.classList.remove('okla-hp-native');
+   var nat=wrap.querySelector(':scope>.benefitBanner.position--benefitCategory');
+   if(nat){nat.replaceWith(sec)}else inner.after(sec);
   });
-  slot.appendChild(list);
  }
 
  /* 3. products from other categories */
@@ -87,13 +136,14 @@
   return true;
  }
  function run(){
+  trust();
   if(!document.querySelector('#content .category-content-wrapper')||!document.querySelector('#content #products'))return false;
   if(!document.querySelector('#navigation .menu-level-1'))return false;
   var sec=el('section','okla-catmore');sec.id='okla-cat-more';sec.setAttribute('aria-label','Další z obchodu');
   sec.append(el('div','okla-catmore__tiles-slot'),el('div','okla-catmore__news-slot'),el('div','okla-catmore__products-slot'));
   if(!place(sec))return false;
   var started=false;
-  function start(){if(started)return;started=true;tiles(sec);benefits(sec);products(sec)}
+  function start(){if(started)return;started=true;tiles(sec);articles(sec);products(sec)}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();start()}},{rootMargin:'900px 0px'});io.observe(sec)}
   else setTimeout(start,2000);
   var content=document.getElementById('content');
