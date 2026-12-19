@@ -62,5 +62,6 @@ html body.type-category #content #okla-brands-v1 .okla-brands__shell>.okla-slide
 
 /* the logos run on to the right edge of the white card (the row is cut there, not 24 px inside it) */
 @layer okla-brands-edge{
+ html body.type-index #content #okla-brands-v1{overflow-x:clip!important}
  html body.type-index #okla-brands-v1 .okla-brands__viewport{width:auto!important;max-width:none!important;margin-right:-24px!important}
 }
