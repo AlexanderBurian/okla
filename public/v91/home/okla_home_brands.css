@@ -59,3 +59,8 @@ html body.type-category #content #okla-brands-v1 .okla-brands__shell>.okla-slide
   html body.type-category #content #okla-brands-v1:not(#okbc-a#okbc-b#okbc-c#okbc-d#okbc-e#okbc-f#okbc-g#okbc-h#okbc-i#okbc-j#okbc-k#okbc-l#okbc-m#okbc-n#okbc-o#okbc-p#okbc-q#okbc-r#okbc-s#okbc-t){margin:22px -10px 4px!important;padding:18px 10px 0!important}
   html body.type-category #content #okla-brands-v1 .okla-brands__title:not(#okbc-a#okbc-b#okbc-c#okbc-d#okbc-e#okbc-f#okbc-g#okbc-h#okbc-i#okbc-j#okbc-k#okbc-l#okbc-m#okbc-n#okbc-o#okbc-p#okbc-q#okbc-r#okbc-s#okbc-t){font-size:18px!important}
 }
+
+/* the logos run on to the right edge of the white card (the row is cut there, not 24 px inside it) */
+@layer okla-brands-edge{
+ html body.type-index #okla-brands-v1 .okla-brands__viewport{margin-right:-24px!important}
+}
