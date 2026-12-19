@@ -1,9 +1,6 @@
 /* Okla – order step 2 extras (okla_checkout_step2_extras.js). In a cascade layer: an !important declaration in a layer
    beats every unlayered !important one, so the older checkout rules need no counter-weight here. */
 @layer okla-step2{
- /* the company name is filled in from ARES; shown again only when ARES does not know the IČO */
- html body .okla-co-name-hidden{display:none!important}
-
  /* phones and tablets: the floating bar carries only "Objednat" */
  @media(max-width:991px){
   html body .okla-step-nav.okla-co-float .next-step-back,

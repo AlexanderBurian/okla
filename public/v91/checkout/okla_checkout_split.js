@@ -140,7 +140,7 @@
   co.innerHTML='<div class="okla-co__main"><div class="okla-co__col">'+logoHtml()+
    '<nav class="okla-co__crumbs" aria-label="Kroky objednávky"><b>Košík</b><i>›</i><span>Doprava a platba</span><i>›</i><span>Dodací údaje</span></nav>'+
    '<div class="okla-co__form"></div>'+
-   '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a><span class="okla-co__company">Kratas Pro s.r.o. · IČO 23695340 · DIČ CZ23695340</span></div>'+
+   '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a><span class="okla-co__company">IČO 23695340 · DIČ CZ23695340</span></div>'+
    '</div></div><aside class="okla-co__side" aria-label="Souhrn objednávky"></aside>';
   co.querySelector('.okla-co__form').appendChild(wrap);
   b.insertBefore(co,b.firstChild);
@@ -267,7 +267,7 @@
    '<div class="okla-co__form"></div>'+
    '<div class="okla-co__actions"><a class="okla-co__back" href="'+(step===1?'/kosik/':'/objednavka/krok-1/')+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'+(step===1?'Zpět do košíku':'Zpět na dopravu a platbu')+'</a></div>'+
    (step===2?'<p class="okla-co__terms">Odesláním objednávky souhlasíte s <a href="/obchodni-podminky/" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="/podminky-ochrany-osobnich-udaju/" target="_blank" rel="noopener">zásadami ochrany osobních údajů</a>.</p>':'')+
-   '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a><span class="okla-co__company">Kratas Pro s.r.o. · IČO 23695340 · DIČ CZ23695340</span></div>'+
+   '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a><span class="okla-co__company">IČO 23695340 · DIČ CZ23695340</span></div>'+
    '</div></div><aside class="okla-co__side" aria-label="Souhrn objednávky"></aside>';
   var place=co.querySelector('.okla-co__form');
   /* the shop's messages (e.g. "Vyberte výdejní místo") come along, above the form */
