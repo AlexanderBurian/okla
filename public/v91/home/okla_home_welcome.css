@@ -22,3 +22,6 @@
   html body.type-index .okla-hp-welcome__phone{display:block!important;position:absolute!important;right:0!important;bottom:-120px!important;width:auto!important;height:470px!important;max-width:none!important;margin:0!important;border-bottom-right-radius:8px!important;pointer-events:none!important;user-select:none!important}
  }
 }
+/* Shoptet's own article list on the homepage (Novinky > Zobrazit články na domovské stránce) is in the HTML for search
+   engines; the Novinky cards show the same articles, so the plain list never shows, on any width */
+html body.type-index #content :is(.homepage-blog-wrapper,.homepage-blog,.homepage-news,.homepage-articles,.homepage-blog-posts){display:none!important}

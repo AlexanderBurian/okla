@@ -364,6 +364,17 @@
   if(b&&/(^|\s)in-login(\s|$)/.test(b.className))return true;
   return !!document.querySelector('#formLogin,form[action*="/Customer/Login/"]');
  }
+ /* One H1 per page: on the combined page "Stav objednávky" is the H1, so the sign-in form's own "Přihlášení" heading
+    becomes an H2 that looks exactly as before (its computed look is copied onto it first). */
+ function demoteLoginHeading(scope){
+  var h=scope&&scope.querySelector('h1');
+  if(!h||h.closest('.okla-order-status'))return;
+  var cs=getComputedStyle(h),h2=document.createElement('h2'),keep=['font-family','font-size','font-weight','line-height','letter-spacing','color','margin-top','margin-right','margin-bottom','margin-left','padding-top','padding-right','padding-bottom','padding-left','text-align','text-transform','display'];
+  for(var i=0;i<h.attributes.length;i++)h2.setAttribute(h.attributes[i].name,h.attributes[i].value);
+  keep.forEach(function(k){h2.style.setProperty(k,cs.getPropertyValue(k))});
+  while(h.firstChild)h2.appendChild(h.firstChild);
+  h.parentNode.replaceChild(h2,h);
+ }
  function mountLoginCombo(){
   var inner=document.querySelector('#content .content-inner');
   var host=inner?inner.parentNode:(document.querySelector('#content')||document.body);
@@ -372,6 +383,7 @@
      content directly beneath it. */
   host.insertBefore(buildLookup(),inner||host.firstChild);
   document.documentElement.classList.add('okla-os-login-combo');
+  demoteLoginHeading(inner);
   return true;
  }
 
