@@ -20,6 +20,8 @@
   if(!brands){if(++tries<60)setTimeout(run,250);return}
   if(card.nextElementSibling!==brands){
    var outer=card.closest('.overall-wrapper>.welcome-wrapper');
+   /* okla_behavior.js removes every .welcome-wrapper inside #content (Shoptet's demo texts), so the card drops the class */
+   card.classList.remove('welcome-wrapper','homepage-box');
    brands.parentNode.insertBefore(card,brands);
    if(outer&&!outer.querySelector('.welcome'))outer.remove();
   }
