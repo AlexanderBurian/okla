@@ -23,7 +23,7 @@
   --oks-amber:#b35400;
   /* surfaces */
   --oks-line:#e6ebf2;            /* the 1 px frame of the white islands */
-  --oks-island-edge:none; /* the white islands' edge: none - plain white on the grey page, no shadow and no line */
+  --oks-island-edge:0 0 8px rgba(9,39,69,.14); /* the white islands' edge: a soft shadow on all four sides (the top too), the hero's colour */
   --oks-tile:#eef0f3;            /* a grey tile (the menu's subcategories and products) */
   --oks-tile-hover:#e6ebf2;
   --oks-radius:8px;
