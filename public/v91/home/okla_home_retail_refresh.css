@@ -62,3 +62,9 @@ html body.type-index #content #okla-promo-deals .okla-campaign__card--lilygo:not
  html body.type-index #content .okla-slider-shell .product .okla-retail-rating-count{color:#053a8c!important;font:500 10px/1 "Open Sans",Arial,sans-serif!important;text-decoration:underline!important;text-underline-offset:2px!important}
  html body.type-index #content .okla-slider-shell .product .okv73-rating-caption{color:#66758a!important;font-size:9px!important}
 }
+
+/* 2026-12-20 - PC: a heading (with its chips) and the product row under it are one island, so no line between them:
+   the heading's shadow stops at its bottom edge, and it lies over the row's shadow rising from the row's top */
+@media(min-width:992px){
+ html body.type-index #content#content>.homepage-group-title:not(#okr-a#okr-b#okr-c#okr-d#okr-e#okr-f){position:relative!important;z-index:2!important;background-color:#fff!important;clip-path:inset(-14px -14px 0 -14px)!important}
+}
