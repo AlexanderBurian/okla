@@ -204,3 +204,12 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   html body #content-wrapper aside.sidebar-left #categories .topic>a{min-height:56px!important;gap:12px!important}
  }
 }
+
+/* 2026-12-20 - PC, the left column's subcategory rows (a category opened in it): the grey under a hovered row runs
+   the column's full width with square corners, not as a rounded patch */
+@layer okla-side-v3{
+ @media(min-width:992px){
+  html body #content-wrapper aside.sidebar-left #categories ul.okla-side-subs>li>a.okla-side-sub{display:flex!important;width:auto!important;margin-left:0!important;margin-right:0!important;border-radius:0!important}
+  html body #content-wrapper aside.sidebar-left #categories ul.okla-side-subs>li>a.okla-side-sub:hover{border-radius:0!important;background:#eef0f3!important}
+ }
+}
