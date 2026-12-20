@@ -177,3 +177,9 @@ html body #content #okla-trust.okla-trust--cat .okt-item__short{color:#5b6675!im
  html body #content #okla-trust.okla-trust--cat .okt-list{grid-template-columns:1fr 1fr!important;gap:22px 10px!important}
  html body #content #okla-trust.okla-trust--cat .okt-item__pic{width:42px!important;height:42px!important;margin-bottom:10px!important}
 }
+/* ...sized up a step: with the page's zoom on PC the 48 px pictograms came out small next to the store's row */
+@media(min-width:768px){
+ html body #content #okla-trust.okla-trust--cat .okt-item__pic{width:64px!important;height:64px!important;margin-bottom:14px!important}
+ html body #content #okla-trust.okla-trust--cat .okt-item__title{font-size:16.5px!important}
+ html body #content #okla-trust.okla-trust--cat .okt-item__short{font-size:14px!important}
+}
