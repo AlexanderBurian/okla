@@ -193,3 +193,14 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   html body #content-wrapper aside.sidebar-left #categories .topic.active>a .okla-cat-label{font-weight:600!important}
  }
 }
+
+/* 2026-12-20 - PC (992 px and up), the left column's category list: the pictures were 30 px (with the page's zoom
+   barely 18 px on screen) - now 48 px, each whole in its square, the rows a little taller to match */
+@layer okla-cat-pics{
+ @media(min-width:992px){
+  html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-photo-holder{flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:48px!important;margin:0!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-photo-wrap{display:flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important;overflow:hidden!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a img.okla-cat-photo{width:100%!important;height:100%!important;max-width:48px!important;max-height:48px!important;object-fit:contain!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a{min-height:56px!important;gap:12px!important}
+ }
+}

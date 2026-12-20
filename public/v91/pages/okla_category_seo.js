@@ -50,6 +50,9 @@
  var HERO=[[/^\/(flipper-zero|multitooly)\/$/,[/flipper-one/]],[/^\/(endoskopy|endoskopy-s-displejem)\/$/,[/b313-/]],[/^\/vyvojove-desky\/$/,[/m5stack-sticks3/,/flipper-one/]]];
  /* photos that cannot be cut out cleanly (a white USB plug on the white background) never stand on the pod */
  var SKIP=[/ec10-c-/];
+ /* photos the automatic cut-out cannot do cleanly (the Yesido TV15's silver rim is nearly white, so part of it went
+    with the background): our own clean cut-outs (v91/img/cut) stand on the pod in their place */
+ var PRECUT=[[/yesido-tv15---/,'tv15']];
  var SVGNS='http://www.w3.org/2000/svg';
  /* a six-armed crystal (a line drawing on a 48 grid) */
  var CRYSTAL='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+
@@ -99,6 +102,19 @@
     outline). */
  function big(src){return src.replace(/\/user\/shop\/[a-z_]+\//,'/user/shop/big/').replace(/\?.*$/,'')}
  function cutout(src,cut,done,queue){
+  var pre=null;PRECUT.forEach(function(k){if(k[0].test(src))pre=k[1]});
+  if(pre){
+   var u=new Image();u.crossOrigin='anonymous';u.decoding='async';
+   u.onerror=function(){pre=null;go()};
+   u.onload=function(){queue(function(){
+    try{var cv=document.createElement('canvas');cv.width=u.naturalWidth;cv.height=u.naturalHeight;cv.getContext('2d').drawImage(u,0,0);
+     done({cv:cv,fill:.7,bigs:1,bits:0,whole:true,rim:0,score:.7})}catch(e){done(null)}
+   })};
+   u.src=(window.__oklaAssetBase||'')+'v91/img/cut/'+pre+'.webp';
+   return;
+  }
+  go();
+  function go(){
   var t=new Image();t.crossOrigin='anonymous';t.decoding='async';
   var tried=false;
   t.onerror=function(){if(tried){done(null);return}tried=true;t.src=src};
@@ -193,6 +209,7 @@
    }catch(e){done(null)}
   };
   t.src=big(src);
+  }
  }
 
  function build(){
