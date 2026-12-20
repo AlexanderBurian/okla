@@ -103,6 +103,16 @@
     visit (kept in sessionStorage), so a change made in Shoptet shows here too; until it is known the links stay. On a
     PC those links already sit in the left column (okla_cat_facets.js), there the section only joins the page. */
  var TRUST_KEY='okla-trust-html:'+(document.documentElement.lang||'cs');
+ var TRUST_PICTO={
+  /* a delivery van on its way */
+  truck:'<path d="M5 13h22v18H5zM27 19h8.5l6.5 7v5H27"/><circle cx="12" cy="34" r="3.5"/><circle cx="35" cy="34" r="3.5"/><path d="M15.5 34h16M38.5 34H42M5 31v3h3.5M1.5 18h6M1 23h5"/>',
+  /* a parcel with a clock on it */
+  ship:'<path d="M6 15 20 9l14 6v8"/><path d="M6 15v18l14 6 4-1.7"/><path d="M20 21 6 15M20 21l14-6M20 21v18M13 12l14 6v5"/><circle cx="35" cy="33" r="8"/><path d="M35 29v4.5l3 2"/>',
+  /* a shield with a tick */
+  war:'<path d="M24 5 39 10.5v11c0 9.5-6.2 16.6-15 21-8.8-4.4-15-11.5-15-21v-11z"/><path d="m17 24.5 5 5 9.5-10"/>',
+  /* a parcel going back */
+  ret:'<path d="M16 17 28 12l12 5v15l-12 5-12-5z"/><path d="M16 17l12 5 12-5M28 22v15"/><path d="M14 33H8.5a5.5 5.5 0 0 1 0-11H11"/><path d="m11 18 4 4-4 4"/>'
+ };
  function trustHtml(done){
   try{var c=sessionStorage.getItem(TRUST_KEY);if(c){done(c);return}}catch(e){}
   fetch('/',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){
@@ -118,6 +128,14 @@
    if(document.getElementById('okla-trust'))return;
    var box=document.createElement('div');box.innerHTML=html;var sec=box.firstElementChild;if(!sec)return;
    sec.classList.add('okla-trust--cat');sec.classList.remove('okla-hp-native');
+   /* a line pictogram over each promise (a 48 grid, rounded 2 px strokes in the text's navy - the look of a big
+      electronics store's row of promises) */
+   [].slice.call(sec.querySelectorAll('.okt-item')).forEach(function(li){
+    var t=(li.querySelector('.okt-item__title')||li).textContent.toLowerCase(),k=/vr[aá]cen/.test(t)?'ret':/z[aá]ruk/.test(t)?'war':/odesl|24/.test(t)?'ship':'truck';
+    var pic=document.createElement('span');pic.className='okt-item__pic';pic.setAttribute('aria-hidden','true');
+    pic.innerHTML='<svg viewBox="0 0 48 48" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+TRUST_PICTO[k]+'</g></svg>';
+    li.insertBefore(pic,li.firstChild);
+   });
    /* a smaller version at the end of the content's own part (right of the category column), inside its island;
       Shoptet's links above the footer go */
    var host=document.querySelector('#content .category-content-wrapper')||document.getElementById('content');if(!host)return;

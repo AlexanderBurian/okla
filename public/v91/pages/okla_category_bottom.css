@@ -161,3 +161,19 @@ html body #content #okla-trust.okla-trust--cat .okt-item__short{display:block!im
  html body #okla-cat-more .okla-catmore__slider button.okla-catmore__arrow--prev{left:-22px!important;right:auto!important;background-position:calc(50% - 1px) 50%!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M8 2L2 8l6 6' fill='none' stroke='%230b2540' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
  html body #okla-cat-more .okla-catmore__slider button.okla-catmore__arrow--next{right:-22px!important;left:auto!important;background-position:calc(50% + 1px) 50%!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M2 2l6 6-6 6' fill='none' stroke='%230b2540' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important}
 }
+
+/* 2026-12-20 - "Nakupujte s klidem" on category pages, redone like a big electronics store's row of promises: no gift
+   and no heading, the four promises side by side, each a thin navy line pictogram over its name in bold and its short
+   line, all centred, on the island's white (no grey tiles) */
+html body #content #okla-trust.okla-trust--cat{padding:26px 0 8px!important;text-align:center!important}
+html body #content #okla-trust.okla-trust--cat .okt-head{display:none!important}
+html body #content #okla-trust.okla-trust--cat .okt-list{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+html body #content #okla-trust.okla-trust--cat .okt-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;padding:4px 6px!important;border-radius:0!important;background:transparent!important;text-align:center!important}
+html body #content #okla-trust.okla-trust--cat .okt-item__pic{display:block!important;width:48px!important;height:48px!important;margin:0 0 12px!important;color:#16324a!important}
+html body #content #okla-trust.okla-trust--cat .okt-item__pic svg{display:block!important;width:100%!important;height:100%!important}
+html body #content #okla-trust.okla-trust--cat .okt-item__title{margin:0 0 3px!important;color:#16324a!important;-webkit-text-fill-color:#16324a!important;font:700 14.5px/1.35 "Open Sans",Arial,sans-serif!important}
+html body #content #okla-trust.okla-trust--cat .okt-item__short{color:#5b6675!important;-webkit-text-fill-color:#5b6675!important;font:400 13px/1.4 "Open Sans",Arial,sans-serif!important}
+@media(max-width:767px){
+ html body #content #okla-trust.okla-trust--cat .okt-list{grid-template-columns:1fr 1fr!important;gap:22px 10px!important}
+ html body #content #okla-trust.okla-trust--cat .okt-item__pic{width:42px!important;height:42px!important;margin-bottom:10px!important}
+}
