@@ -129,18 +129,19 @@
     pic.style.setProperty('background-image','url("'+(window.__oklaAssetBase||'')+'okla_footer/benefit-'+TRUST_PICTO[k]+'.png")');
     li.insertBefore(pic,li.firstChild);
    });
-   /* at the top of the category, under the banner, its title and text: right above the subcategory tiles (or where
-      they would be); Shoptet's links above the footer go */
+   /* right under the "Nevidíte dovnitř?" pair of cards (#okla-cat-duo) and above the tiles of the other categories
+      (#okla-cat-more); Shoptet's links above the footer go */
    function put(){
-    var top=document.querySelector('#content .category-top');if(!top)return false;
-    var subs=top.querySelector(':scope>ul.subcategories'),perex=top.querySelector(':scope>.category-perex'),h1=top.querySelector(':scope>h1');
-    var before=subs||(perex?perex.nextElementSibling:h1?h1.nextElementSibling:top.firstElementChild);
-    if(sec.parentNode===top&&sec.nextElementSibling===before)return true;
-    top.insertBefore(sec,before||null);return true;
+    var duo=document.getElementById('okla-cat-duo'),more=document.getElementById('okla-cat-more');
+    if(duo&&duo.parentNode){if(duo.nextElementSibling!==sec)duo.after(sec);return true}
+    if(more&&more.parentNode){if(more.previousElementSibling!==sec)more.before(sec);return true}
+    var host=document.querySelector('#content .category-content-wrapper');if(!host)return false;
+    if(sec.parentNode!==host)host.appendChild(sec);return true;
    }
    if(!put())return;
-   /* put back when the shop redraws the top of the category */
-   if(window.MutationObserver)new MutationObserver(function(){if(!sec.isConnected||sec.parentNode!==document.querySelector('#content .category-top')||(sec.nextElementSibling&&!sec.nextElementSibling.matches('ul.subcategories')&&document.querySelector('#content .category-top>ul.subcategories')))put()}).observe(document.getElementById('content'),{childList:true,subtree:true});
+   /* put back when those parts come in later or the shop redraws the listing */
+   if(window.MutationObserver)new MutationObserver(function(){var duo=document.getElementById('okla-cat-duo'),more=document.getElementById('okla-cat-more');
+    if(!sec.isConnected||(duo&&duo.nextElementSibling!==sec)||(!duo&&more&&more.previousElementSibling!==sec))put()}).observe(document.getElementById('content'),{childList:true,subtree:true});
    var nat=wrap.querySelector(':scope>.benefitBanner.position--benefitCategory');if(nat)nat.remove();
   });
  }
