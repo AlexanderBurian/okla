@@ -236,5 +236,5 @@
 
  window.oklaCartPanel={open:open,close:hide};
  /* coming from an emptied cart page (okla_empty_states.js): the empty cart shows here, in the panel */
- try{if(sessionStorage.getItem('okla-cpn-open')){sessionStorage.removeItem('okla-cpn-open');if(PC.matches&&!checkout()){if(document.body)open();else document.addEventListener('DOMContentLoaded',open,{once:true})}}}catch(e){}
+ try{if(!checkout()&&sessionStorage.getItem('okla-cpn-open')){sessionStorage.removeItem('okla-cpn-open');if(PC.matches){if(document.body)open();else document.addEventListener('DOMContentLoaded',open,{once:true})}}}catch(e){}
 })();
