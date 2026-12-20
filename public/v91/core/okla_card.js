@@ -115,7 +115,11 @@
   /* a clone (endless rows) already carries everything */
   if(p.querySelector('.okc-rating')){prod.setAttribute('data-okc','1');return}
   var sw=p.querySelector('[data-micro-rating-value]'),val=sw?num(sw.getAttribute('data-micro-rating-value')):0,cnt=sw?num(sw.getAttribute('data-micro-rating-count')):0;
-  name.parentNode.insertBefore(rating(val,cnt),name);
+  /* no rating in the listing (the search gives none): the one read from the product page before, else a row that keeps
+     its place and says nothing until fillRatings() has read it */
+  var known=null;if(!sw){prod.setAttribute('data-okc-norate','1');known=rload()[pathOf(name.getAttribute('href'))]||null;if(known){val=known.v;cnt=known.c}}
+  var rt=rating(val,cnt);if(!sw&&!known)rt.classList.add('okc-rating--wait');
+  name.parentNode.insertBefore(rt,name);
   var offer=p.querySelector('[data-micro-price]'),now=offer?num(offer.getAttribute('data-micro-price')):0;
   if(!now){var pf=p.querySelector('.price-final');now=pf?num(pf.textContent):0}
   var std=p.querySelector('.price-standard:not(.price-standard-wrapper-placeholder)'),was=std?num(std.textContent):0;
@@ -165,6 +169,62 @@
   var buy=info.querySelector('.add-to-cart-button:not(.okla-soon-btn),.p-to-cart-block,button[type="submit"]:not(.okla-soon-btn)');
   document.documentElement.classList.toggle('okla-nobuy',!buy);
  }
+ /* ---------- ratings the listing does not carry ----------
+    Shoptet's search results give the cards no rating at all, so every card there said "Bez hodnocení" - Flipper Zero
+    with its 4,8 from 4 reviews too. On a page where no card carries a rating, each card's rating is read from its product
+    page (Shoptet's aggregateRating there; the reading stops as soon as it has it), kept for 12 hours and shown on the
+    card. A listing that does carry ratings (a category, the home page) is left as it is. */
+ var RKEY='okla-rate-v1',RTTL=12*36e5,rcache=null;
+ function pathOf(h){try{var u=new URL(h,location.href).pathname;return u.charAt(u.length-1)==='/'?u:u+'/'}catch(e){return String(h||'')}}
+ function rload(){if(rcache)return rcache;try{rcache=JSON.parse(localStorage.getItem(RKEY)||'{}')||{}}catch(e){rcache={}}return rcache}
+ function rsave(){try{localStorage.setItem(RKEY,JSON.stringify(rcache))}catch(e){}}
+ function rparse(s){
+  var i=s.indexOf('schema.org/AggregateRating');if(i<0)return {v:0,c:0,t:Date.now()};
+  var t=s.slice(i,i+800),v=t.match(/itemprop="ratingValue"\s+content="([\d.,]+)"/),c=t.match(/itemprop="(?:ratingCount|reviewCount)"\s+content="(\d+)"/);
+  return {v:v?num(v[1]):0,c:c?+c[1]:0,t:Date.now()};
+ }
+ function readRating(path){
+  return fetch(path,{credentials:'same-origin'}).then(function(r){
+   if(!r.ok)throw new Error('http '+r.status);
+   if(!r.body||!r.body.getReader||typeof TextDecoder!=='function')return r.text().then(rparse);
+   var rd=r.body.getReader(),dec=new TextDecoder(),buf='';
+   function step(){return rd.read().then(function(x){
+    if(x.done)return rparse(buf);
+    buf+=dec.decode(x.value,{stream:true});
+    var i=buf.indexOf('schema.org/AggregateRating');
+    if(i>=0&&/itemprop="(?:ratingCount|reviewCount)"\s+content="\d+"/.test(buf.slice(i,i+800))){try{rd.cancel()}catch(e){}return rparse(buf)}
+    return step();
+   })}
+   return step();
+  });
+ }
+ var rbusy=false;
+ function fillRatings(){
+  var cards=[].slice.call(document.querySelectorAll(CARDS+'[data-okc]'));if(!cards.length)return;
+  var waits=function(){return [].slice.call(document.querySelectorAll('.okc-rating--wait'))};
+  /* the listing carries ratings: the cards without one have none */
+  if(cards.some(function(c){return c.querySelector('[data-micro-rating-value]')})){waits().forEach(function(r){r.classList.remove('okc-rating--wait')});return}
+  if(rbusy)return;
+  var cache=rload(),now=Date.now(),todo=[];
+  cards.forEach(function(c){
+   if(!c.hasAttribute('data-okc-norate'))return;var a=c.querySelector('a.name');if(!a)return;
+   var k=pathOf(a.getAttribute('href')),hit=cache[k];
+   if(hit&&now-hit.t<RTTL){show(c,hit);return}
+   if(todo.indexOf(k)<0)todo.push(k);
+  });
+  if(!todo.length)return;
+  rbusy=true;
+  function show(c,d){var r=c.querySelector('.okc-rating');if(r)r.replaceWith(rating(d.v,d.c))}
+  function showAll(k,d){cards.forEach(function(c){var a=c.querySelector('a.name');if(a&&pathOf(a.getAttribute('href'))===k)show(c,d)})}
+  /* three product pages at a time */
+  var n=0;
+  function next(){
+   var k=todo[n++];if(k===undefined)return Promise.resolve();
+   return readRating(k).then(function(d){cache[k]=d;rsave();showAll(k,d)},function(){showAll(k,{v:0,c:0})}).then(next);
+  }
+  Promise.all([next(),next(),next()]).then(function(){rbusy=false;waits().forEach(function(r){r.classList.remove('okc-rating--wait')})});
+ }
+
  function enhanceAll(){document.querySelectorAll(CARDS+':not([data-okc])').forEach(function(c){try{enhance(c)}catch(e){}})}
 
  /* ---------- rows on a grey ground ---------- */
@@ -188,7 +248,7 @@
     the scripts are still changing it (every read in between made the browser restyle the whole page) */
  function markSoon(){var q=window.__oklaBeforeReveal;if(q&&q.push){if(q.indexOf(mark)<0)q.push(mark);return}mark()}
  function ribbonsSoon(){var q=window.__oklaBeforeReveal;if(q&&q.push){if(q.indexOf(ribbons)<0)q.push(ribbons);return}ribbons()}
- function run(){try{detailNoBuy()}catch(e){}enhanceAll();markSoon();ribbonsSoon()}
+ function run(){try{detailNoBuy()}catch(e){}enhanceAll();markSoon();ribbonsSoon();try{fillRatings()}catch(e){}}
  var rt=0;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(ribbons,200)});
  var t=0;function later(){clearTimeout(t);t=setTimeout(run,200)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
