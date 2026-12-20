@@ -582,6 +582,8 @@ function productActions(buy,micro){
  function build(group,heading,list){
   var g=el('div',group.className.replace(/\bokla-[\w-]+\b/g,'').replace(/\s+/g,' ').trim());
   g.setAttribute('data-okla-six','');
+  /* a short fitting list stays short: no copies of the same cards to fill the row */
+  g.setAttribute('data-okla-noloop','');
   list.forEach(function(c){var card=cardFrom(c.html);if(card)g.appendChild(card)});
   return g;
  }
@@ -611,7 +613,7 @@ function productActions(buy,micro){
   [].slice.call(group.children).forEach(function(c){if(!c.classList.contains('product'))return;var a=c.querySelector('a.name')||c.querySelector('a.image');if(a&&!fit(pathOf(a.getAttribute('href'))))c.remove()});
   var proto=group.cloneNode(false);
   var related=[].filter.call(group.children,function(c){return c.classList.contains('product')}).map(function(c){var a=c.querySelector('a.name')||c.querySelector('a.image');return {url:a?pathOf(a.getAttribute('href')):'',html:c.outerHTML}});
-  group.setAttribute('data-okla-six','');
+  group.setAttribute('data-okla-six','');group.setAttribute('data-okla-noloop','');
   try{window.__oklaSliderFor(group,heading)}catch(e){}
   var full=null;
   function recommended(){
