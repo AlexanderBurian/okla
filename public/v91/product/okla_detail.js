@@ -601,9 +601,13 @@ function productActions(buy,micro){
   var browse=group.parentNode.querySelector(':scope>.browse-p');if(browse)browse.hidden=true;
   /* "Doporučené" only of a fitting use (okla_addons.js fits: a USB hub shows no thermal paper); a product the catalogue
      does not know stays out while this page's product is known */
-  var cat=window.OKLA_V86_CATALOG||{},byUrl={};Object.keys(cat).forEach(function(k){var p=cat[k];if(p&&p.url)byUrl[pathOf(p.url)]=p});
-  var me=byUrl[location.pathname],A=window.oklaAddons;
-  function fit(u){if(!me||!A||!A.fits)return true;var p=byUrl[u];return !!p&&A.fits(me,p)}
+  /* read when asked: the catalogue and okla_addons.js may come after this script */
+  function fit(u){
+   var cat=window.OKLA_V86_CATALOG||{},A=window.oklaAddons,me=null,p=null;
+   Object.keys(cat).forEach(function(k){var c=cat[k];if(!c||!c.url)return;var q=pathOf(c.url);if(q===location.pathname)me=c;if(q===u)p=c});
+   if(!me||!A||!A.fits)return true;return !!p&&A.fits(me,p);
+  }
+  if(!window.oklaAddons&&++tries<40){setTimeout(run,150);return}
   [].slice.call(group.children).forEach(function(c){if(!c.classList.contains('product'))return;var a=c.querySelector('a.name')||c.querySelector('a.image');if(a&&!fit(pathOf(a.getAttribute('href'))))c.remove()});
   var proto=group.cloneNode(false);
   var related=[].filter.call(group.children,function(c){return c.classList.contains('product')}).map(function(c){var a=c.querySelector('a.name')||c.querySelector('a.image');return {url:a?pathOf(a.getAttribute('href')):'',html:c.outerHTML}});
