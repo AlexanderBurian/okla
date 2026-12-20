@@ -71,6 +71,15 @@
      of the heading, the category list, the search and the recommendations, on phones and PC) */
   var box=document.querySelector('.cart-inner.cart-empty');
   document.documentElement.classList.toggle('okla-cart-is-empty',!!box);
+  /* on PC there is no empty cart page: the only empty cart is the panel on the right (okla_cart_panel.js) - back to
+     the page the visitor came from (or the home page), where the panel opens by itself */
+  if(box&&window.matchMedia('(min-width:992px)').matches&&/^\/kosik(\/|$)/.test(location.pathname)){
+   var back='/';
+   try{var r=document.referrer?new URL(document.referrer):null;if(r&&r.origin===location.origin&&!/^\/(kosik|objednavka)(\/|$)/.test(r.pathname))back=r.pathname+r.search}catch(e){}
+   try{sessionStorage.setItem('okla-cpn-open','1')}catch(e){}
+   document.documentElement.classList.add('okla-cart-leaving');
+   location.replace(back);return;
+  }
   if(!box||box.querySelector('.okla-cart-empty'))return;
   /* Shoptet writes the checkout wrapper's 16 px top margin again after the
      stylesheets have loaded.  Keep the same 54 px desktop rhythm as the

@@ -150,3 +150,5 @@ html body .okla-cart-empty__title:not(#okce-a#okce-b#okce-c#okce-d#okce-e){margi
 @media(min-width:768px){
   html body .okla-cart-empty__main:not(#okce-a#okce-b#okce-c#okce-d#okce-e){padding-top:80px!important;padding-bottom:84px!important}
 }
+/* PC: the empty cart page is never shown - okla_empty_states.js sends the visitor back and opens the cart panel */
+@media(min-width:992px){html.okla-cart-is-empty body #content-wrapper:not(#oes-z1#oes-z2),html.okla-cart-leaving body #content-wrapper:not(#oes-z1#oes-z2),body:has(.cart-inner.cart-empty) #content-wrapper:not(#oes-z1#oes-z2){visibility:hidden!important}}
