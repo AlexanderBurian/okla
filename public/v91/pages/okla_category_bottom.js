@@ -103,8 +103,10 @@
     visit (kept in sessionStorage), so a change made in Shoptet shows here too; until it is known the links stay. On a
     PC those links already sit in the left column (okla_cat_facets.js), there the section only joins the page. */
  var TRUST_KEY='okla-trust-html:'+(document.documentElement.lang||'cs');
- /* the shop's own old line pictograms (v91/img/email/linka-*.png, the e-mails' set), drawn in the text's navy */
- var TRUST_PICTO={truck:'truck',ship:'clipboard',war:'shield',ret:'return'};
+ /* the shop's own pictograms (public/okla_footer/benefit-*.png, the GRAFIKA set the old footer benefits used):
+    delivery - the pickup points, sent in 24 h - the courier with the clock, warranty - the thumb with the stars,
+    returns - the card with the shield */
+ var TRUST_PICTO={truck:'vydejni-mista',ship:'objednavky',war:'sortiment',ret:'platba'};
  function trustHtml(done){
   try{var c=sessionStorage.getItem(TRUST_KEY);if(c){done(c);return}}catch(e){}
   fetch('/',{credentials:'same-origin'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(html){
@@ -124,8 +126,7 @@
    [].slice.call(sec.querySelectorAll('.okt-item')).forEach(function(li){
     var t=(li.querySelector('.okt-item__title')||li).textContent.toLowerCase(),k=/vr[aá]cen/.test(t)?'ret':/z[aá]ruk/.test(t)?'war':/odesl|24/.test(t)?'ship':'truck';
     var pic=document.createElement('span');pic.className='okt-item__pic';pic.setAttribute('aria-hidden','true');
-    var url='url("'+(window.__oklaAssetBase||'')+'v91/img/email/linka-'+TRUST_PICTO[k]+'.png")';
-    pic.style.setProperty('-webkit-mask-image',url);pic.style.setProperty('mask-image',url);
+    pic.style.setProperty('background-image','url("'+(window.__oklaAssetBase||'')+'okla_footer/benefit-'+TRUST_PICTO[k]+'.png")');
     li.insertBefore(pic,li.firstChild);
    });
    /* a smaller version at the end of the content's own part (right of the category column), inside its island;

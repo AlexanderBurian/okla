@@ -183,6 +183,6 @@ html body #content #okla-trust.okla-trust--cat .okt-item__short{color:#5b6675!im
  html body #content #okla-trust.okla-trust--cat .okt-item__title{font-size:16.5px!important}
  html body #content #okla-trust.okla-trust--cat .okt-item__short{font-size:14px!important}
 }
-/* ...the shop's old line pictograms (masks, in the navy), and no line above the row */
+/* ...the shop's own GRAFIKA pictograms (the old footer benefits' set), and no line above the row */
 html body #content #okla-trust.okla-trust--cat{border-top:0!important}
-html body #content #okla-trust.okla-trust--cat .okt-item__pic{background:#16324a!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;-webkit-mask-position:center!important;mask-position:center!important;-webkit-mask-size:contain!important;mask-size:contain!important}
+html body #content #okla-trust.okla-trust--cat .okt-item__pic{background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
