@@ -38,7 +38,6 @@
  /* Only pairings that make sense together: electronics bench, car check-up,
     building diagnostics, workplace measurement, water quality, travel/AI. */
  var MAP={
-  '/flipper-zero-multitool/':[WAVESHARE,LAFVIN,CARDPUTER],
   '/lilygo-t-embed-cc1101/':[LAFVIN,WAVESHARE,TDISPLAY],
   '/lilygo-t-deck-plus/':[CARDPUTER,TDISPLAY,WAVESHARE],
   '/m5stack-cardputer-adv/':[LAFVIN,WAVESHARE,TDISPLAY],
@@ -60,10 +59,39 @@
   '/benetech-gm1010/':[HLUKOMER,IRTEPLOMER],
   '/tester-vody-mf-x41/':[PHMETR,IRTEPLOMER],
   '/ph-metr-ph-04l/':[TESTERVODY,IRTEPLOMER],
-  '/chytre-bryle-a2/':[BRYLE,DIKTAFON],
-  '/chytre-bryle-f62/':[SLUCHATKA,DIKTAFON]
+  '/chytre-bryle-a2/':[BRYLE],
+  '/chytre-bryle-f62/':[SLUCHATKA]
  };
  function pathOf(u){try{return new URL(u,location.origin).pathname}catch(e){return ''}}
+ /* what a product is for (its name, address and category): products are offered only with products of the same or a
+    related use. First match wins; "?" = no topic (then only its own category). */
+ var TOPICS=[
+  ['print',/termotisk|termopap/],
+  ['flipper',/flipper/],
+  ['water',/tester-vody|ph-metr|ph metr|kvality vody/],
+  ['inspect',/endoskop|inspekc|mikroskop/],
+  ['auto',/obd|ediag|carplay|tlou[sš][tť]kom[eě]r|gm200a|autoelektron/],
+  ['pc',/hub|rozbo[cč]ova|adapter-usb|rj45|yesido|hdmi|po[cč][ií]ta[cč]ov/],
+  ['smart',/br[yý]le|id32|pixelov|gadget/],
+  ['env',/vlhkom[eě]r|anemometr|hlukom[eě]r|luxmetr|d[aá]lkom[eě]r|teplom[eě]r/],
+  ['elec',/multimetr|lcr|fnirsi|habotest|osciloskop|pinzet|tester/],
+  ['env',/benetech|aneng|wintact|mestek|tasi|m[eě][rř][ií]tko|m[eě][rř]ic[ií]/],
+  ['maker',/lilygo|m5stack|waveshare|esp32|lafvin|cardputer|fabgl|v[yý]vojov|multitool/]
+ ];
+ /* which topics fit with which, in the order they are offered */
+ var NEAR={flipper:['flipper','maker'],maker:['maker','elec'],elec:['elec','inspect','maker'],env:['env','water'],water:['water','env'],
+  inspect:['inspect','elec','auto'],auto:['auto','inspect'],pc:['pc'],print:['print'],smart:['smart']};
+ function topicOf(p){
+  if(!p)return '?';var s=(String(p.name||'')+' '+pathOf(p.url||'')+' '+String(p.defaultCategory||'')).toLowerCase();
+  for(var i=0;i<TOPICS.length;i++)if(TOPICS[i][1].test(s))return TOPICS[i][0];
+  return '?';
+ }
+ /* does product b fit as an offer with product a (both catalogue entries) */
+ function fits(a,b){
+  if(!a||!b)return false;var ta=topicOf(a),tb=topicOf(b);
+  if(ta==='?'||tb==='?')return !!a.defaultCategory&&a.defaultCategory===b.defaultCategory&&ta===tb;
+  return (NEAR[ta]||[ta]).indexOf(tb)>=0;
+ }
  /* The companions are checked against the shop's current products (okla_live_catalog.js): a product the shop no longer
     has is left out, the others take the current price, picture and cart ids, and the panel is filled up to three with
     products in stock from the same category. Only products that can be added straight away (no variants) are offered. */
@@ -80,21 +108,18 @@
     var p=byPath[it.href];if(!usable(p)||seen[it.href])return;seen[it.href]=1;
     out.push({pid:p.pid,prc:p.prc,name:it.name,note:it.note,price:p.price,href:it.href,img:p.image||it.img});
    });
-   if(out.length<n&&me&&me.defaultCategory){
-    Object.keys(byPath).forEach(function(u){
-     var p=byPath[u];if(out.length>=n||seen[u]||!usable(p)||p.defaultCategory!==me.defaultCategory)return;seen[u]=1;
-     var note=String(p.shortDescription||'').replace(/\s+/g,' ').trim();if(note.length>60)note=note.slice(0,57).replace(/\s+\S*$/,'')+'…';
-     out.push({pid:p.pid,prc:p.prc,name:p.name,note:note||p.defaultCategory,price:p.price,href:u,img:p.image});
-    });
-   }
-   /* still fewer than three (a small category, or a product with no category of its own): the cheaper products in stock
-      from the other categories - small things worth adding - the cheapest first */
-   if(out.length<n){
-    Object.keys(byPath).filter(function(u){return !seen[u]&&usable(byPath[u])}).sort(function(a,b){return byPath[a].price-byPath[b].price}).forEach(function(u){
-     var p=byPath[u];if(out.length>=n||seen[u])return;seen[u]=1;
-     var note=String(p.shortDescription||'').replace(/\s+/g,' ').trim();if(note.length>60)note=note.slice(0,57).replace(/\s+\S*$/,'')+'…';
-     out.push({pid:p.pid,prc:p.prc,name:p.name,note:note||p.defaultCategory||'',price:p.price,href:u,img:p.image});
-    });
+   /* then the product's real accessories, then products of the same kind of use (topic), then of a related one -
+      never just anything: a USB hub offers no thermal printer, the Flipper Zero no thermal paper. Fewer than n is
+      fine; nothing fitting gives nothing. Within one step the cheaper products first (things worth adding). */
+   function note(p){var t=String(p.shortDescription||'').replace(/\s+/g,' ').trim();if(t.length>60)t=t.slice(0,57).replace(/\s+\S*$/,'')+'…';return t||p.defaultCategory||''}
+   function take(u){var p=byPath[u];if(out.length>=n||seen[u]||!usable(p))return;seen[u]=1;out.push({pid:p.pid,prc:p.prc,name:p.name,note:note(p),price:p.price,href:u,img:p.image})}
+   (ACCESSORIES[at]||[]).forEach(take);
+   if(me){
+    var mine=topicOf(me),near=NEAR[mine]||[];
+    var cheap=function(a,b){return byPath[a].price-byPath[b].price};
+    var pool=Object.keys(byPath).filter(function(u){return !seen[u]&&usable(byPath[u])});
+    if(mine==='?')pool.filter(function(u){return byPath[u].defaultCategory===me.defaultCategory}).sort(cheap).forEach(take);
+    else near.forEach(function(t){pool.filter(function(u){return topicOf(byPath[u])===t}).sort(cheap).forEach(take)});
    }
    return out.length?out:null;
   },function(){return null});
@@ -142,6 +167,8 @@
   /* the product page: its hand-picked companions, then its category, then small things in stock */
   pick:function(path,exclude,n){var at=norm(path);return current(MAP[at]||[],at,(exclude||[]).map(norm),n||3)},
   /* the cart: only real accessories */
-  accessories:function(path,exclude,n){return accessories(norm(path),(exclude||[]).map(norm),n||3)}
+  accessories:function(path,exclude,n){return accessories(norm(path),(exclude||[]).map(norm),n||3)},
+  /* for the other offers (okla_cart_modal.js): a product's topic and whether one product fits with another */
+  topic:topicOf,fits:fits
  };
 })();

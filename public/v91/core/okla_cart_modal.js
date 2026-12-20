@@ -160,11 +160,14 @@
  /* ---- bought together: related products first, then the same category, then the rest ---- */
  function suggestions(cur){
   var out=[],seen={};if(cur&&cur.code)seen[cur.code]=1;
-  function push(p){if(p&&!seen[p.code]&&p.price&&p.url){seen[p.code]=1;out.push(p)}}
+  /* only products that fit with the one added (okla_addons.js: the same or a related use) - never just anything */
+  var A=window.oklaAddons,ok=function(p){return !A||!A.fits||!cur||A.fits(cur,p)};
+  function push(p){if(p&&!seen[p.code]&&p.price&&p.url&&ok(p)){seen[p.code]=1;out.push(p)}}
   ((cur&&cur.related)||[]).forEach(function(c){push(byCode(c))});
   var all=list();
   if(cur&&cur.defaultCategory)all.forEach(function(p){if(p.defaultCategory===cur.defaultCategory)push(p)});
-  all.forEach(push);
+  /* then the other products that fit, the cheaper first */
+  all.slice().sort(function(a,b){return num(a.price)-num(b.price)}).forEach(push);
   return out.slice(0,8);
  }
  function stars(){var s=el('span','okla-cm__stars');s.setAttribute('aria-hidden','true');for(var i=0;i<5;i++)s.appendChild(icon('M12 3.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.9l-5.25 2.8 1-5.85L3.5 9.7l5.9-.9z'));return s}

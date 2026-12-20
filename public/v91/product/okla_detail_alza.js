@@ -77,3 +77,43 @@
  }
  var n=0;(function tick(){if(arrange()||++n>80)return;setTimeout(tick,150)})();
 })();
+
+/* Okla product page - the shop's own variants (Shoptet's "Varianta" radio pictures, #simple-variants) right above the
+   grey buying card, as bigger tiles in the cards' look: the variant's picture on the light grey tile, its name under it
+   ("Zelená" from "Barva: Zelená"), the heading the shared parameter ("Barva") - okla_detail_alza.css. Shoptet's own
+   radios stay (moved, so its listeners and the price / picture change keep working). */
+(function(){
+ 'use strict';
+ if(window.__oklaVariantPickV1)return;window.__oklaVariantPickV1=true;
+ function build(){
+  var group=document.getElementById('simple-variants'),box=document.querySelector('.p-info-wrapper .okla-bbox');
+  if(!group||!box)return false;
+  var wrap=document.querySelector('.okla-vpick');
+  if(!wrap){
+   wrap=document.createElement('div');wrap.className='okla-vpick';
+   var head=document.createElement('div');head.className='okla-vpick__head';
+   var name=document.getElementById('simple-variants-name');
+   var labels=[].slice.call(group.querySelectorAll('label.advanced-parameter'));
+   var values=labels.map(function(l){var v=l.querySelector('.parameter-value');return v?v.textContent.replace(/\s+/g,' ').trim():''});
+   /* "Barva: Zelená" -> heading "Barva", tile "Zelená" (only when every variant has the same "X:" in front) */
+   var pre=values.length&&values.every(function(v){return /^[^:]+:\s*\S/.test(v)})?values[0].split(':')[0]:'';
+   if(pre&&!values.every(function(v){return v.split(':')[0]===pre}))pre='';
+   if(name){if(pre)name.textContent=pre;name.removeAttribute('style');head.appendChild(name)}else head.textContent=pre||'Varianta';
+   labels.forEach(function(l,i){
+    var t=pre?values[i].slice(pre.length+1).trim():values[i];
+    var inner=l.querySelector('.advanced-parameter-inner');
+    /* the name is on the tile now: no tooltip with the same words */
+    if(inner){inner.classList.remove('show-tooltip');inner.removeAttribute('title');inner.removeAttribute('data-original-title')}
+    if(t&&!l.querySelector('.okla-vpick__name')){var s=document.createElement('span');s.className='okla-vpick__name';s.textContent=t;l.appendChild(s)}
+   });
+   var row=group.closest('tr');
+   wrap.append(head,group);
+   if(row){var table=row.closest('table');row.remove();if(table&&!table.querySelector('tr'))table.remove()}
+  }
+  /* right above the grey card (the companions panel, when there is one, stays above the variants) */
+  if(box.previousElementSibling!==wrap)box.before(wrap);
+  return true;
+ }
+ var tries=0;
+ (function run(){build();if(++tries<40)setTimeout(run,150)})();
+})();
