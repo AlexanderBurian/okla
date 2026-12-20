@@ -198,10 +198,10 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
    barely 18 px on screen) - now 48 px (in the column's own layer, okla-side-v3, whose 30 px rules come first), each whole in its square, the rows a little taller to match */
 @layer okla-side-v3{
  @media(min-width:992px){
-  html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-photo-holder{flex:0 0 48px!important;width:48px!important;min-width:48px!important;height:48px!important;margin:0!important}
-  html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-photo-wrap{display:flex!important;align-items:center!important;justify-content:center!important;width:48px!important;height:48px!important;overflow:hidden!important}
-  html body #content-wrapper aside.sidebar-left #categories .topic>a img.okla-cat-photo{width:100%!important;height:100%!important;max-width:48px!important;max-height:48px!important;object-fit:contain!important}
-  html body #content-wrapper aside.sidebar-left #categories .topic>a{min-height:56px!important;gap:12px!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-photo-holder{flex:0 0 60px!important;width:60px!important;min-width:60px!important;height:60px!important;margin:0!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-photo-wrap{display:flex!important;align-items:center!important;justify-content:center!important;width:60px!important;height:60px!important;overflow:hidden!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a img.okla-cat-photo{width:100%!important;height:100%!important;max-width:60px!important;max-height:60px!important;object-fit:contain!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic>a{min-height:68px!important;gap:12px!important}
  }
 }
 
