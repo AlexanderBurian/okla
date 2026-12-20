@@ -123,4 +123,4 @@ html:has(.oka-contact) .breadcrumb{display:none!important}
 /* 2026-12-20 - the help links' band a stronger grey; the phone beside "S čím vám můžeme pomoci?" is the current one
    (the same picture as the footer's: the page's own text still points at an old copy of it) */
 html body #content .oka-contact .oka-c-band:not(#okc-z1#okc-z2){background:#eef0f3!important}
-html body #content .oka-contact .oka-c-photo img:not(#okc-z1#okc-z2){content:url("../v91/img/footer/okla-phone.webp")}
+html body #content .oka-contact .oka-c-photo img:not(#okc-z1#okc-z2){content:url("../img/footer/okla-phone.webp")}
