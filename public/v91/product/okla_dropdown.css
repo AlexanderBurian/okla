@@ -101,6 +101,16 @@ html body #content#content .p-info-wrapper .okla-dd.has-picks:not(#odd-a#odd-b#o
  html body .okla-dd.okla-dd--cards .okla-dd__odiff{flex:none!important;margin:0 0 0 8px!important;padding:0!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;font:400 16px/1.3 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important}
  /* no tick box: the frame says what is chosen */
  html body .okla-dd.okla-dd--cards .okla-dd__omark{display:none!important}
+ /* 2026-12-20 - the products to add ("Doporučujeme přidat k nákupu", several can be chosen): a round tick box on the
+    right - an empty grey ring, chosen a full Okla-blue circle with a white tick - and the chosen card says
+    "Přidáno do košíku" in place of its stock, so the customer sees at once what is already in the purchase. */
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt .okla-dd__omark{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 24px!important;width:24px!important;height:24px!important;margin:0 0 0 4px!important;padding:0!important;border:1.5px solid #b8bec6!important;border-radius:50%!important;background:#fff!important;box-sizing:border-box!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt .okla-dd__omark svg{display:block!important;width:14px!important;height:14px!important;fill:none!important;stroke:#fff!important;stroke-width:3!important;stroke-linecap:round!important;stroke-linejoin:round!important;opacity:0!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__omark{border-color:#0859d8!important;background:#0859d8!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__omark svg{opacity:1!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__ostock{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__ostock::before{content:"Přidáno do košíku";color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font:600 13px/1.35 "Open Sans",Arial,sans-serif!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__odiff{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font-weight:600!important}
  @media(max-width:767px){
   html body .okla-dd.okla-dd--cards .okla-dd__opt{gap:12px!important;min-height:76px!important;padding:12px 16px 12px 12px!important}
   html body .okla-dd.okla-dd--cards .okla-dd__othumb,html body .okla-dd.okla-dd--cards .okla-dd__othumb>*{flex-basis:48px!important;width:48px!important;height:48px!important;min-width:48px!important}
