@@ -73,5 +73,6 @@ html.okla-search-open .okla-search-overlay:not(#osr-z1#osr-z2#osr-z3){transition
   body #header#header:not(#osr-z1#osr-z2#osr-z3)::after{-webkit-backdrop-filter:blur(3px)!important;backdrop-filter:blur(3px)!important;transition:opacity .18s ease-out,visibility 0s linear .18s!important}
   html.okla-search-open body #header#header:not(#osr-z1#osr-z2#osr-z3)::after{transition:opacity .18s ease-out,visibility 0s!important}
 }
-/* the suggestion pills: a hovered one keeps its white inside and gets only the blue outline */
-html body .okla-search-chip:not(#osr-z1#osr-z2#osr-z3):hover,html body .okla-search-chip:not(#osr-z1#osr-z2#osr-z3):focus-visible{background:#fff!important;background-image:none!important;border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important;color:#0b2540!important}
+/* the suggestion pills: a hovered one keeps its white inside and gets only the blue outline (in a layer: the shop-wide
+   button hover's grey comes with a huge specificity) */
+@layer okla-search-chips{html body .okla-search-chip:hover,html body .okla-search-chip:focus-visible{background:#fff!important;background-color:#fff!important;background-image:none!important;border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important;color:#0b2540!important}}
