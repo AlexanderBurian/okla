@@ -107,3 +107,13 @@ html body #content#content .p-info-wrapper.okla-dalza:not(#oda-a#oda-b#oda-c#oda
  html body .p-info-wrapper .okla-vpick .advanced-parameter-inner img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;mix-blend-mode:multiply!important;border:0!important;border-radius:0!important;transform:none!important}
  html body .p-info-wrapper .okla-vpick .okla-vpick__name{display:block!important;max-width:100%!important;color:#1d252c!important;-webkit-text-fill-color:#1d252c!important;font:600 13px/17px "Open Sans",Arial,sans-serif!important;text-align:center!important;overflow-wrap:anywhere!important}
 }
+
+/* PC: the product's pictures go down with the page while the buying column beside them is scrolled (under the 72 px
+   buy bar that appears at the top). The page wrappers clip instead of hiding the overflow - the same look, but a
+   clipped box lets the picture stick. */
+@layer okla-pimg-sticky{
+ @media(min-width:992px){
+  html body.type-detail #content-wrapper,html body.type-detail #content-wrapper>.content-wrapper-in{overflow:clip!important}
+  html body.type-detail #content .p-detail .product-top>.p-image-wrapper{position:sticky!important;top:88px!important;align-self:start!important}
+ }
+}

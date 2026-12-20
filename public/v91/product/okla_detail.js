@@ -599,13 +599,19 @@ function productActions(buy,micro){
   if(!window.__oklaSliderFor||!heading||!heading.classList.contains('products-related-header')||(typeof window.__oklaChipCats!=='function'&&tries<20)){if(++tries<40)setTimeout(run,150);return}
   group.classList.remove('p-switchable');
   var browse=group.parentNode.querySelector(':scope>.browse-p');if(browse)browse.hidden=true;
+  /* "Doporučené" only of a fitting use (okla_addons.js fits: a USB hub shows no thermal paper); a product the catalogue
+     does not know stays out while this page's product is known */
+  var cat=window.OKLA_V86_CATALOG||{},byUrl={};Object.keys(cat).forEach(function(k){var p=cat[k];if(p&&p.url)byUrl[pathOf(p.url)]=p});
+  var me=byUrl[location.pathname],A=window.oklaAddons;
+  function fit(u){if(!me||!A||!A.fits)return true;var p=byUrl[u];return !!p&&A.fits(me,p)}
+  [].slice.call(group.children).forEach(function(c){if(!c.classList.contains('product'))return;var a=c.querySelector('a.name')||c.querySelector('a.image');if(a&&!fit(pathOf(a.getAttribute('href'))))c.remove()});
   var proto=group.cloneNode(false);
   var related=[].filter.call(group.children,function(c){return c.classList.contains('product')}).map(function(c){var a=c.querySelector('a.name')||c.querySelector('a.image');return {url:a?pathOf(a.getAttribute('href')):'',html:c.outerHTML}});
   group.setAttribute('data-okla-six','');
   try{window.__oklaSliderFor(group,heading)}catch(e){}
   var full=null;
   function recommended(){
-   if(!full)full=Promise.all(ownCats().map(liveCards).concat([liveCards('/')])).then(function(ls){return pick([related].concat(ls))});
+   if(!full)full=Promise.all(ownCats().map(liveCards).concat([liveCards('/')])).then(function(ls){return pick([related].concat(ls)).filter(function(c){return fit(c.url)})});
    return full;
   }
   var sources=[{label:'Doporučené',load:recommended}];
