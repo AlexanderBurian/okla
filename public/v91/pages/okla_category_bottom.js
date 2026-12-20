@@ -30,6 +30,8 @@
 
  /* 1. the category tiles */
  function tiles(sec){
+  /* the tiles of other categories are gone (the owner's wish, 2026-12-20) */
+  return;
   var S=window.oklaSubcats;if(!S)return;
   var pool=[];
   tops().forEach(function(p){S.list(p).forEach(function(s){pool.push({parent:p,href:s.href,label:s.label})})});
@@ -129,8 +131,8 @@
     pic.style.setProperty('background-image','url("'+(window.__oklaAssetBase||'')+'okla_footer/benefit-'+TRUST_PICTO[k]+'.png")');
     li.insertBefore(pic,li.firstChild);
    });
-   /* right under the "Nevidíte dovnitř?" pair of cards (#okla-cat-duo) and above the tiles of the other categories
-      (#okla-cat-more); Shoptet's links above the footer go */
+   /* right under the listing, above the articles (#okla-cat-more) - or under the "Nevidíte dovnitř?" pair of cards
+      (#okla-cat-duo) wherever it is still drawn; Shoptet's links above the footer go */
    function put(){
     var duo=document.getElementById('okla-cat-duo'),more=document.getElementById('okla-cat-more');
     if(duo&&duo.parentNode){if(duo.nextElementSibling!==sec)duo.after(sec);return true}

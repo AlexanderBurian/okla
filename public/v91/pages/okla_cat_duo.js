@@ -78,6 +78,10 @@
  }
  function run(){
   if(busy)return;busy=true;
+  /* the two cards are gone (the owner's wish, 2026-12-20): only the category's hidden texts for them are taken out
+     of its second description, so they never show there */
+  [].slice.call(document.querySelectorAll('#content [data-okla-native="duo"]')).forEach(function(n){var box=n.parentNode;n.remove();if(box&&box.matches&&box.matches('.category__secondDescription')&&!box.children.length&&!box.textContent.trim())box.remove()});
+  if(busy)return;
   var src=document.querySelector('#content [data-okla-native="duo"]');if(!src||lang()!=='cs')return;
   sec=make(src);if(!sec)return;
   var n=0;(function tick(){if(place(sec)){keep();return}if(++n<50)setTimeout(tick,200)})();
