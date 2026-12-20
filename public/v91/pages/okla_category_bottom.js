@@ -129,12 +129,18 @@
     pic.style.setProperty('background-image','url("'+(window.__oklaAssetBase||'')+'okla_footer/benefit-'+TRUST_PICTO[k]+'.png")');
     li.insertBefore(pic,li.firstChild);
    });
-   /* a smaller version at the end of the content's own part (right of the category column), inside its island;
-      Shoptet's links above the footer go */
-   var host=document.querySelector('#content .category-content-wrapper')||document.getElementById('content');if(!host)return;
-   host.appendChild(sec);
-   /* stays the last thing there when other parts (the questions, the tiles) come in after it */
-   if(window.MutationObserver)new MutationObserver(function(){if(sec.parentNode===host&&host.lastElementChild!==sec)host.appendChild(sec)}).observe(host,{childList:true});
+   /* at the top of the category, under the banner, its title and text: right above the subcategory tiles (or where
+      they would be); Shoptet's links above the footer go */
+   function put(){
+    var top=document.querySelector('#content .category-top');if(!top)return false;
+    var subs=top.querySelector(':scope>ul.subcategories'),perex=top.querySelector(':scope>.category-perex'),h1=top.querySelector(':scope>h1');
+    var before=subs||(perex?perex.nextElementSibling:h1?h1.nextElementSibling:top.firstElementChild);
+    if(sec.parentNode===top&&sec.nextElementSibling===before)return true;
+    top.insertBefore(sec,before||null);return true;
+   }
+   if(!put())return;
+   /* put back when the shop redraws the top of the category */
+   if(window.MutationObserver)new MutationObserver(function(){if(!sec.isConnected||sec.parentNode!==document.querySelector('#content .category-top')||(sec.nextElementSibling&&!sec.nextElementSibling.matches('ul.subcategories')&&document.querySelector('#content .category-top>ul.subcategories')))put()}).observe(document.getElementById('content'),{childList:true,subtree:true});
    var nat=wrap.querySelector(':scope>.benefitBanner.position--benefitCategory');if(nat)nat.remove();
   });
  }

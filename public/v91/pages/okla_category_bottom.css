@@ -186,3 +186,6 @@ html body #content #okla-trust.okla-trust--cat .okt-item__short{color:#5b6675!im
 /* ...the shop's own GRAFIKA pictograms (the old footer benefits' set), and no line above the row */
 html body #content #okla-trust.okla-trust--cat{border-top:0!important}
 html body #content #okla-trust.okla-trust--cat .okt-item__pic{background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important}
+/* ...now at the top of the category, right above the subcategory tiles */
+html body #content .category-top>#okla-trust.okla-trust--cat{margin:6px 0 22px!important;padding:0!important}
+@media(max-width:767px){html body #content .category-top>#okla-trust.okla-trust--cat{margin:4px 0 18px!important}}
