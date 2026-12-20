@@ -87,12 +87,13 @@
     return btn;
    }
    var prev=arrow(-1,'Předchozí články'),next=arrow(1,'Další články');
-   function state(){var m=track.scrollWidth-track.clientWidth;prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=m-2;shell.classList.toggle('is-static',m<=2)}
+   function state(){var pic=track.querySelector('.okla-catmore__pic');if(pic&&pic.offsetHeight)shell.style.setProperty('--okla-catmore-mid',(pic.offsetTop+pic.offsetHeight/2)+'px');var m=track.scrollWidth-track.clientWidth;prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=m-2;shell.classList.toggle('is-static',m<=2)}
    track.addEventListener('scroll',state,{passive:true});window.addEventListener('resize',state);
    shell.append(prev,track,next);
    box.append(head,shell);
    sec.querySelector('.okla-catmore__news-slot').appendChild(box);
    requestAnimationFrame(state);
+   track.querySelectorAll('img').forEach(function(i){if(!i.complete)i.addEventListener('load',state,{once:true})});
   }
   var c=A.cached&&A.cached();if(c)draw(c);
   if(A.load)A.load(function(list){draw(list)});

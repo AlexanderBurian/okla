@@ -189,3 +189,8 @@ html body #content #okla-trust.okla-trust--cat .okt-item__pic{background-color:t
 /* ...now under the "Nevidíte dovnitř?" cards, above the other categories' tiles */
 html body #content #okla-trust.okla-trust--cat{margin:26px 0 6px!important;padding:0!important}
 @media(max-width:767px){html body #content #okla-trust.okla-trust--cat{margin:22px 0 4px!important}}
+
+/* the articles' arrows sit at the middle of the pictures, not of the whole cards (picture + title) */
+@layer okla-catmore-arrows{
+ html body #okla-cat-more .okla-catmore__slider button.okla-catmore__arrow:not(#ocm-z1){top:var(--okla-catmore-mid,50%)!important}
+}
