@@ -269,3 +269,9 @@ html body .okla-dbb:not(#odb1#odb2#odb3#odb4#odb5#odb6#odb7#odb8#odb9#odb10#odb1
 /* product description photos framed to the product (os-fig--cut): the product sits at 95 % of the frame, scaled round
    the frame's centre, so no edge of the product is ever cut (some were framed at 101 % and lost their sides) */
 html body #content .os:not(#ofc1#ofc2#ofc3#ofc4#ofc5#ofc6#ofc7#ofc8#ofc9#ofc10#ofc11#ofc12#ofc13#ofc14#ofc15#ofc16#ofc17#ofc18#ofc19#ofc20#ofc21#ofc22#ofc23#ofc24#ofc25#ofc26#ofc27#ofc28#ofc29#ofc30#ofc31#ofc32#ofc33#ofc34#ofc35#ofc36#ofc37#ofc38#ofc39#ofc40) .os-fig--cut img{width:calc(var(--w) * .95)!important;left:calc(var(--l) * .95 + 2.5%)!important;top:calc(var(--t) * .95 + 2.5%)!important}
+
+/* the products a little bigger in their grey tile, on every card (2026-12-20, the shop's wish). In a layer: a layered
+   !important beats the many unlayered "scale:none" / 90 % rules above; the tile's own overflow:hidden keeps the edge. */
+@layer okla-card-pic-size{
+ html body #content .product .p>a.image img,html body .okc-card .okc-pic img{scale:1.12!important}
+}
