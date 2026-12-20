@@ -254,3 +254,18 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
  html body.type-category #content #okla-catban:not(#ocb1#ocb2#ocb3#ocb4#ocb5#ocb6#ocb7#ocb8#ocb9#ocb10#ocb11#ocb12#ocb13#ocb14#ocb15#ocb16#ocb17#ocb18#ocb19#ocb20#ocb21#ocb22#ocb23#ocb24#ocb25#ocb26#ocb27#ocb28#ocb29#ocb30#ocb31#ocb32#ocb33#ocb34#ocb35#ocb36#ocb37#ocb38#ocb39#ocb40) .okla-catban__stage{overflow:visible!important}
  html body.type-category #content #okla-catban:not(#ocb1#ocb2#ocb3#ocb4#ocb5#ocb6#ocb7#ocb8#ocb9#ocb10#ocb11#ocb12#ocb13#ocb14#ocb15#ocb16#ocb17#ocb18#ocb19#ocb20#ocb21#ocb22#ocb23#ocb24#ocb25#ocb26#ocb27#ocb28#ocb29#ocb30#ocb31#ocb32#ocb33#ocb34#ocb35#ocb36#ocb37#ocb38#ocb39#ocb40){overflow:hidden!important}
 }
+
+/* --- the category cards in the homepage cards' colours (2026-12-20, the shop's wish): the photo on a light grey rounded
+   tile, the price in the dark navy of the homepage rows, "Skladem" above the price as on the homepage; the rest as is.
+   In a layer: a layered !important beats the unlayered price colour (okla_price_red.css) and the rules above. --- */
+@layer okla-cat-home-look{
+ html body.type-category #content #products.products-page>.product>.p>a.image{width:100%!important;margin:0 0 14px!important;padding:10%!important;box-sizing:border-box!important;background:#f5f6f7!important;border-radius:8px!important}
+ html body.type-category #content #products.products-page>.product>.p .name{color:#1d252c!important;-webkit-text-fill-color:#1d252c!important}
+ html body.type-category #content #products.products-page>.product>.p :is(.price-final,.price-final strong){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;-webkit-text-stroke:0!important}
+ html body.type-category #content #products.products-page>.product{--okla-pricew:700}
+ html body.type-category #content #products.products-page>.product>.p{grid-template-areas:"pic pic" "rate rate" "name name" "desc desc" "stock stock" "price btn"!important}
+ html body.type-category #content #products.products-page>.product>.p .availability{align-self:start!important;margin:0 0 8px!important;text-align:left!important}
+ @media(max-width:767px){
+  html body.type-category #content #products.products-page>.product>.p{grid-template-areas:"pic" "rate" "name" "desc" "stock" "price" "btn"!important}
+ }
+}
