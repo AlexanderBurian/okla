@@ -154,6 +154,10 @@
     box-shadow:none!important;
     border-radius:0!important;
   }
+  /* on the white pages the footer grey comes in softly: almost white at its top, the full grey from the payment row down */
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body:not(.type-index) footer#footer {
+    background:linear-gradient(180deg,#fdfdfe 0,#f8f9fa 62%)!important;
+  }
   footer#footer :is(#okla-footer-shell,#okla-footer-content,.okla-footer-links,#okla-footer-links,.footer-bottom,.okla-footer-payrow) {
     background:transparent!important;
     box-shadow:none!important;
