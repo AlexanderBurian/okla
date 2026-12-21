@@ -16,31 +16,31 @@
    imgs:[[C+'tembedcc.webp','LILYGO T-Embed CC1101',270],[C+'tdeckplus.webp','LILYGO T-Deck Plus',330],[C+'tdeck868.webp','LILYGO T-Deck Plus 868 MHz',290]]},
   'flipper devices':{tag:'Originální Flipper Zero',sub:'Kapesní multitool Flipper Zero, Wi-Fi Devboard, originální pouzdro, prototypovací desky a sady od výrobce Flipper Devices.',
    imgs:[[Bd+'flipperzero.webp','Flipper Zero',215]]},
-  'aneng':{tag:'Měřicí přístroje do dílny',sub:'Multimetry, osciloskop s multimetrem, laserové dálkoměry, infračervené teploměry a LCR pinzeta.',
+  'aneng':{tone:'grey',tag:'Měřicí přístroje do dílny',sub:'Multimetry, osciloskop s multimetrem, laserové dálkoměry, infračervené teploměry a LCR pinzeta.',
    imgs:[[Bd+'aneng616.webp','ANENG 616',360]]},
   'fnirsi':{tag:'Testery a osciloskopy',sub:'USB tester FNB58, tester součástek LCR-P1, osciloskop 2C23T a bezkontaktní vlhkoměr WMT-10.',
    imgs:[[Bd+'2c23t.webp','FNIRSI 2C23T',360]]},
-  'benetech':{tag:'Měření na stavbě i v dílně',sub:'Vlhkoměry dřeva, tloušťkoměr laku, hlukoměr, luxmetr a anemometr s oddělenou vrtulkou.',
+  'benetech':{tone:'grey',tag:'Měření na stavbě i v dílně',sub:'Vlhkoměry dřeva, tloušťkoměr laku, hlukoměr, luxmetr a anemometr s oddělenou vrtulkou.',
    imgs:[[Bd+'gm200a.webp','Benetech GM200A',340]]},
   'm5stack':{tag:'Moduly a kapesní počítače ESP32',sub:'Cardputer s klávesnicí, Meshtastic komunikátor, StickS3 a malé moduly Atom pro vlastní projekty.',
    imgs:[[Bd+'cardputeradv.webp','M5Stack Cardputer ADV',285]]},
   'wintact':{tag:'Digitální anemometry',sub:'Anemometry WT87A a WT87B měří rychlost a teplotu proudícího vzduchu, WT87B i s Bluetooth.',
    imgs:[[Bd+'wt87b.webp','Wintact WT87B',360]]},
-  'habotest':{tag:'Vlhkoměr dřeva a materiálů',sub:'HABOTEST HT67 měří vlhkost dřeva i stavebních materiálů pomocí hrotů a ukáže ji na barevném displeji.',
+  'habotest':{tone:'grey',tag:'Vlhkoměr dřeva a materiálů',sub:'HABOTEST HT67 měří vlhkost dřeva i stavebních materiálů pomocí hrotů a ukáže ji na barevném displeji.',
    imgs:[[Bd+'ht67.webp','HABOTEST HT67',360]]},
-  'tasi':{tag:'Digitální hlukoměr',sub:'TASi TA650A měří hladinu hluku v dílně, na stavbě, ve zkušebně i doma.',
+  'tasi':{tone:'grey',tag:'Digitální hlukoměr',sub:'TASi TA650A měří hladinu hluku v dílně, na stavbě, ve zkušebně i doma.',
    imgs:[[Bd+'ta650a.webp','TASi TA650A',360]]},
-  'mestek':{tag:'Digitální anemometr',sub:'MESTEK AM10 měří rychlost a teplotu proudícího vzduchu, například u ventilace a klimatizace.',
+  'mestek':{tone:'grey',tag:'Digitální anemometr',sub:'MESTEK AM10 měří rychlost a teplotu proudícího vzduchu, například u ventilace a klimatizace.',
    imgs:[[Bd+'am10.webp','MESTEK AM10',360]]},
-  'qst express':{tag:'Digitální posuvné měřítko',sub:'Lehké posuvné měřítko 150 mm z kompozitu s uhlíkovými vlákny a s digitálním displejem.',
+  'qst express':{tone:'grey',tag:'Digitální posuvné měřítko',sub:'Lehké posuvné měřítko 150 mm z kompozitu s uhlíkovými vlákny a s digitálním displejem.',
    imgs:[[Bd+'qst.webp','QST EXPRESS posuvné měřítko',340]]},
   'kingbolen':{tag:'Diagnostika auta v mobilu',sub:'Bluetooth OBD2 diagnostika Ediag pro čtení a mazání chyb a servisní funkce v aplikaci.',
    imgs:[[Bd+'kingbolen.webp','KINGBOLEN Ediag',275]]},
-  'onten':{tag:'USB 3.0 huby',sub:'ONTEN OTN-8108 rozšíří počítač o 7 portů USB 3.0, v šedé a zelené barvě.',
+  'onten':{tone:'grey',tag:'USB 3.0 huby',sub:'ONTEN OTN-8108 rozšíří počítač o 7 portů USB 3.0, v šedé a zelené barvě.',
    imgs:[[Bd+'onten8108.webp','ONTEN OTN-8108',260]]},
   'waveshare':{tag:'Vývojové desky s displejem',sub:'Deska ESP32-C3 s kulatým displejem pro hodinky, ukazatele a malé projekty.',
    imgs:[[Bd+'waveshare.webp','Waveshare ESP32-C3 s kulatým displejem',340]]},
-  'yesido':{tag:'Bezdrátový přenos obrazu',sub:'YESIDO TV15 přenese obraz z notebooku nebo mobilu bez kabelu na televizi či projektor.',
+  'yesido':{tone:'grey',tag:'Bezdrátový přenos obrazu',sub:'YESIDO TV15 přenese obraz z notebooku nebo mobilu bez kabelu na televizi či projektor.',
    imgs:[[Bd+'tv15.webp','YESIDO TV15',320]]},
   'lafvin':{tag:'Startovací sady ESP32',sub:'Sada ESP32-S3-WROOM s moduly, senzory a součástkami pro první projekty v Pythonu i C.',
    imgs:[['v91/img/brands/lafvin.png','LAFVIN',165]]}
@@ -52,7 +52,7 @@
   if(nat){var nt=nat.querySelector('h2'),ns=nat.querySelector('p');nh={tag:nt?nt.textContent.trim():'',sub:ns?ns.textContent.trim():''};nat.parentNode.removeChild(nat)}
   var h=HERO[name.toLowerCase()];if(!h||document.querySelector('.okla-bp-hero'))return false;
   if(nh)h={tag:nh.tag||h.tag,sub:nh.sub||h.sub,imgs:h.imgs};
-  var sec=document.createElement('section');sec.className='okla-bp-hero';
+  var sec=document.createElement('section');sec.className='okla-bp-hero';sec.setAttribute('data-tone',h.tone||'dark');
   var pics='<div class="okla-bp-hero__pics okla-bp-hero__pics--'+h.imgs.length+'">'+h.imgs.map(function(i,k){return '<img class="okla-bp-hero__img" style="--h:'+i[2]+';z-index:'+(i[2]>=300?3:(k+1))+'" src="'+base+i[0]+'" alt="'+esc(i[1])+'" decoding="async">'}).join('')+'</div>';
   sec.innerHTML=pics+'<div class="okla-bp-hero__tx"><span class="okla-bp-hero__tag">'+esc(h.tag)+'</span><div class="okla-bp-hero__sub">'+esc(h.sub)+'</div>'+
    '<a class="okla-bp-hero__btn" href="#products">Zobrazit '+count+' '+plural(count)+'</a></div>';

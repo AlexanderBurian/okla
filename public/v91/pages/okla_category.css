@@ -275,3 +275,28 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
   html body.type-category #content #products.products-page>.product>.p{grid-template-areas:"pic" "rate" "name" "desc" "stock" "price" "btn"!important}
  }
 }
+
+/* Brand page hero, the Apple way: everything on one centre line (name, line, words, button, then the product under
+   them on its floor shadow), the hero its own rounded card with a soft shadow; some brands on a light grey instead of
+   the black (data-tone="grey", set per brand in okla_brand_page.js) */
+@layer okla-bp-hero-center{
+ html body.okla-brand-page #content#content .okla-bp-hero{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:22px!important;margin:-6px 0 22px!important;padding:46px 40px 34px!important;min-height:0!important;border-radius:14px!important;text-align:center!important;box-shadow:0 18px 44px rgba(16,24,40,.16),0 3px 10px rgba(16,24,40,.08)!important;background-image:radial-gradient(ellipse 52% 46% at 50% 72%,rgba(255,255,255,.10) 0%,rgba(255,255,255,.035) 48%,rgba(255,255,255,0) 75%)!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__tx{order:1!important;align-items:center!important;text-align:center!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__pics{order:2!important;width:100%!important;height:340px!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__sub{max-width:560px!important;margin-left:auto!important;margin-right:auto!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__img{height:calc(var(--h) * .9px)!important}
+ /* light grey */
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"]{background-color:#f2f3f5!important;background-image:radial-gradient(ellipse 52% 46% at 50% 72%,#fff 0%,rgba(255,255,255,.55) 45%,rgba(255,255,255,0) 75%)!important;color:#0b2540!important;box-shadow:0 18px 44px rgba(16,24,40,.12),0 2px 8px rgba(16,24,40,.06),inset 0 0 0 1px rgba(16,24,40,.05)!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] h1.okla-bp-hero__h1{color:#0b2540!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] .okla-bp-hero__tag{color:#0859d8!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] .okla-bp-hero__sub{color:#4a5563!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] a.okla-bp-hero__btn{background:#0b2540!important;color:#fff!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] a.okla-bp-hero__btn:hover{background:#16324a!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] .okla-bp-hero__img{filter:drop-shadow(0 20px 22px rgba(16,24,40,.22)) drop-shadow(0 3px 5px rgba(16,24,40,.14))!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] .okla-bp-hero__pics::after{background:radial-gradient(ellipse at center,rgba(16,24,40,.30) 0%,rgba(16,24,40,.12) 42%,rgba(16,24,40,0) 72%)!important}
+ @media(max-width:767px){
+  html body.okla-brand-page #content#content .okla-bp-hero{margin:-10px -10px 16px!important;padding:28px 18px 24px!important;gap:16px!important;border-radius:0 0 14px 14px!important}
+  html body.okla-brand-page #content#content .okla-bp-hero__pics{height:230px!important}
+  html body.okla-brand-page #content#content .okla-bp-hero__img{height:calc(var(--h) * .6px)!important}
+ }
+}
