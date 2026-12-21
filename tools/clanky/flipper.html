@@ -1,0 +1,102 @@
+<article class="okla-clanek okla-clanek--v2">
+<p class="okla-clanek__meta"><span>Redakce Okla.cz</span><span>Aktualizováno 21. prosince 2026</span></p>
+<p class="okla-clanek__lead">Flipper Zero je kapesní přístroj, který čte a napodobuje signály dálkových ovladačů, přístupových čipů, NFC štítků a infračervených ovladačů. Na sociálních sítích působí jako univerzální klíč ke všemu, ve skutečnosti je to hlavně učební a diagnostická pomůcka s jasnými hranicemi. Vysvětlujeme, co jednotlivé moduly opravdu dělají, jak začít po vybalení a co od něj nečekat.</p>
+<figure class="okla-clanek__hero"><img src="https://cdn.myshoptet.com/usr/www.okla.cz/user/shop/big/43-3_flipper-zero---kapesni-multitool-pro-digitalni-protokoly---pohled-1.jpg" alt="Flipper Zero, kapesní multitool s displejem a směrovým ovladačem" /><figcaption>Flipper Zero má vlastní displej a tlačítka, takže většinu funkcí ovládáte bez počítače.</figcaption></figure>
+<div class="okla-clanek__body">
+<p>Dálkový ovladač od garáže, čip od vchodu do domu, jízdenka s NFC a ovladač od televize fungují každý jinak. Používají jiné frekvence, jiné protokoly a jinou úroveň zabezpečení. Flipper Zero tyto technologie spojuje v jednom zařízení velikosti autoklíče, takže si rozdíly mezi nimi můžete vyzkoušet na vlastním vybavení.</p>
+<p>Právě proto si ho kupují studenti elektroniky, vývojáři hardwaru, správci zabezpečení i lidé, kteří prostě chtějí vědět, jak funguje technika kolem nich. Kdo ale čeká kouzelnou krabičku na otevírání cizích aut, bude zklamaný. A je to tak správně.</p>
+
+<h2 id="co-je-flipper-zero">Co je Flipper Zero a co je uvnitř</h2>
+<p>Flipper Zero vyrábí společnost Flipper Devices. Projekt vznikl v roce 2020 díky kampani na Kickstarteru a dnes je to nejznámější zařízení svého druhu. Tělo měří 100 × 40 × 25 mm a váží 102 g, takže se vejde do kapsy vedle klíčů.</p>
+<p>Ovládá se směrovým ovladačem a tlačítkem zpět. Displej má úhlopříčku 1,4 palce a rozlišení 128 × 64 pixelů s oranžovým podsvícením, jehož jas nastavíte v menu. Na displeji žije animovaný delfín, který se mění podle toho, jak zařízení používáte. Je to drobnost, ale k pověsti Flipperu výrazně přispěla.</p>
+<p>Uvnitř pracuje procesor STM32WB55RG se dvěma jádry, Cortex-M4 na 64 MHz a Cortex-M0+ na 32 MHz. Ten zajišťuje i Bluetooth LE pro spojení s telefonem. Kolem něj jsou rozmístěné moduly pro Sub-GHz rádio, NFC na 13,56 MHz, RFID na 125 kHz, infračervený přenos, kontakty iButton a 18 pinů GPIO na horní hraně. Energii dodává akumulátor 2000 mAh nabíjený přes USB-C.</p>
+<p>Firmware i hardware jsou otevřené. Kromě oficiálních funkcí proto existují stovky komunitních aplikací, od her po nástroje pro práci se senzory. Nahrávají se z katalogu v mobilní aplikaci nebo z počítače.</p>
+<aside class="okla-clanek__box"><p class="okla-clanek__box-title">V kostce</p><ul><li>Rozměry 100 × 40 × 25 mm, hmotnost 102 g, akumulátor 2000 mAh.</li><li>Sub-GHz rádio 300 až 928 MHz podle regionální verze firmwaru.</li><li>NFC 13,56 MHz, RFID 125 kHz, infračervený vysílač a přijímač, iButton, Bluetooth LE.</li><li>18 pinů GPIO s logikou 3,3 V, podpora UART, SPI a I²C.</li><li>Karta microSD do 64 GB není v základním balení, je v sadě Full Set.</li><li>Wi-Fi sám nemá, přidává ji rozšiřující Wi-Fi Devboard.</li></ul></aside>
+
+<h2 id="sub-ghz">Sub-GHz rádio: ovladače, senzory a zvonky</h2>
+<p>Rádiový modul pracuje v pásmech 300 až 928 MHz, přesný rozsah omezuje regionální verze firmwaru. V Evropě jsou nejdůležitější pásma kolem 433 a 868 MHz. Na nich vysílají ovladače vrat a závor, bezdrátové zvonky, meteostanice nebo senzory zabezpečovacích systémů.</p>
+<p>Flipper umí signál zachytit, ukázat jeho frekvenci a uložit ho na kartu. Pomocí funkce analyzátoru frekvence zjistíte, na jakém kmitočtu váš ovladač vlastně vysílá. To je praktické, když ovladač přestane fungovat a nevíte, jestli je chyba v něm, nebo v přijímači.</p>
+<p>Modelová situace: venkovní čidlo meteostanice přestalo posílat data. Když Flipper položíte vedle čidla a v analyzátoru neuvidíte žádnou aktivitu, je problém nejspíš v čidle nebo jeho baterii. Když signál vidíte, hledejte chybu u přijímací stanice.</p>
+<p>U jednoduchých ovladačů s pevným kódem dokáže Flipper uložený signál znovu vyslat. Typicky jde o starší levné ovladače vrat, závor nebo bezdrátových zásuvek. Většina aut a novějších vrat ale používá plovoucí (rolling) kód, který se mění při každém stisku. Ten oficiální firmware neuloží ani nevyšle.</p>
+<p class="okla-clanek__tip"><strong>Tip:</strong> Než začnete ukládat signály, zapněte analyzátor frekvence a stiskněte tlačítko svého ovladače. Zjištěný kmitočet pak nastavte v režimu čtení, záznam bude spolehlivější.</p>
+
+<h2 id="nfc-rfid">NFC, 125 kHz RFID a iButton: karty a čipy</h2>
+<h3>NFC na 13,56 MHz</h3>
+<p>Čtečka NFC se přikládá na zadní stranu zařízení. Rozpozná karty MIFARE Classic, Ultralight a DESFire, štítky NTAG i bankovní karty a ukáže, co se z nich dá přečíst. U šifrovaných karet uvidíte typ čipu a veřejná data, nikoli obsah chráněný klíčem.</p>
+<p>Napodobit umí jednoduché čipy bez šifrování, například některé NFC štítky. To se hodí, když si chcete vyzkoušet, jak se chová vlastní štítek s odkazem nebo kontaktem, a zjistit, jaký typ čipu máte v ruce.</p>
+<h3>RFID na 125 kHz</h3>
+<p>Starší přístupové systémy v domech a firmách často používají čipy na 125 kHz, například EM4100 nebo HID Prox. Tyto čipy Flipper přečte, uloží a umí je napodobit. Obsah lze zapsat i do prázdného čipu T5577.</p>
+<p>Když máte k domu jediný čip, Flipper vám ukáže, o jaký typ jde. Podle toho se se správcem domu domluvíte, jestli lze objednat další, nebo zda systém používá šifrované karty. Kopii dělejte jen ze svého čipu a se souhlasem správce.</p>
+<h3>iButton</h3>
+<p>Kontakty iButton na spodní straně slouží pro kovové klíčenky, které se přikládají k domovním zvonkům a docházkovým terminálům. Flipper je přečte a umí je napodobit. Princip je jednoduchý: klíč se dotkne čtečky a předá své číslo.</p>
+
+<h2 id="infracerveny-ovladac">Infračervené ovládání a BadUSB</h2>
+<p>Infračervený port promění Flipper v univerzální ovladač. Obsahuje knihovnu kódů běžných televizí, projektorů, klimatizací a audio sestav a postupně zkouší například vypínací signály různých značek. Funguje to jen u přístrojů s infračerveným přijímačem a na přímou viditelnost do několika metrů. Televizi ovládanou jen přes Bluetooth nebo Wi-Fi nevypne.</p>
+<p>Flipper se umí naučit i tlačítka vašeho ovladače. Originální ovladač namíříte na Flipper, stisknete tlačítko a signál uložíte pod vlastním názvem. Z uložených tlačítek si poskládáte nový ovladač, třeba pro starší televizi, LED pásek nebo projektor, ke kterému se ovladač ztratil.</p>
+<p>Funkce BadUSB je určená pro počítače. Po připojení kabelem se Flipper ohlásí jako klávesnice a napíše předem připravený skript. Správcům IT to ušetří čas při opakovaném nastavování stejných stanic. Školitelé ji používají k ukázce, proč nepřipojovat neznámá zařízení USB. Skripty spouštějte jen na vlastních počítačích.</p>
+
+<h2 id="gpio-moduly">GPIO, Wi-Fi Devboard a vlastní moduly</h2>
+<p>Na horní hraně je 18 pinů GPIO. Pracují s logickou úrovní 3,3 V a zvládají rozhraní UART, SPI a I²C. Flipper díky tomu poslouží jako převodník USB na sériovou linku, ovladač serva nebo čtečka senzoru. Signál 5 V na piny nepřivádějte a dodržujte maximální proudy podle dokumentace výrobce.</p>
+<h3>Wi-Fi Devboard</h3>
+<p>Sám Flipper Wi-Fi nemá. Oficiální rozšiřující deska Wi-Fi Devboard s modulem ESP32-S2-WROVER se zasune do GPIO a funguje jako ladicí sonda. Přes USB lze přepínat mezi režimy Black Magic a DAPLink, přes Wi-Fi 2,4 GHz je dostupný režim Black Magic. Vývojář tak může zastavit program, krokovat kód a sledovat proměnné třeba z prostředí VS Code.</p>
+<p>Ve výchozím stavu deska vytvoří vlastní Wi-Fi síť a webové rozhraní najdete na adrese 192.168.4.1. Sítě 5 GHz nepodporuje. Přes USB také čte logy Flipperu z UART rychlostí 230 400 Bd. Důležité upozornění: připojení Flipperu k internetu dodávaný firmware desky neobsahuje, taková funkce se musí doprogramovat.</p>
+<h3>Prototypovací desky</h3>
+<p>Pro vlastní hardware existuje sada originálních prototypovacích desek: jedna velká, dvě malé a šest kolíkových lišt. Rozložení kontaktů odpovídá GPIO Flipperu. Připájíte na ně senzor, rádiový modul, signalizační LED nebo konektor a hotovou desku zasunete nahoru do Flipperu. Montáž vyžaduje pájení.</p>
+
+<section class="okla-clanek__row"><h2 class="okla-clanek__row-title">Flipper Zero, sady a příslušenství</h2><ul><li><a href="/flipper-zero-multitool/">Flipper Zero kapesní multitool pro digitální protokoly</a></li><li><a href="/flipper-zero-full-set/">Flipper Zero Full Set</a></li><li><a href="/flipper-zero-wi-fi-sada/">Flipper Zero + Wi-Fi Devboard</a></li><li><a href="/flipper-zero-pouzdro/">Flipper Zero originální silikonové pouzdro</a></li></ul></section>
+
+<h2 id="prvni-kroky">První kroky po vybalení: aplikace, microSD a aktualizace</h2>
+<p>V základním balení najdete Flipper Zero, kabel USB-C a návod. Karta microSD v něm není, přitom bez ní nic neuložíte a nenahrajete databáze ani aplikace. Flipper podporuje karty do 64 GB, na běžné používání stačí karta s kapacitou několika gigabajtů. Sada Full Set obsahuje kartu Lab401 microSDHC 8 GB.</p>
+<p>Software máte na výběr dvojí. Program qFlipper běží na Windows, macOS i Linuxu a hodí se pro správu souborů na kartě a pro obnovu zařízení. Mobilní aplikace Flipper pro Android a iOS se spojuje přes Bluetooth LE a zvládne aktualizaci firmwaru, instalaci aplikací z katalogu i sdílení uložených ovladačů.</p>
+<p>Postup pro první den:</p>
+<ol>
+<li>Flipper nabijte kabelem USB-C. Barevná LED dioda ukazuje stav zařízení.</li>
+<li>Vložte kartu microSD. Bez ní nebude kam ukládat záznamy a databáze.</li>
+<li>Spárujte Flipper s mobilní aplikací, nebo ho připojte k počítači s programem qFlipper.</li>
+<li>Aktualizujte firmware. Aktualizace nahraje na kartu i databázi infračervených kódů.</li>
+<li>Projděte menu a vyzkoušejte infračervený univerzální ovladač na vlastní televizi.</li>
+<li>Přiložte k zadní straně svou pracovní kartu nebo čip od domu a podívejte se, co Flipper ukáže.</li>
+<li>V katalogu aplikací si vyberte nástroje pro GPIO, hry nebo podporu modulů.</li>
+</ol>
+<p>Nejčastější chybou začátečníků je, že po vybalení rovnou zkoušejí rádiové funkce bez aktualizace a bez karty. Výsledkem jsou chybějící databáze a nefunkční ukládání. Pár minut na aktualizaci se vyplatí.</p>
+<p>Pro nošení v kapse se hodí originální oranžové silikonové pouzdro. Chrání tělo před poškrábáním a drobnými nárazy a výřezy nechávají volný přístup k tlačítkům, USB-C, infračervenému okénku i GPIO. Wi-Fi Devboard nebo prototypovací desku proto připojíte bez sundávání. Pouzdro ale není vodotěsné a před pádem z výšky nechrání.</p>
+<figure class="okla-clanek__photo"><img src="https://cdn.myshoptet.com/usr/www.okla.cz/user/shop/big/455-9_flipper-zero-full-set---fotografie-1.jpg" alt="Flipper Zero Full Set s Wi-Fi Devboardem, kartou microSD a pouzdrem" loading="lazy" /><figcaption>Sada Full Set obsahuje Flipper Zero, Wi-Fi Devboard, kartu microSD 8 GB, silikonové pouzdro a kabel USB-C.</figcaption></figure>
+
+<h2 id="co-neumi">Co Flipper Zero neumí a jaká platí pravidla</h2>
+<p>Videa, na kterých Flipper otevírá auta nebo přepíná semafory, obvykle ukazují vlastní zařízení autora, staré systémy nebo upravený záznam. Realita je střízlivější a vyplývá přímo z techniky.</p>
+<ul>
+<li><strong>Plovoucí kód.</strong> Moderní auta, vrata a alarmy mění kód při každém stisku, takže zachycený signál při opakování nefunguje.</li>
+<li><strong>Šifrované karty.</strong> Karty DESFire ani bankovní karty nezkopíruje, protože klíče z čipu nevyčte. Z platební karty přečte jen údaje, které karta ukáže každé čtečce, a platit s ní nejde.</li>
+<li><strong>Podrobná rádiová analýza.</strong> Čip CC1101 je úzkopásmový. Pro sledování širokého spektra je vhodnější přijímač SDR.</li>
+<li><strong>Wi-Fi a internet.</strong> Bez rozšiřující desky Wi-Fi nemá a ani s Devboardem se k internetu sám nepřipojí.</li>
+</ul>
+<p>Pokud jde o pravidla, vlastnit Flipper Zero je v Česku legální, podobně jako multimetr nebo pájku. Rozhoduje, jak ho používáte. Pracujte jen s vlastními zařízeními, kartami a ovladači, případně se souhlasem jejich majitele nebo správce. Vysílat smíte jen v povolených pásmech a s povoleným výkonem. Oficiální firmware vysílání podle regionu omezuje sám. Nejde o právní poradenství, jen o obecné pravidlo: cizí systémy nezkoušejte.</p>
+<p class="okla-clanek__tip"><strong>Tip:</strong> Flipper je nejužitečnější jako ukázka, proč na zabezpečení záleží. Když zjistíte, že váš čip od domu je obyčejný 125kHz typ bez šifrování, je to dobrý podnět k rozhovoru se správcem domu.</p>
+
+<h2 id="t-embed-srovnani">Flipper Zero, nebo LILYGO T-Embed CC1101?</h2>
+<p>Nejbližší alternativou je LILYGO T-Embed CC1101. Používá stejný rádiový čip CC1101, k tomu procesor ESP32-S3 s Wi-Fi 2,4 GHz a Bluetooth LE, čtečku NFC PN532, infračervený vysílač a přijímač, barevný displej 1,9 palce s rozlišením 320 × 170 pixelů, otočný enkodér a kruh RGB LED. Má slot microSD a akumulátor Li-Pol, výrobce uvádí kapacitu 1300 mAh.</p>
+<p>Rozdíl je v přístupu. T-Embed je vývojová platforma a jeho chování určuje nahraný firmware. Výrobce mezi podporovanými projekty uvádí open-source firmware Bruce a Launcher, vlastní program napíšete v Arduino IDE, ESP-IDF nebo PlatformIO. Flipper Zero je hotové zařízení s vyladěným oficiálním firmwarem a aplikací pro telefon, které funguje hned po vybalení.</p>
+<p>Zásadní je i výbava. T-Embed CC1101 nepracuje s 125kHz přístupovými čipy, čtečka PN532 zvládá jen karty 13,56 MHz. Nemá ani iButton. Když tedy potřebujete pracovat s čipy od vchodu, volte Flipper Zero. Když chcete programovat vlastní firmware a využít Wi-Fi a větší barevný displej, dává smysl T-Embed. Verze T-Embed CC1101 Plus má navíc 2,4GHz modul nRF24L01.</p>
+<figure class="okla-clanek__photo"><img src="https://cdn.myshoptet.com/usr/www.okla.cz/user/shop/big/46_lilygo-t-embed-cc1101---pohled-1.jpg" alt="LILYGO T-Embed CC1101 s barevným displejem a otočným enkodérem" loading="lazy" /><figcaption>LILYGO T-Embed CC1101 spojuje ESP32-S3, rádio CC1101 a čtečku NFC PN532.</figcaption></figure>
+<p>Do stejné rodiny patří i připravovaný Flipper ONE. Nejde o Flipper Zero s lepšími parametry. Podle oznámení výrobce je to kapesní linuxový počítač zaměřený na sítě s procesorem Rockchip RK3576, 8 GB RAM, dvěma gigabitovými porty Ethernet, Wi-Fi 6E a slotem M.2. Sub-GHz, NFC ani RFID mezi jeho parametry nejsou a prodej zatím nezačal.</p>
+
+<h2 id="caste-dotazy">Časté dotazy</h2>
+<div class="okla-faq"><details><summary>Otevře Flipper Zero auto nebo garážová vrata?</summary>
+<p>Většina aut a novějších vrat používá plovoucí kód, který se při každém stisku mění. Takový signál oficiální firmware neuloží ani nevyšle. U vlastního staršího ovladače s pevným kódem uložený signál zopakovat umí.</p>
+</details><details><summary>Dá se s ním zkopírovat platební karta?</summary>
+<p>Ne. Přečte jen veřejné údaje, které karta ukáže každé čtečce. Klíče z čipu nevyčte a platit s ním nejde.</p>
+</details><details><summary>Zkopíruje čip od vchodu do domu?</summary>
+<p>Běžné 125kHz čipy, například EM4100, přečte, napodobí a zapíše do prázdného čipu T5577. Šifrované čipy nezkopíruje. Dělejte to jen se svým čipem a se souhlasem správce domu.</p>
+</details><details><summary>Je karta microSD součástí balení?</summary>
+<p>V základním balení ne. Flipper podporuje karty do 64 GB, na běžné používání stačí několik gigabajtů. Sada Full Set obsahuje kartu 8 GB.</p>
+</details><details><summary>Potřebuji k němu počítač?</summary>
+<p>Ne. Firmware aktualizujete i z mobilní aplikace Flipper pro Android a iOS přes Bluetooth. Program qFlipper pro Windows, macOS a Linux se hodí pro správu souborů a obnovu zařízení.</p>
+</details><details><summary>Má Flipper Zero Wi-Fi?</summary>
+<p>Sám ne. Wi-Fi 2,4 GHz přidá Wi-Fi Devboard zasunutý do GPIO, který slouží hlavně jako ladicí sonda. Připojení Flipperu k internetu jeho dodávaný firmware neobsahuje.</p>
+</details><details><summary>Je legální ho v Česku mít?</summary>
+<p>Vlastnit ho je legální. Používejte ho jen na svých zařízeních nebo se souhlasem majitele a vysílejte jen v povolených pásmech.</p>
+</details></div>
+
+<section class="okla-clanek__row"><h2 class="okla-clanek__row-title">Rozšíření a alternativy k Flipper Zero</h2><ul><li><a href="/flipper-zero-wi-fi-devboard/">Flipper Zero Wi-Fi Devboard</a></li><li><a href="/flipper-zero-prototypovaci-desky/">Flipper Zero prototypovací desky (3 ks)</a></li><li><a href="/lilygo-t-embed-cc1101/">LILYGO T-Embed CC1101 ESP32-S3 multitool</a></li><li><a href="/lilygo-t-embed-cc1101-plus/">LILYGO T-Embed CC1101 Plus s externími anténami</a></li><li><a href="/flipper-one/">Flipper ONE</a></li></ul></section>
+</div>
+</article>
