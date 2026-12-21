@@ -19,7 +19,6 @@
  html body .sidebar-left .box-categories #categories>.categories>.topic{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
  html body .sidebar-left .box-categories #categories>.categories>.topic>a{display:flex!important;align-items:center!important;gap:10px!important;min-height:0!important;margin:0!important;padding:6px 16px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:400 17px/1.3 'Open Sans',sans-serif!important;color:#0b2540!important;text-decoration:none!important}
  html body .sidebar-left .box-categories #categories>.categories>.topic>a::before{content:none!important;display:none!important}
- html body .sidebar-left .box-categories #categories>.categories>.topic>a:hover{background:#f5f6f8!important}
  html body .sidebar-left .box-categories #categories .okla-cat-photo-holder{flex:0 0 40px!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;background:transparent!important;display:flex!important;align-items:center!important;justify-content:center!important}
  html body .sidebar-left .box-categories #categories .okla-cat-photo-holder .okla-cat-photo-wrap{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
  html body .sidebar-left .box-categories #categories .okla-cat-photo-holder img{width:40px!important;height:40px!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain!important}
@@ -50,7 +49,6 @@
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a{display:block!important;min-height:0!important;height:auto!important;margin:0!important;padding:7px 16px 7px 88px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:400 16px/1.35 'Open Sans',sans-serif!important;color:#2b3340!important;text-decoration:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::before,
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::after{content:none!important;display:none!important}
- html body .sidebar-left .box-categories #categories>.categories>ul>li>a:hover{background:#f5f6f8!important;color:#0b2540!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li.active>a{background:#eef0f3!important;color:#0859d8!important;font-weight:600!important}
  html body .sidebar-left .box-categories #categories .okla-side-sub__img{display:none!important}
 }

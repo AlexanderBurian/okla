@@ -55,12 +55,10 @@
  var PRECUT=[[/yesido-tv15---/,'tv15']];
  var SVGNS='http://www.w3.org/2000/svg';
  /* a six-armed crystal (a line drawing on a 48 grid) */
- var CRYSTAL='<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+
   [0,60,120,180,240,300].map(function(a){return '<g transform="rotate('+a+' 24 24)"><path d="M24 24V3.5M24 10.5l-4.6-4.2M24 10.5l4.6-4.2M24 16.5l-3.4-3M24 16.5l3.4-3"/><circle cx="24" cy="3.5" r=".9" fill="currentColor" stroke="none"/></g>'}).join('')+
   '<path d="M24 19.6l3.8 2.2v4.4L24 28.4l-3.8-2.2v-4.4z"/></g>';
  /* where the banner's few snowflakes lie (left %, top %, size px, opacity) - in its free places: the corners, the gap
     between the text and the stage, over the stage */
- var FLAKES=[[3.2,10,15,.5],[27,7,12,.4],[41.5,14,20,.62],[47,62,14,.45],[52.5,8,13,.5],[58,30,24,.55],[90.5,9,18,.6],[95.5,46,13,.45],[85.5,30,11,.38],[35.5,80,16,.42],[63.5,74,12,.4]];
  function money(n,cur){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' '+cur}
  /* the category's best sellers and its whole price range, from the shop's own listing */
  function load(){
@@ -216,22 +214,15 @@
   var lg=lang(),S=L[lg]||L.cs,nat=document.querySelector('#content [data-okla-native="catban"]');
   var h1=document.querySelector('#content h1');
   var price=data.min?money(data.min,data.cur):'';
-  var sec=el('section','okla-catban okla-catban--xmas');sec.id='okla-catban';
+  var sec=el('section','okla-catban');sec.id='okla-catban';
   sec.setAttribute('aria-label',(h1?h1.textContent.trim():'')||'Kategorie');
-  /* the snowflakes */
-  var fx=el('div','okla-catban__fx');fx.setAttribute('aria-hidden','true');
-  FLAKES.forEach(function(f){
-   var s=document.createElementNS(SVGNS,'svg');s.setAttribute('viewBox','0 0 48 48');s.setAttribute('class','okla-catban__flake');
-   s.style.cssText='left:'+f[0]+'%;top:'+f[1]+'%;width:'+f[2]+'px;height:'+f[2]+'px;opacity:'+f[3]+';stroke-width:'+(48/f[2]*1.15).toFixed(2);
-   s.innerHTML=CRYSTAL;fx.appendChild(s);
-  });
-  sec.appendChild(fx);
   var tx=el('div','okla-catban__tx');
   if(lg==='cs'&&nat){
    /* the category's own texts (a hidden section in its second description in Shoptet); the first line gets the
       starting price before its full stop */
    [].slice.call(nat.querySelectorAll('p')).forEach(function(p){
     if(p.classList.contains('okla-catban__l--price')&&price)p.textContent=p.textContent.replace(/\.?\s*$/,(data.total>1?' již od ':' za ')+price+'.');
+    if(p.classList.contains('okla-catban__h')&&!p.querySelector('.okla-catban__acc')){var m=p.textContent.match(/^([^.]+\.)\s*(.*)$/);if(m&&m[2]){p.textContent='';p.appendChild(el('span','okla-catban__acc',m[1]));p.appendChild(document.createTextNode(' '+m[2]))}}
     tx.appendChild(p);
    });
    var box=nat.parentNode;box.removeChild(nat);if(!box.children.length&&!box.textContent.trim())box.parentNode.removeChild(box);
@@ -251,11 +242,11 @@
   /* the stage: a glow behind the pod, a completely static column of light rising from its top, the pod, the light on
      its top, and the products standing on it */
   var st=el('div','okla-catban__stage');
-  var halo=el('div','okla-catban__halo'),beam=el('div','okla-catban__beam'),pod=el('img','okla-catban__pod'),lit=el('div','okla-catban__lit');
-  [halo,beam,lit].forEach(function(n){n.setAttribute('aria-hidden','true')});
+  /* the pod's picture is not shown: it only gives the floor (the ellipse of its top) the products stand on */
+  var pod=el('img','okla-catban__pod');pod.setAttribute('aria-hidden','true');
   pod.src=(window.__oklaAssetBase||'')+POD.src;pod.alt='';pod.width=POD.w;pod.height=POD.h;pod.decoding='async';
   pod.addEventListener('load',fit);
-  st.append(halo,beam,pod,lit);
+  st.append(pod);
   /* the products: the best sellers in their order, those that stand well on the pod (whole, compact - not a tangle of
      cables or a set of loose pieces), three at most; the next best sellers take the place of those left out. If none
      of them is whole, the most compact one stands there alone. */
@@ -310,7 +301,6 @@
  function px(n,v){n.style.setProperty(v[0],v[1].toFixed(1)+'px','important')}
  function fit(){
   if(!banner||!banner.isConnected)return;
-  edge();
   var st=banner.querySelector('.okla-catban__stage'),pod=banner.querySelector('.okla-catban__pod');if(!st||!pod)return;
   var sr=st.getBoundingClientRect(),pr=pod.getBoundingClientRect(),br=banner.getBoundingClientRect();
   if(!pr.width||!sr.width)return;
@@ -322,12 +312,6 @@
   var phone=!window.matchMedia('(min-width:768px)').matches,E=phone?12:EDGE;
   /* the column of light: from the banner's top (or a little above the stage on phones) down to the front edge of the
      pod's top, its bottom rounded like the ellipse */
-  var beam=banner.querySelector('.okla-catban__beam'),lit=banner.querySelector('.okla-catban__lit'),halo=banner.querySelector('.okla-catban__halo');
-  var bTop=phone?Math.max(topY,cy-rx*1.05):topY,beamRx=rx*1.14;
-  [['left',cx-beamRx],['top',bTop],['width',2*beamRx],['height',cy+ry-bTop]].forEach(function(v){px(beam,v)});
-  beam.style.setProperty('border-radius','0 0 50% 50% / 0 0 '+ry.toFixed(1)+'px '+ry.toFixed(1)+'px','important');
-  [['left',cx-rx],['top',cy-ry],['width',2*rx],['height',2*ry]].forEach(function(v){px(lit,v)});
-  [['left',cx-rx*1.45],['top',cy-rx*.95],['width',rx*2.9],['height',rx*1.6]].forEach(function(v){px(halo,v)});
   /* the products: the best seller in the middle (back), the second on the left, the third on the right (front) */
   var pics=[].slice.call(banner.querySelectorAll('.okla-catban__pic.is-ready'));
   [].slice.call(banner.querySelectorAll('.okla-catban__pic:not(.is-ready)')).forEach(function(a){a.style.setProperty('display','none','important')});
@@ -363,15 +347,6 @@
  }
  /* the banner reaches the content's right edge over its border, its top right corner rounded with the content's own
     (the border's width changes with the page's zoom, so it is read, not written in the CSS) */
- function edge(){
-  var c=document.getElementById('content');
-  if(!c||!window.matchMedia('(min-width:768px)').matches){['margin-right','margin-top','border-top-right-radius'].forEach(function(p){banner.style.removeProperty(p)});return}
-  var cs=getComputedStyle(c),m=(parseFloat(cs.paddingRight)||0)+(parseFloat(cs.borderRightWidth)||0),rad=parseFloat(cs.borderTopRightRadius)||0;
-  banner.style.setProperty('margin-right',(-m)+'px','important');
-  /* over the top border too, so its rounded corner lies exactly on the content's */
-  if(!banner.previousElementSibling)banner.style.setProperty('margin-top',(-(parseFloat(cs.borderTopWidth)||0)-(parseFloat(cs.paddingTop)||0))+'px','important');
-  banner.style.setProperty('border-top-right-radius',rad+'px','important');
- }
  window.addEventListener('resize',function(){fit()});
  var placed=load().then(function(d){
   if(d){window.__oklaCatData=d;try{document.dispatchEvent(new CustomEvent('okla:catdata'))}catch(e){}}

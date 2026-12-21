@@ -189,7 +189,7 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   html body #content-wrapper aside.sidebar-left #categories .topic>a::before,html body #content-wrapper aside.sidebar-left #categories .topic>a::after{content:none!important;display:none!important}
   html body #content-wrapper aside.sidebar-left #categories .categories{margin-left:0!important;margin-right:0!important}
   html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-label{flex:1 1 auto!important;min-width:0!important;color:#1d2433!important;-webkit-text-fill-color:#1d2433!important;font:400 14px/1.3 "Open Sans",Arial,sans-serif!important}
-  html body #content-wrapper aside.sidebar-left #categories .topic>a:hover,html body #content-wrapper aside.sidebar-left #categories .topic.active>a{background:#eef0f3!important;box-shadow:none!important}
+  html body #content-wrapper aside.sidebar-left #categories .topic.active>a{background:#eef0f3!important;box-shadow:none!important}
   html body #content-wrapper aside.sidebar-left #categories .topic.active>a .okla-cat-label{font-weight:600!important}
  }
 }
@@ -210,6 +210,5 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
 @layer okla-side-v3{
  @media(min-width:992px){
   html body #content-wrapper aside.sidebar-left #categories ul.okla-side-subs>li>a.okla-side-sub{display:flex!important;width:auto!important;margin-left:0!important;margin-right:0!important;border-radius:0!important}
-  html body #content-wrapper aside.sidebar-left #categories ul.okla-side-subs>li>a.okla-side-sub:hover{border-radius:0!important;background:#eef0f3!important}
  }
 }

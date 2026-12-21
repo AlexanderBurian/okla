@@ -20,7 +20,7 @@
 
  var SKIP='defs,clipPath,mask,pattern,linearGradient,radialGradient,text,use,image,foreignObject,filter,symbol,ellipse,style,animate,animateTransform';
  var OK={path:1,circle:1,rect:1,line:1,polyline:1,polygon:1,g:1,title:1,desc:1};
- var NOT='.okla-pay,.okla-catban__fx,[data-okla-nogrid]';
+ var NOT='.okla-pay,[data-okla-nogrid]';
  var state=new WeakMap(); /* svg -> {sig, items:[{el, orig:{attr:value}, wrote:{attr:value}}]} */
 
  function plain(v){return v!=null&&/^\s*[-+]?(\d*\.\d+|\d+\.?\d*)\s*$/.test(v)}
