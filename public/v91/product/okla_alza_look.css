@@ -58,9 +58,9 @@ html body.ok89-detail #content .okla-pb .p-final-price-wrapper .price-measure:no
   html body .okla-dbb .okla-dbb__tabs{flex:1 1 auto;min-width:0;display:flex;align-items:stretch;align-self:stretch;gap:4px;overflow:hidden}
   html body .okla-dbb .okla-dbb__spacer{flex:1 1 auto}
   html body .okla-dbb .okla-dbb__tab{position:relative;display:flex;align-items:center;flex:0 0 auto;padding:0 14px;color:#1d1d1f;font:500 14px/20px var(--okla-alza-font,Roboto,Arial,sans-serif);text-decoration:none;white-space:nowrap}
-  html body .okla-dbb .okla-dbb__tab:hover{color:var(--okla-attn,var(--oks-attn,#0571de))}
-  html body .okla-dbb .okla-dbb__tab.is-active{color:var(--okla-attn,var(--oks-attn,#0571de))}
-  html body .okla-dbb .okla-dbb__tab.is-active::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:4px 4px 0 0;background:var(--okla-attn,var(--oks-attn,#0571de))}
+  html body .okla-dbb .okla-dbb__tab:hover{color:var(--oks-blue,#0859d8)}
+  html body .okla-dbb .okla-dbb__tab.is-active{color:var(--oks-blue,#0859d8)}
+  html body .okla-dbb .okla-dbb__tab.is-active::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:4px 4px 0 0;background:var(--oks-blue,#0859d8)}
   html body .okla-dbb .okla-dbb__info{flex:0 1 380px;max-width:380px;min-width:0}
   html body .okla-dbb .okla-dbb__tab[hidden]{display:none}
   html body .okla-dbb .okla-dbb__pic{flex:0 0 72px;width:72px;height:58px;border-radius:8px}
