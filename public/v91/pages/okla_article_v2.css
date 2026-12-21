@@ -7,6 +7,9 @@
    - the two product rows (okla_article_rows.js turns their links into the site's product slider) wider than the text;
    - the page itself plain white edge to edge (no card), like a news site. */
 @layer okla-article-v2{
+ /* the band spans the window: 100vw, divided by the page zoom the desktop uses (html.okla-dz-on, --okla-dz) */
+ html body.type-post{--okla-art-vw:100vw}
+ html.okla-dz-on body.type-post{--okla-art-vw:calc(100vw / var(--okla-dz,1))}
  html body.type-post:has(.okla-clanek--v2) #content-wrapper.content-wrapper{max-width:none!important;width:100%!important;margin:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;overflow-x:clip!important;background:#fff!important;border:0!important}
  html body.type-post:has(.okla-clanek--v2) .breadcrumbs-wrapper{display:none!important}
  html body.type-post:has(.okla-clanek--v2) #content#content{box-sizing:border-box!important;max-width:1210px!important;width:100%!important;padding:0 20px!important;margin:0 auto!important}
@@ -14,7 +17,7 @@
  html body.type-post:has(.okla-clanek--v2) .news-item-detail>time{display:none!important}
 
  /* the band and the title */
- html body.type-post:has(.okla-clanek--v2) .news-item-detail>h1{display:block!important;box-sizing:border-box!important;width:100vw!important;max-width:none!important;margin:0 calc(50% - 50vw)!important;padding:58px max(24px,calc((100vw - 1100px)/2)) 60px!important;text-align:center!important;color:#fff!important;font-size:46px!important;line-height:1.22!important;font-weight:600!important;letter-spacing:-.6px!important;background:#0b2540!important;background-image:linear-gradient(100deg,#0a6e8a 0%,#0b4f9c 48%,#0859d8 100%)!important;border:0!important;border-radius:0!important;text-wrap:balance}
+ html body.type-post:has(.okla-clanek--v2) .news-item-detail>h1{display:block!important;box-sizing:border-box!important;width:var(--okla-art-vw)!important;max-width:none!important;margin:0 calc(50% - var(--okla-art-vw)/2)!important;padding:58px max(24px,calc((var(--okla-art-vw) - 1100px)/2)) 60px!important;text-align:center!important;color:#fff!important;font-size:46px!important;line-height:1.22!important;font-weight:600!important;letter-spacing:-.6px!important;background:#0b2540!important;background-image:linear-gradient(100deg,#0a6e8a 0%,#0b4f9c 48%,#0859d8 100%)!important;border:0!important;border-radius:0!important;text-wrap:balance}
  html body.type-post:has(.okla-clanek--v2) .news-item-detail>.text{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 
  html body.type-post .okla-clanek.okla-clanek--v2{display:block!important;max-width:1170px!important;margin:0 auto!important;padding:0!important;color:#1b1f24!important;font-size:18px!important;line-height:1.7!important}
