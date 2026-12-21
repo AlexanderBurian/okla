@@ -1,0 +1,114 @@
+<article class="okla-clanek okla-clanek--v2">
+<p class="okla-clanek__meta"><span>Redakce Okla.cz</span><span>Aktualizováno 21. prosince 2026</span></p>
+<p class="okla-clanek__lead">NFC štítek za pár korun umí otevřít web, připojit hosta k Wi-Fi nebo spustit automatizaci v telefonu, a to bez baterie a bez jediného kabelu. Vysvětlujeme, jak technologie funguje, jaký čip vybrat, co na něj zapsat a proč některé štítky na kovu mlčí. Dozvíte se také, kde jsou hranice bezpečnosti a co zvládne Flipper Zero.</p>
+<figure class="okla-clanek__hero"><img src="https://cdn.myshoptet.com/usr/www.okla.cz/user/shop/big/43-3_flipper-zero---kapesni-multitool-pro-digitalni-protokoly---pohled-1.jpg" alt="Flipper Zero, kapesní multitool s podporou NFC 13,56 MHz a RFID 125 kHz" /><figcaption>Flipper Zero čte, ukládá a emuluje karty 13,56 MHz i 125 kHz. Hodí se pro práci s vlastními kartami a štítky.</figcaption></figure>
+<div class="okla-clanek__body">
+<p>NFC dnes používáte častěji, než si možná uvědomujete. Platíte jím telefonem v obchodě, přikládáte kartu k turniketu v práci nebo spárujete sluchátka jedním dotykem. Stejná technologie se ale dá využít i doma, a to s levnými samolepicími štítky nebo kartami.</p>
+<p>Stačí telefon s NFC a jedna aplikace. Štítek přilepíte na noční stolek, ke dveřím nebo do auta a telefon po přiložení udělá, co mu předem nastavíte. Aby to fungovalo spolehlivě, je dobré vědět, co se uvnitř štítku děje a kde jsou jeho limity.</p>
+
+<h2 id="jak-nfc-funguje">Jak NFC funguje</h2>
+<p>NFC (Near Field Communication) je bezdrátová komunikace na kmitočtu 13,56 MHz. Pracuje na velmi krátkou vzdálenost, v praxi jde o několik centimetrů. Telefon musíte ke štítku skutečně přiložit, mávnutí z metru nefunguje.</p>
+<p>Pasivní štítek nemá baterii. Obsahuje drobný čip a anténu ve tvaru cívky. Když k němu přiblížíte telefon, jeho elektromagnetické pole štítek na okamžik napájí. Čip se probudí, předá data a zase „usne“. Proto štítek vydrží roky a nemusíte se o něj starat.</p>
+<p>Krátký dosah není chyba, ale vlastnost. Díky němu je jasné, který štítek chcete přečíst, a nikdo vám nezačne číst kartu z druhého konce místnosti. Zároveň to znamená, že na přesné poloze záleží. Anténa NFC v telefonu bývá u iPhonu u horní hrany, u Androidu často uprostřed zad. Když se štítek nenačte, zkuste telefon posunout o pár centimetrů.</p>
+<p>Vedle NFC existuje i starší RFID na kmitočtu 125 kHz. Používá ho řada přístupových čipů a „kapek“ ke dveřím. Telefon s ním neumí pracovat, protože jeho čtečka je postavená jen na 13,56 MHz. Pokud tedy telefon váš čip od vchodu „nevidí“, je to obvykle tím, že jde o 125 kHz.</p>
+
+<h2 id="ntag213-215-216">NTAG213, NTAG215, nebo NTAG216</h2>
+<p>Většina štítků a karet pro domácí použití nese čipy řady NTAG21x od NXP. Fungují se všemi běžnými telefony a liší se hlavně velikostí paměti, kterou můžete využít pro vlastní data:</p>
+<ul>
+<li><strong>NTAG213:</strong> 144 bajtů uživatelské paměti. Stačí na webovou adresu, krátký text nebo spouštěč automatizace.</li>
+<li><strong>NTAG215:</strong> 504 bajtů. Vejde se delší text, údaje k Wi-Fi nebo jednoduchá vizitka.</li>
+<li><strong>NTAG216:</strong> 888 bajtů. Vhodný pro obsáhlejší vizitku nebo několik záznamů najednou.</li>
+</ul>
+<p>Pozor na to, že část kapacity spotřebuje samotná struktura záznamu. Na NTAG213 tedy nezapíšete přesně 144 znaků adresy. U běžné adresy webu o několika desítkách znaků to nevadí, u dlouhého odkazu s parametry už ano.</p>
+<p>Modelová situace: když chcete na štítek dát jen odkaz na svůj web nebo spouštěč zkratky, vystačíte si s NTAG213. Když na něj chcete uložit kontakt se jménem, telefonem, e-mailem a adresou, sáhněte rovnou po NTAG215 nebo NTAG216. Ušetříte si situaci, kdy aplikace hlásí, že se data nevejdou.</p>
+<aside class="okla-clanek__box"><p class="okla-clanek__box-title">V kostce</p><ul><li>NFC běží na 13,56 MHz a funguje na vzdálenost několika centimetrů.</li><li>Štítek nemá baterii, napájí ho pole telefonu.</li><li>NTAG213 má 144 B, NTAG215 504 B a NTAG216 888 B uživatelské paměti.</li><li>Na kov patří štítky s feritovou vrstvou (anti-metal).</li><li>Uzamčení štítku je nevratné.</li></ul></aside>
+
+<h2 id="co-zapsat">Co se dá na štítek zapsat</h2>
+<p>Data se na štítky ukládají ve standardizovaném formátu NDEF (NFC Data Exchange Format). Jeden štítek může nést jeden nebo více záznamů a telefon podle jejich typu pozná, co má udělat. Nejčastější typy jsou tyto:</p>
+<h3>Odkaz (URL)</h3>
+<p>Nejjednodušší a nejspolehlivější volba. Telefon po přiložení nabídne otevření adresy v prohlížeči. Hodí se pro menu v kavárně, návod k přístroji, recenzi podniku nebo odkaz na sdílený rodinný kalendář.</p>
+<h3>Wi-Fi</h3>
+<p>Záznam obsahuje název sítě, typ zabezpečení a heslo. Host přiloží telefon a nemusí nic opisovat. Android tento typ záznamu obvykle zpracuje sám. Na iPhonu se na to spoléhat nedá, proto se vyplatí mít vedle štítku i QR kód se stejnými údaji.</p>
+<p>Myslete na to, že heslo je na štítku uložené čitelně. Kdokoli s telefonem si ho přečte. Pro hostovskou síť je to v pořádku, pro hlavní domácí síť spíš ne.</p>
+<h3>Vizitka (vCard)</h3>
+<p>Kontakt se po přiložení nabídne k uložení do telefonu. Funguje to jako elektronická vizitka na konferenci nebo na prodejním stánku. Kvůli velikosti dat počítejte s NTAG215 nebo NTAG216.</p>
+<h3>Text, telefonní číslo, aplikace</h3>
+<p>Dále můžete zapsat prostý text, číslo k vytočení, předvyplněnou zprávu nebo na Androidu odkaz na konkrétní aplikaci. Prostý text se hodí třeba na označení krabic ve skladu nebo kabelů v rozvaděči.</p>
+<h3>Spouštěč automatizace</h3>
+<p>Nejzajímavější využití nevyžaduje na štítku skoro žádná data. Telefon si štítek pamatuje podle jeho jedinečného identifikátoru a při přiložení spustí akci, kterou máte nastavenou v telefonu. O tom víc v další kapitole.</p>
+
+<h2 id="iphone-a-android">iPhone a Android: zkratky, nebo NFC Tools</h2>
+<p>Oba systémy štítky čtou, ale k automatizacím přistupují jinak. Je dobré to vědět dřív, než nakoupíte štítky pro celou domácnost.</p>
+<h3>iPhone a aplikace Zkratky</h3>
+<p>Novější iPhony (od modelu XS) čtou štítky s odkazem automaticky na pozadí, stačí je přiložit při odemčeném displeji. Pro automatizace slouží vestavěná aplikace Zkratky:</p>
+<ol>
+<li>Otevřete Zkratky a přejděte na kartu Automatizace.</li>
+<li>Zvolte novou osobní automatizaci a jako spouštěč vyberte NFC.</li>
+<li>Klepněte na Skenovat a přiložte štítek, telefon si ho pojmenuje.</li>
+<li>Přidejte akce, třeba zapnutí režimu Nerušit, nastavení budíku nebo spuštění playlistu.</li>
+<li>Vypněte potvrzování před spuštěním, aby akce proběhla hned po přiložení.</li>
+</ol>
+<p>Výhodou je, že na štítek nemusíte nic zapisovat. iPhone ho pozná podle identifikátoru. Nevýhodou je, že automatizace platí jen pro váš telefon, ne pro ostatní členy rodiny.</p>
+<h3>Android a NFC Tools</h3>
+<p>Na Androidu je nejprve potřeba mít NFC zapnuté v nastavení. Pro zápis dat se nejčastěji používá aplikace NFC Tools. V ní zvolíte Zapsat, přidáte záznam (odkaz, Wi-Fi, kontakt, text) a přiložíte štítek.</p>
+<p>Pro automatizace nabízí NFC Tools sadu úloh, například zapnutí Bluetooth, změnu hlasitosti nebo spuštění aplikace. K jejich provedení je potřeba doprovodná aplikace NFC Tasks. Kdo chce víc, sáhne po pokročilých automatizačních aplikacích, jako je Tasker.</p>
+<p class="okla-clanek__tip"><strong>Tip:</strong> Pokud štítek budou používat lidé s iPhonem i Androidem, zapište na něj obyčejný odkaz. Ten otevřou oba systémy bez další aplikace a bez nastavování.</p>
+
+<section class="okla-clanek__row"><h2 class="okla-clanek__row-title">Flipper Zero a příslušenství</h2><ul><li><a href="/flipper-zero-multitool/">Flipper Zero kapesní multitool pro digitální protokoly</a></li><li><a href="/flipper-zero-full-set/">Flipper Zero Full Set</a></li><li><a href="/flipper-zero-wi-fi-sada/">Flipper Zero + Wi-Fi Devboard</a></li><li><a href="/flipper-zero-pouzdro/">Flipper Zero originální silikonové pouzdro</a></li><li><a href="/flipper-zero-wi-fi-devboard/">Flipper Zero Wi-Fi Devboard</a></li><li><a href="/flipper-zero-prototypovaci-desky/">Flipper Zero prototypovací desky (3 ks)</a></li></ul></section>
+
+<h2 id="stitek-na-kovu">Proč štítek nefunguje na kovu</h2>
+<p>Typická chyba: štítek nalepíte na lednici, kovovou skříňku nebo zadní stranu notebooku a telefon ho přestane číst. Nejde o vadný kus. Kovový povrch pohlcuje a deformuje magnetické pole, ze kterého si štítek bere energii, a čip se nestihne probudit.</p>
+<p>Řešením jsou štítky označené jako anti-metal nebo on-metal. Mají mezi anténou a lepidlem feritovou vrstvu, která pole od kovu odstíní. Bývají o něco silnější a dražší, ale na kovu fungují.</p>
+<p>Když anti-metal štítek po ruce nemáte, pomůže i mezera. Pár milimetrů plastu, pěny nebo silnější oboustranné pásky mezi štítkem a kovem často stačí. Vyzkoušejte to ale předem, výsledek se liší podle velikosti štítku.</p>
+<p>Podobně se chovají i kovová pouzdra telefonů nebo magnetické držáky. Když telefon v obalu štítky nečte, zkuste to bez něj.</p>
+
+<h2 id="zamceni-stitku">Uzamčení štítku: kdy ano a kdy ne</h2>
+<p>Štítky NTAG21x lze uzamknout, aby jejich obsah nikdo nepřepsal. To se hodí u štítků na veřejných místech, třeba na stole v restauraci nebo na informační tabuli. Bez zámku by kdokoli s aplikací mohl odkaz přepsat na jinou adresu.</p>
+<p>Uzamčení je ale trvalé a nevratné. Po něm už štítek nikdy nepřepíšete ani vy. Postupujte proto v tomto pořadí:</p>
+<ol>
+<li>Zapište data a vyzkoušejte je na několika telefonech, ideálně s iPhonem i Androidem.</li>
+<li>Ověřte, že odkaz vede tam, kam má, a nebude se v budoucnu měnit.</li>
+<li>Teprve potom štítek uzamkněte.</li>
+</ol>
+<p>Pokud si nejste jistí, jestli se cíl nezmění, zapište na štítek adresu, kterou ovládáte sami, a přesměrování nastavte na webu. Štítek pak můžete zamknout a obsah měnit na serveru. Čipy NTAG21x navíc umí ochranu zápisu heslem, kterou podporují některé aplikace. Ta je méně definitivní než trvalý zámek.</p>
+<p class="okla-clanek__tip"><strong>Tip:</strong> Domácí štítky pro automatizace nezamykejte. Zápis nepotřebují vůbec a případnou změnu uděláte jen v telefonu.</p>
+
+<h2 id="bezpecnost">Bezpečnost a soukromí: co jde a co ne</h2>
+<p>Běžný NFC štítek nemá žádnou ochranu proti čtení. Kdo k němu přiloží telefon, uvidí, co na něm je. Na štítek proto nepatří hesla k důležitým účtům, rodná čísla ani jiné citlivé údaje.</p>
+<p>S platebními kartami je to jinak. Bezkontaktní platba používá šifrování a při každé transakci vzniká jednorázový kryptografický údaj. Čtečkou se dá z karty přečíst například číslo karty, ale vytvořit z toho funkční kopii, se kterou by šlo platit, nelze. Obavy z toho, že vám někdo v tramvaji „zkopíruje kartu“, jsou tedy přehnané.</p>
+<p>Přístupové karty a čipy se liší podle generace. Starší systémy na 125 kHz často posílají jen pevné číslo bez šifrování. Moderní systémy na 13,56 MHz s šifrováním jsou výrazně odolnější. Pokud spravujete přístup do firmy nebo domu, je dobré vědět, jakou technologii používáte, a případně zvážit přechod na novější.</p>
+
+<figure class="okla-clanek__photo"><img src="https://cdn.myshoptet.com/usr/www.okla.cz/user/shop/big/455-9_flipper-zero-full-set---fotografie-1.jpg" alt="Flipper Zero Full Set s Wi-Fi Devboardem, microSD kartou a pouzdrem" loading="lazy" /><figcaption>Flipper Zero Full Set obsahuje Flipper Zero, Wi-Fi Devboard s modulem ESP32-S2, microSD kartu 8 GB, oranžové silikonové pouzdro a kabel USB-C.</figcaption></figure>
+
+<h2 id="flipper-zero">Flipper Zero: jak se dívá na NFC a RFID</h2>
+<p>Telefon vám ukáže obsah štítku, ale o samotném čipu toho řekne málo. Kdo chce NFC a RFID pochopit hlouběji, sáhne po specializovaném nástroji. Jedním z nejznámějších je Flipper Zero.</p>
+<p>Podle stránky produktu Flipper Zero čte, ukládá a emuluje karty 13,56 MHz i 125 kHz. Umí tedy pracovat i s přístupovými čipy, které telefon nepřečte. Uloženou kartu pak může sám předstírat u vlastní čtečky. To se hodí například k testování, jestli vámi spravovaný systém kontroluje jen pevné číslo.</p>
+<p>Nejde ale o univerzální kopírku. Stránka produktu výslovně uvádí, že většina moderních přístupových systémů a autoklíčů používá šifrování, které Flipper neobchází. Dálkové ovladače, přístupové čipy a NFC karty navíc komunikují různými způsoby, takže výsledek se liší případ od případu.</p>
+<p>Kromě NFC a RFID zvládá Flipper Zero také infračervené ovládání, iButton, Bluetooth LE a příjem signálů v pásmu Sub-GHz. Má vestavěnou baterii 2000 mAh a nabíjí se přes USB-C. Na microSD kartu (do 64 GB, v základním balení není) si ukládáte nasnímané karty a další data.</p>
+<p>Pro kutily, kteří chtějí NFC programovat sami, existují i desky s ESP32. Například LILYGO T-Embed CC1101 kombinuje podle stránky produktu procesor ESP32-S3, vysílač CC1101, čtečku NFC PN532 a infračervené rozhraní. Verze T-Embed CC1101 Plus podle své stránky čte karty 13,56 MHz typu Mifare Classic a NTAG, karty 125 kHz ale nepodporuje. V balení je i NFC štítek pro vyzkoušení čtečky. Co zařízení skutečně dělá, záleží na nahraném firmwaru.</p>
+
+<h2 id="legalita">Co je legální</h2>
+<p>Čtení vlastních štítků a karet je v pořádku. Stejně tak testování systémů, které vlastníte, nebo k jejichž testování máte písemné svolení správce. Stránka Flipperu Zero k tomu sama vyzývá.</p>
+<p>Problém nastává ve chvíli, kdy cizí kartu bez souhlasu majitele čtete, kopírujete nebo s její pomocí vstupujete tam, kam nemáte. Takové jednání může být podle trestního zákoníku postižitelné, například jako neoprávněný přístup k počítačovému systému. Jednoduché pravidlo: co není vaše, nezkoušejte.</p>
+<p>U zařízení, která vysílají v pásmu Sub-GHz, platí navíc pravidla pro vysílání v daném regionu. V Evropě jde o omezený výkon a dobu vysílání v bezlicenčních pásmech.</p>
+
+<h2 id="caste-dotazy">Časté dotazy</h2>
+<div class="okla-faq"><details><summary>Potřebuje NFC štítek baterii?</summary>
+<p>Ne. Pasivní štítek se napájí z elektromagnetického pole telefonu nebo čtečky v okamžiku přiložení. Proto vydrží roky bez údržby.</p>
+</details><details><summary>Jaký štítek koupit na odkaz na web?</summary>
+<p>Na běžnou adresu stačí NTAG213 se 144 bajty uživatelské paměti. U velmi dlouhých odkazů nebo vizitek zvolte NTAG215 nebo NTAG216.</p>
+</details><details><summary>Proč můj telefon nepřečte čip od dveří?</summary>
+<p>Pravděpodobně jde o RFID čip na 125 kHz. Telefon pracuje jen na 13,56 MHz. Druhou možností je šifrovaná karta, jejíž obsah telefon bez klíče nezobrazí.</p>
+</details><details><summary>Dá se zamčený štítek odemknout?</summary>
+<p>Ne. Trvalé uzamčení je nevratné. Pokud chcete mít možnost změny, použijte místo zámku ochranu heslem, nebo na štítek zapište adresu s přesměrováním, které ovládáte.</p>
+</details><details><summary>Můžu NFC štítek nalepit na lednici?</summary>
+<p>Obyčejný štítek na kovu nefunguje. Použijte štítek typu anti-metal s feritovou vrstvou, nebo mezi štítek a kov vložte několik milimetrů nevodivého materiálu.</p>
+</details><details><summary>Může mi někdo přes NFC zkopírovat platební kartu?</summary>
+<p>Funkční kopii, se kterou by šlo platit, ne. Bezkontaktní platby používají šifrování a jednorázové údaje pro každou transakci.</p>
+</details><details><summary>Prodává Okla.cz NFC štítky?</summary>
+<p>Ne. Okla.cz nabízí zařízení, která s NFC a RFID pracují, například Flipper Zero nebo desky LILYGO. Samotné štítky koupíte v běžných obchodech s elektronikou.</p>
+</details></div>
+
+<section class="okla-clanek__row"><h2 class="okla-clanek__row-title">Další gadgety pro kutily</h2><ul><li><a href="/lilygo-t-embed-cc1101/">LILYGO T-Embed CC1101 ESP32-S3 multitool</a></li><li><a href="/lilygo-t-embed-cc1101-plus/">LILYGO T-Embed CC1101 Plus s externími anténami</a></li><li><a href="/m5stack-cardputer-adv/">M5Stack Cardputer ADV mini počítač s klávesnicí</a></li><li><a href="/m5stack-sticks3/">M5Stack StickS3 mini IoT ovladač ESP32-S3</a></li><li><a href="/lilygo-t-deck-plus/">LILYGO T-Deck Plus kapesní komunikátor ESP32</a></li><li><a href="/lafvin-esp32-s3-starter-kit/">LAFVIN ESP32-S3-WROOM Super Starter Kit</a></li></ul></section>
+</div>
+</article>
