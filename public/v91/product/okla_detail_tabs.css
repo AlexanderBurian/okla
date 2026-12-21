@@ -38,7 +38,7 @@ html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .hidden-links
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) ul.p-detail-tabs .ok99-tab-house{display:none!important}
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) #tab-content{
     display:block!important;position:relative!important;z-index:1!important;margin:0!important;padding:30px 24px 24px!important;
-    background:#fff!important;border:0!important;border-radius:14px!important;box-shadow:none!important;
+    background:#fff!important;border:0!important;border-radius:16px!important;box-shadow:none!important;
   }
   html body #content .okla-ptabs[data-okla-active="first"]:not(#okla-pt-a#okla-pt-b#okla-pt-c) #tab-content{border-top-left-radius:0!important}
   html body #content .okla-ptabs[data-okla-active="last"]:not(#okla-pt-a#okla-pt-b#okla-pt-c) #tab-content{border-top-right-radius:0!important}

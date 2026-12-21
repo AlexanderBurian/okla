@@ -63,7 +63,10 @@
   if(!list)return;var A=window.oklaArticles,by={};
   list.forEach(function(x){by[x.href]=x});
   cards.forEach(function(card){
-   var x=by[card.getAttribute('data-href')];if(!x)return;
+   var x=by[card.getAttribute('data-href')];
+   /* a shop page (O nás) is not an article: it gets the About page's own workshop photo */
+   if(!x&&card.getAttribute('data-href')==='/o-nas/')x={img:base+'v91/img/about/okla-workshop.webp'};
+   if(!x)return;
    var img=card.querySelector('img');if(x.img&&img.getAttribute('src')!==x.img){img.onload=function(){img.classList.add('is-in')};img.src=x.img}
    card.querySelector('.okla-sr-art__cat').textContent=x.label||'';
    card.querySelector('.okla-sr-art__desc').textContent=A&&A.shorten?A.shorten(x.desc,150):(x.desc||'');

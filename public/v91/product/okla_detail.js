@@ -582,10 +582,21 @@ function productActions(buy,micro){
  function build(group,heading,list){
   var g=el('div',group.className.replace(/\bokla-[\w-]+\b/g,'').replace(/\s+/g,' ').trim());
   g.setAttribute('data-okla-six','');
-  /* a short fitting list stays short: no copies of the same cards to fill the row */
-  g.setAttribute('data-okla-noloop','');
   list.forEach(function(c){var card=cardFrom(c.html);if(card)g.appendChild(card)});
+  pad(g);
   return g;
+ }
+ /* the row is always full and always endless (owner, 2026-12-21): a short list is repeated until there are more cards
+    than fit, so the arrows always move it round; the repeats are hidden from screen readers */
+ function pad(g){
+  var real=[].filter.call(g.children,function(c){return c.classList.contains('product')});
+  if(!real.length)return;
+  for(var n=real.length,i=0;n<7;i++,n++){
+   var k=real[i%real.length].cloneNode(true);k.setAttribute('data-okla-clone','1');k.setAttribute('aria-hidden','true');
+   k.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});
+   k.querySelectorAll('a,button,input,select,textarea').forEach(function(x){x.setAttribute('tabindex','-1')});
+   g.appendChild(k);
+  }
  }
  function swap(heading,group,list){
   var old=heading.nextElementSibling;if(!old||!old.classList.contains('okla-slider-shell')||!list.length)return;
@@ -613,7 +624,7 @@ function productActions(buy,micro){
   [].slice.call(group.children).forEach(function(c){if(!c.classList.contains('product'))return;var a=c.querySelector('a.name')||c.querySelector('a.image');if(a&&!fit(pathOf(a.getAttribute('href'))))c.remove()});
   var proto=group.cloneNode(false);
   var related=[].filter.call(group.children,function(c){return c.classList.contains('product')}).map(function(c){var a=c.querySelector('a.name')||c.querySelector('a.image');return {url:a?pathOf(a.getAttribute('href')):'',html:c.outerHTML}});
-  group.setAttribute('data-okla-six','');group.setAttribute('data-okla-noloop','');
+  group.setAttribute('data-okla-six','');pad(group);
   try{window.__oklaSliderFor(group,heading)}catch(e){}
   var full=null;
   function recommended(){
