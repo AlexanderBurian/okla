@@ -69,24 +69,6 @@ html body.type-category #content #products.products-page>.product>.p .p-code:not
 /* the price sits on the same middle line as "Do košíku" beside it (its box is as tall as the button; the number was at its top) */
 html body.type-category #content #products.products-page>.product>.p .prices .price-final:not(#ocx-0#ocx-1#ocx-2#ocx-3#ocx-4#ocx-5#ocx-6#ocx-7#ocx-8#ocx-9#ocx-10#ocx-11#ocx-12#ocx-13#ocx-14#ocx-15#ocx-16#ocx-17#ocx-18#ocx-19#ocx-20#ocx-21){display:flex!important;align-items:center!important;align-self:center!important;height:auto!important;position:relative!important;top:2px!important}
 
-/* the category banner, Best Buy's way (owner, 2026-12-21): a flat deep navy card with rounded corners inside the title
-   island, the headline in two tones (its first sentence in the accent), one bold line, a white outlined button, and
-   the best sellers on the right (okla_category_seo.js cuts them out and stands them on an invisible floor). PC only. */
-html body.type-category #content #okla-catban{position:relative!important;display:grid!important;grid-template-columns:minmax(0,50%) minmax(0,1fr)!important;align-items:center!important;min-height:240px!important;margin:18px 0!important;padding:32px 40px!important;border:0!important;border-radius:16px!important;overflow:hidden!important;box-shadow:none!important;color:#fff!important;background:radial-gradient(60% 90% at 78% 60%,#1a3f9e 0%,rgba(26,63,158,0) 70%),#0b1f5c!important}
-html body.type-category #content #okla-catban .okla-catban__tx{position:relative!important;z-index:5!important;min-width:0!important;max-width:520px!important}
-html body.type-category #content #okla-catban .okla-catban__h{margin:0 0 10px!important;padding:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:800 32px/1.15 "Open Sans",Arial,sans-serif!important;letter-spacing:-.01em!important;text-align:left!important;text-wrap:balance!important;text-shadow:none!important}
-html body.type-category #content #okla-catban .okla-catban__acc{color:#7fdcff!important;-webkit-text-fill-color:#7fdcff!important}
-html body.type-category #content #okla-catban .okla-catban__l{margin:0!important;padding:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:600 16px/1.45 "Open Sans",Arial,sans-serif!important;text-align:left!important}
-html body.type-category #content #okla-catban .okla-catban__btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;height:44px!important;margin:22px 0 0!important;padding:0 22px!important;border:2px solid #fff!important;border-radius:6px!important;background:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 15px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;box-shadow:none!important;transition:none!important}
-html body.type-category #content #okla-catban .okla-catban__btn:is(:hover,:focus){background:rgba(255,255,255,.12)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important}
-html body.type-category #content #okla-catban .okla-catban__btn:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
-html body.type-category #content #okla-catban .okla-catban__stage{position:absolute!important;top:0!important;right:0!important;bottom:0!important;width:52%!important;z-index:2!important;overflow:hidden!important;pointer-events:none!important}
-html body.type-category #content #okla-catban .okla-catban__pod{position:absolute!important;left:6%!important;bottom:-70px!important;display:block!important;width:88%!important;max-width:none!important;height:auto!important;margin:0!important;visibility:hidden!important;pointer-events:none!important}
-html body.type-category #content #okla-catban .okla-catban__pic{position:absolute!important;z-index:6;display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;line-height:0!important;pointer-events:auto!important}
-html body.type-category #content #okla-catban .okla-catban__pic:not(.is-ready){display:none!important}
-html body.type-category #content #okla-catban .okla-catban__img{position:relative!important;z-index:1!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;filter:drop-shadow(0 10px 18px rgba(0,8,40,.45))!important}
-html body.type-category #content #okla-catban .okla-catban__shadow{display:none!important}
-@media(max-width:991px){html body.type-category #content #okla-catban{display:none!important}}
 
 
 /* --- the listing's proportions as Alza draws them (measured on its listing, 2026-12): the photo square and as wide as

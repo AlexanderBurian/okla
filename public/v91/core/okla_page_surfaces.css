@@ -698,14 +698,14 @@
  }
 }
 
-/* A brand's banner (okla_brand_page.js), PC and tablets: the homepage promo's composition and finish - a large stage with
+/* The category and brand banner (okla_category_seo.js, window.oklaTwoCardBanner), PC and tablets: the homepage promo's composition and finish - a large stage with
    the lead product under a soft top light, its copy on the left (brand, two-tone kicker, one sentence, outlined button),
    and a white card with the second product centred under its copy. The products' own photos are on white, so the stage is
    a light studio (the photo blends into it), not a dark one. Phones: none (as the category banner). */
 @layer okla-page-surfaces {
  .okla-brandban {display:none}
  @media(min-width:768px) {
-  body.okla-brand-page #content .okla-brandban {display:block!important;margin:6px 0 22px!important;font-family:"Open Sans",Arial,sans-serif!important}
+  body.type-category #content .okla-brandban {display:block!important;margin:6px 0 22px!important;font-family:"Open Sans",Arial,sans-serif!important}
   .okla-brandban * {box-sizing:border-box}
   .okla-brandban__grid {display:grid!important;grid-template-columns:minmax(0,1.48fr) minmax(300px,1fr)!important;gap:16px!important}
   .okla-brandban__card {position:relative!important;isolation:isolate!important;min-width:0!important;height:440px!important;overflow:hidden!important;border-radius:16px!important;margin:0!important}
