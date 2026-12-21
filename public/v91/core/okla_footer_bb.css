@@ -30,7 +30,7 @@ html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow .okla-pay:not(#of
 html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow .okla-pay__item--carrier:not(#ofb-a#ofb-b#ofb-c){width:auto!important;min-width:0!important;padding:0 4px!important;border:0!important;background:transparent!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow img.okla-carrier:not(#ofb-a#ofb-b#ofb-c){display:block!important;width:auto!important;height:20px!important;max-width:none!important;margin:0!important}
 html body #okla-footer-shell[data-okla-bb] #okla-footer-payrow img.okla-carrier--zasilkovna:not(#ofb-a#ofb-b#ofb-c){height:19px!important}
-html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c){border:0!important;border-top:1px solid var(--oks-line,#e6ebf2)!important;box-shadow:none!important}
+html body #okla-footer-shell[data-okla-bb] .footer-bottom:not(#ofb-a#ofb-b#ofb-c){border:0!important;box-shadow:none!important}
 html body #signature:not(#ofb-a#ofb-b#ofb-c) a{display:none!important}
 html body #signature:not(#ofb-a#ofb-b#ofb-c){width:0!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;font-size:0!important}
 

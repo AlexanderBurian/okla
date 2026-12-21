@@ -17,6 +17,12 @@
   });
   var delivery=document.querySelector('h2.order-delivery');
   if(delivery)delivery.textContent='Zvolte způsob doručení';
+  /* the cart's way back says only "Zpět", as in the order steps (owner, 2026-12-21); the shop's long label is swapped
+     in whichever language it already stands, so this and the translation never undo each other */
+  var shortBack={'Zpět do obchodu':'Zpět','Späť do obchodu':'Späť','Back to the shop':'Back','Vissza az üzletbe':'Vissza'};
+  document.querySelectorAll('.next-step-back .continue-shopping').forEach(function(span){
+   var s=shortBack[span.textContent.trim()];if(s)span.textContent=s;
+  });
  }
 
  function syncCartTotal(){
