@@ -622,10 +622,14 @@
  @media(min-width:992px) {
   /* on the white page the side panel is a box with a thin outline, like Best Buy's filters */
   body:is(.type-category,.type-manufacturer-detail) #content-wrapper aside.sidebar-left .sidebar-inner {background:#fff!important;border:1px solid #dfe3e8!important;border-radius:var(--okla-r)!important;box-shadow:none!important}
+  /* and it stays on screen while the products scroll by, scrolling on its own when it is taller than the window (Best Buy) */
+  body:is(.type-category,.type-manufacturer-detail) #content-wrapper aside.sidebar-left {position:sticky!important;top:16px!important}
+  body:is(.type-category,.type-manufacturer-detail) #content-wrapper aside.sidebar-left .sidebar-inner {max-height:calc(100vh - 32px)!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c5cbd5 transparent}
   /* on the white page the title block and the listing follow each other closely, as on Best Buy */
   body.type-category #content .category-top {padding-bottom:4px!important;margin-bottom:0!important}
   body.type-category #content .category-content-wrapper {margin-top:0!important}
-  body.type-category #content #category-header {padding-top:8px!important}
+  /* the row with the chips and the sorting stays at the top of the window while the products scroll (Best Buy) */
+  body.type-category #content #category-header {padding-top:8px!important;position:sticky!important;top:0!important;z-index:20!important;background:#fff!important;border-bottom:1px solid #e6e9ee!important;margin-bottom:12px!important}
   body.type-category #content .category-top > .okla-cat-crumbs {display:block!important;width:auto!important;max-width:none!important;margin:0 0 10px!important;padding:0!important;background:none!important}
   body.type-category #content .okla-cat-crumbs .breadcrumbs {display:flex!important;flex-wrap:wrap!important;gap:0 6px!important;margin:0!important;padding:0!important;font:400 14px/1.4 "Open Sans",Arial,sans-serif!important;color:#1d2733!important}
   body.type-category #content .okla-cat-crumbs a {color:var(--oks-blue,#0859d8)!important;text-decoration:none!important}

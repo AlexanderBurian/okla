@@ -1,7 +1,7 @@
 /* OKLA – PC category pages: the left column as on the big marketplaces. Under "Kategorie" a "Filtry" panel built from the
    shop's own filters, so every choice really filters (each one is a plain link to the filtered listing - the shop's
    own address for it): quick picks, then sections that fold - Typ (the category's subcategories), Dostupnost (in stock, with its count), Značka (the
-   category's brands with their counts, the first five and "Více"), Cena (shown first: a slider, from - to with a magnifier button, and three price bands worked out
+   category's brands with their counts, the first five and "Více"), every parameter filter the shop has for the category, Cena (shown first: a slider, from - to with a magnifier button, and three price bands worked out
    from the category's own cheapest and dearest product). At the end of the column a few links that help with a
    purchase, as on the big shops. The shop's own filter box and "Top 10 produktů" are not shown (okla_cat_facets.css).
    Phones have no left column. */
@@ -51,14 +51,20 @@
   var old=document.getElementById('okla-facets');if(old)old.remove();
 
   var stock=filters.querySelector('input[data-filter-code="stock"]');
-  var brands=[].slice.call(filters.querySelectorAll('input[data-filter-code="manufacturerId"]')).map(function(i){
+  function opts(root,sel){return [].slice.call(root.querySelectorAll(sel)).map(function(i){
    var lab=filters.querySelector('label[for="'+CSS.escape(i.id)+'"]'),c=lab&&lab.querySelector('.filter-count');
    var name=lab?lab.textContent.replace(c?c.textContent:'','').replace(/ /g,' ').trim():i.value;
    return {name:name,count:c?num(c.textContent):null,url:i.getAttribute('data-url'),on:i.checked};
-  }).filter(function(x){return x.url&&!/^n\/?a$/i.test(x.name)});
+  }).filter(function(x){return x.url&&!/^n\/?a$/i.test(x.name)})}
+  var brands=opts(filters,'input[data-filter-code="manufacturerId"]');
+  /* the shop's own filters by the products' parameters (Shoptet: Produkty > Parametry, "filtrovací"): Typ, Napájení,
+     Displej, Připojení… - each a section of its own, in the shop's order */
+  var params=[].slice.call(filters.querySelectorAll('.filter-section-parametric')).map(function(sec){
+   var h=sec.querySelector('h4');return {title:h?h.textContent.replace(/\s+/g,' ').trim():'',list:opts(sec,'input[data-filter-code="pv"]')};
+  }).filter(function(p){return p.title&&p.list.length});
   var catMin=num((document.getElementById('categoryMinValue')||{}).textContent),catMax=num((document.getElementById('categoryMaxValue')||{}).textContent);
   var q=new URL(location.href).searchParams,curMin=q.has('priceMin')?+q.get('priceMin'):null,curMax=q.has('priceMax')?+q.get('priceMax'):null;
-  var filtered=(stock&&stock.checked)||brands.some(function(x){return x.on})||curMin!=null;
+  var filtered=(stock&&stock.checked)||brands.some(function(x){return x.on})||params.some(function(p){return p.list.some(function(x){return x.on})})||curMin!=null;
   /* the price bands come from the whole category (the shop gives the filtered listing's range once a filter is on):
      remembered from the unfiltered page for this visit */
   var base=location.pathname.replace(/strana-\d+\/?$/,'').replace(/:[^/]+\/$/,'/'),key='okla-fac-range:'+base;
@@ -132,10 +138,10 @@
    s1.body.appendChild(option(stock.getAttribute('data-url'),'Na skladě',lab?num((lab.querySelector('.filter-count')||{}).textContent):null,stock.checked));
    box.appendChild(s1.s);
   }
-  if(manyBrands){
-   var s2=section('Značka',true),SHOW=5;
-   brands.forEach(function(x,i){var o=option(x.url,x.name,x.count,x.on);
-    /* nothing to show with this brand under the other filters: greyed, not a link */
+  function listSection(title,list){
+   var s2=section(title,true),SHOW=5;
+   list.forEach(function(x,i){var o=option(x.url,x.name,x.count,x.on);
+    /* nothing to show with this choice under the other filters: greyed, not a link */
     if(x.count===0&&!x.on){o.classList.add('is-empty');o.removeAttribute('href');o.setAttribute('aria-disabled','true')}
     if(i>=SHOW&&!x.on)o.classList.add('is-more');s2.body.appendChild(o)});
    var hidden=s2.body.querySelectorAll('.is-more').length;
@@ -146,6 +152,8 @@
    }
    box.appendChild(s2.s);
   }
+  if(manyBrands)listSection('Značka',brands);
+  params.forEach(function(p){if(p.list.length>1||p.list[0].on)listSection(p.title,p.list)});
   /* any filter on: one link back to the whole category */
   if(filtered){
    var clear=el('a','okla-facets__clear','Zrušit všechny filtry');
