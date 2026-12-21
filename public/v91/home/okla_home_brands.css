@@ -63,9 +63,8 @@ html body.type-category #content #okla-brands-v1 .okla-brands__shell>.okla-slide
 /* the logos run on to the right edge of the white card (the row is cut there, not 24 px inside it) */
 @layer okla-brands-edge{
  html body.type-index #content #okla-brands-v1{overflow-x:clip!important}
- html body.type-index #okla-brands-v1 .okla-brands__viewport{width:auto!important;max-width:none!important;margin-right:-24px!important}
- /* PC: on the left as well - the row is cut at the card's white edge, the first logo still starts under the title */
- @media(min-width:768px){html body.type-index #okla-brands-v1 .okla-brands__viewport{margin-left:-24px!important;padding-left:24px!important}}
+ @media(max-width:767px){html body.type-index #okla-brands-v1 .okla-brands__viewport{width:auto!important;max-width:none!important;margin-right:-24px!important}}
+ /* PC and tablets: the row stays inside the card, centred (see okla-brands-center below) */
 }
 
 /* PC and tablets: the logo row sits centred in the card, the same room on the left and the right, and exactly
