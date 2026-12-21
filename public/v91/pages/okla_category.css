@@ -191,11 +191,13 @@ html body.okla-brand-page #content#content .manufacturerDetail:not(#obp1#obp2#ob
 html body.okla-brand-page #content#content .manufacturerDetail:not(#obp1#obp2#obp3#obp4#obp5#obp6#obp7#obp8#obp9#obp10#obp11#obp12#obp13#obp14#obp15#obp16#obp17#obp18#obp19#obp20#obp21#obp22#obp23#obp24#obp25#obp26#obp27#obp28#obp29#obp30){padding-bottom:8px!important}
 @media (min-width:992px){
   html body.okla-brand-page #content#content .manufacturerDetail:not(#obp1#obp2#obp3#obp4#obp5#obp6#obp7#obp8#obp9#obp10#obp11#obp12#obp13#obp14#obp15#obp16#obp17#obp18#obp19#obp20#obp21#obp22#obp23#obp24#obp25#obp26#obp27#obp28#obp29#obp30) h1.category-title{font-size:36px!important;line-height:1.2!important;margin:8px 0 12px!important}
-  html body.okla-brand-page #content#content #products.products:not(#obp1#obp2#obp3#obp4#obp5#obp6#obp7#obp8#obp9#obp10#obp11#obp12#obp13#obp14#obp15#obp16#obp17#obp18#obp19#obp20#obp21#obp22#obp23#obp24#obp25#obp26#obp27#obp28#obp29#obp30){grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  /* The manufacturer listing shares the content row with Shoptet's native sidebar. Three columns keep the same
+     readable card width as a category page instead of squeezing the old full-width five-column grid. */
+  html body.okla-brand-page #content#content #products.products:not(#obp1#obp2#obp3#obp4#obp5#obp6#obp7#obp8#obp9#obp10#obp11#obp12#obp13#obp14#obp15#obp16#obp17#obp18#obp19#obp20#obp21#obp22#obp23#obp24#obp25#obp26#obp27#obp28#obp29#obp30){grid-template-columns:repeat(3,minmax(0,1fr))!important}
   html body.okla-brand-page #content#content #products.products:not(#obp1#obp2#obp3#obp4#obp5#obp6#obp7#obp8#obp9#obp10#obp11#obp12#obp13#obp14#obp15#obp16#obp17#obp18#obp19#obp20#obp21#obp22#obp23#obp24#obp25#obp26#obp27#obp28#obp29#obp30)>.product{width:auto!important;max-width:none!important;min-width:0!important}
 }
 @media (min-width:992px) and (max-width:1199px){
-  html body.okla-brand-page #content#content #products.products:not(#obp1#obp2#obp3#obp4#obp5#obp6#obp7#obp8#obp9#obp10#obp11#obp12#obp13#obp14#obp15#obp16#obp17#obp18#obp19#obp20#obp21#obp22#obp23#obp24#obp25#obp26#obp27#obp28#obp29#obp30){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  html body.okla-brand-page #content#content #products.products:not(#obp1#obp2#obp3#obp4#obp5#obp6#obp7#obp8#obp9#obp10#obp11#obp12#obp13#obp14#obp15#obp16#obp17#obp18#obp19#obp20#obp21#obp22#obp23#obp24#obp25#obp26#obp27#obp28#obp29#obp30){grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 
 /* Brand page, PC: the word about the brand with a product photo on its right; the product grid reaches both edges of

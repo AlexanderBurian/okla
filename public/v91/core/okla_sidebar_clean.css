@@ -40,6 +40,11 @@
   /* the page's content: an island with the same edge */
   html:not(.okla-acc-center) body #content-wrapper .content-wrapper-in:has(>aside.sidebar-left)>main#content:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){flex:1 1 auto!important;min-width:0!important;padding-bottom:24px!important;border:1px solid var(--oks-line,#e6ebf2)!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important}
 
+  /* Brand hero touches the content island's edge exactly. The island does the clipping, so both top corners use the
+     same 14px curve and the dark hero cannot leave one-pixel white seams along the top or either side. */
+  html:not(.okla-acc-center) body.type-manufacturer-detail.okla-brand-page #content-wrapper .content-wrapper-in:has(>aside.sidebar-left)>main#content:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){overflow:hidden!important}
+  html:not(.okla-acc-center) body.type-manufacturer-detail.okla-brand-page #content#content .okla-bp-hero:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){margin:-1px -1px 22px!important;border-radius:14px 14px 0 0!important}
+
   /* categories: full-width rows with the photo (drawn straight at its size, not scaled up afterwards, so it stays sharp;
      the photos have a transparent margin of their own, hence the larger picture in the 40px slot); the open one on a
      soft grey with its name in blue */
@@ -107,4 +112,3 @@
   html body.type-category .okla-side-art--left:not(#oksa-x#oksa-y){transform-origin:top right!important}
   html body.type-category .okla-side-art--right:not(#oksa-x#oksa-y){transform-origin:top center!important}
 }
-
