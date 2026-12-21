@@ -33,13 +33,20 @@
   var sec=el('section','okla-brandban');sec.setAttribute('aria-label',o.label||o.title||'');
   var stage=el('article','okla-brandban__card okla-brandban__card--stage'),copy=el('div','okla-brandban__copy');
   copy.append(el('h2','okla-brandban__brand',o.title));
+  /* o.photo: a stock photo that only illustrates the category fills the card (not a product of ours), the copy in
+     white over a dark fade, the button opening the category's best sellers; without it the lead product stands on
+     the light stage */
+  var ph=o.photo,k=ph?o.kicker:{hot:o.lead.name,cool:o.lead.price?' · '+o.lead.price:''},href=ph?o.href:o.lead.href;
   var kick=el('p','okla-brandban__kicker');
-  kick.append(el('span','okla-brandban__kicker-hot',o.lead.name),el('span','okla-brandban__kicker-cool',o.lead.price?' · '+o.lead.price:''));
+  kick.append(el('span','okla-brandban__kicker-hot',k.hot),el('span','okla-brandban__kicker-cool',k.cool||''));
   copy.append(kick);
   if(o.text)copy.append(el('p','okla-brandban__text',o.text));
-  var cta=el('a','okla-brandban__cta',o.view||'Zobrazit produkt');cta.href=o.lead.href;copy.append(cta);
-  var fig=el('a','okla-brandban__stage');fig.href=o.lead.href;fig.setAttribute('aria-label',o.lead.name);
-  var im=el('img','okla-brandban__img');im.src=o.lead.img;im.alt=o.lead.name;im.decoding='async';fig.append(im);
+  var cta=el('a','okla-brandban__cta',o.view||'Zobrazit produkt');cta.href=href;copy.append(cta);
+  var fig=el('a','okla-brandban__stage');fig.href=href;fig.setAttribute('aria-label',ph?o.title:o.lead.name);
+  var im=el('img',ph?'okla-brandban__photo':'okla-brandban__img');
+  if(ph){stage.classList.add('okla-brandban__card--photo');im.src=ph+'?auto=format&fit=crop&w=900&h=560&q=80';im.srcset=ph+'?auto=format&fit=crop&w=900&h=560&q=80 900w,'+ph+'?auto=format&fit=crop&w=1400&h=870&q=80 1400w,'+ph+'?auto=format&fit=crop&w=1800&h=1120&q=78 1800w';im.sizes='(min-width:1200px) 720px,60vw';im.alt=''}
+  else{im.src=o.lead.img;im.alt=o.lead.name}
+  im.decoding='async';fig.append(im);
   stage.append(copy,fig);
   var side=el('article','okla-brandban__card okla-brandban__card--side'),sc=el('div','okla-brandban__side-copy');
   var by=el('p','okla-brandban__side-brand');by.append(document.createTextNode(o.title+' '),el('em','',o.em||'na Okle'));
@@ -56,10 +63,22 @@
  var b=document.body;
  if(!b||!/(^|\s)type-category(\s|$)/.test(b.className)||/(^|\s)type-manufacturer-detail(\s|$)/.test(b.className))return;
  var L={
-  cs:{view:'Zobrazit produkt',buy:'Kup teď',from:'již za',em:'na Okle'},
-  sk:{view:'Zobraziť produkt',buy:'Kúp teraz',from:'už za',em:'na Okle',line:function(p){return 'Už od '+p+'.'}},
-  en:{view:'View product',buy:'Shop now',from:'now',em:'at Okla',line:function(p){return 'From '+p+'.'}},
-  hu:{view:'Megnézem',buy:'Vásárolj most',from:'',em:'az Oklán',line:function(p){return 'Már '+p+'-tól.'}}
+  cs:{view:'Nejprodávanější',prod:'Zobrazit produkt',buy:'Kup teď',from:'již za',em:'na Okle',n:function(n){return n+' '+(n===1?'produkt':n<5?'produkty':'produktů')+' na Okle'}},
+  sk:{view:'Najpredávanejšie',prod:'Zobraziť produkt',buy:'Kúp teraz',from:'už za',em:'na Okle',line:function(p){return 'Už od '+p+'.'},n:function(n){return n+' '+(n===1?'produkt':n<5?'produkty':'produktov')+' na Okle'}},
+  en:{view:'Best sellers',prod:'View product',buy:'Shop now',from:'now',em:'at Okla',line:function(p){return 'From '+p+'.'},n:function(n){return n+' product'+(n===1?'':'s')+' at Okla'}},
+  hu:{view:'Legnépszerűbbek',prod:'Megnézem',buy:'Vásárolj most',from:'',em:'az Oklán',line:function(p){return 'Már '+p+'-tól.'},n:function(n){return n+' termék az Oklán'}}
+ };
+ /* stock photos (Unsplash, free licence) that illustrate each category; they show no product we sell */
+ var U='https://images.unsplash.com/';
+ var PHOTO={
+  'flipper-zero':'photo-1550751827-4bd374c3f58b','merici-pristroje':'photo-1619345371662-fccc15cc4814','multimetry':'photo-1564942513760-da4dc8da3d47',
+  'dalkomery':'photo-1670511146782-8f52c5a7bd08','infracervene-teplomery':'photo-1765410847873-a9bee6e4ddbf','vlhkomery':'photo-1578653038026-f06c760f1833',
+  'anemometry':'photo-1723899550888-f2be8e4ea094','tloustkomery':'photo-1564901523975-b18a3eb1d11f','kvalita-vody':'photo-1488642945284-f5b65425f15a',
+  'mikroskopy':'photo-1572884267966-02340ebc90ac','endoskopy':'photo-1607472586893-edb57bdc0e39','endoskopy-s-displejem':'photo-1607472586893-edb57bdc0e39',
+  'wifi-endoskopy':'photo-1607472586893-edb57bdc0e39','vyvojove-desky':'photo-1592659762303-90081d34b277','esp32':'photo-1592659762303-90081d34b277',
+  'multitooly':'photo-1581090466619-e945d2e2980e','lora-moduly':'photo-1610457642191-05328cdf34ff','pocitacove-prislusenstvi':'photo-1603481588273-2f908a9a7a1b',
+  'usb-adaptery':'photo-1619459072761-496c0812331b','termotiskarny':'photo-1781899710894-f9ecfea088f3','chytra-elektronika':'photo-1519558260268-cde7e03a0152',
+  'chytre-bryle':'photo-1562330744-0e81c1e9dd88','autoelektronika':'photo-1562618817-253b06cf2b6e'
  };
  function lang(){var l=(document.documentElement.getAttribute('lang')||'cs').toLowerCase();try{var o=localStorage.getItem('okla-lang');if(o)l=o}catch(e){}return l.slice(0,2)}
  var base=location.pathname.replace(/strana-\d+\/?$/,'').replace(/:[^/]+\/$/,'/');
@@ -106,7 +125,9 @@
    });
    var box=nat.parentNode;box.removeChild(nat);if(!box.children.length&&!box.textContent.trim())box.parentNode.removeChild(box);
   }else if(price){text=S.line?S.line(price):'Již od '+price+'.'}
-  var sec=window.oklaTwoCardBanner({label:name,title:name,text:text,lead:data.picks[0],second:data.picks[1],view:S.view,buy:S.buy,from:S.from,em:S.em});
+  var slug=base.replace(/\/$/,'').split('/').pop(),ph=PHOTO[slug];
+  var sec=window.oklaTwoCardBanner({label:name,title:name,text:text,lead:data.picks[0],second:data.picks[1],buy:S.buy,from:S.from,em:S.em,
+   photo:ph?U+ph:'',href:base+'?order=bestseller',kicker:{hot:S.n(data.total),cool:''},view:ph?S.view:S.prod});
   sec.id='okla-catban';
   return sec;
  }

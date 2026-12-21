@@ -733,6 +733,18 @@
     background:radial-gradient(ellipse at center,rgba(10,16,28,.28) 0%,rgba(10,16,28,.10) 45%,transparent 72%)!important;filter:blur(5px)!important;pointer-events:none!important}
   .okla-brandban__img {display:block!important;max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain!important;mix-blend-mode:multiply!important;margin:0!important}
   /* (the photos blend into the card: no stacking context between a photo and its card) */
+  /* categories: a stock photo fills the card, a dark fade from the left carries the white copy (Best Buy's two-tone
+     headline, outlined white button) */
+  .okla-brandban__card--photo {background:#0b1320!important;color:#fff!important}
+  .okla-brandban__card--photo::before {content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+    background:linear-gradient(90deg,rgba(7,12,22,.90) 0%,rgba(7,12,22,.74) 30%,rgba(7,12,22,.30) 58%,rgba(7,12,22,0) 80%),linear-gradient(0deg,rgba(7,12,22,.35) 0%,rgba(7,12,22,0) 40%)!important}
+  .okla-brandban__card--photo .okla-brandban__stage {inset:0!important;width:auto!important;display:block!important}
+  .okla-brandban__card--photo .okla-brandban__stage::after {content:none!important}
+  .okla-brandban__photo {position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;display:block!important;margin:0!important}
+  .okla-brandban__card--photo .okla-brandban__brand {color:#fff!important}
+  .okla-brandban__card--photo .okla-brandban__kicker-hot {color:#8ec5ff!important}
+  .okla-brandban__card--photo .okla-brandban__text {color:rgba(255,255,255,.9)!important}
+  .okla-brandban__card--photo .okla-brandban__cta {border-color:#fff!important;color:#fff!important}
   /* the white card */
   .okla-brandban__card--side {background:#fff!important;border:1px solid #e3e6ea!important;color:#1d1d1f!important;text-align:center!important}
   .okla-brandban__side-copy {position:relative!important;z-index:3!important;width:84%!important;margin:0 auto!important;padding-top:30px!important;display:flex!important;flex-direction:column!important;align-items:center!important}
