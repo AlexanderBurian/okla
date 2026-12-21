@@ -3,13 +3,15 @@
 .okla-search-overlay{position:fixed;inset:0;z-index:9990;background:rgba(6,14,28,.18);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .62s cubic-bezier(.45,0,.25,1),-webkit-backdrop-filter .62s cubic-bezier(.45,0,.25,1),backdrop-filter .62s cubic-bezier(.45,0,.25,1),visibility 0s linear .62s}
 /* Only the open layer takes clicks, so a click right after closing reaches the page while the blur fades out. */
 html.okla-search-open .okla-search-overlay{opacity:1;visibility:visible;pointer-events:auto;-webkit-backdrop-filter:blur(3px)}
-/* The header is a layer of its own (z-index 800), so the field inside it could not rise above the page's blur and was
-   blurred too. While the search is open the header comes above the blur and blurs itself with the same veil drawn
-   over its own content (logo, icons, category bar); the field and its suggestions sit above that veil, sharp. */
+/* At the top of the page the header drops its own layer while the search is open, so the one page veil (blur + dim)
+   covers the header exactly like the rest of the page - one even blur, no second veil adding up over the header's
+   see-through top fade; only the field and its suggestions (z-index 9992) sit above it, sharp. Once scrolled, the
+   sticky header still needs its own layer, so there it comes above the veil and draws the same veil over itself. */
 @media(min-width:992px){
-  html.okla-search-open body #header#header{z-index:9993!important}
   body #header#header::after{content:""!important;position:absolute!important;inset:0!important;z-index:9990!important;display:block!important;background:rgba(6,14,28,.18)!important;-webkit-backdrop-filter:blur(0)!important;backdrop-filter:blur(0)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .62s cubic-bezier(.45,0,.25,1),-webkit-backdrop-filter .62s cubic-bezier(.45,0,.25,1),backdrop-filter .62s cubic-bezier(.45,0,.25,1),visibility 0s linear .62s!important}
-  html.okla-search-open body #header#header::after{opacity:1!important;visibility:visible!important;-webkit-backdrop-filter:blur(3px)!important;transition:opacity .62s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter .62s cubic-bezier(.22,1,.36,1),backdrop-filter .62s cubic-bezier(.22,1,.36,1),visibility 0s!important}
+  html.okla-search-open.okla-desktop-sticky body #header#header::after{opacity:1!important;visibility:visible!important;-webkit-backdrop-filter:blur(3px)!important;transition:opacity .62s cubic-bezier(.22,1,.36,1),-webkit-backdrop-filter .62s cubic-bezier(.22,1,.36,1),backdrop-filter .62s cubic-bezier(.22,1,.36,1),visibility 0s!important}
+  html.okla-search-open body #header#header{z-index:auto!important}
+  html.okla-search-open.okla-desktop-sticky body #header#header{z-index:9993!important}
   html.okla-search-open body #header#header .search{position:relative!important;z-index:9992!important}
 }
 html.okla-search-open body #header .search-whisperer{display:none!important}
