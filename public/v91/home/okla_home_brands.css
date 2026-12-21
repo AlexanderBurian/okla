@@ -67,3 +67,15 @@ html body.type-category #content #okla-brands-v1 .okla-brands__shell>.okla-slide
  /* PC: on the left as well - the row is cut at the card's white edge, the first logo still starts under the title */
  @media(min-width:768px){html body.type-index #okla-brands-v1 .okla-brands__viewport{margin-left:-24px!important;padding-left:24px!important}}
 }
+
+/* PC and tablets: the logo row sits centred in the card, the same room on the left and the right, and exactly
+   six (tablets four) logos fill it, none cut at the edge */
+@layer okla-brands-center{@media(min-width:768px){
+ html body #content #okla-brands-v1 .okla-brands__viewport{width:100%!important;margin:0!important;padding:6px 0!important;scroll-padding:0!important}
+ html body #content #okla-brands-v1 .okla-brands__track{--okla-brands-gap:24px;gap:var(--okla-brands-gap)!important}
+ html body #content #okla-brands-v1 .okla-brands__item{flex:0 0 calc((100% - 5 * var(--okla-brands-gap)) / 6)!important}
+}
+@media(min-width:768px) and (max-width:991px){
+ html body #content #okla-brands-v1 .okla-brands__track{--okla-brands-gap:18px}
+ html body #content #okla-brands-v1 .okla-brands__item{flex-basis:calc((100% - 3 * var(--okla-brands-gap)) / 4)!important}
+}}
