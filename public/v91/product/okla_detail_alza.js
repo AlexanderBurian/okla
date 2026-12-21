@@ -117,3 +117,48 @@
  var tries=0;
  (function run(){build();if(++tries<40)setTimeout(run,150)})();
 })();
+/* PC: the buying items (card, variants or recommendations, cart, benefits, actions) in their own column
+   (.okla-buycol > .okla-buycard, styled in okla_page_surfaces.css), so the left island ends with its own content and the
+   buy card runs down beside the product sections, like Best Buy. Phones keep the items where they are. */
+(function(){
+ var SEL='.okla-bbox,.okla-var,.okla-xsell,.add-to-cart,.ok86-benefits,.okla-product-compact-actions';
+ var mq=window.matchMedia('(min-width:992px)'),col=null,card=null,obs=null,ro=null;
+ function info(){return document.querySelector('.p-detail .p-info-wrapper')}
+ function gather(){
+  var w=info();if(!w||!card)return;
+  [].forEach.call(w.querySelectorAll(SEL),function(n){
+   var p=n.parentElement;
+   if(n.closest('.okla-buycard')||!(p===w||p.classList.contains('okla-about')))return;
+   card.appendChild(n);
+  });
+ }
+ /* how far the buy card reaches below the left island: the sections' right rail starts that much lower */
+ function over(){
+  var inner=document.querySelector('.p-detail-inner'),rail=inner&&inner.querySelector('.okla-prail');if(!inner||!card)return;
+  var rt=rail?rail.getBoundingClientRect().top:0;
+  /* the page may be scaled down with CSS zoom (.overall-wrapper): measured pixels back into the rail's own CSS pixels */
+  var z=1;for(var e=rail;e;e=e.parentElement){var k=parseFloat(getComputedStyle(e).zoom);if(k>0)z*=k}
+  var v=rail?Math.max(0,Math.round((card.getBoundingClientRect().bottom-rt)/z+22)):0;
+  if(inner.style.getPropertyValue('--okla-buy-over')!==v+'px')inner.style.setProperty('--okla-buy-over',v+'px');
+ }
+ function wrap(){
+  var w=info();if(!w)return false;if(col)return true;
+  if(!w.querySelector(SEL))return false;
+  col=document.createElement('div');col.className='okla-buycol';
+  card=document.createElement('div');card.className='okla-buycard';col.appendChild(card);
+  w.appendChild(col);gather();
+  obs=new MutationObserver(gather);obs.observe(w,{childList:true,subtree:true});
+  if(window.ResizeObserver){ro=new ResizeObserver(over);ro.observe(card);ro.observe(w.closest('.product-top')||w)}
+  over();[600,1500,3000].forEach(function(t){setTimeout(over,t)});window.addEventListener('load',over);
+  return true;
+ }
+ function unwrap(){
+  if(!col)return;obs.disconnect();if(ro)ro.disconnect();ro=null;
+  var inner=document.querySelector('.p-detail-inner');if(inner)inner.style.removeProperty('--okla-buy-over');
+  while(card.firstChild)col.before(card.firstChild);
+  col.remove();col=card=obs=null;
+ }
+ function apply(){if(mq.matches)return wrap();unwrap();return true}
+ if(mq.addEventListener)mq.addEventListener('change',apply);else if(mq.addListener)mq.addListener(apply);
+ var n=0;(function tick(){if(apply()||++n>80)return;setTimeout(tick,150)})();
+})();

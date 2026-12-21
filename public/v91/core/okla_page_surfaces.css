@@ -128,13 +128,6 @@
   #content .product-top .p-image-wrapper {grid-column:1!important;grid-row:1/-1!important;width:100%!important;padding:0 22px!important;position:static!important}
   #content .product-top .p-info-wrapper {display:contents!important}
   #content .product-top .p-info-wrapper > * {grid-column:2!important;width:auto!important;min-width:0!important;margin:0 22px 14px 0!important}
-  #content .product-top .p-info-wrapper > :is(.okla-bbox,.add-to-cart,.ok86-benefits,.okla-product-compact-actions) {
-    grid-column:4!important;margin:0 20px 16px!important;align-self:start!important;
-  }
-  #content .product-top .p-info-wrapper > .okla-bbox {grid-row:1!important;border:0!important;padding:0!important}
-  #content .product-top .p-info-wrapper > .add-to-cart {grid-row:2!important}
-  #content .product-top .p-info-wrapper > .ok86-benefits {grid-row:3!important}
-  #content .product-top .p-info-wrapper > .okla-product-compact-actions {grid-row:4!important}
   #content .product-top .p-info-wrapper h1 {font-size:24px!important;line-height:1.2!important}
  }
 }
@@ -142,14 +135,6 @@
  @media(min-width:992px) {
 
   #content .product-top.ok86-grid {grid-template-rows:repeat(7,auto) 1fr!important}
-  #content .product-top.ok86-grid .p-info-wrapper > .okla-bbox {grid-row:1/4!important}
-  #content .product-top.ok86-grid .p-info-wrapper > .add-to-cart {grid-row:5!important}
-  #content .product-top.ok86-grid .p-info-wrapper > .ok86-benefits {grid-row:6!important}
-  #content .product-top.ok86-grid .p-info-wrapper > .okla-product-compact-actions {grid-row:7!important}
-  /* the variants in the buy island, under the price and over the cart button */
-  #content .product-top.ok86-grid .p-info-wrapper > .okla-var {grid-column:4!important;grid-row:4!important;align-self:start!important;margin:0 20px 14px!important}
-  /* a product without variants: its recommendations ("Doporučujeme přidat k nákupu") in the same place */
-  #content .product-top.ok86-grid .p-info-wrapper > .okla-xsell {grid-column:4!important;grid-row:4!important;align-self:start!important;margin:0 20px 14px!important}
   /* compact like the variant cards: name, stock and price; the name in two lines, no note under it */
   #content .product-top.ok86-grid .okla-xsell .okla-dd__onote {display:none!important}
   #content .product-top.ok86-grid .okla-xsell .okla-dd__oname {display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
@@ -362,15 +347,30 @@
   /* with its label, like Best Buy's "Model:" (Shoptet's template hides the label) */
   #content .p-detail .product-top.ok-has-information .p-detail-inner-header .p-code .p-code-label {display:inline!important}
   #content .product-top .p-detail-info .stars-wrapper {display:flex!important;align-items:center!important;gap:8px!important}
-  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-bbox {
-    grid-row:1/4!important;margin:24px 22px 10px!important;
+  /* Like Best Buy: the left island (gallery, name, "O produktu") ends with its own content; the buying items sit in their own
+     column (okla_detail_alza.js wraps them in .okla-buycol > .okla-buycard), which may run longer, down beside the product
+     sections; their right rail (the small sticky card) then starts under it (--okla-buy-over, set by the same script) */
+  #content .p-detail-inner:has(> form .product-top.ok-has-information) {position:relative!important}
+  #content .p-detail .product-top.ok86-grid.ok-has-information {
+    grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)!important;width:auto!important;max-width:none!important;margin:0 402px 0 0!important;
+    position:static!important;background:#fff!important;border-radius:var(--okla-r)!important;
   }
-  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-var {
-    grid-area:4/4!important;align-self:start!important;margin:0 22px 14px!important;
+  #content .p-detail .product-top.ok86-grid.ok-has-information::before,
+  #content .p-detail .product-top.ok86-grid.ok-has-information::after {content:none!important;display:none!important}
+  #content .p-detail-inner:has(> form .product-top.ok-has-information) .okla-prail {padding-top:var(--okla-buy-over,0px)!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-buycol {
+    position:absolute!important;top:0!important;right:0!important;width:380px!important;margin:0!important;z-index:1!important;
   }
-  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .add-to-cart {grid-row:5!important}
-  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .ok86-benefits {grid-row:6!important}
-  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-product-compact-actions {grid-row:7!important}
+  #content .p-detail .product-top.ok-has-information .okla-buycard {
+    display:flex!important;flex-direction:column!important;
+    background:#fff!important;border-radius:var(--okla-r)!important;padding:0 0 6px!important;
+  }
+  #content .p-detail .product-top.ok-has-information .okla-buycard > * {width:auto!important;min-width:0!important;margin:0 20px 16px!important}
+  #content .p-detail .product-top.ok-has-information .okla-buycard > .okla-bbox {order:1!important;margin:24px 22px 10px!important;border:0!important;padding:0!important}
+  #content .p-detail .product-top.ok-has-information .okla-buycard > :is(.okla-var,.okla-xsell) {order:2!important;margin:0 22px 14px!important}
+  #content .p-detail .product-top.ok-has-information .okla-buycard > .add-to-cart {order:3!important}
+  #content .p-detail .product-top.ok-has-information .okla-buycard > .ok86-benefits {order:4!important}
+  #content .p-detail .product-top.ok-has-information .okla-buycard > .okla-product-compact-actions {order:5!important}
   #content .product-top :is(.ok-summary) h2,
   #content .product-top .p-short-description::before {
     display:block!important;color:var(--ok-ink)!important;font-size:19px!important;font-weight:700!important;
