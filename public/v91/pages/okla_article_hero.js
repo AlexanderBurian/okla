@@ -18,6 +18,8 @@
   }
 
   function apply() {
+    /* a v2 article picks its own main photo in Shoptet (a product photo): it is not swapped */
+    if (document.querySelector('.okla-clanek--v2')) return true;
     var src = ogImage();
     if (!src) return false;
     var scope = document.querySelector('.okla-clanek') || document.querySelector('#content article') || document.querySelector('#content');

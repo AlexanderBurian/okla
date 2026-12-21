@@ -417,7 +417,7 @@ var BUNDLES=[
  ['07-checkout','checkout',['v91/checkout/okla_order_snapshot.js','v91/checkout/okla_checkout.css','v91/checkout/okla_cart.css','v91/checkout/okla_checkout_ui.css','v91/checkout/okla_parcel.css','v91/checkout/okla_cart_refine.css','v91/checkout/okla_checkout_layout.css','v91/checkout/okla_checkout_ui.js','v91/checkout/okla_checkout_step2_extras.css','v91/checkout/okla_checkout_step2_extras.js']],
  /* Pages of their own */
  ['08-newsroom','newsroom',['v91/core/okla_articles.js','newsroom/okla_newsroom.js']],
- ['09-article','article',['v91/pages/okla_article_body.css','v91/pages/okla_article_faq.js','v91/pages/okla_article_hero.js','v91/pages/okla_article_products.css','v91/pages/okla_article_products.js']],
+ ['09-article','article',['v91/pages/okla_article_body.css','v91/pages/okla_article_faq.js','v91/pages/okla_article_hero.js','v91/pages/okla_article_products.css','v91/pages/okla_article_products.js','v91/pages/okla_article_v2.css','v91/pages/okla_article_rows.js']],
  ['10-order-status','orderStatus',['v91/pages/okla_order_status.css','v91/pages/okla_order_status.js']],
  ['11-complaint','complaint',['v91/pages/okla_reklamace.css','v91/pages/okla_reklamace.js']],
  ['12-orders','orders',['v91/pages/okla_orders.css','v91/pages/okla_orders.js']],
