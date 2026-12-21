@@ -165,3 +165,15 @@
   #content .product-top :is(.thumbnail-next,.thumbnail-prev) {display:none!important}
  }
 }
+@layer okla-page-surfaces {
+  body footer#footer {
+    background:#e9ecf0!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+  }
+  footer#footer :is(#okla-footer-shell,#okla-footer-content,.okla-footer-links,#okla-footer-links,.footer-bottom,.okla-footer-payrow) {
+    background:transparent!important;
+    box-shadow:none!important;
+    border-radius:0!important;
+  }
+}
