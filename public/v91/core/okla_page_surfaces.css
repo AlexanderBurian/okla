@@ -145,8 +145,10 @@
   #content .product-top.ok86-grid .p-info-wrapper > .ok86-benefits {grid-row:6!important}
   #content .product-top.ok86-grid .p-info-wrapper > .okla-product-compact-actions {grid-row:7!important}
   #content .product-top .p-image-wrapper {max-width:100%!important}
-  #content .product-top .p-image {max-height:490px!important;aspect-ratio:auto!important}
-  #content .product-top .p-image img {max-height:490px!important;object-fit:contain!important}
+  /* a big picture: the box is 600 px tall and the photo fills it; product photos keep a 10 % margin of their own, so they are drawn 10 % larger (the margin is cropped, never the product); the 1024 px source keeps it sharp */
+  #content .product-top .p-image {height:600px!important;max-height:600px!important;aspect-ratio:auto!important;overflow:hidden!important}
+  #content .product-top .p-image img {max-height:600px!important;object-fit:contain!important}
+  html body #content .product-top a.p-main-image img {transform:scale(1.1)!important}
  }
 }
 @layer okla-page-surfaces {
@@ -157,7 +159,7 @@
   }
   #content .product-top .p-image-wrapper .p-image {grid-area:1/2!important;width:100%!important;min-width:0!important}
   #content .product-top .p-thumbnails-wrapper {
-    grid-area:1/1!important;width:74px!important;max-height:490px!important;margin:0!important;
+    grid-area:1/1!important;width:74px!important;max-height:600px!important;margin:0!important;
     overflow:auto!important;scrollbar-width:thin;
   }
   #content .product-top :is(.p-thumbnails,.p-thumbnails-inner,.p-thumbnails-inner>div) {
@@ -194,19 +196,11 @@
    --ok-paper:#f2f4f6;
    --ok-radius:8px;
    }
- #content :is(.okla-bh,.okla-bp-hero,.okla-brands__logo,.oka-c-intro) {display:none!important}
+ #content :is(.okla-bh,.okla-bp-hero,.oka-c-intro) {display:none!important}
  #content .manufacturerDetail h1.category-title {
    position:static!important;display:block!important;clip:auto!important;clip-path:none!important;
    height:auto!important;width:auto!important;overflow:visible!important;margin:0 0 16px!important;
    color:var(--ok-ink)!important;font-size:clamp(23px,2vw,30px)!important;
- }
- #content .okla-brands__item[data-brand] {
-   height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;
-   border-radius:var(--ok-radius)!important;background:#fff!important;border:1px solid transparent!important;
- }
- #content .okla-brands__item[data-brand]::before {
-   content:attr(data-brand)!important;display:block!important;position:static!important;
-   color:var(--ok-ink)!important;font-size:15px!important;font-weight:600!important;
  }
  #content :is(.nr-hero,.okn-head) {
    padding:0!important;background:none!important;text-align:left!important;margin:0 0 20px!important;
@@ -312,7 +306,7 @@
   }
   /* The native form stays intact. The left column groups gallery and specifications. */
   #content .p-detail .product-top.ok86-grid.ok-has-information {
-    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 22px minmax(0,1fr)!important;
+    grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 22px 380px!important;
     grid-template-rows:auto auto auto auto auto auto auto auto!important;
     padding:0!important;
   }
@@ -505,7 +499,7 @@
   #content .p-detail-inner > .ok-product-information {padding:0!important;margin:12px 0!important}
   #content .ok-product-information .okla-ptab-head {border-radius:8px!important;background:var(--ok-paper)!important;color:var(--ok-ink)!important}
   /* on the white phone page the tiles keep a light grey fill, so they still read as tiles without an outline */
-  #content :is(.okla-brands__item[data-brand],.oka-c-tile,.oka-c-ask,.okla-cat-faq .okla-catfaq__item) {background:var(--ok-paper)!important}
+  #content :is(.oka-c-tile,.oka-c-ask,.okla-cat-faq .okla-catfaq__item) {background:var(--ok-paper)!important}
  }
 }
 
@@ -657,13 +651,13 @@
   /* best sellers row: five plain outlined cards */
   body.type-category #content .okla-cat-pop {margin:40px 0 8px!important}
   body.type-category #content .okla-cat-pop__h {margin:0 0 16px!important;font:700 22px/1.2 "Open Sans",sans-serif!important;color:#1d252c!important}
-  body.type-category #content .okla-cat-pop__row {display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important;margin:0!important;padding:0!important;list-style:none!important}
-  body.type-category #content .okla-cat-pop__card {margin:0!important;padding:0!important;border:1px solid #dfe3e8!important;border-radius:8px!important;background:#fff!important}
-  body.type-category #content .okla-cat-pop__card a {display:flex!important;flex-direction:column!important;gap:8px!important;height:100%!important;padding:16px!important;text-decoration:none!important;color:#1d252c!important}
-  body.type-category #content .okla-cat-pop__img {display:flex!important;align-items:center!important;justify-content:center!important;aspect-ratio:1!important;margin-bottom:8px!important}
-  body.type-category #content .okla-cat-pop__img img {max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+  body.type-category #content .okla-cat-pop__row {display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important;margin:0!important;padding:0!important;list-style:none!important}
+  body.type-category #content .okla-cat-pop__card {margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important}
+  body.type-category #content .okla-cat-pop__card a {display:flex!important;flex-direction:column!important;gap:10px!important;height:100%!important;padding:0!important;text-decoration:none!important;color:#1d252c!important}
+  body.type-category #content .okla-cat-pop__img {display:flex!important;align-items:center!important;justify-content:center!important;aspect-ratio:1!important;margin-bottom:6px!important;padding:8%!important;border-radius:8px!important;background:var(--ok-paper,#f2f4f6)!important}
+  body.type-category #content .okla-cat-pop__img img {max-width:100%!important;max-height:100%!important;object-fit:contain!important;mix-blend-mode:multiply}
   body.type-category #content .okla-cat-pop__name {display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;font:400 14px/1.35 "Open Sans",sans-serif!important}
-  body.type-category #content .okla-cat-pop__price {font:700 18px/1.2 "Open Sans",sans-serif!important;color:#1d252c!important}
+  body.type-category #content .okla-cat-pop__price {margin-top:auto!important;font:700 22px/1.2 "Open Sans",sans-serif!important;color:#1d252c!important}
   body.type-category #content .okla-cat-sort {display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 0 auto!important;flex:0 0 auto!important;font:400 14px/1 "Open Sans",Arial,sans-serif!important;color:#1d2733!important}
   body.type-category #content .okla-cat-sort__s {
     height:42px!important;min-width:210px!important;padding:0 40px 0 14px!important;border:1px solid #c5cbd5!important;border-radius:8px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%231d2733' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center!important;
