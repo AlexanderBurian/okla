@@ -25,9 +25,6 @@ html body #footer:not(#okf-a#okf-b#okf-c){background-color:transparent!important
 
 
 
-/* PC: the footer card with the same rounding as the content card above it (6px) */
-@media(min-width:768px){html body #footer #okla-footer-shell:not(#okfr-a#okfr-b#okfr-c){border-radius:6px!important}}
-
 /* Compact logo: reserve a real grid column rather than borrowing space from the search. */
 @media(min-width:992px){
  html body #header#header .header-top>.site-name-wrapper:not(#okhs-a#okhs-b){width:132px!important;max-width:132px!important;min-width:0!important;overflow:visible!important}

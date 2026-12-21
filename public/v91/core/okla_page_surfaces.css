@@ -189,7 +189,7 @@
    --ok-paper:#f2f4f6;
    --ok-radius:8px;
    }
- #content :is(.okla-bh,.okla-bp-hero,.oka-c-intro) {display:none!important}
+ #content :is(.okla-bh,.okla-bp-hero) {display:none!important}
  #content .manufacturerDetail h1.category-title {
    position:static!important;display:block!important;clip:auto!important;clip-path:none!important;
    height:auto!important;width:auto!important;overflow:visible!important;margin:0 0 16px!important;
@@ -199,7 +199,7 @@
    padding:0!important;background:none!important;text-align:left!important;margin:0 0 20px!important;
    border:none!important;min-height:0!important;
  }
- #content :is(.nr-title,.okn-heading,.oka-c-h2,.okla-brands__title,.okla-slider-heading,.category-title,.news-item-detail h1) {
+ #content :is(.nr-title,.okn-heading,.okla-brands__title,.okla-slider-heading,.category-title,.news-item-detail h1) {
    font-size:clamp(21px,1.8vw,28px)!important;line-height:1.22!important;
    color:var(--ok-ink)!important;font-weight:700!important;text-align:left!important;
  }
@@ -245,27 +245,7 @@
  #content .news-item-detail {max-width:860px!important;margin-inline:auto!important}
  #content .okla-clanek__hero img {border-radius:var(--ok-radius)!important}
  #content .okla-clanek__body :is(h2,h3) {color:var(--ok-ink)!important;line-height:1.25!important}
- #content .oka-c-top {display:block!important;padding:0!important;background:none!important}
- #content .oka-c-help {width:100%!important;padding:0!important}
- #content .oka-c-tiles,#content .oka-c-asks {
-   display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;
- }
- #content :is(.oka-c-tile,.oka-c-ask) {
-   padding:18px!important;border:1px solid transparent!important;border-radius:var(--ok-radius)!important;
-   color:var(--ok-ink)!important;text-align:left!important;background:#fff!important;box-shadow:none!important;
- }
- #content .oka-c-tile {display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;min-height:80px!important}
- #content .oka-c-tile::before {
-   content:""!important;display:block!important;width:28px;height:28px;flex:none;
-   background:var(--ok-ink);mask:var(--ok-symbol) center/contain no-repeat;
- }
- #content .oka-c-tile:nth-child(1) {--ok-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M8 5l9 5'/%3E%3C/svg%3E")}
- #content .oka-c-tile:nth-child(2) {--ok-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0'/%3E%3C/svg%3E")}
- #content .oka-c-tile:nth-child(3) {--ok-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 21V4h12v17M15 10h6v11H2M7 8h1m3 0h1M7 12h1m3 0h1M8 21v-5h3v5'/%3E%3C/svg%3E")}
- #content .oka-c-tile:nth-child(4) {--ok-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v6l4 2'/%3E%3C/svg%3E")}
- #content .oka-c-tile:nth-child(5) {--ok-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0'/%3E%3C/svg%3E")}
- #content .oka-c-tile:nth-child(6) {--ok-symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1M12 17v.2'/%3E%3C/svg%3E")}
- #content :is(.oka-c-btn,.okn-button,.loadMore__button--products) {
+ #content :is(.okn-button,.loadMore__button--products) {
    border-radius:6px!important;background:var(--ok-action)!important;color:white!important;
    border:1px solid var(--ok-action)!important;font-weight:600!important;min-height:42px!important;
  }
@@ -273,12 +253,10 @@
  #content .loadMore__button--products {min-width:min(240px,100%)!important}
  @media(max-width:991px) {
    #content :is(.okn-grid,.nr-grid) {grid-template-columns:repeat(3,minmax(0,1fr))!important}
-   #content .oka-c-tiles,#content .oka-c-asks {grid-template-columns:repeat(2,minmax(0,1fr))!important}
  }
  @media(max-width:640px) {
    #content :is(.okn-grid,.nr-grid) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px!important}
    #content :is(.nr-card__title,.nr-card__title a,.okn-title) {font-size:15px!important}
-   #content .oka-c-tiles,#content .oka-c-asks {grid-template-columns:1fr!important}
  }
 }
 
@@ -574,8 +552,7 @@
   body #content #products.products-page>.product .p {background:transparent!important;border:none!important}
   #content .p-detail-inner > .ok-product-information {padding:0!important;margin:12px 0!important}
   #content .ok-product-information .okla-ptab-head {border-radius:8px!important;background:var(--ok-paper)!important;color:var(--ok-ink)!important}
-  /* on the white phone page the tiles keep a light grey fill, so they still read as tiles without an outline */
-  #content :is(.oka-c-tile,.oka-c-ask,.okla-cat-faq .okla-catfaq__item) {background:var(--ok-paper)!important}
+  #content .okla-cat-faq .okla-catfaq__item {background:var(--ok-paper)!important}
  }
 }
 
@@ -668,10 +645,11 @@
   /* the islands sit a little lower, so the white under the header has room to melt into the grey */
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body:not(.type-index) #content-wrapper.content-wrapper {margin-top:40px!important}
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body #header::before {
-    background:linear-gradient(180deg,rgba(var(--okla-fade-rgb,255,255,255),1) 0%,rgba(var(--okla-fade-rgb,255,255,255),0.998) 6.25%,rgba(var(--okla-fade-rgb,255,255,255),0.984) 12.5%,rgba(var(--okla-fade-rgb,255,255,255),0.951) 18.75%,rgba(var(--okla-fade-rgb,255,255,255),0.896) 25%,rgba(var(--okla-fade-rgb,255,255,255),0.82) 31.25%,rgba(var(--okla-fade-rgb,255,255,255),0.725) 37.5%,rgba(var(--okla-fade-rgb,255,255,255),0.616) 43.75%,rgba(var(--okla-fade-rgb,255,255,255),0.5) 50%,rgba(var(--okla-fade-rgb,255,255,255),0.384) 56.25%,rgba(var(--okla-fade-rgb,255,255,255),0.275) 62.5%,rgba(var(--okla-fade-rgb,255,255,255),0.18) 68.75%,rgba(var(--okla-fade-rgb,255,255,255),0.104) 75%,rgba(var(--okla-fade-rgb,255,255,255),0.049) 81.25%,rgba(var(--okla-fade-rgb,255,255,255),0.016) 87.5%,rgba(var(--okla-fade-rgb,255,255,255),0.002) 93.75%,rgba(var(--okla-fade-rgb,255,255,255),0) 100%)!important;
+    background:var(--okla-fade-img,linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.998) 6.25%,rgba(255,255,255,0.984) 12.5%,rgba(255,255,255,0.951) 18.75%,rgba(255,255,255,0.896) 25%,rgba(255,255,255,0.82) 31.25%,rgba(255,255,255,0.725) 37.5%,rgba(255,255,255,0.616) 43.75%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0.384) 56.25%,rgba(255,255,255,0.275) 62.5%,rgba(255,255,255,0.18) 68.75%,rgba(255,255,255,0.104) 75%,rgba(255,255,255,0.049) 81.25%,rgba(255,255,255,0.016) 87.5%,rgba(255,255,255,0.002) 93.75%,rgba(255,255,255,0) 100%))!important;
   }
-  /* off-white, not pure white, so it melts into the grey without a visible band (owner, 2026-12-21) */
-  body:not(.type-index) {--okla-top-fade:34px;--okla-fade-rgb:249,250,251}
+  /* other PC pages: the fade starts at the header's own white (no step under the menu), falls off at once and
+     eases into the grey a few px above the first island (owner, 2026-12-21) */
+  body:not(.type-index) {--okla-top-fade:34px;--okla-fade-img:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.84) 8.33%,rgba(255,255,255,0.694) 16.67%,rgba(255,255,255,0.563) 25%,rgba(255,255,255,0.444) 33.33%,rgba(255,255,255,0.34) 41.67%,rgba(255,255,255,0.25) 50%,rgba(255,255,255,0.174) 58.33%,rgba(255,255,255,0.111) 66.67%,rgba(255,255,255,0.063) 75%,rgba(255,255,255,0.028) 83.33%,rgba(255,255,255,0.007) 91.67%,rgba(255,255,255,0) 100%)}
   body.type-index #content > .banners-row {border-radius:var(--okla-r) var(--okla-r) 0 0!important}
   body.type-index #content #okla-cat-circles {border-radius:0 0 var(--okla-r) var(--okla-r)!important}
   body.type-index #content > .homepage-group-title {border-radius:var(--okla-r) var(--okla-r) 0 0!important}

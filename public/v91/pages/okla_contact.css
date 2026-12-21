@@ -4,7 +4,7 @@
    shop's one FAQ look). Thin 1px borders, small radii, no shadows, no gradients, no hover effects.
    The content and the form are Shoptet's own (Stránky > Kontakt, with #FORM[code=contact]#); this only lays them out. */
 
-html body #content .oka-contact{--ink:#1d252c;--mut:#51606f;--line:#cdd2da;--band:#eef0f3;--blue:var(--oks-blue,#0859d8);display:block;max-width:none;margin:0;padding:58px 56px 60px;color:var(--ink);background:#fff;text-align:left}
+html body #content .oka-contact{--ink:#1d252c;--mut:#51606f;--line:#cdd2da;--band:#eef0f3;--blue:var(--oks-blue,#0859d8);display:block;max-width:none;margin:0;padding:58px 56px 60px;color:var(--ink);background:#fff;border-radius:var(--okla-r,16px);text-align:left}
 html body #content .oka-contact *,html body #content .oka-contact *::before,html body #content .oka-contact *::after{box-sizing:border-box}
 html body #content .oka-contact :is(h1,h2,h3,p,label,figure,fieldset){margin:0;padding:0}
 html body #content .oka-contact a{color:var(--blue);text-decoration:none}
@@ -28,9 +28,9 @@ html body #content .oka-contact .oka-c-ask h3{font-size:19px!important;line-heig
 html body #content .oka-contact .oka-c-btn{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border:0;border-radius:4px;background:var(--blue);color:#fff!important;font-size:14px;font-weight:700;line-height:1;text-decoration:none!important;cursor:pointer;box-shadow:none;white-space:nowrap}
 html body #content .oka-contact .oka-c-ask .oka-c-btn{width:100%}
 
-/* the quick links: a soft grey band across the whole width of the content card (edge to edge of the white island, not
-   across the window), with even room above and below */
-html body #content .oka-contact .oka-c-band{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:56px -76px;padding:36px 76px 32px;background:#fbfbfb}
+/* the quick links: a soft grey band exactly as wide as the white island (its margin cancels the island's padding),
+   with even room above and below */
+html body #content .oka-contact .oka-c-band{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:56px -56px;padding:36px 56px 32px;background:#fbfbfb}
 html body #content .oka-contact .oka-c-quick{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--blue)!important;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none!important}
 html body #content .oka-contact .oka-c-line{width:52px;height:52px;fill:none;stroke:#4a5260;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 html body #content .oka-contact .oka-c-line .oka-c-wheel{fill:var(--band)}
@@ -88,7 +88,7 @@ html body #content .oka-contact .oka-c-faq__a{padding:0 18px 16px 48px;font-size
  html body #content .oka-contact .oka-c-ask{padding:18px 16px}
  html body #content .oka-contact .oka-c-ask h3{font-size:17px!important;margin-bottom:14px!important}
  html body #content .oka-contact .oka-c-btn{font-size:13.5px;padding:0 10px}
- html body #content .oka-contact .oka-c-band{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px;margin:36px -26px;padding:28px 26px}
+ html body #content .oka-contact .oka-c-band{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px;margin:36px -16px;padding:28px 16px}
  html body #content .oka-contact .oka-c-quick:last-child{grid-column:1/-1}
  html body #content .oka-contact .oka-c-line{width:44px;height:44px}
  html body #content .oka-contact .oka-c-bottom{grid-template-columns:1fr;gap:30px;margin-bottom:40px}
