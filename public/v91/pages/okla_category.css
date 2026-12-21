@@ -161,8 +161,21 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
  html body.type-category #content #products.products-page>.product{--okla-pricew:700}
  html body.type-category #content #products.products-page>.product>.p{grid-template-areas:"pic pic" "rate rate" "name name" "desc desc" "stock stock" "price btn"!important}
  html body.type-category #content #products.products-page>.product>.p .availability{align-self:start!important;margin:0 0 8px!important;text-align:left!important}
+ /* phones: the homepage card exactly - name in two lines, no description, the price on the left, "Skladem" under it,
+    a compact "Do košíku" (not across the card) */
  @media(max-width:767px){
-  html body.type-category #content #products.products-page>.product>.p{grid-template-areas:"pic" "rate" "name" "desc" "stock" "price" "btn"!important}
+  html body.type-category #content #products.products-page>.product>.p{grid-template-areas:"pic" "rate" "name" "price" "stock" "btn"!important;grid-template-rows:none!important}
+  html body.type-category #content #products.products-page>.product>.p>a.image{margin:0 0 14px!important}
+  html body.type-category #content #products.products-page>.product>.p .okc-rating{margin:0 0 8px!important;padding:0 4px!important}
+  html body.type-category #content #products.products-page>.product>.p a.name{font:400 13px/18px "Open Sans",Arial,sans-serif!important;-webkit-line-clamp:2!important;height:36px!important;margin:0 0 12px!important;padding:0 4px!important}
+  html body.type-category #content #products.products-page>.product>.p .p-desc{display:none!important}
+  html body.type-category #content #products.products-page>.product>.p .prices{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;padding:0 4px!important}
+  html body.type-category #content #products.products-page>.product>.p .prices .price-final{align-self:center!important;justify-content:flex-start!important;text-align:left!important;width:auto!important;top:0!important}
+  html body.type-category #content #products.products-page>.product>.p :is(.prices .price-final,.prices .price-final strong){font-size:24px!important;line-height:30px!important}
+  html body.type-category #content #products.products-page>.product>.p .availability{margin:10px 0 0!important;padding:0 4px!important;font:600 12px/17px "Open Sans",Arial,sans-serif!important;text-align:left!important;justify-content:flex-start!important}
+  html body.type-category #content #products.products-page>.product>.p .p-tools{justify-content:flex-start!important;margin:14px 0 0!important}
+  html body.type-category #content #products.products-page>.product>.p .p-tools form,html body.type-category #content #products.products-page>.product>.p .p-tools .btn-cart{width:auto!important}
+  html body.type-category #content #products.products-page>.product>.p .p-tools .btn-cart{height:38px!important;padding:0 14px!important;font-size:14px!important;font-weight:600!important}
  }
 }
 

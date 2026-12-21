@@ -703,7 +703,7 @@
    and a white card with the second product centred under its copy. The products' own photos are on white, so the stage is
    a light studio (the photo blends into it), not a dark one. Phones: none (as the category banner). */
 @layer okla-page-surfaces {
- .okla-brandban {display:none}
+ @media(max-width:767px) {.okla-brandban {display:none!important}}
  @media(min-width:768px) {
   body.type-category #content .okla-brandban {display:block!important;margin:6px 0 22px!important;font-family:"Open Sans",Arial,sans-serif!important}
   .okla-brandban * {box-sizing:border-box}

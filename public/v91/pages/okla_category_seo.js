@@ -46,7 +46,7 @@
   var im=el('img',ph?'okla-brandban__photo':'okla-brandban__img');
   if(ph){stage.classList.add('okla-brandban__card--photo');im.src=ph+'?auto=format&fit=crop&w=900&h=560&q=80';im.srcset=ph+'?auto=format&fit=crop&w=900&h=560&q=80 900w,'+ph+'?auto=format&fit=crop&w=1400&h=870&q=80 1400w,'+ph+'?auto=format&fit=crop&w=1800&h=1120&q=78 1800w';im.sizes='(min-width:1200px) 720px,60vw';im.alt=''}
   else{im.src=o.lead.img;im.alt=o.lead.name}
-  im.decoding='async';fig.append(im);
+  im.decoding='async';im.loading='lazy';fig.append(im);
   stage.append(copy,fig);
   var side=el('article','okla-brandban__card okla-brandban__card--side'),sc=el('div','okla-brandban__side-copy');
   var by=el('p','okla-brandban__side-brand');by.append(document.createTextNode(o.title+' '),el('em','',o.em||'na Okle'));
@@ -54,7 +54,7 @@
   if(o.second.price)sc.append(el('p','okla-brandban__side-text',(o.from||'již za')+' '+o.second.price));
   var buy=el('a','okla-brandban__cta okla-brandban__cta--blue',o.buy||'Kup teď');buy.href=o.second.href;sc.append(buy);
   var sfig=el('a','okla-brandban__side-stage');sfig.href=o.second.href;sfig.setAttribute('aria-label',o.second.name);
-  var sim=el('img','okla-brandban__side-img');sim.src=o.second.img;sim.alt=o.second.name;sim.decoding='async';sfig.append(sim);
+  var sim=el('img','okla-brandban__side-img');sim.src=o.second.img;sim.alt=o.second.name;sim.decoding='async';sim.loading='lazy';sfig.append(sim);
   side.append(sc,sfig);
   var grid=el('div','okla-brandban__grid');grid.append(stage,side);sec.append(grid);
   return sec;
