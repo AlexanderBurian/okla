@@ -20,12 +20,16 @@
     // Keep the original tabs, IDs and listeners, outside the order form.
     top.append(tabs);
     tabs.classList.add('ok-product-information');
+    // The short description stays in the top, under the rating (PC), like Best Buy's "About this product",
+    // together with the link to the whole description.
     var intro = grid.querySelector('.p-short-description');
     if (intro) {
-      var features = element('div');
-      features.className = 'ok-features';
-      features.append(element('h2','Vlastnosti'),intro);
-      summary.append(features);
+      var about = element('div');
+      about.className = 'okla-about';
+      intro.parentNode.insertBefore(about, intro);
+      about.append(intro);
+      var more = grid.querySelector('.ok86-description-link');
+      if (more) about.append(more);
     }
     if (source) summary.append(source);
     pane.prepend(summary);

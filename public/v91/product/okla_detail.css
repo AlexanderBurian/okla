@@ -36,7 +36,7 @@ html body.ok89-detail #content .p-detail .p-info-wrapper>.ok86-description-link{
 html body.ok89-detail #content .p-detail .p-info-wrapper>.availability-value{display:flex!important;align-items:center!important;flex-wrap:wrap!important;width:100%!important;margin:0 0 16px!important;border:0!important;}
 html body.ok89-detail #content .p-detail .p-final-price-wrapper{position:static!important;float:none!important;width:100%!important}
 html body.ok89-detail #content .p-detail .price-final,html body.ok89-detail #content .p-detail .price-final *{font:800 32px/1.25 var(--okd-font)!important}
-html body.ok89-detail #content .p-detail .p-detail-inner-header .p-code{display:none!important}
+@media(max-width:991px){html body.ok89-detail #content .p-detail .p-detail-inner-header .p-code{display:none!important}}
 /* 4. Shoptet-native amount input and its REAL increase/decrease buttons.
    The input is inside a label (Shoptet 2025); no duplicated JavaScript controls. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart{justify-content:flex-start!important;flex-wrap:wrap!important;position:static!important;float:none!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0 0 16px!important;padding:0!important;overflow:visible!important}

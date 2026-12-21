@@ -178,9 +178,9 @@
   #content .product-top .p-thumbnails-inner>div {display:flex!important;flex-direction:column!important;gap:8px!important}
   #content .product-top .p-thumbnails a.p-thumbnail {
     width:62px!important;height:62px!important;flex:none!important;margin:0!important;padding:3px!important;
-    border:1px solid transparent!important;border-radius:6px!important;background:#fff!important;
+    border:1px solid #c5cbd5!important;border-radius:6px!important;background:#fff!important;
   }
-  #content .product-top .p-thumbnails a.p-thumbnail.highlighted {border-color:#0046be!important}
+  #content .product-top .p-thumbnails a.p-thumbnail.highlighted {border:2px solid #0046be!important;padding:2px!important}
   #content .product-top .p-thumbnail img {max-height:100%!important;object-fit:contain!important}
   #content .product-top :is(.thumbnail-next,.thumbnail-prev) {display:none!important}
  }
@@ -326,7 +326,7 @@
     grid-row:1/9!important;margin:0!important;
   }
   #content .p-detail .product-top.ok86-grid.ok-has-information .p-image-wrapper {
-    grid-area:1/1/9/2!important;padding:24px 12px 24px 24px!important;align-self:start!important;
+    grid-area:1/1/9/2!important;padding:24px 12px 24px 24px!important;align-self:stretch!important;
   }
   #content .p-detail .product-top.ok-has-information .p-info-wrapper > .ok86-brand {display:none!important}
   #content .p-detail .product-top.ok-has-information .p-info-wrapper > .p-detail-inner-header {
@@ -337,6 +337,30 @@
     display:flex!important;grid-area:2/2/3/3!important;gap:14px!important;
     align-items:center!important;margin:0 28px 14px 12px!important;flex-wrap:wrap!important;
   }
+  /* Best Buy's "About this product": the native short description under the rating (okla_product_summary.js wraps it
+     with the link to the whole description in .okla-about), six lines of it; it runs down beside the variants, so the buy
+     island keeps its own rows; the gallery fills the island's height (thumbnails at the top, the picture in the middle) */
+  #content .p-detail .product-top.ok-has-information .p-image-wrapper .p-thumbnails-wrapper {align-self:start!important}
+  #content .p-detail .product-top.ok-has-information .p-image-wrapper .p-image {align-self:center!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-about {
+    display:block!important;grid-area:3/2/9/3!important;align-self:start!important;margin:10px 28px 14px 12px!important;
+  }
+  #content .p-detail .product-top.ok-has-information .okla-about::before {
+    content:"O produktu";display:block;margin:0 0 4px;font:700 17px/1.5 "Okla Roboto",Roboto,Arial,sans-serif;color:var(--ok-ink,#1d252c);
+  }
+  html:lang(en) #content .p-detail .product-top.ok-has-information .okla-about::before {content:"About this product"}
+  html:lang(sk) #content .p-detail .product-top.ok-has-information .okla-about::before {content:"O produkte"}
+  html:lang(hu) #content .p-detail .product-top.ok-has-information .okla-about::before {content:"A termékről"}
+  #content .p-detail .product-top.ok-has-information .okla-about .p-short-description {
+    display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:6!important;overflow:hidden!important;
+    margin:0!important;padding:0!important;font:400 15px/1.5 "Okla Roboto",Roboto,Arial,sans-serif!important;color:var(--ok-ink,#1d252c)!important;
+  }
+  #content .p-detail .product-top.ok-has-information .okla-about .ok86-description-link {display:block!important;margin:8px 0 0!important}
+  #content .p-detail .product-top.ok-has-information .p-detail-inner-header .p-code {
+    display:block!important;margin:8px 0 0!important;font:400 12px/1.4 "Okla Roboto",Roboto,Arial,sans-serif!important;color:#55606d!important;
+  }
+  /* with its label, like Best Buy's "Model:" (Shoptet's template hides the label) */
+  #content .p-detail .product-top.ok-has-information .p-detail-inner-header .p-code .p-code-label {display:inline!important}
   #content .product-top .p-detail-info .stars-wrapper {display:flex!important;align-items:center!important;gap:8px!important}
   #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-bbox {
     grid-row:1/4!important;margin:24px 22px 10px!important;
@@ -486,7 +510,9 @@
 }
 
 @layer okla-page-surfaces {
- #content .ok-has-information .ok86-description-link {display:none!important}
+ @media(max-width:991px){#content .ok-has-information .ok86-description-link{display:none!important}}
+ /* phones keep the short description out of the top (it lives in the description tab) */
+ @media(max-width:991px){#content .product-top .p-info-wrapper>.okla-about{display:none!important}}
  #content .p-detail-inner > .ok-product-information {
    display:block!important;width:100%!important;max-width:100%!important;
    margin:22px 0 0!important;padding:0!important;border-radius:0!important;
