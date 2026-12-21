@@ -17,10 +17,37 @@
       box-shadow: none !important;
     }
 
-    /* the panel starts where the category bar starts (owner, 2026-12-21: everything on the navbar's width) */
+    /* the homepage's logic on every page (owner, 2026-12-21): the white islands run from the header's left edge to its
+       right edge, their content sits 20 px in, in line with the logo and the category bar; the panel and the listing
+       are 20 px apart */
     body #content-wrapper aside.sidebar-left {
-      padding-left: 20px !important;
-      padding-right: 16px !important;
+      padding-left: 0 !important;
+      padding-right: 20px !important;
+    }
+    body:not(.type-index) #content-wrapper main#content {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    /* the sorting pills are the top of the listing island */
+    body #content .category-content-wrapper > #category-header {
+      margin: 0 !important;
+      padding: 16px 16px 4px !important;
+      background: #fff !important;
+      border-radius: 14px 14px 0 0 !important;
+    }
+    body #content .category-content-wrapper:has(> #category-header .listSorting) > #products.products-page {
+      border-top-left-radius: 0 !important;
+      border-top-right-radius: 0 !important;
+    }
+
+    /* listing cards are the homepage's cards: the price on its own line, the cart button under it, so nothing overlaps */
+    body #content #products.products-page > .product > .p {
+      grid-template: "pic" "rate" "name" "desc" "stock" "price" "btn" / minmax(0, 1fr) !important;
+    }
+    body #content #products.products-page > .product .p-tools {
+      justify-self: start !important;
+      margin-top: 12px !important;
     }
 
     body:is(.type-category, .type-search, .type-manufacturer-detail)
@@ -192,7 +219,7 @@
  }
  #content .okla-brands__item[data-brand] {
    height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;
-   border-radius:var(--ok-radius)!important;background:var(--ok-paper)!important;border:1px solid transparent!important;
+   border-radius:var(--ok-radius)!important;background:#fff!important;border:1px solid transparent!important;
  }
  #content .okla-brands__item[data-brand]::before {
    content:attr(data-brand)!important;display:block!important;position:static!important;
@@ -256,7 +283,7 @@
  }
  #content :is(.oka-c-tile,.oka-c-ask) {
    padding:18px!important;border:1px solid transparent!important;border-radius:var(--ok-radius)!important;
-   color:var(--ok-ink)!important;text-align:left!important;background:var(--ok-paper)!important;box-shadow:none!important;
+   color:var(--ok-ink)!important;text-align:left!important;background:#fff!important;box-shadow:none!important;
  }
  #content .oka-c-tile {display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;min-height:80px!important}
  #content .oka-c-tile::before {
@@ -412,16 +439,27 @@
   #content .ok-product-circles {gap:10px!important}
  }
  @media(min-width:992px) {
-  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell {
-    --rec-width:calc((100% - 112px)/8);
+  /* the related slider is the homepage's slider (owner, 2026-12-21): one white island with the heading and chips on top
+     and the cards under it, six cards in view at the homepage's size; when a chip has fewer than six, they share the
+     island's width, so the slider is always full */
+  body:not(.type-index) #content .okla-has-chips {
+    margin:24px 0 0!important;padding:22px 20px 16px!important;background:#fff!important;border-radius:8px 8px 0 0!important;
   }
-  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .okla-slider-track {
+  body:not(.type-index) #content .okla-has-chips + .okla-slider-shell {
+    --rec-width:calc((100% - 80px)/6);
+    background:#fff!important;border-radius:0 0 8px 8px!important;padding:0 16px!important;margin-bottom:0!important;
+  }
+  body:not(.type-index) #content .okla-has-chips + .okla-slider-shell .okla-slider-viewport {padding:9px 0 14px!important}
+  body:not(.type-index) #content .okla-has-chips + .okla-slider-shell .okla-slider-track {
     --okla-card-width:var(--rec-width)!important;--okla-card-width-js:var(--rec-width)!important;
-    gap:16px!important;
+    gap:16px!important;padding-bottom:6px!important;
   }
-  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .okla-slider-track > .product {
-    width:var(--rec-width)!important;max-width:var(--rec-width)!important;min-width:0!important;
+  body:not(.type-index) #content .okla-has-chips + .okla-slider-shell .okla-slider-track > .product {
+    width:var(--rec-width)!important;max-width:none!important;min-width:0!important;
     flex:0 0 var(--rec-width)!important;
+  }
+  body:not(.type-index) #content .okla-has-chips + .okla-slider-shell .okla-slider-track:not(:has(> .product ~ .product ~ .product ~ .product ~ .product ~ .product)) > .product {
+    flex:1 1 0!important;width:auto!important;
   }
   #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell :is(.product,.p,.p-in,.p-bottom,.okla-slider-track,.okla-slider-viewport) {
     height:auto!important;min-height:0!important;
@@ -487,6 +525,8 @@
   body #content #products.products-page>.product .p {background:transparent!important;border:none!important}
   #content .p-detail-inner > .ok-product-information {padding:0!important;margin:12px 0!important}
   #content .ok-product-information .okla-ptab-head {border-radius:8px!important;background:var(--ok-paper)!important;color:var(--ok-ink)!important}
+  /* on the white phone page the tiles keep a light grey fill, so they still read as tiles without an outline */
+  #content :is(.okla-brands__item[data-brand],.oka-c-tile,.oka-c-ask,.okla-cat-faq .okla-catfaq__item) {background:var(--ok-paper)!important}
  }
 }
 
@@ -507,16 +547,20 @@
  }
 }
 
-/* 2026-12-21 (owner): white and light grey only, never white, a line and grey. Every page is white, the Best Buy way:
-   nothing sits in a box or behind an outline, only the photo wells, the tiles, the pills and the open questions are light
-   grey on the white. The homepage keeps its own look: white islands on the light grey page, right under the header the
-   white turns quickly into the grey, done before the first island starts (the islands sit 37 px under the header, the
-   fade takes 28 px). The cart and the order steps stay white. No side pictures. */
+/* 2026-12-21 (owner): white and light grey only, never white, a line and grey. On PC the product photos are on white, so
+   whatever holds content or products is a white island with no outline and the page under it is light grey - the
+   homepage's own look, on every page: right under the header the white turns into the grey over the gap, done just before
+   the first white island starts (the islands sit about 37 px under the header). The cart and the order steps
+   stay white and keep their own layer under the header. Phones are white on every page, with no grey page at all.
+   No side pictures. */
 @layer okla-page-surfaces {
  @media(min-width:992px) {
   html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body {background:#fff!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body:not(.type-index) {background:#fff!important}
-  html body.type-index {background:linear-gradient(180deg,#fff 154px,var(--ok-paper) 182px) top/100% 182px no-repeat,var(--ok-paper)!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body {background:var(--ok-paper)!important}
+  /* the white under the header fades into the grey over the gap above the first island (owner, 2026-12-21: the whole
+     space between the menu and the islands, the breadcrumb row included) and ends a few px above the island */
+  body.type-product {--okla-top-fade:82px}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body #header::before {content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:100%!important;height:var(--okla-top-fade,28px)!important;background:linear-gradient(180deg,#fff,rgba(255,255,255,0))!important;pointer-events:none!important;z-index:1!important}
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) :is(body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:transparent!important;background-image:none!important}
  }
  @media(max-width:991px) {

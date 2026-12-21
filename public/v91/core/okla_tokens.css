@@ -42,6 +42,8 @@
 }
 /* off the homepage the pills have no outline: white on the grey page, light grey inside a white island (the filter
    panel sets that itself) - white and grey only (owner, 2026-12-21); the homepage keeps its own pills */
-body:not(.type-index){--oks-chip-line:transparent;--oks-chip-bg:var(--ok-paper,#f2f4f6)}
+body:not(.type-index){--oks-chip-line:transparent;--oks-chip-bg:#fff}
+/* phones are white on every page, so there the pills are light grey */
+@media(max-width:991px){body:not(.type-index){--oks-chip-bg:var(--ok-paper,#f2f4f6)}}
 /* the cart and the order steps keep the blues they have (owner, 2026-12-21: the checkout stays as it is) */
 html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)){--oks-blue:#0046be;--oks-blue-hover:#00358e;--oks-soft:#e5edfc}
