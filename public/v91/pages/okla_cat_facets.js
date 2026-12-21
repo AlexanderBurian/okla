@@ -28,23 +28,6 @@
  /* a round step for the price bands */
  function round(v,step){return Math.max(step,Math.round(v/step)*step)}
 
- /* Shoptet renders manufacturer listings as one-column pages even though they contain the same native filters as a
-    category. Give brand pages the real category two-column structure before the facet panel is built. Moving the
-    original filter DOM (rather than copying it) keeps Shoptet's forms, URLs and AJAX redraws authoritative. */
- function ensureBrandSidebar(){
-  if(!b.classList.contains('type-manufacturer-detail'))return;
-  var wrap=document.querySelector('#content-wrapper .content-wrapper-in'),main=wrap&&wrap.querySelector(':scope>main#content');
-  var native=document.getElementById('filters-wrapper');
-  if(!wrap||!main||!native||wrap.querySelector(':scope>aside.sidebar-left'))return;
-  var aside=el('aside','sidebar sidebar-left okla-brand-sidebar');aside.setAttribute('data-testid','sidebarMenu');
-  var heading=el('h2','sidebar__heading sr-only','Postranní panel');
-  var inner=el('div','sidebar-inner'),box=el('div','box box-bg-variant box-filters');
-  box.appendChild(native);inner.appendChild(box);aside.append(heading,inner);wrap.insertBefore(aside,main);
-  main.classList.remove('wide');
-  b.classList.remove('one-column-body');b.classList.add('multiple-columns-body','okla-brand-sidebar-on');
- }
- ensureBrandSidebar();
-
  function option(href,label,count,on,radio){
   var a=el('a','okla-fac-opt'+(radio?' is-radio':'')+(on?' is-on':''));a.href=href;a.setAttribute('role',radio?'menuitemradio':'menuitemcheckbox');a.setAttribute('aria-checked',on?'true':'false');
   a.appendChild(el('span','okla-fac-opt__box'));a.appendChild(el('span','okla-fac-opt__label',label));
