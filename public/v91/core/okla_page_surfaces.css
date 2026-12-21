@@ -589,12 +589,12 @@
     margin:4px 0 0!important;font-size:13px!important;line-height:1.4!important;color:#5b6472!important;height:auto!important;max-height:none!important;
   }
   /* the islands sit a little lower, so the white under the header has room to melt into the grey */
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body:not(.type-index) #content-wrapper.content-wrapper {margin-top:52px!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body:not(.type-index) #content-wrapper.content-wrapper {margin-top:64px!important}
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body #header::before {
-    background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.74) 19%,rgba(255,255,255,.54) 34%,rgba(255,255,255,.38) 47%,rgba(255,255,255,.28) 56%,rgba(255,255,255,.19) 65%,rgba(255,255,255,.13) 73%,rgba(255,255,255,.075) 80%,rgba(255,255,255,.04) 86%,rgba(255,255,255,.02) 91%,rgba(255,255,255,.008) 95%,rgba(255,255,255,0) 100%)!important;
+    background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.998) 6.25%,rgba(255,255,255,0.984) 12.5%,rgba(255,255,255,0.951) 18.75%,rgba(255,255,255,0.896) 25%,rgba(255,255,255,0.82) 31.25%,rgba(255,255,255,0.725) 37.5%,rgba(255,255,255,0.616) 43.75%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0.384) 56.25%,rgba(255,255,255,0.275) 62.5%,rgba(255,255,255,0.18) 68.75%,rgba(255,255,255,0.104) 75%,rgba(255,255,255,0.049) 81.25%,rgba(255,255,255,0.016) 87.5%,rgba(255,255,255,0.002) 93.75%,rgba(255,255,255,0) 100%)!important;
   }
-  body:not(.type-index) {--okla-top-fade:48px}
-  body.type-product {--okla-top-fade:100px}
+  body:not(.type-index) {--okla-top-fade:60px}
+  body.type-product {--okla-top-fade:112px}
   body.type-index #content > .banners-row {border-radius:var(--okla-r) var(--okla-r) 0 0!important}
   body.type-index #content #okla-cat-circles {border-radius:0 0 var(--okla-r) var(--okla-r)!important}
   body.type-index #content > .homepage-group-title {border-radius:var(--okla-r) var(--okla-r) 0 0!important}
