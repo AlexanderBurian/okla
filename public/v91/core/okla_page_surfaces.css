@@ -138,3 +138,20 @@
   #content .product-top .p-info-wrapper h1 {font-size:24px!important;line-height:1.2!important}
  }
 }
+@layer okla-page-surfaces {
+ @media(min-width:992px) {
+  #header .okla-catbar::before {background:#0046be!important}
+  #header .okcb-li > .okcb-link {filter:brightness(0) invert(1)!important;background:none!important}
+  #header .okcb-li > .okcb-link:hover {text-decoration:underline!important}
+  #header .okla-exact-header > button.okla-header-account {filter:none!important}
+  #content .okla-bh__p img {object-position:center!important}
+  #content .product-top.ok86-grid {grid-template-rows:repeat(7,auto) 1fr!important}
+  #content .product-top.ok86-grid .p-info-wrapper > .okla-bbox {grid-row:1/5!important}
+  #content .product-top.ok86-grid .p-info-wrapper > .add-to-cart {grid-row:5!important}
+  #content .product-top.ok86-grid .p-info-wrapper > .ok86-benefits {grid-row:6!important}
+  #content .product-top.ok86-grid .p-info-wrapper > .okla-product-compact-actions {grid-row:7!important}
+  #content .product-top .p-image-wrapper {max-width:100%!important}
+  #content .product-top .p-image {max-height:490px!important;aspect-ratio:auto!important}
+  #content .product-top .p-image img {max-height:490px!important;object-fit:contain!important}
+ }
+}
