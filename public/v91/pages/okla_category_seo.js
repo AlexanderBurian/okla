@@ -432,7 +432,31 @@
   });
   if(!ul.children.length)ul.remove();
  }
- var q=false;function later(){if(q)return;q=true;setTimeout(function(){q=false;try{ensure()}catch(e){}try{circles()}catch(e){}},30)}
+ /* the end of the listing as on Best Buy: "12 z 28 produktů" over the shop's own "Načíst další" button, then a row
+    of the shop's best sellers (its own "Top 10 produktů" box) as plain outlined cards */
+ function bottom(){
+  var lc=document.querySelector('#content .category-content-wrapper>.listingControls'),t=document.querySelector('#content .listItemsTotal strong');
+  if(lc&&t){
+   var n=document.querySelectorAll('#products>.product').length,tot=+(t.textContent.replace(/\D+/g,''))||n;
+   var st=lc.querySelector(':scope>.okla-cat-shown');if(!st){st=el('p','okla-cat-shown');lc.insertBefore(st,lc.firstChild)}
+   var txt=Math.min(n,tot)+' z '+tot+' produktů';if(st.textContent!==txt)st.textContent=txt;
+  }
+  var cw=document.querySelector('#content .category-content-wrapper'),box=document.querySelector('.box-topProducts .top-products');
+  if(!cw||!box||cw.querySelector(':scope>.okla-cat-pop'))return;
+  var items=[].slice.call(box.querySelectorAll(':scope>li')).slice(0,5);if(items.length<3)return;
+  var sec=el('section','okla-cat-pop'),ul=el('ul','okla-cat-pop__row');sec.appendChild(el('h2','okla-cat-pop__h','Nejprodávanější na Okle'));
+  items.forEach(function(li){
+   var a=li.querySelector('a.top-products-content'),im=li.querySelector('img');if(!a)return;
+   var nm=li.querySelector('.top-products-name'),pr=li.querySelector('.top-products-content strong');
+   var c=el('li','okla-cat-pop__card'),ln=el('a');ln.href=a.getAttribute('href');
+   var pic=el('span','okla-cat-pop__img');if(im){var i2=el('img');i2.alt='';i2.loading='lazy';i2.src=(im.getAttribute('data-src')||im.src).replace('x=100&y=100','x=300&y=300');pic.appendChild(i2)}
+   ln.append(pic,el('span','okla-cat-pop__name',nm?nm.textContent.trim():''),el('strong','okla-cat-pop__price',pr?pr.textContent.trim():''));
+   c.appendChild(ln);ul.appendChild(c);
+  });
+  sec.appendChild(ul);
+  var after=cw.querySelector(':scope>.listingControls');cw.insertBefore(sec,after?after.nextSibling:null);
+ }
+ var q=false;function later(){if(q)return;q=true;setTimeout(function(){q=false;try{ensure()}catch(e){}try{circles()}catch(e){}try{bottom()}catch(e){}},30)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
  try{new MutationObserver(later).observe(document.getElementById('content')||document.body,{childList:true,subtree:true})}catch(e){}
 })();

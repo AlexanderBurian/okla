@@ -153,7 +153,9 @@
    box.appendChild(s2.s);
   }
   if(manyBrands)listSection('Značka',brands);
-  params.forEach(function(p){if(p.list.length>1||p.list[0].on)listSection(p.title,p.list)});
+  /* a parameter called the same as a section already there (Typ = the subcategories) gets the name Druh */
+  var seen={};[].forEach.call(box.querySelectorAll('.okla-fac__head'),function(h){seen[h.textContent.trim().toLowerCase()]=1});
+  params.forEach(function(p){if(p.list.length>1||p.list[0].on)listSection(seen[p.title.toLowerCase()]?'Druh':p.title,p.list)});
   /* any filter on: one link back to the whole category */
   if(filtered){
    var clear=el('a','okla-facets__clear','Zrušit všechny filtry');
