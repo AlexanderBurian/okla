@@ -511,7 +511,7 @@
 }
 
 @layer okla-page-surfaces {
- @media(max-width:991px) {body #content .okla-catban {display:none!important}}
+ @media(max-width:991px) {body #content :is(.okla-catban,.okla-cat-bar,.okla-cat-count) {display:none!important}}
  @media(min-width:992px) {
   body #content-wrapper aside.sidebar-left {background:transparent!important;border:none!important}
   body #content .category-top,body #content .manufacturerDetail:has(h1) {
