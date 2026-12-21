@@ -91,7 +91,9 @@
 @layer okla-page-surfaces {
  @media (min-width:992px) {
   #content .category-perex, #content .okla-trust,
-  body.type-product #content .okla-xsell, body.type-product #content .ok86-micro {display:none!important}
+  body.type-product #content .ok86-micro {display:none!important}
+  /* the recommendations only where the product has no variants (the variants take that place in the buy island) */
+  body.type-product #content .product-top:has(.okla-var) .okla-xsell {display:none!important}
   #content .category-top, #content .category-header, #content .category-content-wrapper,
   #content .p-detail, #content .p-detail-inner, #content .breadcrumbs-wrapper {
     background:transparent!important;box-shadow:none!important;border:none!important;
@@ -146,6 +148,11 @@
   #content .product-top.ok86-grid .p-info-wrapper > .okla-product-compact-actions {grid-row:7!important}
   /* the variants in the buy island, under the price and over the cart button */
   #content .product-top.ok86-grid .p-info-wrapper > .okla-var {grid-column:4!important;grid-row:4!important;align-self:start!important;margin:0 20px 14px!important}
+  /* a product without variants: its recommendations ("Doporučujeme přidat k nákupu") in the same place */
+  #content .product-top.ok86-grid .p-info-wrapper > .okla-xsell {grid-column:4!important;grid-row:4!important;align-self:start!important;margin:0 20px 14px!important}
+  /* compact like the variant cards: name, stock and price; the name in two lines, no note under it */
+  #content .product-top.ok86-grid .okla-xsell .okla-dd__onote {display:none!important}
+  #content .product-top.ok86-grid .okla-xsell .okla-dd__oname {display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
   #content .product-top .p-image-wrapper {max-width:100%!important}
   /* a big square picture (up to 600 px) that fills its column; product photos keep a 10 % margin of their own, so they are drawn 10 % larger (the margin is cropped, never the product); the 1024 px source keeps it sharp */
   #content .product-top .p-image {height:auto!important;max-height:600px!important;aspect-ratio:1/1!important;overflow:hidden!important}
@@ -703,7 +710,7 @@
  @media(min-width:768px) {
   body.type-category #content .okla-brandban {display:block!important;margin:6px 0 22px!important;font-family:"Open Sans",Arial,sans-serif!important}
   .okla-brandban * {box-sizing:border-box}
-  .okla-brandban__grid {display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr)!important;gap:16px!important}
+  .okla-brandban__grid {display:grid!important;grid-template-columns:minmax(0,1.48fr) minmax(300px,1fr)!important;gap:16px!important}
   .okla-brandban__card {position:relative!important;isolation:isolate!important;min-width:0!important;height:440px!important;overflow:hidden!important;border-radius:16px!important;margin:0!important}
   /* the stage: light falling from the top right onto a pale floor */
   .okla-brandban__card--stage {
@@ -743,7 +750,13 @@
   .okla-brandban__card--photo .okla-brandban__cta {border-color:#fff!important;color:#fff!important}
   /* the white card */
   .okla-brandban__card--side {background:#fff!important;border:1px solid #e3e6ea!important;color:#1d1d1f!important;text-align:center!important}
-  .okla-brandban__side-stage {position:absolute!important;inset:7% 7%!important;display:flex!important;align-items:center!important;justify-content:center!important}
+  .okla-brandban__side-copy {position:relative!important;z-index:3!important;width:84%!important;margin:0 auto!important;padding-top:30px!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+  .okla-brandban__side-brand {margin:0 0 6px!important;font:600 15px/1.2 "Open Sans",Arial,sans-serif!important;color:#1d1d1f!important}
+  .okla-brandban__side-brand em {color:#5b4dff!important;font-style:italic!important;font-weight:700!important}
+  .okla-brandban__side-title {margin:0!important;font:800 25px/1.08 "Open Sans",Arial,sans-serif!important;letter-spacing:-.03em!important;color:#1d1d1f!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  .okla-brandban__side-text {margin:9px 0 14px!important;font:400 14px/1.35 "Open Sans",Arial,sans-serif!important;color:#3f4b59!important}
+  .okla-brandban__side-stage {position:absolute!important;left:12%!important;right:12%!important;bottom:4%!important;height:52%!important;display:flex!important;align-items:flex-end!important;justify-content:center!important}
   .okla-brandban__side-img {display:block!important;max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain!important;mix-blend-mode:multiply!important;margin:0!important}
  }
  @media(min-width:768px) and (max-width:1199px) {
