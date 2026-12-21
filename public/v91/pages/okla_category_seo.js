@@ -433,7 +433,7 @@
   if(!ul.children.length)ul.remove();
  }
  /* the end of the listing as on Best Buy: "12 z 28 produktů" over the shop's own "Načíst další" button, then a row
-    of the shop's best sellers (its own "Top 10 produktů" box) as plain outlined cards */
+    of the shop's best sellers (its own "Top 10 produktů" list) in the site's normal product slider */
  function bottom(){
   var lc=document.querySelector('#content .category-content-wrapper>.listingControls'),t=document.querySelector('#content .listItemsTotal strong');
   if(lc&&t){
@@ -441,20 +441,40 @@
    var st=lc.querySelector(':scope>.okla-cat-shown');if(!st){st=el('p','okla-cat-shown');lc.insertBefore(st,lc.firstChild)}
    var txt=Math.min(n,tot)+' z '+tot+' produktů';if(st.textContent!==txt)st.textContent=txt;
   }
+  /* the shop's best sellers (its own "Top 10 produktů" list, in its order) as the site's normal product slider: the
+     shop's own cards (taken from the homepage and this listing) in window.__oklaSliderFor, like every other row */
   var cw=document.querySelector('#content .category-content-wrapper'),box=document.querySelector('.box-topProducts .top-products');
-  if(!cw||!box||cw.querySelector(':scope>.okla-cat-pop'))return;
-  var items=[].slice.call(box.querySelectorAll(':scope>li')).slice(0,5);if(items.length<3)return;
-  var sec=el('section','okla-cat-pop'),ul=el('ul','okla-cat-pop__row');sec.appendChild(el('h2','okla-cat-pop__h','Nejprodávanější na Okle'));
-  items.forEach(function(li){
-   var a=li.querySelector('a.top-products-content'),im=li.querySelector('img');if(!a)return;
-   var nm=li.querySelector('.top-products-name'),pr=li.querySelector('.top-products-content strong');
-   var c=el('li','okla-cat-pop__card'),ln=el('a');ln.href=a.getAttribute('href');
-   var pic=el('span','okla-cat-pop__img');if(im){var i2=el('img');i2.alt='';i2.loading='lazy';i2.src=(im.getAttribute('data-src')||im.src).replace('x=100&y=100','x=300&y=300');pic.appendChild(i2)}
-   ln.append(pic,el('span','okla-cat-pop__name',nm?nm.textContent.trim():''),el('strong','okla-cat-pop__price',pr?pr.textContent.trim():''));
-   c.appendChild(ln);ul.appendChild(c);
-  });
-  sec.appendChild(ul);
+  if(!cw||!box||popDone||typeof window.__oklaSliderFor!=='function')return;
+  var want=[].slice.call(box.querySelectorAll(':scope>li a.top-products-content[href]')).map(function(a){return path(a.getAttribute('href'))});
+  if(want.length<4)return;
+  popDone=true;
+  var sec=el('section','okla-cat-pop'),heading=el('div','homepage-group-title h4 okla-slider-heading','Nejprodávanější na Okle');
+  sec.appendChild(heading);
   var after=cw.querySelector(':scope>.listingControls');cw.insertBefore(sec,after?after.nextSibling:null);
+  Promise.all([cards('/'),cards(location.pathname.replace(/strana-\d+\/?$/,''))]).then(function(ls){
+   var by={};ls.forEach(function(l){l.forEach(function(c){var u=c.getAttribute('data-okla-url');if(u&&!by[u])by[u]=c})});
+   var list=want.map(function(u){return by[u]}).filter(Boolean);
+   if(list.length<4){sec.remove();return}
+   var group=el('div','products products-block');list.forEach(function(c){group.appendChild(c)});
+   sec.appendChild(group);
+   window.__oklaSliderFor(group,heading);
+   if(!sec.isConnected){var w=document.querySelector('#content .category-content-wrapper');if(w)w.appendChild(sec)}
+  });
+ }
+ var popDone=false;
+ function path(h){try{return new URL(h,location.origin).pathname}catch(e){return ''}}
+ /* a page's product cards, ready for a row (ids dropped, lazy pictures given their address) */
+ function cards(url){
+  return fetch(url,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(html){
+   var doc=new DOMParser().parseFromString(html||'','text/html');
+   return [].slice.call(doc.querySelectorAll('.products .product')).filter(function(c){return !c.closest('.products-inline,#productsTop')}).map(function(c){
+    var n=document.importNode(c,true),a=n.querySelector('a.name[href]')||n.querySelector('a.image[href]');
+    n.removeAttribute('id');n.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id')});
+    n.querySelectorAll('img').forEach(function(im){var d=im.getAttribute('data-src')||im.getAttribute('data-lazy-src');if(d&&(!im.getAttribute('src')||/^data:/.test(im.getAttribute('src'))))im.setAttribute('src',d)});
+    if(a)n.setAttribute('data-okla-url',path(a.getAttribute('href')));
+    return n;
+   });
+  }).catch(function(){return []});
  }
  var q=false;function later(){if(q)return;q=true;setTimeout(function(){q=false;try{ensure()}catch(e){}try{circles()}catch(e){}try{bottom()}catch(e){}},30)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
