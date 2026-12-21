@@ -3,17 +3,20 @@
    Loaded first (bundle 01-core). The older component files keep their own --okla-… names; they point here. */
 :root{
   /* blues */
-  --oks-blue:#0859d8;            /* the logo blue: links, arrows of the product rows, the menu's active item */
-  --oks-blue-hover:#0751c6;
+  --oks-blue:#0046be;
+  --oks-blue-hover:#00358e;
+  --oks-cart-fill:#ffe000;
+  --oks-cart-hover:#f2ce00;
+  --oks-cart-ink:#161616;
   --oks-attn:#0571de;            /* what should catch the eye (buy buttons, the Dostupnost ribbon): a mix of #0094e7 and the logo blue, white text 4.75:1 */
   --oks-attn-hover:#0462c4;
   /* the one hover of empty (outlined) buttons and tiles: a soft blue field with deep blue text */
-  --oks-soft:#d9e4f9;
+  --oks-soft:#e5edfc;
   --oks-soft-ink:#0642a1;
   /* the one background of the shop's coloured bands and banners (category banner, adviser band, hero cut-outs):
      navy on the left, the bright blue, a fresh teal in the far corner */
-  --oks-grad:linear-gradient(131deg,#00227b 0%,#0440b7 35%,#285af0 68%,#06bbc2 100%);
-  --oks-grad-flat:#0440b7;       /* the same band where a gradient cannot be drawn */
+  --oks-grad:linear-gradient(131deg,#002568 0%,#0046be 60%,#0861d8 100%);
+  --oks-grad-flat:#0046be;
   /* text (as on Alza) */
   --oks-ink:#1d1d1f;
   --oks-ink-2:#6e6e6e;
