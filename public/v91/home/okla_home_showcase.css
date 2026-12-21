@@ -67,7 +67,6 @@ html body.type-index #content #okla-explore .okcc-item:hover .okcc-name{text-dec
 html body.type-index #content #okla-explore .okcc-item:focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px!important;border-radius:12px}
 /* the arrows: the blue edge tabs of every row (okla_card.css), in the middle of the tiles; the left one flush with the card's edge (28 px left of the tiles) */
 html body.type-index #content #okla-explore .oke-tiles-wrap{--okc-arrow-top:50%}
-html body.type-index #content #okla-explore .oke-arrow--prev{--oks-edge:28px}
 html body.type-index #content #okla-explore .oke-arrow[hidden]:not(#oks-a#oks-b#oks-c){display:none!important}
 html body.type-index #content #okla-explore .oke-arrow:not(#oks-a#oks-b#oks-c):focus-visible{outline:2px solid var(--oks-blue,#0859d8)!important;outline-offset:2px!important}
 
