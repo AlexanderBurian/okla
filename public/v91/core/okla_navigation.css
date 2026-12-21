@@ -1,25 +1,17 @@
 
  /* Preserve Shoptet position and schema.org BreadcrumbList structure. */
-/* Shoptet draws a second home icon on .breadcrumbs::before; the single Okla home icon below replaces it. */
+/* Shoptet's own decoration on .breadcrumbs::before is never drawn; "Domů" is Shoptet's text (admin: Ostatní nastavení vzhledu). */
 html body .breadcrumbs::before{content:none!important;display:none!important}
- html body .breadcrumbs.navigation-home-icon-wrapper{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:0!important;background:transparent!important;color:#777!important}
+ html body .breadcrumbs{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:0!important;background:transparent!important;color:#777!important}
  html body .breadcrumbs [itemprop="itemListElement"]{display:inline-flex!important;align-items:center!important;gap:0!important;min-height:22px!important;width:auto!important;margin:0!important;padding:0!important;float:none!important;background:none!important}
  html body .breadcrumbs [itemprop="itemListElement"]::before,html body .breadcrumbs [itemprop="itemListElement"]::after{display:none!important;content:none!important}
  html body .breadcrumbs .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
- html body .breadcrumbs a:not(.navigation-home-icon){text-decoration:none!important;}
- html body .breadcrumbs a:not(.navigation-home-icon):hover{text-decoration:underline!important}
- html body .breadcrumbs #navigation-first a.navigation-home-icon{margin:0!important;padding:0!important;float:none!important;text-indent:0!important;background:none!important;background-image:none!important;box-shadow:none!important;border:0!important;transform:none!important}
- html body .breadcrumbs #navigation-first a.navigation-home-icon::before,html body .breadcrumbs #navigation-first a.navigation-home-icon::after{content:none!important;display:none!important;background:none!important;border:0!important;box-shadow:none!important}
- html body .breadcrumbs #navigation-first a.navigation-home-icon svg:not(.ok91-home-icon),html body .breadcrumbs #navigation-first a.navigation-home-icon img{display:none!important}
- html body .breadcrumbs #navigation-first a.navigation-home-icon svg.ok91-home-icon{width:16px!important;height:16px!important;min-width:16px!important;max-width:16px!important;fill:none!important;stroke:#1D54AA!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+ html body .breadcrumbs a{text-decoration:none!important;}
+ html body .breadcrumbs a:hover{text-decoration:underline!important}
  html body .breadcrumbs .navigation-bullet{position:static!important;vertical-align:middle!important;float:none!important;min-height:0!important;max-height:18px!important;clip-path:none!important;transform:none!important;overflow:visible!important;text-indent:0!important;}
  html body .breadcrumbs .navigation-bullet::before,html body .breadcrumbs .navigation-bullet::after{display:none!important;content:none!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important}
  html body .breadcrumbs .navigation-bullet .ok91-chevron{letter-spacing:0!important;transform:none!important}
-/* Native or legacy second-home icon decoration is never displayed. */
-html body .breadcrumbs #navigation-first a.navigation-home-icon :is(i,img,.okla-home-icon,.navigation-home-icon)::before{display:none!important;content:none!important}
-html body .breadcrumbs #navigation-first a.navigation-home-icon :is(i,img,.okla-home-icon){display:none!important}
 
-html body .breadcrumbs #navigation-first :is(svg,i,img):not(.ok91-home-icon){display:none!important}
 /* Header on every page, desktop only: piktogramy share one baseline (cart glyph was 8px higher);
    Shoptet's menu-helper hamburger is hidden on desktop. Mobile keeps its menu. */
 @media(min-width:992px){
@@ -47,8 +39,8 @@ html body #content-wrapper aside.sidebar.sidebar-left .topic>a{padding-top:12px!
 }
 
 /* Drobečková navigace: stejný vzhled na všech stránkách (jako na produktu): řádek 40 px, šedé odkazy 14 px. */
-html body .breadcrumbs.navigation-home-icon-wrapper,html body.ok89-detail .breadcrumbs.navigation-home-icon-wrapper{min-height:39px!important;padding:0!important;border-bottom:0!important}
-html body .breadcrumbs a:not(.navigation-home-icon),html body.ok89-detail .breadcrumbs a:not(.navigation-home-icon),html body .breadcrumbs [data-testid="breadcrumbsLastLevel"],html body .breadcrumbs [data-testid="breadcrumbsLastLevel"] [itemprop="name"]{color:#777777!important;font:400 14px/1.4 "Open Sans",Arial,sans-serif!important}
+html body .breadcrumbs,html body.ok89-detail .breadcrumbs{min-height:39px!important;padding:0!important;border-bottom:0!important}
+html body .breadcrumbs a,html body.ok89-detail .breadcrumbs a,html body .breadcrumbs [data-testid="breadcrumbsLastLevel"],html body .breadcrumbs [data-testid="breadcrumbsLastLevel"] [itemprop="name"]{color:#777777!important;font:400 14px/1.4 "Open Sans",Arial,sans-serif!important}
 
 /* Drobečková navigace: žádný pseudo-element ani tvar z Shoptetu nezůstane vidět (na článku se kreslil velký šíp).
    Oddělovač je vždy malé šedé „›“ z okla skriptu. */
@@ -70,7 +62,7 @@ html body .breadcrumbs .navigation-bullet .ok91-chevron{visibility:visible!impor
 }
 
 /* Breadcrumb fail-safe: Shoptet can repaint this row after the JS pass.  Keep
-   the home glyph and every native/generated separator visible even during that
+   every native/generated separator visible even during that
    hand-over; the enhancer then only normalises the DOM structure. */
 html body .breadcrumbs .navigation-bullet::before{
  content:">"!important;display:block!important;visibility:visible!important;opacity:1!important;
@@ -84,25 +76,13 @@ html body .breadcrumbs .navigation-bullet.ok91-normalized-bullet .ok91-chevron{d
    - Shoptet's desktop theme pads every crumb 20px left/right
      (.breadcrumbs > span > a|span), so the gap after a chevron was 28px but only
      10px before the first one. The horizontal padding goes; the row height stays.
-   - The home box has 3.5px of empty space beside its 16px glyph, so the first
-     chevron gets a 3px left margin: about 8px of air on both sides everywhere.
-   - The ">" glyph sat 1.5px below the centre of the home icon and the capital
-     letters; it is lifted onto that line. */
+   - The ">" glyph sat 1.5px below the centre of the capital letters; it is lifted onto that line. */
 html body .breadcrumbs > span > a,
 html body .breadcrumbs > span > span,
 html body .breadcrumbs [itemprop="itemListElement"] > a,
 html body .breadcrumbs [itemprop="itemListElement"] > span:not(.navigation-bullet){padding-left:0!important;padding-right:0!important}
 html body .breadcrumbs .navigation-bullet,
 html body .breadcrumbs .navigation-bullet.ok91-generated-bullet{margin:0 5.5px!important}
-html body .breadcrumbs #navigation-first .navigation-bullet{margin-left:3px!important;margin-right:5.5px!important}
 html body .breadcrumbs .navigation-bullet .ok91-chevron,
 html body .breadcrumbs .navigation-bullet::before{position:relative!important;top:-1.5px!important}
 
-
-/* The breadcrumbs' house: one icon only, drawn by CSS (a solid house with a door - the phone bar's), always in its place
-   left of the first ">" - never the script's SVG (the shop sometimes repaints the row and drops it) and never the
-   outline fallback that was absolutely placed (it flew off, or sat tilted above the row) */
-html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d){position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;vertical-align:middle!important}
-html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d)::before{content:""!important;display:block!important;position:static!important;inset:auto!important;transform:none!important;width:16px!important;height:16px!important;margin:0!important;background:#46556a!important;background-image:none!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10.9 2.75a1.75 1.75 0 0 1 2.2 0l6.95 5.6c.45.36.7.9.7 1.47V20a1.8 1.8 0 0 1-1.8 1.8H5.05a1.8 1.8 0 0 1-1.8-1.8V9.82c0-.57.25-1.11.7-1.47ZM10.2 21.8v-5.1a1.8 1.8 0 0 1 3.6 0v5.1Z'/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M10.9 2.75a1.75 1.75 0 0 1 2.2 0l6.95 5.6c.45.36.7.9.7 1.47V20a1.8 1.8 0 0 1-1.8 1.8H5.05a1.8 1.8 0 0 1-1.8-1.8V9.82c0-.57.25-1.11.7-1.47ZM10.2 21.8v-5.1a1.8 1.8 0 0 1 3.6 0v5.1Z'/%3E%3C/svg%3E") center/contain no-repeat!important;filter:none!important}
-html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d):hover::before{background:var(--oks-blue,#0859d8)!important}
-html body .breadcrumbs #navigation-first a.navigation-home-icon:not(#onv-a#onv-b#onv-c#onv-d) :is(svg,img,i){display:none!important}

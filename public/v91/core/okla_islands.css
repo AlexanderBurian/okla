@@ -76,7 +76,7 @@
 }
 /* sign-in and registration: no breadcrumbs (phones and PC) - only the logo and the card, centred together */
 html:not(.okla-os-login-combo) body:is(.in-login,.in-registrace) .breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c#okis-d){display:none!important}
-/* PC: the breadcrumbs row - small grey text, the home icon first, the product (last item) in the text colour; none on the
+/* PC: the breadcrumbs row - small grey text, "Domů" first, the product (last item) in the text colour; none on the
    homepage (it has no breadcrumbs of its own) */
 @media(min-width:992px){
   html body.type-index .breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c){display:none!important}
@@ -87,7 +87,6 @@ html:not(.okla-os-login-combo) body:is(.in-login,.in-registrace) .breadcrumbs-wr
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs a{display:inline-flex!important;align-items:center!important;color:#5a6473!important;text-decoration:none!important;font:inherit!important;background:none!important;padding:0!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs a:hover{color:var(--oks-blue,#0859d8)!important;text-decoration:underline!important}
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c)>.breadcrumbs>span:last-child{color:#0b2540!important}
-  html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b#okis-c) .navigation-home-icon svg{width:17px!important;height:17px!important;fill:currentColor!important;stroke:none!important}
   /* the warranty strip white like the other islands */
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d){background:#fff!important;background-image:none!important}
 }
