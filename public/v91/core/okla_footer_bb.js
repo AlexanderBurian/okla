@@ -70,12 +70,6 @@
   var nt=el('p','okla-footer-news__head','Odebírejte novinky');
   var em=nf.querySelector('input[type=email],input[name=email]');if(em&&!em.getAttribute('placeholder'))em.setAttribute('placeholder','Váš e-mail');
   row.append(nt,nf);links.appendChild(row);
-  /* Shoptet's own copyright line stays as it is; under it the shop's IČO, DIČ and e-mail */
-  var cr=shell.querySelector('.footer-bottom .copyright');
-  if(cr&&!cr.querySelector('.okla-op')){
-   var op=el('span','okla-op','IČO 23695340, DIČ CZ23695340, '),ma=el('a','','info@okla.cz');
-   ma.href='mailto:info@okla.cz';op.appendChild(ma);cr.appendChild(op);
-  }
   /* the payment logos with the carriers: out of the copyright line, a row of their own under the columns */
   var pay=shell.querySelector('.okla-pay');
   if(pay){

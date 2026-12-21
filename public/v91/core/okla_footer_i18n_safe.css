@@ -1,8 +1,7 @@
 /* Okla – the footer card white, the footer itself without a ground of its own. */
 html body #okla-footer-shell,
 html body #okla-footer-content,
-html body #okla-footer-links,
-html body #okla-footer-shell>.footer-bottom{
+html body #okla-footer-links{
  background:#fff!important;
 }
 html body #footer,

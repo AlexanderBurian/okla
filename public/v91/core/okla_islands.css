@@ -103,6 +103,8 @@ html body .okla-slider-controls>:is(.okla-slider-prev,.okla-slider-next):not(#ok
    content island all keep the same width, so everything stays aligned. */
 @media(min-width:992px){
   html body #header#header .navigation-wrapper.container.container[class]{width:1404px!important;max-width:1404px!important}
+  /* the logo and the cart on the rail's edges, like the menu, the content and the footer (the checkout keeps its own header) */
+  html body:not(.ordering-process) #header#header .navigation-wrapper.container.container[class]{padding-left:0!important;padding-right:0!important}
   html body #header #okla-catbar.container{max-width:1404px!important}
   html body #content-wrapper.content-wrapper.container.container{width:1404px!important;max-width:1404px!important}
   html body #footer .container.container{max-width:1404px!important}
