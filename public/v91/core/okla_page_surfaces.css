@@ -90,7 +90,7 @@
 }
 @layer okla-page-surfaces {
  @media (min-width:992px) {
-  #content .okla-catban, #content .category-perex, #content .okla-trust,
+  #content .category-perex, #content .okla-trust,
   body.type-product #content .okla-xsell, body.type-product #content .ok86-micro {display:none!important}
   #content .category-top, #content .category-header, #content .category-content-wrapper,
   #content .p-detail, #content .p-detail-inner, #content .breadcrumbs-wrapper {
@@ -511,7 +511,7 @@
 }
 
 @layer okla-page-surfaces {
- body #content .okla-catban {display:none!important}
+ @media(max-width:991px) {body #content .okla-catban {display:none!important}}
  @media(min-width:992px) {
   body #content-wrapper aside.sidebar-left {background:transparent!important;border:none!important}
   body #content .category-top,body #content .manufacturerDetail:has(h1) {
@@ -591,7 +591,7 @@
   body aside.sidebar-left .sidebar-inner a.okla-category-with-icon {min-height:40px!important;padding-block:6px!important;font-size:14px!important}
   body aside.sidebar-left .sidebar-inner a.okla-side-sub {min-height:28px!important;padding-top:5px!important;padding-bottom:5px!important;font-size:13.5px!important}
   body #content #products.products-page {--okla-listing-columns:6!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
-  body .content-wrapper-in:has(> aside.sidebar-left) #content #products.products-page {--okla-listing-columns:5!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  body .content-wrapper-in:has(> aside.sidebar-left) #content #products.products-page {--okla-listing-columns:4!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
   body #content #products.products-page > .product .p-desc {
     display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;
     margin:4px 0 0!important;font-size:13px!important;line-height:1.4!important;color:#5b6472!important;height:auto!important;max-height:none!important;
@@ -614,4 +614,48 @@
  body:is(.type-search,.in-vyhledavani) #content .okla-sr-art:hover .okla-sr-art__pic img,
  .ohb-link:hover svg, .ohb-card:hover .ohb-link svg,
  #content label.rating-star:hover, #colorbox label.rating-star:hover {transform:none!important}
+}
+
+/* Category pages on PC as on Best Buy (owner, 2026-12-21): breadcrumbs, the title with the number of products, the
+   category banner in the title island, then one row of quick-filter chips and "Řadit podle" above four cards a row */
+@layer okla-page-surfaces {
+ @media(min-width:992px) {
+  body.type-category #content .category-top > .okla-cat-crumbs {display:block!important;width:auto!important;max-width:none!important;margin:0 0 10px!important;padding:0!important;background:none!important}
+  body.type-category #content .okla-cat-crumbs .breadcrumbs {display:flex!important;flex-wrap:wrap!important;gap:0 6px!important;margin:0!important;padding:0!important;font:400 14px/1.4 "Open Sans",Arial,sans-serif!important;color:#1d2733!important}
+  body.type-category #content .okla-cat-crumbs a {color:var(--oks-blue,#0859d8)!important;text-decoration:none!important}
+  body.type-category #content .okla-cat-crumbs a:hover {text-decoration:underline!important}
+  body.type-category #content .category-top > h1 {display:inline!important;margin:0!important}
+  body.type-category #content .category-top > .okla-cat-count {display:inline!important;margin-left:6px!important;font:400 24px/1.3 "Open Sans",Arial,sans-serif!important;color:#1d2733!important}
+  body.type-category #content .category-top > .okla-cat-count + * {margin-top:8px!important}
+  /* the banner: Best Buy's - a deep blue card with rounded corners, the headline, one line and a white outlined button */
+  body.type-category #content .category-top > #okla-catban {
+    margin:18px 0 18px!important;min-height:240px!important;padding:30px 36px!important;border-radius:var(--okla-r)!important;overflow:hidden!important;
+  }
+  body.type-category #content .category-top > #okla-catban .okla-catban__stage {border-radius:0 var(--okla-r) var(--okla-r) 0!important}
+  body.type-category #content .category-top > #okla-catban .okla-catban__h {font:800 30px/1.15 "Open Sans",Arial,sans-serif!important;margin-bottom:10px!important}
+  body.type-category #content .category-top > #okla-catban .okla-catban__l {font:600 16px/1.45 "Open Sans",Arial,sans-serif!important}
+  body.type-category #content .category-top > #okla-catban .okla-catban__btn {
+    min-width:0!important;height:44px!important;margin-top:20px!important;padding:0 20px!important;border:2px solid #fff!important;border-radius:6px!important;
+    background:transparent!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:none!important;font:700 15px/1 "Open Sans",Arial,sans-serif!important;
+  }
+  body.type-category #content .category-top > #okla-catban .okla-catban__btn:is(:hover,:focus) {background:rgba(255,255,255,.12)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+  /* the row above the cards */
+  body.type-category #content #category-header {display:block!important}
+  body.type-category #content #category-header > :is(.listSorting,.listItemsTotal) {display:none!important}
+  body.type-category #content .okla-cat-bar {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:4px 0 12px!important}
+  body.type-category #content .okla-cat-bar__chips {display:flex!important;flex-wrap:wrap!important;gap:8px!important;min-width:0!important}
+  body.type-category #content .okla-cat-bar__chips > a {
+    display:inline-flex!important;align-items:center!important;height:38px!important;padding:0 16px!important;border:1px solid #c5cbd5!important;border-radius:999px!important;
+    background:#fff!important;color:#1d2733!important;font:700 13px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;
+  }
+  body.type-category #content .okla-cat-bar__chips > a:hover {border-color:#1d2733!important}
+  body.type-category #content .okla-cat-bar__chips > a:is(.is-active,.active,[aria-current],[aria-pressed="true"]) {border-color:var(--oks-blue,#0859d8)!important;color:var(--oks-blue,#0859d8)!important;background:#eef4fe!important}
+  body.type-category #content .okla-cat-sort {display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 0 auto!important;flex:0 0 auto!important;font:400 14px/1 "Open Sans",Arial,sans-serif!important;color:#1d2733!important}
+  body.type-category #content .okla-cat-sort__s {
+    height:42px!important;min-width:210px!important;padding:0 40px 0 14px!important;border:1px solid #c5cbd5!important;border-radius:8px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%231d2733' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center!important;
+    -webkit-appearance:none!important;appearance:none!important;color:#1d2733!important;font:400 15px/1 "Open Sans",Arial,sans-serif!important;cursor:pointer!important;box-shadow:none!important;
+  }
+  /* the chips now stand above the cards, so the panel does not repeat them */
+  body.type-category aside .okla-facets__chips {display:none!important}
+ }
 }

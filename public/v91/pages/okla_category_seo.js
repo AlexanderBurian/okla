@@ -292,9 +292,11 @@
   if(!data)return;
   var content=document.getElementById('content'),top=content&&content.querySelector('.category-top');
   if(!top)return;
-  if(banner&&banner.isConnected&&banner.nextElementSibling===top)return;
+  /* inside the title island, under the title and its description, before the subcategories (as on Best Buy) */
+  var before=top.querySelector(':scope>ul.subcategories')||top.querySelector(':scope>.products-top-wrapper')||top.querySelector(':scope>.ok-category-info');
+  if(banner&&banner.isConnected&&banner.parentNode===top&&banner.nextElementSibling===before)return;
   if(!banner)banner=build();
-  top.parentNode.insertBefore(banner,top);
+  top.insertBefore(banner,before||null);
   if(!ro&&window.ResizeObserver){ro=new ResizeObserver(function(){fit()});ro.observe(banner)}
   fit();
  }
@@ -380,4 +382,42 @@
  });
  /* the page is shown with the banner already in place (it used to arrive after and push the whole listing down) */
  if(window.__oklaHold)window.__oklaHold(placed);
+})();
+
+/* Category pages on PC, laid out like Best Buy's (owner, 2026-12-21): the breadcrumbs above the title, the number of
+   products after it, and above the cards one row - the quick filters as chips on the left (the same links as the
+   panel's), "Řadit podle" with a menu on the right (it presses the shop's own sorting buttons, which stay in the page) */
+(function(){
+ 'use strict';
+ if(window.__oklaCatBB)return;window.__oklaCatBB=1;
+ var b=document.body;if(!b||!/(^|\s)type-category(\s|$)/.test(b.className))return;
+ function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+ function ensure(){
+  var top=document.querySelector('#content .category-top');if(!top)return;
+  var w=document.querySelector('.overall-wrapper>.breadcrumbs-wrapper');
+  if(w){w.classList.add('okla-cat-crumbs');top.insertBefore(w,top.firstChild)}
+  var h=top.querySelector(':scope>h1'),t=document.querySelector('#content .listItemsTotal strong');
+  if(h&&t){var c=top.querySelector(':scope>.okla-cat-count');if(!c){c=el('span','okla-cat-count');h.parentNode.insertBefore(c,h.nextSibling)}var v='('+t.textContent.trim()+')';if(c.textContent!==v)c.textContent=v}
+  var hd=document.querySelector('#content #category-header');if(!hd)return;
+  var bar=hd.querySelector(':scope>.okla-cat-bar');
+  if(!bar){bar=el('div','okla-cat-bar');bar.appendChild(el('div','okla-cat-bar__chips'));hd.insertBefore(bar,hd.firstChild)}
+  var src=document.querySelector('aside .okla-facets__chips'),chips=bar.firstChild;
+  var sig=src?src.innerHTML:'';
+  if(chips.__sig!==sig){chips.__sig=sig;chips.textContent='';if(src)[].forEach.call(src.children,function(a){var k=a.cloneNode(true);k.removeAttribute('id');chips.appendChild(k)})}
+  var btns=[].slice.call(hd.querySelectorAll('.listSorting__control'));
+  var sel=bar.querySelector('select');
+  if(btns.length){
+   if(!sel){
+    var lab=el('label','okla-cat-sort');lab.appendChild(el('span','okla-cat-sort__l','Řadit podle:'));
+    sel=el('select','okla-cat-sort__s');sel.addEventListener('change',function(){var o=sel.options[sel.selectedIndex],btn=o&&document.getElementById(o.value);if(btn)btn.click()});
+    lab.appendChild(sel);bar.appendChild(lab);
+   }
+   var opts=btns.map(function(x){return x.id+'|'+x.textContent.trim()}).join(',');
+   if(sel.__opts!==opts){sel.__opts=opts;sel.textContent='';btns.forEach(function(x){var o=el('option','',x.textContent.trim());o.value=x.id;sel.appendChild(o)})}
+   btns.forEach(function(x,i){if(x.classList.contains('listSorting__control--current'))sel.selectedIndex=i});
+  }
+ }
+ var q=false;function later(){if(q)return;q=true;setTimeout(function(){q=false;try{ensure()}catch(e){}},30)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',later);else later();
+ try{new MutationObserver(later).observe(document.getElementById('content')||document.body,{childList:true,subtree:true})}catch(e){}
 })();
