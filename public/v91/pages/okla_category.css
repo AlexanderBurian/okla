@@ -294,7 +294,22 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
  html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] a.okla-bp-hero__btn:hover{background:#16324a!important}
  html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] .okla-bp-hero__img{filter:drop-shadow(0 20px 22px rgba(16,24,40,.22)) drop-shadow(0 3px 5px rgba(16,24,40,.14))!important}
  html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] .okla-bp-hero__pics::after{background:radial-gradient(ellipse at center,rgba(16,24,40,.30) 0%,rgba(16,24,40,.12) 42%,rgba(16,24,40,0) 72%)!important}
- @media(max-width:767px){
+ /* the brand logo instead of its name (the name stays for search engines and screen readers); white on black, in its own colours on grey */
+ html body.okla-brand-page #content#content h1.okla-bp-hero__h1--logo{display:flex!important;justify-content:center!important;align-items:center!important;margin:0 0 14px!important;line-height:0!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__logo{display:block!important;height:62px!important;width:auto!important;max-width:min(380px,80vw)!important;object-fit:contain!important;filter:brightness(0) invert(1)!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__logo--keep{filter:none!important;border-radius:6px!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] .okla-bp-hero__logo{filter:none!important;mix-blend-mode:multiply!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+ /* deeper shadows: the card lifts off the page, each product stands on its own floor shadow */
+ html body.okla-brand-page #content#content .okla-bp-hero{box-shadow:0 28px 64px rgba(16,24,40,.24),0 8px 18px rgba(16,24,40,.12)!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"]{box-shadow:0 28px 64px rgba(16,24,40,.18),0 8px 18px rgba(16,24,40,.08),inset 0 0 0 1px rgba(16,24,40,.05)!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__pics{gap:34px!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__img{filter:drop-shadow(0 26px 24px rgba(0,0,0,.6)) drop-shadow(0 6px 8px rgba(0,0,0,.4))!important}
+ html body.okla-brand-page #content#content .okla-bp-hero[data-tone="grey"] .okla-bp-hero__img{filter:drop-shadow(0 26px 24px rgba(16,24,40,.30)) drop-shadow(0 6px 8px rgba(16,24,40,.18))!important}
+ html body.okla-brand-page #content#content .okla-bp-hero__pics::after{width:78%!important}
+  @media(max-width:767px){
+  html body.okla-brand-page #content#content .okla-bp-hero__logo{height:44px!important}
+  html body.okla-brand-page #content#content .okla-bp-hero__pics{gap:12px!important}
   html body.okla-brand-page #content#content .okla-bp-hero{margin:-10px -10px 16px!important;padding:28px 18px 24px!important;gap:16px!important;border-radius:0 0 14px 14px!important}
   html body.okla-brand-page #content#content .okla-bp-hero__pics{height:230px!important}
   html body.okla-brand-page #content#content .okla-bp-hero__img{height:calc(var(--h) * .6px)!important}

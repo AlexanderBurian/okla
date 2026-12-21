@@ -15,16 +15,16 @@
   'lilygo':{tag:'ESP32 do kapsy',sub:'Kapesní počítače T-Deck, multitooly T-Embed s rádiem CC1101 a vývojové desky s AMOLED displeji.',
    imgs:[[C+'tembedcc.webp','LILYGO T-Embed CC1101',270],[C+'tdeckplus.webp','LILYGO T-Deck Plus',330],[C+'tdeck868.webp','LILYGO T-Deck Plus 868 MHz',290]]},
   'flipper devices':{tag:'Originální Flipper Zero',sub:'Kapesní multitool Flipper Zero, Wi-Fi Devboard, originální pouzdro, prototypovací desky a sady od výrobce Flipper Devices.',
-   imgs:[[Bd+'flipperzero.webp','Flipper Zero',215]]},
+   imgs:[[C+'wifidev.webp','Flipper Zero Wi-Fi Devboard',165],[Bd+'flipperzero.webp','Flipper Zero',235],[C+'flipperone.webp','Flipper ONE',150]]},
   'aneng':{tone:'grey',tag:'Měřicí přístroje do dílny',sub:'Multimetry, osciloskop s multimetrem, laserové dálkoměry, infračervené teploměry a LCR pinzeta.',
-   imgs:[[Bd+'aneng616.webp','ANENG 616',360]]},
+   imgs:[[C+'th104.webp','ANENG TH104',285],[Bd+'aneng616.webp','ANENG 616',360],[C+'g50.webp','ANENG G50',285]]},
   'fnirsi':{tag:'Testery a osciloskopy',sub:'USB tester FNB58, tester součástek LCR-P1, osciloskop 2C23T a bezkontaktní vlhkoměr WMT-10.',
-   imgs:[[Bd+'2c23t.webp','FNIRSI 2C23T',360]]},
+   imgs:[[C+'lcrp1.webp','FNIRSI LCR-P1',220],[Bd+'2c23t.webp','FNIRSI 2C23T',360],[C+'fnb58.webp','FNIRSI FNB58',200]]},
   'benetech':{tone:'grey',tag:'Měření na stavbě i v dílně',sub:'Vlhkoměry dřeva, tloušťkoměr laku, hlukoměr, luxmetr a anemometr s oddělenou vrtulkou.',
-   imgs:[[Bd+'gm200a.webp','Benetech GM200A',340]]},
+   imgs:[[C+'gm8902.webp','Benetech GM8902',290],[Bd+'gm200a.webp','Benetech GM200A',340]]},
   'm5stack':{tag:'Moduly a kapesní počítače ESP32',sub:'Cardputer s klávesnicí, Meshtastic komunikátor, StickS3 a malé moduly Atom pro vlastní projekty.',
    imgs:[[Bd+'cardputeradv.webp','M5Stack Cardputer ADV',285]]},
-  'wintact':{tag:'Digitální anemometry',sub:'Anemometry WT87A a WT87B měří rychlost a teplotu proudícího vzduchu, WT87B i s Bluetooth.',
+  'wintact':{tone:'grey',tag:'Digitální anemometry',sub:'Anemometry WT87A a WT87B měří rychlost a teplotu proudícího vzduchu, WT87B i s Bluetooth.',
    imgs:[[Bd+'wt87b.webp','Wintact WT87B',360]]},
   'habotest':{tone:'grey',tag:'Vlhkoměr dřeva a materiálů',sub:'HABOTEST HT67 měří vlhkost dřeva i stavebních materiálů pomocí hrotů a ukáže ji na barevném displeji.',
    imgs:[[Bd+'ht67.webp','HABOTEST HT67',360]]},
@@ -56,7 +56,7 @@
   var pics='<div class="okla-bp-hero__pics okla-bp-hero__pics--'+h.imgs.length+'">'+h.imgs.map(function(i,k){return '<img class="okla-bp-hero__img" style="--h:'+i[2]+';z-index:'+(i[2]>=300?3:(k+1))+'" src="'+base+i[0]+'" alt="'+esc(i[1])+'" decoding="async">'}).join('')+'</div>';
   sec.innerHTML=pics+'<div class="okla-bp-hero__tx"><span class="okla-bp-hero__tag">'+esc(h.tag)+'</span><div class="okla-bp-hero__sub">'+esc(h.sub)+'</div>'+
    '<a class="okla-bp-hero__btn" href="#products">Zobrazit '+count+' '+plural(count)+'</a></div>';
-  var h1=md.querySelector('h1');if(h1){h1.classList.add('okla-bp-hero__h1');sec.querySelector('.okla-bp-hero__tx').insertBefore(h1,sec.querySelector('.okla-bp-hero__tag'))}
+  var h1=md.querySelector('h1');if(h1){h1.classList.add('okla-bp-hero__h1');var lg=LOGOS[name.toLowerCase()];if(lg&&name.toLowerCase()!=='lafvin'){var nm=h1.textContent.trim();h1.classList.add('okla-bp-hero__h1--logo');h1.innerHTML='<img class="okla-bp-hero__logo'+(lg==='waveshare.png'?' okla-bp-hero__logo--keep':'')+'" src="'+base+'v91/img/brands/'+lg+'" alt="" decoding="async"><span class="okla-bp-hero__sr">'+esc(nm)+'</span>'}sec.querySelector('.okla-bp-hero__tx').insertBefore(h1,sec.querySelector('.okla-bp-hero__tag'))}
   md.parentNode.insertBefore(sec,md);
   /* the brand's words go under the products */
   var about=document.createElement('section');about.className='okla-bp-about';
