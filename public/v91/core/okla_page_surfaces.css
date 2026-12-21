@@ -158,7 +158,7 @@
 }
 @layer okla-page-surfaces {
   body footer#footer {
-    background:#fafbfc!important;
+    background:var(--ok-paper)!important;
     box-shadow:none!important;
     border-radius:0!important;
   }
@@ -449,7 +449,7 @@
 }
 
 @layer okla-page-surfaces {
- html body.type-product {--okla-page-surface:var(--ok-paper)}
+ html body:is(.type-product,.type-category,.type-search,.type-manufacturer-detail) {--okla-page-surface:var(--ok-paper)}
  #content .ok-has-information .ok86-description-link {display:none!important}
  #content .p-detail-inner > .ok-product-information {
    display:block!important;width:100%!important;max-width:100%!important;
@@ -499,6 +499,24 @@
   body #content #products.products-page>.product .p {background:transparent!important;border:none!important}
   #content .p-detail-inner > .ok-product-information {padding:12px!important;margin:12px 0!important}
   #content .ok-product-information .okla-ptab-head {border-radius:8px!important;background:var(--ok-paper)!important;color:var(--ok-ink)!important}
-  body footer#footer {background:#fafbfc!important;border-top:1px solid var(--ok-line)!important}
+  body footer#footer {background:var(--ok-paper)!important;border-top:1px solid var(--ok-line)!important}
+ }
+}
+
+@layer okla-page-surfaces {
+ body #content .okla-catban {display:none!important}
+ body footer#footer {border-top:1px solid #e2e6eb!important}
+ @media(min-width:992px) {
+  body #content-wrapper aside.sidebar-left {background:transparent!important;border:none!important}
+  body #content .category-top,body #content .manufacturerDetail:has(h1) {
+    display:block!important;background:white!important;padding:20px!important;
+    margin:0 0 16px!important;border-radius:14px!important;
+  }
+  body #content .category-header {background:transparent!important;border:0!important}
+  body #content #products.products-page>.product {
+    background:white!important;border-radius:12px!important;overflow:hidden!important;
+  }
+  body #content #products.products-page > .product .image {border-radius:8px!important}
+  body #content .ok-category-info {margin-bottom:0!important}
  }
 }
