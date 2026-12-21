@@ -42,8 +42,8 @@
 
   /* Brand hero touches the content island's edge exactly. The island does the clipping, so both top corners use the
      same 14px curve and the dark hero cannot leave one-pixel white seams along the top or either side. */
-  html:not(.okla-acc-center) body.type-manufacturer-detail.okla-brand-page #content-wrapper .content-wrapper-in:has(>aside.sidebar-left)>main#content:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){overflow:hidden!important}
-  html:not(.okla-acc-center) body.type-manufacturer-detail.okla-brand-page #content#content .okla-bp-hero:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){margin:-1px -1px 22px!important;border-radius:14px 14px 0 0!important}
+  html:not(.okla-acc-center) body.type-manufacturer-detail.okla-brand-page #content-wrapper .content-wrapper-in:has(>aside.sidebar-left)>main#content:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f#osb-g#osb-h#osb-i#osb-j#osb-k#osb-l#osb-m#osb-n#osb-o#osb-p#osb-q#osb-r#osb-s#osb-t){overflow:hidden!important;border-radius:14px!important}
+  html:not(.okla-acc-center) body.type-manufacturer-detail.okla-brand-page #content#content :is(.okla-bp-hero,.okla-bh):not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f#osb-g#osb-h#osb-i#osb-j#osb-k#osb-l#osb-m#osb-n#osb-o#osb-p#osb-q#osb-r#osb-s#osb-t){margin:-1px -1px 22px!important;border-radius:14px 14px 0 0!important}
 
   /* categories: full-width rows with the photo (drawn straight at its size, not scaled up afterwards, so it stays sharp;
      the photos have a transparent margin of their own, hence the larger picture in the 40px slot); the open one on a
