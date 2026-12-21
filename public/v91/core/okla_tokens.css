@@ -40,3 +40,5 @@
   --oks-chip-on-hover:#e3edfc;
   --oks-chip-font:500 13.5px/1 "Open Sans",Arial,sans-serif;
 }
+/* the cart and the order steps keep the blues they have (owner, 2026-12-21: the checkout stays as it is) */
+html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)){--oks-blue:#0046be;--oks-blue-hover:#00358e;--oks-soft:#e5edfc}

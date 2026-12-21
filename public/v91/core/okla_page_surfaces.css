@@ -455,7 +455,7 @@
  #content .ok-category-info .category__secondDescription {margin:0!important;padding:0 16px 16px!important;max-width:100%!important;width:auto!important}
  @media(max-width:991px) {
   html body,html body .overall-wrapper,html body #content-wrapper,html body #content-wrapper .content-wrapper-in,html body #content-wrapper main#content {
-    background:#fff!important;box-shadow:none!important;border:none!important;
+    box-shadow:none!important;border:none!important;
   }
   body #content :is(.p-detail,.p-detail-inner,.category-content-wrapper,#products,.manufacturerDetail) {
     background:transparent!important;box-shadow:none!important;border:0!important;
@@ -501,8 +501,20 @@
 @layer okla-page-surfaces {
  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)),
  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body,
- html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body .overall-wrapper {
+ html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body .overall-wrapper,
+ html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body #content-wrapper,
+ html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body #content-wrapper .content-wrapper-in,
+ html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body #content-wrapper main#content {
    background:#fff!important;background-image:none!important;
+ }
+ /* the cart and the order steps as they were before: a white body on PC, the light grey on phones */
+ @media(min-width:992px) {html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body {background:#fff!important}}
+ @media(max-width:991px) {
+  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body,
+  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body .overall-wrapper,
+  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body #content-wrapper,
+  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body #content-wrapper .content-wrapper-in,
+  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body #content-wrapper main#content {background:var(--ok-paper)!important}
  }
  @media(min-width:992px) {
   html body.type-index #content#content > :is(.banners-row,#okla-cat-circles,.homepage-group-title,.okla-slider-shell,#okla-deals,#okla-warranty,#okla-signin-strip,#okla-trust,.okla-hp-welcome,#okla-flipper,#okla-news-v55,#okla-brands-v1),

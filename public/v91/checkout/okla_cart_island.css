@@ -1,6 +1,8 @@
 /* the white-to-blue layer under the header (okla_cart_island.js, backdrop()) */
 html.okla-ci-page #okla-pod-backdrop[data-okla-ci]{position:absolute;left:0;right:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%}
 html.okla-dz-on.okla-ci-page #okla-pod-backdrop[data-okla-ci]{zoom:var(--okla-dz)}
+/* the page card above that layer (was in the side pictures' stylesheet, removed) */
+@media (min-width:768px){html body #content-wrapper{z-index:1}}
 
 /* Okla – the cart on PC (from 1024 px) as ONE island on a light blue page (okla_cart_island.js adds the offers under
    each product and folds the discount code away):
