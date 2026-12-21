@@ -14,6 +14,8 @@
  if(window.__oklaDetailTabsV1)return;window.__oklaDetailTabsV1=true;
  /* PC and tablet: tabs; phones: the three sections as rows under each other that open and close on their own */
  var PHONE=window.matchMedia('(max-width:767px)');
+ /* PC (from 992 px): no tabs - every section open, one under another (like Best Buy), and a product card on the right */
+ var SECS=window.matchMedia('(min-width:992px)');
  var NS='http://www.w3.org/2000/svg';
  function chevron(){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d','m6 9 6 6 6-6');s.appendChild(p);return s}
  /* the description starts straight with its content: no "Detailní popis produktu"
@@ -84,7 +86,7 @@
    /* the section's own heading repeating the row's name ("Parametry" under the "Parametry" row) is left out on phones */
    var own=it.pane.querySelector('h2,h3');
    if(own&&norm(own.textContent)===norm(it.label)&&own.getBoundingClientRect().top-it.pane.getBoundingClientRect().top<80)own.classList.add('okla-ptab-dup');
-   head.addEventListener('click',function(){setOpen(it,!it.pane.classList.contains('okla-ptab-open'))});
+   head.addEventListener('click',function(){if(SECS.matches)return;setOpen(it,!it.pane.classList.contains('okla-ptab-open'))});
   });
   function setOpen(it,open){
    it.pane.classList.toggle('okla-ptab-open',open);
@@ -92,6 +94,7 @@
    it.head.classList.toggle('is-open',open);it.head.setAttribute('aria-expanded',open?'true':'false');
   }
   function activate(it){
+   if(SECS.matches){items.forEach(function(x){setOpen(x,true)});return}
    items.forEach(function(x,i){
     var on=x===it;
     x.li.classList.toggle('active',on);x.a.setAttribute('aria-selected',on?'true':'false');
@@ -103,6 +106,7 @@
    var a=e.target.closest&&e.target.closest('a');if(!a||!tabs.contains(a))return;
    var it=items.find(function(x){return x.a===a});if(!it)return;
    e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
+   if(SECS.matches){goTo(it.head,true);return}
    activate(it);
   },true);
   /* start: the tab Shoptet marked active, a matching #hash, else the description */
@@ -115,11 +119,46 @@
   }
   else activate(start);
   function onChange(){
+   wrapper.classList.toggle('okla-psecs',SECS.matches);
+   if(SECS.matches){activate(null);sections();return}
    if(PHONE.matches)return;
    var open=items.filter(function(x){return x.pane.classList.contains('okla-ptab-open')});
    activate(open[0]||items[0]);
   }
   if(PHONE.addEventListener)PHONE.addEventListener('change',onChange);else if(PHONE.addListener)PHONE.addListener(onChange);
+  if(SECS.addEventListener)SECS.addEventListener('change',onChange);else if(SECS.addListener)SECS.addListener(onChange);
+  /* PC: scroll so the section's name sits just under the top buy bar */
+  function goTo(el,smooth){
+   var bar=document.querySelector('.okla-dbb'),h=bar?bar.getBoundingClientRect().height:0;
+   scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(h||70)-16),behavior:smooth?'smooth':'instant'});
+  }
+  /* PC: the long description shows its first part with "Zobrazit celý popis" (Best Buy's "See more") */
+  function clamp(){
+   items.forEach(function(it){
+    if(!it.desc||it.pane.dataset.oklaClamp)return;
+    if(it.pane.scrollHeight<1300)return;
+    it.pane.dataset.oklaClamp='1';it.pane.classList.add('okla-sec-clamp');
+    var b=document.createElement('button');b.type='button';b.className='okla-sec-more';
+    var l=document.createElement('span');b.appendChild(l);b.appendChild(chevron());
+    function label(){var open=it.pane.classList.contains('is-open');l.textContent=open?'Zobrazit méně':'Zobrazit celý popis';b.setAttribute('aria-expanded',open?'true':'false')}
+    b.addEventListener('click',function(){
+     var open=!it.pane.classList.contains('is-open');it.pane.classList.toggle('is-open',open);label();
+     if(!open)goTo(it.head,false);
+    });
+    label();it.pane.appendChild(b);
+   });
+  }
+  function sections(){
+   if(!SECS.matches)return;
+   clamp();
+   /* the card's builder is defined further down this file: wait a tick when this runs first */
+   setTimeout(function(){
+    if(!SECS.matches||wrapper.querySelector('.okla-prail')||!window.oklaProductRail)return;
+    var row=content.closest('.row');if(row)row.appendChild(window.oklaProductRail());
+   },0);
+  }
+  wrapper.classList.toggle('okla-psecs',SECS.matches);
+  if(SECS.matches){activate(null);sections();addEventListener('load',function(){clamp()})}
   wrapper.style.setProperty('--okla-ptabs-n',String(items.length));
   wrapper.classList.add('okla-ptabs');
   /* the line under the tabs runs across the whole white page card: its overhang on both sides */
@@ -140,6 +179,58 @@
   mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-ok97-formatted']});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+
+/* PC: the card in the right column under the buy box (like Best Buy's): picture, name, rating, price, stock,
+   "Do košíku" (it clicks Shoptet's own button, so quantity, variants and the cart drawer work as usual; a sold-out
+   product gets "Hlídat dostupnost") and "Zpět nahoru". The price and stock follow the page's own (variants change them). */
+(function(){
+ 'use strict';
+ var NS='http://www.w3.org/2000/svg';
+ function q(s,r){return (r||document).querySelector(s)}
+ function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+ function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
+ function svg(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');d.split('|').forEach(function(x){var p=document.createElementNS(NS,'path');p.setAttribute('d',x);s.appendChild(p)});return s}
+ var CART='M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2|M9 20.5h.01|M17 20.5h.01',BELL='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z|M10 21a2.2 2.2 0 0 0 4 0',UP='M12 19V5|m5 12 7-7 7 7';
+ window.oklaProductRail=function(){
+  var aside=el('aside','okla-prail');aside.setAttribute('aria-label','Produkt');
+  var card=el('div','okla-prail__card');aside.appendChild(card);
+  var top=function(){scrollTo({top:0,behavior:'smooth'})};
+  var img=q('.p-detail .p-main-image img')||q('.p-detail .p-image img');
+  var pic=el('div','okla-prail__pic');pic.addEventListener('click',top);
+  if(img){var im=el('img');im.src=img.currentSrc||img.src;im.alt='';im.loading='lazy';pic.appendChild(im)}
+  card.appendChild(pic);
+  card.appendChild(el('p','okla-prail__name',txt(q('#content .p-detail h1'))));
+  var avg=txt(q('#ratingTab .rate-average')),v=parseFloat(avg.replace(',','.'));
+  if(v>0){
+   var rate=el('div','okla-prail__rate'),st=el('span','okla-prail__stars');st.setAttribute('aria-hidden','true');
+   for(var i=1;i<=5;i++)st.appendChild(el('span',v>=i-.25?'':'is-off','★'));
+   var cnt=(txt(q('#ratingTab .stars-label span')).match(/\d+/)||[''])[0];
+   rate.append(st,el('span',null,avg+(cnt?' ('+cnt+')':'')));card.appendChild(rate);
+  }
+  var price=el('div','okla-prail__price'),stock=el('div','okla-prail__stock'),btn=el('button','okla-prail__btn');btn.type='button';
+  card.append(price,stock,btn);
+  var up=el('button','okla-prail__top');up.type='button';up.append(svg(UP),el('span',null,'Zpět nahoru'));up.addEventListener('click',top);card.appendChild(up);
+  var native=q('#product-detail-form .add-to-cart button.add-to-cart-button')||q('.p-detail .add-to-cart button.add-to-cart-button');
+  btn.addEventListener('click',function(){
+   if(btn.classList.contains('is-watch')){if(window.oklaOpenWatch)window.oklaOpenWatch();return}
+   if(native&&!native.disabled)native.click();
+  });
+  function sync(){
+   price.textContent=txt(q('#product-detail-form .p-final-price-wrapper .price-final')||q('.p-info-wrapper .price-final'));
+   var av=q('#product-detail-form .availability-value')||q('.p-info-wrapper .availability-value');
+   var label=txt(av&&(q('.availability-label',av)||av));
+   var out=!native||native.disabled||/nedostupn|vyprodán|není skladem/i.test(label);
+   stock.textContent=label;stock.classList.toggle('is-out',out);
+   btn.replaceChildren();btn.classList.toggle('is-watch',out);
+   btn.append(svg(out?BELL:CART),el('span',null,out?'Hlídat dostupnost':'Do košíku'));
+  }
+  sync();
+  var src=q('#product-detail-form .p-final-price-wrapper')||q('#product-detail-form');
+  if(src)new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true});
+  if(native)new MutationObserver(sync).observe(native,{attributes:true,attributeFilter:['disabled','class']});
+  return aside;
+ };
 })();
 
 /* the pill switch's white pill slides to the clicked tab: one element moved by a spring (mass 1, stiffness 520,

@@ -61,7 +61,8 @@
     e.preventDefault();
     try{a.click()}catch(x){}
     nav.querySelectorAll('.okla-dbb__tab').forEach(function(n){n.classList.toggle('is-active',n===t)});
-    if(wrap)wrap.scrollIntoView({behavior:'smooth',block:'start'});
+    /* PC sections (okla_detail_tabs.js): the click itself scrolls to the section */
+    if(wrap&&!wrap.classList.contains('okla-psecs'))wrap.scrollIntoView({behavior:'smooth',block:'start'});
    });
    nav.appendChild(t);
   });

@@ -1,6 +1,7 @@
 /* Okla customer reviews on the white tab island, the Best Buy way: the score, the bars and the reviews sit straight on
    white with no boxes and no lines - only space between them (owner, 2026-12-21). Native Shoptet content and controls. */
-html body #content #ok97-review-block.ok97-review-block:not(#ora1#ora2#ora3#ora4#ora5#ora6#ora7#ora8#ora9#ora10#ora11#ora12#ora13#ora14#ora15#ora16#ora17#ora18#ora19#ora20#ora21#ora22#ora23#ora24){padding:28px 0 8px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+/* (not in the PC sections: there the section is a white island, okla_detail_tabs.css) */
+html body #content #ok97-review-block.ok97-review-block:not(#ora1#ora2#ora3#ora4#ora5#ora6#ora7#ora8#ora9#ora10#ora11#ora12#ora13#ora14#ora15#ora16#ora17#ora18#ora19#ora20#ora21#ora22#ora23#ora24):not(.okla-psecs *){padding:28px 0 8px!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
 html body #content #ok97-review-block.ok97-review-block .ok97-review-title:not(#ora1#ora2#ora3#ora4#ora5#ora6#ora7#ora8#ora9#ora10#ora11#ora12#ora13#ora14#ora15#ora16#ora17#ora18#ora19#ora20#ora21#ora22#ora23#ora24){margin:0 0 24px!important;font:700 24px/1.25 "Okla Roboto",Roboto,-apple-system,"Segoe UI",Arial,sans-serif!important;color:#172e4d!important;font-family:"Open Sans",Arial,sans-serif!important;font-weight:700!important;letter-spacing:-.025em!important}
 html body #content #ok97-review-block.ok97-review-block .ok97-review-summary:not(#ora1#ora2#ora3#ora4#ora5#ora6#ora7#ora8#ora9#ora10#ora11#ora12#ora13#ora14#ora15#ora16#ora17#ora18#ora19#ora20#ora21#ora22#ora23#ora24){display:grid!important;grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr)!important;column-gap:24px!important;align-items:center!important;padding:0!important;margin:0 0 32px!important;border:0!important;border-bottom:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;row-gap:18px!important;gap:16px 24px!important}
 html body #content #ok97-review-block.ok97-review-block .ok97-review-summary.has-bars:not(#ora1#ora2#ora3#ora4#ora5#ora6#ora7#ora8#ora9#ora10#ora11#ora12#ora13#ora14#ora15#ora16#ora17#ora18#ora19#ora20#ora21#ora22#ora23#ora24){grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr)!important}
@@ -95,3 +96,37 @@ html body #content #ok97-review-block.ok97-review-block .ok97-review-bars:not(#o
 html body #content #ok97-review-block.ok97-review-block :is(.ok97-review-stat,.vote-wrap,.ok97-vote-stars,.ok97-vote-pc ul):not(#ora1#ora2#ora3#ora4#ora5#ora6#ora7#ora8#ora9#ora10#ora11#ora12#ora13#ora14#ora15#ora16#ora17#ora18#ora19#ora20#ora21#ora22#ora23#ora24){outline:0!important;box-shadow:none!important;border:0!important}
 html body #content #ok97-review-block.ok97-review-block .ok97-review-action .ok97-write-review:focus-visible:not(#ora1#ora2#ora3#ora4#ora5#ora6#ora7#ora8#ora9#ora10#ora11#ora12#ora13#ora14#ora15#ora16#ora17#ora18#ora19#ora20#ora21#ora22#ora23#ora24){background:#0642a1!important;outline:0!important;box-shadow:none!important;text-decoration:underline!important}
 html body #content #ok97-review-block.ok97-review-block .ok97-review-form #formRating button[type="submit"]:focus-visible:not(#ora1#ora2#ora3#ora4#ora5#ora6#ora7#ora8#ora9#ora10#ora11#ora12#ora13#ora14#ora15#ora16#ora17#ora18#ora19#ora20#ora21#ora22#ora23#ora24){background:#0642a1!important;outline:0!important;box-shadow:none!important;text-decoration:underline!important}
+
+/* ===== PC (from 992 px), in the product page's sections: the reviews laid out like Best Buy's =====
+   Left: the score (4,8 with its stars and count) and the bars under it; right: the review figures. Under them the
+   reviews as outlined cards side by side (three in view, the rest scroll sideways): stars, the text, then who and when.
+   In a cascade layer: a layered !important wins over the unlayered rules above whatever their ID boost. */
+@layer okla-bb-reviews {
+@media(min-width:992px){
+.okla-psecs #ok97-review-block .ok97-review-summary{display:grid!important;grid-template-columns:300px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;column-gap:48px!important;row-gap:18px!important;align-items:start!important;margin:4px 0 28px!important;padding:0!important;border:0!important;background:transparent!important}
+.okla-psecs #ok97-review-block .ok97-review-score{grid-area:1/1!important;display:grid!important;grid-template-columns:auto 1fr!important;column-gap:14px!important;row-gap:4px!important;align-items:center!important;justify-items:start!important;text-align:left!important;padding:0!important;margin:0!important;background:transparent!important}
+.okla-psecs #ok97-review-block .ok97-review-score>strong{grid-row:1/3!important;font:700 44px/1 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;margin:0!important}
+.okla-psecs #ok97-review-block .ok97-review-stars{grid-area:1/2!important;margin:0!important;justify-content:flex-start!important}
+.okla-psecs #ok97-review-block .ok97-review-count{grid-area:2/2!important;margin:0!important;font:400 13px/1.3 "Open Sans",Arial,sans-serif!important}
+.okla-psecs #ok97-review-block .ok97-review-action{grid-column:1/-1!important;align-items:flex-start!important;text-align:left!important;margin:14px 0 0!important}
+.okla-psecs #ok97-review-block .ok97-review-thanks{text-align:left!important;max-width:none!important;font-size:12px!important}
+.okla-psecs #ok97-review-block .ok97-review-bars{grid-area:2/1!important;align-self:start!important;padding:0!important;margin:0!important;background:transparent!important}
+.okla-psecs #ok97-review-block .ok97-review-bars .votes{gap:8px!important}
+.okla-psecs #ok97-review-block .ok97-review-stats{grid-area:1/2/3/3!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+.okla-psecs #ok97-review-block .ok97-review-stat{display:grid!important;grid-template-columns:24px minmax(0,1fr)!important;column-gap:10px!important;row-gap:2px!important;align-items:center!important;margin:0!important;padding:14px 16px!important;border:1px solid #dfe3e8!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important}
+.okla-psecs #ok97-review-block .ok97-review-stat>svg{grid-row:1/3!important;width:20px!important;height:20px!important}
+.okla-psecs #ok97-review-block .ok97-review-stat>strong{font:700 16px/1.2 "Open Sans",Arial,sans-serif!important;color:#0b2540!important}
+.okla-psecs #ok97-review-block .ok97-review-stat>span{font:400 12px/1.3 "Open Sans",Arial,sans-serif!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews){display:grid!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 32px) / 3)!important;gap:16px!important;margin:0!important;padding:0 0 10px!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;scrollbar-width:thin!important;border:0!important;background:transparent!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-wrap{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-align:left!important;gap:10px!important;min-width:0!important;margin:0!important;padding:18px!important;border:1px solid #dfe3e8!important;border-radius:10px!important;background:#fff!important;box-shadow:none!important;scroll-snap-align:start!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .ok97-vote-stars{order:1!important;margin:0!important;width:auto!important;text-align:left!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .ok97-vote-stars .stars{display:flex!important;justify-content:flex-start!important;margin:0!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-content{order:2!important;margin:0!important;padding:0!important;font:400 14px/1.55 "Open Sans",Arial,sans-serif!important;color:#1a1a1a!important;display:-webkit-box!important;-webkit-line-clamp:6!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-header{order:3!important;display:block!important;margin:auto 0 0!important;padding:0!important;border:0!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) :is(.vote-pic,.vote-rating){display:none!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-summary{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;gap:2px!important;margin:0!important;padding:0!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-name{font:600 12px/1.4 "Open Sans",Arial,sans-serif!important;color:#5b6b7f!important;margin:0!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-name::before{content:"Od "!important;font-weight:400!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .ok97-vote-date{font:400 12px/1.4 "Open Sans",Arial,sans-serif!important;margin:0!important}
+}
+}
