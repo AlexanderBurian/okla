@@ -404,3 +404,47 @@
   #content .category-top .okla-subcats li a .image img {width:56px!important;height:56px!important}
  }
 }
+
+@layer okla-page-surfaces {
+ body #content .okc-quality-ribbon {display:none!important}
+ #content .ok-product-circles a {
+   background:var(--ok-paper)!important;aspect-ratio:1;border-radius:50%!important;
+   overflow:hidden!important;justify-content:center!important;flex-basis:112px!important;width:112px!important;
+ }
+ #content .ok-product-circles a img {
+   background:transparent!important;width:100%!important;height:100%!important;mix-blend-mode:multiply;
+ }
+ #content .ok-product-circles a:is(:hover,:focus-visible) {outline:2px solid var(--ok-action)!important;outline-offset:-2px}
+ #content .ok-product-circles a span {display:none!important}
+ #content .ok-product-circles {justify-content:safe center!important;gap:18px!important}
+ #content .category-top .okla-subcats li a .text {line-height:1.28!important;max-height:none!important;height:auto!important;display:block!important;white-space:normal!important}
+ #content .category-top .okla-subcats li a {max-height:none!important;overflow:visible!important}
+ @media(max-width:767px) {
+  #content .ok-product-circles a {width:78px!important;flex-basis:78px!important}
+  #content .ok-product-circles {gap:10px!important}
+ }
+ @media(min-width:992px) {
+  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell {
+    --rec-width:calc((100% - 112px)/8);
+  }
+  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .okla-slider-track {
+    --okla-card-width:var(--rec-width)!important;--okla-card-width-js:var(--rec-width)!important;
+    gap:16px!important;
+  }
+  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .okla-slider-track > .product {
+    width:var(--rec-width)!important;max-width:var(--rec-width)!important;min-width:0!important;
+    flex:0 0 var(--rec-width)!important;
+  }
+  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell :is(.product,.p,.p-in,.p-bottom,.okla-slider-track,.okla-slider-viewport) {
+    height:auto!important;min-height:0!important;
+  }
+  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell :is(.p-in-in,.p-desc,.availability,.okc-rating,.p-code) {display:none!important}
+  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .image {
+    width:100%!important;aspect-ratio:1!important;height:auto!important;
+  }
+  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .p-in {margin:8px 0 0!important;padding:0!important}
+  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .p-tools .btn {
+    max-width:100%!important;min-width:0!important;padding-inline:8px!important;font-size:13px!important;
+  }
+ }
+}

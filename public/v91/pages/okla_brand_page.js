@@ -24,15 +24,15 @@
     nav.setAttribute('aria-label',heading.textContent.trim());
     nav.dataset.products = key;
     links.forEach(function (item, url) {
-      var a = document.createElement('a'), label = document.createElement('span');
+      var a = document.createElement('a');
       var img = document.createElement('img');
       a.href = url;
       img.src = item[1];
       img.alt = '';
       img.decoding = 'async';
-      label.textContent = item[0].replace(/^Flipper Zero\s+[–—]\s+/i,'');
+      a.setAttribute('aria-label',item[0]);
       a.title = item[0];
-      a.append(img,label);
+      a.append(img);
       nav.append(a);
     });
     if (old) old.replaceWith(nav); else heading.after(nav);
