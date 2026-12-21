@@ -1,31 +1,5 @@
 /* Okla final CTA palette. Buttons detected with a genuinely green background
    are converted to the same blue used by "Více o záruce". */
-@layer okla-purchase-palette {
- html body :is(.add-to-cart-button,.btn-cart,.okla-cta-cart,.okla-dbb__btn,.okla-m-buybar__btn,.okla-xsell__add:not(.okla-xsell__check)):not(:disabled,[aria-disabled="true"],.disabled,.ok97-unavailable,.okv74-hide-unavailable,:is(.okc-nobuy,.okla-nobuy) *) {
-  --okla-purchase-bg:var(--oks-cart-fill,#ffe000);
-  background:var(--okla-purchase-bg)!important;
-  border-color:var(--okla-purchase-bg)!important;
-  border-radius:6px!important;
-  color:var(--oks-cart-ink,#161616)!important;
-  -webkit-text-fill-color:currentColor!important;
-  font-weight:700!important;
-  text-shadow:none!important;
-  filter:none!important;
-
-  &:is(:hover,:active) {
-   --okla-purchase-bg:var(--oks-cart-hover,#f2ce00);
-  }
-  &:focus-visible {
-   outline:2px solid var(--oks-blue,#0046be)!important;
-   outline-offset:2px!important;
-  }
-  & :is(span,strong,i,svg) {
-   color:inherit!important;
-   -webkit-text-fill-color:currentColor!important;
-  }
- }
-}
-
 html body .okla-green-cta,
 html body .okla-green-cta:is(:hover,:focus,:focus-visible,:active),
 html body .okla-green-cta :is(span,strong,b,small,i,svg),

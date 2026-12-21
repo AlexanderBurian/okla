@@ -3,15 +3,12 @@
    Loaded first (bundle 01-core). The older component files keep their own --okla-… names; they point here. */
 :root{
   /* blues */
-  --oks-blue:#0046be;
-  --oks-blue-hover:#00358e;
-  --oks-cart-fill:#ffe000;
-  --oks-cart-hover:#f2ce00;
-  --oks-cart-ink:#161616;
+  --oks-blue:#0859d8;            /* the logo blue: links, arrows of the product rows, the menu's active item */
+  --oks-blue-hover:#0751c6;
   --oks-attn:#0571de;            /* what should catch the eye (buy buttons, the Dostupnost ribbon): a mix of #0094e7 and the logo blue, white text 4.75:1 */
   --oks-attn-hover:#0462c4;
   /* the one hover of empty (outlined) buttons and tiles: a soft blue field with deep blue text */
-  --oks-soft:#e5edfc;
+  --oks-soft:#d9e4f9;
   --oks-soft-ink:#0642a1;
   /* the one background of the shop's coloured bands and banners (category banner, adviser band, hero cut-outs):
      navy on the left, the bright blue, a fresh teal in the far corner */
