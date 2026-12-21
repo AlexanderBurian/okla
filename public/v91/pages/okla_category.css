@@ -265,7 +265,7 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
    tile, the price in the dark navy of the homepage rows, "Skladem" above the price as on the homepage; the rest as is.
    In a layer: a layered !important beats the unlayered price colour (okla_price_red.css) and the rules above. --- */
 @layer okla-cat-home-look{
- html body.type-category #content #products.products-page>.product>.p>a.image{width:100%!important;margin:0 0 14px!important;padding:10%!important;box-sizing:border-box!important;background:#f5f6f7!important;border-radius:8px!important}
+ html body.type-category #content #products.products-page>.product>.p>a.image{width:100%!important;margin:0 0 14px!important;padding:6%!important;box-sizing:border-box!important;background:#f5f6f7!important;border-radius:8px!important}
  html body.type-category #content #products.products-page>.product>.p .name{color:#1d252c!important;-webkit-text-fill-color:#1d252c!important}
  html body.type-category #content #products.products-page>.product>.p :is(.price-final,.price-final strong){color:#0b2540!important;-webkit-text-fill-color:#0b2540!important;-webkit-text-stroke:0!important}
  html body.type-category #content #products.products-page>.product{--okla-pricew:700}
