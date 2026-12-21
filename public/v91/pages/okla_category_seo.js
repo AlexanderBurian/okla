@@ -415,9 +415,9 @@
    if(!name||/^(ano|ne|n\/?a)$/i.test(name)||have[name.toLowerCase()])return;have[name.toLowerCase()]=1;
    cand.push({name:name,url:i.getAttribute('data-url')});
   })});
-  /* as many as one row holds (PC); phones scroll the row, ten at most */
+  /* as many as one row holds (PC); phones keep only the subcategories */
   var w=ul.getBoundingClientRect().width,li0=first&&first.getBoundingClientRect().width||120,gap=parseFloat(getComputedStyle(ul).columnGap)||14;
-  var cap=window.matchMedia('(min-width:992px)').matches?Math.max(0,Math.floor((w+gap)/(li0+gap))):10;
+  var cap=window.matchMedia('(min-width:992px)').matches?Math.max(0,Math.floor((w+gap)/(li0+gap))):0;
   cand.slice(0,Math.max(0,cap-ul.children.length)).forEach(function(c){
    var li=el('li',liCls),a=el('a');a.href=c.url;
    var im=el('span','image okla-subcats__img'),img=el('img');img.alt='';img.width=140;img.height=100;img.loading='lazy';img.className='is-photo';
