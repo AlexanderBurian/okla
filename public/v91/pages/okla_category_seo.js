@@ -48,14 +48,11 @@
   else{im.src=o.lead.img;im.alt=o.lead.name}
   im.decoding='async';im.loading='lazy';fig.append(im);
   stage.append(copy,fig);
-  var side=el('article','okla-brandban__card okla-brandban__card--side'),sc=el('div','okla-brandban__side-copy');
-  var by=el('p','okla-brandban__side-brand');by.append(document.createTextNode(o.title+' '),el('em','',o.em||'na Okle'));
-  sc.append(by,el('h3','okla-brandban__side-title',o.second.name));
-  if(o.second.price)sc.append(el('p','okla-brandban__side-text',(o.from||'již za')+' '+o.second.price));
-  var buy=el('a','okla-brandban__cta okla-brandban__cta--blue',o.buy||'Kup teď');buy.href=o.second.href;sc.append(buy);
+  /* the second product on its own: only its photo, no texts (the whole card is the link) */
+  var side=el('article','okla-brandban__card okla-brandban__card--side');
   var sfig=el('a','okla-brandban__side-stage');sfig.href=o.second.href;sfig.setAttribute('aria-label',o.second.name);
   var sim=el('img','okla-brandban__side-img');sim.src=o.second.img;sim.alt=o.second.name;sim.decoding='async';sim.loading='lazy';sfig.append(sim);
-  side.append(sc,sfig);
+  side.append(sfig);
   var grid=el('div','okla-brandban__grid');grid.append(stage,side);sec.append(grid);
   return sec;
  };
@@ -63,10 +60,10 @@
  var b=document.body;
  if(!b||!/(^|\s)type-category(\s|$)/.test(b.className)||/(^|\s)type-manufacturer-detail(\s|$)/.test(b.className))return;
  var L={
-  cs:{view:'Nejprodávanější',prod:'Zobrazit produkt',buy:'Kup teď',from:'již za',em:'na Okle',n:function(n){return n+' '+(n===1?'produkt':n<5?'produkty':'produktů')+' na Okle'}},
-  sk:{view:'Najpredávanejšie',prod:'Zobraziť produkt',buy:'Kúp teraz',from:'už za',em:'na Okle',line:function(p){return 'Už od '+p+'.'},n:function(n){return n+' '+(n===1?'produkt':n<5?'produkty':'produktov')+' na Okle'}},
-  en:{view:'Best sellers',prod:'View product',buy:'Shop now',from:'now',em:'at Okla',line:function(p){return 'From '+p+'.'},n:function(n){return n+' product'+(n===1?'':'s')+' at Okla'}},
-  hu:{view:'Legnépszerűbbek',prod:'Megnézem',buy:'Vásárolj most',from:'',em:'az Oklán',line:function(p){return 'Már '+p+'-tól.'},n:function(n){return n+' termék az Oklán'}}
+  cs:{view:'Nejprodávanější',prod:'Zobrazit produkt',n:function(n){return n+' '+(n===1?'produkt':n<5?'produkty':'produktů')+' na Okle'}},
+  sk:{view:'Najpredávanejšie',prod:'Zobraziť produkt',line:function(p){return 'Už od '+p+'.'},n:function(n){return n+' '+(n===1?'produkt':n<5?'produkty':'produktov')+' na Okle'}},
+  en:{view:'Best sellers',prod:'View product',line:function(p){return 'From '+p+'.'},n:function(n){return n+' product'+(n===1?'':'s')+' at Okla'}},
+  hu:{view:'Legnépszerűbbek',prod:'Megnézem',line:function(p){return 'Már '+p+'-tól.'},n:function(n){return n+' termék az Oklán'}}
  };
  /* stock photos (Unsplash, free licence) that illustrate each category; they show no product we sell */
  var U='https://images.unsplash.com/';
@@ -126,7 +123,7 @@
    var box=nat.parentNode;box.removeChild(nat);if(!box.children.length&&!box.textContent.trim())box.parentNode.removeChild(box);
   }else if(price){text=S.line?S.line(price):'Již od '+price+'.'}
   var slug=base.replace(/\/$/,'').split('/').pop(),ph=PHOTO[slug];
-  var sec=window.oklaTwoCardBanner({label:name,title:name,text:text,lead:data.picks[0],second:data.picks[1],buy:S.buy,from:S.from,em:S.em,
+  var sec=window.oklaTwoCardBanner({label:name,title:name,text:text,lead:data.picks[0],second:data.picks[1],
    photo:ph?U+ph:'',href:base+'?order=bestseller',kicker:{hot:S.n(data.total),cool:''},view:ph?S.view:S.prod});
   sec.id='okla-catban';
   return sec;
