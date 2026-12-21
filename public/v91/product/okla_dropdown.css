@@ -120,13 +120,8 @@ html body #content#content .p-info-wrapper .okla-dd.has-picks:not(#odd-a#odd-b#o
   html body .okla-dd.okla-dd--cards .okla-dd__oname{font-size:15px!important}
   html body .okla-dd.okla-dd--cards .okla-dd__odiff{font-size:15px!important}
  }
- /* "Doporučujeme přidat k nákupu": no captions - picture tiles side by side, each with its price and a tick in the
-    corner; the product's name is the tile's accessible label and tooltip (okla_cross_sell.js) */
- html body .okla-xsell .okla-dd.okla-dd--cards>.okla-dd__list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
- html body .okla-xsell .okla-dd.okla-dd--cards .okla-dd__opt{position:relative!important;flex-direction:column!important;justify-content:flex-start!important;gap:8px!important;min-height:0!important;padding:calc(12px - var(--okla-ring)) calc(10px - var(--okla-ring))!important;text-align:center!important}
- html body .okla-xsell .okla-dd.okla-dd--cards .okla-dd__othumb{flex:none!important;width:100%!important;height:auto!important;min-width:0!important;aspect-ratio:1/1!important}
- html body .okla-xsell .okla-dd.okla-dd--cards .okla-dd__othumb>*{width:100%!important;height:100%!important}
- html body .okla-xsell .okla-dd.okla-dd--cards .okla-dd__obody{display:none!important}
- html body .okla-xsell .okla-dd.okla-dd--cards .okla-dd__odiff{margin:0!important;font-size:15px!important;line-height:1.2!important}
- html body .okla-xsell .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt .okla-dd__omark{position:absolute!important;top:8px!important;right:8px!important;margin:0!important;width:22px!important;height:22px!important;flex-basis:22px!important}
+ /* "Doporučujeme přidat k nákupu": wide rows like the variant cards (picture, name, stock, price, tick) - no line about
+    the product under the name, the name in at most two lines */
+ html body .okla-xsell .okla-dd.okla-dd--cards .okla-dd__onote{display:none!important}
+ html body .okla-xsell .okla-dd.okla-dd--cards .okla-dd__oname{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
 }
