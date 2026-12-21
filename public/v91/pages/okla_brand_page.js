@@ -47,3 +47,25 @@
     timer = setTimeout(refresh,100);
   }).observe(root,{childList:true,subtree:true});
 })();
+
+/* Keep the category introduction and its full native copy together above sorting. */
+(function () {
+  var content = document.querySelector('#content');
+  if (!content || document.body.classList.contains('type-manufacturer-detail')) return;
+  function arrange() {
+    var top = content.querySelector('.category-top');
+    if (!top) return;
+    var copy = content.querySelector('.category-content-wrapper > .category__secondDescription');
+    if (!copy || !copy.textContent.trim()) return;
+    var previous = top.querySelector('.ok-category-info');
+    var panel = document.createElement('details');
+    panel.className = 'ok-category-info';
+    var title = document.createElement('summary');
+    title.textContent = copy.querySelector('.okla-cat-faq') ? 'Více o kategorii a časté dotazy' : 'Více o kategorii';
+    panel.append(title,copy);
+    if (previous) previous.replaceWith(panel); else top.append(panel);
+  }
+  arrange();
+  document.addEventListener('ShoptetDOMPageContentLoaded',arrange);
+  document.addEventListener('ShoptetDOMPageMoreProductsLoaded',arrange);
+})();

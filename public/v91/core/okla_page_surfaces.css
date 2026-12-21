@@ -307,68 +307,47 @@
     display:block!important;grid-area:2/2!important;text-align:center!important;
   }
   /* The native form stays intact. The left column groups gallery and specifications. */
-  #content .p-detail .product-top.ok86-grid:has(.ok-summary) {
+  #content .p-detail .product-top.ok86-grid.ok-has-information {
     grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 22px minmax(0,1fr)!important;
-    grid-template-rows:auto auto auto auto auto auto auto auto 22px auto auto!important;
+    grid-template-rows:auto auto auto auto auto auto auto auto!important;
     padding:0!important;
   }
-  #content .p-detail .product-top.ok86-grid:has(.ok-summary)::before,
-  #content .p-detail .product-top.ok86-grid:has(.ok-summary)::after {
+  #content .p-detail .product-top.ok86-grid.ok-has-information::before,
+  #content .p-detail .product-top.ok86-grid.ok-has-information::after {
     grid-row:1/9!important;margin:0!important;
   }
-  #content .p-detail .product-top.ok86-grid:has(.ok-summary) .p-image-wrapper {
+  #content .p-detail .product-top.ok86-grid.ok-has-information .p-image-wrapper {
     grid-area:3/1/9/3!important;padding:12px 24px 24px!important;align-self:center!important;
   }
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .ok86-brand {display:none!important}
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .p-detail-inner-header {
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .ok86-brand {display:none!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .p-detail-inner-header {
     grid-area:1/1/2/3!important;margin:24px 24px 10px!important;
   }
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper h1 {font-size:26px!important;color:var(--ok-ink)!important}
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .p-detail-info {
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper h1 {font-size:26px!important;color:var(--ok-ink)!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .p-detail-info {
     display:flex!important;grid-area:2/1/3/3!important;gap:14px!important;
     align-items:center!important;margin:0 24px 10px!important;flex-wrap:wrap!important;
   }
   #content .product-top .p-detail-info .stars-wrapper {display:flex!important;align-items:center!important;gap:8px!important}
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .okla-bbox {
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-bbox {
     grid-row:1/4!important;margin:24px 22px 10px!important;
   }
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .okla-var {
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-var {
     grid-area:5/4!important;margin:8px 22px 16px!important;
   }
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .add-to-cart {grid-row:6!important}
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .ok86-benefits {grid-row:7!important}
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .okla-product-compact-actions {grid-row:8!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .add-to-cart {grid-row:6!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .ok86-benefits {grid-row:7!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-product-compact-actions {grid-row:8!important}
   #content .product-top .ok-package {
     display:block!important;grid-area:4/4!important;margin:0 22px 12px!important;
     border-top:1px solid var(--ok-line);padding-top:14px;
   }
   #content .ok-package ul {padding:0!important;margin:0!important;list-style:none!important}
   #content .ok-package li {padding:8px 0!important;border-bottom:1px solid var(--ok-line);font-size:14px!important}
-  #content .product-top .ok-summary:not(:empty) {
-    display:grid!important;grid-area:10/1/12/3!important;align-self:stretch!important;
-    background:#fff!important;border-radius:14px;padding:24px;grid-template-columns:1.15fr 1fr;gap:22px;
-  }
-  #content .ok-summary > div {grid-column:2;min-width:0}
-  #content .ok-summary dl {margin:0!important}
-  #content .ok-summary dl > div {display:grid;grid-template-columns:42% 1fr;gap:8px;padding:10px;border-radius:5px}
-  #content .ok-summary dl > div:nth-child(even) {background:var(--ok-paper)}
-  #content .ok-summary :is(dt,dd) {font-size:14px!important;line-height:1.4!important;margin:0!important;overflow-wrap:anywhere}
-  #content .ok-summary dt {font-weight:600!important}
   #content .product-top :is(.ok-package,.ok-summary) h2,
   #content .product-top .p-short-description::before {
     display:block!important;color:var(--ok-ink)!important;font-size:19px!important;font-weight:700!important;
     line-height:1.25!important;margin:0 0 12px!important;
-  }
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .p-short-description {
-    grid-area:10/1!important;z-index:1;margin:24px 12px 0 24px!important;
-    font-size:15px!important;line-height:1.5!important;color:var(--ok-ink)!important;
-  }
-  #content .p-detail .product-top:has(.ok-summary) .p-info-wrapper > .ok86-description-link {
-    grid-area:11/1!important;margin:10px 24px 24px!important;z-index:1;color:var(--ok-action)!important;
-  }
-  #content .product-top:has(.ok-summary) .p-short-description::before {content:"Vlastnosti"}
-  #content .product-top:has(.ok-summary:empty) .p-info-wrapper > :is(.p-short-description,.ok86-description-link) {
-    grid-column:1/3!important;
   }
  }
 }
@@ -466,5 +445,60 @@
  }
  body :is(.btn-cart,.add-to-cart-button,.okla-cta-cart,.okla-dbb__btn,.okla-m-buybar__btn):not(:disabled,.disabled,[aria-disabled=true],.ok97-unavailable,.okc-nobuy *):is(:hover,:active) {
    background:var(--ok-buy-hover)!important;border-color:var(--ok-buy-hover)!important;
+ }
+}
+
+@layer okla-page-surfaces {
+ html body.type-product {--okla-page-surface:var(--ok-paper)}
+ #content .ok-has-information .ok86-description-link {display:none!important}
+ #content .p-detail-inner > .ok-product-information {
+   display:block!important;width:100%!important;max-width:100%!important;
+   margin:22px 0 0!important;padding:20px 24px!important;border-radius:14px!important;
+   box-sizing:border-box!important;box-shadow:none!important;background:white!important;
+ }
+ #content .ok-product-information > .row {margin:0!important}
+ #content .ok-product-information > .row > div {padding-inline:0!important}
+ #content .ok-product-information :is(.tab-content,#description,.description-inner,.basic-description) {
+   max-width:100%!important;width:100%!important;margin-inline:0!important;padding-inline:0!important;
+ }
+ #content .ok-product-information .ok-summary:not(:empty) {
+   display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));
+   align-items:start;gap:24px;padding:20px 0 24px;border-bottom:1px solid var(--ok-line);
+ }
+ #content .ok-summary :is(.ok-features,.os-specs,.p-short-description) {
+   display:block!important;width:auto!important;min-width:0!important;max-width:100%!important;
+   background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;
+   font-size:15px!important;line-height:1.55!important;color:var(--ok-ink)!important;
+ }
+ #content .ok-summary :is(h2,h3) {font-size:20px!important;color:var(--ok-ink)!important;margin:0 0 14px!important;text-align:left!important}
+ #content .ok-summary dl {margin:0!important;display:block!important}
+ #content .ok-summary dl>div {display:grid!important;grid-template-columns:40% minmax(0,1fr)!important;gap:8px!important;padding:10px!important;border:0!important;border-radius:6px!important}
+ #content .ok-summary dl>div:nth-child(even) {background:var(--ok-paper)!important}
+ #content .ok-summary :is(dt,dd) {margin:0!important;font-size:14px!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+ #content .category-top .category-perex {display:block!important;margin:0 0 16px!important;font-size:15px!important}
+ #content .ok-category-info {border:1px solid var(--ok-line);border-radius:10px;background:white;margin:10px 0}
+ #content .ok-category-info summary {padding:14px 16px;cursor:pointer;font-size:15px;font-weight:600;color:var(--ok-action)}
+ #content .ok-category-info .category__secondDescription {margin:0!important;padding:0 16px 16px!important;max-width:100%!important;width:auto!important}
+ @media(max-width:991px) {
+  html body,html body .overall-wrapper,html body #content-wrapper,html body #content-wrapper .content-wrapper-in,html body #content-wrapper main#content {
+    background:var(--ok-paper)!important;box-shadow:none!important;border:none!important;
+  }
+  body #content :is(.p-detail,.p-detail-inner,.category-content-wrapper,#products,.manufacturerDetail) {
+    background:transparent!important;box-shadow:none!important;border:0!important;
+  }
+  body #content :is(.category-top,.product-top,.news-item-detail,.okla-newsroom,.oka-c-help) {
+    background:white!important;border-radius:12px!important;box-shadow:none!important;
+    padding:14px!important;margin:12px 0!important;width:100%!important;box-sizing:border-box!important;
+  }
+  body #content #products.products-page {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:8px!important;width:100%!important;margin:0!important}
+  body #content #products.products-page::before,body #content #products.products-page::after {display:none!important}
+  body #content #products.products-page>.product {
+    background:white!important;border-radius:10px!important;min-width:0!important;width:100%!important;
+    padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;
+  }
+  body #content #products.products-page>.product .p {background:transparent!important;border:none!important}
+  #content .p-detail-inner > .ok-product-information {padding:12px!important;margin:12px 0!important}
+  #content .ok-product-information .okla-ptab-head {border-radius:8px!important;background:var(--ok-paper)!important;color:var(--ok-ink)!important}
+  body footer#footer {background:#fafbfc!important;border-top:1px solid var(--ok-line)!important}
  }
 }
