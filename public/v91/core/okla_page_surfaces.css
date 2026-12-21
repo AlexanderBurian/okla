@@ -507,13 +507,14 @@
 
 /* 2026-12-21 (owner): white and light grey only, never white, a line and grey. On PC the product photos are on white, so
    whatever holds content or products is a white island with no outline and the page under it is light grey - the
-   homepage's own look, on every page: the white under the header turns slowly into the grey. The cart and the order steps
+   homepage's own look, on every page: right under the header the white turns quickly into the grey, done before
+   the first white island starts (the islands sit 37 px under the header, the fade takes 28 px). The cart and the order steps
    stay white and keep their own layer under the header. Phones are white on every page, with no grey page at all.
    No side pictures. */
 @layer okla-page-surfaces {
  @media(min-width:992px) {
   html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body {background:#fff!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body {background:linear-gradient(180deg,rgb(255,255,255) 154px,rgb(255,255,255) 234px,rgb(254,254,254) 274px,rgb(252,253,253) 314px,rgb(250,251,252) 354px,rgb(248,249,250) 394px,rgb(246,248,249) 434px,rgb(245,246,248) 474px,rgb(243,245,247) 514px,rgb(242,244,246) 554px) top/100% 554px no-repeat,var(--ok-paper)!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body {background:linear-gradient(180deg,#fff 154px,var(--ok-paper) 182px) top/100% 182px no-repeat,var(--ok-paper)!important}
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) :is(body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:transparent!important;background-image:none!important}
  }
  @media(max-width:991px) {
