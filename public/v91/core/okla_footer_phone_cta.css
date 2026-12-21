@@ -1,14 +1,7 @@
 /* Praha on the footer's map in the same white as the other regions */
 html body #okla-footer-shell[data-okla-bb] .okla-footer-map .okla-footer-map__regions path.is-prague:not(#ofb-a#ofb-b#ofb-c#ofb-d#ofb-e){fill:#e5e5ea!important}
-/* PC: "Jazyk webu" on its own row under the link columns (okla_footer_phone_cta.js): the heading, then the language
-   buttons side by side; the newsletter under it */
-@media(min-width:992px){
-  html body #okla-footer-links > .okla-footer-langrow:not(#ofl-a#ofl-b#ofl-c){grid-column:1/5!important;grid-row:2!important;display:flex!important;align-items:center!important;gap:18px!important;margin:4px 0 0!important}
-  html body #okla-footer-links > .okla-footer-langrow .okla-lang-head:not(#ofl-a#ofl-b#ofl-c){margin:0!important;white-space:nowrap!important}
-  html body #okla-footer-links > .okla-footer-langrow .okla-lang:not(#ofl-a#ofl-b#ofl-c){flex-wrap:nowrap!important;margin:0!important}
-  html body #okla-footer-shell[data-okla-bb] #okla-footer-news:not(#ofl-a#ofl-b#ofl-c#ofb-d#ofb-e#ofb-f#ofb-g){grid-row:3!important}
-  html body #okla-footer-shell[data-okla-bb] .okla-footer-map:not(#ofl-a#ofl-b#ofl-c#ofb-d){grid-row:1/span 3!important}
-}
+/* "Jazyk webu" moved under the first column (PC): room above it */
+@media(min-width:992px){html body #okla-footer-links .okla-lang-head.okla-lang-head--left:not(#ofl-a#ofl-b#ofl-c){margin-top:26px!important}}
 #okla-fpc .okla-fpc__title{display:block;margin:0 0 6px;color:#0b2540;font:700 18px/1.25 "Open Sans",Arial,sans-serif}
 #okla-fpc .okla-fpc__text{display:block;margin:0 0 14px;color:#3f4b59;font:400 14px/1.45 "Open Sans",Arial,sans-serif}
 #okla-fpc .okla-fpc__btn:not(#ofc-a#ofc-b#ofc-c#ofc-d){

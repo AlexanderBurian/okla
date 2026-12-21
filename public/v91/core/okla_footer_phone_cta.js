@@ -38,19 +38,18 @@
  }
  var tries=0;(function again(){if(build()||++tries>40)return;setTimeout(again,250)})();
 
- /* PC: "Jazyk webu" (heading + the language buttons, okla_i18n.js) on its own row under the link columns, the
-    buttons side by side, above the newsletter; phones keep it where the footer puts it */
+ /* PC: "Jazyk webu" (heading + the language buttons, okla_i18n.js) under the first column ("Nakupování") on the left,
+    where there is room above the newsletter; phones keep it where the footer puts it */
  var pc=window.matchMedia?matchMedia('(min-width:992px)'):{matches:true,addListener:function(){}},home=null,busy=false;
  function placeLang(){
   if(busy)return;
   var links=document.getElementById('okla-footer-links'),head=links&&links.querySelector('.okla-lang-head'),lang=head&&head.nextElementSibling;
   if(!head||!lang||!lang.classList.contains('okla-lang'))return;
-  var row=links.querySelector(':scope>.okla-footer-langrow');
-  if(!row){row=el('div','okla-footer-langrow');row.setAttribute('data-okla-i18n-skip','');}
-  if(!home&&head.parentNode!==row)home=head.parentNode;
-  var target=pc.matches?row:home;
+  var first=links.querySelector(':scope>.okla-footer-col');
+  if(!home&&head.parentNode!==first)home=head.parentNode;
+  var target=pc.matches?first:home;
   if(!target||head.parentNode===target)return;
-  busy=true;if(target===row&&row.parentNode!==links)links.appendChild(row);target.append(head,lang);busy=false;
+  busy=true;target.append(head,lang);head.classList.toggle('okla-lang-head--left',target===first);busy=false;
  }
  (function wait(n){var links=document.getElementById('okla-footer-links');
   if(!links||!links.querySelector('.okla-lang')){if(n<40)setTimeout(function(){wait(n+1)},250);return}
