@@ -92,6 +92,14 @@
   html:not(.okla-acc-center) body #content-wrapper aside.sidebar.sidebar-left #categories .topic:not(.active)>a.okla-category-with-icon:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f):hover{background:#eef0f3!important;box-shadow:inset 1px 0 var(--oks-line,#e6ebf2),inset -1px 0 var(--oks-line,#e6ebf2)!important}
 }
 
+/* Shoptet has one native layout switch for both manufacturer listings and ordinary articles/pages. It must stay on so
+   brand pages get their real sidebar and filters; ordinary content pages keep their established full-width layout. */
+@media(min-width:992px){
+  html body:is(.type-page,.type-post,.type-posts-listing):not(.type-manufacturer-detail) #content-wrapper .content-wrapper-in:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){display:block!important}
+  html body:is(.type-page,.type-post,.type-posts-listing):not(.type-manufacturer-detail) #content-wrapper aside.sidebar-left:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){display:none!important}
+  html body:is(.type-page,.type-post,.type-posts-listing):not(.type-manufacturer-detail) #content-wrapper main#content:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){float:none!important;width:100%!important;max-width:none!important}
+}
+
 /* Category pages: the hand with the phone and the product on the right start level with the boxes and are sized by
    okla_home_side.js (--okla-cat-art-s) so the hand's arm meets the "Kategorie" box well above its bottom; the hand is
    clipped at the boxes' edge, so it never shows in the gaps between the boxes or at their rounded corners. */
@@ -99,3 +107,4 @@
   html body.type-category .okla-side-art--left:not(#oksa-x#oksa-y){transform-origin:top right!important}
   html body.type-category .okla-side-art--right:not(#oksa-x#oksa-y){transform-origin:top center!important}
 }
+
