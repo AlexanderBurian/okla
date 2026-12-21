@@ -188,7 +188,7 @@
  }
  #content .okla-brands__item[data-brand] {
    height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;
-   border-radius:var(--ok-radius)!important;background:#fff!important;border:1px solid transparent!important;
+   border-radius:var(--ok-radius)!important;background:var(--ok-paper)!important;border:1px solid transparent!important;
  }
  #content .okla-brands__item[data-brand]::before {
    content:attr(data-brand)!important;display:block!important;position:static!important;
@@ -252,7 +252,7 @@
  }
  #content :is(.oka-c-tile,.oka-c-ask) {
    padding:18px!important;border:1px solid transparent!important;border-radius:var(--ok-radius)!important;
-   color:var(--ok-ink)!important;text-align:left!important;background:#fff!important;box-shadow:none!important;
+   color:var(--ok-ink)!important;text-align:left!important;background:var(--ok-paper)!important;box-shadow:none!important;
  }
  #content .oka-c-tile {display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:14px!important;min-height:80px!important}
  #content .oka-c-tile::before {
@@ -483,8 +483,6 @@
   body #content #products.products-page>.product .p {background:transparent!important;border:none!important}
   #content .p-detail-inner > .ok-product-information {padding:0!important;margin:12px 0!important}
   #content .ok-product-information .okla-ptab-head {border-radius:8px!important;background:var(--ok-paper)!important;color:var(--ok-ink)!important}
-  /* on the white phone page the tiles keep a light grey fill, so they still read as tiles without an outline */
-  #content :is(.okla-brands__item[data-brand],.oka-c-tile,.oka-c-ask,.okla-cat-faq .okla-catfaq__item) {background:var(--ok-paper)!important}
  }
 }
 
@@ -505,16 +503,16 @@
  }
 }
 
-/* 2026-12-21 (owner): white and light grey only, never white, a line and grey. On PC the product photos are on white, so
-   whatever holds content or products is a white island with no outline and the page under it is light grey - the
-   homepage's own look, on every page: right under the header the white turns quickly into the grey, done before
-   the first white island starts (the islands sit 37 px under the header, the fade takes 28 px). The cart and the order steps
-   stay white and keep their own layer under the header. Phones are white on every page, with no grey page at all.
-   No side pictures. */
+/* 2026-12-21 (owner): white and light grey only, never white, a line and grey. Every page is white, the Best Buy way:
+   nothing sits in a box or behind an outline, only the photo wells, the tiles, the pills and the open questions are light
+   grey on the white. The homepage keeps its own look: white islands on the light grey page, right under the header the
+   white turns quickly into the grey, done before the first island starts (the islands sit 37 px under the header, the
+   fade takes 28 px). The cart and the order steps stay white. No side pictures. */
 @layer okla-page-surfaces {
  @media(min-width:992px) {
   html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body {background:#fff!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body {background:linear-gradient(180deg,#fff 154px,var(--ok-paper) 182px) top/100% 182px no-repeat,var(--ok-paper)!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) body:not(.type-index) {background:#fff!important}
+  html body.type-index {background:linear-gradient(180deg,#fff 154px,var(--ok-paper) 182px) top/100% 182px no-repeat,var(--ok-paper)!important}
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)) :is(body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:transparent!important;background-image:none!important}
  }
  @media(max-width:991px) {

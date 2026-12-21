@@ -76,7 +76,7 @@ html body #content .os-steps li{counter-increment:os;display:grid!important;grid
 html body #content .os-steps li::before{content:counter(os)!important;display:flex!important;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#0094e7;color:#fff;font-weight:700;font-size:15px}
 
 /* parameters */
-html body #content .os-specs dl{margin:0!important;border-top:1px solid #e5e5ea}
+html body #content .os-specs dl{margin:0!important}
 html body #content .os-specs dl>div{display:grid;grid-template-columns:minmax(150px,.75fr) minmax(0,1.25fr);gap:24px;border-bottom:1px solid #e5e5ea}
 html body #content .os-specs dt{font-weight:600;color:var(--os-ink)}
 html body #content .os-specs dd{margin:0!important;color:#333336;overflow-wrap:anywhere}
