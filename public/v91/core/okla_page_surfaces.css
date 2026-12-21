@@ -139,12 +139,12 @@
 @layer okla-page-surfaces {
  @media(min-width:992px) {
 
-  #content .product-top.ok86-grid {grid-template-rows:repeat(8,auto) 1fr!important}
+  #content .product-top.ok86-grid {grid-template-rows:repeat(7,auto) 1fr!important}
   #content .product-top.ok86-grid .p-info-wrapper > .okla-bbox {grid-row:1/4!important}
-  #content .product-top.ok86-grid .p-info-wrapper > .add-to-cart {grid-row:6!important}
-  #content .product-top.ok86-grid .p-info-wrapper > .ok86-benefits {grid-row:7!important}
-  #content .product-top.ok86-grid .p-info-wrapper > .okla-product-compact-actions {grid-row:8!important}
-  /* the variants in the buy island, under the price and over the package contents and the cart button */
+  #content .product-top.ok86-grid .p-info-wrapper > .add-to-cart {grid-row:5!important}
+  #content .product-top.ok86-grid .p-info-wrapper > .ok86-benefits {grid-row:6!important}
+  #content .product-top.ok86-grid .p-info-wrapper > .okla-product-compact-actions {grid-row:7!important}
+  /* the variants in the buy island, under the price and over the cart button */
   #content .product-top.ok86-grid .p-info-wrapper > .okla-var {grid-column:4!important;grid-row:4!important;align-self:start!important;margin:0 20px 14px!important}
   #content .product-top .p-image-wrapper {max-width:100%!important}
   /* a big square picture (up to 600 px) that fills its column; product photos keep a 10 % margin of their own, so they are drawn 10 % larger (the margin is cropped, never the product); the 1024 px source keeps it sharp */
@@ -294,7 +294,7 @@
 @layer okla-page-surfaces {
  #content .nr-hero {display:block!important}
  #content .nr-title {width:100%!important;max-width:none!important}
- .ok-summary,.ok-package {display:none!important}
+ .ok-summary {display:none!important}
  @media(min-width:992px) {
   #content .listingControls:has(.loadMore__button[data-url]:not([disabled])) {
     grid-template-columns:1fr auto 1fr!important;row-gap:12px!important;
@@ -337,16 +337,10 @@
   #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-var {
     grid-area:4/4!important;align-self:start!important;margin:0 22px 14px!important;
   }
-  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .add-to-cart {grid-row:6!important}
-  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .ok86-benefits {grid-row:7!important}
-  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-product-compact-actions {grid-row:8!important}
-  #content .product-top .ok-package {
-    display:block!important;grid-area:5/4!important;margin:0 22px 12px!important;
-    border-top:1px solid var(--ok-line);padding-top:14px;
-  }
-  #content .ok-package ul {padding:0!important;margin:0!important;list-style:none!important}
-  #content .ok-package li {padding:8px 0!important;border-bottom:1px solid var(--ok-line);font-size:14px!important}
-  #content .product-top :is(.ok-package,.ok-summary) h2,
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .add-to-cart {grid-row:5!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .ok86-benefits {grid-row:6!important}
+  #content .p-detail .product-top.ok-has-information .p-info-wrapper > .okla-product-compact-actions {grid-row:7!important}
+  #content .product-top :is(.ok-summary) h2,
   #content .product-top .p-short-description::before {
     display:block!important;color:var(--ok-ink)!important;font-size:19px!important;font-weight:700!important;
     line-height:1.25!important;margin:0 0 12px!important;

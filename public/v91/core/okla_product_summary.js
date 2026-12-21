@@ -11,20 +11,8 @@
     var grid = root.querySelector('.product-top');
     if (!grid || grid.classList.contains('ok-has-information')) return;
     var source = root.querySelector('#description .os-specs');
-    var list = root.querySelector('#description .os-box .os-chips');
     var summary = element('section');
     summary.className = 'ok-summary';
-    var name = root.querySelector('h1')?.textContent || '';
-    if (list && list.children.length > 1 && /\b(set|sada|sadu|balíček|kit)\b|\s\+\s/i.test(name)) {
-      var box = element('section');
-      box.className = 'ok-package';
-      var ul = element('ul');
-      list.querySelectorAll('li').forEach(function (item) {
-        ul.append(element('li',item.textContent.trim().replace(/×\s*/, '× ')));
-      });
-      box.append(element('h2',list.parentNode.querySelector('h3')?.textContent || 'Obsah balení'),ul);
-      grid.append(box);
-    }
     var tabs = root.querySelector('.p-detail-tabs-wrapper');
     var top = root.querySelector('.p-detail-inner');
     var pane = root.querySelector('#description');
