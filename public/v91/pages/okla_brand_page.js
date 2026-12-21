@@ -74,7 +74,8 @@
   if(!md||!grid)return false;
   var cards=[].slice.call(grid.querySelectorAll(':scope>.product'));
   var h1=md.querySelector('h1');var name=h1?h1.textContent.trim():'';
-  var heroDone=hero(md,grid,name,cards.length)||!!document.querySelector('.okla-bp-hero');
+  /* a native hero in the brand description (.okla-bh, written in Shoptet) is only styled; nothing is built or moved */
+  var heroDone=!!md.querySelector('.okla-bh')||hero(md,grid,name,cards.length)||!!document.querySelector('.okla-bp-hero');
   /* intro: text on the left, photo on the right (brands without a large picture) */
   if(!heroDone&&!md.querySelector('.okla-bp__pic')&&cards.length){
    var top=cards.slice().sort(function(a,b){return price(b)-price(a)})[0];
@@ -109,6 +110,8 @@
   f.style.display='';f.style.setProperty('grid-column','auto / span '+left,'important');
  }
  function start(){if(!build()){var k=0,t=setInterval(function(){if(build()||++k>40)clearInterval(t)},100)}}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+ /* sorting re-renders the listing without a reload: put the brand tile back */
+ function watch(){var c=document.getElementById('content');if(!c||!window.MutationObserver)return;var q=0;new MutationObserver(function(){clearTimeout(q);q=setTimeout(function(){var g=document.querySelector('#content #products');if(g&&!g.querySelector('.okla-bp__fill'))build()},120)}).observe(c,{childList:true})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){start();watch()},{once:true});else{start();watch()}
  window.addEventListener('resize',fit,{passive:true});
 })();
