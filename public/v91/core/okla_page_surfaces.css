@@ -651,7 +651,7 @@
   /* the shop's header stays at the top once scrolled (65px): the panel and the chip row stop under it */
   /* end of the listing (Best Buy): "12 z 28 produktů", the blue "Načíst další" under it, no page numbers */
   body.type-category #content .category-content-wrapper>.listingControls {display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;margin:24px 0 8px!important}
-  body.type-category #content .category-content-wrapper>.listingControls .pagination {display:none!important}
+  body.type-category #content .category-content-wrapper>.listingControls :is(.pagination,.itemsTotal,.goToTop) {display:none!important}
   body.type-category #content .okla-cat-shown {margin:0!important;font:700 14px/1.3 "Open Sans",sans-serif!important;color:#1d252c!important}
   body.type-category #content .listingControls .loadMore__button {min-width:184px!important;height:44px!important;border-radius:6px!important;font-weight:700!important}
   /* best sellers row: five plain outlined cards */
