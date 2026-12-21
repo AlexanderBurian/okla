@@ -33,10 +33,6 @@ html body #content .okla-empty-chip{
 html body #content .okla-empty-chip:is(:hover,:focus-visible){background:#e6ebf2!important;color:#0642a1!important}
 html body #content .okla-empty-chip::before,html body #content .okla-empty-chip::after{content:none!important;display:none!important}
 
-/* ---------- 404 (the card itself is okla_404.css) ---------- */
-html body.in-404 #content .empty-content-404 h2{font-size:16px!important;font-weight:400!important;line-height:1.5!important;color:#6b7280!important;margin:0 auto 22px!important;max-width:420px!important}
-html body.in-404 #content .empty-content-404{max-width:620px!important}
-
 /* ---------- search without results ---------- */
 html.okla-search-empty body.in-vyhledavani #content > h2,
 html.okla-search-empty body.in-vyhledavani #content .search-results-groups:empty{display:none!important}

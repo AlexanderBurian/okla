@@ -1,7 +1,7 @@
 /* Okla – pages with nothing to show, in the same language as the empty
    category card (one centred white card, dark headline, grey help text):
-   - 404: Okla wording instead of Shoptet's "A safra! Něco se pokazilo.",
-     plus a search field and the shop categories;
+   - 404: a multimeter display reading 404, Okla wording instead of Shoptet's "A safra! Něco se pokazilo.",
+     a search field and a way back;
    - search without results: a card with the searched term, a search field
      (pre-filled) and the categories instead of a bare "Produkty nebyly nalezeny";
    - empty cart: the category links become rounded chips (okla_empty_states.css),
@@ -40,15 +40,28 @@
   categories().forEach(function(c){var a=el('a','okla-empty-chip',c[0]);a.href=c[1];w.appendChild(a)});
   return w;
  }
+ /* 404: a small multimeter display reading "404" in seven-segment digits (lit segments amber, the others faintly
+    visible), a short line, a search field and a way back to the shop. The categories stay in the menu above. */
+ function lcd(){
+  var SEG={a:[10,0,40,10],b:[50,10,10,40],c:[50,50,10,40],d:[10,90,40,10],e:[0,50,10,40],f:[0,10,10,40],g:[10,45,40,10]};
+  var ON={'4':'bcfg','0':'abcdef'};
+  var svg='<svg class="okla-404-digits" viewBox="-4 -4 228 108" aria-hidden="true"><g transform="skewX(-6) translate(6 0)">';
+  ['4','0','4'].forEach(function(d,i){var x=i*80;Object.keys(SEG).forEach(function(k){var r=SEG[k];
+   svg+='<rect class="'+(ON[d].indexOf(k)>=0?'on':'off')+'" x="'+(x+r[0]+1)+'" y="'+(r[1]+1)+'" width="'+(r[2]-2)+'" height="'+(r[3]-2)+'" rx="3"/>'})});
+  svg+='</g></svg>';
+  var p=el('div','okla-404-lcd');p.innerHTML='<span class="okla-404-tag">ERR</span>'+svg;return p;
+ }
  function page404(){
   var box=document.querySelector('body.in-404 #content .empty-content-404');
   if(!box||box.dataset.oklaEmpty)return;box.dataset.oklaEmpty='1';
   var h1=box.querySelector('h1'),h2=box.querySelector('h2'),ps=box.querySelectorAll('p');
-  if(h1)h1.textContent='Tuhle stránku jsme nenašli';
-  if(h2)h2.textContent='Odkaz je možná zastaralý, nebo stránka už neexistuje. Zkuste ji vyhledat, nebo vyberte kategorii.';
+  if(h1)h1.textContent='Tady není signál';
+  if(h2)h2.textContent='Stránka, kterou hledáte, se přesunula nebo už neexistuje.';
+  box.insertBefore(lcd(),box.firstChild);
   var intro=ps[0];
-  var extra=el('div','okla-empty-extra');extra.append(searchForm(''),chips());
+  var extra=el('div','okla-empty-extra');extra.append(searchForm(''));
   if(intro&&!intro.querySelector('a'))intro.replaceWith(extra);else box.insertBefore(extra,box.querySelector('p:last-child'));
+  var back=box.querySelector('a.btn');if(back)back.textContent='Zpět na úvod';
  }
  function pageSearch(){
   var found=document.querySelector('body.in-vyhledavani #content #products-found');

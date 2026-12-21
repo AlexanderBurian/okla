@@ -1,17 +1,26 @@
-/* Okla "page not found": one centred white card in the site style, as on the account pages. A large 404 instead of
-   Shoptet's grey icon, dark headings, grey help text and the green button of the checkout with dark text. */
-html body.in-404 #content .empty-content-404{margin:40px auto 64px!important;padding:44px 36px 40px!important;background:#fff!important;border:1px solid #e6ebf2!important;border-radius:20px!important;box-shadow:none!important;text-align:center!important;box-sizing:border-box!important;font-family:"Open Sans",Arial,sans-serif!important}
-html body.in-404 #content .empty-content-404::before{content:"404";display:block;margin:0 0 12px;font-family:"Open Sans",Arial,sans-serif;font-size:96px;font-weight:800;line-height:1;letter-spacing:-.02em;color:#0b2540}
-html body.in-404 #content .empty-content-404 h1{margin:0 0 8px!important;padding:0!important;border:0!important;font-family:"Open Sans",Arial,sans-serif!important;font-size:28px!important;font-weight:700!important;line-height:1.25!important;color:#0b2540!important}
-html body.in-404 #content .empty-content-404 h2{padding:0!important;border:0!important;font-family:"Open Sans",Arial,sans-serif!important;}
-html body.in-404 #content .empty-content-404 h2::after,html body.in-404 #content .empty-content-404 h2::before{content:none!important;display:none!important}
-html body.in-404 #content .empty-content-404 p{font-family:"Open Sans",Arial,sans-serif!important;font-size:16px!important;line-height:1.5!important;color:#6b7280!important}
+/* Okla "page not found" (okla_empty_states.js builds it): a small multimeter display reading 404 - a navy LCD with
+   amber seven-segment digits, the unlit segments faintly visible - then one short line, a search field and a quiet
+   link back. The whole page is white (okla_page_surfaces.css), the content simply centred on it. */
+html body.in-404 #content .empty-content-404{width:100%!important;max-width:none!important;margin:0!important;padding:72px 40px 80px!important;background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-align:center!important;box-sizing:border-box!important;font-family:"Open Sans",Arial,sans-serif!important}
+html body.in-404 #content .content-inner{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+html body.in-404 #content .empty-content-404::before,html body.in-404 #content .empty-content-404::after{content:none!important;display:none!important}
+html body.in-404 #content .okla-404-lcd{position:relative;display:block;width:280px;margin:0 auto 32px;padding:30px 34px 26px;box-sizing:border-box;border-radius:16px;background:#0b1f36;box-shadow:inset 0 0 0 6px #142c49,inset 0 2px 18px rgba(0,0,0,.45)}
+html body.in-404 #content .okla-404-tag{position:absolute;top:13px;left:22px;font:700 10px/1 "Open Sans",Arial,sans-serif;letter-spacing:.14em;color:#ffb547;opacity:.85}
+html body.in-404 #content .okla-404-digits{display:block;width:100%;height:auto;overflow:visible}
+html body.in-404 #content .okla-404-digits .on{fill:#ffb547;filter:drop-shadow(0 0 6px rgba(255,181,71,.55))}
+html body.in-404 #content .okla-404-digits .off{fill:rgba(255,255,255,.05)}
+html body.in-404 #content .empty-content-404 h1{margin:0 0 8px!important;padding:0!important;border:0!important;background:none!important;font:700 28px/1.25 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#0b2540!important}
+html body.in-404 #content .empty-content-404 h2{margin:0 auto 28px!important;max-width:420px!important;padding:0!important;border:0!important;background:none!important;font:400 16px/1.5 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#6b7280!important}
+html body.in-404 #content .empty-content-404 :is(h1,h2)::before,html body.in-404 #content .empty-content-404 :is(h1,h2)::after{content:none!important;display:none!important}
+html body.in-404 #content .empty-content-404 .okla-empty-extra{max-width:440px!important;margin:0 auto 20px!important}
 html body.in-404 #content .empty-content-404 p:last-child{margin:0!important}
-html body.in-404 #content .empty-content-404 .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:240px!important;height:52px!important;margin:0!important;padding:0 32px!important;border:1px solid var(--oks-blue,#0859d8)!important;border-radius:10px!important;background:var(--oks-blue,#0859d8)!important;box-shadow:none!important;font-family:"Open Sans",Arial,sans-serif!important;font-size:15px!important;letter-spacing:0!important;color:#fff!important;text-decoration:none!important;transition:background-color .15s ease,border-color .15s ease}
-html body.in-404 #content .empty-content-404 .btn:hover{background:var(--oks-blue,#0859d8)!important;border-color:var(--oks-blue,#0859d8)!important;color:#fff!important}
+html body.in-404 #content .empty-content-404 .btn{display:inline!important;min-width:0!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font:600 15px/1.4 "Open Sans",Arial,sans-serif!important;color:var(--oks-blue,#0859d8)!important;text-decoration:none!important;text-transform:none!important}
+html body.in-404 #content .empty-content-404 .btn::after{content:" \2192"}
+html body.in-404 #content .empty-content-404 .btn:is(:hover,:focus-visible){background:none!important;color:var(--oks-blue,#0859d8)!important;text-decoration:underline!important}
+@media(max-width:991px){
+ html body.in-404 #content .empty-content-404{padding:40px 20px 32px!important}
+}
 @media(max-width:767px){
- html body.in-404 #content .empty-content-404{margin:16px 16px 40px!important;padding:32px 20px 28px!important}
- html body.in-404 #content .empty-content-404::before{font-size:72px}
+ html body.in-404 #content .okla-404-lcd{width:232px;padding:26px 28px 22px;margin-bottom:28px}
  html body.in-404 #content .empty-content-404 h1{font-size:24px!important}
- html body.in-404 #content .empty-content-404 .btn{width:100%!important;min-width:0!important}
 }
