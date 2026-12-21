@@ -330,7 +330,7 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
  html body.type-manufacturer-detail #content#content .okla-bh-about p,html body.type-manufacturer-detail #content#content .okla-bh-about li{font-size:15px!important;line-height:1.65!important;color:#3d4652!important}
 
  /* the card */
- html body.type-manufacturer-detail #content#content .okla-bh{order:0!important;position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;margin:-6px 0 22px!important;padding:46px 40px 30px!important;border-radius:16px!important;overflow:hidden!important;color:#fff!important;background-color:#0c0d0f!important;background-image:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#17191c 0%,#0c0d0f 62%,#08090a 100%)!important;box-shadow:0 30px 60px -18px rgba(16,24,40,.38),0 10px 22px -8px rgba(16,24,40,.18)!important}
+ html body.type-manufacturer-detail #content#content .okla-bh{order:0!important;position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;align-self:stretch!important;width:auto!important;max-width:none!important;margin:0 -20px 22px -21px!important;padding:46px 40px 30px!important;border-radius:0!important;overflow:hidden!important;color:#fff!important;background-color:#0c0d0f!important;background-image:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(255,255,255,.10) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#17191c 0%,#0c0d0f 62%,#08090a 100%)!important;box-shadow:0 30px 60px -18px rgba(16,24,40,.38),0 10px 22px -8px rgba(16,24,40,.18)!important}
  html body.type-manufacturer-detail #content#content .okla-bh[data-tone="grey"]{color:#0b2540!important;background-color:#eef0f3!important;background-image:radial-gradient(ellipse 60% 55% at 50% 0%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#f6f7f9 0%,#eceef1 62%,#e4e7eb 100%)!important;box-shadow:0 30px 60px -18px rgba(16,24,40,.26),0 10px 22px -8px rgba(16,24,40,.12),inset 0 0 0 1px rgba(16,24,40,.05)!important}
  html body.type-manufacturer-detail #content#content .okla-bh :where(p){margin:0!important;padding:0!important}
  html body.type-manufacturer-detail #content#content .okla-bh__logo{line-height:0!important;margin:0 0 14px!important}
@@ -360,7 +360,7 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
  html body.type-manufacturer-detail #content#content .okla-bh--s{--okla-bh-h:215px}
  html body.type-manufacturer-detail #content#content .okla-bh--xs{--okla-bh-h:150px}
  @media(max-width:767px){
-  html body.type-manufacturer-detail #content#content .okla-bh{margin:-10px -10px 16px!important;padding:30px 16px 18px!important;border-radius:0 0 16px 16px!important}
+  html body.type-manufacturer-detail #content#content .okla-bh{margin:-14px -10px 16px!important;padding:30px 16px 18px!important;border-radius:0!important}
   html body.type-manufacturer-detail #content#content .okla-bh__logo img{height:42px!important}
   html body.type-manufacturer-detail #content#content .okla-bh__name{font-size:38px!important}
   html body.type-manufacturer-detail #content#content .okla-bh__tag{font-size:19px!important}

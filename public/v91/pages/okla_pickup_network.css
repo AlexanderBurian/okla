@@ -143,3 +143,10 @@ html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__price{color:#
   html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-know{margin-top:40px}
   html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-card__pic{aspect-ratio:16/9}
 }
+
+/* the search line is one clean field: the site-wide input focus ring (inset blue line, 12-13 ids) is not drawn inside it;
+   focus shows as a navy search icon and a navy line under the field */
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4#okpn5#okpn6#okpn7#okpn8#okpn9#okpn10#okpn11#okpn12#okpn13#okpn14#okpn15#okpn16) .okpn-search input:is(*,:hover,:focus,:focus-visible){outline:0!important;box-shadow:none!important;border:0!important;border-radius:0!important;background:transparent!important}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search input::-webkit-search-decoration,html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search:focus-within{border-bottom-color:#16324a}
+html body #content .okpn:not(#okpn1#okpn2#okpn3#okpn4) .okpn-search:focus-within>svg{color:#16324a}
