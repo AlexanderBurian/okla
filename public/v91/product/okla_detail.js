@@ -498,19 +498,6 @@ function productActions(buy,micro){
    var code=q('.p-code',header);if(code)code.style.display='none';
    if(p.brand){var bLink=el('a','ok86-brand','Vše od '+p.brand);bLink.href=(function(b){var a=document.querySelector('a[href*="/znacka/"]');if(a){var m=(a.getAttribute('href')||'').match(/\/znacka\/[^/?#]+\//);if(m)return m[0]}return '/znacka/'+String(b).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'/'})(p.brand);header.before(bLink)}
    var noRating=rating&&q('.stars-label',rating);if(noRating&&/neohodnoceno/i.test(noRating.textContent))noRating.textContent='Zatím bez hodnocení';
-   // Five filled decorative stars only when no verified customer rating exists.
-   if(noRating&&/bez hodnocení|neohodnoceno/i.test(noRating.textContent)){
-    var starContainer=q('.stars-wrapper',rating);
-    if(starContainer&&!q('.ok91-decorative-stars',starContainer)){
-      var ds=el('span','ok91-decorative-stars');ds.setAttribute('aria-hidden','true');
-      for(var k=0;k<5;k++){
-       var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 24 24');
-       var pa=document.createElementNS(NS,'path');pa.setAttribute('d','M12 2l3.09 6.26 6.91 1.01-5 4.88 1.18 6.9L12 17.8l-6.18 3.25L7 14.15 2 9.27l6.91-1.01L12 2z');
-       sv.appendChild(pa);ds.appendChild(sv);
-      }
-      starContainer.prepend(ds);starContainer.classList.add('ok91-unrated');
-    }
-   }
    if(link){link.classList.add('ok86-description-link');var al=q('a',link);if(al){al.textContent='Zobrazit celý popis';al.href='#description'}}
    var micro=el('div','ok86-micro');buy.append(micro);productActions(buy,micro);
    var img=q('.p-main-image img',gallery);if(img)img.alt=p.imageDesc;

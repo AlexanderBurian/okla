@@ -601,9 +601,10 @@
    color:var(--oks-blue,#0859d8)!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;font-size:14px!important;font-weight:500!important;text-decoration:none!important;
  }
  body.type-product #content .p-detail-info .stars-link:hover {text-decoration:underline!important}
- /* no "|" between the rating and the brand, only space */
- body.type-product #content .p-detail-info>div:has(>a[data-testid=productCardBrandName])::before {content:none!important;display:none!important}
- body.type-product #content .p-detail-info>div:has(>a[data-testid=productCardBrandName]) {margin-left:18px!important}
+ /* no "|" before the rating or the brand (Shoptet puts one after the flags); the space between them is the row's
+    gap, so a brand that wraps to its own line starts at the left edge like the rest */
+ body.type-product #content .p-detail-info>:is(.stars-wrapper,div:has(>a[data-testid=productCardBrandName]))::before {content:none!important;display:none!important}
+ body.type-product #content .p-detail-info {column-gap:18px!important}
 }
 
 /* owner, 2026-12-21: the larger corner on every island, a wider left panel with slightly taller category rows,

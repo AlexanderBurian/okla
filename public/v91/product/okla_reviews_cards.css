@@ -106,6 +106,9 @@ html body #content #ok97-review-block.ok97-review-block .ok97-review-form #formR
 .okla-psecs #ok97-review-block .ok97-review-summary{display:grid!important;grid-template-columns:300px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;column-gap:48px!important;row-gap:18px!important;align-items:start!important;margin:4px 0 28px!important;padding:0!important;border:0!important;background:transparent!important}
 .okla-psecs #ok97-review-block .ok97-review-score{grid-area:1/1!important;display:grid!important;grid-template-columns:auto 1fr!important;column-gap:14px!important;row-gap:4px!important;align-items:center!important;justify-items:start!important;text-align:left!important;padding:0!important;margin:0!important;background:transparent!important}
 .okla-psecs #ok97-review-block .ok97-review-score>strong{grid-row:1/3!important;font:700 44px/1 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;margin:0!important}
+/* no reviews yet: "Bez hodnocení" as a short heading over the empty stars and the line under them, not the big score */
+.okla-psecs #ok97-review-block .ok97-review-score:has(>strong.is-empty){display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+.okla-psecs #ok97-review-block .ok97-review-score>strong.is-empty{font:700 20px/1.2 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;white-space:nowrap!important}
 .okla-psecs #ok97-review-block .ok97-review-stars{grid-area:1/2!important;margin:0!important;justify-content:flex-start!important}
 .okla-psecs #ok97-review-block .ok97-review-count{grid-area:2/2!important;margin:0!important;font:400 13px/1.3 "Open Sans",Arial,sans-serif!important}
 .okla-psecs #ok97-review-block .ok97-review-action{grid-column:1/-1!important;align-items:flex-start!important;text-align:left!important;margin:14px 0 0!important}

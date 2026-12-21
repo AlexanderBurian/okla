@@ -28,9 +28,6 @@
   if(!a||!a.closest(BANNERS)||a.target==='_blank'||!samePage(a))return;
   var t=target();if(!t)return;
   e.preventDefault();
-  /* a category banner's "Nejprodávanější" (…?order=bestseller) also sorts the list that way, with the shop's own sorting */
-  if(/[?&]order=bestseller\b/.test(a.href)){var sel=document.querySelector('#content .okla-cat-sort__s');
-   if(sel)for(var i=0;i<sel.options.length;i++)if(/prod[aá]van|pred[aá]van|best|n[eé]pszer/i.test(sel.options[i].text)){if(sel.selectedIndex!==i){sel.selectedIndex=i;sel.dispatchEvent(new Event('change'))}break}}
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({top:t.getBoundingClientRect().top+window.pageYOffset-top(),behavior:reduce?'auto':'smooth'});
  });

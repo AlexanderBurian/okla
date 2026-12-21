@@ -119,12 +119,6 @@ html body.ok89-detail #content .ok97-native-reviews :is(.vote-header,.vote-summa
 /* 9. Related slider, same card geometry as homepage but isolated. */
 html body.ok89-detail #content .ok86-related{box-sizing:border-box!important;position:relative!important;width:100%!important;min-width:0!important;margin:40px 0 0!important;padding:32px 0 20px!important;background:#fff!important}
 html body.ok89-detail #content .ok86-related h2{margin:0 0 20px!important;font:700 22px/1.4 var(--okd-font)!important}
-/* 11. Preserve original gold decorative stars in the buy panel. No new rating is invented. */
-html body.ok89-detail #content .p-detail .ok91-decorative-stars{display:inline-flex!important;align-items:center!important;gap:3px!important;color:#B0B5BD!important}
-html body.ok89-detail #content .p-detail .ok91-decorative-stars svg{display:block!important;width:14px!important;height:14px!important;max-width:14px!important;max-height:14px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.6!important}
-html body.ok89-detail #content .p-detail .stars-wrapper.ok91-unrated .stars:not(.ok91-decorative-stars),
-html body.ok89-detail #content .p-detail .stars-wrapper.ok91-unrated .star-off,
-html body.ok89-detail #content .p-detail .stars-wrapper.ok91-unrated .stars-placeholder{display:none!important}
 /* Responsive: tablet displays 3 related cards, mobile 2; mobile CTA full width. */
 @media(max-width:991px){
  html body.ok89-detail #content .p-detail .row.product-top.ok86-grid{display:flex!important;flex-direction:column!important;gap:20px!important}
