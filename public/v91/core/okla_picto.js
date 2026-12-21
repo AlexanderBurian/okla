@@ -1,4 +1,4 @@
-/* OKLA – pictograms on one 24-unit grid, all vector: rounded 1.8px strokes, generous negative space and currentColor.
+/* OKLA – shared pictograms: one image per meaning; the delivery vehicle is a generated transparent PNG.
    The unified set (v91/img/icons/okla-ikony, 2026-12-21) is ONE file per meaning, drawn as a mask in the text colour, so
    the size and the colour come from the place (CSS) and a meaning never gets a second drawing. Shared by the product's
    benefits and review summary (okla_detail.js), its buy box (okla_detail_alza.js), the PC category column's helpful
@@ -10,10 +10,10 @@
  var A={
   'hodnoceni-palec':'okla-ikony/hodnoceni-palec.svg','recenze-komentar':'okla-ikony/recenze-komentar.svg',
   'datum-kalendar':'okla-ikony/datum-kalendar.svg','zaruka-stit':'okla-ikony/zaruka-stit.svg',
-  'doprava-auto':'okla-ikony/doprava-auto.svg','vraceni-sipky':'okla-ikony/vraceni-sipky.svg',
+  'doprava-auto':'okla-ikony/doprava-auto-generated.png','vraceni-sipky':'okla-ikony/vraceni-sipky.svg',
   'kontakt-obalka':'okla-ikony/kontakt-obalka.svg','napoveda-otaznik':'okla-ikony/napoveda-otaznik.svg',
   'objednavka-balik':'okla-ikony/objednavka-balik.svg','podminky-dokument':'okla-ikony/podminky-dokument.svg',
-  truck:'okla-ikony/doprava-auto.svg',return:'okla-ikony/vraceni-sipky.svg',shield:'okla-ikony/zaruka-stit.svg',
+  truck:'okla-ikony/doprava-auto-generated.png',return:'okla-ikony/vraceni-sipky.svg',shield:'okla-ikony/zaruka-stit.svg',
   mail:'okla-ikony/kontakt-obalka.svg',
   clipboard:'picto-clipboard.svg',card:'picto-card.svg',chat:'picto-chat.svg'
  };
