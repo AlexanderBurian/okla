@@ -32,8 +32,15 @@ html body #content .oka-contact .oka-c-ask .oka-c-btn{width:100%}
    with even room above and below */
 html body #content .oka-contact .oka-c-band{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:56px -56px;padding:36px 56px 32px;background:#fbfbfb}
 html body #content .oka-contact .oka-c-quick{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--blue)!important;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none!important}
-html body #content .oka-contact .oka-c-line{width:52px;height:52px;fill:none;stroke:#4a5260;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-html body #content .oka-contact .oka-c-line .oka-c-wheel{fill:var(--band)}
+/* the pictogram: the unified set (v91/img/icons/okla-ikony, as okla_picto.js), one file per meaning, as a mask in dark
+   grey. The drawings in the page's own content (Shoptet) stay hidden. */
+html body #content .oka-contact .oka-c-line{display:none!important}
+html body #content .oka-contact .oka-c-quick::before{content:"";display:block;flex:none;width:42px;height:42px;background:#3d4654;-webkit-mask:var(--oka-c-ico) center/contain no-repeat;mask:var(--oka-c-ico) center/contain no-repeat}
+html body #content .oka-contact .oka-c-quick[href*="jak-nakupovat"]{--oka-c-ico:url("../img/icons/okla-ikony/napoveda-otaznik.svg")}
+html body #content .oka-contact .oka-c-quick[href*="stav-objednavky"]{--oka-c-ico:url("../img/icons/okla-ikony/objednavka-balik.svg")}
+html body #content .oka-contact .oka-c-quick[href*="doprava"]{--oka-c-ico:url("../img/icons/okla-ikony/doprava-auto.svg")}
+html body #content .oka-contact .oka-c-quick[href*="vraceni"]{--oka-c-ico:url("../img/icons/okla-ikony/vraceni-sipky.svg")}
+html body #content .oka-contact .oka-c-quick[href*="podminky"]{--oka-c-ico:url("../img/icons/okla-ikony/podminky-dokument.svg")}
 
 /* form + operator */
 html body #content .oka-contact .oka-c-bottom{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:64px;align-items:start;margin:0 0 56px}
@@ -90,7 +97,7 @@ html body #content .oka-contact .oka-c-faq__a{padding:0 18px 16px 48px;font-size
  html body #content .oka-contact .oka-c-btn{font-size:13.5px;padding:0 10px}
  html body #content .oka-contact .oka-c-band{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 10px;margin:36px -16px;padding:28px 16px}
  html body #content .oka-contact .oka-c-quick:last-child{grid-column:1/-1}
- html body #content .oka-contact .oka-c-line{width:44px;height:44px}
+ html body #content .oka-contact .oka-c-quick::before{width:36px;height:36px}
  html body #content .oka-contact .oka-c-bottom{grid-template-columns:1fr;gap:30px;margin-bottom:40px}
  html body #content .oka-contact .oka-c-faq__item summary{padding:12px 14px;font-size:15px}
  html body #content .oka-contact .oka-c-faq__a{padding:0 14px 14px 44px;font-size:15px}

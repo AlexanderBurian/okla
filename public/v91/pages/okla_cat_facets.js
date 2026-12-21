@@ -170,7 +170,7 @@
      move into the column and get a pictogram (okla_picto.js) chosen by where they lead. */
   var nat=document.querySelector('.benefitBanner.position--benefitCategory');
   if(nat&&!document.getElementById('okla-side-links')){
-   var PIC={'/nase-novinky/':'clipboard','/stav-objednavky/':'truck','/vraceni-zbozi-a-odstoupeni/':'return','/reklamace/':'shield','/doprava-a-platba/':'card','/kontakt/':'chat'};
+   var PIC={'/nase-novinky/':'clipboard','/stav-objednavky/':'objednavka-balik','/vraceni-zbozi-a-odstoupeni/':'vraceni-sipky','/reklamace/':'zaruka-stit','/doprava-a-platba/':'doprava-auto','/kontakt/':'kontakt-obalka'};
    var lb=el('nav','box okla-side-links');lb.id='okla-side-links';lb.setAttribute('aria-label','Pomoc s nákupem');
    [].forEach.call(nat.querySelectorAll('a.benefitBanner__link'),function(a){
     var tt=a.querySelector('.benefitBanner__title'),dd=a.querySelector('.benefitBanner__data');if(!tt)return;

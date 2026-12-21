@@ -287,7 +287,7 @@ html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart button.add
 }
 /* 8be. Buy box: four facts under the buy row (Shoptet's Konkurenční výhody, moved where the buyer decides). */
 html body.ok89-detail #content .p-detail .ok86-benefits li{font:400 14px/1.4 "Open Sans","Segoe UI",Arial,sans-serif!important}
-html body.ok89-detail #content .p-detail .ok86-benefits :is(svg,.okla-picto){stroke:#0859d8!important;fill:none!important}
+html body.ok89-detail #content .p-detail .ok86-benefits svg{stroke:#0859d8!important;fill:none!important}
 html body.ok89-detail #content .p-detail .ok86-benefits a:hover{text-decoration:underline!important}
 
 /* 8bg. No rating row under the product title (stars, "Zatím bez hodnocení", "Podrobnosti hodnocení"). Reviews stay in their own tab.

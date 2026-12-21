@@ -135,6 +135,8 @@
     return {key:String(i),name:it.name,diff:'+ '+money(it.price),thumb:img,note:it.note||'',
      line:st===null?'':st?'Skladem':'Připravujeme',lineCls:st?'is-in':'is-out',data:{xi:i}};
    })});
+  /* the tiles carry no caption (okla_dropdown.css): the name is their label and tooltip */
+  [].forEach.call(dd.el.querySelectorAll('.okla-dd__opt'),function(o,i){var it=list[i];if(!it)return;o.setAttribute('aria-label',it.name+', + '+money(it.price));o.title=it.name});
   sec.appendChild(dd.el);sec.__oklaDd=dd;
   return sec;
  }

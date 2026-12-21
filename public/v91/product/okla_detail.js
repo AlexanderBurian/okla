@@ -87,13 +87,13 @@
     banners (Vzhled a obsah > Bannery > Konkurenční výhody, shown on Stránka produktu), which Shoptet prints under the
     product. Here they only move under the buy row as a two-column list with a solid pictogram in our blue
     (okla_detail_alza.css); the banner's longer line stays as the link's tooltip. The pictogram follows the link's target. */
- var BENEFIT_ICON={'/reklamacni-rad/':'shield','/doprava-a-platba/':'truck','/vraceni-zbozi-a-odstoupeni/':'return','/kontakt/':'mail'};
+ var BENEFIT_ICON={'/reklamacni-rad/':'zaruka-stit','/doprava-a-platba/':'doprava-auto','/vraceni-zbozi-a-odstoupeni/':'vraceni-sipky','/kontakt/':'kontakt-obalka'};
  function buyBenefits(buy){if(q('.ok86-benefits',buy))return;
   var nat=q('.benefitBanner.position--benefitProduct');if(!nat)return;
   var list=el('ul','ok86-benefits ok86-benefits--solid');list.setAttribute('aria-label','Informace k nákupu');
   qa('.benefitBanner__item',nat).forEach(item=>{var a=q('a.benefitBanner__link',item);var t=a&&q('.benefitBanner__title',a);if(!t)return;
    var data=q('.benefitBanner__data',a),more=data?data.textContent.replace(/\s+/g,' ').trim():'';
-   var li=el('li');li.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(BENEFIT_ICON[a.getAttribute('href')]||'shield','ok86-benefit__icon'))||'');
+   var li=el('li');li.insertAdjacentHTML('afterbegin',(window.oklaPicto&&window.oklaPicto(BENEFIT_ICON[a.getAttribute('href')]||'zaruka-stit','ok86-benefit__icon'))||'');
    a.textContent=t.textContent.trim();if(more)a.title=more;li.append(a);list.append(li)});
   if(!list.children.length)return;
   var anchor=q('.add-to-cart',buy)||q('.p-final-price-wrapper',buy);
@@ -283,10 +283,6 @@ function productActions(buy,micro){
  }
  var REVIEW_ICONS={
   pen:['M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25Z','M20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83Z'],
-  thumb:['M2 10h3.6v11H2Z','M7.6 21h9.1c.95 0 1.77-.67 1.96-1.6l1.6-7.8A2 2 0 0 0 18.3 9.2h-5.1l.86-4.06A1.85 1.85 0 0 0 11 4.05L7.6 9.4Z'],
-  chat:['M4.5 3.5h15a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.6c-.5.4-1.2.04-1.2-.6v-3h.3A2.5 2.5 0 0 1 2 15V6a2.5 2.5 0 0 1 2.5-2.5Z'],
-  cal:['M7 2.5a1 1 0 0 1 2 0V4h6V2.5a1 1 0 1 1 2 0V4h1.5A2.5 2.5 0 0 1 21 6.5v12a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-12A2.5 2.5 0 0 1 5.5 4H7V2.5ZM5 9.5v9c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5v-9H5Z'],
-  shield:['M12 2.2 4.2 5.1v5.8c0 4.9 3.3 9.3 7.8 10.9 4.5-1.6 7.8-6 7.8-10.9V5.1L12 2.2Zm-1.15 13.4-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z'],
   star:['M12 2.7 14.86 8.5l6.4.93-4.63 4.51 1.09 6.37L12 17.3l-5.72 3.01 1.09-6.37-4.63-4.51 6.4-.93L12 2.7Z']
  };
  function reviewIcon(name){
@@ -307,7 +303,12 @@ function productActions(buy,micro){
   items.push(['shield','24 měsíců','záruka na produkt']);
   items.push(['star',String(data.count),'hodnocení celkem']);
   var box=el('div','ok97-review-stats');
-  items.slice(0,4).forEach(function(it){var st=el('div','ok97-review-stat ok97-review-stat--'+it[0]);st.append(reviewIcon(it[0]),el('strong',null,it[1]),el('span',null,it[2]));box.append(st)});
+  /* the pictograms of the unified set (okla_picto.js), the star (not in the set) drawn here */
+  var STAT_PICTO={thumb:'hodnoceni-palec',chat:'recenze-komentar',cal:'datum-kalendar',shield:'zaruka-stit'};
+  items.slice(0,4).forEach(function(it){var st=el('div','ok97-review-stat ok97-review-stat--'+it[0]);
+   var ic=STAT_PICTO[it[0]]&&window.oklaPicto?window.oklaPicto(STAT_PICTO[it[0]],'ok97-ri ok97-ri--'+it[0]):'';
+   if(ic)st.insertAdjacentHTML('afterbegin',ic);else st.append(reviewIcon(it[0]));
+   st.append(el('strong',null,it[1]),el('span',null,it[2]));box.append(st)});
   summary.append(box);summary.classList.add('has-stats');
  }
  function reviewSection(detail){

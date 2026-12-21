@@ -7,8 +7,8 @@
  if(window.__oklaDetailAlzaV1)return;window.__oklaDetailAlzaV1=true;
  function q(s,r){return (r||document).querySelector(s)}
  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
- var TRUCK='<svg class="okla-dalza__link-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2h6a1 1 0 0 1 1 1v6H1V3a1 1 0 0 1 1-1zM9 4h3.3a1 1 0 0 1 .8.4l1.7 2.3a1 1 0 0 1 .2.6V8a1 1 0 0 1-1 1H9zM10 5v2h3.2l-1.4-2z" fill="currentColor" fill-rule="evenodd"/><circle cx="4.5" cy="11.5" r="1.5" fill="currentColor"/><circle cx="11.5" cy="11.5" r="1.5" fill="currentColor"/></svg>';
- var RETURN='<svg class="okla-dalza__link-icon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3 1 7l5 4V8h4a2 2 0 0 1 0 4H4v2h6a4 4 0 0 0 0-8H6z" fill="currentColor"/></svg>';
+ /* delivery and return: the unified set (okla_picto.js), the same files as the benefits under the cart button */
+ function picto(n){return (window.oklaPicto&&window.oklaPicto(n,'okla-bbox__ic'))||''}
  var SHARE='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg>';
 
  function num(t){var n=Number(String(t||'').replace(/[^\d,]/g,'').replace(',','.'));return isFinite(n)?n:0}
@@ -49,8 +49,8 @@
   var rows=el('ul','okla-bbox__rows');
   function row(icon,text,href,label){var li=el('li','okla-bbox__row',icon+'<span class="okla-bbox__text">'+text+'</span>');if(href){var a=el('a','okla-bbox__link',label);a.href=href;li.appendChild(a)}rows.appendChild(li);return li}
   var dt=q('.delivery-time',w)||q('.p-detail .delivery-time'),dtext=dt?(dt.textContent||'').replace(/\s+/g,' ').trim():'';
-  row(TRUCK,/\d/.test(dtext)?'Můžeme doručit do <strong>'+dtext.replace(/[<&]/g,'')+'</strong>':'Doručení obvykle do <strong>2 dnů</strong>','/doprava-a-platba/','Možnosti doručení');
-  row(RETURN,'Vrácení do 14 dnů bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
+  row(picto('doprava-auto'),/\d/.test(dtext)?'Můžeme doručit do <strong>'+dtext.replace(/[<&]/g,'')+'</strong>':'Doručení obvykle do <strong>2 dnů</strong>','/doprava-a-platba/','Možnosti doručení');
+  row(picto('vraceni-sipky'),'Vrácení do 14 dnů bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
   box.appendChild(rows);
   /* "(>5 ks)" reads as "> 5 ks" */
   var amt=q('.availability-amount',avail);
