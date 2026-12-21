@@ -584,8 +584,13 @@
   /* white pages: checkout, and category and brand pages as on Best Buy (owner, 2026-12-21) */
   html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body {background:#fff!important}
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body {background:var(--ok-paper)!important}
-  /* the white under the header fades into the grey over the gap above the first island and ends a few px above it */
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body #header::before {content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:100%!important;height:var(--okla-top-fade,28px)!important;background:linear-gradient(180deg,#fff,rgba(255,255,255,0))!important;pointer-events:none!important;z-index:1!important}
+  /* one very long, soft fade (smoothstep, no edge anywhere) from the header's top pixel through the logo row and the
+     menu row into the grey; it ends a few px above the first island. The header and the menu row have no white of
+     their own, the fade draws it. */
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body #header::before {content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:calc(-1 * var(--okla-top-fade,28px))!important;height:auto!important;background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.995) 4.17%,rgba(255,255,255,0.98) 8.33%,rgba(255,255,255,0.957) 12.5%,rgba(255,255,255,0.926) 16.67%,rgba(255,255,255,0.888) 20.83%,rgba(255,255,255,0.844) 25%,rgba(255,255,255,0.794) 29.17%,rgba(255,255,255,0.741) 33.33%,rgba(255,255,255,0.684) 37.5%,rgba(255,255,255,0.624) 41.67%,rgba(255,255,255,0.562) 45.83%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0.438) 54.17%,rgba(255,255,255,0.376) 58.33%,rgba(255,255,255,0.316) 62.5%,rgba(255,255,255,0.259) 66.67%,rgba(255,255,255,0.206) 70.83%,rgba(255,255,255,0.156) 75%,rgba(255,255,255,0.112) 79.17%,rgba(255,255,255,0.074) 83.33%,rgba(255,255,255,0.043) 87.5%,rgba(255,255,255,0.02) 91.67%,rgba(255,255,255,0.005) 95.83%,rgba(255,255,255,0) 100%)!important;pointer-events:none!important;z-index:-1!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body #header {background:transparent!important}
+   /* menu open: the page is dimmed, so the header and the menu row are plain white again */
+  html.okcb-open:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body #header::before {background:#fff!important;bottom:0!important}
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) :is(body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:transparent!important;background-image:none!important}
  }
  @media(max-width:991px) {
@@ -644,12 +649,8 @@
   }
   /* the islands sit a little lower, so the white under the header has room to melt into the grey */
   html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body:not(.type-index) #content-wrapper.content-wrapper {margin-top:40px!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail)) body #header::before {
-    background:var(--okla-fade-img,linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.998) 6.25%,rgba(255,255,255,0.984) 12.5%,rgba(255,255,255,0.951) 18.75%,rgba(255,255,255,0.896) 25%,rgba(255,255,255,0.82) 31.25%,rgba(255,255,255,0.725) 37.5%,rgba(255,255,255,0.616) 43.75%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0.384) 56.25%,rgba(255,255,255,0.275) 62.5%,rgba(255,255,255,0.18) 68.75%,rgba(255,255,255,0.104) 75%,rgba(255,255,255,0.049) 81.25%,rgba(255,255,255,0.016) 87.5%,rgba(255,255,255,0.002) 93.75%,rgba(255,255,255,0) 100%))!important;
-  }
-  /* other PC pages: the fade starts at the header's own white (no step under the menu), falls off at once and
-     eases into the grey a few px above the first island (owner, 2026-12-21) */
-  body:not(.type-index) {--okla-top-fade:34px;--okla-fade-img:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.84) 8.33%,rgba(255,255,255,0.694) 16.67%,rgba(255,255,255,0.563) 25%,rgba(255,255,255,0.444) 33.33%,rgba(255,255,255,0.34) 41.67%,rgba(255,255,255,0.25) 50%,rgba(255,255,255,0.174) 58.33%,rgba(255,255,255,0.111) 66.67%,rgba(255,255,255,0.063) 75%,rgba(255,255,255,0.028) 83.33%,rgba(255,255,255,0.007) 91.67%,rgba(255,255,255,0) 100%)}
+  /* other PC pages: the islands sit 40px under the menu, the fade ends 6px above them */
+  body:not(.type-index) {--okla-top-fade:34px}
   body.type-index #content > .banners-row {border-radius:var(--okla-r) var(--okla-r) 0 0!important}
   body.type-index #content #okla-cat-circles {border-radius:0 0 var(--okla-r) var(--okla-r)!important}
   body.type-index #content > .homepage-group-title {border-radius:var(--okla-r) var(--okla-r) 0 0!important}

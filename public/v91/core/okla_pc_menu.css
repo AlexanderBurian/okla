@@ -3,8 +3,8 @@
    subcategories (photo and name, no grey tiles; pointing at one only turns its name blue) and a last "Zobrazit vše" tile; the page behind stays dimmed. Phones
    never see the bar. */
 @media(min-width:992px){
-  /* the row: white, a fine line under it, no dividers */
-  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d)::before{background:#fff!important;border-top:0!important;border-bottom:0!important}
+  /* the row: no fill of its own (the page's top fade runs through it), no lines, no dividers */
+  html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d)::before{background:transparent!important;border-top:0!important;border-bottom:0!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-list{justify-content:space-between!important;align-items:center!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-li{flex:0 0 auto!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-li::after{content:none!important;display:none!important}
@@ -48,7 +48,7 @@
 /* the open panel: no line at all - not under the menu row, not on top of or under the white panel; the page behind
    it a little darker */
 @media(min-width:992px){
-  html.okcb-open.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d)::before{border-bottom-color:transparent!important}
+  html.okcb-open.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d)::before{background:#fff!important;border-bottom-color:transparent!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-panel::before{border:0!important;box-shadow:none!important}
   html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-panel,html.okla-catbar-on body #header #okla-catbar:not(#opm-a#opm-b#opm-c#opm-d) .okcb-panel-in{border:0!important;box-shadow:none!important}
   html.okla-catbar-on .okcb-dim:not([hidden]):not(#opm-a#opm-b){background:rgba(6,14,28,.72)!important}
