@@ -1,154 +1,87 @@
-/* Okla homepage banners: the hero (four slides) in the main Shoptet carousel slot and the two lower tiles.
-   Desktop keeps the slots' proportions (hero 909x187, tiles 450x187). Mobile shows the hero at 351x217 with its dots
-   below the picture. Every banner has the same right-side darkening (as on Alza), a left scrim so the white text reads
-   on the light photos, the text and a blue CTA. */
+/* Okla homepage picks (okla_home_banners.js): the top promo block in the Shoptet carousel slot.
+   PC (980 px and wider), as on Alza and all in view at once: the first banner is a wide tile (about 4.15:1) across the
+   content width, the others are equal tiles (1.55:1) in rows of three under it. Phones and tablets: every banner is a card in a row that follows the finger. Turquoise to royal blue, fine particles
+   (v91/img/promo/picks-art-*.svg, drawn by tools/home_picks_art.js), a soft shadow only under the product, no frame
+   shadow, a yellow button. Sizes are in cqw (a share of the tile's own width), so the tile looks the same at any size. */
 
-/* ---------- Hero ---------- */
-.okla-hero{position:relative;width:100%;overflow:hidden;background:#0b2540;color:#fff}
-.okla-hero__track{position:absolute;inset:0}
-.okla-hero__slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
-.okla-hero__slide.is-active{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
-.okla-hero__media{position:absolute;inset:0;background-repeat:no-repeat}
-.okla-hero__text{position:absolute;left:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;z-index:2}
-.okla-hero__title{margin:0;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.25)}
-.okla-hero__lead{color:#fff}
+/* ---------- The slot: Shoptet's carousel boxes only wrap the block ---------- */
+html body.type-index #content#content .banners-row.okla-picks-row:not(#okhb-a#okhb-b),
+html body.type-index #content#content .banners-row.okla-picks-row>*:not(#okhb-a#okhb-b),
+html body.type-index #content#content .banners-row.okla-picks-row #carousel:not(#okhb-a#okhb-b),
+html body.type-index #content#content .banners-row.okla-picks-row #carousel .carousel-inner:not(#okhb-a#okhb-b){
+ height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ overflow:visible!important;background-color:transparent;box-shadow:none!important
+}
+html body.type-index #content#content .banners-row.okla-picks-row>*:not(#okhb-a#okhb-b){width:100%!important;max-width:100%!important;flex:none!important;float:none!important;padding:0!important;margin:0!important}
+html body.type-index #content#content .banners-row.okla-picks-row #carousel .carousel-inner:not(#okhb-a#okhb-b){position:static!important;width:100%!important}
 
-/* Dots: none on desktop. The Flipper slide is shown on mobile only (it sits in the lower-right tile on desktop). */
-@media (min-width:768px){
- .okla-hero__slide--mobile-only{display:none}
+/* ---------- Block ---------- */
+.okla-picks{--okla-picks-gap:clamp(16px,1.4vw,20px);position:relative;width:100%}
+.okla-picks *,.okla-picks *::before,.okla-picks *::after{box-sizing:border-box}
+.okla-picks__track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--okla-picks-gap)}
+
+/* ---------- Tile ---------- */
+html body #content .okla-picks .okla-pick:not(#okhb-a){container-type:inline-size;isolation:isolate;position:relative;display:block;overflow:hidden;
+ aspect-ratio:1.55;border-radius:12px;color:#fff!important;text-decoration:none!important;box-shadow:none!important;
+ background:radial-gradient(ellipse at 87% 68%,#00c7cb99,transparent 50%),radial-gradient(ellipse at 6% 115%,#009f9b,transparent 65%),linear-gradient(126deg,#003c88,#0046bb 69%,#002579)}
+html body #content .okla-picks .okla-pick--2:not(#okhb-a){background:radial-gradient(ellipse at 86% 76%,#00cddbaa,transparent 56%),radial-gradient(ellipse at 4% 5%,#00788e,transparent 66%),linear-gradient(130deg,#00548b,#003aaf 75%,#00237b)}
+html body #content .okla-picks .okla-pick--3:not(#okhb-a){background:radial-gradient(ellipse at 85% 50%,#009edcbb,transparent 53%),radial-gradient(ellipse at 22% 114%,#009f99,transparent 67%),linear-gradient(140deg,#003b99,#0045b9 70%,#002b83)}
+.okla-pick:focus-visible{outline:3px solid #006ccc;outline-offset:3px}
+.okla-pick__art{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.94;background:url('../img/promo/picks-art-1.svg') center/cover no-repeat}
+.okla-pick--2 .okla-pick__art{background-image:url('../img/promo/picks-art-2.svg')}
+.okla-pick--3 .okla-pick__art{background-image:url('../img/promo/picks-art-3.svg')}
+/* the shadow under the product (only there) */
+.okla-pick::before{content:"";position:absolute;z-index:-1;left:50%;right:2%;bottom:3%;height:10%;background:radial-gradient(ellipse,#00195694,transparent 69%);filter:blur(.9cqw);pointer-events:none}
+
+/* the product photo: Shoptet's banner picture, whole, in the right half (beats the theme's carousel rule that
+   stretches every carousel picture over the slot) */
+html body.type-index #content#content .banners-row #carousel .okla-pick img.okla-pick__photo:not(#okhb-a){position:absolute!important;inset:auto!important;
+ right:4%!important;top:9%!important;width:50%!important;height:82%!important;max-width:none!important;min-height:0!important;margin:0!important;
+ object-fit:contain!important;object-position:center!important;border-radius:0!important;background:none!important;transform:none;
+ filter:drop-shadow(.4cqw 1.2cqw 1.2cqw #00123360)}
+
+.okla-pick__copy{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:6.1cqw 5.7cqw;pointer-events:none;text-align:left;color:#fff}
+html body #content .okla-picks .okla-pick__label:not(#okhb-a){font-size:max(11px,2.8cqw);font-weight:700;line-height:1;letter-spacing:.01em;color:#b1fff2}
+html body #content .okla-picks .okla-pick__title:not(#okhb-a){display:block;max-width:52%;margin:3.6cqw 0 2.2cqw;font-size:7.45cqw;font-weight:800;line-height:1.04;letter-spacing:-.04em;color:#fff;text-shadow:none}
+.okla-pick__label+.okla-pick__title{margin-top:3.6cqw}
+.okla-pick__copy>.okla-pick__title:first-child{margin-top:0}
+.okla-pick__desc{max-width:48%;font-size:max(12px,3.72cqw);font-weight:400;line-height:1.32;letter-spacing:-.01em;color:#f5fbff}
+html body #content .okla-picks .okla-pick__cta:not(#okhb-a){margin-top:auto;display:inline-flex;align-items:center;min-height:max(32px,10.1cqw);padding:0 max(14px,4.6cqw);
+ border-radius:max(6px,1.55cqw);background:#ffe536;color:#04234c;box-shadow:none;font-size:max(12px,3.55cqw);font-weight:700;line-height:1;transition:background-color .18s}
+html body #content .okla-picks .okla-pick:hover .okla-pick__cta:not(#okhb-a){background:#fff28a}
+
+/* ---------- Wide tile (PC: the first banner, across the whole width) ---------- */
+@media(min-width:980px){
+ /* the tiles under the wide one have square bottom corners: they sit on the category circles below */
+ html body #content .okla-picks .okla-pick:not(.okla-pick--wide):not(#okhb-a){border-radius:12px 12px 0 0}
+ html body #content .okla-picks .okla-pick--wide:not(#okhb-a){grid-column:1/-1;aspect-ratio:4.15;
+  background:radial-gradient(ellipse at 71% 64%,#00cecd 0%,transparent 42%),radial-gradient(ellipse at 5% 130%,#00a99b,transparent 58%),linear-gradient(112deg,#003d89,#0047b8 66%,#002880)}
+ .okla-pick--wide .okla-pick__art{background:url('../img/promo/picks-art-wide.svg') center/100% 100% no-repeat}
+ .okla-pick--wide::before{left:55%;right:auto;width:38%;bottom:2%;height:11%;filter:blur(.5cqw)}
+ html body.type-index #content#content .banners-row #carousel .okla-pick--wide img.okla-pick__photo:not(#okhb-a){right:9%!important;top:11%!important;width:42%!important;height:78%!important;transform:rotate(-8deg)}
+ .okla-pick--wide .okla-pick__copy{left:5%;right:auto;width:46%;padding:0;justify-content:center}
+ html body #content .okla-picks .okla-pick--wide .okla-pick__label:not(#okhb-a){font-size:max(12px,1.1cqw)}
+ html body #content .okla-picks .okla-pick--wide .okla-pick__title:not(#okhb-a){max-width:none;margin:max(6px,.82cqw) 0 max(6px,.76cqw);font-size:5.15cqw;letter-spacing:-.05em}
+ .okla-pick--wide .okla-pick__desc{max-width:none;font-size:max(12px,1.49cqw)}
+ html body #content .okla-picks .okla-pick--wide .okla-pick__cta:not(#okhb-a){margin-top:max(12px,1.95cqw);min-height:max(32px,3.66cqw);padding:0 max(14px,1.8cqw);border-radius:max(6px,.54cqw);font-size:max(12px,1.26cqw)}
 }
 
-/* ---------- Shared: overlays and CTA ---------- */
-.okla-hero__slide::before,.okla-hero__slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
-/* Left scrim for the text */
+/* ---------- Dots (phones and tablets only) ---------- */
+.okla-picks__dots{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;min-height:12px}
+.okla-picks__dots[hidden]{display:none}
+html body #content .okla-picks__dots button:not(#okhb-a){position:relative;display:block;flex:0 0 10px;width:10px;height:10px;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:999px;background:#cdd2da;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease!important}
+html body #content .okla-picks__dots button[aria-current="true"]:not(#okhb-a){flex-basis:36px;width:36px;background:#aeb9c5}
+html body #content .okla-picks__dots button:not(#okhb-a)::after{content:"";position:absolute;left:50%;top:50%;width:calc(100% + 10px);height:32px;transform:translate(-50%,-50%)}
+.okla-picks__dots button:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
 
-html body .okla-hero .okla-hero__cta{display:inline-flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none!important}
-
-html body .okla-hero .okla-hero__cta:hover{background:var(--oks-blue,#0859d8)!important;color:#fff!important}
-.okla-hero__cta:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
-
-@media (max-width:767px){
- /* Mobile shell clips the original carousel to the photo. Let only the custom navigation extend below it. */
- html body.type-index #content .banners-row,
- html body.type-index #content .banners-row>.col-sm-8,
- html body.type-index #content .banners-row #carousel,
- html body.type-index #content .banners-row #carousel .carousel-inner,
- html body.type-index #content .banners-row .okla-hero-wrap{overflow:visible!important}
- /* #carousel used to contain only the picture, so the mobile shell gave it a
-    pale-blue fallback background and a shadow. It now also wraps our dots;
-    leaving that old surface in place paints a rectangular blue strip below
-    the hero instead of showing the single page gradient. Shoptet may also
-    write an inline min-height on .carousel-inner, so neutralise that here. */
- html body.type-index #content .banners-row #carousel{
-  min-height:0!important;background:transparent!important;box-shadow:none!important
- }
- html body.type-index #content .banners-row #carousel .carousel-inner{
-  min-height:0!important;height:auto!important;background:transparent!important;box-shadow:none!important
- }
- /* Shoptet's .carousel-inner is absolutely positioned, which collapses #carousel to
-    zero height on phones (syncHeroHeight only sizes #carousel on desktop). That let
-    the hero overflow its row and the category tiles slid up behind it. Put it back
-    in normal flow so #carousel wraps the hero and its dots, and the tiles sit below. */
- html body.type-index #content .banners-row #carousel .carousel-inner{position:static!important}
- .okla-hero{aspect-ratio:351/217}
- /* Room under the picture for the dots, so the sections below start under them. */
- /* Compact neutral pagination: dots for waiting banners, a long pill for the
-    banner that is playing now. */
- .okla-hero__dots{position:relative;z-index:4;align-items:center;justify-content:center;gap:8px;margin-top:8px;min-height:11px}
- .okla-hero__dots button{display:block;flex:0 0 9px;width:9px;height:9px;padding:0;border:0;border-radius:999px;background:#cdd2da;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease}
- .okla-hero__dots button[aria-current="true"]{flex-basis:42px;width:42px;background:#aeb9c5;box-shadow:none;transform:none}
- .okla-hero__dots button:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
- /* the dots stay small, but a finger hits them: an invisible 32 px tall target around each */
- .okla-hero__dots button::after{right:-4px;bottom:-12px}
-}
-/* Phones: while a banner is being swiped (okla_home_banners.js) the slides move with the finger instead of fading. */
-.okla-hero.is-swiping .okla-hero__slide{transition:none!important}
-.okla-hero{touch-action:pan-y}
-/* Phones: the AI glasses banner has a softer darkening (the picture is dark on its own) */
-@media(max-width:767px){
-  html body.type-index #content .okla-hero .okla-hero__slide--3::after{background:linear-gradient(90deg,rgba(4,18,40,.70) 0%,rgba(4,18,40,.46) 42%,rgba(4,18,40,.12) 70%,rgba(4,18,40,0) 86%)!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--3::before{background:linear-gradient(270deg,rgba(4,18,40,.22) 0%,rgba(4,18,40,0) 35%)!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--3 .okla-hero__text{text-shadow:0 1px 8px rgba(4,18,40,.35)}
-}
-/* PC (≥768px): one hero slider like on phones - all the banners take turns in the top slot (Flipper Zero, the AI
-   glasses, the endoscopes) with the same dots under it; the two smaller tiles under the hero are gone */
-@media (min-width:768px){
-  html body.type-index #content .banners-row:not(#okhb-a){display:block!important;padding-bottom:0!important;margin-top:14px!important}
-  html body.type-index #content .banners-row:not(#okhb-a)>.col-sm-4{display:none!important}
-  html body.type-index #content .banners-row:not(#okhb-a)>.col-sm-8{width:100%!important;max-width:100%!important;flex:none!important;float:none!important;padding:0!important}
-  html body.type-index #content .banners-row:not(#okhb-a) #carousel{overflow:visible!important;background:transparent!important;box-shadow:none!important}
-  html body.type-index #content .banners-row:not(#okhb-a) #carousel .carousel-inner{position:static!important;overflow:visible!important;background:transparent!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--mobile-only:not(#okhb-a){display:block!important}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a){position:relative;z-index:4;align-items:center;justify-content:center;}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a) button{display:block;padding:0;border:0;border-radius:999px;box-shadow:none;cursor:pointer;transition:flex-basis .22s ease,width .22s ease,background-color .22s ease}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a) button:focus-visible{outline:2px solid #0b2540;outline-offset:3px}
-}
-/* PC: a much taller hero (like on phones the banner fills the view), the product kept in sight on the right, bigger
-   text and button, and a much bigger slider control under it */
-@media (min-width:768px){
-  /* rounded top only; the bottom stays flat because the hero joins the category circles below */
-  html body.type-index #content .okla-hero:not(#okhb-a){border-radius:8px 8px 0 0!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__lead{line-height:1.45!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__cta{height:48px!important;padding:0 28px!important;margin-top:10px!important;font-size:16px!important}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a){gap:12px!important;margin-top:18px!important;margin-bottom:0!important;min-height:14px!important}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a) button{flex:0 0 14px!important;width:14px!important;height:14px!important;background:#cdd2da!important}
-  html body.type-index #content .okla-hero__dots:not(#okhb-a) button[aria-current="true"]{flex-basis:64px!important;width:64px!important;background:#aeb9c5!important}
-}
-@media (min-width:768px){
-  /* the slot grows with the taller hero (no fixed height left from the old layout) */
-  html body.type-index #content#content .banners-row:not(#okhb-a#okhb-b),
-  html body.type-index #content#content .banners-row>.col-sm-8:not(#okhb-a#okhb-b),
-  html body.type-index #content#content .banners-row #carousel:not(#okhb-a#okhb-b),
-  html body.type-index #content#content .banners-row #carousel .carousel-inner:not(#okhb-a#okhb-b){height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important}
-  /* a touch shorter than 3:1 */
-  html body.type-index #content .okla-hero:not(#okhb-a){aspect-ratio:3.3/1!important}
-}
-
-/* ---------- Store-wide hero slide (slide 1, Best Buy style: blue picture, yellow gift, no autoplay) ---------- */
-/* the picture is the Shoptet banner's own <img> (Bannery > Carousel), laid over the whole slide like a cover background */
-html body.type-index #content#content .banners-row #carousel .okla-hero .okla-hero__media>img:not(#okhb-a){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;object-fit:cover!important;object-position:center!important}
-/* the picture carries its own gradient; keep the shared scrims light so the right stays clear for the gift */
-html body.type-index #content .okla-hero .okla-hero__slide--storewide::before{background:linear-gradient(270deg,rgba(1,23,55,.16) 0%,rgba(1,23,55,0) 46%)!important}
-html body.type-index #content .okla-hero .okla-hero__slide--storewide::after{background:linear-gradient(90deg,rgba(1,23,55,.36) 0%,rgba(1,23,55,.12) 46%,rgba(1,23,55,0) 74%)!important}
-/* the gift is a foreground cut-out; the Bootstrap carousel forces its images to width:100%, so override with the hero scope */
-html body.type-index #content .okla-hero .okla-hero__slide--storewide img.okla-hero__gift{position:absolute;z-index:2;right:1%;bottom:-24%;width:38%;max-width:38%;height:auto;object-fit:contain;filter:drop-shadow(0 30px 28px rgba(0,24,55,.36));pointer-events:none}
-.okla-hero__wideline{display:flex!important;align-items:center;gap:22px;flex-wrap:wrap;margin:0}
-.okla-hero__wideline strong{color:#ffd800}
-.okla-hero__wideline span{opacity:.92}
-.okla-hero__fineprint{position:absolute;z-index:3;left:3%;bottom:14px;margin:0;color:rgba(255,255,255,.82);font-size:11px;line-height:1.3}
-
-@media (min-width:768px){
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__text--wide{width:58%!important;padding:0 3% 0 4%!important;gap:18px!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__title{font-size:52px!important;line-height:1!important;letter-spacing:-.03em!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__wideline{font-size:18px!important;font-weight:700!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__wideline strong{font-size:20px!important}
-}
-
-@media (max-width:767px){
-  /* Mobile layout inspired by Best Buy: big title top-left, yellow sub-line, a compact CTA, and the gift large in the
-     bottom-right corner. The box keeps its own (wider, shorter) proportions. */
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide::after{background:linear-gradient(100deg,rgba(1,23,55,.9) 0%,rgba(1,23,55,.6) 40%,rgba(1,23,55,.12) 70%,rgba(1,23,55,0) 86%)!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__text{width:55%!important;padding:0 0 0 5.5%!important;justify-content:center!important;gap:12px!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__title{font-size:26px!important;line-height:1.12!important;letter-spacing:-.02em!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__wideline{flex-direction:column!important;align-items:flex-start;gap:1px;font-size:12px!important;line-height:1.25!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__wideline strong{font-size:13.5px!important;line-height:1.4!important}
-  /* one line under the title is enough: no "Právě teď" on phones */
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__wideline span{display:none!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__cta{height:36px!important;padding:0 18px!important;font-size:13px!important;margin-top:6px!important}
-  html body.type-index #content .okla-hero .okla-hero__slide--storewide .okla-hero__fineprint{display:none!important}
-  /* the gift sinks into the bottom edge (about a sixth of the box below it; a margin in % is of the width) */
-  /* beat okla_mobile_unified's #carousel .carousel-inner img rule (it forces width/height 100% + cover) */
-  html body.type-index #content#content .banners-row #carousel .okla-hero .okla-hero__slide--storewide img.okla-hero__gift{bottom:0!important;margin-bottom:-10%!important;width:60%!important;max-width:60%!important;height:auto!important;object-fit:contain!important;filter:drop-shadow(-10px 0 22px rgba(0,24,55,.35))!important}
-}
-
-/* the banner dots stay 9 px to look at, but take a finger-sized tap (an invisible 32 px high area reaching halfway into the gaps) */
-html body.type-index #content .okla-hero__dots:not(#okhb-a) button{position:relative}
-html body.type-index #content .okla-hero__dots:not(#okhb-a) button::after{content:"";position:absolute;left:50%;top:50%;width:calc(100% + 8px);height:32px;transform:translate(-50%,-50%)}
-
-/* narrow phones (320-359 px): the title on two lines and room under the button */
-@media (max-width:359px){
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__text{gap:9px!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__title{font-size:21px!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__wideline strong{font-size:12px!important}
-  html body.type-index #content .okla-hero:not(#okhb-a) .okla-hero__slide--storewide .okla-hero__cta{height:32px!important;padding:0 14px!important;font-size:12.5px!important}
+/* ---------- Phones and tablets: one row of cards, moved by the finger ---------- */
+@media(max-width:979px){
+ .okla-picks{--okla-picks-gap:12px}
+ .okla-picks__track{display:flex;gap:var(--okla-picks-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .okla-picks__track::-webkit-scrollbar{display:none}
+ html body #content .okla-picks .okla-pick:not(#okhb-a){flex:0 0 min(86%,425px);scroll-snap-align:start;border-radius:11px}
+ .okla-pick:focus-visible{outline-offset:-3px}
+ .okla-picks__dots{gap:8px;margin-top:10px}
+ html body #content .okla-picks__dots button:not(#okhb-a){flex-basis:9px;width:9px;height:9px}
+ html body #content .okla-picks__dots button[aria-current="true"]:not(#okhb-a){flex-basis:30px;width:30px}
 }
