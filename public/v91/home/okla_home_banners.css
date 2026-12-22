@@ -49,8 +49,8 @@ html body #content .okla-picks .okla-pick__title:not(#okhb-a){display:block;max-
 .okla-pick__copy>.okla-pick__title:first-child{margin-top:0}
 .okla-pick__desc{max-width:44%;text-wrap:balance;font-size:max(12px,3.72cqw);font-weight:400;line-height:1.32;letter-spacing:-.01em;color:#f5fbff}
 html body #content .okla-picks .okla-pick__cta:not(#okhb-a){margin-top:auto;display:inline-flex;align-items:center;min-height:max(32px,10.1cqw);padding:0 max(14px,4.6cqw);
- border-radius:max(6px,1.55cqw);background:#ffe536;color:#04234c;box-shadow:none;font-size:max(12px,3.55cqw);font-weight:700;line-height:1;transition:background-color .18s}
-html body #content .okla-picks .okla-pick:hover .okla-pick__cta:not(#okhb-a){background:#fff28a}
+ border-radius:max(6px,1.55cqw);background:#ffe000;color:#04234c;box-shadow:none;font-size:max(12px,3.55cqw);font-weight:700;line-height:1;transition:background-color .18s}
+html body #content .okla-picks .okla-pick:hover .okla-pick__cta:not(#okhb-a){background:#ffec52}
 
 /* ---------- Wide tile (PC: the first banner, across the whole width) ---------- */
 @media(min-width:980px){
@@ -82,7 +82,7 @@ html body #content .okla-picks__dots button:not(#okhb-a)::after{content:"";posit
  .okla-picks__track::-webkit-scrollbar{display:none}
  html body #content .okla-picks .okla-pick:not(#okhb-a){flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:11px}
  /* one card at a time, as wide as the navbar content; Flipper ONE turned to the side like on PC */
- html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-one/"] img.okla-pick__photo:not(#okhb-a){width:55%!important;right:3.5%!important;top:8%!important;height:78%!important;transform:rotate(-23deg)}
+ html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-one/"] img.okla-pick__photo:not(#okhb-a){width:61%!important;right:1%!important;top:9%!important;height:82%!important;transform:rotate(-46deg)}
 
  html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/aneng-g50/"] img.okla-pick__photo:not(#okhb-a){width:52%!important;right:4%!important;top:8%!important;height:84%!important;transform:rotate(15deg)}
  html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/fnirsi-lcr-p1/"] img.okla-pick__photo:not(#okhb-a){width:51%!important;right:3%!important;top:7%!important;height:86%!important;transform:rotate(-6deg)}
@@ -93,3 +93,6 @@ html body #content .okla-picks__dots button:not(#okhb-a)::after{content:"";posit
  html body #content .okla-picks__dots button:not(#okhb-a){flex-basis:9px;width:9px;height:9px}
  html body #content .okla-picks__dots button[aria-current="true"]:not(#okhb-a){flex-basis:30px;width:30px}
 }
+
+@media(max-width:979px){.okla-picks .okla-pick[href*="/flipper-zero-multitool/"] .okla-pick__art{background-position:52% 18%,96% 5%,39% 66%,95% 78%,70% 94%,31% 57%}html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-zero-multitool/"] img.okla-pick__photo:not(#okhb-a){width:57%!important;right:2%!important;top:9%!important;height:82%!important;transform:rotate(-20deg)}html body #content .okla-picks .okla-pick[href*="/flipper-one/"] .okla-pick__title:not(#okhb-a){max-width:5.1em;font-size:7cqw}}
+@media(min-width:980px){html body #content .okla-picks .okla-pick--wide[href*="/flipper-one/"] .okla-pick__title:not(#okhb-a){max-width:5.1em;font-size:4.6cqw;margin-top:0}}
