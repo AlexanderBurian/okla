@@ -25,6 +25,7 @@ html body #content .okla-picks .okla-pick:not(#okhb-a){container-type:inline-siz
 .okla-pick:focus-visible{outline:3px solid #006ccc;outline-offset:3px}
 .okla-pick__art{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.48;background:url('../img/promo/picks-art-1.svg') center/cover no-repeat}
 .okla-pick--2 .okla-pick__art{background-image:url('../img/promo/picks-art-2.svg')}
+.okla-picks .okla-pick[href*="/aneng-g50/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/g50-room.svg")}
 .okla-pick--3 .okla-pick__art{background-image:url('../img/promo/picks-art-3.svg')}
 /* the shadow under the product (only there) */
 .okla-pick::before{content:"";position:absolute;z-index:-1;left:50%;right:3%;bottom:2.5%;height:9%;background:radial-gradient(ellipse,#00195694,transparent 69%);filter:blur(.9cqw);pointer-events:none}
