@@ -52,11 +52,13 @@
   Object.keys(cat).forEach(function(k){var p=cat[k];if(!p||!p.url)return;var q=Object.assign({},p,{path:pathOf(p.url),key:k});all.push(q);if(q.path===here)me=q});
   return {all:all,me:me,byKey:cat};
  }
- function rowsFor(c){
+ function rowsFor(c,native){
   var me=c.me,here=pathOf(location.href),used={};used[here]=1;
   function take(list){var out=[];list.forEach(function(p){if(p&&p.path&&!used[p.path]&&out.length<MAX){used[p.path]=1;out.push(p)}});return out}
   var A=window.oklaAddons;
-  var related=((me&&me.related)||[]).map(function(k){var p=c.byKey[k];return p?{path:pathOf(p.url),name:p.name,price:p.price}:null}).filter(Boolean);
+  /* what fits: the product's related products in Shoptet first (its own pairings), then products of a fitting use */
+  var byPath={};c.all.forEach(function(p){byPath[p.path]=p});
+  var related=(native||[]).map(function(u){return byPath[u]||null}).filter(Boolean);
   var fits=c.all.filter(function(p){return me&&p.path!==here&&p.defaultCategory!==me.defaultCategory&&A&&A.fits&&A.fits(me,p)});
   var pair=take(related.concat(fits));
   var price=(me&&me.price)||0;
@@ -99,11 +101,15 @@
   if(!tab||!document.querySelector('.okla-prail')||typeof window.__oklaSliderFor!=='function'||!window.OKLA_V86_CATALOG||!window.oklaAddons){if(++tries<60)setTimeout(run,200);return}
   if(tab.querySelector('.okla-prow'))return;
   var c=catalog();if(!c.me)return;
-  var rows=rowsFor(c);if(!rows.length)return;
   var urls=ownCats().slice(0,2);
   if(c.me.brand)urls.push('/znacka/'+norm(c.me.brand)+'/');
   urls.push('/');
-  Promise.all(urls.map(page)).then(function(pages){
+  var rows=[];
+  (window.oklaAddons.related?window.oklaAddons.related(location.pathname):Promise.resolve([])).then(function(native){
+   rows=rowsFor(catalog(),native);if(!rows.length)return [];
+   return Promise.all(urls.map(page));
+  }).then(function(pages){
+   if(!rows.length)return [];
    return Promise.all(rows.map(function(r){return build(tab,r,pages)}));
   }).then(function(done){
    if(done.some(Boolean))document.documentElement.classList.add('okla-has-prows');

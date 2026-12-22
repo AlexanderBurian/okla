@@ -9,13 +9,15 @@
    - the category page: Shoptet's subcategory tiles (ul.subcategories), styled in okla_subcats.css;
    - the header's category panel (okla_catbar.js): window.oklaSubcats.list(categoryHref) gives the subcategories from
      Shoptet's own menu, window.oklaSubcats.images(categoryHref, subs) the photos (a promise of {href: photo}),
-     window.oklaSubcats.products(href) a page's products (a promise of [{u: address, t: name, ...}]). */
+     window.oklaSubcats.products(href) a page's products (a promise of [{u: address, t: name, ...}]),
+     window.oklaSubcats.line(href) the category's short line (a promise of the text, '' when it has none): written in
+     Shoptet as the hidden first paragraph of the category's description, <p data-okla-native="catline" hidden>. */
 (function(){
  'use strict';
  if(window.__oklaSubcatsV1)return;window.__oklaSubcatsV1=true;
- var KEY='okla-subcat-pages-v2',TTL=12*3600*1000,store={};
+ var KEY='okla-subcat-pages-v3',TTL=12*3600*1000,store={};
  try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
- try{['okla-subcat-img-v1','okla-subcat-img-v2','okla-subcat-pages-v1'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+ try{['okla-subcat-img-v1','okla-subcat-img-v2','okla-subcat-pages-v1','okla-subcat-pages-v2'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
  function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
  function pathOf(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
  function norm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
@@ -36,7 +38,8 @@
     var priceEl=c.querySelector('[data-micro-price]');
     items.push({u:u,t:(a.textContent||'').replace(/\s+/g,' ').trim(),n:norm(a.textContent),s:src,p:priceEl?Number(priceEl.getAttribute('data-micro-price'))||0:0});
    });
-   store[p]={t:Date.now(),items:items};save();
+   var ln=doc.querySelector('[data-okla-native="catline"]');
+   store[p]={t:Date.now(),items:items,line:ln?(ln.textContent||'').replace(/\s+/g,' ').trim():''};save();
    return items;
   }).catch(function(){return []});
   return pending[p];
@@ -84,7 +87,8 @@
   });
   return out;
  }
- window.oklaSubcats={list:list,images:images,products:products};
+ function line(href){var p=pathOf(href);return products(href).then(function(){return (store[p]&&store[p].line)||''})}
+ window.oklaSubcats={list:list,images:images,products:products,line:line};
 
  /* the category page's tiles */
  function tiles(){

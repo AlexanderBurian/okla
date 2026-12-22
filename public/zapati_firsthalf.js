@@ -402,7 +402,7 @@ return PAGE;
 /*@bundles*/
 var BUNDLES=[
  /* Core: the shop's name in the tab title, translations, the homepage gathered into one content (Shoptet's wide layout), the original storefront core, the base phone look, shared behaviour */
- ['01-core','all',['v91/core/okla_tokens.css','v91/core/okla_page_title.js','v91/core/okla_i18n.css','v91/core/okla_i18n.js','v91/core/okla_picto.js','v91/core/okla_pixel_snap.js','v91/core/okla_home_merge.js','legacy/v53/zapati_firsthalf.js','legacy/v55/okla_news_v55.js','v91/core/okla_mobile_unified.css','v91/core/okla_behavior.js']],
+ ['01-core','all',['v91/core/okla_shop_info.js','v91/core/okla_tokens.css','v91/core/okla_page_title.js','v91/core/okla_i18n.css','v91/core/okla_i18n.js','v91/core/okla_picto.js','v91/core/okla_pixel_snap.js','v91/core/okla_home_merge.js','legacy/v53/zapati_firsthalf.js','legacy/v55/okla_news_v55.js','v91/core/okla_mobile_unified.css','v91/core/okla_behavior.js']],
  /* Homepage: the articles from Shoptet's list, layout, banners, search, the category circles (and no left sidebar on PC) */
  ['02-home','home',['v91/core/okla_articles.js','v91/home/okla_news_native_images.js','v91/home/okla_home.css','v91/home/okla_home.js','v91/home/okla_home_banners.css','v91/home/okla_home_banners.js','v91/home/okla_home_categories.css','v91/home/okla_home_categories.js','v91/home/okla_home_deals.css','v91/home/okla_home_deals.js','v91/home/okla_home_promo.css','v91/home/okla_home_promo.js','v91/home/okla_home_bands.css','v91/home/okla_home_bands.js','v91/home/okla_home_chips.js','v91/home/okla_home_welcome.css','v91/home/okla_home_welcome.js']],
  /* Side banners and the product catalogue (prices, stock, names) */
@@ -410,7 +410,7 @@ var BUNDLES=[
  /* Product page: the description's own styles (product texts imported into Shoptet), layout, cross-sell */
  ['04-product','product',['content-v91/layout.css','v91/product/okla_detail.css','v91/product/okla_story.css','v91/product/okla_detail.js','v91/product/okla_cross_sell.css','v91/product/okla_dropdown.css','v91/core/okla_addons.js','v91/product/okla_dropdown.js','v91/product/okla_cross_sell.js','v91/product/okla_story.js','v91/product/okla_thumb_fit.js']],
  /* Navigation, phone shell, product cards, native pages, sidebar */
- ['05-layout','all',['v91/core/okla_navigation.css','v91/core/okla_navigation.js','v91/core/okla_mobile_shell.css','v91/home/okla_home_search.js','v91/core/okla_mobile_shell.js','v91/core/okla_product_cards.css','v91/core/okla_native_pages.css','v91/core/okla_cards_everywhere.css','v91/core/okla_native_pages.js','v91/core/okla_sidebar.css','v91/core/okla_sidebar.js','v91/core/okla_sidebar_top10.js','v91/core/okla_cat_photos.css','v91/core/okla_cat_photos.js','v91/core/okla_subcats.css','v91/core/okla_cat_text.js','v91/core/okla_subcats.js']],
+ ['05-layout','all',['v91/core/okla_navigation.css','v91/core/okla_navigation.js','v91/core/okla_mobile_shell.css','v91/home/okla_home_search.js','v91/core/okla_mobile_shell.js','v91/core/okla_product_cards.css','v91/core/okla_native_pages.css','v91/core/okla_cards_everywhere.css','v91/core/okla_native_pages.js','v91/core/okla_sidebar.css','v91/core/okla_sidebar.js','v91/core/okla_sidebar_top10.js','v91/core/okla_cat_photos.css','v91/core/okla_cat_photos.js','v91/core/okla_subcats.css','v91/core/okla_subcats.js']],
  /* Product page on phones */
  ['06-product-phone','product',['v91/product/okla_detail_mobile.css']],
  /* Cart and checkout (and what is ordered, kept for the thank-you page) */

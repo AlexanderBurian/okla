@@ -218,7 +218,9 @@
   return s;
  }
  /* the PC header's flag menu (okla_header_template103.js) offers the same choice */
- window.oklaLang={current:lang,langs:LANGS.slice(),label:LABEL,flag:flag,choose:choose};
+ window.oklaLang={current:lang,langs:LANGS.slice(),label:LABEL,flag:flag,choose:choose,
+  /* a text read from the shop (okla_shop_info.js) in the chosen language; Czech, or a text without a translation, as it is */
+  tr:function(t){if(lang==='cs')return t;var r=translateText(String(t||''));return r==null?t:r}};
 
  function footerSwitch(){
   var box=document.querySelector('#okla-footer-links .okla-lang');

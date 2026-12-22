@@ -67,15 +67,9 @@
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return String(u||'')}}
  /* Shoptet's listing photos are 100 px; the same address gives a sharper one for the round tiles */
  function sharp(u){return String(u||'').replace(/([?&])x=\d+&y=\d+/,'$1x=480&y=480')}
- /* our own clean cut-outs (v91/img/cut, from the shop's 1200 px originals) for the products that have one, keyed by
-    the number Shoptet puts at the start of the photo's file name */
- var CUT={'443':'flipperone','49':'tdeckplus','280':'tencoder','211':'aos03','422-8':'2c23t','389':'th104','175':'a616','178':'g50',
-  '271':'tdisplay','431-7':'tlora','274':'waveshare','184':'p80','181':'b313','416-7':'lcrp1','392':'kingbolen','386':'ec02',
-  '217':'id32','223':'tv15','425-7':'fnb58','419-8':'wmt10','265':'gm8902',
-  '166':'b60','172':'th06','193':'x41','205':'x18','214':'hm020','380':'hub5','383':'onten8108','395':'hw300','410':'paper410',
-  '428-8':'tdeck868','43':'flipperzero','434-7':'tembedcc','437-7':'tdongle','440-4':'wifidev'};
  function photoOf(u,img){
-  var m=String(u||'').match(/\/user\/shop\/[^/]+\/(\d+(?:-\d+)?)_/),k=m&&CUT[m[1]];
+  /* our own clean cut-out (v91/img/cut, okla_shop_info.js) for a product that has one */
+  var k=window.oklaShopInfo?window.oklaShopInfo.cut(u):'';
   if(k){img.classList.add('is-cut');return base+'v91/img/cut/'+k+'.webp'}
   return sharp(u);
  }

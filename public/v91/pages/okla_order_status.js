@@ -73,12 +73,9 @@
   home:F('M12 2.8 2 11.2h2.8V21h5.4v-6.2h3.6V21h5.4v-9.8H22Z'),
   cross:F('M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z')
  };
- var TL_STEPS=[
-  ['orders','Objednáno','Potvrzení vám přijde e-mailem hned po objednání.'],
-  ['box','Zpracování','Zboží připravíme a zabalíme na našem skladu v Praze.'],
-  ['truck','Expedováno','Odesíláme zpravidla do 24 hodin v pracovní dny. Číslo zásilky vám přijde e-mailem.'],
-  ['home','Doručeno','Zásilku převezmete na výdejním místě nebo od kurýra.']
- ];
+ /* the steps' names and lines, the lookup's sentence and the cancelled / history lines are written in Shoptet on the
+    page "Stav objednávky" (okla_shop_info.js); read before the page is built */
+ var INFO=null,TL_ICONS=['orders','box','truck','home'];
  /* the order's five states onto the four steps: "V přepravě" is still the shipped step */
  var TL_OF=[0,1,2,2,3];
  function tlTile(ic){
@@ -190,9 +187,8 @@
   if(!/^\/stav-objednavky(?:\/|$)/.test(location.pathname))return;
   var card=el('section','okla-os-history-login');
   card.setAttribute('aria-label','Historie objednávek');
-  card.appendChild(el('h2','okla-os-history-title','Vaše předchozí objednávky'));
-  card.appendChild(el('p','okla-os-history-text',
-   'Chcete vidět své dřívější objednávky? Přihlaste se ke svému zákaznickému účtu.'));
+  var hi=INFO&&INFO.history;
+  if(hi){card.appendChild(el('h2','okla-os-history-title',hi[0]));card.appendChild(el('p','okla-os-history-text',hi[1]))}
   var a=el('a','okla-os-history-button','Přihlásit se a zobrazit objednávky');
   a.href='/login/?backTo=%2Fklient%2F';
   a.rel='nofollow';
@@ -209,13 +205,8 @@
   /* The same 3D cardboard parcel as the checkout step track. */
   ico.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 42 14 24 23 6 14Z" fill="#ebc996"/><path d="M6 14 24 23V43L6 34Z" fill="#cf9a5f"/><path d="M42 14 24 23V43L42 34Z" fill="#b8814a"/><path d="M17.2 8.4 35.2 17.4 30.8 19.6 12.8 10.6Z" fill="#f6e6c6"/><path d="M30.8 19.6 35.2 17.4V24.4L30.8 26.6Z" fill="#e3c99d"/><path d="M10 27.5 17 31V35.2L10 31.7Z" fill="#fbf3e3"/><path d="M6 14 24 23 42 14" fill="none" stroke="#f4dcb2" stroke-width=".8" stroke-linejoin="round"/><path d="M24 23V43" stroke="#9a6a38" stroke-width=".8"/></svg>';
   wrap.appendChild(ico);
-  var intro=el('p','okla-os-lookup__intro');
-  intro.appendChild(document.createTextNode('Zadejte '));
-  intro.appendChild(el('b',null,'číslo zásilky'));
-  intro.appendChild(document.createTextNode(' a '));
-  intro.appendChild(el('b',null,'PSČ'));
-  intro.appendChild(document.createTextNode(' z doručovací adresy. Číslo zásilky najdete v e-mailu „Odeslaná zásilka".'));
-  wrap.appendChild(intro);
+  /* the shop's own sentence (written in Shoptet, so its HTML is the shop's) */
+  if(INFO&&INFO.intro){var intro=el('p','okla-os-lookup__intro');intro.innerHTML=INFO.intro;wrap.appendChild(intro)}
 
   var form=el('form','okla-os-lookup__form');
   var f1=el('div','okla-os-field');
@@ -299,8 +290,9 @@
    var cx=el('div','okla-os-cancel');
    cx.appendChild(tlTile('cross'));
    var ct=el('div','okla-os-cancel__text');
-   ct.appendChild(el('strong',null,'Objednávka byla zrušena'));
-   ct.appendChild(el('span',null,'Máte-li k ní jakýkoli dotaz, rádi vám pomůžeme.'));
+   var cn=(INFO&&INFO.cancelled)||['',''];
+   ct.appendChild(el('strong',null,cn[0]));
+   if(cn[1])ct.appendChild(el('span',null,cn[1]));
    cx.appendChild(ct);
    card.appendChild(cx);
    sec.appendChild(card);
@@ -310,7 +302,7 @@
 
   var ol=el('ol','okla-os-tl');
   var cur=TL_OF[Math.max(0,Math.min(4,order.currentStep|0))];
-  TL_STEPS.forEach(function(st,i){
+  ((INFO&&INFO.steps)||[]).map(function(st,i){return [TL_ICONS[i]||'box',st[0],st[1]]}).forEach(function(st,i){
    var li=el('li','okla-os-tl__step '+(i<cur?'is-done':i===cur?'is-active':'is-upcoming'));
    if(i===cur)li.setAttribute('aria-current','step');
    li.appendChild(tlTile(st[0]));
@@ -420,9 +412,12 @@
  /* Shoptet renders its native sign-in button only for guests. */
  function isGuest(){return !!document.querySelector('.top-navigation-bar .top-nav-button-login')}
 
- if(!mount()){
-  var tries=0;
-  var mo=new MutationObserver(function(){if(mount()||++tries>40)mo.disconnect()});
-  mo.observe(document.documentElement,{childList:true,subtree:true});
+ function start(){
+  if(!mount()){
+   var tries=0;
+   var mo=new MutationObserver(function(){if(mount()||++tries>40)mo.disconnect()});
+   mo.observe(document.documentElement,{childList:true,subtree:true});
+  }
  }
+ if(window.oklaShopInfo)window.oklaShopInfo().then(function(v){INFO=v;start()},start);else start();
 })();

@@ -49,24 +49,16 @@
  /* the words of the longer panels: the way of an order, the shop's promises (as on the shop's own pages) and the
     contact form (the same as on the contact page) */
  var T2={
-  cs:{how:'Jak to probíhá',steps:[['Objednáno','Potvrzení vám přijde e-mailem hned po objednání.'],['Zpracování','Zboží připravíme a zabalíme na našem skladu v Praze.'],['Expedováno','Odesíláme zpravidla do 24 hodin v pracovní dny. Číslo zásilky vám přijde e-mailem.'],['Doručeno','Zásilku převezmete na výdejním místě nebo od kurýra.']],
-   facts:[['truck','Doprava','cena dle způsobu dopravy'],['back','Vrácení zboží','do 14 dnů'],['shield','Reklamace','24 měsíců']],
-   hours:'Podpora: Po–Pá 9:00–17:00',fTitle:'Kontaktní formulář',fName:'Jméno a příjmení',fNamePh:'Jan Novák',fMail:'E-mail',fMailPh:'vas@email.cz',fTopic:'Téma',
+  cs:{fTitle:'Kontaktní formulář',fName:'Jméno a příjmení',fNamePh:'Jan Novák',fMail:'E-mail',fMailPh:'vas@email.cz',fTopic:'Téma',
    topics:['Dotaz k objednávce','Poradenství s výběrem','Reklamace nebo vrácení','Velkoobchod / spolupráce','Jiné'],fMsg:'Zpráva',fMsgPh:'S čím vám můžeme pomoci?',
    consent:'Souhlasím se zpracováním uvedených údajů za účelem vyřízení dotazu.',send:'Odeslat zprávu',sending:'Odesílám…',sent:'Zpráva byla odeslána. Ozveme se vám co nejdříve.',fail:'Zprávu se nepodařilo odeslat. Napište nám prosím na '},
-  sk:{how:'Ako to prebieha',steps:[['Objednané','Potvrdenie vám príde e-mailom hneď po objednaní.'],['Spracovanie','Tovar pripravíme a zabalíme na našom sklade v Prahe.'],['Expedované','Odosielame spravidla do 24 hodín v pracovné dni. Číslo zásielky vám príde e-mailom.'],['Doručené','Zásielku prevezmete na výdajnom mieste alebo od kuriéra.']],
-   facts:[['truck','Doprava','cena podľa spôsobu dopravy'],['back','Vrátenie tovaru','do 14 dní'],['shield','Reklamácia','24 mesiacov']],
-   hours:'Podpora: Po–Pi 9:00–17:00',fTitle:'Kontaktný formulár',fName:'Meno a priezvisko',fNamePh:'Ján Novák',fMail:'E-mail',fMailPh:'vas@email.sk',fTopic:'Téma',
+  sk:{fTitle:'Kontaktný formulár',fName:'Meno a priezvisko',fNamePh:'Ján Novák',fMail:'E-mail',fMailPh:'vas@email.sk',fTopic:'Téma',
    topics:['Otázka k objednávke','Poradenstvo s výberom','Reklamácia alebo vrátenie','Veľkoobchod / spolupráca','Iné'],fMsg:'Správa',fMsgPh:'S čím vám môžeme pomôcť?',
    consent:'Súhlasím so spracovaním uvedených údajov na účel vybavenia otázky.',send:'Odoslať správu',sending:'Odosielam…',sent:'Správa bola odoslaná. Ozveme sa vám čo najskôr.',fail:'Správu sa nepodarilo odoslať. Napíšte nám prosím na '},
-  en:{how:'How it goes',steps:[['Ordered','You get the confirmation by e-mail right after ordering.'],['Processing','We prepare and pack the goods in our warehouse in Prague.'],['Shipped','We usually ship within 24 hours on working days. The parcel number comes by e-mail.'],['Delivered','You pick the parcel up at a pick-up point or from the courier.']],
-   facts:[['truck','Delivery','cost depends on delivery method'],['back','Returns','within 14 days'],['shield','Complaints','24 months']],
-   hours:'Support: Mon–Fri 9:00–17:00',fTitle:'Contact form',fName:'Full name',fNamePh:'Jan Novák',fMail:'E-mail',fMailPh:'you@email.com',fTopic:'Topic',
+  en:{fTitle:'Contact form',fName:'Full name',fNamePh:'Jan Novák',fMail:'E-mail',fMailPh:'you@email.com',fTopic:'Topic',
    topics:['Question about an order','Help with choosing','Complaint or return','Wholesale / cooperation','Other'],fMsg:'Message',fMsgPh:'How can we help?',
    consent:'I agree to the processing of the details above to handle my question.',send:'Send message',sending:'Sending…',sent:'The message has been sent. We will get back to you soon.',fail:'The message could not be sent. Please write to us at '},
-  hu:{how:'Hogyan zajlik',steps:[['Megrendelve','A visszaigazolást a rendelés után azonnal e-mailben küldjük.'],['Feldolgozás','Az árut prágai raktárunkban készítjük elő és csomagoljuk.'],['Feladva','Munkanapokon általában 24 órán belül feladjuk. A csomagszámot e-mailben küldjük.'],['Kézbesítve','A csomagot átvételi ponton vagy a futártól veszi át.']],
-   facts:[['truck','Szállítás','díj a választott mód szerint'],['back','Visszaküldés','14 napon belül'],['shield','Reklamáció','24 hónap']],
-   hours:'Ügyfélszolgálat: H–P 9:00–17:00',fTitle:'Kapcsolatfelvételi űrlap',fName:'Teljes név',fNamePh:'Kovács Anna',fMail:'E-mail',fMailPh:'on@email.hu',fTopic:'Téma',
+  hu:{fTitle:'Kapcsolatfelvételi űrlap',fName:'Teljes név',fNamePh:'Kovács Anna',fMail:'E-mail',fMailPh:'on@email.hu',fTopic:'Téma',
    topics:['Kérdés a rendelésről','Segítség a választásban','Reklamáció vagy visszaküldés','Nagykereskedelem / együttműködés','Egyéb'],fMsg:'Üzenet',fMsgPh:'Miben segíthetünk?',
    consent:'Hozzájárulok a fenti adatok kezeléséhez a kérdés megválaszolása céljából.',send:'Üzenet küldése',sending:'Küldés…',sent:'Az üzenetet elküldtük. Hamarosan jelentkezünk.',fail:'Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk: '}
  };
@@ -181,19 +173,22 @@
     - "Mohlo by se vám hodit": one product card at a time on a light blue card, arrows to go through five of our bold
       products, the visitor's price, "Přidat" (into the cart through the shop's own cart action, then the cart panel opens);
     - a light yellow card with our shopping cart picture: in Stav objednávky the 2-year warranty, in Podpora the chat assistant ---- */
- var REC=[['/fnirsi-fnb58/','fnb58'],['/lilygo-t-deck-plus/','tdeckplus'],
-  ['/aneng-th104/','th104'],['/fnirsi-lcr-p1/','lcrp1'],['/fnirsi-wmt-10/','wmt10']];
+ /* the shop's own texts and recommended products, written in Shoptet (okla_shop_info.js); cb(info, tr) once read */
+ function info(cb){var S=window.oklaShopInfo;if(S)S().then(function(v){if(v)cb(v,S.tr)})}
+ function line(a,text){if(!text)return;var l=a.querySelector('.okla-hp__rline');if(!l){l=el('span','okla-hp__rline');a.querySelector('.okla-hp__rtext').appendChild(l)}l.textContent=text}
+ /* the promises' lines: the delivery's name and line, the returns' and complaints' lines */
+ function factLines(v,tr,ship,ret,com){var f=v.facts;if(f[0])line(ship,tr(f[0][0])+' '+tr(f[0][1]));if(f[1])line(ret,tr(f[1][1]));if(f[2])line(com,tr(f[2][1]))}
  var XT={
-  cs:{rec:'Mohlo by se vám hodit',add:'Přidat',adding:'Přidávám…',prev:'Předchozí',next:'Další',
+  cs:{add:'Přidat',adding:'Přidávám…',prev:'Předchozí',next:'Další',
    warrT:'2 roky záruka',warrL:'Na zboží pro spotřebitele. Reklamaci vyřídíte online.',warrB:'Reklamace',
    chatT:'Zeptejte se asistenta',chatL:'Odpoví hned, i večer a o víkendu.',chatB:'Zeptat se'},
-  sk:{rec:'Mohlo by sa vám hodiť',add:'Pridať',adding:'Pridávam…',prev:'Predchádzajúce',next:'Ďalšie',
+  sk:{add:'Pridať',adding:'Pridávam…',prev:'Predchádzajúce',next:'Ďalšie',
    warrT:'2 roky záruka',warrL:'Na tovar pre spotrebiteľov. Reklamáciu vybavíte online.',warrB:'Reklamácia',
    chatT:'Opýtajte sa asistenta',chatL:'Odpovie hneď, aj večer a cez víkend.',chatB:'Opýtať sa'},
-  en:{rec:'You might like',add:'Add',adding:'Adding…',prev:'Previous',next:'Next',
+  en:{add:'Add',adding:'Adding…',prev:'Previous',next:'Next',
    warrT:'2-year warranty',warrL:'On consumer goods. Claims are handled online.',warrB:'Claims',
    chatT:'Ask our assistant',chatL:'It answers right away, evenings and weekends too.',chatB:'Ask'},
-  hu:{rec:'Ez is jól jöhet',add:'Hozzáadás',adding:'Hozzáadás…',prev:'Előző',next:'Következő',
+  hu:{add:'Hozzáadás',adding:'Hozzáadás…',prev:'Előző',next:'Következő',
    warrT:'2 év garancia',warrL:'Fogyasztói termékekre. A reklamációt online intézheti.',warrB:'Reklamáció',
    chatT:'Kérdezze az asszisztenst',chatL:'Azonnal válaszol, este és hétvégén is.',chatB:'Kérdezek'}
  };
@@ -201,7 +196,7 @@
  function catalogItem(u){var c=window.OKLA_V86_CATALOG||{};for(var k in c){var x=c[k];if(x&&x.url&&x.url.indexOf(u)>=0&&x.pid&&x.prc&&x.available!==false)return x}return null}
  function recCard(){
   var x=xt(),base=window.__oklaAssetBase||'';
-  var sec=el('section','okla-hp__rec');sec.appendChild(el('h3','okla-hp__h',x.rec));
+  var sec=el('section','okla-hp__rec');sec.hidden=true;var head=el('h3','okla-hp__h');sec.appendChild(head);
   var card=el('div','okla-hp__rcard'),prev=el('button','okla-hp__rnav okla-hp__rnav--prev'),next=el('button','okla-hp__rnav okla-hp__rnav--next');
   prev.type=next.type='button';prev.setAttribute('aria-label',x.prev);next.setAttribute('aria-label',x.next);
   prev.innerHTML=icon('M15 6l-6 6 6 6');next.innerHTML=icon(CHEV_R);
@@ -209,7 +204,7 @@
   var list=[],i=0;
   function draw(){
    var it=list[i];view.textContent='';if(!it)return;
-   var pic=el('a','okla-hp__rpic');pic.href=it.x.url;var im=el('img');im.src=base+'v91/img/cut/'+it.cut+'.webp';im.alt='';im.decoding='async';pic.appendChild(im);
+   var pic=el('a','okla-hp__rpic');pic.href=it.x.url;var im=el('img');var cut=window.oklaShopInfo.cut(it.x.image);im.src=cut?base+'v91/img/cut/'+cut+'.webp':String(it.x.image||'').replace(/([?&])x=\d+&y=\d+/,'$1x=480&y=480');if(!cut)im.className='okla-hp__rpic-photo';im.alt='';im.decoding='async';pic.appendChild(im);
    var tx=el('div','okla-hp__rtx'),nm=el('a','okla-hp__rnm',it.x.name);nm.href=it.x.url;
    var pr=el('span','okla-hp__rpr',money(it.x.price)),btn=el('button','okla-hp__radd',x.add);btn.type='button';
    btn.addEventListener('click',function(){
@@ -229,8 +224,12 @@
   }
   prev.addEventListener('click',function(){i=(i-1+list.length)%list.length;draw()});
   next.addEventListener('click',function(){i=(i+1)%list.length;draw()});
-  function fill(){list=REC.map(function(r){var it=catalogItem(r[0]);return it?{x:it,cut:r[1]}:null}).filter(Boolean);sec.hidden=!list.length;i=0;draw()}
-  fill();if(!list.length&&window.oklaLiveCatalog&&window.oklaLiveCatalog.ready)window.oklaLiveCatalog.ready.then(fill);
+  /* the products recommended in Shoptet (okla_shop_info.js), those the shop has in stock */
+  info(function(v,tr){
+   head.textContent=tr(v.recTitle||'');
+   function fill(){list=v.products.map(function(u){var it=catalogItem(u);return it?{x:it}:null}).filter(Boolean);sec.hidden=!list.length;i=0;draw()}
+   fill();if(!list.length&&window.oklaLiveCatalog&&window.oklaLiveCatalog.ready)window.oklaLiveCatalog.ready.then(fill);
+  });
   return sec;
  }
  function mascotCard(kind){
@@ -267,16 +266,19 @@
   });
   i1.addEventListener('input',function(){err.hidden=true});
   /* the way of an order: four rows like products */
-  var how=section(w2.how),ics=['orders','box','truck','home'];how.classList.add('okla-hp__sec--timeline');
-  w2.steps.forEach(function(st,k){var r=row(null,ics[k],st[0],st[1]);r.classList.add('okla-hp__row--step');how.appendChild(r)});
+  var how=section(null),ics=['orders','box','truck','home'];how.classList.add('okla-hp__sec--timeline');how.hidden=true;
   /* help: the shop's promises in the rows' lines */
-  var f=w2.facts,more=section(w.more);
-  more.append(
-   row('/vraceni-zbozi-a-odstoupeni/','back',w.returns,f[1][2]),
-   row('/reklamacni-rad/','shield',w.complaint,f[2][2]),
-   row('/doprava-a-platba/','truck',w.shipping,f[0][1]+' '+f[0][2]),
-   row('/kontakt/','form',w.contact,MAIL,function(){open('support')})
-  );
+  var more=section(w.more),ret=row('/vraceni-zbozi-a-odstoupeni/','back',w.returns,null),com=row('/reklamacni-rad/','shield',w.complaint,null),ship=row('/doprava-a-platba/','truck',w.shipping,null);
+  more.append(ret,com,ship,row('/kontakt/','form',w.contact,MAIL,function(){open('support')}));
+  /* the way of an order and the promises as written in Shoptet (okla_shop_info.js) */
+  info(function(v,tr){
+   if(v.steps.length){
+    if(v.how)how.appendChild(el('h3','okla-hp__h',tr(v.how)));
+    v.steps.forEach(function(st,k){var r=row(null,ics[k]||'box',tr(st[0]),tr(st[1]));r.classList.add('okla-hp__row--step');how.appendChild(r)});
+    how.hidden=false;
+   }
+   factLines(v,tr,ship,ret,com);
+  });
   b.append(look,how,mascotCard('warranty'),recCard(),more);
   /* the way on: all the orders (a customer) or signing in (a guest) */
   if(guest())footButton(p,w.signInBtn,'/login/',function(){hide();var a=document.querySelector('#header .okla-header-account');setTimeout(function(){if(a)a.click();else location.href='/login/'},380)});
@@ -332,7 +334,7 @@
   /* the e-mail as a row: a click copies it */
   var top=section(null);
   top.appendChild(el('p','okla-hp__lead',w.supportLead));
-  var mail=row(null,'mail',MAIL,w2.hours);mail.classList.add('okla-hp__row--mail');mail.setAttribute('role','button');mail.tabIndex=0;mail.setAttribute('aria-label',w.copy+': '+MAIL);
+  var mail=row(null,'mail',MAIL,null);mail.classList.add('okla-hp__row--mail');mail.setAttribute('role','button');mail.tabIndex=0;mail.setAttribute('aria-label',w.copy+': '+MAIL);
   var cp=el('span','okla-hp__copy',w.copy);mail.appendChild(cp);
   function copy(){
    if(mail.classList.contains('is-copied'))return;
@@ -341,14 +343,9 @@
   mail.addEventListener('click',copy);mail.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copy()}});
   top.appendChild(mail);
   var cf=contactForm(w2,p);
-  var help=section(w.help);
-  help.append(
-   row('/stav-objednavky/','orders',w.orders,null,function(){open('orders')}),
-   row('/doprava-a-platba/','truck',w.shipping,w2.facts[0][1]+' '+w2.facts[0][2]),
-   row('/vraceni-zbozi-a-odstoupeni/','back',w.returns,w2.facts[1][2]),
-   row('/reklamacni-rad/','shield',w.complaint,w2.facts[2][2]),
-   row('/jak-nakupovat/','bag',w.howto,null)
-  );
+  var help=section(w.help),ship=row('/doprava-a-platba/','truck',w.shipping,null),ret=row('/vraceni-zbozi-a-odstoupeni/','back',w.returns,null),com=row('/reklamacni-rad/','shield',w.complaint,null);
+  help.append(row('/stav-objednavky/','orders',w.orders,null,function(){open('orders')}),ship,ret,com,row('/jak-nakupovat/','bag',w.howto,null));
+  info(function(v,tr){if(v.hours)line(mail,tr(v.hours));factLines(v,tr,ship,ret,com)});
   b.append(top,mascotCard('chat'),cf.sec,help,recCard());
   footButton(p,w2.send,'#',function(){if(cf.form.requestSubmit)cf.form.requestSubmit();else cf.form.dispatchEvent(new Event('submit',{cancelable:true}))});
   p.focusAfter=null;
