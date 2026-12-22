@@ -636,8 +636,8 @@
   body #content .category-content-wrapper > #products ~ #okla-trust {padding:28px 20px 12px!important}
   body #content .category-content-wrapper > #products ~ #okla-cat-more {padding:28px 20px 24px!important}
   body #content .category-content-wrapper > #products ~ :last-child {border-radius:0 0 var(--okla-r) var(--okla-r)!important}
-  body aside.sidebar-left .sidebar-inner a.okla-category-with-icon {min-height:40px!important;padding-block:6px!important;font-size:14px!important}
-  body aside.sidebar-left .sidebar-inner a.okla-side-sub {min-height:28px!important;padding-top:5px!important;padding-bottom:5px!important;font-size:13.5px!important}
+  body aside.sidebar-left .sidebar-inner a.okla-category-with-icon {min-height:40px!important;padding-block:4px!important;font-size:15px!important}
+  body aside.sidebar-left .sidebar-inner a.okla-side-sub {min-height:28px!important;padding-top:5px!important;padding-bottom:5px!important;font-size:14.5px!important}
   body #content #products.products-page {--okla-listing-columns:6!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
   body .content-wrapper-in:has(> aside.sidebar-left) #content #products.products-page {--okla-listing-columns:4!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
   body #content #products.products-page > .product .p-desc {
@@ -782,4 +782,16 @@
  @media(min-width:768px) and (max-width:991px) {
   .okla-brandban__grid {grid-template-columns:1fr!important}
  }
+}
+/* white pages (category, brand, 404) on PC: the footer has no island under it, so its content runs out to the header's edges */
+@layer okla-page-surfaces {
+ @media(min-width:992px) {
+  html:has(body:is(.type-category,.type-manufacturer-detail,.in-404)) body #okla-footer-content {padding-left:0!important;padding-right:0!important}
+ }
+}
+/* every form field outside the checkout: the one 2 px outline, the one blue on focus, no resize grip */
+@layer okla-page-surfaces {
+ html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])),textarea,select) {border-width:calc(2.05px / var(--okla-dz,1))!important;border-style:solid!important}
+ html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])),textarea,select):focus {border-color:#0859d8!important;box-shadow:none!important;outline:0!important}
+ html body textarea {resize:none!important}
 }
