@@ -255,6 +255,27 @@
    #content :is(.okn-grid,.nr-grid) {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 12px!important}
    #content :is(.nr-card__title,.nr-card__title a,.okn-title) {font-size:15px!important}
  }
+ /* homepage Novinky: one endless row on every screen (okla_news_native_images.js copies the articles before and after
+    them) - four in view on PC, three on tablets, one and the edge of the next on phones (on the 10 px rail, like the product rows); the shared round arrows
+    (okla_card.css) at the row's edges on PC and tablets */
+ #content #okla-news-v55 .okn-row {position:relative!important}
+ #content #okla-news-v55 .okn-grid {
+   grid-auto-flow:column!important;grid-template-columns:none!important;grid-template-rows:none!important;
+   grid-auto-columns:calc((100% - 3 * 16px) / 4)!important;gap:0 16px!important;overflow-x:auto!important;overflow-y:hidden!important;
+   scroll-snap-type:x mandatory!important;scrollbar-width:none!important;overscroll-behavior-x:contain!important;
+ }
+ #content #okla-news-v55 .okn-grid::-webkit-scrollbar {display:none!important}
+ #content #okla-news-v55 .okn-card {scroll-snap-align:start!important}
+ /* the pictures wider than tall, as before (16:9) */
+ #content #okla-news-v55 .okn-image {aspect-ratio:16/9!important}
+ @media(max-width:991px) {
+   #content #okla-news-v55 .okn-grid {grid-auto-columns:calc((100% - 2 * 16px) / 3)!important}
+ }
+ @media(max-width:767px) {
+   #content #okla-news-v55 .okn-head {padding:0 10px!important}
+   #content #okla-news-v55 .okn-grid {grid-auto-columns:86%!important;gap:0 12px!important;padding:0 10px!important;scroll-padding:0 10px!important}
+   #content #okla-news-v55 .okn-arrow {display:none!important}
+ }
 }
 
 @layer okla-page-surfaces {

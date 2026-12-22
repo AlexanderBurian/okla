@@ -8,7 +8,8 @@
  var ROWS=[
   {row:'.okla-slider-shell',box:'.okla-slider-controls',clip:'.okla-slider-viewport',prev:'.okla-slider-prev'},
   {row:'.olg-row',box:null,clip:'.olg-track',prev:'.olg-arrow--prev'},
-  {row:'#okla-explore .oke-tiles-wrap',box:null,clip:'.oke-tiles',prev:'.oke-arrow--prev'}
+  {row:'#okla-explore .oke-tiles-wrap',box:null,clip:'.oke-tiles',prev:'.oke-arrow--prev'},
+  {row:'#okla-news-v55 .okn-row',box:null,clip:'.okn-grid',prev:'.okn-arrow--prev'}
  ];
  function place(row,d){
   var prev=row.querySelector(d.prev);if(!prev)return;
