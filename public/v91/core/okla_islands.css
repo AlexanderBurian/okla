@@ -190,6 +190,6 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
 /* Phone: the whole footer is almost white (not grey) - one even tone from the top of the footer to the bottom line */
 @media (max-width:767px){
 html body #footer:not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24),
-html body #footer :is(#okla-footer-shell,#okla-footer-content,#okla-footer-links,.footer-bottom,.container,.footer-rows,.custom-footer):not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24){background:#fbfbfb!important;background-color:#fbfbfb!important}
+html body #footer :is(#okla-footer-shell,#okla-footer-content,#okla-footer-links,.footer-bottom,.container,.footer-rows,.custom-footer):not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24){background:#f7f8fa!important;background-color:#f7f8fa!important}
 }
 

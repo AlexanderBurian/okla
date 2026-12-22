@@ -259,7 +259,7 @@ html.okla-os-login-combo body #content#content .content-inner h1{font-size:24px!
 @media(min-width:768px){
   html body .okla-order-status .okla-os-history-login{
     display:block!important;box-sizing:border-box;max-width:560px;margin:22px auto 0;
-    padding:22px 24px;border:1px solid #e6ebf2;border-radius:14px;background:#fbfbfb;text-align:center;
+    padding:22px 24px;border:1px solid #e6ebf2;border-radius:14px;background:#f7f8fa;text-align:center;
   }
   html body .okla-order-status .okla-os-history-title{margin:0 0 7px;font:750 18px/1.3 "Open Sans",sans-serif;color:#00275a}
   html body .okla-order-status .okla-os-history-text{margin:0 0 16px;font:400 14px/1.55 "Open Sans",Arial,sans-serif;color:#56657a}

@@ -105,7 +105,7 @@ html body.ok89-detail #content .ok97-review-action>strong{margin:0 0 6px!importa
 html body.ok89-detail #content .ok97-write-review{border-radius:8px!important}
 html body.ok89-detail #content .ok97-write-review:hover{border-color:var(--oks-blue-hover,#0751c6)!important;background:var(--oks-blue-hover,#0751c6)!important;color:#fff!important}
 html body.ok89-detail #content .ok97-write-review svg{display:block!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-html body.ok89-detail #content .ok97-review-empty{margin:24px 0 0!important;padding:24px!important;border:1px solid #e6ebf2!important;border-radius:8px!important;background:#fbfbfb!important;color:#56657a!important;font:500 15px/1.5 var(--okd-font)!important;text-align:center!important}
+html body.ok89-detail #content .ok97-review-empty{margin:24px 0 0!important;padding:24px!important;border:1px solid #e6ebf2!important;border-radius:8px!important;background:#f7f8fa!important;color:#56657a!important;font:500 15px/1.5 var(--okd-font)!important;text-align:center!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-wrap,.vote-item,.vote){box-sizing:border-box!important;border:0!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-header,.vote-summary){color:#00275a!important}
 @media(max-width:767px){
