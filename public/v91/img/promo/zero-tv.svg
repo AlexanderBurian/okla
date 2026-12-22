@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 300" fill="none">
+ <defs>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".38" stop-color="white" stop-opacity=".2"/><stop offset=".49" stop-color="white"/></linearGradient>
+  <mask id="room"><path fill="url(#fade)" d="M0 0H465V300H0z"/></mask>
+  <radialGradient id="spot"><stop stop-color="white"/><stop offset=".12" stop-color="#baffcc"/><stop offset="1" stop-color="#26ff98" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#90e4ff" stroke-opacity=".16"/></pattern>
+ </defs>
+ <g mask="url(#room)" stroke="#97eaff" stroke-linejoin="round">
+  <path fill="url(#grid)" stroke="none" d="M0 0H465V300H0z"/>
+  <g opacity=".63" stroke-width="1.25">
+<path d="M183 0V139H465M0 151H465M205 151V291H465M220 156H450V195H220Z M220 202H450V244H220Z" opacity=".5"/>
+<rect x="204" y="16" width="166" height="101" rx="5" fill="#0048a2" fill-opacity=".5"/>
+<path d="M210 22H364V110H210Z M240 117L224 139M337 117L353 139M216 139H240M337 139H362"/>
+<path d="M242 29L218 53M260 29L218 71M351 80L328 103" opacity=".42"/>
+<path d="M276 50L303 66L276 82Z" fill="#99efff" fill-opacity=".25"/>
+<path d="M226 196Q200 149 252 132M211 204Q176 142 246 118M196 214Q150 136 238 103" stroke="#65ffe1" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="241" cy="114" r="13" fill="url(#spot)" stroke="none"/><circle cx="241" cy="114" r="2" fill="white"/>
+<path d="M398 13H447V132H398Z"/><circle cx="422" cy="40" r="13"/><circle cx="422" cy="95" r="20"/>
+</g></g></svg>

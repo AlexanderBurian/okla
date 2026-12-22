@@ -27,6 +27,10 @@ html body #content .okla-picks .okla-pick:not(#okhb-a){container-type:inline-siz
 .okla-pick--2 .okla-pick__art{background-image:url('../img/promo/picks-art-2.svg')}
 .okla-picks .okla-pick[href*="/aneng-g50/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/g50-room.svg")}
 .okla-pick--3 .okla-pick__art{background-image:url('../img/promo/picks-art-3.svg')}
+.okla-picks .okla-pick[href*="/flipper-zero-multitool/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/zero-tv.svg")}
+.okla-picks .okla-pick[href*="/fnirsi-lcr-p1/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/lcr-schematic.svg")}
+.okla-picks .okla-pick[href*="/flipper-one/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/one-chip.svg")}
+@media(min-width:980px){.okla-picks .okla-pick--wide[href*="/flipper-one/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/one-board.svg")}}
 /* the shadow under the product (only there) */
 .okla-pick::before{content:"";position:absolute;z-index:-1;left:50%;right:3%;bottom:2.5%;height:9%;background:radial-gradient(ellipse,#00195694,transparent 69%);filter:blur(.9cqw);pointer-events:none}
 
