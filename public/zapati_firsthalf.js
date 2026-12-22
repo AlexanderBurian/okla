@@ -319,8 +319,14 @@ function reveal(){
     shown. (The list is closed first, so a pass asked for while these run runs at once.) */
  var hooks=window.__oklaBeforeReveal||[];window.__oklaBeforeReveal=null;
  hooks.forEach(function(f){try{f()}catch(e){}});
- /* at once, no fade: the finished page replaces the previous one in one step */
- root.classList.remove('okla-curtain','okla-shown');bootStyle.remove();
+ /* at once, no fade: the finished page replaces the previous one in one step. The shop template gives every link
+    "transition: all .3s", which covers visibility too: links (the banners, the category circles, the menu, product
+    cards) stayed hidden for the first frame after the curtain - 0.2 s on PC, over 1 s on a slow phone - while the rest
+    of the page was already there. So for that one frame nothing on the page has a transition. */
+ bootStyle.textContent=['','::before','::after'].map(function(p){return 'html.okla-instant body *:not(#okc0#okc1#okc2#okc3#okc4#okc5#okc6#okc7#okc8#okc9)'+p}).join(',')+'{transition:none!important}';
+ root.classList.add('okla-instant');
+ root.classList.remove('okla-curtain','okla-shown');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){root.classList.remove('okla-instant');bootStyle.remove()})});
  /* the footer tag's own curtain (html:not(.okla-ready) body{opacity:0}) lifts at the same moment, not after its 2.5 s timer */
  root.classList.add('okla-ready');
  window.__oklaRevealed=true;

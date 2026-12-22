@@ -37,7 +37,10 @@
   a.appendChild(el('span','okla-pick__art'));
   var img=b.img;reveal(img);
   img.removeAttribute('width');img.removeAttribute('height');img.removeAttribute('fetchpriority');
-  img.className='okla-pick__photo';img.setAttribute('decoding','async');img.alt=img.alt||'';
+  img.className='okla-pick__photo';
+  /* Shoptet's script marks every banner after the first loading="lazy", so on phones its photo was fetched only once the
+     card was swiped to; and an async-decoded photo may be drawn later than the rest of its card */
+  img.loading='eager';img.setAttribute('decoding','sync');img.alt=img.alt||'';
   a.appendChild(img);
   var copy=el('span','okla-pick__copy');
   if(b.label)copy.appendChild(el('span','okla-pick__label',b.label));
