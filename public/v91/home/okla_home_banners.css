@@ -81,7 +81,12 @@ html body #content .okla-picks__dots button:not(#okhb-a)::after{content:"";posit
  .okla-picks__track::-webkit-scrollbar{display:none}
  html body #content .okla-picks .okla-pick:not(#okhb-a){flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:11px}
  /* one card at a time, as wide as the navbar content; Flipper ONE turned to the side like on PC */
- html body.type-index #content#content .banners-row #carousel .okla-pick--wide img.okla-pick__photo:not(#okhb-a){transform:rotate(-8deg)}
+ html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-one/"] img.okla-pick__photo:not(#okhb-a){width:55%!important;right:3.5%!important;top:8%!important;height:78%!important;transform:rotate(-23deg)}
+ html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-zero-multitool/"] img.okla-pick__photo:not(#okhb-a){width:56%!important;right:2%!important;top:15%!important;height:74%!important;transform:rotate(-4deg)}
+ html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/aneng-g50/"] img.okla-pick__photo:not(#okhb-a){width:52%!important;right:4%!important;top:8%!important;height:84%!important;transform:rotate(15deg)}
+ html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/fnirsi-lcr-p1/"] img.okla-pick__photo:not(#okhb-a){width:51%!important;right:3%!important;top:7%!important;height:86%!important;transform:rotate(-6deg)}
+ html body #content .okla-picks .okla-pick__cta:not(#okhb-a){min-height:max(40px,11.8cqw);min-width:31cqw;justify-content:center;font-size:max(14px,4.1cqw);padding:0 3cqw}
+ .okla-pick__desc{font-size:max(12px,4cqw)}
  .okla-pick:focus-visible{outline-offset:-3px}
  .okla-picks__dots{gap:8px;margin-top:10px}
  html body #content .okla-picks__dots button:not(#okhb-a){flex-basis:9px;width:9px;height:9px}
