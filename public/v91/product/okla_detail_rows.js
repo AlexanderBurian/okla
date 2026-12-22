@@ -64,11 +64,12 @@
   var price=(me&&me.price)||0;
   var same=c.all.filter(function(p){return me&&p.defaultCategory&&p.defaultCategory===me.defaultCategory}).sort(function(a,b){return Math.abs((a.price||0)-price)-Math.abs((b.price||0)-price)});
   var also=take(same);
-  var brand=me&&me.brand?take(c.all.filter(function(p){return p.brand===me.brand})):[];
+  var named=me&&me.brand&&!/^(n\/a|-)?$/i.test(String(me.brand).trim());
+  var brand=named?take(c.all.filter(function(p){return p.brand===me.brand})):[];
   return [
    {id:'pair',title:'Hodí se k tomu',list:pair,after:'#description'},
    {id:'also',title:'Zákazníci kupovali také',list:also,after:'#ok97-review-block'},
-   {id:'brand',title:me&&me.brand?'Další od značky '+me.brand:'',list:brand,after:'#manufacturerDescription'}
+   {id:'brand',title:named?'Další od značky '+me.brand:'',list:brand,after:'#manufacturerDescription'}
   ].filter(function(r){return r.title&&r.list.length>=MIN});
  }
  function place(tab,sec,after){

@@ -49,8 +49,12 @@
   var rows=el('ul','okla-bbox__rows');
   function row(icon,text,href,label){var li=el('li','okla-bbox__row',icon+'<span class="okla-bbox__text">'+text+'</span>');if(href){var a=el('a','okla-bbox__link',label);a.href=href;li.appendChild(a)}rows.appendChild(li);return li}
   var dt=q('.delivery-time',w)||q('.p-detail .delivery-time'),dtext=dt?(dt.textContent||'').replace(/\s+/g,' ').trim():'';
-  row(picto('doprava-auto'),/\d/.test(dtext)?'Můžeme doručit do <strong>'+dtext.replace(/[<&]/g,'')+'</strong>':'Doručení obvykle do <strong>2 dnů</strong>','/doprava-a-platba/','Možnosti doručení');
-  row(picto('vraceni-sipky'),'Vrácení do 14 dnů bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
+  /* the delivery time of the product (Shoptet), else the shop's usual one, and the return period, as the shop states
+     them in Shoptet (okla_shop_info.js: the promises "Doručení" and "Vrácení zboží") */
+  var S=window.oklaShopInfo,esc=function(s){return String(s||'').replace(/[<&]/g,'')},usual=S?S.fact('Doručení'):'',back=S?S.fact('Vrácení'):'';
+  if(/\d/.test(dtext))row(picto('doprava-auto'),'Můžeme doručit do <strong>'+esc(dtext)+'</strong>','/doprava-a-platba/','Možnosti doručení');
+  else if(usual)row(picto('doprava-auto'),'Doručení <strong>'+esc(usual)+'</strong>','/doprava-a-platba/','Možnosti doručení');
+  if(back)row(picto('vraceni-sipky'),'Vrácení '+esc(back)+' bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
   box.appendChild(rows);
   /* "(>5 ks)" reads as "> 5 ks" */
   var amt=q('.availability-amount',avail);

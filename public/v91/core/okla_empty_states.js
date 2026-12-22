@@ -9,12 +9,6 @@
 (function(){
  'use strict';
  if(window.__oklaEmptyStatesV1)return;window.__oklaEmptyStatesV1=true;
- var FALLBACK=[
-  ['Flipper Zero a příslušenství','/flipper-zero/'],['Měřicí přístroje','/merici-pristroje/'],
-  ['Mikroskopy','/mikroskopy/'],['Endoskopy a inspekční kamery','/endoskopy/'],
-  ['Vývojové desky a moduly','/vyvojove-desky/'],['Počítačové příslušenství','/pocitacove-prislusenstvi/'],
-  ['Chytrá elektronika','/chytra-elektronika/'],['Autoelektronika','/autoelektronika/']
- ];
  /* information pages that share the top menu with the categories */
  var NOT_CATEGORY=/(podminky|kontakt|o-nas|doprava|reklama|vraceni|jak-nakupovat|newsroom|novinky|blog|stav-objednavky|klient|login|registrace)/i;
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
@@ -26,7 +20,7 @@
    var h=a.getAttribute('href')||'',t=niceCase(a.textContent);
    if(!t||!/^\/[^?#]+\/$/.test(h)||NOT_CATEGORY.test(h)||seen[h])return;seen[h]=1;list.push([t,h]);
   });
-  return list.length>=3?list:FALLBACK;
+  return list;
  }
  function searchForm(value){
   var f=el('form','okla-empty-search');f.action='/vyhledavani/';f.method='get';f.setAttribute('role','search');

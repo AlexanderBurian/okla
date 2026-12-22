@@ -64,7 +64,9 @@
   if(cat)rows.push(['Kategorie',cat.name,cat.href]);
   if(sku)rows.push(['Kód produktu',sku]);
   if(stock)rows.push(['Dostupnost',stock]);
-  rows.push(['Záruka','24 měsíců']);
+  /* the warranty as the shop states it in Shoptet (okla_shop_info.js: the promise "Reklamace") */
+  var warranty=window.oklaShopInfo?window.oklaShopInfo.fact('Reklamace'):'';
+  if(warranty)rows.push(['Záruka',warranty]);
   if(rows.length<2)return null;
   var table=el('table','detail-parameters ok86-page-params'),tb=el('tbody');table.append(tb);
   rows.forEach(r=>{var tr=el('tr'),th=el('th'),lab=el('span','row-header-label',r[0]);lab.append(el('span','row-header-label-colon',':'));th.append(lab);var td=el('td');
@@ -297,7 +299,8 @@ function productActions(buy,micro){
   if(total)items.push(['thumb',Math.round(((tally[5]||0)+(tally[4]||0))/total*100)+' %','hodnocení 4 a 5 hvězdiček']);
   items.push(['chat',String(written),written===1?'slovní recenze':written>1&&written<5?'slovní recenze':'slovních recenzí']);
   if(latest)items.push(['cal',latest.getDate()+'. '+(latest.getMonth()+1)+'. '+latest.getFullYear(),'poslední hodnocení']);
-  items.push(['shield','24 měsíců','záruka na produkt']);
+  var warranty=window.oklaShopInfo?window.oklaShopInfo.fact('Reklamace'):'';
+  if(warranty)items.push(['shield',warranty,'záruka na produkt']);
   items.push(['star',String(data.count),'hodnocení celkem']);
   var box=el('div','ok97-review-stats');
   /* the pictograms of the unified set (okla_picto.js), the star (not in the set) drawn here */
