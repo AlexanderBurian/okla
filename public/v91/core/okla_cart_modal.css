@@ -60,6 +60,7 @@ html.okla-cm-lock,html.okla-cm-lock body{overflow:hidden!important}
 #okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j){display:inline-flex;align-items:center;justify-content:center;gap:8px;height:35px;min-height:0;margin:0;padding:0 14px;border-radius:6px;font:700 14px/1 "Open Sans",Arial,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}
 #okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):not(:disabled):is(:hover,:focus-visible){background:#c8d2e5;border-color:#c8d2e5}
 #okla-cart-modal#okla-cart-modal .okla-cm__card-btn:not(#cm-a#cm-b#cm-c#cm-d#cm-e#cm-f#cm-g#cm-h#cm-i#cm-j):disabled{opacity:.6;cursor:default}
+#okla-cart-modal .okla-cm__cart-ic{display:block;flex:0 0 19px;width:19px;height:19px;background:currentColor;-webkit-mask:var(--okla-card-btn-cart) center/contain no-repeat;mask:var(--okla-card-btn-cart) center/contain no-repeat}
 
 /* the two ways on */
 #okla-cart-modal .okla-cm__foot{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;position:relative;z-index:2}

@@ -211,8 +211,12 @@ html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools
 }
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button) svg,
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button) i{display:none!important}
-/* "Do košíku" in a card is the word alone, centred: no cart pictogram */
-html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button)::before{content:none!important;display:none!important}
+/* the cart pictogram is drawn by CSS (a solid cart with rounded corners - the same as the phone bar's -, as a mask in the label colour), so it is there from the first
+   paint and never changes the button's width */
+html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button)::before{
+ content:""!important;display:block!important;position:static!important;flex:0 0 var(--okla-card-btn-icon)!important;width:var(--okla-card-btn-icon)!important;height:var(--okla-card-btn-icon)!important;margin:0 var(--okla-card-btn-gap) 0 0!important;padding:0!important;
+ border:0!important;background:currentColor!important;background-image:none!important;-webkit-mask:var(--okla-card-btn-cart) center/contain no-repeat!important;mask:var(--okla-card-btn-cart) center/contain no-repeat!important;transform:none!important;opacity:1!important;
+}
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button)::after{content:none!important;display:none!important}
 html body #content#content .product:not(#okla-pc-a#okla-pc-b#okla-pc-c) .p-tools :is(.btn-cart,.add-to-cart-button) :is(span,strong,b){
  display:inline!important;position:static!important;margin:0!important;padding:0!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;font:inherit!important;
