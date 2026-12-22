@@ -191,7 +191,7 @@
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function txt(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
  function svg(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');d.split('|').forEach(function(x){var p=document.createElementNS(NS,'path');p.setAttribute('d',x);s.appendChild(p)});return s}
- var CART='M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2|M9 20.5h.01|M17 20.5h.01',BELL='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z|M10 21a2.2 2.2 0 0 0 4 0',UP='M12 19V5|m5 12 7-7 7 7';
+ var BELL='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z|M10 21a2.2 2.2 0 0 0 4 0',UP='M12 19V5|m5 12 7-7 7 7';
  window.oklaProductRail=function(){
   var aside=el('aside','okla-prail');aside.setAttribute('aria-label','Produkt');
   var card=el('div','okla-prail__card');aside.appendChild(card);
@@ -223,7 +223,7 @@
    var out=!native||native.disabled||/nedostupn|vyprodán|není skladem/i.test(label);
    stock.textContent=label;stock.classList.toggle('is-out',out);
    btn.replaceChildren();btn.classList.toggle('is-watch',out);
-   btn.append(svg(out?BELL:CART),el('span',null,out?'Hlídat dostupnost':'Do košíku'));
+   if(out)btn.append(svg(BELL));btn.append(el('span',null,out?'Hlídat dostupnost':'Do košíku'));
   }
   sync();
   var src=q('#product-detail-form .p-final-price-wrapper')||q('#product-detail-form');

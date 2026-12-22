@@ -17,7 +17,7 @@
  html body.type-post:has(.okla-clanek--v2) .news-item-detail>time{display:none!important}
 
  /* the band and the title */
- html body.type-post:has(.okla-clanek--v2) .news-item-detail>h1{display:block!important;box-sizing:border-box!important;width:var(--okla-art-vw)!important;max-width:none!important;margin:0 calc(50% - var(--okla-art-vw)/2)!important;padding:58px max(24px,calc((var(--okla-art-vw) - 1100px)/2)) 60px!important;text-align:center!important;color:#fff!important;font-size:46px!important;line-height:1.22!important;font-weight:600!important;letter-spacing:-.6px!important;background:#0b2540!important;background-image:linear-gradient(100deg,#0a6e8a 0%,#0b4f9c 48%,#0859d8 100%)!important;border:0!important;border-radius:0!important;text-wrap:balance}
+ html body.type-post:has(.okla-clanek--v2) .news-item-detail>h1{display:block!important;box-sizing:border-box!important;width:var(--okla-art-vw)!important;max-width:none!important;margin:0 calc(50% - var(--okla-art-vw)/2)!important;padding:58px max(24px,calc((var(--okla-art-vw) - 1100px)/2)) 60px!important;text-align:center!important;color:#fff!important;font-size:46px!important;line-height:1.22!important;font-weight:600!important;letter-spacing:-.6px!important;background:#0b2540!important;background-image:linear-gradient(100deg,#5c0a4c 0%,#3d1680 52%,#0b3aa6 100%)!important;border:0!important;border-radius:0!important;text-wrap:balance}
  html body.type-post:has(.okla-clanek--v2) .news-item-detail>.text{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
 
  html body.type-post .okla-clanek.okla-clanek--v2{display:block!important;max-width:1170px!important;margin:0 auto!important;padding:0!important;color:#1b1f24!important;font-size:18px!important;line-height:1.7!important}
@@ -31,8 +31,8 @@
 
  /* the main photo: wide, then the perex in the text column under it */
  html body.type-post .okla-clanek--v2>.okla-clanek__hero{display:flex!important;flex-direction:column!important;align-items:center!important;margin:0 auto 40px!important;padding:0!important;max-width:1170px!important;order:0}
- html body.type-post .okla-clanek--v2>.okla-clanek__hero img{display:block!important;width:100%!important;max-height:560px!important;aspect-ratio:16/8!important;object-fit:contain!important;background:#f3f5f8!important;border-radius:0!important;padding:28px!important;box-sizing:border-box!important}
- html body.type-post .okla-clanek--v2 figcaption{max-width:760px!important;width:100%!important;margin:10px auto 0!important;font-size:14px!important;line-height:1.5!important;color:#5b6570!important;text-align:left!important}
+ html body.type-post .okla-clanek--v2>.okla-clanek__hero img{display:block!important;width:100%!important;height:auto!important;max-height:680px!important;aspect-ratio:auto!important;object-fit:contain!important;background:none!important;border-radius:0!important;padding:0!important;margin:0 auto!important;box-sizing:border-box!important}
+ html body.type-post .okla-clanek--v2 figcaption{max-width:760px!important;width:100%!important;margin:10px auto 0!important;font-size:14px!important;line-height:1.5!important;color:#5b6570!important;text-align:center!important}
  html body.type-post .okla-clanek.okla-clanek--v2{display:flex!important;flex-direction:column!important}
  html body.type-post .okla-clanek--v2>.okla-clanek__meta{order:-2}
  html body.type-post .okla-clanek--v2>.okla-clanek__hero{order:-1}
@@ -57,8 +57,8 @@
  html body.type-post .okla-clanek--v2 .okla-clanek__box li{margin:0 0 8px!important;font-size:17px!important;line-height:1.6!important}
 
  /* photos inside the text: as wide as the text column, the product on a light tile */
- html body.type-post .okla-clanek--v2 .okla-clanek__photo{max-width:760px!important;margin:12px auto 34px!important;padding:0!important}
- html body.type-post .okla-clanek--v2 .okla-clanek__photo img{display:block!important;width:100%!important;max-height:440px!important;aspect-ratio:4/3!important;object-fit:contain!important;background:#f3f5f8!important;padding:24px!important;box-sizing:border-box!important;border-radius:12px!important}
+ html body.type-post .okla-clanek--v2 .okla-clanek__photo{max-width:1170px!important;margin:12px auto 34px!important;padding:0!important}
+ html body.type-post .okla-clanek--v2 .okla-clanek__photo img{display:block!important;width:100%!important;height:auto!important;max-height:640px!important;aspect-ratio:auto!important;object-fit:contain!important;background:none!important;padding:0!important;margin:0 auto!important;box-sizing:border-box!important;border-radius:12px!important}
 
  /* FAQ in the text column */
  html body.type-post .okla-clanek--v2 .okla-faq{margin-bottom:30px!important}
@@ -76,7 +76,7 @@
   html body.type-post .okla-clanek.okla-clanek--v2{font-size:17px!important}
   html body.type-post .okla-clanek--v2>.okla-clanek__meta{margin:20px auto 22px!important;font-size:14px!important;flex-wrap:wrap!important}
   html body.type-post .okla-clanek--v2>.okla-clanek__hero{margin:0 -16px 26px!important}
-  html body.type-post .okla-clanek--v2>.okla-clanek__hero img{aspect-ratio:4/3!important;padding:18px!important}
+  html body.type-post .okla-clanek--v2>.okla-clanek__hero img{max-height:none!important}
   html body.type-post .okla-clanek--v2>.okla-clanek__hero figcaption{padding:0 16px!important}
   html body.type-post .okla-clanek--v2>.okla-clanek__lead{font-size:19px!important}
   html body.type-post .okla-clanek--v2 .okla-clanek__body>p,html body.type-post .okla-clanek--v2 .okla-clanek__body>:is(ul,ol)>li{font-size:17px!important}

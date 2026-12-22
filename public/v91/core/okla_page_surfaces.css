@@ -196,7 +196,7 @@
    padding:0!important;background:none!important;text-align:left!important;margin:0 0 20px!important;
    border:none!important;min-height:0!important;
  }
- #content :is(.nr-title,.okn-heading,.okla-brands__title,.okla-slider-heading,.category-title,.news-item-detail h1) {
+ #content :is(.nr-title,.okn-heading,.okla-brands__title,.okla-slider-heading,.category-title) {
    font-size:clamp(21px,1.8vw,28px)!important;line-height:1.22!important;
    color:var(--ok-ink)!important;font-weight:700!important;text-align:left!important;
  }
@@ -239,7 +239,7 @@
    font-weight:400!important;color:var(--ok-action)!important;background:none!important;
  }
  #content :is(.nr-card__title a,.okn-title):hover::after {text-decoration:underline!important}
- #content .news-item-detail {max-width:860px!important;margin-inline:auto!important}
+ #content .news-item-detail:not(:has(.okla-clanek--v2)) {max-width:860px!important;margin-inline:auto!important}
  #content .okla-clanek__hero img {border-radius:var(--ok-radius)!important}
  #content .okla-clanek__body :is(h2,h3) {color:var(--ok-ink)!important;line-height:1.25!important}
  #content :is(.okn-button,.loadMore__button--products) {
@@ -579,16 +579,16 @@
 @layer okla-page-surfaces {
  @media(min-width:992px) {
   /* white pages: checkout, category and brand pages as on Best Buy, and the 404 page (owner, 2026-12-21) */
-  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404)) body {background:#fff!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404)) body {background:var(--ok-paper)!important}
+  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body {background:#fff!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body {background:var(--ok-paper)!important}
   /* one very long, soft fade (smoothstep, no edge anywhere) from the header's top pixel through the logo row and the
      menu row into the grey; it ends a few px above the first island. The header and the menu row have no white of
      their own, the fade draws it. */
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404)) body #header::before {content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:calc(-1 * var(--okla-top-fade,28px))!important;height:auto!important;background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.995) 4.17%,rgba(255,255,255,0.98) 8.33%,rgba(255,255,255,0.957) 12.5%,rgba(255,255,255,0.926) 16.67%,rgba(255,255,255,0.888) 20.83%,rgba(255,255,255,0.844) 25%,rgba(255,255,255,0.794) 29.17%,rgba(255,255,255,0.741) 33.33%,rgba(255,255,255,0.684) 37.5%,rgba(255,255,255,0.624) 41.67%,rgba(255,255,255,0.562) 45.83%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0.438) 54.17%,rgba(255,255,255,0.376) 58.33%,rgba(255,255,255,0.316) 62.5%,rgba(255,255,255,0.259) 66.67%,rgba(255,255,255,0.206) 70.83%,rgba(255,255,255,0.156) 75%,rgba(255,255,255,0.112) 79.17%,rgba(255,255,255,0.074) 83.33%,rgba(255,255,255,0.043) 87.5%,rgba(255,255,255,0.02) 91.67%,rgba(255,255,255,0.005) 95.83%,rgba(255,255,255,0) 100%)!important;pointer-events:none!important;z-index:-1!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404)) body #header {background:transparent!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body #header::before {content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:calc(-1 * var(--okla-top-fade,28px))!important;height:auto!important;background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.995) 4.17%,rgba(255,255,255,0.98) 8.33%,rgba(255,255,255,0.957) 12.5%,rgba(255,255,255,0.926) 16.67%,rgba(255,255,255,0.888) 20.83%,rgba(255,255,255,0.844) 25%,rgba(255,255,255,0.794) 29.17%,rgba(255,255,255,0.741) 33.33%,rgba(255,255,255,0.684) 37.5%,rgba(255,255,255,0.624) 41.67%,rgba(255,255,255,0.562) 45.83%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0.438) 54.17%,rgba(255,255,255,0.376) 58.33%,rgba(255,255,255,0.316) 62.5%,rgba(255,255,255,0.259) 66.67%,rgba(255,255,255,0.206) 70.83%,rgba(255,255,255,0.156) 75%,rgba(255,255,255,0.112) 79.17%,rgba(255,255,255,0.074) 83.33%,rgba(255,255,255,0.043) 87.5%,rgba(255,255,255,0.02) 91.67%,rgba(255,255,255,0.005) 95.83%,rgba(255,255,255,0) 100%)!important;pointer-events:none!important;z-index:-1!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body #header {background:transparent!important}
    /* menu open: the page is dimmed, so the header and the menu row are plain white again */
-  html.okcb-open:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404)) body #header::before {background:#fff!important;bottom:0!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404)) :is(body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:transparent!important;background-image:none!important}
+  html.okcb-open:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body #header::before {background:#fff!important;bottom:0!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) :is(body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:transparent!important;background-image:none!important}
  }
  @media(max-width:991px) {
   html :is(body,body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:#fff!important;background-image:none!important}
@@ -645,7 +645,7 @@
     margin:4px 0 0!important;font-size:13px!important;line-height:1.4!important;color:#5b6472!important;height:auto!important;max-height:none!important;
   }
   /* the islands sit a little lower, so the white under the header has room to melt into the grey */
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404)) body:not(.type-index) #content-wrapper.content-wrapper {margin-top:40px!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body:not(.type-index) #content-wrapper.content-wrapper {margin-top:40px!important}
   /* other PC pages: the islands sit 40px under the menu, the fade ends 6px above them */
   body:not(.type-index) {--okla-top-fade:34px}
   body.type-index #content > .banners-row {border-radius:var(--okla-r) var(--okla-r) 0 0!important}
@@ -692,11 +692,11 @@
   body.type-category #content .okla-cat-bar {display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;padding:4px 0 12px!important}
   body.type-category #content .okla-cat-bar__chips {display:flex!important;flex-wrap:wrap!important;gap:8px!important;min-width:0!important}
   body.type-category #content .okla-cat-bar__chips > a {
-    display:inline-flex!important;align-items:center!important;height:38px!important;padding:0 16px!important;border:1px solid #c5cbd5!important;border-radius:999px!important;
-    background:#fff!important;color:#1d2733!important;font:700 13px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;
+    display:inline-flex!important;align-items:center!important;height:38px!important;padding:0 16px!important;border:calc(2.05px / var(--okla-dz,1)) solid #dfe3e8!important;border-radius:999px!important;
+    background:transparent!important;color:#1d2733!important;font:700 13px/1 "Open Sans",Arial,sans-serif!important;text-decoration:none!important;white-space:nowrap!important;
   }
-  body.type-category #content .okla-cat-bar__chips > a:hover {border-color:#1d2733!important}
-  body.type-category #content .okla-cat-bar__chips > a:is(.is-active,.active,[aria-current],[aria-pressed="true"]) {border-color:var(--oks-blue,#0859d8)!important;color:var(--oks-blue,#0859d8)!important;background:#eef4fe!important}
+  body.type-category #content .okla-cat-bar__chips > a:hover {border-color:#dfe3e8!important;background:transparent!important}
+  body.type-category #content .okla-cat-bar__chips > a:is(.is-active,.active,[aria-current],[aria-pressed="true"]) {border-color:#0859d8!important;color:#0859d8!important;background:transparent!important}
   /* the shop's header stays at the top once scrolled (65px): the panel and the chip row stop under it */
   /* end of the listing (Best Buy): "12 z 28 produktů", the blue "Načíst další" under it, no page numbers */
   body.type-category #content .category-content-wrapper>.listingControls {display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important;margin:24px 0 8px!important}
@@ -783,10 +783,10 @@
   .okla-brandban__grid {grid-template-columns:1fr!important}
  }
 }
-/* white pages (category, brand, 404) on PC: the footer has no island under it, so its content runs out to the header's edges */
+/* white pages (category, brand, 404, legal and shopping-info pages, articles) on PC: the footer has no island under it, so its content runs out to the header's edges */
 @layer okla-page-surfaces {
  @media(min-width:992px) {
-  html:has(body:is(.type-category,.type-manufacturer-detail,.in-404)) body #okla-footer-content {padding-left:0!important;padding-right:0!important}
+  html:has(body:is(.type-category,.type-manufacturer-detail,.in-404,.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post)) body #okla-footer-content {padding-left:0!important;padding-right:0!important}
  }
 }
 /* every form field outside the checkout: the one 2 px outline, the one blue on focus, no resize grip; the quantity stepper keeps its own look */
@@ -794,4 +794,28 @@
  html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])):not(.amount,[name=amount],.quantity *,.okla-qty *),textarea,select) {border-width:calc(2.05px / var(--okla-dz,1))!important;border-style:solid!important}
  html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])):not(.amount,[name=amount],.quantity *,.okla-qty *),textarea,select):focus {border-color:#0859d8!important;box-shadow:none!important;outline:0!important}
  html body textarea {resize:none!important}
+}
+
+/* every pill (quick filters, row tabs, search chips, language): transparent inside, never a grey fill, a 2 px light outline; only the selected one takes the blue outline and blue type */
+@layer okla-page-surfaces {
+ html body :is(.okla-cat-bar__chips > a,#okla-facets a.okla-chip,.okla-row-chips .okla-bt__chip,#okla-bought-together .okla-bt__chip,.okla-search-chip,.okla-m-sdrop__chip,.okla-empty-chip,.okla-sr-chips a.okla-sr-chip,#okla-footer-links .okla-lang-pill),
+ html body :is(.okla-cat-bar__chips > a,#okla-facets a.okla-chip,.okla-row-chips .okla-bt__chip,#okla-bought-together .okla-bt__chip,.okla-search-chip,.okla-m-sdrop__chip,.okla-empty-chip,.okla-sr-chips a.okla-sr-chip,#okla-footer-links .okla-lang-pill):is(:hover,:focus-visible,:active) {background:transparent!important;background-color:transparent!important;background-image:none!important;border:calc(2.05px / var(--okla-dz,1)) solid #dfe3e8!important;box-shadow:none!important;outline:0!important}
+ html body :is(.okla-cat-bar__chips > a:is(.is-active,.active,[aria-current],[aria-pressed="true"]),#okla-facets a.okla-chip.is-on,.okla-row-chips .okla-bt__chip.is-active,#okla-bought-together .okla-bt__chip.is-active,#okla-footer-links .okla-lang-pill.is-current) {border-color:#0859d8!important;color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font-weight:700!important}
+}
+
+/* one checkbox everywhere outside the checkout: a 20 px square, 5 px corners, the 2 px outline; ticked = our blue with a white tick.
+   The same look for the drawn boxes (filter panel, recommended rows); the filter panel's "Typ" choice shows a tick too, no dot */
+@layer okla-page-surfaces {
+ html body:not(.ordering-process,.in-kosik) input[type=checkbox]:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30) {-webkit-appearance:none!important;appearance:none!important;display:inline-block!important;position:relative!important;vertical-align:middle!important;cursor:pointer;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;flex:0 0 20px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:calc(2.05px / var(--okla-dz,1)) solid #b9c4d2!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;outline-offset:2px}
+ html body:not(.ordering-process,.in-kosik) input[type=checkbox]:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30):checked {border-color:#0859d8!important;background:#0859d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5.5 12.5 4.2 4.2L18.5 7.8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px 15px no-repeat!important}
+ html body:not(.ordering-process,.in-kosik) input[type=checkbox]:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30)::before,html body:not(.ordering-process,.in-kosik) input[type=checkbox]:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30)::after {content:none!important;display:none!important}
+ html body:not(.ordering-process,.in-kosik) #okla-facets .okla-fac-opt__box:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30) {width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;flex:0 0 20px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:calc(2.05px / var(--okla-dz,1)) solid #b9c4d2!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;outline-offset:2px}
+ html body:not(.ordering-process,.in-kosik) #okla-facets a.okla-fac-opt.is-on .okla-fac-opt__box:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30) {border-color:#0859d8!important;background:#0859d8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5.5 12.5 4.2 4.2L18.5 7.8' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px 15px no-repeat!important}
+ html body:not(.ordering-process,.in-kosik) #okla-facets .okla-fac-opt__box:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30)::after {content:none!important;display:none!important}
+ html body:not(.ordering-process,.in-kosik) .okla-dd .okla-dd__omark:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30) {width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;flex:0 0 20px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;border:calc(2.05px / var(--okla-dz,1)) solid #b9c4d2!important;border-radius:5px!important;background:transparent!important;box-shadow:none!important;outline-offset:2px;display:flex!important;align-items:center!important;justify-content:center!important;margin-left:6px!important}
+ html body:not(.ordering-process,.in-kosik) .okla-dd .okla-dd__opt.is-selected .okla-dd__omark:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30) {border-color:#0859d8!important;background:#0859d8!important}
+ html body:not(.ordering-process,.in-kosik) .okla-dd .okla-dd__omark:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30) svg {width:15px!important;height:15px!important}
+ /* the filter panel's price fields: no grey fill, the 2 px outline like every field */
+ html body:not(.ordering-process,.in-kosik) #okla-facets .okla-fac-price input:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30) {background:transparent!important;border:calc(2.05px / var(--okla-dz,1)) solid #dfe3e8!important;box-shadow:none!important}
+ html body:not(.ordering-process,.in-kosik) #okla-facets .okla-fac-price input:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30):focus {border-color:#0859d8!important}
 }

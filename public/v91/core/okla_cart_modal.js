@@ -184,7 +184,7 @@
    var pic=el('a','okla-cm__card-pic');pic.href=s.url;var im=el('img');im.src=s.image||'';im.alt='';im.loading='lazy';im.draggable=false;pic.appendChild(im);
    var nm=el('a','okla-cm__card-name',s.name);nm.href=s.url;
    var pr=el('div','okla-cm__card-price',money(num(s.price)));
-   var btn=el('button','okla-cm__card-btn');btn.type='button';btn.append(el('span','okla-cm__cart-ic'),el('span','','Do košíku'));
+   var btn=el('button','okla-cm__card-btn');btn.type='button';btn.append(el('span','','Do košíku'));
    btn.addEventListener('click',function(){addSuggestion(s,btn)});
    card.append(pic,nm,pr,btn);cards.append(card);
   });

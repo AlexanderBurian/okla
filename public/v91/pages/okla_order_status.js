@@ -76,7 +76,7 @@
  };
  var TL_STEPS=[
   ['orders','Objednáno','Potvrzení vám přijde e-mailem hned po objednání.'],
-  ['box','Zpracování','Zboží připravíme a zabalíme na našem skladu v Ostravě.'],
+  ['box','Zpracování','Zboží připravíme a zabalíme na našem skladu v Praze.'],
   ['truck','Expedováno','Odesíláme zpravidla do 24 hodin v pracovní dny. Číslo zásilky vám přijde e-mailem.'],
   ['home','Doručeno','Zásilku převezmete na výdejním místě nebo od kurýra.']
  ];
