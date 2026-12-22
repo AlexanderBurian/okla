@@ -79,7 +79,9 @@ html body #content .okla-picks__dots button:not(#okhb-a)::after{content:"";posit
  .okla-picks{--okla-picks-gap:12px}
  .okla-picks__track{display:flex;gap:var(--okla-picks-gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  .okla-picks__track::-webkit-scrollbar{display:none}
- html body #content .okla-picks .okla-pick:not(#okhb-a){flex:0 0 min(86%,425px);scroll-snap-align:start;border-radius:11px}
+ html body #content .okla-picks .okla-pick:not(#okhb-a){flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;border-radius:11px}
+ /* one card at a time, as wide as the navbar content; Flipper ONE turned to the side like on PC */
+ html body.type-index #content#content .banners-row #carousel .okla-pick--wide img.okla-pick__photo:not(#okhb-a){transform:rotate(-8deg)}
  .okla-pick:focus-visible{outline-offset:-3px}
  .okla-picks__dots{gap:8px;margin-top:10px}
  html body #content .okla-picks__dots button:not(#okhb-a){flex-basis:9px;width:9px;height:9px}
