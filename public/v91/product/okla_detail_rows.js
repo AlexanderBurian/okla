@@ -65,7 +65,7 @@
   var brand=me&&me.brand?take(c.all.filter(function(p){return p.brand===me.brand})):[];
   return [
    {id:'pair',title:'Hodí se k tomu',list:pair,after:'#description'},
-   {id:'also',title:'Zákazníci kupovali také',list:also,after:'#ok86-parameters'},
+   {id:'also',title:'Zákazníci kupovali také',list:also,after:'#ok97-review-block'},
    {id:'brand',title:me&&me.brand?'Další od značky '+me.brand:'',list:brand,after:'#manufacturerDescription'}
   ].filter(function(r){return r.title&&r.list.length>=MIN});
  }
