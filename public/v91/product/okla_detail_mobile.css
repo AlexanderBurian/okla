@@ -10,12 +10,7 @@
     padding-left: 16px !important; padding-right: 16px !important;
   }
 
-  /* 2. Related cards: the homepage mobile cart button (green, no border, centred, full width of the card) */
-  html body.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .p-tools.p-tools {
-    padding: 0 !important; margin: 0 !important; width: 100% !important; box-sizing: border-box !important; justify-content: center !important;
-  }
-
-  /* 3. Product page purchase button: green with black text, like the buy bar. Transitions are off, so the colour is not caught mid-change. */
+/* 3. Product page purchase button: green with black text, like the buy bar. Transitions are off, so the colour is not caught mid-change. */
   html body.ok89-detail.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary.ok99-native-primary {
     transition: none !important; background: var(--oks-blue,#0859d8) !important; background-color: var(--oks-blue,#0859d8) !important; border-color: var(--oks-blue,#0859d8) !important; color: #fff !important;
   }
@@ -41,33 +36,7 @@
   }
   html body.ok89-detail #header#header #okla-v61-header#okla-v61-header::after { content: none !important; display: none !important; }
 
-  /* 6. Purchase bar that appears after scrolling past the button: the same gradient as the header */
-
-  /* 7. Related cards: gold decorative stars (the homepage look) and a single cart icon */
-  html body.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .product .okv73-rating-stars { display: inline-flex !important; gap: 1px !important; }
-  html body.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .product .okv73-rating-stars svg {
-    display: block !important; fill: #ffd538 !important; stroke: #ffd538 !important; stroke-width: 1.2 !important;
-    width: 14px !important; height: 14px !important; flex: 0 0 14px !important;
-  }
-  html body.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .product .okv73-rating-caption { color: #7a8696 !important; font-size: 10px !important; }
-
-  /* 8. Related cards: one pictogram, the same as on the homepage. The three older icon scripts and the detail icon are hidden,
-        and the homepage icon (okv74) is styled the way the homepage styles it. */
-  html body.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .product .btn-cart.add-to-cart-button.add-to-cart-button svg.okv71-cart,
-  html body.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .product .btn-cart.add-to-cart-button.add-to-cart-button svg.okv72-cart,
-  html body.ok89-detail.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .product .btn-cart.add-to-cart-button.add-to-cart-button svg.ok89-cart.ok89-cart { display: none !important; }
-  html body.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .product .btn-cart.add-to-cart-button.add-to-cart-button svg.okv74-cart {
-    display: block !important; flex: 0 0 21px !important; width: 21px !important; height: 21px !important; min-width: 21px !important;
-    margin: 0 !important; padding: 0 !important; color: #5ba300 !important; fill: none !important; stroke: currentColor !important;
-    stroke-width: 2 !important; stroke-linecap: round !important; stroke-linejoin: round !important;
-  }
-  html body.ok89-detail.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .product .btn-cart.add-to-cart-button.add-to-cart-button svg.okv74-cart circle {
-    fill: none !important; stroke: currentColor !important; stroke-width: 2 !important;
-  }
-
-  /* 9. The whole header band, not only its inner part, uses the same gradient */
-
-  /* 10. The gradient stays only at the real top of the page. The bar that appears after scrolling (sticky header, shown or
+/* 10. The gradient stays only at the real top of the page. The bar that appears after scrolling (sticky header, shown or
          white states) and the purchase bar are plain white. */
   html.okla-m-stuck body.ok89-detail.ok89-detail #header#header #okla-v61-header#okla-v61-header,
   html body.ok89-detail.ok89-detail.okla-v65-white-header #header#header #okla-v61-header#okla-v61-header,

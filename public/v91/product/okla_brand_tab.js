@@ -72,16 +72,7 @@
   var live=window.oklaLiveCatalog;if(live&&live.ready)live.ready.then(fill,function(){});
   document.addEventListener('okla:catalog-updated',fill);
  }
- /* Shoptet's brand pages are switched off (/znacka/... answers 404), yet the product page still links to them
-    ("Značka: X" under the rating): those links lead to the brand's products in the search instead */
- function fixBrandLinks(){
-  [].slice.call(document.querySelectorAll('a[href^="/znacka/"],a[href*="okla.cz/znacka/"]')).forEach(function(a){
-   var n=(a.textContent||'').replace(/^\s*Značka:\s*/i,'').trim()||decodeURIComponent((a.getAttribute('href').split('/znacka/')[1]||'').replace(/\/.*$/,'').replace(/-/g,' '));
-   /* brand pages are on now: the native /znacka/ link stays */ void n;
-  });
- }
  function run(){
-  fixBrandLinks();
   var pane=document.getElementById('manufacturerDescription');if(!pane||pane.getAttribute('data-okla-brand'))return !!pane;
   var nameEl=document.querySelector('[data-testid="tabBrand"] .tab-manufacturer-name, .tab-manufacturer-name');
   var brand=nameEl?nameEl.textContent.trim():'';if(!brand)return true;

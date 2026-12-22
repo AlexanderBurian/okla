@@ -78,8 +78,6 @@ html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .hidden-links
 /* the description starts with its content (okla_detail_tabs.js marks the
    "Detailní popis produktu" caption and the repeated product name) */
 html body #content #description .okla-ptab-hidden-el{display:none!important}
-/* no separator line above "Mohlo by vás zajímat" */
-html body.ok89-detail #content .ok86-related:not(#okla-pt-a#okla-pt-b#okla-pt-c){border-top:0!important}
 /* with the name gone, the first content row needs no separator line above it */
 html body #content #description .okla-rich-intro.okla-ptab-hidden-el + .okla-editorial-row{border-top:0!important;padding-top:0!important}
 html body #content #description .okla-rich:has(> .okla-rich-intro.okla-ptab-hidden-el){padding-top:0!important}
@@ -400,7 +398,6 @@ html body #content#content .okla-ptabs:not(#opf1#opf2#opf3#opf4#opf5#opf6#opf7#o
 html body #content#content .okla-ptabs:not(#opf1#opf2#opf3#opf4#opf5#opf6#opf7#opf8#opf9#opf10#opf11#opf12#opf13#opf14#opf15#opf16#opf17#opf18#opf19#opf20#opf21#opf22) ul.p-detail-tabs > li.active > a,html body #content#content .okla-ptabs:not(#opf1#opf2#opf3#opf4#opf5#opf6#opf7#opf8#opf9#opf10#opf11#opf12#opf13#opf14#opf15#opf16#opf17#opf18#opf19#opf20#opf21#opf22) ul.p-detail-tabs.okla-ptab-sliding > li.active > a,html body #content#content .okla-ptabs:not(#opf1#opf2#opf3#opf4#opf5#opf6#opf7#opf8#opf9#opf10#opf11#opf12#opf13#opf14#opf15#opf16#opf17#opf18#opf19#opf20#opf21#opf22) ul.p-detail-tabs > li.active > a:hover{background:#fff!important;border-bottom-color:#fff!important}
 html body #content#content .okla-ptabs:not(#opf1#opf2#opf3#opf4#opf5#opf6#opf7#opf8#opf9#opf10#opf11#opf12#opf13#opf14#opf15#opf16#opf17#opf18#opf19#opf20#opf21#opf22) ul.p-detail-tabs > li.active > a::before{position:absolute!important;top:-1px!important;left:-1px!important;right:-1px!important;bottom:auto!important;width:auto!important;height:3px!important;margin:0!important;border:0!important;border-radius:0!important;background:var(--oks-blue,#0859d8)!important;transform:none!important;z-index:2!important;pointer-events:none!important}
 }
-
 
 /* PC: tabs like the checkout steps of a big Czech shop - a light grey strip with the tab names spread evenly across it;
    the open tab is a white card with rounded top corners that grows out of the white content below. The white card is the

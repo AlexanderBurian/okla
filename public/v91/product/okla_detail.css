@@ -78,10 +78,6 @@ html body.ok89-detail #content .p-detail .okla-product-compact-actions .okla-pro
 html body.ok89-detail #content .p-detail .okla-product-action--ask .okla-product-action__icon{-webkit-mask-image:url("../img/icons/product-tool-ask-reference.svg")!important;mask-image:url("../img/icons/product-tool-ask-reference.svg")!important}
 html body.ok89-detail #content .p-detail .okla-product-action--watch .okla-product-action__icon{-webkit-mask-image:url("../img/icons/product-tool-watch-reference.svg")!important;mask-image:url("../img/icons/product-tool-watch-reference.svg")!important}
 
-/* 6c. Product-page slider cards use the homepage slider classes; unavailable button is grey and disabled. */
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart.ok97-unavailable,html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart:disabled{background:#cdd2da!important;border-color:#cdd2da!important;color:#6B7280!important;cursor:not-allowed!important;opacity:1!important}
-/* 6g. Cart button in the product slider: same as homepage (icon comes from the button background; the inline SVG stays hidden). */
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards) .btn-cart svg.ok89-cart{display:none!important}
 /* 7. Actual Shoptet native tabs; the list itself is styled to avoid wrapper-name mismatch. */
 html body.ok89-detail #content :is(.p-detail-tabs-wrapper,.p-details-tabs-wrapper){display:block!important;box-sizing:border-box!important;position:relative!important;float:none!important;min-width:0!important;margin:40px 0 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
 html body.ok89-detail #content :is(.p-detail-tabs-wrapper,.p-details-tabs-wrapper) :is(.row,.shp-tabs-holder,.shp-tabs-row){box-sizing:border-box!important;float:none!important;max-width:100%!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:transparent!important}
@@ -116,9 +112,6 @@ html body.ok89-detail #content .ok97-native-reviews :is(.vote-header,.vote-summa
  html body.ok89-detail #content .ok97-review-action{border-top:1px solid #d7deea!important}
  html body.ok89-detail #content .ok97-review-score>strong{font-size:44px!important}
 }
-/* 9. Related slider, same card geometry as homepage but isolated. */
-html body.ok89-detail #content .ok86-related{box-sizing:border-box!important;position:relative!important;width:100%!important;min-width:0!important;margin:40px 0 0!important;padding:32px 0 20px!important;background:#fff!important}
-html body.ok89-detail #content .ok86-related h2{margin:0 0 20px!important;font:700 22px/1.4 var(--okd-font)!important}
 /* Responsive: tablet displays 3 related cards, mobile 2; mobile CTA full width. */
 @media(max-width:991px){
  html body.ok89-detail #content .p-detail .row.product-top.ok86-grid{display:flex!important;flex-direction:column!important;gap:20px!important}
@@ -129,44 +122,23 @@ html body.ok89-detail #content .ok86-related h2{margin:0 0 20px!important;font:7
  html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity{align-self:flex-start!important;flex:0 0 52px!important}
  html body.ok89-detail #content .p-detail .p-detail-inner-header .ok86-model{white-space:normal!important}
  html body.ok89-detail #content .shp-tabs-row{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important}
- 
- 
- 
+
 }
 @media(max-width:375px){
  html body.ok89-detail #content .p-detail{padding:12px!important}
- 
- 
+
 }
 /* V99 fixed-size graphic painted by CSS, never a DOM SVG with inherited huge dimensions. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.ok99-native-primary .ok99-cart-graphic{font-size:0!important;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M3%204h2.5l2%2010.6h10.1L21%207.5H6%20M10%2020h.01%20M18%2020h.01%27%20fill%3D%27none%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:18px 18px!important}
 /* 8. Final overrides (appended last so they win over the sections above).
    8a. Tab baseline runs the full width of the product card; the tab row keeps the 24px inset so tabs stay aligned with the content. */
 html body.ok89-detail #content .p-detail-tabs-wrapper,html body.ok89-detail #content .p-details-tabs-wrapper{margin-left:-24px!important;margin-right:-24px!important;width:calc(100% + 48px)!important;max-width:none!important}
-/* 8b. Product slider card = homepage card (measured at 1440 px): 12px grey rating line, 172px image box, red-navy 20px price box 144x46,
-   bordered 14px cart button. The homepage hides the short text and the product code on cards, so the product slider does too. */
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .p>a.image{height:172px!important;max-height:172px!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .ratings-wrapper{font:400 12px/1.4 var(--okd-font)!important;color:#888!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .price-final,html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .price-final *{color:#0d356b!important;font:800 20px/1.2 var(--okd-font)!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .price-final{width:144px!important;height:46px!important;margin:0 auto!important;padding:0 4px!important;background:transparent!important;text-align:center!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .btn-cart{font:600 14px/1.2 var(--okd-font)!important;color:#0642A1!important;border:1px solid var(--oks-blue,#0859d8)!important;border-radius:6px!important;padding:6px 12px!important;background-color:#fff!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product :is(.p-desc,.p-code){display:none!important}
-/* 8c. Cart button border and label colour exactly as the homepage button (#0642A1), stronger selector than the homepage hover/focus rules. */
 /* 8d. One separator between the rating block and the carousel: the review block no longer draws its own bottom line (the carousel draws its top line). */
 html body.ok89-detail #content .ok97-review-block{border-bottom:0!important}
 /* 8e. Tabs as on Alza: unselected tabs sit on a light grey box, the selected one stays white with the blue top bar. */
 html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:#eef0f3!important;border-color:var(--oks-line,#e6ebf2)!important}
-/* 8g. Product slider card = homepage card: padding, radius and gold decorative stars. */
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .p{padding:12px 13px 24px!important;border-radius:10px!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .ok89-decor-stars{display:inline-flex!important;align-items:center!important;gap:2px!important;color:#ffd538!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track:not(.okla-cards)>.product .ok89-decor-stars svg{display:block!important;width:13px!important;height:13px!important;fill:currentColor!important;stroke:none!important}
 /* 8h. Tabs: the blue bar is an inset shadow, not a border, so its ends are square (no mitred corners); unselected tabs have no top line. */
 html body.ok89-detail #content ul.p-detail-tabs>li.active{border-top:0!important;}
-/* 8i. Slider width as on homepage (its container is 1010 px on desktop, so the cards keep the homepage size). */
-html body.ok89-detail #content .ok86-related{max-width:1111px!important;margin-left:auto!important;margin-right:auto!important}
-/* 8j. Cart button hover exactly as homepage. */
-/* 8k. Desktop: five cards in a row, exactly as the homepage (the loader counts visible cards as items-1, which gives four for five records). */
-/* 8l. Less space above the product sheet: the breadcrumb row on product pages is 28 px high instead of 51 px. */
 /* 8m. Original breadcrumb arrows (1 px diagonal pseudo-lines on each link) are hidden on product pages; the single › separator stays. */
 html body.ok89-detail .breadcrumbs a::before,html body.ok89-detail .breadcrumbs a::after{display:none!important;content:none!important}
 /* 8n. Blue top bar of the product sheet: a flat 4 px bar drawn inside the rounded sheet, so its underside stays straight.
@@ -185,11 +157,6 @@ html body.ok89-detail #content .p-detail-inner-header [class*="close-after"]::af
 html body.ok89-detail #content .p-detail-tabs-wrapper,html body.ok89-detail #content .p-details-tabs-wrapper{margin-left:-44px!important;margin-right:-44px!important;width:calc(100% + 88px)!important}
 }
 html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){border-top:1px solid var(--oks-line,#e6ebf2)!important;box-shadow:none!important}
-/* 8r. Product slider, option B: full width of the product sheet, card size exactly as homepage (186 px), six cards spread evenly across the row. */
-@media(min-width:992px){
-html body.ok89-detail #content .ok86-related{max-width:none!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track{--okla-card-width:186px!important;justify-content:space-between!important}
-}
 /* 8s. Tabs as on Alza: 44 px tall, 15 px dark-grey labels with 16 px side padding, solid home icon, 4 px gaps. */
 html body.ok89-detail #content ul.p-detail-tabs>li>a{padding:0 16px!important;color:#333336!important}
 html body.ok89-detail #content .ok99-tab-house{font-weight:700!important;color:#333336!important}
@@ -206,19 +173,9 @@ html body.ok89-detail #content ul.p-detail-tabs>li{border-radius:0!important}
 html body.ok89-detail #content ul.p-detail-tabs>li>a{height:41px!important;min-height:41px!important;font:400 15px/41px var(--okd-font)!important}
 /* 8w. Blue cap on the selected tab: drawn on the tab link (the link covers the list item, so a shadow on the item was hidden). Inset, so the tab does not get taller. */
 html body.ok89-detail #content ul.p-detail-tabs>li.active{box-shadow:none!important}
-/* 8y. Cart button hover in the product slider: background var(--oks-soft,#d9e4f9), outline and text the same colour var(--oks-soft-ink,#063f99) (identical outline and content), label included. background-color only, so the cart icon image stays. */
 /* 8aa. Selected tab: blue cap 1 px wider on each side than the tab, shown at once (no transition). */
 html body.ok89-detail #content ul.p-detail-tabs>li,html body.ok89-detail #content ul.p-detail-tabs>li>a{transition:none!important}
 html body.ok89-detail #content ul.p-detail-tabs>li.active::before{content:""!important;display:block!important;position:absolute!important;top:0!important;left:-1px!important;right:-1px!important;height:3px!important;background:#1D54AA!important;z-index:3!important}
-/* 8ab. Product slider cart button: icon and label centred together; the icon is a mask filled with the button text colour, so icon, label and outline share one colour on hover. */
-/* 8ac. Product slider cart button copied from the homepage: the same filled cart glyph (drawn as a mask in the button colour), 6 px from the label, whole group centred. Outline, glyph and label share the hover colour. */
-/* 8ad. Cart button: outline and content change together and at once. The homepage button animates border and background over 0.18 s (the text does not), and its keyboard focus state uses a lighter outline; both are overridden here. */
-/* 8ae. Cart button hover as in the reference screenshot: light blue fill, outline in the same light blue (no dark frame), label and cart glyph dark blue #0642a1. */
-/* 8af. Cart button hover is instant: no transition on the button, its label, its glyph, or the card that contains it. */
-/* 8ai. Cart button normal state: original dark outline #0642A1, label #0642a1. Card hover is left to the homepage rule (light blue, as on homepage). */
-/* 8ak. Hovering the product card does not change the cart button: it keeps its normal look. Only hovering the button itself changes it (8ae/8y). */
-/* 8am. Cart button transition as on homepage: background and outline fade over 0.18 s; the label and glyph change at once, as on homepage. */
-/* 8an. Buy box rhythm after Alza (more air between the blocks). Only the right-hand purchase column changes. */
 /* 8ao. Quantity stepper: the + and − signs are visible again (they were hidden by the native sign spans), same colour as the stepper arrows. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart .quantity>:is(button.increase,button.decrease) :is(.increase__sign,.decrease__sign){display:inline-block!important;font:400 22px/1 var(--okd-font)!important;color:#7a8696!important}
 /* 8ap. Mobile: the product content keeps the 16 px side gutters (the title and buy box were touching the screen edges). */
@@ -270,16 +227,10 @@ html body.ok89-detail #content .p-detail .p-main-image img{width:100%!important;
 /* 8ba. Icon row: more air above it (from the CTA), less air between each icon and its label. */
 html body.ok89-detail #content .p-detail .p-info-wrapper .link-icons{margin-top:16px!important}
 html body.ok89-detail #content .p-detail .p-info-wrapper .link-icons .link-icon{gap:6px!important}
-/* 8bb. "Mohlo by vás zajímat": five cards on desktop with the same 24 px gap as the homepage slider. The card width was not tied to the track, so the last visible card ran into the edge of the viewport. */
-@media(min-width:992px){
-html body.ok89-detail #content .ok86-related .okla-slider-track{gap:24px!important}
-html body.ok89-detail #content .ok86-related .okla-slider-track>.product{flex:0 0 calc((100% - 96px)/5)!important;width:calc((100% - 96px)/5)!important;max-width:none!important;min-width:0!important}
-}
 /* 8bc. The product sheet has the same top bar and corners as the homepage: a 6 px var(--oks-soft-ink,#063f99) bar, radius 6 px and the same shadow.
    The bar is an inset shadow, not a border: a 6 px top border with a 6 px radius leaves square inner corners, so the bar stuck out past the white. */
 html body.ok89-detail #content-wrapper{border-top:6px solid var(--oks-soft-ink,#0642a1)!important;border-radius:6px!important;overflow:hidden!important;background-color:#fff!important;background-image:none!important;box-shadow:rgba(0,25,65,.11) 0px 0px 10px 0px!important}
 html body.ok89-detail #content-wrapper::before{display:none!important}
-/* 8bd. The breadcrumb row has a 1 px grey bottom border that ran across the top of the sheet. The homepage has no breadcrumb, so the line goes on this page. */
 /* 8bd. Buy button: the shop's green with black text (like the other green buttons) and about 240 px wide instead of stretched across the buy box. */
 @media(min-width:992px){
 html body.ok89-detail #content .p-detail .p-info-wrapper .add-to-cart button.add-to-cart-button.btn-conversion.ok99-native-primary{background:var(--okd-green)!important;border-color:var(--okd-green)!important;color:var(--okd-green-ink)!important;max-width:100%!important}
@@ -320,27 +271,3 @@ html body.type-product #content .p-detail .availability-value{
 #ok86-parameters table.detail-parameters th{width:32%;color:#6e6e6e;font-weight:400}
 #ok86-parameters table.detail-parameters td{color:#1d1d1f;font-weight:400}
 #ok86-parameters table.detail-parameters .row-header-label-colon{display:none}
-/* "Mohlo by vás zajímat": two rows of products, tighter space above the heading and below the slider */
-html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c){margin-top:12px!important;padding-top:4px!important;padding-bottom:0!important}
-html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c)>.okla-slider-heading{margin-top:0!important;margin-bottom:10px!important}
-html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c)>.okla-slider-shell{margin-bottom:0!important}
-/* room under the cards for the hover frame (.p::after reaches 28px below the card; the viewport clips) */
-html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-viewport{padding:22px 14px 46px!important}
-html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-track{padding-bottom:0!important}
-/* phones: the two rows are real sliders too (the site turns sliders into a 2-column grid on phones; not here) -
-   two cards in view per row, swipe or the arrows move them */
-@media (max-width:767px){
-  html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell{position:relative!important}
-  html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell .okla-slider-viewport{overflow:hidden!important;padding:14px 6px 14px!important}
-  html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell .products.products-block.okla-slider-track{
-    display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:12px!important;width:100%!important;align-items:stretch!important;
-  }
-  html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell .products.products-block.okla-slider-track>.product{
-    /* display: the phone grid hides cards 5+ ("Zobrazit další"); in a slider every card takes part */
-    display:block!important;flex:0 0 var(--okla-card-width,calc((100% - 12px)/2))!important;width:var(--okla-card-width,calc((100% - 12px)/2))!important;max-width:none!important;
-  }
-  html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell>.okla-slider-controls{
-    display:flex!important;position:absolute!important;inset:0 -14px!important;align-items:center!important;justify-content:space-between!important;pointer-events:none!important;z-index:30!important;
-  }
-  html body.ok89-detail #content#content .ok86-related:not(#okr-a#okr-b#okr-c) .okla-slider-shell>.okla-slider-controls>button{pointer-events:auto!important;width:30px!important;height:48px!important}
-}

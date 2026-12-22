@@ -23,7 +23,7 @@
 #okla-cat-more .okla-catmore__arrow--next{right:-14px}
 #okla-cat-more .okla-catmore__arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #okla-cat-more .okla-catmore__slider.is-static .okla-catmore__arrow{display:none!important}
-#okla-cat-more .okla-catmore__products-slot .okla-catmore__title:not(#ocm-a#ocm-b#ocm-c#ocm-d){margin:0 0 14px}
+
 @media(max-width:767px){
   #okla-cat-more:not(#ocm-a#ocm-b#ocm-c#ocm-d){margin-top:28px}
   #okla-cat-more .okla-catmore__title:not(#ocm-a#ocm-b#ocm-c#ocm-d){font-size:19px}
@@ -48,7 +48,7 @@
      no best sellers band, the band's own 32 px above and under it when there is one */
   html body.type-category #content .category-top:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){padding-bottom:0!important;margin-bottom:0!important}
   html body.type-category #content .category-top+.category-content-wrapper:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){margin-top:32px!important}
-  html body.type-category #content #okla-cat-feature+.category-content-wrapper:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){margin-top:32px!important}
+
 }
 
 /* PC: the left column inside the content's white island, as on the big shops - one white surface, a thin line between the column and the listing. The column has no boxes of its own: "Kategorie" a navy bar,

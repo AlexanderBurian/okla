@@ -2,9 +2,7 @@
    1. other categories picked at random - the same tiles with a product photo as the category's own subcategories
       (okla_subcats: names from the shop's menu, photos from their products);
    2. the shop's articles (window.oklaArticles reads Shoptet's own article list) in a slider of same-size cards,
-      "Více článků" to the magazine; the ones that fit the category come first;
-   3. a row of products picked at random from other categories - the shop's own cards in the homepage's endless slider
-      (window.__oklaSliderFor).
+      "Více článků" to the magazine; the ones that fit the category come first.
    Built once the visitor comes near the end of the listing; kept in place when the shop draws the content anew. */
 (function(){
  'use strict';
@@ -149,12 +147,6 @@
   });
  }
 
- /* 3. products from other categories */
- function products(sec){
-  /* no product carousels on the site any more (the owner's wish, 2026-12) */
-  return;
- }
-
  function place(sec){
   var lc=document.querySelector('#content .listingControls');
   var anchor=lc||document.querySelector('#content #products');
@@ -167,10 +159,10 @@
   if(!document.querySelector('#content .category-content-wrapper')||!document.querySelector('#content #products'))return false;
   if(!document.querySelector('#navigation .menu-level-1'))return false;
   var sec=el('section','okla-catmore');sec.id='okla-cat-more';sec.setAttribute('aria-label','Další z obchodu');
-  sec.append(el('div','okla-catmore__tiles-slot'),el('div','okla-catmore__news-slot'),el('div','okla-catmore__products-slot'));
+  sec.append(el('div','okla-catmore__tiles-slot'),el('div','okla-catmore__news-slot'));
   if(!place(sec))return false;
   var started=false;
-  function start(){if(started)return;started=true;tiles(sec);articles(sec);products(sec)}
+  function start(){if(started)return;started=true;tiles(sec);articles(sec)}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();start()}},{rootMargin:'900px 0px'});io.observe(sec)}
   else setTimeout(start,2000);
   var content=document.getElementById('content');
