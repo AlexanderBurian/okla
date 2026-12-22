@@ -43,7 +43,7 @@
   ['env',/vlhkom[eě]r|anemometr|hlukom[eě]r|luxmetr|d[aá]lkom[eě]r|teplom[eě]r/],
   ['elec',/multimetr|lcr|fnirsi|habotest|osciloskop|pinzet|tester/],
   ['env',/benetech|aneng|wintact|mestek|tasi|m[eě][rř][ií]tko|m[eě][rř]ic[ií]/],
-  ['maker',/lilygo|m5stack|waveshare|esp32|lafvin|cardputer|fabgl|v[yý]vojov|multitool/]
+  ['maker',/lilygo|m5stack|waveshare|esp32|elegoo|cardputer|fabgl|v[yý]vojov|multitool/]
  ];
  /* which topics fit with which, in the order they are offered */
  var NEAR={flipper:['flipper','maker'],maker:['maker','elec'],elec:['elec','inspect','maker'],env:['env','water'],water:['water','env'],

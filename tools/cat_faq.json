@@ -84,14 +84,14 @@
  ["Kam se vejde kamera o průměru 5,5 mm?", "Do dutin ve stěně, pod podlahovou lištu, do menších trubek nebo otvorem po zapalovací svíčce do válce motoru."]
 ],
 "721": [
- ["Potřebuji k vývojové desce zkušenosti s programováním?", "Na začátek stačí základy. Desky ESP32 se programují v Arduino IDE, PlatformIO nebo MicroPythonu a k většině existují hotové příklady. Pro úplné začátečníky je nejlepší startovací sada LAFVIN."],
+ ["Potřebuji k vývojové desce zkušenosti s programováním?", "Na začátek stačí základy. Desky ESP32 se programují v Arduino IDE, PlatformIO nebo MicroPythonu a k většině existují hotové příklady. Pro úplné začátečníky je nejlepší startovací sada ELEGOO."],
  ["Co je ESP32?", "Mikrokontrolér s Wi-Fi a Bluetooth LE. Je levný, výkonný a má velkou komunitu, proto na něm stojí většina desek M5Stack a LILYGO."],
  ["Jaký je rozdíl mezi deskou a kapesním počítačem?", "Holá deska se připojuje k vlastní elektronice. Kapesní počítače jako M5Stack Cardputer nebo LILYGO T-Deck mají displej, klávesnici a baterii, takže je můžete rovnou používat."],
  ["Co je LoRa a Meshtastic?", "LoRa je rádio na velkou vzdálenost s malou spotřebou. Meshtastic na něm staví síť, ve které si posíláte zprávy bez mobilního signálu a internetu. V Česku se používá pásmo 868 MHz."],
  ["Je součástí kabel USB-C?", "Co je v balení, uvádíme u každého produktu. Na nahrávání programů potřebujete datový kabel USB-C, ne jen nabíjecí."]
 ],
 "776": [
- ["Kterou ESP32 desku vybrat na začátek?", "Pro úplné začátky startovací sadu LAFVIN ESP32-S3 se součástkami a návody. Pokud chcete rovnou displej, sáhněte po LILYGO T-Display S3 AMOLED nebo M5Stack StickS3."],
+ ["Kterou ESP32 desku vybrat na začátek?", "Pro úplné začátky startovací sadu ELEGOO ESP-32 se součástkami a návody. Pokud chcete rovnou displej, sáhněte po LILYGO T-Display S3 AMOLED nebo M5Stack StickS3."],
  ["Jaký je rozdíl mezi ESP32-S3, C3 a C6?", "ESP32-S3 je výkonnější dvoujádro s podporou displejů a USB. C3 je úsporná jednojádrová varianta. C6 má navíc Wi-Fi 6 a rádio pro Zigbee a Thread. Všechny mají Wi-Fi jen v pásmu 2,4 GHz."],
  ["V čem se desky programují?", "V Arduino IDE, ESP-IDF, PlatformIO nebo MicroPythonu. M5Stack má navíc vizuální prostředí UiFlow2, kde se program skládá z bloků."],
  ["Mohu desku napájet z baterie?", "Desky jako LILYGO T-Display S3 mají konektor na Li-Po článek a nabíjení. U ostatních záleží na modelu, napájení najdete u parametrů produktu."]

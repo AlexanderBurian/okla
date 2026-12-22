@@ -14,7 +14,7 @@
  if(!HOME&&!CAT&&!ABOUT)return;
  var brands=[
   ['ANENG','aneng.svg'],['Benetech','benetech.png'],['Flipper Devices','flipper.svg'],
-  ['HABOTEST','habotest.svg'],['LAFVIN','lafvin.png'],['LILYGO','lilygo-wordmark.webp'],
+  ['HABOTEST','habotest.svg'],['ELEGOO','elegoo.png'],['LILYGO','lilygo-wordmark.webp'],
   ['M5Stack','m5stack.svg'],['TASI','tasi.png'],['WANBO','wanbo.png'],
   ['Waveshare','waveshare.png'],['WINTACT','wintact.jpg'],['YESIDO','yesido.png']
  ];
