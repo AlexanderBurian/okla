@@ -51,10 +51,16 @@
   var dt=q('.delivery-time',w)||q('.p-detail .delivery-time'),dtext=dt?(dt.textContent||'').replace(/\s+/g,' ').trim():'';
   /* the delivery time of the product (Shoptet), else the shop's usual one, and the return period, as the shop states
      them in Shoptet (okla_shop_info.js: the promises "Doručení" and "Vrácení zboží") */
-  var S=window.oklaShopInfo,esc=function(s){return String(s||'').replace(/[<&]/g,'')},usual=S?S.fact('Doručení'):'',back=S?S.fact('Vrácení'):'';
+  var S=window.oklaShopInfo,esc=function(s){return String(s||'').replace(/[<&]/g,'')};
   if(/\d/.test(dtext))row(picto('doprava-auto'),'Můžeme doručit do <strong>'+esc(dtext)+'</strong>','/doprava-a-platba/','Možnosti doručení');
-  else if(usual)row(picto('doprava-auto'),'Doručení <strong>'+esc(usual)+'</strong>','/doprava-a-platba/','Možnosti doručení');
-  if(back)row(picto('vraceni-sipky'),'Vrácení '+esc(back)+' bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
+  function shopRows(){
+   var usual=S?S.fact('Doručení'):'',back=S?S.fact('Vrácení'):'';
+   if(!/\d/.test(dtext)&&usual)row(picto('doprava-auto'),'Doručení <strong>'+esc(usual)+'</strong>','/doprava-a-platba/','Možnosti doručení');
+   if(back)row(picto('vraceni-sipky'),'Vrácení '+esc(back)+' bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
+   return !!(usual||back);
+  }
+  /* not read yet (the first page of a visit): the rows come as soon as the texts are there */
+  if(!shopRows()&&S)S().then(function(v){if(v)shopRows()});
   box.appendChild(rows);
   /* "(>5 ks)" reads as "> 5 ks" */
   var amt=q('.availability-amount',avail);

@@ -69,4 +69,6 @@
  Object.keys(CUT).forEach(function(k){var n=k.split('-')[0];if(!CUT[n])CUT[n]=CUT[k]});
  get.cut=function(u){var m=String(u||'').match(/\/user\/shop\/[^/]+\/((\d+)(?:-\d+)?)_/);return (m&&(CUT[m[1]]||CUT[m[2]]))||''};
  window.oklaShopInfo=get;
+ /* read at once, so the texts are there when the page's modules ask for them (fact() answers only from what is read) */
+ if(!now())get();
 })();
