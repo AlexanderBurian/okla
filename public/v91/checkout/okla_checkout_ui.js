@@ -212,62 +212,6 @@
  /* The parcel walks slowly, one step at a time, to the current step: from the step the shopper came from, so it walks back
     when they go back, and from the first step otherwise. It walks again when the browser restores the page with Back.
     Each stop is the measured centre of its step, so the box sits centred on it. */
- function addParcel(){
-  var ol=document.querySelector('.cart-header');
-  if(!ol||ol.querySelector('.okla-parcel'))return;
-  var steps=Array.prototype.filter.call(ol.children,function(li){return li.classList.contains('step')});
-  if(steps.length<3)return;
-  var idx=document.body.classList.contains('in-krok-2')?2:(document.body.classList.contains('in-krok-1')?1:0);
-  var box=document.createElement('div');
-  box.className='okla-parcel';
-  box.setAttribute('aria-hidden','true');
-  box.innerHTML='<svg viewBox="0 0 48 48"><path d="M24 5 42 14 24 23 6 14Z" fill="#ebc996"/><path d="M6 14 24 23V43L6 34Z" fill="#cf9a5f"/><path d="M42 14 24 23V43L42 34Z" fill="#b8814a"/><path d="M17.2 8.4 35.2 17.4 30.8 19.6 12.8 10.6Z" fill="#f6e6c6"/><path d="M30.8 19.6 35.2 17.4V24.4L30.8 26.6Z" fill="#e3c99d"/><path d="M10 27.5 17 31V35.2L10 31.7Z" fill="#fbf3e3"/><path d="M6 14 24 23 42 14" fill="none" stroke="#f4dcb2" stroke-width=".8" stroke-linejoin="round"/><path d="M24 23V43" stroke="#9a6a38" stroke-width=".8"/></svg>';
-  var stops,segs,from=0;
-  /* The stops are the measured centres of the steps; the track and the parcel read one position, so they always move together. */
-  function layout(){
-   stops=steps.map(function(li){return li.offsetLeft+li.offsetWidth/2});
-   segs=[];
-   var dir=idx>=from?1:-1;
-   for(var k=from,n=0;k!==idx;k+=dir,n++){segs.push({from:stops[k],to:stops[k+dir],start:400+n*2600})}
-   ol.style.setProperty('--x1',stops[0]+'px');
-   ol.style.setProperty('--x3',stops[2]+'px');
-  }
-  var DUR=2400;
-  function ease(p){return p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2}
-  /* The position at time t (ms): each step is one eased move of DUR ms, one after another. */
-  function place(t){
-   var v=stops[from];
-   for(var s=0;s<segs.length;s++){
-    var g=segs[s];
-    if(t<g.start){v=g.from;break}
-    var p=Math.min(1,(t-g.start)/DUR);
-    v=g.from+(g.to-g.from)*ease(p);
-    if(p<1)break;
-   }
-   ol.style.setProperty('--pos',v+'px');
-   return t>=(segs.length?segs[segs.length-1].start+DUR:0);
-  }
-  ol.appendChild(box);
-  box.getBoundingClientRect();
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var run=0;
-  /* One walk from the step the shopper came from; a newer walk stops an older one. */
-  function walk(){
-   var last=-1;
-   try{last=parseInt(sessionStorage.getItem('okla-step'),10)}catch(e){}
-   try{sessionStorage.setItem('okla-step',String(idx))}catch(e){}
-   from=(last>=0&&last<=2&&last!==idx)?last:0;
-   /* Measured after the layout is forced, so the stops are the real step centres. */
-   layout();
-   ol.style.setProperty('--pos',stops[from]+'px');
-   if(reduce){place(Infinity);return}
-   var me=++run,t0=Date.now();
-   (function tick(){if(me===run&&!place(Date.now()-t0))setTimeout(tick,16)})();
-  }
-  walk();
-  window.addEventListener('pageshow',function(e){if(e.persisted)walk()});
-  window.addEventListener('resize',function(){layout();place(Infinity)});
- }
 
  /* On the delivery step only Zásilkovna is offered; a hidden method that was selected moves the choice to Zásilkovna. */
  function keepOnlyZasilkovna(){

@@ -170,7 +170,6 @@
   all.slice().sort(function(a,b){return num(a.price)-num(b.price)}).forEach(push);
   return out.slice(0,8);
  }
- function stars(){var s=el('span','okla-cm__stars');s.setAttribute('aria-hidden','true');for(var i=0;i<5;i++)s.appendChild(icon('M12 3.5l2.6 5.3 5.9.9-4.25 4.15 1 5.85L12 16.9l-5.25 2.8 1-5.85L3.5 9.7l5.9-.9z'));return s}
  function renderCards(cur){
   var cards=refs.cards;cards.textContent='';
   var l=suggestions(cur);refs.more.style.display=l.length?'':'none';

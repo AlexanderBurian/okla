@@ -60,7 +60,6 @@
   if((img.complete&&img.naturalWidth)||(c&&c.box))fit(img);
   else if(!img.__oklaFitWait){img.__oklaFitWait=1;if(local(src))img.classList.add('okla-fit-wait');img.addEventListener('load',function(){img.__oklaFitWait=0;fit(img)},{once:true});img.addEventListener('error',function(){img.classList.remove('okla-fit-wait')},{once:true})}
  })}
- function soon(){if(!t)t=setTimeout(run,60)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
  window.addEventListener('load',run);
  if(window.MutationObserver)new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var n=ms[i].target;if(n.nodeType===1&&(n.tagName==='IMG'||n.querySelector&&n.querySelector('img'))&&n.closest&&n.closest('.okla-dd,.okla-dbb')){run();return}}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});

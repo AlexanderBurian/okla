@@ -11,7 +11,6 @@
  if(window.__oklaHomeDealsV1)return;window.__oklaHomeDealsV1=true;
  if(location.pathname!=='/'&&location.pathname!=='')return;
  function kc(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
- function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  /* a node as another element (attributes and children kept) */
  function swap(n,tag){var e=document.createElement(tag);for(var i=0;i<n.attributes.length;i++)e.setAttribute(n.attributes[i].name,n.attributes[i].value);while(n.firstChild)e.appendChild(n.firstChild);n.parentNode.replaceChild(e,n);return e}
  function adoptDeals(sec){

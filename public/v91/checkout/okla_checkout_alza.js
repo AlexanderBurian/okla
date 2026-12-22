@@ -51,7 +51,6 @@
  }
 
 
- function money(n){return new Intl.NumberFormat('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' Kč'}
  function amountOf(text){var v=parseFloat(String(text||'').replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'));return isFinite(v)?v:NaN}
 
  /* Cart (Alza): under the items, "Využít slevový / dárkový poukaz" on the left

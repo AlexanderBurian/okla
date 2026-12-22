@@ -70,13 +70,6 @@
    });
    dots.forEach(function(d,k){d.setAttribute('aria-current',k===cur?'true':'false')});
   }
-  function step(d){
-   var list=shown();
-   if(!list.length)return;
-   var p=list.indexOf(cur);
-   p=(p<0)?0:(p+d+list.length)%list.length;
-   set(list[p]);
-  }
   /* Autoplay is off: the banner only changes when the visitor uses the dots or swipes. */
   function restart(){
    clearInterval(timer);

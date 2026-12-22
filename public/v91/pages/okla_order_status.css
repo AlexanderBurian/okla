@@ -109,8 +109,8 @@ html body .okla-os-rk__link:hover{text-decoration:underline}
 html body .okla-os-rk__link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* ---- Empty / help note ---- */
-html body .okla-os-note{margin:18px 2px 0;font-size:13px;color:#66758a;line-height:1.5}
-html body .okla-os-note a{color:var(--oks-blue,#0859d8);font-weight:600;text-decoration:underline}
+
+
 
 /* ---- Mobile: vertical timeline ---- */
 @media(max-width:720px){

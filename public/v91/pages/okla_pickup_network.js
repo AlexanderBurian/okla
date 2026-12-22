@@ -82,7 +82,6 @@
   ext:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"/></svg>'
  };
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
  function getJSON(u){return fetch(u,{credentials:'same-origin',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){if(!j||j.code!==200||!j.payload)throw new Error('payload');return j.payload})}
  function addr(p){return [p.address,[p.zipCode,p.city].filter(Boolean).join(' ')].filter(Boolean).join(', ')}
  function round100(n){return n>=1000?(Math.floor(n/100)*100).toLocaleString(LANG==='en'?'en-GB':LANG==='hu'?'hu-HU':'cs-CZ'):String(n)}

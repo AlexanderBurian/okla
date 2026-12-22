@@ -15,7 +15,6 @@
  /* the shop's categories with at least four products, from the shared list (okla_live_catalog.js: the menu's
     categories with their current product counts) */
  function cats(){return typeof window.__oklaChipCats==='function'?window.__oklaChipCats(4).slice(0,8):[]}
- function norm(t){return String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
  /* real product cards of a shop page, cached 10 minutes (same key and format as the product page's rows) */
  function liveCards(path){
   var key='okla-related:'+path,cached=null;

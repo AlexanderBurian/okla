@@ -41,10 +41,6 @@
     var txt = Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     return currency && currency.symbolLeft ? sym + ' ' + txt : txt + ' ' + sym;
   }
-  function amount(text) {
-    var m = String(text || '').replace(/\s+/g, ' ').match(/(\d[\d\s .]*(?:,\d+)?)/);
-    return m ? parseFloat(m[1].replace(/[\s .]/g, '').replace(',', '.')) : NaN;
-  }
 
   /* Shoptet's delivery note: a number = still to go, "zdarma!" without one = reached */
   function leftFromNote(node) {
@@ -57,13 +53,6 @@
 
   /* the goods in the cart: the total the cart shows (it follows every change of amount at once), or Shoptet's total
      without delivery and payment */
-  function goodsTotal(ci) {
-    var shown = document.querySelector('.okla-cart-summary__row--goods .okla-cart-summary__val, .okla-goods-total-price [data-testid="recapItemTotalPrice"]');
-    var n = shown ? amount(shown.textContent) : NaN;
-    if (isFinite(n)) return n;
-    var g = ci && ci.info && ci.info.getNoBillingShippingPrice;
-    return g && isFinite(+g.withVat) ? +g.withVat : null;
-  }
 
   var state = {limit: LIMIT, left: null, currency: {}};
 

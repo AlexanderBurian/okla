@@ -1,57 +1,18 @@
-/* OKLA – under a category's listing, as on the big shops (from the top down):
-   1. other categories picked at random - the same tiles with a product photo as the category's own subcategories
-      (okla_subcats: names from the shop's menu, photos from their products);
-   2. the shop's articles (window.oklaArticles reads Shoptet's own article list) in a slider of same-size cards,
-      "Více článků" to the magazine; the ones that fit the category come first.
+/* OKLA – under a category's listing, as on the big shops: the shop's articles (window.oklaArticles reads Shoptet's own
+   article list) in a slider of same-size cards, "Více článků" to the magazine; the ones that fit the category come first.
    Built once the visitor comes near the end of the listing; kept in place when the shop draws the content anew. */
 (function(){
  'use strict';
  if(window.__oklaCatBottom)return;window.__oklaCatBottom=true;
  var b=document.body;
  if(!b||!/(^|\s)type-category(\s|$)/.test(b.className))return;
- var TILES=8,PRODUCTS=12;
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  function pathOf(h){try{return new URL(h,location.origin).pathname}catch(e){return String(h||'')}}
  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
  function words(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').split(/[^a-z0-9]+/).filter(function(w){return w.length>3})}
  var here=location.pathname.replace(/strana-\d+\/?$/,'');
  /* the shop's top categories (its menu), this one and the one it belongs to left out */
- function tops(){
-  var out=[];
-  [].forEach.call(document.querySelectorAll('#navigation .menu-level-1>li>a[href]'),function(a){
-   var h=pathOf(a.getAttribute('href'));if(!/^\/[^/]+\/$/.test(h)||/obchodni-podminky|kontakt|blog|clanky|newsroom|novinky/i.test(h))return;
-   var li=a.parentNode,mine=h===here||[].some.call(li.querySelectorAll('ul a[href]'),function(x){return pathOf(x.getAttribute('href'))===here});
-   if(!mine)out.push(h);
-  });
-  return out;
- }
 
- /* 1. the category tiles */
- function tiles(sec){
-  /* the tiles of other categories are gone (the owner's wish, 2026-12-20) */
-  return;
-  var S=window.oklaSubcats;if(!S)return;
-  var pool=[];
-  tops().forEach(function(p){S.list(p).forEach(function(s){pool.push({parent:p,href:s.href,label:s.label})})});
-  var pick=shuffle(pool).slice(0,TILES);if(pick.length<4)return;
-  var ul=el('ul','subcategories with-image okla-subcats okla-catmore__tiles');ul.dataset.oklaSub='1';
-  var holders={};
-  pick.forEach(function(s){
-   var li=el('li','col-xs-6 col-sm-6 col-lg-3 col-xl-3'),a=el('a');a.href=s.href;
-   var im=el('span','image okla-subcats__img'),img=el('img');img.alt='';img.width=140;img.height=100;im.appendChild(img);
-   a.append(im,el('span','text',s.label));li.appendChild(a);ul.appendChild(li);holders[s.href]=im;
-  });
-  sec.querySelector('.okla-catmore__tiles-slot').appendChild(ul);
-  /* the photos, per category they belong to */
-  var by={};pick.forEach(function(s){(by[s.parent]=by[s.parent]||[]).push({href:s.href,label:s.label})});
-  Object.keys(by).forEach(function(p){
-   S.images(p,by[p]).then(function(map){
-    by[p].forEach(function(s){var h=holders[s.href],src=map&&map[s.href],img=h.querySelector('img');
-     if(!src){h.classList.add('is-empty');return}
-     img.src=src;img.classList.add('is-photo');});
-   }).catch(function(){});
-  });
- }
 
  /* 2. the articles: a plain slider of same-size cards (photo, label, title), the ones that fit the category first */
  function articles(sec){
@@ -159,10 +120,10 @@
   if(!document.querySelector('#content .category-content-wrapper')||!document.querySelector('#content #products'))return false;
   if(!document.querySelector('#navigation .menu-level-1'))return false;
   var sec=el('section','okla-catmore');sec.id='okla-cat-more';sec.setAttribute('aria-label','Další z obchodu');
-  sec.append(el('div','okla-catmore__tiles-slot'),el('div','okla-catmore__news-slot'));
+  sec.append(el('div','okla-catmore__news-slot'));
   if(!place(sec))return false;
   var started=false;
-  function start(){if(started)return;started=true;tiles(sec);articles(sec)}
+  function start(){if(started)return;started=true;articles(sec)}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();start()}},{rootMargin:'900px 0px'});io.observe(sec)}
   else setTimeout(start,2000);
   var content=document.getElementById('content');

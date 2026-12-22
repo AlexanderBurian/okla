@@ -35,7 +35,6 @@
  function q(s,r){return (r||document).querySelector(s)}
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
  function path(u){try{return new URL(u,location.origin).pathname}catch(e){return ''}}
- function money(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function num(t){var n=Number(String(t||'').replace(/[^\d,]/g,'').replace(',','.'));return isFinite(n)?n:0}
  /* a price written the way the sample is written ("5 406,-" or "5 406 Kč") */
  function like(sample,n){var a;try{a=Math.round(n).toLocaleString('cs-CZ')}catch(e){a=String(Math.round(n))}return /Kč/i.test(sample||'')?a+' Kč':a+',-'}

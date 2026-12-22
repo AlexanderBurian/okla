@@ -104,27 +104,6 @@
  function money(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function amount(s){var m=String(s||'').replace(/\s+/g,' ').match(/(\d[\d\s .]*(?:,\d+)?)/);return m?parseFloat(m[1].replace(/[\s .]/g,'').replace(',','.')):0}
  /* what is in the cart now: the header cart's own total (Shoptet keeps it current), else the shop's data layer */
- function cartSum(){
-  var pr=document.querySelector('#header a.cart-count .cart-price');var n=pr?amount(pr.textContent):0;
-  if(n>0)return n;
-  try{var dl=window.dataLayer||[];for(var i=dl.length-1;i>=0;i--){var c=dl[i]&&dl[i].shoptet&&dl[i].shoptet.cartInfo;if(c&&c.getNoBillingShippingPrice)return +c.getNoBillingShippingPrice.withVat||0}}catch(e){}
-  return 0;
- }
- function shipLimit(){try{var dl=window.dataLayer||[];for(var i=dl.length-1;i>=0;i--){var c=dl[i]&&dl[i].shoptet&&dl[i].shoptet.cartInfo;if(c&&+c.freeShippingFrom>0)return +c.freeShippingFrom}}catch(e){}return LIMIT}
- function drawShip(p){
-  var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs',w=SHIP[l]||SHIP.cs;
-  var sum=cartSum(),limit=shipLimit();
-  if(!(limit>0)){p.ship.hidden=true;return;}
-  p.ship.hidden=false;
-  var left=Math.max(0,limit-sum),done=left<=0;
-  var txt=p.ship.querySelector('.okla-cpn__ship-text');txt.textContent='';
-  if(done)txt.textContent=w[1];
-  else{var parts=w[0].split('{x}'),b=el('strong',null,money(left));txt.append(document.createTextNode(parts[0]),b,document.createTextNode(parts[1]||''))}
-  p.ship.classList.toggle('is-done',done);
-  var fill=p.ship.querySelector('.okla-cpn__fill');fill.style.width='0%';
-  var wv=(limit>0?Math.min(1,sum/limit)*100:100).toFixed(1)+'%';
-  requestAnimationFrame(function(){requestAnimationFrame(function(){fill.style.width=wv})});
- }
  /* the green bar in these two panels is not about delivery: it says whether we work today (Prague time, Czech public
     holidays): a working day - the bar full, "Dnes odesíláme / odpovídáme, zpravidla / obvykle do 24 hodin" (the shop's
     own promises); a weekend or a holiday - "v nejbližší pracovní den", the bar filling up to the next working morning */

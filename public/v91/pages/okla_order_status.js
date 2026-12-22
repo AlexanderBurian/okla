@@ -11,8 +11,7 @@
    2) An order-detail page in the DOM (the account) — best-effort: the status is
       read from known selectors or matched from the page text, the tracking link
       is reused from Shoptet's own "Sledovat zásilku" link.
-   If neither is present it shows demo values with a note. Status text is mapped
-   to a step tolerantly (lower-cased, diacritics removed). */
+   Status text is mapped to a step tolerantly (lower-cased, diacritics removed). */
 (function(){
  'use strict';
  if(window.__oklaOrderStatusV1)return;
@@ -143,9 +142,6 @@
   return {number:number,statusLabel:statusText,trackingUrl:a?safeTrackingUrl(a.href):'',dateLabel:''};
  }
 
- function demoOrder(){
-  return {number:'250042',dateLabel:'Vytvořeno 2. 11. 2025',statusLabel:'Expedováno',trackingUrl:'',carrier:'Zásilkovna',demo:true};
- }
 
  function getOrder(){
   var code=param(CONFIG.params.code),status=param(CONFIG.params.status),date=param(CONFIG.params.date),
@@ -177,8 +173,7 @@
    currentStep:currentStep,
    cancelled:cancelled,
    trackingUrl:trackingUrl,
-   carrier:base.carrier||'Zásilkovna',
-   demo:!!base.demo
+   carrier:base.carrier||'Zásilkovna'
   };
  }
 
@@ -346,13 +341,6 @@
 
   /* (no complaint shortcut here: complaints are not promoted where nothing went wrong - owner's rule 2026-12-15) */
 
-  if(order.demo){
-   var hint=el('p','okla-os-note');
-   hint.appendChild(document.createTextNode('Náhled s ukázkovými daty. Přidejte do odkazu parametry objednávky, např. '));
-   hint.appendChild(el('a',null,'/stav-objednavky/?code=250042&status=Expedováno'));
-   hint.appendChild(document.createTextNode(' (odkaz pošlete z potvrzovacího e-mailu se Shoptet proměnnými).'));
-   sec.appendChild(hint);
-  }
   appendHistoryLogin(sec);
   return sec;
  }

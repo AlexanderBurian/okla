@@ -456,9 +456,6 @@ function svgIcon(){
 const s=document.createElementNS(NS,'svg');s.classList.add('okv74-cart');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
 s.setAttribute('data-okla-nogrid','');[['path',{d:'M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z'}],['circle',{cx:'9.1',cy:'20.2',r:'1.75'}],['circle',{cx:'17.4',cy:'20.2',r:'1.75'}]].forEach(function(d){var n=document.createElementNS(NS,d[0]);for(var k in d[1])n.setAttribute(k,d[1][k]);n.style.setProperty('fill','currentColor','important');n.style.setProperty('stroke','none','important');s.appendChild(n)});return s}
 function chevron(){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');const p=document.createElementNS(NS,'path');p.setAttribute('d','m6 9 6 6 6-6');s.appendChild(p);return s}
-function allShells(){
-return Array.from(document.querySelectorAll('main#content .okla-slider-shell'))
-.filter(s=>s.querySelectorAll('.okla-slider-track > .product').length>4)}
 function fixText(){
 document.querySelectorAll('main#content .okla-slider-shell .product .availability,main#content .okla-slider-shell .product .stock,main#content .okla-slider-shell .product .availability-label').forEach(node=>{
 const text=(node.textContent||'').replace(/\s+/g,' ').trim();
@@ -475,31 +472,9 @@ const button=bottom.querySelector('.p-tools .btn-cart');if(!button)return;
 if(!button.querySelector('svg.okv74-cart'))button.prepend(svgIcon());
 });
 }
-function showMore(){
-const shells=allShells(),main=document.querySelector('main#content');if(!main)return;
-const old=document.getElementById('okla-v74-more');
-if(!shells.length){if(old)old.remove();return}
-let button=old;
-if(!button){
-button=document.createElement('button');button.type='button';button.id='okla-v74-more';
-button.setAttribute('aria-expanded','false');
-button.addEventListener('click',function(){
-const next=button.getAttribute('aria-expanded')!=='true';
-allShells().forEach(shell=>shell.classList.toggle('okm61-expanded',next));
-button.setAttribute('aria-expanded',String(next));
-const label=button.querySelector('.okv74-label');if(label)label.textContent=next?'Zobrazit méně':'Zobrazit další produkty';
-});
-const name=document.createElement('span');name.className='okv74-label';name.textContent='Zobrazit další produkty';
-button.append(name,chevron())
-}
-const last=shells[shells.length-1];
-if(last.nextElementSibling!==button)last.after(button);
-}
 function apply(){
 if(!mq.matches)return;
 fixText();fixCart();
-/* no "Zobrazit další produkty" button on the homepage (the rows scroll sideways) */
-const more=document.getElementById('okla-v74-more');if(more)more.remove()
 }
 let pending=false;
 function schedule(){if(pending||!mq.matches)return;pending=true;requestAnimationFrame(()=>{pending=false;apply()})}

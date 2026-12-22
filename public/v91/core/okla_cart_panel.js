@@ -127,14 +127,6 @@
   var f=new URLSearchParams();f.set('itemId',it.itemId);
   return post('/action/Cart/deleteCartItem/',f).then(after,function(){row.classList.remove('is-busy')});
  }
- function addAccessory(it,btn,row){
-  if(row.classList.contains('is-busy'))return;
-  row.classList.add('is-busy');btn.textContent=t().adding;
-  var f=new URLSearchParams();f.set('productId',it.pid);f.set('priceId',it.prc);f.set('amount','1');f.set('language','cs');
-  /* the "Zboží přidáno do košíku" panel stays closed for this add */
-  window.__oklaXsellAdding=true;
-  post('/action/Cart/addCartItem/',f).then(function(){setTimeout(function(){window.__oklaXsellAdding=false},400);return after()},function(){window.__oklaXsellAdding=false;row.classList.remove('is-busy');btn.textContent=t().add});
- }
 
  /* a card's "Do košíku": into the cart through the shop's own cart action, quietly (no second panel), then read again */
  function addCard(it,btn,card){

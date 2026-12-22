@@ -12,8 +12,6 @@
  var q=(s,root=document)=>root.querySelector(s);
  var qa=(s,root=document)=>Array.from(root.querySelectorAll(s));
  var el=(tag,cls,text)=>{var n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
- function svgCart(cls){var x=document.createElementNS(NS,'svg');x.setAttribute('viewBox','0 0 24 24');x.setAttribute('aria-hidden','true');if(cls)x.classList.add(cls);var p=document.createElementNS(NS,'path');p.setAttribute('d','M3 4h2.5l2 10.6h10.1L21 7.5H6 M10 20h.01 M18 20h.01');x.appendChild(p);return x}
- function svgIcon(path){var s=document.createElementNS(NS,'svg');s.setAttribute('aria-hidden','true');s.setAttribute('viewBox','0 0 24 24');var p=document.createElementNS(NS,'path');p.setAttribute('d',path);s.appendChild(p);return s}
  function stockStatus(form,buy){
   // Schema.org offer is the canonical native stock signal, not the uploaded CSV.
   var link=q('link[itemprop="availability"]',form);
@@ -99,7 +97,6 @@
   var anchor=q('.add-to-cart',buy)||q('.p-final-price-wrapper',buy);
   if(anchor){anchor.after(list);nat.remove()}
  }
- function knownUrl(p){return p.url||null}
  /* Buy-box links that work on this shop: print (window.print) and ask (native question page), share and rating are native Shoptet. */
  function wireBuyLinks(buy){
   var pr=q('.link-icon.print',buy);if(pr)pr.addEventListener('click',function(e){e.preventDefault();window.print()});
@@ -383,53 +380,11 @@ function productActions(buy,micro){
   content.append(section);
  }
  /* A card may be actionable only after its own live Shoptet stock has been confirmed. */
- function shoptetAvailability(doc){
-  var node=doc.querySelector('link[itemprop="availability"],meta[itemprop="availability"]');
-  var v=node?.getAttribute('href')||node?.getAttribute('content')||'';
-  if(/OutOfStock|SoldOut|Discontinued|BackOrder|PreOrder/i.test(v))return false;
-  if(/InStock|LimitedAvailability/i.test(v))return true;
-  var txt=doc.querySelector('.availability-label,.availability-value')?.textContent||'';
-  if(/nedostupn|není skladem|vyprodán/i.test(txt))return false;
-  if(/skladem|k dispozici/i.test(txt))return true;
-  return null;
- }
- function liveCardState(r,card,btn){
-  if(!r.url)return;
-  var path;try{path=new URL(r.url,location.origin).pathname}catch(e){return}
-  fetch(path,{credentials:'same-origin',headers:{'Accept':'text/html'}}).then(resp=>{
-   if(!resp.ok||!resp.headers.get('content-type')?.includes('text/html'))throw new Error('invalid product response');
-   return resp.text();
-  }).then(html=>{
-   var doc=new DOMParser().parseFromString(html,'text/html');
-   /* Product code and availability must agree with the native product page. */
-   var sku=doc.querySelector('[itemprop="sku"]')?.getAttribute('content')||
-     doc.querySelector('.p-code')?.textContent?.replace(/^\s*Kód\s*:\s*/i,'').trim();
-   if(!sku||sku!==r.code)return;
-   var stock=shoptetAvailability(doc);
-   var nativePrice=doc.querySelector('.p-final-price-wrapper .price-final strong,.p-final-price-wrapper .price-final')?.textContent;
-   var priceText=formattedPrice(nativePrice);
-   if(priceText){var span=q('.price-final strong',card);if(span)span.textContent=priceText}
-   var nativeAvailability=doc.querySelector('.availability-value');var slot=q('.availability',card);if(nativeAvailability&&slot)slot.innerHTML=nativeAvailability.innerHTML;
-   if(stock===false){btn.disabled=true;btn.classList.add('ok97-unavailable');btn.setAttribute('aria-disabled','true');return}
-   if(stock===true&&window.shoptet?.cartShared?.addToCart){
-    btn.disabled=false;btn.classList.remove('ok97-unavailable');btn.removeAttribute('aria-disabled');
-    btn.onclick=function(){
-      if(btn.disabled)return;
-      window.shoptet.cartShared.addToCart({productCode:r.code,amount:1});
-    };
-   }
-  }).catch(()=>{ /* Unknown stock: leave button disabled; never invent stock. */ });
- }
  function categoryHref(cat){
   var crumbs=qa('.breadcrumbs a[href]');var match=crumbs.find(a=>a.textContent.trim()===cat);
   return match?.getAttribute('href')||null;
  }
  /* Homepage card anatomy (decorative stars, availability, short text, code) so the product slider matches it 1:1. */
- function cardCartIcon(){var s=document.createElementNS(NS,'svg');s.classList.add('ok89-cart');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
- s.setAttribute('data-okla-nogrid','');[['path',{d:'M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z'}],['circle',{cx:'9.1',cy:'20.2',r:'1.75'}],['circle',{cx:'17.4',cy:'20.2',r:'1.75'}]].forEach(function(d){var n=document.createElementNS(NS,d[0]);for(var k in d[1])n.setAttribute(k,d[1][k]);n.style.setProperty('fill','currentColor','important');n.style.setProperty('stroke','none','important');s.appendChild(n)});return s}
- function cardRatings(){var wrap=el('div','ratings-wrapper');var group=el('span','ok89-decor-stars');group.title='Dekorativní hvězdy, nejde o zákaznické hodnocení';group.setAttribute('aria-hidden','true');
-  for(var i=0;i<5;i++){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');var p=document.createElementNS(NS,'path');p.setAttribute('d','M12 2l3.09 6.26L22 9.27l-5 4.88 1.18 6.9L12 17.8l-6.18 3.25L7 14.15 2 9.27l6.91-1.01L12 2z');s.appendChild(p);group.appendChild(s)}
-  wrap.append(group,el('div','stars-placeholder','Bez hodnocení'));return wrap}
  /* Breadcrumb category of the product (name + link). */
  function breadcrumbCategory(){
   var links=qa('.breadcrumbs a[href], #navigation-breadcrumbs a[href], .navigation-breadcrumbs a[href]').filter(a=>{var h=a.getAttribute('href')||'';return h&&h!=='/'&&!/^#/.test(h)&&!/^https?:\/\/[^/]+\/?$/.test(h)});
@@ -445,26 +400,6 @@ function productActions(buy,micro){
   if(/^(n\/a|-|–)$/i.test(brand))brand='';
   var name=h1?(h1.textContent||'').replace(/\s+/g,' ').trim():'';
   return {fromPage:true,code:sku,name:name,brand:brand,parameters:{},defaultCategory:cat?cat.name:'',categoryHref:cat?cat.href:'',url:location.pathname,imageDesc:name};
- }
- /* "Mohlo by vás zajímat": real product cards from the shop (the product's category first, then the homepage
-    sections), so links, images, prices, stock and the cart button are always current. Cached per category for
-    10 minutes. Nothing is shown when the shop cannot be read (never stale catalogue products). */
- function liveCards(path){
-  var key='okla-related:'+path,cached=null;
-  try{cached=JSON.parse(sessionStorage.getItem(key)||'null')}catch(e){}
-  if(cached&&cached.t>Date.now()-600000)return Promise.resolve(cached.cards);
-  return fetch(path,{credentials:'same-origin'}).then(r=>r.ok?r.text():'').then(function(html){
-   var doc=new DOMParser().parseFromString(html,'text/html');
-   var cards=qa('.products .product',doc).filter(c=>q('a.name, a.image',c)&&!c.closest('.products-inline,#productsTop')).map(c=>{
-    var a=q('a.name',c)||q('a.image',c);return {url:new URL(a.getAttribute('href'),location.origin).pathname,html:c.outerHTML};
-   });
-   try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),cards:cards}))}catch(e){}
-   return cards;
-  }).catch(()=>[]);
- }
- function relatedCarousel(p,detail){
-  /* no product carousels on the site any more (the owner's wish, 2026-12) */
-  return;
  }
  function init(){
   var detail=q('#content .p-detail'),form=q('#product-detail-form',detail||document),top=q('.row.product-top',detail||document)||q('.row.product-top',document),sku=q('[itemprop="sku"]',form||document)?.getAttribute('content')||q('.p-code>span:last-child',detail||document)?.textContent?.trim();
@@ -491,7 +426,6 @@ function productActions(buy,micro){
   var link=q(':scope > p[data-testid="productCardDescr"]',buy),short=q(':scope > .p-short-description',buy),stock=q(':scope > .availability-value',buy);
   if(short)move(short,buy,price);if(link)move(link,buy,price);if(stock)move(stock,buy,price);
   top.classList.add('ok86-grid');if(originalRatingWrapper)originalRatingWrapper.classList.add('ok86-empty');buy.classList.remove('ok86-empty');
-  function rollback(){for(var j=journal.length-1;j>=0;j--){var x=journal[j];if(x.next&&x.next.parentNode===x.parent)x.parent.insertBefore(x.n,x.next);else x.parent.appendChild(x.n)}top.classList.remove('ok86-grid');if(originalRatingWrapper)originalRatingWrapper.classList.remove('ok86-empty');document.body.classList.remove('ok89-detail')}
   {
    // Atomic DOM rewrite: no intermediate blank frame; CSS is already injected.
    var h1=q('h1',header);if(h1){h1.textContent=p.name;brandModel(h1,p.brand)}
@@ -516,7 +450,7 @@ function productActions(buy,micro){
    configureAvailability(form,buy,btn);
    var availability=q('.availability-value',buy);if(availability){new MutationObserver(()=>configureAvailability(form,buy,btn)).observe(availability,{characterData:true,childList:true,subtree:true})}
    form.addEventListener('submit',function(ev){if(stockStatus(form,buy)===false){ev.preventDefault();ev.stopImmediatePropagation()}},true);
-   paramsTab(p,detail);formatDetailPrice(buy);wireBuyLinks(buy);buyBenefits(buy);reviewSection(detail);formatTabs();relatedCarousel(p,detail);
+   paramsTab(p,detail);formatDetailPrice(buy);wireBuyLinks(buy);buyBenefits(buy);reviewSection(detail);formatTabs();
    detail.dataset.ok89Complete='1';document.body.classList.add('ok89-detail');
   }
  }
