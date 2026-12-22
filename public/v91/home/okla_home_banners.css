@@ -27,11 +27,11 @@ html body #content .okla-picks .okla-pick:not(#okhb-a){container-type:inline-siz
 .okla-pick--2 .okla-pick__art{background-image:url('../img/promo/picks-art-2.svg')}
 .okla-picks .okla-pick[href*="/aneng-g50/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/g50-room.svg")}
 .okla-pick--3 .okla-pick__art{background-image:url('../img/promo/picks-art-3.svg')}
-.okla-picks .okla-pick[href*="/flipper-zero-multitool/"] .okla-pick__art{opacity:.29;background-image:url("../img/promo/zero-signal.svg")}
+.okla-picks .okla-pick[href*="/flipper-zero-multitool/"] .okla-pick__art{opacity:.26;filter:brightness(0) invert(1);background:url("../img/promo/lucide/square-terminal.svg") 51% 18%/10% auto no-repeat,url("../img/promo/lucide/binary.svg") 93% 10%/8% auto no-repeat,url("../img/promo/lucide/cpu.svg") 46% 72%/9% auto no-repeat,url("../img/promo/lucide/radio.svg") 95% 78%/9% auto no-repeat,url("../img/promo/lucide/braces.svg") 52% 95%/6% auto no-repeat,url("../img/promo/lucide/scan-line.svg") 33% 55%/5% auto no-repeat}
 .okla-picks .okla-pick[href*="/fnirsi-lcr-p1/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/lcr-schematic.svg")}
 .okla-picks .okla-pick[href*="/flipper-one/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/one-chip.svg")}
 @media(min-width:980px){.okla-picks .okla-pick--wide[href*="/flipper-one/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/one-board.svg")}}
-html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-zero-multitool/"] img.okla-pick__photo:not(#okhb-a){width:55%!important;right:3%!important;top:14%!important;height:83%!important;transform:rotate(24deg)}
+html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-zero-multitool/"] img.okla-pick__photo:not(#okhb-a){width:53%!important;right:3%!important;top:9%!important;height:82%!important;transform:rotate(-54deg)}
 /* the shadow under the product (only there) */
 .okla-pick::before{content:"";position:absolute;z-index:-1;left:50%;right:3%;bottom:2.5%;height:9%;background:radial-gradient(ellipse,#00195694,transparent 69%);filter:blur(.9cqw);pointer-events:none}
 
