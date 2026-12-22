@@ -881,3 +881,9 @@
   html body #content > h1.sr-only:is(*,#okx) {position:absolute!important;margin:0!important}
  }
 }
+/* PC: a brand page's title stands on one line with the sidebar's "Kategorie" (owner, 2026-12-22) */
+@layer okla-page-surfaces {
+ @media(min-width:992px) {
+  html body #content .manufacturerDetail:has(> h1):is(*,#okx) {padding-top:13px!important}
+ }
+}
