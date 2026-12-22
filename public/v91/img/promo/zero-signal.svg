@@ -1,13 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 300">
- <g fill="#a4f6ff" font-family="monospace" font-size="13" letter-spacing="2">
-  <text x="226" y="24">01000110 01001100</text>
-  <text x="275" y="44" opacity=".7">01001001 01010000</text>
-  <text x="201" y="64" opacity=".55">10110100</text>
-  <text x="178" y="113">01001010</text>
-  <text x="120" y="163" opacity=".65">10100101</text>
-  <text x="145" y="183">01010</text>
-  <text x="363" y="239">01101001</text>
-  <text x="313" y="259" opacity=".7">10100011 0110</text>
-  <text x="283" y="279" opacity=".55">01010010 00101101</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 300" fill="none">
+ <g fill="#a4f6ff" font-family="monospace" font-size="13" letter-spacing="1.5">
+  <text x="222" y="23">01000110 01001100</text>
+  <text x="244" y="42" opacity=".65">01001001 01010000</text>
+  <text x="192" y="78" fill="#75ffdd" font-weight="bold" font-size="17">&gt;_</text>
+  <text x="226" y="77">RF: 433.92</text>
+  <text x="126" y="166" opacity=".65">0x2F</text>
+  <text x="155" y="282" opacity=".8">01 00 11</text>
+  <text x="364" y="270">[ NFC ]</text>
+ </g>
+ <g stroke="#7fffe8" stroke-width="2">
+  <path d="M314 76h14V60h13v16h19V48h8v28h11V58h20v18h14V66h12v10h40"/>
+  <path d="M386 24h6m5 0h6m5 0h6m5 0h6m5 0h6" stroke-width="6" opacity=".7"/>
+  <path d="M116 182h32l30 30h30M130 193h14l40 40h19v13M242 268h39l15-15h40" opacity=".68"/>
+  <path d="M199 241h8v8h-8zM336 249h8v8h-8z"/>
+  <path d="M320 288v-9m7 9v-6m7 6v-15m7 15v-25m7 25v-12m7 12v-8m7 8v-4" stroke-width="4"/>
  </g>
 </svg>
