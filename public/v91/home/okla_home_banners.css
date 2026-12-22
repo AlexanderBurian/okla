@@ -31,7 +31,7 @@ html body #content .okla-picks .okla-pick:not(#okhb-a){container-type:inline-siz
 .okla-picks .okla-pick[href*="/fnirsi-lcr-p1/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/lcr-schematic.svg")}
 .okla-picks .okla-pick[href*="/flipper-one/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/one-chip.svg")}
 @media(min-width:980px){.okla-picks .okla-pick--wide[href*="/flipper-one/"] .okla-pick__art{opacity:1;background-image:url("../img/promo/one-board.svg")}}
-html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-zero-multitool/"] img.okla-pick__photo:not(#okhb-a){width:53%!important;right:3%!important;top:9%!important;height:82%!important;transform:rotate(-54deg)}
+html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-zero-multitool/"] img.okla-pick__photo:not(#okhb-a){width:56%!important;right:2%!important;top:9%!important;height:82%!important;transform:rotate(-17deg)}
 /* the shadow under the product (only there) */
 .okla-pick::before{content:"";position:absolute;z-index:-1;left:50%;right:3%;bottom:2.5%;height:9%;background:radial-gradient(ellipse,#00195694,transparent 69%);filter:blur(.9cqw);pointer-events:none}
 
@@ -94,5 +94,6 @@ html body #content .okla-picks__dots button:not(#okhb-a)::after{content:"";posit
  html body #content .okla-picks__dots button[aria-current="true"]:not(#okhb-a){flex-basis:30px;width:30px}
 }
 
-@media(max-width:979px){.okla-picks .okla-pick[href*="/flipper-zero-multitool/"] .okla-pick__art{background-position:52% 18%,96% 5%,39% 66%,95% 78%,70% 94%,31% 57%}html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-zero-multitool/"] img.okla-pick__photo:not(#okhb-a){width:57%!important;right:2%!important;top:9%!important;height:82%!important;transform:rotate(-20deg)}html body #content .okla-picks .okla-pick[href*="/flipper-one/"] .okla-pick__title:not(#okhb-a){max-width:5.1em;font-size:7cqw}}
+.okla-picks .okla-pick[href*="/flipper-zero-multitool/"] .okla-pick__art{background-position:52% 18%,96% 5%,39% 66%,95% 78%,70% 94%,31% 57%}
+@media(max-width:979px){html body.type-index #content#content .banners-row #carousel .okla-pick[href*="/flipper-zero-multitool/"] img.okla-pick__photo:not(#okhb-a){width:57%!important;right:2%!important;top:9%!important;height:82%!important;transform:rotate(-20deg)}html body #content .okla-picks .okla-pick[href*="/flipper-one/"] .okla-pick__title:not(#okhb-a){max-width:5.1em;font-size:7cqw}}
 @media(min-width:980px){html body #content .okla-picks .okla-pick--wide[href*="/flipper-one/"] .okla-pick__title:not(#okhb-a){max-width:5.1em;font-size:4.6cqw;margin-top:0}}
