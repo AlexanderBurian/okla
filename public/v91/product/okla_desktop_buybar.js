@@ -30,9 +30,7 @@
  /* the phone's bottom buy bar (okla_mobile_shell.js) opens the same dialog */
  window.oklaOpenWatch=openWatch;
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
- function icon(d){var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p);return s}
  /* the shop's one cart pictogram (the product cards' --okla-card-btn-cart), filled in the button's text colour */
- var BELL='M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z M10 21a2.2 2.2 0 0 0 4 0';
  var bar,inner,btn,priceEl,stockEl,native,shown=false;
  function text(n){return n?(n.textContent||'').replace(/\s+/g,' ').trim():''}
  function rating(){
@@ -117,7 +115,7 @@
   var out=native.disabled||/nedostupn|vyprodán|není skladem/i.test(label);
   stockEl.textContent=label;stockEl.classList.toggle('is-out',out);stockEl.classList.toggle('is-in',!out&&/skladem/i.test(label));
   btn.replaceChildren();btn.classList.toggle('is-watch',out);
-  if(out){btn.append(icon(BELL),el('span',null,'Hlídat dostupnost'))}else{btn.append(el('span',null,'Do košíku'))}
+  btn.append(el('span',null,out?'Hlídat dostupnost':'Do košíku'))
  }
  function place(){
   var c=q('#header .header-top .container')||q('#header .container')||q('#content-wrapper');

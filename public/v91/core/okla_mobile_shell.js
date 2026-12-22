@@ -9,7 +9,6 @@
  var narrow = window.matchMedia('(max-width:767px)');
  var isDetail = !!((document.body && document.body.classList.contains('ok89-detail')) || document.querySelector('#content .p-detail'));
  var NS = 'http://www.w3.org/2000/svg';
- var CART_PATHS = ['M2.8 4.5H5l2.1 9.6a2 2 0 0 0 2 1.6h8.3a2 2 0 0 0 2-1.6l1.2-6.3H6', 'M10 20h.01', 'M18 20h.01'];
  var SHARE_PATHS = ['M12 3v12', 'M7.5 7.5 12 3l4.5 4.5', 'M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'];
 
  function el(tag, cls, text) {
@@ -409,8 +408,6 @@
     watching = out;
     go.replaceChildren();
     go.classList.toggle('is-watch', out);
-    if (out) go.appendChild(icon(['M6 16.5V11a6 6 0 0 1 12 0v5.5l1.8 1.8H4.2z', 'M10 21a2.2 2.2 0 0 0 4 0'], 'okla-m-buybar__icon'));
-    else go.appendChild(icon(CART_PATHS, 'okla-m-buybar__icon'));
     go.appendChild(el('span', null, out ? 'Hlídat dostupnost' : 'Přidat do košíku'));
    }
    go.disabled = !out && nativeBtn.disabled;

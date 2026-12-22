@@ -819,3 +819,10 @@
  html body:not(.ordering-process,.in-kosik) #okla-facets .okla-fac-price input:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30) {background:transparent!important;border:calc(2.05px / var(--okla-dz,1)) solid #dfe3e8!important;box-shadow:none!important}
  html body:not(.ordering-process,.in-kosik) #okla-facets .okla-fac-price input:not(#okcb1#okcb2#okcb3#okcb4#okcb5#okcb6#okcb7#okcb8#okcb9#okcb10#okcb11#okcb12#okcb13#okcb14#okcb15#okcb16#okcb17#okcb18#okcb19#okcb20#okcb21#okcb22#okcb23#okcb24#okcb25#okcb26#okcb27#okcb28#okcb29#okcb30):focus {border-color:#0859d8!important}
 }
+
+/* product page, PC: the main photo a few per cent smaller inside its frame */
+@layer okla-page-surfaces {
+ @media(min-width:992px) {
+  html body.ok89-detail #content .p-detail .p-image-wrapper .p-main-image img:not(#okpi1#okpi2#okpi3#okpi4#okpi5#okpi6#okpi7#okpi8#okpi9#okpi10) {box-sizing:border-box!important;padding:4.5%!important}
+ }
+}
