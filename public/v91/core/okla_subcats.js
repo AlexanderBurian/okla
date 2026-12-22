@@ -109,7 +109,50 @@
   });
   return true;
  }
+ /* a brand's page: the same tiles for the subcategories that hold the brand's products (owner, 2026-12-22), each with
+    the photo of the brand's product in it; a top category without subcategories stands for itself */
+ function brandTiles(){
+  var box=document.querySelector('#content .manufacturerDetail');if(!box)return false;
+  if(box.dataset.oklaBrandSubs)return true;
+  var mine={};
+  [].forEach.call(document.querySelectorAll('#products .product'),function(c){
+   var a=c.querySelector('a.name[href]')||c.querySelector('a.image[href]');var im=c.querySelector('a.image img');
+   if(a)mine[pathOf(a.getAttribute('href'))]=im?(im.getAttribute('data-src')||im.getAttribute('src')||''):'';
+  });
+  if(!Object.keys(mine).length)return false;
+  box.dataset.oklaBrandSubs='1';
+  var subs=[];
+  [].forEach.call(document.querySelectorAll('#navigation .menu-level-1>li>a[href]'),function(a){
+   var h=pathOf(a.getAttribute('href'));if(!/^\/[^/]+\/$/.test(h))return;
+   var l=list(h);
+   if(l.length)subs.push.apply(subs,l);else subs.push({href:h,label:(a.textContent||'').replace(/\s+/g,' ').trim()});
+  });
+  if(!subs.length)return true;
+  Promise.all(subs.map(function(s){return products(s.href)})).then(function(lists){
+   var used={},hits=[];
+   subs.forEach(function(s,i){
+    var own=(lists[i]||[]).filter(function(it){return it.u in mine});
+    if(!own.length)return;
+    var pick=null;ranked(own,s.label).some(function(it){if(!used[it.u]){pick=it;return true}return false});
+    if(!pick)pick=own[0];used[pick.u]=1;
+    hits.push({s:s,src:mine[pick.u]||pick.s});
+   });
+   if(!hits.length)return;
+   var wrap=document.createElement('div');wrap.className='okla-brand-subs';
+   var ul=document.createElement('ul');ul.className='subcategories with-image okla-subcats';ul.dataset.oklaSub='1';
+   hits.forEach(function(x){
+    var li=document.createElement('li'),a=document.createElement('a'),holder=document.createElement('span'),img=document.createElement('img'),t=document.createElement('span');
+    a.href=x.s.href;holder.className='image okla-subcats__img';img.alt='';img.loading='eager';img.src=x.src;img.className='is-photo';
+    t.className='text';t.textContent=x.s.label;holder.appendChild(img);a.append(holder,t);li.appendChild(a);ul.appendChild(li);
+   });
+   wrap.appendChild(ul);
+   var h1=box.querySelector(':scope>h1'),after=box.querySelector(':scope>.okla-bh')||box.querySelector(':scope>.ok-product-circles')||h1;
+   if(after)after.parentNode.insertBefore(wrap,after.nextSibling);else box.insertBefore(wrap,box.firstChild);
+  });
+  return true;
+ }
  var tries=0;(function tick(){if(tiles()||++tries>20)return;setTimeout(tick,200)})();
+ var btries=0;(function btick(){if(brandTiles()||++btries>30)return;setTimeout(btick,250)})();
  /* Shoptet redraws the category's top (and its subcategories) when the sorting or a filter changes: the tiles again */
  var queued=false;
  try{new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;tiles()})}).observe(document.getElementById('content')||document.body,{childList:true,subtree:true})}catch(e){}

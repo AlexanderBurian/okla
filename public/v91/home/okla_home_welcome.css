@@ -25,3 +25,12 @@
 /* Shoptet's own article list on the homepage (Novinky > Zobrazit články na domovské stránce) is in the HTML for search
    engines; the Novinky cards show the same articles, so the plain list never shows, on any width */
 html body.type-index #content :is(.homepage-blog-wrapper,.homepage-blog,.homepage-news,.homepage-articles,.homepage-blog-posts){display:none!important}
+
+/* phones and tablets as on PC (owner, 2026-12-22): the block has its outline and the hand with the phone, here under
+   the text at the right, cut off by the block's bottom edge */
+@layer okla-hp-welcome {
+ @media(max-width:991px) {
+  html body .okla-hp-welcome:is(*,#okx) {display:flex!important;flex-direction:column!important;border:2px solid #e3e7ed!important;padding:22px 20px 0!important;margin-top:24px!important}
+  html body .okla-hp-welcome__phone:is(*,#okx) {display:block!important;position:static!important;align-self:flex-end!important;width:auto!important;height:280px!important;max-width:none!important;margin:4px -20px -74px 0!important;pointer-events:none!important;user-select:none!important}
+ }
+}

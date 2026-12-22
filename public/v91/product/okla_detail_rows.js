@@ -66,13 +66,16 @@
   return [
    {id:'pair',title:'Hodí se k tomu',list:pair,after:'#description'},
    {id:'also',title:'Zákazníci kupovali také',list:also,after:'#ok86-parameters'},
-   {id:'brand',title:me&&me.brand?'Další od značky '+me.brand:'',list:brand,after:'#ok97-review-block'}
+   {id:'brand',title:me&&me.brand?'Další od značky '+me.brand:'',list:brand,after:'#manufacturerDescription'}
   ].filter(function(r){return r.title&&r.list.length>=MIN});
  }
  function place(tab,sec,after){
   var pane=after&&tab.querySelector(':scope>'+after);
-  if(pane&&pane.offsetParent!==null){pane.parentNode.insertBefore(sec,pane.nextSibling);return}
-  tab.appendChild(sec);
+  /* #tab-content is a flex column whose sections are put in order with `order`: the row takes the order of the
+     section it follows, so it stands right after it, never next to the other rows */
+  if(pane&&pane.offsetParent!==null){pane.parentNode.insertBefore(sec,pane.nextSibling);sec.style.order=getComputedStyle(pane).order;return}
+  var last=0;[].forEach.call(tab.children,function(c){var o=parseInt(getComputedStyle(c).order,10)||0;if(o>last)last=o});
+  sec.style.order=String(last+1);tab.appendChild(sec);
  }
  function build(tab,row,pages){
   var sec=el('section','okla-prow');sec.setAttribute('data-okla-prow',row.id);

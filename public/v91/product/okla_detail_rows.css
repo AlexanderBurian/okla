@@ -1,0 +1,14 @@
+/* Okla product page (PC): the short product rows in the left column (okla_detail_rows.js) are white islands like the
+   page's other sections (owner, 2026-12-22): same radius, side padding and gap, the heading like the sections' heads,
+   and no empty space below the cards. */
+@layer okla-page-surfaces {
+ @media(min-width:992px) {
+  html body #tab-content > .okla-prow:is(*,#okx) {display:block!important;background:#fff!important;border-radius:16px!important;padding:26px 32px 20px!important;margin:0 0 16px!important;overflow:hidden!important;box-sizing:border-box!important}
+  html body #tab-content > .okla-prow .okla-prow__title:is(*,#okx) {font-size:22px!important;font-weight:600!important;line-height:1.25!important;color:#1d1d1f!important;margin:0 0 14px!important;padding:0!important;text-align:left!important}
+  html body #tab-content > .okla-prow .okla-slider-shell:is(*,#okx) {margin:0!important;padding:0!important}
+  html body #tab-content > .okla-prow :is(.products-block,.okla-slider-viewport):is(*,#okx) {padding-bottom:4px!important;margin-bottom:0!important}
+ }
+ @media(max-width:991px) {
+  html body #tab-content > .okla-prow {display:none!important}
+ }
+}
