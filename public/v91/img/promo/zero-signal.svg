@@ -1,33 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 300" fill="none">
- <defs>
-  <radialGradient id="a"><stop stop-color="#02eafa" stop-opacity=".55"/><stop offset="1" stop-color="#00baff" stop-opacity="0"/></radialGradient>
-  <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
-  <path id="d" d="M194 123h10v-9h9v-8h8V90h5V77h6V65h7V55h9V45h13v-9h-5V25h12v4h12v6h25v4h13v6h8v8h6v9h17v6h-5v5h-21v5h-25v5h-15v10h-8v5h-6V82h-11v6h-9v7h-9v8h-8v13h-6v10h-6v-8h-6v-4h-5v9h-15Z"/>
-  <path id="s" d="M348 32l9 8-9 8M363 32l9 8-9 8M377 48h11"/>
- </defs>
- <path fill="url(#a)" d="M0 0H465V300H0Z"/>
- <g stroke="#62ffe0" stroke-width="1.45">
- <path transform="translate(181 14)" opacity=".5" d="M0 0h5v-8h-5zM10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5v-8h-5zM40 0h5m-2 0v-8l-3 2M50 0h5v-8h-5zM60 0h5v-8h-5zM70 0h5v-8h-5z"/>
-<path transform="translate(185 29)" opacity=".88" d="M0 0h5m-2 0v-8l-3 2M10 0h5v-8h-5zM20 0h5m-2 0v-8l-3 2M30 0h5v-8h-5zM40 0h5v-8h-5zM50 0h5m-2 0v-8l-3 2M60 0h5v-8h-5z"/>
-<path transform="translate(350 14)" opacity=".88" d="M0 0h5v-8h-5zM10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5m-2 0v-8l-3 2M40 0h5m-2 0v-8l-3 2M50 0h5v-8h-5zM60 0h5m-2 0v-8l-3 2M70 0h5v-8h-5z"/>
-<path transform="translate(398 33)" opacity=".88" d="M0 0h5v-8h-5zM10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5m-2 0v-8l-3 2M40 0h5v-8h-5zM50 0h5m-2 0v-8l-3 2"/>
-<path transform="translate(157 164)" opacity=".5" d="M0 0h5v-8h-5zM10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5v-8h-5zM40 0h5v-8h-5zM50 0h5m-2 0v-8l-3 2M60 0h5v-8h-5zM70 0h5m-2 0v-8l-3 2"/>
-<path transform="translate(128 179)" opacity=".88" d="M0 0h5m-2 0v-8l-3 2M10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5v-8h-5zM40 0h5m-2 0v-8l-3 2M50 0h5m-2 0v-8l-3 2M60 0h5v-8h-5zM70 0h5v-8h-5z"/>
-<path transform="translate(153 210)" opacity=".5" d="M0 0h5v-8h-5zM10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5m-2 0v-8l-3 2"/>
-<path transform="translate(174 224)" opacity=".5" d="M0 0h5m-2 0v-8l-3 2M10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5m-2 0v-8l-3 2"/>
-<path transform="translate(242 284)" opacity=".5" d="M0 0h5v-8h-5zM10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5v-8h-5zM40 0h5v-8h-5zM50 0h5m-2 0v-8l-3 2M60 0h5m-2 0v-8l-3 2M70 0h5v-8h-5zM80 0h5v-8h-5zM90 0h5m-2 0v-8l-3 2M100 0h5v-8h-5zM110 0h5v-8h-5zM120 0h5m-2 0v-8l-3 2M130 0h5m-2 0v-8l-3 2M140 0h5v-8h-5zM150 0h5v-8h-5z"/>
-<path transform="translate(356 260)" opacity=".5" d="M0 0h5v-8h-5zM10 0h5m-2 0v-8l-3 2M20 0h5v-8h-5zM30 0h5m-2 0v-8l-3 2M40 0h5v-8h-5zM50 0h5v-8h-5zM60 0h5m-2 0v-8l-3 2M70 0h5m-2 0v-8l-3 2"/>
-<path transform="translate(390 241)" opacity=".5" d="M0 0h5v-8h-5zM10 0h5m-2 0v-8l-3 2M20 0h5m-2 0v-8l-3 2M30 0h5v-8h-5zM40 0h5m-2 0v-8l-3 2M50 0h5v-8h-5z"/>
-<path transform="translate(402 222)" opacity=".88" d="M0 0h5m-2 0v-8l-3 2M10 0h5v-8h-5zM20 0h5v-8h-5zM30 0h5m-2 0v-8l-3 2M40 0h5m-2 0v-8l-3 2"/>
-
- <path d="M80 191h76v-9h9v16h10v-30h12v23h16v-12h25M314 235h13v-23h15v12h17v-25h10v36h11v-14h14v-14h71" opacity=".8"/>
- <path d="M137 280h56l25-25h71l51-51h56l45-45h24M152 287h52l21-21h56M172 144h16l33-33h37M308 289h108l25-25h24M404 62h19l22-22h20" opacity=".47"/>
- <path fill="#baffea" d="M136 277h5v5h-5zM186 142h5v5h-5zM414 287h5v5h-5zM277 264h5v5h-5z"/>
- </g>
- <g transform="translate(-12 -6)"><g stroke="#ff9933" stroke-width="5" filter="url(#glow)"><use href="#s"/><use href="#d"/></g>
- <use href="#d" fill="#ff922d" fill-opacity=".72" stroke="#ffe3a2" stroke-width="2"/>
- <path d="M296 54h8v8h-8zM310 66h17v3h-17z" fill="#042f69"/>
- <path d="M244 83h7v-8h12v-6h14v6h-12v5h-10v4h-11z" fill="#ffe1a4"/>
- <use href="#s" stroke="#ffdb83" stroke-width="3" stroke-linecap="square"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 300">
+ <g fill="#a4f6ff" font-family="monospace" font-size="13" letter-spacing="2">
+  <text x="226" y="24">01000110 01001100</text>
+  <text x="275" y="44" opacity=".7">01001001 01010000</text>
+  <text x="201" y="64" opacity=".55">10110100</text>
+  <text x="178" y="113">01001010</text>
+  <text x="120" y="163" opacity=".65">10100101</text>
+  <text x="145" y="183">01010</text>
+  <text x="363" y="239">01101001</text>
+  <text x="313" y="259" opacity=".7">10100011 0110</text>
+  <text x="283" y="279" opacity=".55">01010010 00101101</text>
  </g>
 </svg>
