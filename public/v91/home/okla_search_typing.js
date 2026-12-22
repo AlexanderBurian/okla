@@ -8,6 +8,8 @@
  if(window.__oklaSearchTypingV1)return;window.__oklaSearchTypingV1=true;
  if(location.pathname!=='/'&&location.pathname!=='')return;
  var TERMS=['Flipper Zero','digitální multimetr','LILYGO T-Embed','endoskop s kamerou','chytré brýle','ESP32 deska','vlhkoměr dřeva','projektor'];
+ /* the search knows the goods by their Czech names, so in the other languages only brands and models, which it finds */
+ if(window.OKLA_LANG&&window.OKLA_LANG!=='cs')TERMS=['Flipper Zero','ANENG 616','LILYGO T-Embed','ESP32','FNIRSI','Benetech','M5Stack','USB-C'];
  var phone=window.matchMedia('(max-width:767px)');
  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
  var stopped=false,timer=null,target=null;
