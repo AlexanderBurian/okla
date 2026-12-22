@@ -53,7 +53,7 @@ html body #content .okla-picks .okla-pick:hover .okla-pick__cta:not(#okhb-a){bac
 /* ---------- Wide tile (PC: the first banner, across the whole width) ---------- */
 @media(min-width:980px){
  /* the tiles sit inside the white island with room around them (the island goes on with the category circles) */
- html body.type-index #content#content>.banners-row.okla-picks-row:not(#okhb-a#okhb-b#okhb-c#okhb-d#okhb-e#okhb-f#okhb-g#okhb-h#okhb-i#okhb-j#okhb-k){padding:var(--okla-picks-gap) var(--okla-picks-gap) 0!important}
+ html body.type-index #content#content>.banners-row.okla-picks-row:not(#okhb-a#okhb-b#okhb-c#okhb-d#okhb-e#okhb-f#okhb-g#okhb-h#okhb-i#okhb-j#okhb-k){padding:clamp(16px,1.4vw,20px) clamp(16px,1.4vw,20px) 0!important}
  html body #content .okla-picks .okla-pick--wide:not(#okhb-a){grid-column:1/-1;aspect-ratio:4.15;
   background:radial-gradient(ellipse at 71% 64%,#00cecd 0%,transparent 42%),radial-gradient(ellipse at 5% 130%,#00a99b,transparent 58%),linear-gradient(112deg,#003d89,#0047b8 66%,#002880)}
  .okla-pick--wide .okla-pick__art{background:url('../img/promo/picks-art-wide.svg') center/100% 100% no-repeat}
