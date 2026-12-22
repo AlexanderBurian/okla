@@ -64,7 +64,7 @@
  html body.type-post .okla-clanek--v2 .okla-faq{margin-bottom:30px!important}
 
  /* the product rows: wider than the text, the homepage slider inside */
- html body.type-post .okla-clanek--v2 .okla-clanek__row{display:block!important;max-width:1170px!important;margin:46px auto 50px!important;padding:34px 0 8px!important;border-top:1px solid #e6ebf2!important;border-bottom:1px solid #e6ebf2!important}
+ html body.type-post .okla-clanek--v2 .okla-clanek__row{display:block!important;max-width:1170px!important;margin:46px auto 50px!important;padding:0!important;border:0!important}
  html body.type-post .okla-clanek--v2 .okla-clanek__row-title{margin:0 0 18px!important;padding:0!important;font-size:26px!important;line-height:1.25!important;font-weight:600!important;color:#111!important;border:0!important;text-align:left!important}
  html body.type-post .okla-clanek--v2 .okla-clanek__row>ul{max-width:760px!important;margin:0 auto 18px!important;padding-left:22px!important}
  html body.type-post .okla-clanek--v2 .okla-clanek__row>ul[hidden]{display:none!important}
