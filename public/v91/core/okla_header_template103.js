@@ -16,7 +16,9 @@
     sk: {title: 'Môj účet', guest: 'Prihlásiť sa', member: 'Môj prehľad', cart: 'Košík', orders: 'Moje objednávky', track: 'Stav objednávky', lang: 'Jazyk webu',
       support: 'Podpora'},
     hu: {title: 'Fiókom', guest: 'Bejelentkezés', member: 'Áttekintés', cart: 'Kosár', orders: 'Rendeléseim', track: 'Rendelés állapota', lang: 'Nyelv',
-      support: 'Ügyfélszolgálat'}
+      support: 'Ügyfélszolgálat'},
+    ro: {title: 'Contul meu', guest: 'Autentificare', member: 'Prezentare', cart: 'Coș', orders: 'Comenzile mele', track: 'Starea comenzii', lang: 'Limbă',
+      support: 'Asistență clienți'}
   };
   function t() {
     var lang = window.OKLA_LANG || document.documentElement.getAttribute('data-okla-lang') || 'cs';

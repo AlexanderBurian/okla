@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"USB digitální mikroskop pro počítač, mikroskop s vlastním displejem a ruční mikroskop pro děti.":"A USB digital microscope for your computer, a microscope with its own display and a handheld microscope for children.",
+"Svět zblízka. Digitální mikroskopy již od 589 Kč. Pro děti, sběratele i opravy elektroniky.":"The world up close. Digital microscopes from 589 Kč. For children, collectors and electronics repairs.",
+"Jaký mikroskop vybrat?":"Which microscope should I choose?",
+"USB mikroskop zobrazuje obraz na počítači a hodí se ke kontrole pájení a plošných spojů. Mikroskop s displejem HM020 funguje samostatně bez počítače a ukládá snímky. Dětský ruční mikroskop je lehký a jednoduchý na první pozorování přírody.":"A USB microscope shows the image on a computer and is good for checking soldering and circuit boards. The HM020 microscope with a display works on its own without a computer and saves images. The children's handheld microscope is light and simple for first observations of nature.",
+"Je zvětšení 1000× jako u laboratorního mikroskopu?":"Is 1000× magnification like on a laboratory microscope?",
+"Ne tak úplně. U digitálních mikroskopů jde o celkové zvětšení na obrazovce, které závisí i na velikosti monitoru. Na pájené spoje, mince nebo textil stačí, buňky a bakterie jimi ale neuvidíte.":"Not quite. With digital microscopes it is the total magnification on screen, which also depends on the monitor size. It is enough for solder joints, coins or textiles, but you won't see cells or bacteria with them.",
+"Funguje USB mikroskop s telefonem?":"Does a USB microscope work with a phone?",
+"S Androidem ano, pokud telefon umí připojit USB zařízení (OTG). S iPhonem nepočítejte.":"With Android yes, if the phone can connect USB devices (OTG). Don't count on it with an iPhone.",
+"Hodí se mikroskop na opravy elektroniky?":"Is a microscope useful for electronics repairs?",
+"Ano. LED osvětlení a obraz na velké obrazovce odhalí studené spoje, můstky cínu nebo popisky na čipech, které pouhým okem nepřečtete.":"Yes. LED lighting and an image on a large screen reveal cold joints, solder bridges or markings on chips that you can't read with the naked eye.",
+"Mikroskopy – USB, s displejem i pro děti":"Microscopes – USB, with display and for children",
+"USB digitální mikroskop 50–1000× s 8 LED, mikroskop HM020 s 2″ IPS displejem a dětský ruční mikroskop 370 se zvětšením až 500×.":"50–1000× USB digital microscope with 8 LEDs, HM020 microscope with 2″ IPS display and the 370 handheld children's microscope with up to 500× magnification.",
+"Mikroskopy. Svět zblízka.":"Microscopes. The world up close.",
+"Digitální mikroskopy.":"Digital microscopes.",
+"Pro děti, sběratele i opravy elektroniky.":"For children, collectors and electronics repairs.",
+"Nevidíte detail?":"Can't see the detail?",
+"Přibližte si ho.":"Bring it closer.",
+"Mikroskop to <0>dokáže.</0>":"A microscope <0>can do it.</0>",
+"HM020 digitální mikroskop s displejem":"HM020 digital microscope with display",
+"Mikroskop ukáže <0>víc.</0>":"A microscope shows <0>more.</0>",
+"Mince. Hmyz. <0>Pájení.</0>":"Coins. Insects. <0>Soldering.</0>"
+};

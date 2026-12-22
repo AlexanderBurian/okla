@@ -13,4 +13,5 @@ html body #okla-footer-links .okla-lang-pill .okla-lang-flag{flex:none}
    and it has no effect on elements set not to wrap (the language switch keeps its one line). */
 html[data-okla-lang="en"] body *,
 html[data-okla-lang="sk"] body *,
-html[data-okla-lang="hu"] body *{overflow-wrap:break-word}
+html[data-okla-lang="hu"] body *,
+html[data-okla-lang="ro"] body *{overflow-wrap:break-word}

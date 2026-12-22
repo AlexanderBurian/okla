@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Hrotové vlhkoměry měří vlhkost dřeva a materiálů přes elektrický odpor mezi dvěma hroty zapíchnutými do materiálu. V nabídce jsou Benetech GM605, GM610 a GM620 s externí sondou, HABOTEST HT67 a kapesní MT10.":"Umidometrele cu vârfuri măsoară umiditatea lemnului și a materialelor prin rezistența electrică dintre două vârfuri înfipte în material. În ofertă sunt Benetech GM605, GM610 și GM620 cu sondă externă, HABOTEST HT67 și modelul de buzunar MT10.",
+"Hodí se pro kontrolu palivového dřeva, řeziva před zpracováním i stavebních materiálů. Bezkontaktní model a další přístroje najdete v kategorii <0>Vlhkoměry</0>.":"Sunt potrivite pentru verificarea lemnului de foc, a cherestelei înainte de prelucrare și a materialelor de construcție. Modelul fără contact și alte aparate găsești în categoria <0>Umidometre</0>.",
+"Hrotové vlhkoměry dřeva – Benetech, HABOTEST a MT10":"Umidometre cu vârfuri pentru lemn – Benetech, HABOTEST și MT10",
+"Hrotové vlhkoměry Benetech GM605, GM610, GM620, HABOTEST HT67 a MT10 pro měření vlhkosti dřeva a stavebních materiálů. Rozsahy a parametry na Okla.cz.":"Umidometre cu vârfuri Benetech GM605, GM610, GM620, HABOTEST HT67 și MT10 pentru măsurarea umidității lemnului și materialelor de construcție. Domenii și parametri pe Okla.cz."
+};

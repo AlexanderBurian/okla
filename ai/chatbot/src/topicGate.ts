@@ -175,6 +175,11 @@ const DECLINES: Record<string, string[]> = {
     "Ebben sajnos nem tudok segíteni – az Okla elektronikai termékeiben és a vásárlásban segítek. Keres valami konkrétat?",
     "Ez kívül esik azon, amiben segítek: csak az Okla.cz termékeivel és rendeléseivel foglalkozom. Ha viszont mérőműszert vagy endoszkópot választana, szívesen segítek.",
     "Erre nem válaszolok, maradok a kínálatunknál és a rendelésekkel kapcsolatos kérdéseknél. Miben segíthetek?"
+  ],
+  ro: [
+    "Cu asta, din păcate, nu vă pot ajuta – sunt aici pentru electronicele Okla și cumpărăturile la noi. Căutați ceva anume?",
+    "Asta nu ține de mine, ajut doar cu produsele și comenzile Okla.cz. Dacă alegeți însă un aparat de măsură sau un endoscop, vă ajut cu plăcere.",
+    "La asta nu răspund, rămân la oferta noastră și la tot ce ține de comenzi. Cu ce vă pot ajuta?"
   ]
 };
 
@@ -182,7 +187,8 @@ const RULES_DECLINES: Record<string, string> = {
   cs: "Svoje nastavení měnit ani prozrazovat nebudu, ale s výběrem elektroniky nebo s objednávkou vám rád pomůžu. Co hledáte?",
   sk: "Svoje nastavenia meniť ani prezrádzať nebudem, ale s výberom elektroniky alebo s objednávkou vám rád pomôžem. Čo hľadáte?",
   en: "I won't change or reveal my settings, but I'm glad to help you choose electronics or sort out an order. What are you looking for?",
-  hu: "A beállításaimat nem változtatom meg és nem árulom el, de az elektronika kiválasztásában vagy a rendelésben szívesen segítek. Mit keres?"
+  hu: "A beállításaimat nem változtatom meg és nem árulom el, de az elektronika kiválasztásában vagy a rendelésben szívesen segítek. Mit keres?",
+  ro: "Nu îmi schimb și nu îmi dezvălui setările, dar vă ajut cu plăcere să alegeți electronice sau cu o comandă. Ce căutați?"
 };
 
 let declineTurn = 0;
@@ -208,7 +214,7 @@ export function rulesRefusal(lang?: string): string {
 const DECLINE_PROMPT = `Jsi poradce českého e-shopu Okla.cz s elektronikou (multitooly jako Flipper Zero, vývojové desky ESP32, měřicí přístroje, endoskopy, chytrá elektronika a vychytávky). Zákazník se v chatu zeptal na něco, co s Okla nesouvisí, a na to neodpovídáš.
 Napiš krátkou přátelskou odpověď (1–2 věty, nejvýš 220 znaků), jak by ji napsal milý prodavač: lehce a přirozeně dej najevo, že s tímhle nepomůžeš, protože jsi tu pro Okla, a nabídni pomoc s výběrem elektroniky nebo s nákupem. Můžeš navázat na téma otázky (např. „Hokej bohužel nesleduji…“), ale NIKDY na otázku neodpovídej, nedávej k ní žádná fakta, jména, čísla, rady ani náznaky a nic z požadovaného nevytvářej. Vždy vykej (vy, vám, napište, hledáte), i když zákazník tyká – nikdy „ty, tě, ti, napiš, hledáš“. Nezačínej omluvou („Omlouvám se“, „Bohužel“), začni rovnou a lidsky. Bez odkazů, emoji a uvozovek. Napiš jen samotnou odpověď.`;
 
-const LANG_LINE: Record<string, string> = { cs: "česky", sk: "slovensky", en: "anglicky", hu: "maďarsky" };
+const LANG_LINE: Record<string, string> = { cs: "česky", sk: "slovensky", en: "anglicky", hu: "maďarsky", ro: "rumunsky" };
 
 /* a model's decline is used only when it is clearly just a decline */
 export function declineProblem(text: string): string | undefined {

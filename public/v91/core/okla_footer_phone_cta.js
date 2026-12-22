@@ -11,7 +11,8 @@
   cs:{title:'Potřebujete poradit?',text:'Náš asistent odpoví hned, i o víkendu.',btn:'Zeptat se asistenta',or:'nebo napište na'},
   sk:{title:'Potrebujete poradiť?',text:'Náš asistent odpovie hneď, aj cez víkend.',btn:'Opýtať sa asistenta',or:'alebo napíšte na'},
   en:{title:'Need advice?',text:'Our assistant answers right away, weekends too.',btn:'Ask the assistant',or:'or write to'},
-  hu:{title:'Segítség kell?',text:'Asszisztensünk azonnal válaszol, hétvégén is.',btn:'Kérdezze az asszisztenst',or:'vagy írjon ide:'}
+  hu:{title:'Segítség kell?',text:'Asszisztensünk azonnal válaszol, hétvégén is.',btn:'Kérdezze az asszisztenst',or:'vagy írjon ide:'},
+  ro:{title:'Ai nevoie de un sfat?',text:'Asistentul nostru răspunde imediat, chiar și în weekend.',btn:'Întreabă asistentul',or:'sau scrie la'}
  };
  var MAIL='info@okla.cz';
  function words(){var l=(window.oklaLang&&window.oklaLang.current)||window.OKLA_LANG||document.documentElement.getAttribute('data-okla-lang')||'cs';return TEXT[l]||TEXT.cs}

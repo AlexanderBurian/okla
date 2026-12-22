@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Hrotové vlhkoměry měří vlhkost dřeva a materiálů přes elektrický odpor mezi dvěma hroty zapíchnutými do materiálu. V nabídce jsou Benetech GM605, GM610 a GM620 s externí sondou, HABOTEST HT67 a kapesní MT10.":"Pin-type moisture meters measure the moisture of wood and materials via the electrical resistance between two pins pushed into the material. The range includes the Benetech GM605, GM610 and GM620 with an external probe, the HABOTEST HT67 and the pocket MT10.",
+"Hodí se pro kontrolu palivového dřeva, řeziva před zpracováním i stavebních materiálů. Bezkontaktní model a další přístroje najdete v kategorii <0>Vlhkoměry</0>.":"Suitable for checking firewood, timber before working it and building materials. You will find the non-contact model and other devices in the <0>Moisture meters</0> category.",
+"Hrotové vlhkoměry dřeva – Benetech, HABOTEST a MT10":"Pin-type wood moisture meters – Benetech, HABOTEST and MT10",
+"Hrotové vlhkoměry Benetech GM605, GM610, GM620, HABOTEST HT67 a MT10 pro měření vlhkosti dřeva a stavebních materiálů. Rozsahy a parametry na Okla.cz.":"Benetech GM605, GM610, GM620, HABOTEST HT67 and MT10 pin-type moisture meters for measuring the moisture of wood and building materials. Ranges and specifications at Okla.cz."
+};

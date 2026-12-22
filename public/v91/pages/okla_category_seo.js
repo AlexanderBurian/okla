@@ -66,7 +66,8 @@
   cs:{view:'Nejprodávanější',prod:'Zobrazit produkt',buy:'Kup teď',from:'již za',em:'na Okle',n:function(n){return n+' '+(n===1?'produkt':n<5?'produkty':'produktů')+' na Okle'}},
   sk:{view:'Najpredávanejšie',prod:'Zobraziť produkt',buy:'Kúp teraz',from:'už za',em:'na Okle',line:function(p){return 'Už od '+p+'.'},n:function(n){return n+' '+(n===1?'produkt':n<5?'produkty':'produktov')+' na Okle'}},
   en:{view:'Best sellers',prod:'View product',buy:'Shop now',from:'now',em:'at Okla',line:function(p){return 'From '+p+'.'},n:function(n){return n+' product'+(n===1?'':'s')+' at Okla'}},
-  hu:{view:'Legnépszerűbbek',prod:'Megnézem',buy:'Vásárolj most',from:'',em:'az Oklán',line:function(p){return 'Már '+p+'-tól.'},n:function(n){return n+' termék az Oklán'}}
+  hu:{view:'Legnépszerűbbek',prod:'Megnézem',buy:'Vásárolj most',from:'',em:'az Oklán',line:function(p){return 'Már '+p+'-tól.'},n:function(n){return n+' termék az Oklán'}},
+  ro:{view:'Cele mai vândute',prod:'Vezi produsul',buy:'Cumpără acum',from:'de la',em:'pe Okla',line:function(p){return 'De la '+p+'.'},n:function(n){return n===1?'1 produs pe Okla':n+(n%100>=1&&n%100<=19?' produse pe Okla':' de produse pe Okla')}}
  };
  /* stock photos (Unsplash, free licence) that illustrate each category; they show no product we sell */
  var U='https://images.unsplash.com/';
@@ -232,7 +233,7 @@
   if(lc&&t){
    var n=document.querySelectorAll('#products>.product').length,tot=+(t.textContent.replace(/\D+/g,''))||n;
    var st=lc.querySelector(':scope>.okla-cat-shown');if(!st){st=el('p','okla-cat-shown');lc.insertBefore(st,lc.firstChild)}
-   var txt=Math.min(n,tot)+' z '+tot+' produktů';if(st.textContent!==txt)st.textContent=txt;
+   var txt=Math.min(n,tot)+' z '+tot+' produktů';if(window.oklaLang)txt=window.oklaLang.tr(txt);if(st.textContent!==txt)st.textContent=txt;
   }
   /* the shop's best sellers (its own "Top 10 produktů" list, in its order) as the site's normal product slider: the
      shop's own cards (taken from the homepage and this listing) in window.__oklaSliderFor, like every other row */

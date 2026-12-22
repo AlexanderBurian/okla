@@ -1,0 +1,10 @@
+window.OKLA_I18N_PAGE={
+"Kratas Pro s.r.o.<0/>Petržílkova 2583/15, Stodůlky<1/>158 00 Praha 5":"Kratas Pro s.r.o.<0/>Petržílkova 2583/15, Stodůlky<1/>158 00 Praha 5",
+"Zboží skladem expedujeme ze skladu v Praze zpravidla do 24 hodin v pracovní dny. Jakmile zásilku předáme dopravci, pošleme vám e-mail s odkazem na sledování.":"Produsele în stoc le expediem din depozitul din Praga, de obicei în 24 de ore în zilele lucrătoare. După ce predăm coletul curierului, îți trimitem un e-mail cu linkul de urmărire.",
+"Stav najdete na stránce <0>Stav objednávky</0> podle čísla objednávky a e-mailu. Odkaz na sledování je také v e-mailu o odeslání.":"Starea o găsești pe pagina <0>Starea comenzii</0>, după numărul comenzii și e-mail. Linkul de urmărire este și în e-mailul de expediere.",
+"Ano, dokud není odeslaná. Napište nám co nejdřív přes <0>formulář</0> a uveďte číslo objednávky.":"Da, cât timp nu a fost expediată. Scrie-ne cât mai repede prin <0>formular</0> și menționează numărul comenzii.",
+"Zboží koupené přes internet můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <0>Vrácení zboží a odstoupení</0>.":"Produsele cumpărate online le poți returna în 14 zile de la primire, fără să precizezi motivul. Pașii și formularul le găsești pe pagina <0>Returnarea produselor și retragerea din contract</0>.",
+"Na zboží platí zákonná záruka 24 měsíců. Co přiložit a kam výrobek poslat, popisuje <0>Reklamační řád</0>.":"Produsele beneficiază de garanția legală de 24 de luni. Ce trebuie să atașezi și unde să trimiți produsul este descris în <0>Politica de reclamații</0>.",
+"Ano. Pro pravidelný odběr nabízíme zvýhodněné ceny. Napište nám přes <0>formulář</0> s tématem Velkoobchod.":"Da. Pentru achiziții regulate oferim prețuri avantajoase. Scrie-ne prin <0>formular</0> cu subiectul Vânzare en-gros.",
+"Potřebujete poradit s objednávkou, zbožím nebo reklamací? Kontaktujte zákaznickou podporu Okla.cz a najděte potřebné kontaktní informace.":"Ai nevoie de ajutor cu o comandă, un produs sau o reclamație? Contactează suportul pentru clienți Okla.cz și găsește datele de contact necesare."
+};

@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Laserové dálkoměry změří vzdálenost, plochu i objem jedním stiskem tlačítka. ANENG B60 měří až do 60 m s červeným laserem, ANENG G50 do 50 m se zeleným laserem, který je lépe vidět při denním světle.":"Laser distance meters measure distance, area and volume at the press of a button. The ANENG B60 measures up to 60 m with a red laser, the ANENG G50 up to 50 m with a green laser, which is easier to see in daylight.",
+"Uplatní se při zaměřování místností, odhadu materiálu nebo kontrole rozměrů na stavbě. Luxmetry a hlukoměry najdete v kategorii <0>Dálkoměry, luxmetry a hlukoměry</0>.":"Useful for surveying rooms, estimating materials or checking dimensions on a building site. You will find lux meters and sound level meters in the <0>Distance meters, lux meters and sound level meters</0> category.",
+"Laserové dálkoměry ANENG B60 a G50 – měření do 60 m":"ANENG B60 and G50 laser distance meters – measuring up to 60 m",
+"Laserové dálkoměry ANENG B60 (60 m, červený laser) a ANENG G50 (50 m, zelený laser) pro měření vzdálenosti, plochy a objemu. Parametry a balení na Okla.cz.":"ANENG B60 (60 m, red laser) and ANENG G50 (50 m, green laser) laser distance meters for measuring distance, area and volume. Specifications and package contents at Okla.cz."
+};

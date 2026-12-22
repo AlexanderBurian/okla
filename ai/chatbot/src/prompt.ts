@@ -2,7 +2,7 @@ import { categorySlug, normalizeUrl } from "./knowledge.js";
 import { formatPrice } from "./liveCatalog.js";
 import type { ChatMessage, KnowledgeItem } from "./types.js";
 
-const LANG_NAME: Record<string, string> = { cs: "češtině", sk: "slovenštině", en: "angličtině", hu: "maďarštině" };
+const LANG_NAME: Record<string, string> = { cs: "češtině", sk: "slovenštině", en: "angličtině", hu: "maďarštině", ro: "rumunštině" };
 
 export const SYSTEM_PROMPT = `Jsi Okla poradce – AI asistent českého e-shopu Okla.cz s elektronikou. Píšeš jako zkušený a vstřícný technik z obchodu: lidsky, věcně, s konkrétní radou. Vykáš.
 

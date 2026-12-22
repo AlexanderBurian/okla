@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"Digitální multimetry, osciloskopy, dálkoměry, hlukoměry, luxmetry, teploměry, vlhkoměry, anemometry a testery kvality vody pro dílnu, stavbu i domácnost.":"Digitális multiméterek, oszcilloszkópok, távolságmérők, zajszintmérők, luxmérők, hőmérők, nedvességmérők, anemométerek és vízminőség-tesztelők műhelybe, építkezésre és otthonra.",
+"Přesně na každou práci. Multimetry, vlhkoměry a teploměry již od 229 Kč. Pro dílnu, stavbu i domácnost.":"Pontosan minden munkához. Multiméterek, nedvességmérők és hőmérők már 229 Kč-tól. Műhelybe, építkezésre és otthonra.",
+"Jaký měřicí přístroj si vybrat?":"Melyik mérőműszert válasszam?",
+"Podle toho, co měříte: vlhkost dřeva a zdí změří vlhkoměr, tloušťku laku na autě tloušťkoměr, teplotu povrchu na dálku infračervený teploměr, napětí a proud multimetr. Každá podkategorie má vlastní přehled a u produktů najdete časté dotazy.":"Attól függ, mit mér: a fa és a falak nedvességét nedvességmérő, az autó fényezésének vastagságát rétegvastagság-mérő, a felület hőmérsékletét távolról infravörös hőmérő, a feszültséget és az áramot multiméter méri. Minden alkategóriának saját áttekintése van, a termékeknél pedig gyakori kérdéseket talál.",
+"Jsou přístroje vhodné i pro začátečníky?":"Kezdőknek is alkalmasak a műszerek?",
+"Ano. Většina má automatické rozsahy a ovládání několika tlačítky. Důležité je měřit podle návodu, třeba u vlhkoměru zvolit správnou skupinu dřevin.":"Igen. A legtöbbnek automatikus a méréshatára, és néhány gombbal kezelhető. Fontos, hogy az útmutató szerint mérjen, például nedvességmérőnél a megfelelő fafajcsoportot válassza.",
+"Dodáváte k přístrojům baterie a český návod?":"Adnak a műszerekhez elemet és cseh nyelvű útmutatót?",
+"Co je v balení, uvádíme u každého produktu. Pokud baterie součástí nejsou, jde o běžné typy (AAA nebo 9V), které koupíte všude.":"A csomag tartalmát minden terméknél feltüntetjük. Ha az elem nem tartozék, akkor általánosan kapható típusról van szó (AAA vagy 9V), amelyet bárhol megvehet.",
+"Mají přístroje záruku?":"Van a műszerekre garancia?",
+"Ano, na veškeré zboží dáváme záruku 24 měsíců a nákup můžete do 14 dnů vrátit bez udání důvodu.":"Igen, minden árura 24 hónap garanciát adunk, a vásárolt terméket pedig 14 napon belül indoklás nélkül visszaküldheti.",
+"<0>28</0> položek celkem":"Összesen <0>28</0> tétel",
+"Načíst 12 dalších":"További 12 betöltése",
+"Nacházíte se na straně 1 z 3.":"Ön a(z) 3 oldalból az 1. oldalon jár.",
+"Strana 3":"3. oldal",
+"Měřicí přístroje – multimetry, dálkoměry, vlhkoměry a další":"Mérőműszerek – multiméterek, távolságmérők, nedvességmérők és egyebek",
+"Multimetry, osciloskopy, laserové dálkoměry, hlukoměry, luxmetry, IR teploměry, vlhkoměry a anemometry s parametry podle výrobce.":"Multiméterek, oszcilloszkópok, lézeres távolságmérők, zajszintmérők, luxmérők, IR hőmérők, nedvességmérők és anemométerek a gyártó szerinti paraméterekkel.",
+"Více (10)":"Több (10)",
+"3, poslední strana":"3., utolsó oldal",
+"Měřicí přístroje. Přesně na každou práci.":"Mérőműszerek. Pontosan minden munkához.",
+"Multimetry, vlhkoměry a teploměry.":"Multiméterek, nedvességmérők és hőmérők.",
+"Pro dílnu, stavbu i domácnost.":"Műhelybe, építkezésre és otthonra."
+};

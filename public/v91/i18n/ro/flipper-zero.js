@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"Originální Flipper Zero, výhodné sady a příslušenství od Flipper Devices: Wi-Fi Devboard s ESP32-S2, silikonové pouzdro a prototypovací desky pro GPIO.":"Flipper Zero original, seturi avantajoase și accesorii de la Flipper Devices: Wi-Fi Devboard cu ESP32-S2, husă din silicon și plăci de prototipare pentru GPIO.",
+"Ať zvládne víc. Flipper Zero, sady a doplňky již od 659 Kč. Wi-Fi Devboard, pouzdro i prototypovací desky.":"Să poată mai mult. Flipper Zero, seturi și accesorii de la 659 Kč. Wi-Fi Devboard, husă și plăci de prototipare.",
+"Co všechno Flipper Zero umí?":"Ce poate face Flipper Zero?",
+"Flipper Zero je kapesní multitool pro rádiové a bezdrátové technologie. Čte a ukládá infračervené signály ovladačů, pracuje se Sub-GHz rádiem, NFC a 125kHz RFID čipy a přes GPIO piny se dá připojit k vlastní elektronice.":"Flipper Zero este un multitool de buzunar pentru tehnologii radio și wireless. Citește și salvează semnalele infraroșu ale telecomenzilor, lucrează cu radio Sub-GHz, cipuri NFC și RFID de 125kHz și, prin pinii GPIO, se poate conecta la electronica ta.",
+"Otevře Flipper Zero vrata nebo auto?":"Deschide Flipper Zero o poartă sau o mașină?",
+"Vrata s pevným kódem u vlastního ovladače často ano. Většina aut a novějších vrat ale používá plovoucí (rolling) kód, který oficiální firmware neuloží ani nevyšle.":"O poartă cu cod fix, cu propria telecomandă, de multe ori da. Majoritatea mașinilor și porților mai noi folosesc însă cod variabil (rolling), pe care firmware-ul oficial nu îl salvează și nu îl transmite.",
+"Ne. Z bankovní karty přečte jen veřejné údaje a platit s ní nejde. Napodobit umí jen jednoduché čipy bez šifrování, typicky 125kHz přístupové čipy nebo některé NFC štítky.":"Nu. De pe un card bancar citește doar datele publice, iar cu el nu se poate plăti. Poate imita doar cipuri simple fără criptare, de regulă cipuri de acces de 125kHz sau unele etichete NFC.",
+"K čemu je Wi-Fi Devboard?":"La ce folosește Wi-Fi Devboard?",
+"Flipper Zero sám Wi-Fi nemá. Devboard s ESP32 se zasune do GPIO konektoru, přidá Wi-Fi a slouží hlavně k ladění firmwaru a k vlastním projektům. Prodáváme ho samostatně i v sadě s Flipperem.":"Flipper Zero nu are Wi-Fi. Devboard cu ESP32 se introduce în conectorul GPIO, adaugă Wi-Fi și servește în principal la depanarea firmware-ului și la proiecte proprii. Îl vindem separat și în set cu Flipper.",
+"Jaký je rozdíl mezi Flipper Zero a Flipper One?":"Care este diferența dintre Flipper Zero și Flipper One?",
+"Flipper Zero je kapesní nástroj s mikrokontrolérem pro Sub-GHz, NFC, RFID a infračervené ovládání. Flipper One je podle oznámených parametrů linuxový počítač zaměřený na sítě a zatím se neprodává.":"Flipper Zero este un instrument de buzunar cu microcontroler pentru Sub-GHz, NFC, RFID și control prin infraroșu. Conform parametrilor anunțați, Flipper One este un calculator Linux orientat spre rețele și deocamdată nu se vinde.",
+"Flipper Zero – cena, sety a příslušenství":"Flipper Zero – preț, seturi și accesorii",
+"Originální Flipper Zero, sady s Wi-Fi Devboardem, microSD a silikonovým pouzdrem, prototypovací desky a příslušenství od Flipper Devices.":"Flipper Zero original, seturi cu Wi-Fi Devboard, microSD și husă din silicon, plăci de prototipare și accesorii de la Flipper Devices.",
+"Flipper Zero a příslušenství. Ať zvládne víc.":"Flipper Zero și accesorii. Să poată mai mult.",
+"Flipper Zero, sady a doplňky.":"Flipper Zero, seturi și accesorii.",
+"Wi-Fi Devboard, pouzdro i prototypovací desky.":"Wi-Fi Devboard, husă și plăci de prototipare.",
+"Chcete z Flipperu víc?":"Vrei mai mult de la Flipper?",
+"Rozšiřte jeho možnosti.":"Extinde-i posibilitățile.",
+"Flipper to <0>dokáže.</0>":"Flipper <0>poate.</0>",
+"Flipper umí <0>hodně.</0>":"Flipper știe <0>multe.</0>",
+"NFC. Rádio. <0>Wi-Fi deska.</0>":"NFC. Radio. <0>Placă Wi-Fi.</0>"
+};

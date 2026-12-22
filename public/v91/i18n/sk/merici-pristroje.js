@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"Digitální multimetry, osciloskopy, dálkoměry, hlukoměry, luxmetry, teploměry, vlhkoměry, anemometry a testery kvality vody pro dílnu, stavbu i domácnost.":"Digitálne multimetre, osciloskopy, diaľkomery, hlukomery, luxmetre, teplomery, vlhkomery, anemometre a testery kvality vody do dielne, na stavbu aj do domácnosti.",
+"Přesně na každou práci. Multimetry, vlhkoměry a teploměry již od 229 Kč. Pro dílnu, stavbu i domácnost.":"Presne na každú prácu. Multimetre, vlhkomery a teplomery už od 229 Kč. Do dielne, na stavbu aj do domácnosti.",
+"Jaký měřicí přístroj si vybrat?":"Aký merací prístroj si vybrať?",
+"Podle toho, co měříte: vlhkost dřeva a zdí změří vlhkoměr, tloušťku laku na autě tloušťkoměr, teplotu povrchu na dálku infračervený teploměr, napětí a proud multimetr. Každá podkategorie má vlastní přehled a u produktů najdete časté dotazy.":"Podľa toho, čo meriate: vlhkosť dreva a stien zmeria vlhkomer, hrúbku laku na aute hrúbkomer, teplotu povrchu na diaľku infračervený teplomer, napätie a prúd multimeter. Každá podkategória má vlastný prehľad a pri produktoch nájdete časté otázky.",
+"Jsou přístroje vhodné i pro začátečníky?":"Sú prístroje vhodné aj pre začiatočníkov?",
+"Ano. Většina má automatické rozsahy a ovládání několika tlačítky. Důležité je měřit podle návodu, třeba u vlhkoměru zvolit správnou skupinu dřevin.":"Áno. Väčšina má automatické rozsahy a ovládanie niekoľkými tlačidlami. Dôležité je merať podľa návodu, napríklad pri vlhkomere zvoliť správnu skupinu drevín.",
+"Dodáváte k přístrojům baterie a český návod?":"Dodávate k prístrojom batérie a český návod?",
+"Co je v balení, uvádíme u každého produktu. Pokud baterie součástí nejsou, jde o běžné typy (AAA nebo 9V), které koupíte všude.":"Čo je v balení, uvádzame pri každom produkte. Ak batérie nie sú súčasťou, ide o bežné typy (AAA alebo 9V), ktoré kúpite všade.",
+"Mají přístroje záruku?":"Majú prístroje záruku?",
+"Ano, na veškeré zboží dáváme záruku 24 měsíců a nákup můžete do 14 dnů vrátit bez udání důvodu.":"Áno, na všetok tovar dávame záruku 24 mesiacov a nákup môžete do 14 dní vrátiť bez udania dôvodu.",
+"<0>28</0> položek celkem":"Celkom <0>28</0> položiek",
+"Načíst 12 dalších":"Načítať 12 ďalších",
+"Nacházíte se na straně 1 z 3.":"Nachádzate sa na strane 1 z 3.",
+"Strana 3":"Strana 3",
+"Měřicí přístroje – multimetry, dálkoměry, vlhkoměry a další":"Meracie prístroje – multimetre, diaľkomery, vlhkomery a ďalšie",
+"Multimetry, osciloskopy, laserové dálkoměry, hlukoměry, luxmetry, IR teploměry, vlhkoměry a anemometry s parametry podle výrobce.":"Multimetre, osciloskopy, laserové diaľkomery, hlukomery, luxmetre, IR teplomery, vlhkomery a anemometre s parametrami podľa výrobcu.",
+"Více (10)":"Viac (10)",
+"3, poslední strana":"3, posledná strana",
+"Měřicí přístroje. Přesně na každou práci.":"Meracie prístroje. Presne na každú prácu.",
+"Multimetry, vlhkoměry a teploměry.":"Multimetre, vlhkomery a teplomery.",
+"Pro dílnu, stavbu i domácnost.":"Do dielne, na stavbu aj do domácnosti."
+};

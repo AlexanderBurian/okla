@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"Originální Flipper Zero, výhodné sady a příslušenství od Flipper Devices: Wi-Fi Devboard s ESP32-S2, silikonové pouzdro a prototypovací desky pro GPIO.":"Eredeti Flipper Zero, kedvező készletek és Flipper Devices tartozékok: ESP32-S2-es Wi-Fi Devboard, szilikontok és prototípuspanelek a GPIO-hoz.",
+"Ať zvládne víc. Flipper Zero, sady a doplňky již od 659 Kč. Wi-Fi Devboard, pouzdro i prototypovací desky.":"Hogy még többet tudjon. Flipper Zero, készletek és kiegészítők már 659 Kč-tól. Wi-Fi Devboard, tok és prototípuspanelek.",
+"Co všechno Flipper Zero umí?":"Mi mindent tud a Flipper Zero?",
+"Flipper Zero je kapesní multitool pro rádiové a bezdrátové technologie. Čte a ukládá infračervené signály ovladačů, pracuje se Sub-GHz rádiem, NFC a 125kHz RFID čipy a přes GPIO piny se dá připojit k vlastní elektronice.":"A Flipper Zero rádiós és vezeték nélküli technológiákhoz való zseb-multitool. Beolvassa és elmenti a távirányítók infravörös jeleit, Sub-GHz rádióval, NFC és 125 kHz-es RFID chipekkel dolgozik, a GPIO tűkön keresztül pedig saját elektronikához is csatlakoztatható.",
+"Otevře Flipper Zero vrata nebo auto?":"Kinyitja a Flipper Zero a kaput vagy az autót?",
+"Vrata s pevným kódem u vlastního ovladače často ano. Většina aut a novějších vrat ale používá plovoucí (rolling) kód, který oficiální firmware neuloží ani nevyšle.":"A saját, fix kódos távirányítójú kapukat gyakran igen. A legtöbb autó és újabb kapu azonban ugrókódot (rolling code) használ, amelyet a hivatalos firmware nem ment el és nem is ad ki.",
+"Ne. Z bankovní karty přečte jen veřejné údaje a platit s ní nejde. Napodobit umí jen jednoduché čipy bez šifrování, typicky 125kHz přístupové čipy nebo některé NFC štítky.":"Nem. A bankkártyáról csak a nyilvános adatokat olvassa ki, fizetni pedig nem lehet vele. Csak egyszerű, titkosítás nélküli chipeket tud utánozni, jellemzően 125 kHz-es beléptetőchipeket vagy egyes NFC-címkéket.",
+"K čemu je Wi-Fi Devboard?":"Mire jó a Wi-Fi Devboard?",
+"Flipper Zero sám Wi-Fi nemá. Devboard s ESP32 se zasune do GPIO konektoru, přidá Wi-Fi a slouží hlavně k ladění firmwaru a k vlastním projektům. Prodáváme ho samostatně i v sadě s Flipperem.":"A Flipper Zerónak saját Wi-Fije nincs. Az ESP32-es Devboard a GPIO csatlakozóba dugható, Wi-Fit ad hozzá, és főként firmware-hibakeresésre és saját projektekhez szolgál. Külön és a Flipperrel készletben is áruljuk.",
+"Jaký je rozdíl mezi Flipper Zero a Flipper One?":"Mi a különbség a Flipper Zero és a Flipper One között?",
+"Flipper Zero je kapesní nástroj s mikrokontrolérem pro Sub-GHz, NFC, RFID a infračervené ovládání. Flipper One je podle oznámených parametrů linuxový počítač zaměřený na sítě a zatím se neprodává.":"A Flipper Zero mikrovezérlős zsebeszköz Sub-GHz, NFC, RFID és infravörös vezérléshez. A Flipper One a bejelentett paraméterek szerint hálózatokra összpontosító linuxos számítógép, és még nem kapható.",
+"Flipper Zero – cena, sety a příslušenství":"Flipper Zero – ár, készletek és tartozékok",
+"Originální Flipper Zero, sady s Wi-Fi Devboardem, microSD a silikonovým pouzdrem, prototypovací desky a příslušenství od Flipper Devices.":"Eredeti Flipper Zero, készletek Wi-Fi Devboarddal, microSD kártyával és szilikontokkal, prototípuspanelek és Flipper Devices tartozékok.",
+"Flipper Zero a příslušenství. Ať zvládne víc.":"Flipper Zero és tartozékok. Hogy még többet tudjon.",
+"Flipper Zero, sady a doplňky.":"Flipper Zero, készletek és kiegészítők.",
+"Wi-Fi Devboard, pouzdro i prototypovací desky.":"Wi-Fi Devboard, tok és prototípuspanelek.",
+"Chcete z Flipperu víc?":"Többet szeretne kihozni a Flipperből?",
+"Rozšiřte jeho možnosti.":"Bővítse a lehetőségeit.",
+"Flipper to <0>dokáže.</0>":"A Flipper <0>megoldja.</0>",
+"Flipper umí <0>hodně.</0>":"A Flipper <0>sokat tud.</0>",
+"NFC. Rádio. <0>Wi-Fi deska.</0>":"NFC. Rádió. <0>Wi-Fi panel.</0>"
+};

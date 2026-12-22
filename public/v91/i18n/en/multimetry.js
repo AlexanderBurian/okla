@@ -1,0 +1,18 @@
+window.OKLA_I18N_PAGE={
+"Digitální multimetry, multimetry s osciloskopem, LCR měřiče a testery součástek i USB napájení pro servis, vývoj a výuku elektroniky.":"Digital multimeters, multimeters with oscilloscope, LCR meters, component testers and USB power testers for servicing, development and learning electronics.",
+"Bez dohadů. Multimetry, osciloskopy a testery již od 589 Kč. Napětí, proud, součástky i USB nabíjení pod kontrolou.":"No guesswork. Multimeters, oscilloscopes and testers from 589 Kč. Voltage, current, components and USB charging under control.",
+"Co znamená True RMS a potřebuji ho?":"What does True RMS mean and do I need it?",
+"True RMS měří skutečnou efektivní hodnotu i u zkresleného průběhu, třeba za stmívačem, měničem nebo spínaným zdrojem. Pro domácí elektroinstalaci a elektroniku se vyplatí, běžné multimetry v takových obvodech ukazují zkreslené hodnoty.":"True RMS measures the actual effective value even of a distorted waveform, for example behind a dimmer, inverter or switching power supply. It pays off for home wiring and electronics; ordinary multimeters show distorted values in such circuits.",
+"Najdu multimetrem fázi v zásuvce nebo ve zdi?":"Can I find the live wire in a socket or wall with a multimeter?",
+"Multimetry s funkcí NCV (třeba ANENG 616) ukážou napětí bezkontaktně. Jde ale jen o orientační test, před prací na vedení vždy vypněte jistič a napětí ověřte měřením.":"Multimeters with NCV (such as the ANENG 616) indicate voltage without contact. It is only an indicative test, though; before working on wiring always switch off the circuit breaker and verify the voltage by measurement.",
+"Jaký je rozdíl mezi multimetrem a osciloskopem?":"What is the difference between a multimeter and an oscilloscope?",
+"Multimetr ukáže jedno číslo, například napětí nebo odpor. Osciloskop vykreslí průběh signálu v čase, takže uvidíte rušení, PWM nebo tvar signálu. Přístroje jako FNIRSI 2C23T nebo ANENG AOS03 spojují obojí.":"A multimeter shows a single number, such as voltage or resistance. An oscilloscope draws the signal waveform over time, so you can see noise, PWM or the signal shape. Devices such as the FNIRSI 2C23T or ANENG AOS03 combine both.",
+"Čím otestuji USB nabíječku a kabel?":"What can I use to test a USB charger and cable?",
+"USB testerem FNIRSI FNB58. Ukáže napětí, proud a výkon nabíjení a rozpozná protokoly rychlého nabíjení, takže poznáte, jestli nabíječka a kabel dávají slibovaný výkon.":"The FNIRSI FNB58 USB tester. It shows voltage, current and charging power and recognises fast charging protocols, so you can tell whether the charger and cable deliver the promised power.",
+"Jak změřím SMD součástky?":"How do I measure SMD components?",
+"Nejpohodlněji LCR pinzetou ANENG GN702, která součástku chytí přímo na desce, nebo testerem FNIRSI LCR-P1, který součástku sám rozpozná a změří.":"Most conveniently with the ANENG GN702 LCR tweezers, which grip the component right on the board, or with the FNIRSI LCR-P1 tester, which identifies and measures the component by itself.",
+"Digitální multimetry, multimetry s osciloskopem, LCR měřiče, testery součástek a USB testery ANENG a FNIRSI s technickými parametry.":"ANENG and FNIRSI digital multimeters, multimeters with oscilloscope, LCR meters, component testers and USB testers with technical specifications.",
+"Multimetry a elektrická měření. Bez dohadů.":"Multimeters and electrical measurement. No guesswork.",
+"Multimetry, osciloskopy a testery.":"Multimeters, oscilloscopes and testers.",
+"Napětí, proud, součástky i USB nabíjení pod kontrolou.":"Voltage, current, components and USB charging under control."
+};

@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"Digitální multimetry, osciloskopy, dálkoměry, hlukoměry, luxmetry, teploměry, vlhkoměry, anemometry a testery kvality vody pro dílnu, stavbu i domácnost.":"Multimetre digitale, osciloscoape, telemetre, sonometre, luxmetre, termometre, umidometre, anemometre și testere de calitate a apei pentru atelier, șantier și casă.",
+"Přesně na každou práci. Multimetry, vlhkoměry a teploměry již od 229 Kč. Pro dílnu, stavbu i domácnost.":"Precizie la orice lucrare. Multimetre, umidometre și termometre de la 229 Kč. Pentru atelier, șantier și casă.",
+"Jaký měřicí přístroj si vybrat?":"Ce aparat de măsură să alegi?",
+"Podle toho, co měříte: vlhkost dřeva a zdí změří vlhkoměr, tloušťku laku na autě tloušťkoměr, teplotu povrchu na dálku infračervený teploměr, napětí a proud multimetr. Každá podkategorie má vlastní přehled a u produktů najdete časté dotazy.":"Depinde de ce măsori: umiditatea lemnului și a pereților o măsoară umidometrul, grosimea vopselei pe mașină aparatul de măsurat grosimea vopselei, temperatura unei suprafețe de la distanță termometrul cu infraroșu, iar tensiunea și curentul multimetrul. Fiecare subcategorie are propria prezentare, iar la produse găsești întrebări frecvente.",
+"Jsou přístroje vhodné i pro začátečníky?":"Aparatele sunt potrivite și pentru începători?",
+"Ano. Většina má automatické rozsahy a ovládání několika tlačítky. Důležité je měřit podle návodu, třeba u vlhkoměru zvolit správnou skupinu dřevin.":"Da. Majoritatea au domenii automate și se folosesc cu câteva butoane. Important e să măsori conform instrucțiunilor, de exemplu la umidometru să alegi grupa corectă de specii de lemn.",
+"Dodáváte k přístrojům baterie a český návod?":"Aparatele vin cu baterii și instrucțiuni în cehă?",
+"Co je v balení, uvádíme u každého produktu. Pokud baterie součástí nejsou, jde o běžné typy (AAA nebo 9V), které koupíte všude.":"Ce conține pachetul este specificat la fiecare produs. Dacă bateriile nu sunt incluse, sunt tipuri obișnuite (AAA sau 9V), pe care le găsești oriunde.",
+"Mají přístroje záruku?":"Aparatele au garanție?",
+"Ano, na veškeré zboží dáváme záruku 24 měsíců a nákup můžete do 14 dnů vrátit bez udání důvodu.":"Da, oferim garanție de 24 de luni pentru toate produsele, iar cumpărătura o poți returna în 14 zile fără a indica un motiv.",
+"<0>28</0> položek celkem":"<0>28</0> de articole în total",
+"Načíst 12 dalších":"Încarcă încă 12",
+"Nacházíte se na straně 1 z 3.":"Te afli la pagina 1 din 3.",
+"Strana 3":"Pagina 3",
+"Měřicí přístroje – multimetry, dálkoměry, vlhkoměry a další":"Aparate de măsură – multimetre, telemetre, umidometre și altele",
+"Multimetry, osciloskopy, laserové dálkoměry, hlukoměry, luxmetry, IR teploměry, vlhkoměry a anemometry s parametry podle výrobce.":"Multimetre, osciloscoape, telemetre laser, sonometre, luxmetre, termometre IR, umidometre și anemometre cu parametri conform producătorului.",
+"Více (10)":"Mai mult (10)",
+"3, poslední strana":"3, ultima pagină",
+"Měřicí přístroje. Přesně na každou práci.":"Aparate de măsură. Precizie la orice lucrare.",
+"Multimetry, vlhkoměry a teploměry.":"Multimetre, umidometre și termometre.",
+"Pro dílnu, stavbu i domácnost.":"Pentru atelier, șantier și casă."
+};

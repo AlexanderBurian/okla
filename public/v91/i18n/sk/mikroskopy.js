@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"USB digitální mikroskop pro počítač, mikroskop s vlastním displejem a ruční mikroskop pro děti.":"USB digitálny mikroskop pre počítač, mikroskop s vlastným displejom a ručný mikroskop pre deti.",
+"Svět zblízka. Digitální mikroskopy již od 589 Kč. Pro děti, sběratele i opravy elektroniky.":"Svet zblízka. Digitálne mikroskopy už od 589 Kč. Pre deti, zberateľov aj opravy elektroniky.",
+"Jaký mikroskop vybrat?":"Aký mikroskop vybrať?",
+"USB mikroskop zobrazuje obraz na počítači a hodí se ke kontrole pájení a plošných spojů. Mikroskop s displejem HM020 funguje samostatně bez počítače a ukládá snímky. Dětský ruční mikroskop je lehký a jednoduchý na první pozorování přírody.":"USB mikroskop zobrazuje obraz na počítači a hodí sa na kontrolu spájkovania a plošných spojov. Mikroskop s displejom HM020 funguje samostatne bez počítača a ukladá snímky. Detský ručný mikroskop je ľahký a jednoduchý na prvé pozorovanie prírody.",
+"Je zvětšení 1000× jako u laboratorního mikroskopu?":"Je zväčšenie 1000× ako pri laboratórnom mikroskope?",
+"Ne tak úplně. U digitálních mikroskopů jde o celkové zvětšení na obrazovce, které závisí i na velikosti monitoru. Na pájené spoje, mince nebo textil stačí, buňky a bakterie jimi ale neuvidíte.":"Nie tak celkom. Pri digitálnych mikroskopoch ide o celkové zväčšenie na obrazovke, ktoré závisí aj od veľkosti monitora. Na spájkované spoje, mince alebo textil stačí, bunky a baktérie nimi však neuvidíte.",
+"Funguje USB mikroskop s telefonem?":"Funguje USB mikroskop s telefónom?",
+"S Androidem ano, pokud telefon umí připojit USB zařízení (OTG). S iPhonem nepočítejte.":"S Androidom áno, ak telefón vie pripojiť USB zariadenie (OTG). S iPhonom nepočítajte.",
+"Hodí se mikroskop na opravy elektroniky?":"Hodí sa mikroskop na opravy elektroniky?",
+"Ano. LED osvětlení a obraz na velké obrazovce odhalí studené spoje, můstky cínu nebo popisky na čipech, které pouhým okem nepřečtete.":"Áno. LED osvetlenie a obraz na veľkej obrazovke odhalia studené spoje, mostíky cínu alebo popisy na čipoch, ktoré voľným okom neprečítate.",
+"Mikroskopy – USB, s displejem i pro děti":"Mikroskopy – USB, s displejom aj pre deti",
+"USB digitální mikroskop 50–1000× s 8 LED, mikroskop HM020 s 2″ IPS displejem a dětský ruční mikroskop 370 se zvětšením až 500×.":"USB digitálny mikroskop 50–1000× s 8 LED, mikroskop HM020 s 2″ IPS displejom a detský ručný mikroskop 370 so zväčšením až 500×.",
+"Mikroskopy. Svět zblízka.":"Mikroskopy. Svet zblízka.",
+"Digitální mikroskopy.":"Digitálne mikroskopy.",
+"Pro děti, sběratele i opravy elektroniky.":"Pre deti, zberateľov aj opravy elektroniky.",
+"Nevidíte detail?":"Nevidíte detail?",
+"Přibližte si ho.":"Priblížte si ho.",
+"Mikroskop to <0>dokáže.</0>":"Mikroskop to <0>dokáže.</0>",
+"HM020 digitální mikroskop s displejem":"HM020 digitálny mikroskop s displejom",
+"Mikroskop ukáže <0>víc.</0>":"Mikroskop ukáže <0>viac.</0>",
+"Mince. Hmyz. <0>Pájení.</0>":"Mince. Hmyz. <0>Spájkovanie.</0>"
+};

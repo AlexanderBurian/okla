@@ -185,7 +185,7 @@ html body.type-search #products:not(.okla-cards) .product .prices{
 }
 html body.type-category #products:not(.okla-cards) .product .prices:before,
 html body.type-search #products:not(.okla-cards) .product .prices:before{
-  content:'Novinka'!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  content:var(--okt13,"Novinka")!important;display:flex!important;align-items:center!important;justify-content:center!important;
   flex:0 0 21px!important;width:100%!important;height:21px!important;background:#082e66!important;color:#fff!important;font-size:9px!important;font-weight:800!important;letter-spacing:.04em!important;
 }
 html body.type-category #products:not(.okla-cards) .product .price-final,
@@ -318,7 +318,7 @@ html body .siteCookies.js-siteCookies .siteCookies__form{
 }
 html body .siteCookies.js-siteCookies .siteCookies__content{flex:1 1 560px!important;min-width:0!important;max-width:900px!important;margin:0!important}
 html body .siteCookies.js-siteCookies .siteCookies__content:before{
-  content:"Dbáme na vaše soukromí"!important;display:block!important;
+  content:var(--okt2,"Dbáme na vaše soukromí")!important;display:block!important;
   font-size:20px!important;font-weight:800!important;color:#0b2540!important;margin:0 0 12px!important;line-height:1.25!important;
 }
 html body .siteCookies.js-siteCookies .siteCookies__text{

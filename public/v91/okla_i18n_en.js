@@ -2,8 +2,9 @@
 (window.OKLA_I18N_PACKS=window.OKLA_I18N_PACKS||{}).en={
  title:[[/Můj e-shop/,'Okla.cz'],[/^Vítejte v našem obchodě/,'Welcome to our shop'],[/^Nákupní košík/,'Shopping cart'],[/^Přihlášení zákazníka/,'Customer sign-in']],
  /* "Do košíku <product>": the product name is translated too. */
- attrRules:[[/^Do košíku (.+)$/,'Add to cart '],[/^Přidat do košíku (.+)$/,'Add to cart '],[/^Zobrazit kategorii (.+)$/,'Show the category '],[/^(.+) hlavní obrázek$/,'',' – main image']],
+ attrRules:[[/^Zobrazit kategorii (.+)$/,'Show the category '],[/^(.+) hlavní obrázek$/,'',' – main image']],
  cardMore:'...',
+ words:{pcs:"pcs",product:["product","products"],item:["item","items"],rating:["rating","ratings"],review:["review","reviews"],customer:["customer","customers"],atOkla:"$1 at Okla",toAdd:"$1 to add",of:"$1 of $2",read:"$1 min read",ratings:"Ratings ($1)",average:"Average rating $1 out of 5",rated:"Rated $1 out of 5, $2",ratedOn:"Rated on $1",addRating:"Add your rating: $1",nowFor:"now $1",startsAt:"From $1.",photo:"photo $1",mainPhoto:"main view",view:"View $1",add:"Add to cart: $1"},
  dict:{
   /* the shop's texts on the page "Stav objednávky" (okla_shop_info.js): the way of an order, the promises, the support hours */
   "Jak to probíhá":"How it goes","Objednáno":"Ordered","Potvrzení vám přijde e-mailem hned po objednání.":"You get the confirmation by e-mail right after ordering.","Zpracování":"Processing","Zboží připravíme a zabalíme na našem skladu v Praze.":"We prepare and pack the goods in our warehouse in Prague.","Expedováno":"Shipped","Odesíláme zpravidla do 24 hodin v pracovní dny. Číslo zásilky vám přijde e-mailem.":"We usually ship within 24 hours on working days. The parcel number comes by e-mail.","Doručeno":"Delivered","Zásilku převezmete na výdejním místě nebo od kurýra.":"You pick the parcel up at a pick-up point or from the courier.","Doprava":"Delivery","cena dle způsobu dopravy":"cost depends on delivery method","Vrácení zboží":"Returns","do 14 dnů":"within 14 days","Reklamace":"Complaints","24 měsíců":"24 months","Podpora: Po–Pá 9:00–17:00":"Support: Mon–Fri 9:00–17:00","Mohlo by se vám hodit":"You might like",

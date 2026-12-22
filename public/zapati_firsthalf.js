@@ -601,9 +601,9 @@ var hints=deferred.filter(function(file){return !headLink(file)}).map(function(f
  var lang=null;
  try{lang=localStorage.getItem('okla-lang')}catch(e){}
  if(!lang){var m=document.cookie.match(/(?:^|;\s*)okla-lang=(\w+)/);lang=m&&m[1]}
- if(['en','sk','hu'].indexOf(lang)===-1)return;
+ if(['en','sk','hu','ro'].indexOf(lang)===-1)return;
  preload(base+'v91/okla_i18n_'+lang+'.js?v=1','script');
- preload(base+'v91/okla_i18n_products_'+lang+'.js?v=1','script');
+ preload(base+'v91/okla_i18n_texts_'+lang+'.js?v=1','script');
 })();
 
 /* Instant look from the device (localStorage). The look of the shop is its CSS. We keep every stylesheet's text on the

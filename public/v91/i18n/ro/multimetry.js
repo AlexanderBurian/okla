@@ -1,0 +1,18 @@
+window.OKLA_I18N_PAGE={
+"Digitální multimetry, multimetry s osciloskopem, LCR měřiče a testery součástek i USB napájení pro servis, vývoj a výuku elektroniky.":"Multimetre digitale, multimetre cu osciloscop, LCR-metre, testere de componente și de alimentare USB pentru service, dezvoltare și învățarea electronicii.",
+"Bez dohadů. Multimetry, osciloskopy a testery již od 589 Kč. Napětí, proud, součástky i USB nabíjení pod kontrolou.":"Fără presupuneri. Multimetre, osciloscoape și testere de la 589 Kč. Tensiunea, curentul, componentele și încărcarea USB sub control.",
+"Co znamená True RMS a potřebuji ho?":"Ce înseamnă True RMS și am nevoie de el?",
+"True RMS měří skutečnou efektivní hodnotu i u zkresleného průběhu, třeba za stmívačem, měničem nebo spínaným zdrojem. Pro domácí elektroinstalaci a elektroniku se vyplatí, běžné multimetry v takových obvodech ukazují zkreslené hodnoty.":"True RMS măsoară valoarea efectivă reală și la semnale distorsionate, de exemplu după un variator, un invertor sau o sursă în comutație. Pentru instalația electrică de acasă și electronică merită; multimetrele obișnuite arată în astfel de circuite valori distorsionate.",
+"Najdu multimetrem fázi v zásuvce nebo ve zdi?":"Pot găsi cu multimetrul faza în priză sau în perete?",
+"Multimetry s funkcí NCV (třeba ANENG 616) ukážou napětí bezkontaktně. Jde ale jen o orientační test, před prací na vedení vždy vypněte jistič a napětí ověřte měřením.":"Multimetrele cu funcție NCV (de exemplu ANENG 616) indică tensiunea fără contact. E însă doar un test orientativ; înainte de a lucra la cabluri, decuplează întotdeauna siguranța și verifică tensiunea prin măsurare.",
+"Jaký je rozdíl mezi multimetrem a osciloskopem?":"Care e diferența dintre multimetru și osciloscop?",
+"Multimetr ukáže jedno číslo, například napětí nebo odpor. Osciloskop vykreslí průběh signálu v čase, takže uvidíte rušení, PWM nebo tvar signálu. Přístroje jako FNIRSI 2C23T nebo ANENG AOS03 spojují obojí.":"Multimetrul arată un singur număr, de exemplu tensiunea sau rezistența. Osciloscopul desenează forma semnalului în timp, așa că vezi zgomotul, PWM-ul sau forma semnalului. Aparate ca FNIRSI 2C23T sau ANENG AOS03 le combină pe ambele.",
+"Čím otestuji USB nabíječku a kabel?":"Cu ce testez un încărcător și un cablu USB?",
+"USB testerem FNIRSI FNB58. Ukáže napětí, proud a výkon nabíjení a rozpozná protokoly rychlého nabíjení, takže poznáte, jestli nabíječka a kabel dávají slibovaný výkon.":"Cu testerul USB FNIRSI FNB58. Arată tensiunea, curentul și puterea de încărcare și recunoaște protocoalele de încărcare rapidă, așa că afli dacă încărcătorul și cablul oferă puterea promisă.",
+"Jak změřím SMD součástky?":"Cum măsor componentele SMD?",
+"Nejpohodlněji LCR pinzetou ANENG GN702, která součástku chytí přímo na desce, nebo testerem FNIRSI LCR-P1, který součástku sám rozpozná a změří.":"Cel mai comod cu penseta LCR ANENG GN702, care prinde componenta direct pe placă, sau cu testerul FNIRSI LCR-P1, care recunoaște singur componenta și o măsoară.",
+"Digitální multimetry, multimetry s osciloskopem, LCR měřiče, testery součástek a USB testery ANENG a FNIRSI s technickými parametry.":"Multimetre digitale, multimetre cu osciloscop, LCR-metre, testere de componente și testere USB ANENG și FNIRSI cu parametri tehnici.",
+"Multimetry a elektrická měření. Bez dohadů.":"Multimetre și măsurători electrice. Fără presupuneri.",
+"Multimetry, osciloskopy a testery.":"Multimetre, osciloscoape și testere.",
+"Napětí, proud, součástky i USB nabíjení pod kontrolou.":"Tensiunea, curentul, componentele și încărcarea USB sub control."
+};

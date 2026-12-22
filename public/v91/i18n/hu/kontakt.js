@@ -1,0 +1,10 @@
+window.OKLA_I18N_PAGE={
+"Kratas Pro s.r.o.<0/>Petržílkova 2583/15, Stodůlky<1/>158 00 Praha 5":"Kratas Pro s.r.o.<0/>Petržílkova 2583/15, Stodůlky<1/>158 00 Praha 5",
+"Zboží skladem expedujeme ze skladu v Praze zpravidla do 24 hodin v pracovní dny. Jakmile zásilku předáme dopravci, pošleme vám e-mail s odkazem na sledování.":"A raktáron lévő árut a prágai raktárból munkanapokon általában 24 órán belül feladjuk. Amint a csomagot átadjuk a futárnak, e-mailben elküldjük a nyomkövetési linket.",
+"Stav najdete na stránce <0>Stav objednávky</0> podle čísla objednávky a e-mailu. Odkaz na sledování je také v e-mailu o odeslání.":"Az állapotot a <0>Rendelés állapota</0> oldalon találja a rendelésszám és az e-mail-cím alapján. A nyomkövetési link a feladásról szóló e-mailben is szerepel.",
+"Ano, dokud není odeslaná. Napište nám co nejdřív přes <0>formulář</0> a uveďte číslo objednávky.":"Igen, amíg nincs feladva. Írjon nekünk minél előbb az <0>űrlapon</0>, és adja meg a rendelésszámot.",
+"Zboží koupené přes internet můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <0>Vrácení zboží a odstoupení</0>.":"Az interneten vásárolt árut az átvételtől számított 14 napon belül indoklás nélkül visszaküldheti. A menetét és az űrlapot a <0>Visszaküldés és elállás</0> oldalon találja.",
+"Na zboží platí zákonná záruka 24 měsíců. Co přiložit a kam výrobek poslat, popisuje <0>Reklamační řád</0>.":"Az árura 24 hónapos törvényes garancia vonatkozik. Hogy mit kell mellékelni és hová kell küldeni a terméket, azt a <0>Reklamációs szabályzat</0> írja le.",
+"Ano. Pro pravidelný odběr nabízíme zvýhodněné ceny. Napište nám přes <0>formulář</0> s tématem Velkoobchod.":"Igen. Rendszeres vásárlás esetén kedvezményes árakat kínálunk. Írjon nekünk az <0>űrlapon</0> a Nagykereskedelem témával.",
+"Potřebujete poradit s objednávkou, zbožím nebo reklamací? Kontaktujte zákaznickou podporu Okla.cz a najděte potřebné kontaktní informace.":"Segítségre van szüksége a rendeléssel, az áruval vagy reklamációval kapcsolatban? Forduljon az Okla.cz ügyfélszolgálatához, és találja meg a szükséges elérhetőségeket."
+};

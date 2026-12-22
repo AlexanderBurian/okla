@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Laserové dálkoměry změří vzdálenost, plochu i objem jedním stiskem tlačítka. ANENG B60 měří až do 60 m s červeným laserem, ANENG G50 do 50 m se zeleným laserem, který je lépe vidět při denním světle.":"Telemetrele laser măsoară distanța, suprafața și volumul cu o singură apăsare de buton. ANENG B60 măsoară până la 60 m cu laser roșu, iar ANENG G50 până la 50 m cu laser verde, care se vede mai bine la lumina zilei.",
+"Uplatní se při zaměřování místností, odhadu materiálu nebo kontrole rozměrů na stavbě. Luxmetry a hlukoměry najdete v kategorii <0>Dálkoměry, luxmetry a hlukoměry</0>.":"Sunt utile la măsurarea încăperilor, estimarea materialului sau verificarea dimensiunilor pe șantier. Luxmetrele și sonometrele le găsești în categoria <0>Telemetre, luxmetre și sonometre</0>.",
+"Laserové dálkoměry ANENG B60 a G50 – měření do 60 m":"Telemetre laser ANENG B60 și G50 – măsurare până la 60 m",
+"Laserové dálkoměry ANENG B60 (60 m, červený laser) a ANENG G50 (50 m, zelený laser) pro měření vzdálenosti, plochy a objemu. Parametry a balení na Okla.cz.":"Telemetre laser ANENG B60 (60 m, laser roșu) și ANENG G50 (50 m, laser verde) pentru măsurarea distanței, suprafeței și volumului. Parametri și pachet pe Okla.cz."
+};

@@ -11,9 +11,10 @@
   cs:function(p){return 'Sleva '+p+' % pro vás jako registrovaného zákazníka'},
   sk:function(p){return 'Zľava '+p+' % pre vás ako registrovaného zákazníka'},
   en:function(p){return p+' % off for you as a registered customer'},
-  hu:function(p){return p+' % kedvezmény Önnek, regisztrált vásárlóként'}
+  hu:function(p){return p+' % kedvezmény Önnek, regisztrált vásárlóként'},
+  ro:function(p){return 'Reducere de '+p+'% pentru tine, ca client înregistrat'}
  };
- var USUAL={cs:'běžně',sk:'bežne',en:'usually',hu:'általában'};
+ var USUAL={cs:'běžně',sk:'bežne',en:'usually',hu:'általában',ro:'de obicei'};
  function lang(){var l=window.OKLA_LANG||document.documentElement.getAttribute('data-okla-lang')||'cs';return TEXT[l]?l:'cs'}
  function txt(el){return el?(el.textContent||'').replace(/\s+/g,' ').trim():''}
  var PCT=/[−–‐-]\s*(\d{1,2}(?:[.,]\d+)?)\s*%/;

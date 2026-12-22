@@ -1,0 +1,10 @@
+window.OKLA_I18N_PAGE={
+"Kratas Pro s.r.o.<0/>Petržílkova 2583/15, Stodůlky<1/>158 00 Praha 5":"Kratas Pro s.r.o.<0/>Petržílkova 2583/15, Stodůlky<1/>158 00 Praha 5",
+"Zboží skladem expedujeme ze skladu v Praze zpravidla do 24 hodin v pracovní dny. Jakmile zásilku předáme dopravci, pošleme vám e-mail s odkazem na sledování.":"Tovar skladom expedujeme zo skladu v Prahe spravidla do 24 hodín v pracovné dni. Hneď ako zásielku odovzdáme dopravcovi, pošleme vám e-mail s odkazom na sledovanie.",
+"Stav najdete na stránce <0>Stav objednávky</0> podle čísla objednávky a e-mailu. Odkaz na sledování je také v e-mailu o odeslání.":"Stav nájdete na stránke <0>Stav objednávky</0> podľa čísla objednávky a e-mailu. Odkaz na sledovanie je aj v e-maile o odoslaní.",
+"Ano, dokud není odeslaná. Napište nám co nejdřív přes <0>formulář</0> a uveďte číslo objednávky.":"Áno, kým nie je odoslaná. Napíšte nám čo najskôr cez <0>formulár</0> a uveďte číslo objednávky.",
+"Zboží koupené přes internet můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <0>Vrácení zboží a odstoupení</0>.":"Tovar kúpený cez internet môžete vrátiť do 14 dní od prevzatia bez udania dôvodu. Postup a formulár nájdete na stránke <0>Vrátenie tovaru a odstúpenie</0>.",
+"Na zboží platí zákonná záruka 24 měsíců. Co přiložit a kam výrobek poslat, popisuje <0>Reklamační řád</0>.":"Na tovar sa vzťahuje zákonná záruka 24 mesiacov. Čo priložiť a kam výrobok poslať, opisuje <0>Reklamačný poriadok</0>.",
+"Ano. Pro pravidelný odběr nabízíme zvýhodněné ceny. Napište nám přes <0>formulář</0> s tématem Velkoobchod.":"Áno. Pri pravidelnom odbere ponúkame zvýhodnené ceny. Napíšte nám cez <0>formulár</0> s témou Veľkoobchod.",
+"Potřebujete poradit s objednávkou, zbožím nebo reklamací? Kontaktujte zákaznickou podporu Okla.cz a najděte potřebné kontaktní informace.":"Potrebujete poradiť s objednávkou, tovarom alebo reklamáciou? Kontaktujte zákaznícku podporu Okla.cz a nájdite potrebné kontaktné informácie."
+};

@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Laserové dálkoměry změří vzdálenost, plochu i objem jedním stiskem tlačítka. ANENG B60 měří až do 60 m s červeným laserem, ANENG G50 do 50 m se zeleným laserem, který je lépe vidět při denním světle.":"A lézeres távolságmérők egyetlen gombnyomással mérik a távolságot, a területet és a térfogatot. Az ANENG B60 piros lézerrel akár 60 m-ig mér, az ANENG G50 zöld lézerrel 50 m-ig, amely nappali fényben jobban látszik.",
+"Uplatní se při zaměřování místností, odhadu materiálu nebo kontrole rozměrů na stavbě. Luxmetry a hlukoměry najdete v kategorii <0>Dálkoměry, luxmetry a hlukoměry</0>.":"Helyiségek felméréséhez, anyagszükséglet becsléséhez vagy építkezésen a méretek ellenőrzéséhez. A luxmérőket és zajszintmérőket a <0>Távolságmérők, luxmérők és zajszintmérők</0> kategóriában találja.",
+"Laserové dálkoměry ANENG B60 a G50 – měření do 60 m":"ANENG B60 és G50 lézeres távolságmérők – mérés 60 m-ig",
+"Laserové dálkoměry ANENG B60 (60 m, červený laser) a ANENG G50 (50 m, zelený laser) pro měření vzdálenosti, plochy a objemu. Parametry a balení na Okla.cz.":"ANENG B60 (60 m, piros lézer) és ANENG G50 (50 m, zöld lézer) lézeres távolságmérők távolság, terület és térfogat méréséhez. Paraméterek és csomagtartalom az Okla.cz oldalon."
+};

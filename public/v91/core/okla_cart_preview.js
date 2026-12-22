@@ -25,7 +25,7 @@ function badge(){
  b.hidden=q<=0;b.textContent=q>99?'99+':String(q);
 }
 function lang(){var l=String(window.OKLA_LANG||document.documentElement.lang||'cs').slice(0,2);
- return l==='en'?['Your cart','Items','Total','View cart','Cart is empty','Loading…','Unable to load cart']:l==='sk'?['Váš košík','Kusov','Celkom','Prejsť do košíka','Košík je prázdny','Načítavam…','Nepodarilo sa načítať']:l==='hu'?['Kosár','Darab','Összesen','Kosár megnyitása','A kosár üres','Betöltés…','Nem sikerült betölteni']:['Váš košík','Kusů','Celkem','Přejít do košíku','Košík je prázdný','Načítám…','Náhled není dostupný']}
+ return l==='en'?['Your cart','Items','Total','View cart','Cart is empty','Loading…','Unable to load cart']:l==='sk'?['Váš košík','Kusov','Celkom','Prejsť do košíka','Košík je prázdny','Načítavam…','Nepodarilo sa načítať']:l==='hu'?['Kosár','Darab','Összesen','Kosár megnyitása','A kosár üres','Betöltés…','Nem sikerült betölteni']:l==='ro'?['Coșul tău','Bucăți','Total','Vezi coșul','Coșul este gol','Se încarcă…','Coșul nu a putut fi încărcat']:['Váš košík','Kusů','Celkem','Přejít do košíku','Košík je prázdný','Načítám…','Náhled není dostupný']}
 function build(){
  if(pop)return;pop=el('aside');pop.id='okla-cart-preview';pop.setAttribute('role','region');pop.setAttribute('aria-hidden','true');
  /* the products, then the total (no heading and no button: a click on the cart icon goes to the cart) */

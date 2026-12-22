@@ -18,7 +18,7 @@
  if(window.__oklaHomeShowcaseV1)return;window.__oklaHomeShowcaseV1=true;
  if(location.pathname!=='/'&&location.pathname!=='')return;
  var base=window.__oklaAssetBase||'';
- function lang(){var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||window.OKLA_LANG||'cs';return /^(cs|sk|en|hu)$/.test(l)?l:'cs'}
+ function lang(){var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||window.OKLA_LANG||'cs';return /^(cs|sk|en|hu|ro)$/.test(l)?l:'cs'}
  var L=lang();
  function t(o){return o[L]||o.cs}
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -39,7 +39,7 @@
  }
  function buildGifts(){
   var tiles=readGiftBanners();if(!tiles.length)return null;
-  var sec=el('section');sec.id='okla-gifts';sec.setAttribute('aria-label',t({cs:'Tipy na dárky',sk:'Tipy na darčeky',en:'Gift ideas',hu:'Ajándékötletek'}));
+  var sec=el('section');sec.id='okla-gifts';sec.setAttribute('aria-label',t({cs:'Tipy na dárky',sk:'Tipy na darčeky',en:'Gift ideas',hu:'Ajándékötletek',ro:'Idei de cadouri'}));
   var grid=null,last=null;
   tiles.forEach(function(x){
    if(!grid||x.card!==last){
@@ -126,8 +126,8 @@
   var wrap=el('div','oke-tiles-wrap');
   var prev=el('button','oke-arrow oke-arrow--prev'),next=el('button','oke-arrow oke-arrow--next');
   prev.type=next.type='button';
-  prev.setAttribute('aria-label',t({cs:'Předchozí',sk:'Predchádzajúce',en:'Previous',hu:'Előző'}));
-  next.setAttribute('aria-label',t({cs:'Další',sk:'Ďalšie',en:'Next',hu:'Következő'}));
+  prev.setAttribute('aria-label',t({cs:'Předchozí',sk:'Predchádzajúce',en:'Previous',hu:'Előző',ro:'Înapoi'}));
+  next.setAttribute('aria-label',t({cs:'Další',sk:'Ďalšie',en:'Next',hu:'Következő',ro:'Înainte'}));
   function step(){var c=tiles.querySelector('.oke-tile');return c?(c.getBoundingClientRect().width/(c.currentCSSZoom||1)+14)*2:240}
   prev.addEventListener('click',function(){tiles.scrollBy({left:-step(),behavior:'smooth'})});
   next.addEventListener('click',function(){tiles.scrollBy({left:step(),behavior:'smooth'})});
@@ -176,9 +176,9 @@
   var lim=freeFrom(),it=sec.querySelector('.okt-item');
   if(lim&&it){
    var q=function(c){return it.querySelector(c)||{}};
-   q('.okt-item__title').textContent=t({cs:'Doprava zdarma',sk:'Doprava zadarmo',en:'Free delivery',hu:'Ingyenes szállítás'});
-   q('.okt-item__text').textContent=t({cs:'Při nákupu od '+lim+'.',sk:'Pri nákupe od '+lim+'.',en:'On orders from '+lim+'.',hu:lim+' feletti rendelésnél.'});
-   q('.okt-item__short').textContent=t({cs:'od '+lim,sk:'od '+lim,en:'from '+lim,hu:lim+' felett'});
+   q('.okt-item__title').textContent=t({cs:'Doprava zdarma',sk:'Doprava zadarmo',en:'Free delivery',hu:'Ingyenes szállítás',ro:'Livrare gratuită'});
+   q('.okt-item__text').textContent=t({cs:'Při nákupu od '+lim+'.',sk:'Pri nákupe od '+lim+'.',en:'On orders from '+lim+'.',hu:lim+' feletti rendelésnél.',ro:'La comenzi de la '+lim+'.'});
+   q('.okt-item__short').textContent=t({cs:'od '+lim,sk:'od '+lim,en:'from '+lim,hu:lim+' felett',ro:'de la '+lim});
    own(it);
   }
   return sec;

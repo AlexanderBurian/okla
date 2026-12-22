@@ -72,6 +72,16 @@
    err:'A helyeket nem sikerült betölteni. Kérjük, próbálja újra.',places:'Helyek',towns:'Települések és címek',
    oneNote:'Az Allegro One Boxai csak Csehországban vannak, és a DPD Pickup hálózat részei.',
    abroadT:function(c){return 'Zásilkovna – '+c},abroad:'Ebbe az országba egyelőre nem szállítunk. Az ország Zásilkovna (Packeta) átvételi pontjai és Z-BOX-ai a Packeta hivatalos térképén találhatók.',open:'A Packeta térkép megnyitása',
+   },
+  ro:{
+   c1n:function(n){return 'Ridică comanda din unul dintre <b>cele peste '+n+' de puncte Zásilkovna</b> din Cehia.'},
+   c2free:'<b>Livrarea la un punct Zásilkovna este gratuită.</b>',c2p:function(p){return 'Livrare la un punct Zásilkovna pentru <b>'+p+'</b>.'},
+   search:'Caută o adresă sau un loc…',carrier:'Curier',country:'Țară',list:'Lista punctelor',
+   cn:{cz:'Cehia',sk:'Slovacia',hu:'Ungaria',pl:'Polonia'},cin:{cz:'în Cehia',sk:'în Slovacia',hu:'în Ungaria',pl:'în Polonia'},
+   box:'Z-BOX',dbox:'Locker',today:'Astăzi',closed:'închis',nonstop:'non-stop',point:'Punct de ridicare',off:'Închis temporar',free:'Gratuit',loading:'Se încarcă punctele…',none:'Nu am găsit niciun punct aici.',
+   err:'Punctele nu au putut fi încărcate. Te rugăm să încerci din nou.',places:'Puncte',towns:'Localități și adrese',
+   oneNote:'Boxurile One de la Allegro sunt doar în Cehia și fac parte din rețeaua DPD Pickup.',
+   abroadT:function(c){return 'Zásilkovna în '+c},abroad:'Deocamdată nu livrăm în această țară. Punctele Zásilkovna (Packeta) și Z-BOX-urile de aici sunt pe harta oficială Packeta.',open:'Deschide harta Packeta',
    }
  };
  var LANG=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs';
@@ -84,7 +94,7 @@
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function getJSON(u){return fetch(u,{credentials:'same-origin',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){if(!j||j.code!==200||!j.payload)throw new Error('payload');return j.payload})}
  function addr(p){return [p.address,[p.zipCode,p.city].filter(Boolean).join(' ')].filter(Boolean).join(', ')}
- function round100(n){return n>=1000?(Math.floor(n/100)*100).toLocaleString(LANG==='en'?'en-GB':LANG==='hu'?'hu-HU':'cs-CZ'):String(n)}
+ function round100(n){return n>=1000?(Math.floor(n/100)*100).toLocaleString(LANG==='en'?'en-GB':LANG==='hu'?'hu-HU':LANG==='ro'?'ro-RO':'cs-CZ'):String(n)}
 
  /* ---------- the page ---------- */
  var state={carrier:'zas',country:'cz'};
@@ -181,7 +191,7 @@
  function fold(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
  function dpdData(cc){
   if(dpdCache[cc])return dpdCache[cc];
-  var lang=LANG==='cs'||LANG==='sk'||LANG==='hu'?LANG:'en';
+  var lang=LANG==='cs'||LANG==='sk'||LANG==='hu'||LANG==='ro'?LANG:'en';
   dpdCache[cc]=fetch(DPD_API+'?country='+ISO[cc]+'&lang='+lang).then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(j){
    var it=(j&&j.data&&j.data.items)||[];if(!it.length)throw new Error('empty');
    return it.filter(function(p){return p.pickup_allowed!==0&&isFinite(+p.latitude)&&isFinite(+p.longitude)&&+p.latitude!==0}).map(function(p){

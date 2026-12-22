@@ -6,7 +6,7 @@
  'use strict';
  if(window.__oklaAccountDiscounts)return;window.__oklaAccountDiscounts=true;
  var LABEL=/^(aktuální zákaznická sleva|aktuálna zákaznícka zľava|current customer discount|aktuális vásárlói kedvezmény)\s*:?$/i;
- var NAME={cs:'Vaše celková sleva',sk:'Vaša celková zľava',en:'Your total discount',hu:'Teljes kedvezménye'};
+ var NAME={cs:'Vaše celková sleva',sk:'Vaša celková zľava',en:'Your total discount',hu:'Teljes kedvezménye',ro:'Reducerea ta totală'};
  function lang(){return window.OKLA_LANG||document.documentElement.getAttribute('data-okla-lang')||'cs'}
  function run(){
   var root=document.querySelector('#content')||document.body;if(!root)return false;

@@ -69,7 +69,7 @@ html body #colorbox #watchdog-form .watchdog-title{
 }
 html body #colorbox :is(.content-modal:has(#formProductQuestion) > h1,#watchdog-form .watchdog-title)::before,
 html body #colorbox :is(.content-modal:has(#formProductQuestion) > h1,#watchdog-form .watchdog-title)::after{content:none!important;display:none!important}
-html body #colorbox .content-modal:has(#formProductQuestion) > h1::after{content:"Odpovíme co nejdřív na váš e-mail."!important;display:block!important;margin:6px 0 0!important;font:400 15px/1.5 "Open Sans",Arial,sans-serif!important;color:#56657a!important;letter-spacing:0!important}
+html body #colorbox .content-modal:has(#formProductQuestion) > h1::after{content:var(--okt7,"Odpovíme co nejdřív na váš e-mail.")!important;display:block!important;margin:6px 0 0!important;font:400 15px/1.5 "Open Sans",Arial,sans-serif!important;color:#56657a!important;letter-spacing:0!important}
 html body #colorbox :is(#watchdog-form,#formProductQuestion){margin:18px 0 0!important;padding:0!important;border:0!important;background:none!important}
 html body #colorbox :is(#watchdog-form,#formProductQuestion) .form-legend{display:none!important}
 html body #colorbox :is(#watchdog-form,#formProductQuestion) .form-group{margin:0 0 14px!important;padding:0!important;text-align:left!important}

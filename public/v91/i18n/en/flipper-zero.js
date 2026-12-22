@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"Originální Flipper Zero, výhodné sady a příslušenství od Flipper Devices: Wi-Fi Devboard s ESP32-S2, silikonové pouzdro a prototypovací desky pro GPIO.":"Genuine Flipper Zero, great-value sets and accessories from Flipper Devices: Wi-Fi Devboard with ESP32-S2, silicone case and GPIO prototyping boards.",
+"Ať zvládne víc. Flipper Zero, sady a doplňky již od 659 Kč. Wi-Fi Devboard, pouzdro i prototypovací desky.":"Make it do more. Flipper Zero, sets and add-ons from just 659 Kč. Wi-Fi Devboard, case and prototyping boards.",
+"Co všechno Flipper Zero umí?":"What can Flipper Zero do?",
+"Flipper Zero je kapesní multitool pro rádiové a bezdrátové technologie. Čte a ukládá infračervené signály ovladačů, pracuje se Sub-GHz rádiem, NFC a 125kHz RFID čipy a přes GPIO piny se dá připojit k vlastní elektronice.":"Flipper Zero is a pocket multitool for radio and wireless technologies. It reads and saves infrared remote signals, works with Sub-GHz radio, NFC and 125 kHz RFID chips and can be connected to your own electronics via its GPIO pins.",
+"Otevře Flipper Zero vrata nebo auto?":"Will Flipper Zero open a garage door or a car?",
+"Vrata s pevným kódem u vlastního ovladače často ano. Většina aut a novějších vrat ale používá plovoucí (rolling) kód, který oficiální firmware neuloží ani nevyšle.":"A gate or garage door with a fixed code and your own remote, often yes. Most cars and newer doors, however, use a rolling code that the official firmware neither saves nor sends.",
+"Ne. Z bankovní karty přečte jen veřejné údaje a platit s ní nejde. Napodobit umí jen jednoduché čipy bez šifrování, typicky 125kHz přístupové čipy nebo některé NFC štítky.":"No. It reads only the public data from a bank card, and you cannot pay with it. It can only imitate simple unencrypted chips, typically 125 kHz access fobs or some NFC tags.",
+"K čemu je Wi-Fi Devboard?":"What is the Wi-Fi Devboard for?",
+"Flipper Zero sám Wi-Fi nemá. Devboard s ESP32 se zasune do GPIO konektoru, přidá Wi-Fi a slouží hlavně k ladění firmwaru a k vlastním projektům. Prodáváme ho samostatně i v sadě s Flipperem.":"Flipper Zero has no Wi-Fi of its own. The ESP32-based Devboard plugs into the GPIO connector, adds Wi-Fi and is used mainly for firmware debugging and your own projects. We sell it separately and in a set with Flipper.",
+"Jaký je rozdíl mezi Flipper Zero a Flipper One?":"What is the difference between Flipper Zero and Flipper One?",
+"Flipper Zero je kapesní nástroj s mikrokontrolérem pro Sub-GHz, NFC, RFID a infračervené ovládání. Flipper One je podle oznámených parametrů linuxový počítač zaměřený na sítě a zatím se neprodává.":"Flipper Zero is a pocket tool with a microcontroller for Sub-GHz, NFC, RFID and infrared control. According to the announced specifications, Flipper One is a Linux computer focused on networking and is not on sale yet.",
+"Flipper Zero – cena, sety a příslušenství":"Flipper Zero – price, sets and accessories",
+"Originální Flipper Zero, sady s Wi-Fi Devboardem, microSD a silikonovým pouzdrem, prototypovací desky a příslušenství od Flipper Devices.":"Genuine Flipper Zero, sets with the Wi-Fi Devboard, microSD and silicone case, prototyping boards and accessories from Flipper Devices.",
+"Flipper Zero a příslušenství. Ať zvládne víc.":"Flipper Zero and accessories. Make it do more.",
+"Flipper Zero, sady a doplňky.":"Flipper Zero, sets and add-ons.",
+"Wi-Fi Devboard, pouzdro i prototypovací desky.":"Wi-Fi Devboard, case and prototyping boards.",
+"Chcete z Flipperu víc?":"Want more from your Flipper?",
+"Rozšiřte jeho možnosti.":"Expand what it can do.",
+"Flipper to <0>dokáže.</0>":"Flipper <0>can do it.</0>",
+"Flipper umí <0>hodně.</0>":"Flipper can do <0>a lot.</0>",
+"NFC. Rádio. <0>Wi-Fi deska.</0>":"NFC. Radio. <0>Wi-Fi board.</0>"
+};

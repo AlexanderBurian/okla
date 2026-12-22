@@ -32,7 +32,7 @@
  /* the chevron opens and closes a category in place (owner, 2026-12-21): a button beside the category's link, so the
     link still leads to the category. A category whose subcategories the page did not list gets them from the
     shop's own header menu (#navigation .menu-item-<id>). */
- var LBL={cs:'Podkategorie',sk:'Podkategórie',en:'Subcategories',hu:'Alkategóriák'};
+ var LBL={cs:'Podkategorie',sk:'Podkategórie',en:'Subcategories',hu:'Alkategóriák',ro:'Subcategorii'};
  function toggles(){
   document.querySelectorAll('aside.sidebar-left #categories>.categories.expandable').forEach(function(cat){
    var topic=cat.querySelector(':scope>.topic');if(!topic||topic.querySelector(':scope>.okla-side-toggle'))return;

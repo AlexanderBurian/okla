@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Digitální hlukoměry měří hladinu akustického tlaku v decibelech s váhovou křivkou A. V nabídce je Benetech GM1351 a TASI TA650A s rozsahem 30–130 dBA a režimy FAST/SLOW.":"Digitálne hlukomery merajú hladinu akustického tlaku v decibeloch s váhovou krivkou A. V ponuke je Benetech GM1351 a TASI TA650A s rozsahom 30–130 dBA a režimami FAST/SLOW.",
+"Použijete je pro orientační kontrolu hluku v dílně, kanceláři, při nastavování ozvučení nebo u spotřebičů. Nejde o kalibrované měřidlo pro úřední měření. Další přístroje najdete v kategorii <0>Dálkoměry, luxmetry a hlukoměry</0>.":"Použijete ich na orientačnú kontrolu hluku v dielni, kancelárii, pri nastavovaní ozvučenia alebo pri spotrebičoch. Nejde o kalibrované meradlo na úradné meranie. Ďalšie prístroje nájdete v kategórii <0>Diaľkomery, luxmetre a hlukomery</0>.",
+"Digitální hlukoměry Benetech GM1351 a TASI TA650A":"Digitálne hlukomery Benetech GM1351 a TASI TA650A",
+"Digitální hlukoměry Benetech GM1351 a TASI TA650A měří hladinu zvuku v dBA s režimy FAST/SLOW. Porovnejte rozsahy, funkce a obsah balení na Okla.cz.":"Digitálne hlukomery Benetech GM1351 a TASI TA650A merajú hladinu zvuku v dBA s režimami FAST/SLOW. Porovnajte rozsahy, funkcie a obsah balenia na Okla.cz."
+};

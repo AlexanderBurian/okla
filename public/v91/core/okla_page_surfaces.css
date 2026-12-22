@@ -234,7 +234,7 @@
    white-space:normal!important;text-decoration:none!important;overflow:visible!important;
  }
  #content :is(.nr-card__title a,.okn-title)::after {
-   content:"Číst dál  ↗"!important;display:block!important;position:static!important;
+   content:var(--okt12,"Číst dál  ↗")!important;display:block!important;position:static!important;
    width:auto!important;height:auto!important;margin-top:7px!important;font-size:14px!important;
    font-weight:400!important;color:var(--ok-action)!important;background:none!important;
  }
@@ -322,7 +322,7 @@
     display:block!important;grid-area:3/2/9/3!important;align-self:start!important;margin:10px 28px 14px 12px!important;
   }
   #content .p-detail .product-top.ok-has-information .okla-about::before {
-    content:"O produktu";display:block;margin:0 0 4px;font:700 17px/1.5 "Okla Roboto",Roboto,Arial,sans-serif;color:var(--ok-ink,#1d252c);
+    content:var(--okt14,"O produktu");display:block;margin:0 0 4px;font:700 17px/1.5 "Okla Roboto",Roboto,Arial,sans-serif;color:var(--ok-ink,#1d252c);
   }
   html:lang(en) #content .p-detail .product-top.ok-has-information .okla-about::before {content:"About this product"}
   html:lang(sk) #content .p-detail .product-top.ok-has-information .okla-about::before {content:"O produkte"}

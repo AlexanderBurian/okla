@@ -18,6 +18,9 @@ public/
     pages/              the other pages (account, orders, contact, about, legal, 404, …)
     img/, assets/, data/  pictures and data used by the files above
     okla_i18n_<lang>.js language packs (loaded on demand, stay in v91/)
+    okla_i18n_texts_<lang>.js product and category names, short descriptions, shared texts
+    i18n/<lang>/<page>.js long texts of one page (a new page also goes into the PAGES list in core/okla_i18n.js);
+                        Czech text with <0>link</0> marks : translation. tools/i18n/splice-dist.js puts changed v91 scripts into dist
   legacy/v53, v55       the original storefront core and homepage news, still part of the core bundle
   content-v91/          product page content (33 products) and its layout
   newsroom/             the article hub (/newsroom and /nase-novinky/)

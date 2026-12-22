@@ -55,7 +55,7 @@ export function validateChatBody(body: unknown, config: AppConfig): ValidChatBod
       page = undefined;
     }
   }
-  const lang = typeof candidate.lang === "string" && ["cs", "sk", "en", "hu"].includes(candidate.lang) ? candidate.lang : undefined;
+  const lang = typeof candidate.lang === "string" && ["cs", "sk", "en", "hu", "ro"].includes(candidate.lang) ? candidate.lang : undefined;
 
   return { message, history, page, lang };
 }

@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"USB digitální mikroskop pro počítač, mikroskop s vlastním displejem a ruční mikroskop pro děti.":"USB digitális mikroszkóp számítógéphez, saját kijelzős mikroszkóp és kézi mikroszkóp gyerekeknek.",
+"Svět zblízka. Digitální mikroskopy již od 589 Kč. Pro děti, sběratele i opravy elektroniky.":"A világ közelről. Digitális mikroszkópok már 589 Kč-tól. Gyerekeknek, gyűjtőknek és elektronikai javításhoz.",
+"Jaký mikroskop vybrat?":"Melyik mikroszkópot válasszam?",
+"USB mikroskop zobrazuje obraz na počítači a hodí se ke kontrole pájení a plošných spojů. Mikroskop s displejem HM020 funguje samostatně bez počítače a ukládá snímky. Dětský ruční mikroskop je lehký a jednoduchý na první pozorování přírody.":"Az USB mikroszkóp a számítógépen jeleníti meg a képet, forrasztások és nyomtatott áramkörök ellenőrzésére való. A kijelzős HM020 mikroszkóp számítógép nélkül, önállóan működik, és menti a felvételeket. A kézi gyerekmikroszkóp könnyű és egyszerű, az első természeti megfigyelésekhez.",
+"Je zvětšení 1000× jako u laboratorního mikroskopu?":"Az 1000×-es nagyítás ugyanaz, mint egy laboratóriumi mikroszkópnál?",
+"Ne tak úplně. U digitálních mikroskopů jde o celkové zvětšení na obrazovce, které závisí i na velikosti monitoru. Na pájené spoje, mince nebo textil stačí, buňky a bakterie jimi ale neuvidíte.":"Nem egészen. A digitális mikroszkópoknál ez a képernyőn látható teljes nagyítás, amely a monitor méretétől is függ. Forrasztásokhoz, érmékhez vagy textilhez elég, sejteket és baktériumokat viszont nem fog velük látni.",
+"Funguje USB mikroskop s telefonem?":"Működik az USB mikroszkóp telefonnal?",
+"S Androidem ano, pokud telefon umí připojit USB zařízení (OTG). S iPhonem nepočítejte.":"Androiddal igen, ha a telefon tud USB eszközt csatlakoztatni (OTG). iPhone-nal ne számoljon.",
+"Hodí se mikroskop na opravy elektroniky?":"Jó a mikroszkóp elektronikai javításhoz?",
+"Ano. LED osvětlení a obraz na velké obrazovce odhalí studené spoje, můstky cínu nebo popisky na čipech, které pouhým okem nepřečtete.":"Igen. A LED-megvilágítás és a nagy képernyőn megjelenő kép felfedi a hideg forrasztásokat, az ónhidakat vagy a chipek feliratait, amelyeket szabad szemmel nem tud elolvasni.",
+"Mikroskopy – USB, s displejem i pro děti":"Mikroszkópok – USB-s, kijelzős és gyerekeknek való",
+"USB digitální mikroskop 50–1000× s 8 LED, mikroskop HM020 s 2″ IPS displejem a dětský ruční mikroskop 370 se zvětšením až 500×.":"USB digitális mikroszkóp 50–1000× 8 LED-del, HM020 mikroszkóp 2″-os IPS kijelzővel és 370-es kézi gyerekmikroszkóp akár 500×-os nagyítással.",
+"Mikroskopy. Svět zblízka.":"Mikroszkópok. A világ közelről.",
+"Digitální mikroskopy.":"Digitális mikroszkópok.",
+"Pro děti, sběratele i opravy elektroniky.":"Gyerekeknek, gyűjtőknek és elektronikai javításhoz.",
+"Nevidíte detail?":"Nem látja a részletet?",
+"Přibližte si ho.":"Hozza közelebb.",
+"Mikroskop to <0>dokáže.</0>":"A mikroszkóp <0>megoldja.</0>",
+"HM020 digitální mikroskop s displejem":"HM020 digitális mikroszkóp kijelzővel",
+"Mikroskop ukáže <0>víc.</0>":"A mikroszkóp <0>többet</0> mutat.",
+"Mince. Hmyz. <0>Pájení.</0>":"Érmék. Rovarok. <0>Forrasztás.</0>"
+};

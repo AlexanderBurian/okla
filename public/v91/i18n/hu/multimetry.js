@@ -1,0 +1,18 @@
+window.OKLA_I18N_PAGE={
+"Digitální multimetry, multimetry s osciloskopem, LCR měřiče a testery součástek i USB napájení pro servis, vývoj a výuku elektroniky.":"Digitális multiméterek, oszcilloszkópos multiméterek, LCR-mérők és alkatrésztesztelők, valamint USB tápellátás-mérők szervizhez, fejlesztéshez és elektronikaoktatáshoz.",
+"Bez dohadů. Multimetry, osciloskopy a testery již od 589 Kč. Napětí, proud, součástky i USB nabíjení pod kontrolou.":"Találgatás nélkül. Multiméterek, oszcilloszkópok és tesztelők már 589 Kč-tól. Feszültség, áram, alkatrészek és USB töltés kézben tartva.",
+"Co znamená True RMS a potřebuji ho?":"Mit jelent a True RMS, és szükségem van rá?",
+"True RMS měří skutečnou efektivní hodnotu i u zkresleného průběhu, třeba za stmívačem, měničem nebo spínaným zdrojem. Pro domácí elektroinstalaci a elektroniku se vyplatí, běžné multimetry v takových obvodech ukazují zkreslené hodnoty.":"A True RMS torzult jelalaknál is a tényleges effektív értéket méri, például fényerőszabályzó, inverter vagy kapcsolóüzemű tápegység után. Otthoni villanyszereléshez és elektronikához megéri, a hagyományos multiméterek ilyen áramkörökben torz értékeket mutatnak.",
+"Najdu multimetrem fázi v zásuvce nebo ve zdi?":"Megtalálom multiméterrel a fázist a konnektorban vagy a falban?",
+"Multimetry s funkcí NCV (třeba ANENG 616) ukážou napětí bezkontaktně. Jde ale jen o orientační test, před prací na vedení vždy vypněte jistič a napětí ověřte měřením.":"Az NCV funkciós multiméterek (például az ANENG 616) érintés nélkül jelzik a feszültséget. Ez azonban csak tájékozódó teszt, a vezetéken végzett munka előtt mindig kapcsolja le a kismegszakítót, és méréssel ellenőrizze a feszültségmentességet.",
+"Jaký je rozdíl mezi multimetrem a osciloskopem?":"Mi a különbség a multiméter és az oszcilloszkóp között?",
+"Multimetr ukáže jedno číslo, například napětí nebo odpor. Osciloskop vykreslí průběh signálu v čase, takže uvidíte rušení, PWM nebo tvar signálu. Přístroje jako FNIRSI 2C23T nebo ANENG AOS03 spojují obojí.":"A multiméter egyetlen számot mutat, például feszültséget vagy ellenállást. Az oszcilloszkóp a jel időbeli lefolyását rajzolja ki, így látja a zavarokat, a PWM-et vagy a jelalakot. Az olyan műszerek, mint az FNIRSI 2C23T vagy az ANENG AOS03, a kettőt egyesítik.",
+"Čím otestuji USB nabíječku a kabel?":"Mivel tesztelhetem az USB töltőt és a kábelt?",
+"USB testerem FNIRSI FNB58. Ukáže napětí, proud a výkon nabíjení a rozpozná protokoly rychlého nabíjení, takže poznáte, jestli nabíječka a kabel dávají slibovaný výkon.":"FNIRSI FNB58 USB teszterrel. Mutatja a töltés feszültségét, áramát és teljesítményét, és felismeri a gyorstöltési protokollokat, így kiderül, hogy a töltő és a kábel tudja-e az ígért teljesítményt.",
+"Jak změřím SMD součástky?":"Hogyan mérjek SMD alkatrészeket?",
+"Nejpohodlněji LCR pinzetou ANENG GN702, která součástku chytí přímo na desce, nebo testerem FNIRSI LCR-P1, který součástku sám rozpozná a změří.":"A legkényelmesebben az ANENG GN702 LCR csipesszel, amely közvetlenül a panelen fogja meg az alkatrészt, vagy az FNIRSI LCR-P1 teszterrel, amely maga ismeri fel és méri meg.",
+"Digitální multimetry, multimetry s osciloskopem, LCR měřiče, testery součástek a USB testery ANENG a FNIRSI s technickými parametry.":"ANENG és FNIRSI digitális multiméterek, oszcilloszkópos multiméterek, LCR-mérők, alkatrésztesztelők és USB teszterek műszaki paraméterekkel.",
+"Multimetry a elektrická měření. Bez dohadů.":"Multiméterek és villamos mérések. Találgatás nélkül.",
+"Multimetry, osciloskopy a testery.":"Multiméterek, oszcilloszkópok és tesztelők.",
+"Napětí, proud, součástky i USB nabíjení pod kontrolou.":"Feszültség, áram, alkatrészek és USB töltés kézben tartva."
+};

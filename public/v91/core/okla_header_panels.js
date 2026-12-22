@@ -44,7 +44,14 @@
    mine:'Rendeléseim',mineLead:'Minden rendelése egy helyen.',signIn:'Van fiókja?',signInLead:'Bejelentkezés után láthatja az összes rendelését.',signInBtn:'Bejelentkezés',
    more:'Másra van szüksége?',returns:'Visszaküldés',complaint:'Reklamáció',shipping:'Szállítás és fizetés',contact:'Kapcsolat',
    support:'Ügyfélszolgálat',supportTitle:'Írjon nekünk',supportLead:'Segítünk a választásban és a rendelésben. Munkanapokon, általában 24 órán belül válaszolunk.',
-   mail:'E-mail',copy:'E-mail-cím másolása',copied:'Másolva',form:'Kapcsolatfelvételi űrlap',howto:'Hogyan vásároljon',help:'További információ'}
+   mail:'E-mail',copy:'E-mail-cím másolása',copied:'Másolva',form:'Kapcsolatfelvételi űrlap',howto:'Hogyan vásároljon',help:'További információ'},
+  ro:{close:'Închide',stay:'Continuă cumpărăturile',stayLink:'Sau continuă cumpărăturile',
+   orders:'Starea comenzii',ordersLead:'Introdu numărul coletului și codul poștal al adresei de livrare. Numărul coletului îl găsești în e-mailul „Colet expediat”.',
+   num:'Numărul coletului',numPh:'ex. Z123 456 789',psc:'Cod poștal',pscPh:'110 00',show:'Vezi starea',needNum:'Te rugăm să introduci numărul coletului.',
+   mine:'Comenzile mele',mineLead:'Toate comenzile într-un singur loc.',signIn:'Ai cont?',signInLead:'După autentificare îți vezi toate comenzile.',signInBtn:'Autentificare',
+   more:'Ai nevoie de altceva?',returns:'Returnarea produselor',complaint:'Reclamație',shipping:'Livrare și plată',contact:'Contact',
+   support:'Asistență clienți',supportTitle:'Scrie-ne',supportLead:'Te ajutăm să alegi și îți răspundem despre comandă. Răspundem în zilele lucrătoare, de obicei în 24 de ore.',
+   mail:'E-mail',copy:'Copiază adresa de e-mail',copied:'Copiat',form:'Formular de contact',howto:'Cum cumperi',help:'Mai multe informații'}
  };
  /* the words of the longer panels: the way of an order, the shop's promises (as on the shop's own pages) and the
     contact form (the same as on the contact page) */
@@ -60,7 +67,10 @@
    consent:'I agree to the processing of the details above to handle my question.',send:'Send message',sending:'Sending…',sent:'The message has been sent. We will get back to you soon.',fail:'The message could not be sent. Please write to us at '},
   hu:{fTitle:'Kapcsolatfelvételi űrlap',fName:'Teljes név',fNamePh:'Kovács Anna',fMail:'E-mail',fMailPh:'on@email.hu',fTopic:'Téma',
    topics:['Kérdés a rendelésről','Segítség a választásban','Reklamáció vagy visszaküldés','Nagykereskedelem / együttműködés','Egyéb'],fMsg:'Üzenet',fMsgPh:'Miben segíthetünk?',
-   consent:'Hozzájárulok a fenti adatok kezeléséhez a kérdés megválaszolása céljából.',send:'Üzenet küldése',sending:'Küldés…',sent:'Az üzenetet elküldtük. Hamarosan jelentkezünk.',fail:'Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk: '}
+   consent:'Hozzájárulok a fenti adatok kezeléséhez a kérdés megválaszolása céljából.',send:'Üzenet küldése',sending:'Küldés…',sent:'Az üzenetet elküldtük. Hamarosan jelentkezünk.',fail:'Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk: '},
+  ro:{fTitle:'Formular de contact',fName:'Nume și prenume',fNamePh:'Ana Popescu',fMail:'E-mail',fMailPh:'tu@email.ro',fTopic:'Subiect',
+   topics:['Întrebare despre comandă','Ajutor la alegere','Reclamație sau returnare','Angro / colaborare','Altceva'],fMsg:'Mesaj',fMsgPh:'Cu ce te putem ajuta?',
+   consent:'Sunt de acord cu prelucrarea datelor de mai sus pentru a primi răspuns la întrebare.',send:'Trimite mesajul',sending:'Se trimite…',sent:'Mesajul a fost trimis. Îți răspundem în curând.',fail:'Mesajul nu a putut fi trimis. Te rugăm să ne scrii la '}
  };
  function t2(){var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs';return T2[l]||T2.cs}
  function t(){var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs';return T[l]||T.cs}
@@ -91,7 +101,7 @@
     free delivery sentence and the green bar, then rows like the cart's products (a grey square with our pictogram, a
     name, one line under it), at the bottom two buttons side by side */
  var panels={},current=null,closing=0;
- var SHIP={cs:['Ještě {x} do dopravy zdarma','Doprava je na nás'],sk:['Ešte {x} do dopravy zadarmo','Doprava je na nás'],en:['{x} more to free delivery','Delivery is on us'],hu:['Még {x} az ingyenes szállításig','A szállítást mi álljuk']};
+ var SHIP={cs:['Ještě {x} do dopravy zdarma','Doprava je na nás'],sk:['Ešte {x} do dopravy zadarmo','Doprava je na nás'],en:['{x} more to free delivery','Delivery is on us'],hu:['Még {x} az ingyenes szállításig','A szállítást mi álljuk'],ro:['Încă {x} până la livrarea gratuită','Livrarea este din partea noastră']};
  var LIMIT=0; /* zero means no confirmed free-delivery threshold */
  function money(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function amount(s){var m=String(s||'').replace(/\s+/g,' ').match(/(\d[\d\s .]*(?:,\d+)?)/);return m?parseFloat(m[1].replace(/[\s .]/g,'').replace(',','.')):0}
@@ -103,7 +113,8 @@
   cs:{orders:['Dnes odesíláme – zpravidla do 24 hodin','Odešleme v nejbližší pracovní den'],support:['Dnes odpovídáme – obvykle do 24 hodin','Odpovíme v nejbližší pracovní den']},
   sk:{orders:['Dnes odosielame – spravidla do 24 hodín','Odošleme v najbližší pracovný deň'],support:['Dnes odpovedáme – zvyčajne do 24 hodín','Odpovieme v najbližší pracovný deň']},
   en:{orders:['We ship today – usually within 24 hours','We ship on the next working day'],support:['We answer today – usually within 24 hours','We answer on the next working day']},
-  hu:{orders:['Ma feladjuk – általában 24 órán belül','A következő munkanapon adjuk fel'],support:['Ma válaszolunk – általában 24 órán belül','A következő munkanapon válaszolunk']}
+  hu:{orders:['Ma feladjuk – általában 24 órán belül','A következő munkanapon adjuk fel'],support:['Ma válaszolunk – általában 24 órán belül','A következő munkanapon válaszolunk']},
+  ro:{orders:['Expediem astăzi – de regulă în 24 de ore','Expediem în următoarea zi lucrătoare'],support:['Răspundem astăzi – de obicei în 24 de ore','Răspundem în următoarea zi lucrătoare']}
  };
  function pragueNow(){
   try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};
@@ -190,7 +201,10 @@
    chatT:'Ask our assistant',chatL:'It answers right away, evenings and weekends too.',chatB:'Ask'},
   hu:{add:'Hozzáadás',adding:'Hozzáadás…',prev:'Előző',next:'Következő',
    warrT:'2 év garancia',warrL:'Fogyasztói termékekre. A reklamációt online intézheti.',warrB:'Reklamáció',
-   chatT:'Kérdezze az asszisztenst',chatL:'Azonnal válaszol, este és hétvégén is.',chatB:'Kérdezek'}
+   chatT:'Kérdezze az asszisztenst',chatL:'Azonnal válaszol, este és hétvégén is.',chatB:'Kérdezek'},
+  ro:{add:'Adaugă',adding:'Se adaugă…',prev:'Înapoi',next:'Înainte',
+   warrT:'Garanție 2 ani',warrL:'La produsele pentru consumatori. Rezolvi reclamația online.',warrB:'Reclamație',
+   chatT:'Întreabă asistentul',chatL:'Răspunde imediat, și seara, și în weekend.',chatB:'Întreabă'}
  };
  function xt(){var l=(window.oklaLang&&window.oklaLang.current)||document.documentElement.getAttribute('data-okla-lang')||'cs';return XT[l]||XT.cs}
  function catalogItem(u){var c=window.OKLA_V86_CATALOG||{};for(var k in c){var x=c[k];if(x&&x.url&&x.url.indexOf(u)>=0&&x.pid&&x.prc&&x.available!==false)return x}return null}

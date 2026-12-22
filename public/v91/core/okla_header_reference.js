@@ -99,7 +99,8 @@
     cs:['Přihlášení','Můj účet'],
     en:['Sign in','My account'],
     sk:['Prihlásenie','Môj účet'],
-    hu:['Bejelentkezés','Fiókom']
+    hu:['Bejelentkezés','Fiókom'],
+    ro:['Autentificare','Contul meu']
    };
    var pair=labels[lang]||labels.cs;
    var label=pair[loginVisible?0:1];

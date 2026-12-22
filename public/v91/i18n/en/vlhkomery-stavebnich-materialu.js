@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Vlhkoměry pro stavební materiály kontrolují vlhkost zdiva, omítek, betonu a sádrokartonu, například před malováním nebo pokládkou podlahy. Nabízíme hrotové Benetech GM605 a HABOTEST HT67 a bezkontaktní FNIRSI WMT-10.":"Moisture meters for building materials check the moisture of masonry, plaster, concrete and drywall, for example before painting or laying a floor. We offer the pin-type Benetech GM605 and HABOTEST HT67 and the non-contact FNIRSI WMT-10.",
+"Hrotové přístroje měří odpor mezi hroty, bezkontaktní model měří povrchovou vrstvu bez poškození. Všechny vlhkoměry najdete v kategorii <0>Vlhkoměry</0>.":"Pin meters measure the resistance between the pins, while the non-contact model measures the surface layer without damaging it. You'll find all moisture meters in the <0>Moisture meters</0> category.",
+"Vlhkoměry stavebních materiálů – zdivo, omítky a dřevo":"Building material moisture meters – masonry, plaster and wood",
+"Vlhkoměry stavebních materiálů Benetech GM605, HABOTEST HT67 a bezkontaktní FNIRSI WMT-10 pro zdivo, omítky, beton i dřevo. Parametry na Okla.cz.":"Benetech GM605, HABOTEST HT67 and non-contact FNIRSI WMT-10 building material moisture meters for masonry, plaster, concrete and wood. Specifications at Okla.cz."
+};

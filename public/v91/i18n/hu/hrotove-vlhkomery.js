@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Hrotové vlhkoměry měří vlhkost dřeva a materiálů přes elektrický odpor mezi dvěma hroty zapíchnutými do materiálu. V nabídce jsou Benetech GM605, GM610 a GM620 s externí sondou, HABOTEST HT67 a kapesní MT10.":"A tűs nedvességmérők a fa és más anyagok nedvességét az anyagba szúrt két tű közötti elektromos ellenállás alapján mérik. A kínálatban a Benetech GM605, a GM610 és a külső szondás GM620, a HABOTEST HT67 és a zsebméretű MT10 szerepel.",
+"Hodí se pro kontrolu palivového dřeva, řeziva před zpracováním i stavebních materiálů. Bezkontaktní model a další přístroje najdete v kategorii <0>Vlhkoměry</0>.":"Tűzifa, feldolgozás előtti faanyag és építőanyagok ellenőrzésére. Az érintésmentes modellt és a többi műszert a <0>Nedvességmérők</0> kategóriában találja.",
+"Hrotové vlhkoměry dřeva – Benetech, HABOTEST a MT10":"Tűs fanedvesség-mérők – Benetech, HABOTEST és MT10",
+"Hrotové vlhkoměry Benetech GM605, GM610, GM620, HABOTEST HT67 a MT10 pro měření vlhkosti dřeva a stavebních materiálů. Rozsahy a parametry na Okla.cz.":"Benetech GM605, GM610, GM620, HABOTEST HT67 és MT10 tűs nedvességmérők fa és építőanyagok nedvességének méréséhez. Tartományok és paraméterek az Okla.cz oldalon."
+};

@@ -1,0 +1,6 @@
+window.OKLA_I18N_PAGE={
+"Digitální multimetry měří napětí, proud, odpor, kapacitu a další veličiny při opravách elektroniky i elektroinstalací. Vedle samostatného multimetru ANENG 616 sem patří i kombinované přístroje ANENG AOS03 a FNIRSI 2C23T, které k multimetru přidávají osciloskop.":"Digitálne multimetre merajú napätie, prúd, odpor, kapacitu a ďalšie veličiny pri opravách elektroniky aj elektroinštalácií. Popri samostatnom multimetri ANENG 616 sem patria aj kombinované prístroje ANENG AOS03 a FNIRSI 2C23T, ktoré k multimetru pridávajú osciloskop.",
+"Při výběru porovnejte rozsahy, kategorii bezpečnosti a napájení. Ostatní přístroje pro elektrická měření najdete v kategorii <0>Multimetry a elektrická měření</0>.":"Pri výbere porovnajte rozsahy, kategóriu bezpečnosti a napájanie. Ostatné prístroje na elektrické merania nájdete v kategórii <0>Multimetre a elektrické merania</0>.",
+"Digitální multimetry – ANENG 616 a kombinované přístroje":"Digitálne multimetre – ANENG 616 a kombinované prístroje",
+"Digitální multimetry ANENG 616, ANENG AOS03 a FNIRSI 2C23T pro měření napětí, proudu, odporu a kapacity. Porovnejte rozsahy, funkce a napájení na Okla.cz.":"Digitálne multimetre ANENG 616, ANENG AOS03 a FNIRSI 2C23T na meranie napätia, prúdu, odporu a kapacity. Porovnajte rozsahy, funkcie a napájanie na Okla.cz."
+};

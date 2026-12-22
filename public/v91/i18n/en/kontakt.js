@@ -1,0 +1,10 @@
+window.OKLA_I18N_PAGE={
+"Kratas Pro s.r.o.<0/>Petržílkova 2583/15, Stodůlky<1/>158 00 Praha 5":"Kratas Pro s.r.o.<0/>Petržílkova 2583/15, Stodůlky<1/>158 00 Praha 5",
+"Zboží skladem expedujeme ze skladu v Praze zpravidla do 24 hodin v pracovní dny. Jakmile zásilku předáme dopravci, pošleme vám e-mail s odkazem na sledování.":"We usually dispatch goods in stock from our Prague warehouse within 24 hours on working days. As soon as we hand the parcel to the carrier, we send you an e-mail with a tracking link.",
+"Stav najdete na stránce <0>Stav objednávky</0> podle čísla objednávky a e-mailu. Odkaz na sledování je také v e-mailu o odeslání.":"You will find the status on the <0>Order status</0> page using your order number and e-mail. The tracking link is also in the dispatch e-mail.",
+"Ano, dokud není odeslaná. Napište nám co nejdřív přes <0>formulář</0> a uveďte číslo objednávky.":"Yes, as long as it has not been shipped. Write to us as soon as possible using the <0>form</0> and state your order number.",
+"Zboží koupené přes internet můžete vrátit do 14 dnů od převzetí bez udání důvodu. Postup a formulář najdete na stránce <0>Vrácení zboží a odstoupení</0>.":"Goods bought online can be returned within 14 days of receipt without giving a reason. You will find the procedure and the form on the <0>Returns and withdrawal</0> page.",
+"Na zboží platí zákonná záruka 24 měsíců. Co přiložit a kam výrobek poslat, popisuje <0>Reklamační řád</0>.":"Goods come with a statutory warranty of 24 months. The <0>Complaints policy</0> describes what to enclose and where to send the product.",
+"Ano. Pro pravidelný odběr nabízíme zvýhodněné ceny. Napište nám přes <0>formulář</0> s tématem Velkoobchod.":"Yes. We offer discounted prices for regular purchases. Write to us using the <0>form</0> with the subject Wholesale.",
+"Potřebujete poradit s objednávkou, zbožím nebo reklamací? Kontaktujte zákaznickou podporu Okla.cz a najděte potřebné kontaktní informace.":"Need advice about an order, product or complaint? Contact Okla.cz customer support and find the contact details you need."
+};

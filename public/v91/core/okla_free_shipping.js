@@ -18,7 +18,8 @@
     cs: {left: 'Ještě {x} do dopravy zdarma', done: 'Doprava je na nás'},
     sk: {left: 'Ešte {x} do dopravy zadarmo', done: 'Doprava je na nás'},
     en: {left: '{x} more to free delivery', done: 'Delivery is on us'},
-    hu: {left: 'Még {x} az ingyenes szállításig', done: 'A szállítást mi álljuk'}
+    hu: {left: 'Még {x} az ingyenes szállításig', done: 'A szállítást mi álljuk'},
+    ro: {left: 'Încă {x} până la livrarea gratuită', done: 'Livrarea este din partea noastră'}
   };
 
   function lang() {

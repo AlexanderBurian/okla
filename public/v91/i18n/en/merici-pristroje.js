@@ -1,0 +1,23 @@
+window.OKLA_I18N_PAGE={
+"Digitální multimetry, osciloskopy, dálkoměry, hlukoměry, luxmetry, teploměry, vlhkoměry, anemometry a testery kvality vody pro dílnu, stavbu i domácnost.":"Digital multimeters, oscilloscopes, distance meters, sound level meters, lux meters, thermometers, moisture meters, anemometers and water quality testers for the workshop, building site and home.",
+"Přesně na každou práci. Multimetry, vlhkoměry a teploměry již od 229 Kč. Pro dílnu, stavbu i domácnost.":"Precision for every job. Multimeters, moisture meters and thermometers from 229 Kč. For the workshop, building site and home.",
+"Jaký měřicí přístroj si vybrat?":"Which measuring instrument should I choose?",
+"Podle toho, co měříte: vlhkost dřeva a zdí změří vlhkoměr, tloušťku laku na autě tloušťkoměr, teplotu povrchu na dálku infračervený teploměr, napětí a proud multimetr. Každá podkategorie má vlastní přehled a u produktů najdete časté dotazy.":"It depends on what you measure: a moisture meter for wood and walls, a coating thickness gauge for car paint, an infrared thermometer for surface temperature from a distance, a multimeter for voltage and current. Each subcategory has its own overview, and you will find frequently asked questions with the products.",
+"Jsou přístroje vhodné i pro začátečníky?":"Are the instruments suitable for beginners too?",
+"Ano. Většina má automatické rozsahy a ovládání několika tlačítky. Důležité je měřit podle návodu, třeba u vlhkoměru zvolit správnou skupinu dřevin.":"Yes. Most have auto ranging and a few buttons. It is important to measure according to the manual, for example to choose the correct wood species group on a moisture meter.",
+"Dodáváte k přístrojům baterie a český návod?":"Do the instruments come with batteries and a Czech manual?",
+"Co je v balení, uvádíme u každého produktu. Pokud baterie součástí nejsou, jde o běžné typy (AAA nebo 9V), které koupíte všude.":"We list the package contents for each product. If batteries are not included, they are common types (AAA or 9V) you can buy anywhere.",
+"Mají přístroje záruku?":"Do the instruments have a warranty?",
+"Ano, na veškeré zboží dáváme záruku 24 měsíců a nákup můžete do 14 dnů vrátit bez udání důvodu.":"Yes, we give a 24-month warranty on all goods, and you can return your purchase within 14 days without giving a reason.",
+"<0>28</0> položek celkem":"<0>28</0> items in total",
+"Načíst 12 dalších":"Load 12 more",
+"Nacházíte se na straně 1 z 3.":"You are on page 1 of 3.",
+"Strana 3":"Page 3",
+"Měřicí přístroje – multimetry, dálkoměry, vlhkoměry a další":"Measuring instruments – multimeters, distance meters, moisture meters and more",
+"Multimetry, osciloskopy, laserové dálkoměry, hlukoměry, luxmetry, IR teploměry, vlhkoměry a anemometry s parametry podle výrobce.":"Multimeters, oscilloscopes, laser distance meters, sound level meters, lux meters, IR thermometers, moisture meters and anemometers with manufacturer's specifications.",
+"Více (10)":"More (10)",
+"3, poslední strana":"3, last page",
+"Měřicí přístroje. Přesně na každou práci.":"Measuring instruments. Precision for every job.",
+"Multimetry, vlhkoměry a teploměry.":"Multimeters, moisture meters and thermometers.",
+"Pro dílnu, stavbu i domácnost.":"For the workshop, building site and home."
+};

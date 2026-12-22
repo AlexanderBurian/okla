@@ -112,7 +112,7 @@ html body #content#content .p-info-wrapper .okla-dd.has-picks:not(#odd-a#odd-b#o
  html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__omark{border-color:#0859d8!important;background:#0859d8!important}
  html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__omark svg{opacity:1!important}
  html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__ostock{font-size:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
- html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__ostock::before{content:"Přidáno do košíku";color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font:600 13px/1.35 "Open Sans",Arial,sans-serif!important}
+ html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__ostock::before{content:var(--okt10,"Přidáno do košíku");color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font:600 13px/1.35 "Open Sans",Arial,sans-serif!important}
  html body .okla-dd.okla-dd--cards>.okla-dd__list[aria-multiselectable="true"]>.okla-dd__opt.is-selected .okla-dd__odiff{color:#0859d8!important;-webkit-text-fill-color:#0859d8!important;font-weight:600!important}
  @media(max-width:767px){
   html body .okla-dd.okla-dd--cards .okla-dd__opt{gap:12px!important;min-height:76px!important;padding:12px 16px 12px 12px!important}

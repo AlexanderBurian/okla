@@ -128,7 +128,7 @@ html body #content #ok97-review-block.ok97-review-block .ok97-review-form #formR
 .okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) :is(.vote-pic,.vote-rating){display:none!important}
 .okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-summary{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;gap:2px!important;margin:0!important;padding:0!important}
 .okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-name{font:600 12px/1.4 "Open Sans",Arial,sans-serif!important;color:#5b6b7f!important;margin:0!important}
-.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-name::before{content:"Od "!important;font-weight:400!important}
+.okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .vote-name::before{content:var(--okt6,"Od ")!important;font-weight:400!important}
 .okla-psecs #ok97-review-block :is(#ratingsList,.ok97-native-reviews) .ok97-vote-date{font:400 12px/1.4 "Open Sans",Arial,sans-serif!important;margin:0!important}
 }
 }
