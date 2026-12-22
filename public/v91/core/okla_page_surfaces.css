@@ -789,9 +789,9 @@
   html:has(body:is(.type-category,.type-manufacturer-detail,.in-404)) body #okla-footer-content {padding-left:0!important;padding-right:0!important}
  }
 }
-/* every form field outside the checkout: the one 2 px outline, the one blue on focus, no resize grip */
+/* every form field outside the checkout: the one 2 px outline, the one blue on focus, no resize grip; the quantity stepper keeps its own look */
 @layer okla-page-surfaces {
- html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])),textarea,select) {border-width:calc(2.05px / var(--okla-dz,1))!important;border-style:solid!important}
- html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])),textarea,select):focus {border-color:#0859d8!important;box-shadow:none!important;outline:0!important}
+ html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])):not(.amount,[name=amount],.quantity *,.okla-qty *),textarea,select) {border-width:calc(2.05px / var(--okla-dz,1))!important;border-style:solid!important}
+ html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])):not(.amount,[name=amount],.quantity *,.okla-qty *),textarea,select):focus {border-color:#0859d8!important;box-shadow:none!important;outline:0!important}
  html body textarea {resize:none!important}
 }
