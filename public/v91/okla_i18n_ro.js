@@ -557,6 +557,7 @@
 "validator.discountCouponCodeRequired":"Introdu un cupon de reducere"
 },
  rules:[
+  [/^Ušetříte (\d.*)$/,function(m,p){return 'Economisiți '+p}],
   [/^\((\d+) ks\)$/,function(m,n){return '('+n+' buc.)'}],
   [/^(\d+) ks$/,function(m,n){return n+' buc.'}],
   [/^Skladem \((\d+) ks\)$/,function(m,n){return 'În stoc ('+n+' buc.)'}],

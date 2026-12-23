@@ -123,6 +123,7 @@
   'Od laserových dálkoměrů až po digitální váhy. Jaké parametry sledovat a kdy se vyplatí pořídit specializovaný nástroj?':'From laser distance meters to digital scales. Which specifications to watch and when is a specialised tool worth buying?'
  },
  attr:{
+  "Nejnižší cena za 30 dní před slevou":"Lowest price in the 30 days before the discount",
   'Zavolat na 123456789':'Call 123456789','Okla.cz – úvodní stránka':'Okla.cz – homepage','Napište, co hledáte':'Type what you are looking for',
   'Vyhledávání':'Search','Návrhy vyhledávání':'Search suggestions','Přihlášení':'Sign in','Menu':'Menu','Účet, objednávky, oblíbené, jazyk a košík':'Account, orders, favourites, language and cart',
   'Můj účet – přihlásit se':'My account – sign in','Moje objednávky':'My orders','Oblíbené produkty':'Favourite products','Čeština, česká koruna':'English, Czech koruna',
@@ -165,6 +166,7 @@
   'validator.deliveryCompanyRequired':'Enter the company name.','validator.discountCouponCodeRequired':'Enter a discount coupon'
  },
  rules:[
+  [/^Ušetříte (\d.*)$/,function(m,p){return 'Save '+p}],
   [/^\((\d+) ks\)$/,function(m,n){return '('+n+(n==='1'?' pc)':' pcs)')}],
   [/^(\d+) ks$/,function(m,n){return n+(n==='1'?' pc':' pcs')}],
   [/^Skladem \((\d+) ks\)$/,function(m,n){return 'In stock ('+n+(n==='1'?' pc)':' pcs)')}],

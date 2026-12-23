@@ -123,6 +123,7 @@
   'Od laserových dálkoměrů až po digitální váhy. Jaké parametry sledovat a kdy se vyplatí pořídit specializovaný nástroj?':'Od laserových diaľkomerov až po digitálne váhy. Aké parametre sledovať a kedy sa oplatí kúpiť špecializovaný nástroj?'
  },
  attr:{
+  "Nejnižší cena za 30 dní před slevou":"Najnižšia cena za 30 dní pred zľavou",
   'Zavolat na 123456789':'Zavolať na 123456789','Okla.cz – úvodní stránka':'Okla.cz – úvodná stránka','Napište, co hledáte':'Napíšte, čo hľadáte',
   'Vyhledávání':'Vyhľadávanie','Návrhy vyhledávání':'Návrhy vyhľadávania','Přihlášení':'Prihlásenie','Menu':'Menu','Účet, objednávky, oblíbené, jazyk a košík':'Účet, objednávky, obľúbené, jazyk a košík',
   'Můj účet – přihlásit se':'Môj účet – prihlásiť sa','Moje objednávky':'Moje objednávky','Oblíbené produkty':'Obľúbené produkty','Čeština, česká koruna':'Slovenčina, česká koruna',
@@ -165,6 +166,7 @@
   'validator.deliveryCompanyRequired':'Zadajte názov spoločnosti.','validator.discountCouponCodeRequired':'Zadajte zľavový kupón'
  },
  rules:[
+  [/^Ušetříte (\d.*)$/,function(m,p){return 'Ušetríte '+p}],
   [/^\((\d+) ks\)$/,function(m,n){return '('+n+' ks)'}],
   [/^Skladem \((\d+) ks\)$/,function(m,n){return 'Na sklade ('+n+' ks)'}],
   [/^Kód: (.+)$/,function(m,c){return 'Kód: '+c}],

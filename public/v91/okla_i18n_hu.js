@@ -123,6 +123,7 @@
   'Od laserových dálkoměrů až po digitální váhy. Jaké parametry sledovat a kdy se vyplatí pořídit specializovaný nástroj?':'A lézeres távolságmérőktől a digitális mérlegekig. Milyen paraméterekre figyeljen, és mikor éri meg speciális eszközt venni?'
  },
  attr:{
+  "Nejnižší cena za 30 dní před slevou":"A legalacsonyabb ár a kedvezmény előtti 30 napban",
   'Zavolat na 123456789':'Hívás: 123456789','Okla.cz – úvodní stránka':'Okla.cz – főoldal','Napište, co hledáte':'Mit keres?',
   'Vyhledávání':'Keresés','Návrhy vyhledávání':'Keresési javaslatok','Přihlášení':'Bejelentkezés','Menu':'Menü','Účet, objednávky, oblíbené, jazyk a košík':'Fiók, rendelések, kedvencek, nyelv és kosár',
   'Můj účet – přihlásit se':'Fiókom – bejelentkezés','Moje objednávky':'Rendeléseim','Oblíbené produkty':'Kedvenc termékek','Čeština, česká koruna':'Magyar, cseh korona',
@@ -165,6 +166,7 @@
   'validator.deliveryCompanyRequired':'Adja meg a cégnevet.','validator.discountCouponCodeRequired':'Adja meg a kuponkódot'
  },
  rules:[
+  [/^Ušetříte (\d.*)$/,function(m,p){return p+' megtakarítás'}],
   [/^\((\d+) ks\)$/,function(m,n){return '('+n+' db)'}],
   [/^(\d+) ks$/,function(m,n){return n+' db'}],
   [/^Skladem \((\d+) ks\)$/,function(m,n){return 'Raktáron ('+n+' db)'}],
