@@ -15,9 +15,9 @@
  var KEY='okla-live-catalog-v3',TTL=3*60*60*1000;
  /* an index read before this moment is dropped at once, wherever it comes from: on 12 Dec 2026 00:05 every product
     photo got a new address, and an older index kept showing the old photos for up to three hours */
- /* moved to 23 Dec 2026 18:36 UTC: 27 products got a new price; an older index would make the search and the variant
+ /* moved to 23 Dec 2026 18:39 UTC: 27 products got a new price; an older index would make the search and the variant
     picker count with the old ones */
- var FRESH_AFTER=Date.UTC(2026,11,23,18,36);
+ var FRESH_AFTER=Date.UTC(2026,11,23,18,39);
  /* v3: the product addresses were shortened (an index read before that still had the long ones) */
  try{localStorage.removeItem('okla-live-catalog-v2')}catch(e){}
  var FALLBACK_CATS=['/vyvojove-desky/','/chytra-elektronika/','/merici-pristroje/','/endoskopy/','/pocitacove-prislusenstvi/','/mikroskopy/','/autoelektronika/','/flipper-zero/'];
@@ -53,7 +53,8 @@
    return {pid:pidIn?pidIn.value:'',prc:prcIn?prcIn.value:'',
     code:sku||('URL:'+url),name:text(c.querySelector('[data-micro="name"]'))||text(a),url:location.origin+url,
     image:src,price:offer?Number(offer.getAttribute('data-micro-price')):null,
-    available:offer?!/OutOfStock|SoldOut|Discontinued/i.test(offer.getAttribute('data-micro-availability')||''):null,
+    /* a card without the attribute is one Shoptet labels only in words ("Připravujeme"): not in stock */
+    available:offer?/^(?!.*(OutOfStock|SoldOut|Discontinued))./i.test(offer.getAttribute('data-micro-availability')||''):null,
     shortDescription:text(c.querySelector('.p-desc')),defaultCategory:catName,brand:'',live:true
    };
   }).filter(Boolean);
