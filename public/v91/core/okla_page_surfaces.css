@@ -499,16 +499,6 @@
     width:var(--rec-width)!important;max-width:none!important;min-width:0!important;
     flex:0 0 var(--rec-width)!important;
   }
-  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell :is(.product,.p,.p-in,.p-bottom,.okla-slider-track,.okla-slider-viewport) {
-    height:auto!important;min-height:0!important;
-  }
-  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .image {
-    width:100%!important;aspect-ratio:1!important;height:auto!important;
-  }
-  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .p-in {margin:8px 0 0!important;padding:0!important}
-  #content .okla-has-chips:has(.okla-bt__chip:first-child.is-active) + .okla-slider-shell .p-tools .btn {
-    max-width:100%!important;min-width:0!important;padding-inline:8px!important;font-size:13px!important;
-  }
  }
 }
 
