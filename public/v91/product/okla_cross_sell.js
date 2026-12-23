@@ -1,7 +1,8 @@
 /* Okla – "Doporučujeme přidat k nákupu": the companion products of the page's product (okla_addons.js) in the reference
    drop-down card, the same one the variants use (okla_dropdown.js). Picking a row adds the companion product to the
    cart, picking it again removes it - both through Shoptet's own cart actions; the card's line says what is added.
-   Products are real items the shop sells. */
+   Products are real items the shop sells. The buying column shows either the variants or this card, never both
+   (owner, 2026-12-23): a product with variants (okla_variants.js, or Shoptet's own) goes without it. */
 (function(){
  'use strict';
  if(window.__oklaCrossSellV2)return;window.__oklaCrossSellV2=true;
@@ -199,8 +200,10 @@
  function placeOn(host,sec){var anchor=host.querySelector('.social-buttons-wrapper');if(anchor)host.insertBefore(sec,anchor);else host.appendChild(sec)}
  function dropSkeleton(){var sk=document.querySelector('.okla-xsell--skeleton');if(sk)sk.remove()}
  var checked=null,gaveUp=false;
+ function hasVariants(){return !!document.querySelector('.p-info-wrapper .okla-var,#simple-variants')}
  function mount(){
   var base=items();
+  if(hasVariants()){window.__oklaXsellSelected=null;dropSkeleton();return true}
   if(!base){window.__oklaXsellSelected=null;return true;}
   if(document.querySelector('.okla-xsell:not(.okla-xsell--skeleton)'))return true;
   var host=document.querySelector('#content .p-detail .p-info-wrapper');

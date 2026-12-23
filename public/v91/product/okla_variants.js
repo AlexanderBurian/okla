@@ -133,13 +133,14 @@
   s.appendChild(dd.el);
   if(sec)sec.replaceWith(s);else place(w,s);
   sec=s;
+  /* the variants instead of "Doporučujeme přidat k nákupu" (okla_cross_sell.js), never both */
+  var x=q('.okla-xsell',w);if(x){x.remove();window.__oklaXsellSelected=null}
   apply();
  }
- /* under the description, above "Doporučujeme přidat k nákupu" and the stock panel (okla_detail_layout.js keeps those two
-    together, so whichever comes first the picker stays above both) */
+ /* under the description, above the stock panel */
  function place(w,s){
-  var x=q('.okla-xsell',w),box=q('.okla-bbox',w)||q('.okla-dpage__stock',w),link=q('.ok86-description-link',w)||q('.p-short-description',w);
-  if(x)x.before(s);else if(box)box.before(s);else if(link)link.after(s);else w.appendChild(s);
+  var box=q('.okla-bbox',w)||q('.okla-dpage__stock',w),link=q('.ok86-description-link',w)||q('.p-short-description',w);
+  if(box)box.before(s);else if(link)link.after(s);else w.appendChild(s);
  }
 
  /* the chosen row outlined; the price above the cart button (and the buy bars, which copy it) the chosen total.
