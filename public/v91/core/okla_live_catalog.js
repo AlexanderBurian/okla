@@ -17,7 +17,21 @@
     photo got a new address, and an older index kept showing the old photos for up to three hours */
  /* moved after the price and T-Deck photo changes of 23 Dec 2026; an older index would make the search and the variant
     picker count with the old ones */
- var FRESH_AFTER=Date.UTC(2026,11,23,19,36);
+ var FRESH_AFTER=Date.UTC(2026,11,23,19,46);
+ /* the products the shipped catalogue has as not in stock (noted before the live index changes it). The service calls a
+    product labelled only in words ("Připravujeme") in stock, so for these its "in stock" counts only once the
+    product's own page says so too: until then the product stays out of stock */
+ var SHIPPED_OUT={};(function(c){Object.keys(c).forEach(function(k){if(c[k]&&c[k].available===false&&c[k].url)SHIPPED_OUT[path(c[k].url)]=1})})(window.OKLA_V86_CATALOG||{});
+ function confirmStock(items,done){
+  var doubt=items.filter(function(it){return it.available&&SHIPPED_OUT[path(it.url)]});
+  doubt.forEach(function(it){it.available=false});
+  return function(){
+   if(!doubt.length)return;
+   Promise.all(doubt.map(function(it){return getDoc(path(it.url)).then(function(d){
+    it.available=/^(Skladem|Na skladě)/.test(text(d.querySelector('.p-detail .availability-value')||d.querySelector('.availability-value')));return it.available;
+   },function(){return false})})).then(function(r){if(r.some(Boolean))done()});
+  };
+ }
  /* v3: the product addresses were shortened (an index read before that still had the long ones) */
  try{localStorage.removeItem('okla-live-catalog-v2')}catch(e){}
  var FALLBACK_CATS=['/vyvojove-desky/','/chytra-elektronika/','/merici-pristroje/','/endoskopy/','/pocitacove-prislusenstvi/','/mikroskopy/','/autoelektronika/','/flipper-zero/'];
@@ -213,8 +227,9 @@
    if(!items||items.length<10||!(d.t>Date.now()-TTL)||!(d.t>FRESH_AFTER))throw new Error('stale');
    items.forEach(function(it){it.url=location.origin+path(it.url)});
    /* kept as the guest prices; the customer's are worked out on every page */
-   var mine=forCustomer(items,pct);merge(mine,true);
-   try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),items:items,src:'service'}))}catch(e){}
+   var mine;
+   function use(){mine=forCustomer(items,pct);merge(mine,true);try{localStorage.setItem(KEY,JSON.stringify({t:Date.now(),items:items,src:'service'}))}catch(e){}}
+   var check=confirmStock(items,use);use();check();
    return mine;
   },function(e){clearTimeout(timer);throw e});
  }
