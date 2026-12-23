@@ -15,9 +15,9 @@
  var KEY='okla-live-catalog-v3',TTL=3*60*60*1000;
  /* an index read before this moment is dropped at once, wherever it comes from: on 12 Dec 2026 00:05 every product
     photo got a new address, and an older index kept showing the old photos for up to three hours */
- /* moved to 14 Dec 2026 22:50 UTC: the Flipper Zero and its two sets got 400 Kč cheaper, and an older index made the
-    variant picker count the other sets' surcharges from the old prices */
- var FRESH_AFTER=Date.UTC(2026,11,14,22,50);
+ /* moved to 23 Dec 2026 18:36 UTC: 27 products got a new price; an older index would make the search and the variant
+    picker count with the old ones */
+ var FRESH_AFTER=Date.UTC(2026,11,23,18,36);
  /* v3: the product addresses were shortened (an index read before that still had the long ones) */
  try{localStorage.removeItem('okla-live-catalog-v2')}catch(e){}
  var FALLBACK_CATS=['/vyvojove-desky/','/chytra-elektronika/','/merici-pristroje/','/endoskopy/','/pocitacove-prislusenstvi/','/mikroskopy/','/autoelektronika/','/flipper-zero/'];
