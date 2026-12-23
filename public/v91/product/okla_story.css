@@ -32,7 +32,8 @@ html body #content .os .os-dim{color:var(--os-grey)!important;-webkit-text-fill-
 /* hero */
 html body #content .os-hero{text-align:center!important}
 html body #content .os-hero>img{width:min(560px,86%)!important;margin:0 auto 34px!important}
-html body #content .os-hero .os-eyebrow{display:block;margin:0 0 6px;font-size:28px!important;font-weight:600;letter-spacing:-.02em;color:var(--os-ink)}
+/* one heading only, the big one (owner, 2026-12-23): the small product name above it is not shown */
+html body #content .os-hero .os-eyebrow{display:none!important}
 html body #content .os-hero h2{font-size:clamp(34px,5.4vw,64px)!important;line-height:1.08!important;max-width:900px}
 html body #content .os-hero .os-lead{max-width:780px;margin:0 auto!important;font-size:19px!important;line-height:1.55!important;color:#333336!important}
 
@@ -143,7 +144,7 @@ html body #content .os-note-box li::before{content:""!important;position:absolut
 /* pictures: cut-outs cropped to the product (the description gives the crop) and blended into the grey card */
 html body #content .os-fig{position:relative;overflow:hidden;width:100%;margin:0 auto!important;padding:0!important}
 html body #content .os .os-fig--cut img{position:absolute!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;padding:0!important;object-fit:fill!important;border-radius:0!important;mix-blend-mode:multiply}
-html body #content .os-hero .os-fig{margin:0 auto 30px!important}
+html body #content .os-hero .os-fig{margin:0 auto 56px!important}
 html body #content .os-split .os-media{display:flex;justify-content:center;align-items:center}
 /* showcase card */
 html body #content .os-show{display:flex;flex-direction:column;align-items:center;border-radius:var(--os-r)!important;background:var(--os-card)!important;text-align:center;overflow:hidden}
@@ -157,35 +158,35 @@ html body #content .os-show .os-chips{margin:18px auto 0!important;max-width:760
    the clip cards always fill their row: two per row when there are two or four, three otherwise. */
 html body #content .os p{margin:0 0 18px!important}
 html body #content .os p:last-child{margin-bottom:0!important}
-html body #content .os-split{gap:56px;padding:52px 56px!important}
+html body #content .os-split{gap:56px;padding:72px 56px!important}
 html body #content .os-split h3{margin:0 0 24px!important}
-html body #content .os-show{padding:56px 48px 48px!important}
+html body #content .os-show{padding:72px 48px 64px!important}
 html body #content .os-show h3{margin:0 auto 18px!important}
 html body #content .os-show .os-chips{margin-top:24px!important}
 html body #content .os-show .os-fig{margin-top:36px!important}
-html body #content .os-card--text{padding:46px 38px!important}
+html body #content .os-card--text{padding:56px 38px!important}
 html body #content .os-card h3{margin:0 0 16px!important}
-html body #content .os-wide--left{padding:56px 56px!important}
+html body #content .os-wide--left{padding:72px 56px!important}
 html body #content .os-wide--left h3{margin:0 0 20px!important}
 html body #content .os-facts{gap:16px}
-html body #content .os-icons{padding:52px 34px!important;gap:40px 28px}
-html body #content .os-steps{padding:52px 56px!important}
+html body #content .os-icons{padding:72px 34px!important;gap:40px 28px}
+html body #content .os-steps{padding:72px 56px!important}
 html body #content .os-steps h3,html body #content .os-specs h3,html body #content .os-box h3{margin:0 0 26px!important}
 html body #content .os-steps li{margin:0 0 20px!important}
 html body #content .os-specs{padding:20px 0 0!important}
 html body #content .os-specs dl>div{padding:16px 4px}
 html body #content .os-ticks li{margin:0 0 12px!important}
 html body #content .os-chips{margin-top:22px!important}
-html body #content .os-hero{padding:16px 0 34px!important}
-html body #content .os-hero h2{margin:0 auto 26px!important}
-html body #content .os-section-title{padding:26px 0 14px!important}
+html body #content .os-hero{padding:24px 0 48px!important}
+html body #content .os-hero h2{margin:0 auto 34px!important}
+html body #content .os-section-title{padding:32px 0 0!important}
 html body #content .os-section-title h2{margin:0 0 16px!important}
 html body #content .os-clip{padding:34px 30px 30px}
 html body #content .os-clip p{margin:0 0 24px!important}
 html body #content .os-note-box{padding:28px 32px!important}
 
 html body #content .os .os-grad,html body #content .os .os-grad--ocean,html body #content .os .os-grad--lime,html body #content .os .os-grad--flame{background:none!important;background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;color:var(--oks-blue,#0859d8)!important}
-html body #content .os-stats,html body #content .os-stats--night,html body #content .os-stats--violet,html body #content .os-stats--ember{background:var(--os-card)!important;color:var(--os-ink)!important;padding:52px 36px!important}
+html body #content .os-stats,html body #content .os-stats--night,html body #content .os-stats--violet,html body #content .os-stats--ember{background:var(--os-card)!important;color:var(--os-ink)!important;padding:72px 36px!important}
 html body #content .os-stats .os-stat strong{color:var(--oks-blue,#0859d8)!important}
 html body #content .os-stats .os-stat small{color:var(--os-ink);opacity:1}
 html body #content .os-stats .os-stat span{color:var(--os-grey);opacity:1}
@@ -216,10 +217,10 @@ html body #content .os-box ul.os-chips li{display:flex!important;align-items:bas
 html body #content .os-box ul.os-chips li::before{content:none!important}
 html body #content .os-box .os-qty{flex:none;min-width:30px;font-weight:700;color:var(--os-ink)}
 
-/* 2026-12-12 (2): more air between the description blocks */
-html body #content .os :where(section){margin:0 0 48px}
+/* the air between the description blocks (larger, owner, 2026-12-23) */
+html body #content .os :where(section){margin:0 0 104px}
 html body #content .os>section:last-child{margin-bottom:0}
-@media (max-width:991px){html body #content .os :where(section){margin:0 0 32px}}
+@media (max-width:991px){html body #content .os :where(section){margin:0 0 56px}}
 
 /* compatibility: platform and tool logos as plain marks with their names (no plates behind them), and the
    official-style store buttons for the product's app (black, white mark, two lines of text) */
