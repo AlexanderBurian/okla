@@ -67,6 +67,8 @@ html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda
 html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .ok86-benefits--solid a{-webkit-text-fill-color:#46556a!important;font:400 15px/20px "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
 html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .ok86-benefits--solid a:is(:hover,:focus,:active){color:#46556a!important;-webkit-text-fill-color:#46556a!important;text-decoration:none!important}
 html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .ok86-benefits--solid a:focus-visible{outline:2px solid #0642a1!important;outline-offset:2px!important}
+/* PC: the buy card without the four benefits (owner, 2026-12-23); phones and tablets keep them */
+@media(min-width:992px){html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .ok86-benefits.ok86-benefits--solid{display:none!important}}
 /* phones (no page zoom): the ribbon a little smaller, the same proportions */
 @media(max-width:767px){
   html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__stock{padding-top:40px!important}
