@@ -17,7 +17,7 @@
     photo got a new address, and an older index kept showing the old photos for up to three hours */
  /* moved after the price changes of 23 Dec 2026; an older index would make the search and the variant
     picker count with the old ones */
- var FRESH_AFTER=Date.UTC(2026,11,23,18,44);
+ var FRESH_AFTER=Date.UTC(2026,11,23,18,46);
  /* v3: the product addresses were shortened (an index read before that still had the long ones) */
  try{localStorage.removeItem('okla-live-catalog-v2')}catch(e){}
  var FALLBACK_CATS=['/vyvojove-desky/','/chytra-elektronika/','/merici-pristroje/','/endoskopy/','/pocitacove-prislusenstvi/','/mikroskopy/','/autoelektronika/','/flipper-zero/'];
