@@ -966,4 +966,11 @@
  /* registration: the box is the input itself, so the second one drawn by its label goes away */
   html body.in-registrace #content input[type=checkbox]+label::before,html body.in-registrace #content input[type=checkbox]+label::after {content:none!important;display:none!important}
   html body.in-registrace #content input[type=checkbox]+label {padding-left:10px!important}
+ /* the space under the menu on PC, the same as on the other pages; the registration keeps side margins on phones */
+ @media(min-width:992px){
+  html body.type-manufacturers-listing #content-wrapper.content-wrapper {margin-top:40px!important}
+ }
+ @media(max-width:767px){
+  html body.in-registrace #content .content-inner {padding-left:16px!important;padding-right:16px!important}
+ }
 }

@@ -118,7 +118,7 @@
 (function(){
  'use strict';
  if(!document.body||!/(^|\s)in-moje-objednavka(\s|$)/.test(document.body.className))return;
- var CSS=':host .reactWidget-orderWithdraw__wrapper{padding:32px 16px 56px}'+
+ var CSS=':host .reactWidget-orderWithdraw__wrapper{padding:56px 16px 56px}'+
   ':host .layout__login{padding:0;border:0;box-shadow:none}'+
   ':host .layout__login h1{margin:0 0 12px;text-align:left;font-weight:700;line-height:1.2;color:#0b2540}'+
   ':host .layout__login>p{margin:0 0 24px;text-align:left;font-size:15px;line-height:1.5;color:#6b7280}'+
