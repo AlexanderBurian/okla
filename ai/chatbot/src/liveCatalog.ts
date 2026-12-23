@@ -392,7 +392,8 @@ export function parseListingCards(html: string, origin: string, categoryName: st
       url: origin + path,
       image,
       price: Number.isFinite(price) ? price : null,
-      available: priceRaw ? !/OutOfStock|SoldOut|Discontinued/i.test(availability ?? "") : null,
+      // A card without the attribute is one Shoptet labels only in words ("Připravujeme"): not in stock.
+      available: priceRaw ? !!availability && !/OutOfStock|SoldOut|Discontinued/i.test(availability) : null,
       shortDescription: htmlToText(card.match(/class="p-desc"[^>]*>([\s\S]*?)<\/(?:div|p)>/)?.[1] ?? ""),
       defaultCategory: categoryName,
       brand: "",
