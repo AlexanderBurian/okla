@@ -67,7 +67,7 @@ html body.type-category #content #products.products-page>.product>.p .p-code:not
   html body.type-category #content #products.products-page>.product>.p .p-tools form:not(#ocx-0#ocx-1#ocx-2#ocx-3#ocx-4#ocx-5#ocx-6#ocx-7#ocx-8#ocx-9#ocx-10#ocx-11#ocx-12#ocx-13#ocx-14#ocx-15#ocx-16#ocx-17#ocx-18#ocx-19#ocx-20#ocx-21),html body.type-category #content #products.products-page>.product>.p .p-tools .btn-cart:not(#ocx-0#ocx-1#ocx-2#ocx-3#ocx-4#ocx-5#ocx-6#ocx-7#ocx-8#ocx-9#ocx-10#ocx-11#ocx-12#ocx-13#ocx-14#ocx-15#ocx-16#ocx-17#ocx-18#ocx-19#ocx-20#ocx-21){width:100%!important}
 }
 /* the price sits on the same middle line as "Do košíku" beside it (its box is as tall as the button; the number was at its top) */
-html body.type-category #content #products.products-page>.product>.p .prices .price-final:not(#ocx-0#ocx-1#ocx-2#ocx-3#ocx-4#ocx-5#ocx-6#ocx-7#ocx-8#ocx-9#ocx-10#ocx-11#ocx-12#ocx-13#ocx-14#ocx-15#ocx-16#ocx-17#ocx-18#ocx-19#ocx-20#ocx-21){display:flex!important;align-items:center!important;align-self:center!important;height:auto!important;position:relative!important;top:2px!important}
+html body.type-category #content #products.products-page>.product>.p .prices .price-final:not(#ocx-0#ocx-1#ocx-2#ocx-3#ocx-4#ocx-5#ocx-6#ocx-7#ocx-8#ocx-9#ocx-10#ocx-11#ocx-12#ocx-13#ocx-14#ocx-15#ocx-16#ocx-17#ocx-18#ocx-19#ocx-20#ocx-21){display:flex!important;align-items:center!important;align-self:flex-start!important;height:auto!important;position:relative!important;top:2px!important}
 
 
 
@@ -170,7 +170,7 @@ html body.okla-brand-page #content#content .okla-bp-about:not(#obh1#obh2#obh3#ob
   html body.type-category #content #products.products-page>.product>.p a.name{font:400 13px/18px "Open Sans",Arial,sans-serif!important;-webkit-line-clamp:2!important;height:36px!important;margin:0 0 12px!important;padding:0 4px!important}
   html body.type-category #content #products.products-page>.product>.p .p-desc{display:none!important}
   html body.type-category #content #products.products-page>.product>.p .prices{padding:0 4px!important}
-  html body.type-category #content #products.products-page>.product>.p .prices .price-final{align-self:center!important;justify-content:flex-start!important;text-align:left!important;width:auto!important;top:0!important}
+  html body.type-category #content #products.products-page>.product>.p .prices .price-final{align-self:flex-start!important;justify-content:flex-start!important;text-align:left!important;width:auto!important;top:0!important}
   html body.type-category #content #products.products-page>.product>.p :is(.prices .price-final,.prices .price-final strong){font-size:24px!important;line-height:30px!important}
   html body.type-category #content #products.products-page>.product>.p .availability{margin:10px 0 0!important;padding:0 4px!important;font:600 12px/17px "Open Sans",Arial,sans-serif!important;text-align:left!important;justify-content:flex-start!important}
   html body.type-category #content #products.products-page>.product>.p .p-tools{justify-content:flex-start!important;margin:14px 0 0!important}
