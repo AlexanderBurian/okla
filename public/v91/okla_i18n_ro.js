@@ -556,6 +556,7 @@
 "validator.deliveryCompanyRequired":"Introdu numele companiei.",
 "validator.discountCouponCodeRequired":"Introdu un cupon de reducere"
 },
+ attr:{"Nejnižší cena za 30 dní před slevou":"Cel mai mic preț din ultimele 30 de zile înainte de reducere"},
  rules:[
   [/^Ušetříte (\d.*)$/,function(m,p){return 'Economisiți '+p}],
   [/^\((\d+) ks\)$/,function(m,n){return '('+n+' buc.)'}],
