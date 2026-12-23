@@ -6,7 +6,7 @@ window.OKLA_I18N_PAGE={
 "Doručujeme po celé České republice.":"We deliver all over the Czech Republic.",
 "<0>Online platba kartou, Apple Pay nebo Google Pay: zdarma.</0> Zaplatíte hned po odeslání objednávky. Platbu zpracuje platební brána Shoptet Pay.":"<0>Online payment by card, Apple Pay or Google Pay: free.</0> You pay right after submitting your order. The payment is processed by the Shoptet Pay payment gateway.",
 "<0>Bankovním převodem: zdarma.</0> Platební údaje vám pošleme e-mailem s potvrzením objednávky. Zboží odešleme po připsání platby na účet.":"<0>Bank transfer: free.</0> We will send you the payment details by e-mail with your order confirmation. We ship the goods once the payment has been credited to our account.",
-"<0>Dobírkou: 49 Kč.</0> Zaplatíte při vyzvednutí zásilky. Dobírku nabízíme u objednávek do 10 000 Kč.":"<0>Cash on delivery: 49 Kč.</0> You pay when you collect the parcel. Cash on delivery is available for orders up to 10,000 Kč.",
+"<0>Dobírkou: 59 Kč.</0> Zaplatíte při vyzvednutí zásilky. Dobírku nabízíme u objednávek do 10 000 Kč.":"<0>Cash on delivery: 59 Kč.</0> You pay when you collect the parcel. Cash on delivery is available for orders up to 10,000 Kč.",
 "Ceny u produktů jsou konečné. Cenu dopravy a platby vidíte v objednávce ještě před jejím odesláním.":"Product prices are final. You see the price of shipping and payment in your order before you submit it.",
 "Faktura":"Invoice",
 "Fakturu vám pošleme e-mailem jako PDF, jakmile objednávku vyřídíme. Najdete ji také ve svém účtu v sekci Objednávky.":"We will e-mail you the invoice as a PDF once your order has been processed. You will also find it in your account under Orders.",

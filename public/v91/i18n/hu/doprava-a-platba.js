@@ -6,7 +6,7 @@ window.OKLA_I18N_PAGE={
 "Doručujeme po celé České republice.":"Egész Csehországba szállítunk.",
 "<0>Online platba kartou, Apple Pay nebo Google Pay: zdarma.</0> Zaplatíte hned po odeslání objednávky. Platbu zpracuje platební brána Shoptet Pay.":"<0>Online fizetés kártyával, Apple Pay vagy Google Pay: ingyenes.</0> A rendelés elküldése után azonnal fizet. A fizetést a Shoptet Pay fizetési kapu dolgozza fel.",
 "<0>Bankovním převodem: zdarma.</0> Platební údaje vám pošleme e-mailem s potvrzením objednávky. Zboží odešleme po připsání platby na účet.":"<0>Banki átutalás: ingyenes.</0> A fizetési adatokat a rendelés visszaigazolásával együtt e-mailben küldjük el. Az árut az összeg számlánkon történő jóváírása után adjuk fel.",
-"<0>Dobírkou: 49 Kč.</0> Zaplatíte při vyzvednutí zásilky. Dobírku nabízíme u objednávek do 10 000 Kč.":"<0>Utánvét: 49 Kč.</0> A csomag átvételekor fizet. Utánvétet legfeljebb 10 000 Kč értékű rendeléseknél kínálunk.",
+"<0>Dobírkou: 59 Kč.</0> Zaplatíte při vyzvednutí zásilky. Dobírku nabízíme u objednávek do 10 000 Kč.":"<0>Utánvét: 59 Kč.</0> A csomag átvételekor fizet. Utánvétet legfeljebb 10 000 Kč értékű rendeléseknél kínálunk.",
 "Ceny u produktů jsou konečné. Cenu dopravy a platby vidíte v objednávce ještě před jejím odesláním.":"A termékeknél feltüntetett árak véglegesek. A szállítás és a fizetés díját még az elküldés előtt látja a rendelésben.",
 "Faktura":"Számla",
 "Fakturu vám pošleme e-mailem jako PDF, jakmile objednávku vyřídíme. Najdete ji také ve svém účtu v sekci Objednávky.":"A számlát PDF formátumban, e-mailben küldjük el, amint feldolgoztuk a rendelést. A fiókjában, a Rendelések menüpontban is megtalálja.",

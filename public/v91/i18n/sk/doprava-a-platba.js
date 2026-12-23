@@ -6,7 +6,7 @@ window.OKLA_I18N_PAGE={
 "Doručujeme po celé České republice.":"Doručujeme po celej Českej republike.",
 "<0>Online platba kartou, Apple Pay nebo Google Pay: zdarma.</0> Zaplatíte hned po odeslání objednávky. Platbu zpracuje platební brána Shoptet Pay.":"<0>Online platba kartou, Apple Pay alebo Google Pay: zadarmo.</0> Zaplatíte hneď po odoslaní objednávky. Platbu spracuje platobná brána Shoptet Pay.",
 "<0>Bankovním převodem: zdarma.</0> Platební údaje vám pošleme e-mailem s potvrzením objednávky. Zboží odešleme po připsání platby na účet.":"<0>Bankovým prevodom: zadarmo.</0> Platobné údaje vám pošleme e-mailom s potvrdením objednávky. Tovar odošleme po pripísaní platby na účet.",
-"<0>Dobírkou: 49 Kč.</0> Zaplatíte při vyzvednutí zásilky. Dobírku nabízíme u objednávek do 10 000 Kč.":"<0>Dobierkou: 49 Kč.</0> Zaplatíte pri vyzdvihnutí zásielky. Dobierku ponúkame pri objednávkach do 10 000 Kč.",
+"<0>Dobírkou: 59 Kč.</0> Zaplatíte při vyzvednutí zásilky. Dobírku nabízíme u objednávek do 10 000 Kč.":"<0>Dobierkou: 59 Kč.</0> Zaplatíte pri vyzdvihnutí zásielky. Dobierku ponúkame pri objednávkach do 10 000 Kč.",
 "Ceny u produktů jsou konečné. Cenu dopravy a platby vidíte v objednávce ještě před jejím odesláním.":"Ceny pri produktoch sú konečné. Cenu dopravy a platby vidíte v objednávke ešte pred jej odoslaním.",
 "Faktura":"Faktúra",
 "Fakturu vám pošleme e-mailem jako PDF, jakmile objednávku vyřídíme. Najdete ji také ve svém účtu v sekci Objednávky.":"Faktúru vám pošleme e-mailom ako PDF, hneď ako objednávku vybavíme. Nájdete ju aj vo svojom účte v sekcii Objednávky.",

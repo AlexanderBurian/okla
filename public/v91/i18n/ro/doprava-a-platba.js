@@ -6,7 +6,7 @@ window.OKLA_I18N_PAGE={
 "Doručujeme po celé České republice.":"Livrăm în toată Republica Cehă.",
 "<0>Online platba kartou, Apple Pay nebo Google Pay: zdarma.</0> Zaplatíte hned po odeslání objednávky. Platbu zpracuje platební brána Shoptet Pay.":"<0>Plată online cu cardul, Apple Pay sau Google Pay: gratuit.</0> Plătești imediat după trimiterea comenzii. Plata este procesată de poarta de plată Shoptet Pay.",
 "<0>Bankovním převodem: zdarma.</0> Platební údaje vám pošleme e-mailem s potvrzením objednávky. Zboží odešleme po připsání platby na účet.":"<0>Prin transfer bancar: gratuit.</0> Datele de plată ți le trimitem prin e-mail, odată cu confirmarea comenzii. Expediem produsele după ce plata intră în cont.",
-"<0>Dobírkou: 49 Kč.</0> Zaplatíte při vyzvednutí zásilky. Dobírku nabízíme u objednávek do 10 000 Kč.":"<0>Ramburs: 49 Kč.</0> Plătești la ridicarea coletului. Oferim ramburs pentru comenzi de până la 10 000 Kč.",
+"<0>Dobírkou: 59 Kč.</0> Zaplatíte při vyzvednutí zásilky. Dobírku nabízíme u objednávek do 10 000 Kč.":"<0>Ramburs: 59 Kč.</0> Plătești la ridicarea coletului. Oferim ramburs pentru comenzi de până la 10 000 Kč.",
 "Ceny u produktů jsou konečné. Cenu dopravy a platby vidíte v objednávce ještě před jejím odesláním.":"Prețurile produselor sunt finale. Costul livrării și al plății îl vezi în comandă înainte de a o trimite.",
 "Faktura":"Factură",
 "Fakturu vám pošleme e-mailem jako PDF, jakmile objednávku vyřídíme. Najdete ji také ve svém účtu v sekci Objednávky.":"Factura ți-o trimitem prin e-mail în format PDF, după ce procesăm comanda. O găsești și în contul tău, în secțiunea Comenzi.",
