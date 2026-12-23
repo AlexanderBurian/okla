@@ -179,7 +179,9 @@ html body #content .os-ticks li{margin:0 0 12px!important}
 html body #content .os-chips{margin-top:22px!important}
 html body #content .os-hero{padding:24px 0 48px!important}
 html body #content .os-hero h2{margin:0 auto 34px!important}
-html body #content .os-section-title{padding:32px 0 0!important}
+html body #content .os-section-title{padding:32px 0 clamp(28px,3.4vw,44px)!important}
+/* narrower than their block, so centred in it */
+html body #content :is(.os-section-title,.os-quote) p:last-child{margin:0 auto!important}
 html body #content .os-section-title h2{margin:0 0 16px!important}
 html body #content .os-clip{padding:34px 30px 30px}
 html body #content .os-clip p{margin:0 0 24px!important}
