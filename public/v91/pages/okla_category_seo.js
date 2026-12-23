@@ -238,7 +238,11 @@
   /* the shop's best sellers (its own "Top 10 produktů" list, in its order) as the site's normal product slider: the
      shop's own cards (taken from the homepage and this listing) in window.__oklaSliderFor, like every other row */
   var cw=document.querySelector('#content .category-content-wrapper'),box=document.querySelector('.box-topProducts .top-products');
-  if(!cw||!box||popDone||typeof window.__oklaSliderFor!=='function')return;
+  if(!cw||popDone||typeof window.__oklaSliderFor!=='function')return;
+  /* phones have no best-sellers box: only the row under the articles, read once the visitor comes near it */
+  if(!box){popDone=true;var go=function(){Promise.all([cards('/'),cards(location.pathname.replace(/strana-\d+\/?$/,''))]).then(function(ls){recommended(ls,[])})};
+   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();go()}},{rootMargin:'1200px 0px'});io.observe(cw.querySelector(':scope>.listingControls')||cw.lastElementChild)}else go();
+   return}
   var want=[].slice.call(box.querySelectorAll(':scope>li a.top-products-content[href]')).map(function(a){return path(a.getAttribute('href'))});
   if(want.length<4)return;
   popDone=true;
@@ -253,7 +257,19 @@
    sec.appendChild(group);
    window.__oklaSliderFor(group,heading);
    if(!sec.isConnected){var w=document.querySelector('#content .category-content-wrapper');if(w)w.appendChild(sec)}
+   recommended(ls,want);
   });
+ }
+ function recommended(ls,want){
+   /* at the very end, under the articles: products from the shop's homepage that are neither in the row above nor in
+      this category (owner, 2026-12-23) */
+   var used={};want.concat(ls[1].map(function(c){return c.getAttribute('data-okla-url')})).forEach(function(u){used[u]=1});
+   var rec=ls[0].filter(function(c){var u=c.getAttribute('data-okla-url');if(!u||used[u]||!c.querySelector('.btn-cart,.add-to-cart-button')||/Vyprodáno|Připravujeme/.test(c.textContent))return false;used[u]=1;return true}).slice(0,12);
+   if(rec.length<4)return;
+   var rs=el('section','okla-cat-pop okla-cat-rec'),rh=el('div','homepage-group-title h4 okla-slider-heading','Mohlo by vás zajímat'),rg=el('div','products products-block');
+   rec.forEach(function(c){rg.appendChild(c)});rs.append(rh,rg);
+   var end=document.querySelector('#content .category-content-wrapper');if(!end)return;
+   end.appendChild(rs);window.__oklaSliderFor(rg,rh);
  }
  var popDone=false;
  function path(h){try{return new URL(h,location.origin).pathname}catch(e){return ''}}

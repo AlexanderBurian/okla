@@ -1,4 +1,4 @@
-/* Okla newsroom – /newsroom and the article list /nase-novinky/. Article grid in the Alza-style layout with a search and
+/* Okla newsroom – /newsroom and the article list /nase-novinky/. Article grid in the retail-style layout with a search and
    a category filter. The articles are Shoptet's own (v91/core/okla_articles.js): a new article published in Shoptet
    appears on its own, a removed one disappears, a changed title, picture or text shows at once. On /nase-novinky/ they
    are read from the page itself, on /newsroom from that list. Loaded by zapati_firsthalf.js on these paths only. */

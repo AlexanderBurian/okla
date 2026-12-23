@@ -14,7 +14,7 @@ html body #content .p-info-wrapper .link-icons .link-icon{
   background:transparent!important;color:#0b2540!important;text-decoration:none!important;cursor:pointer!important;
   font:600 13px/1.2 "Open Sans",Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;transition:background-color .15s ease,color .15s ease!important;
 }
-html body #content .p-info-wrapper .link-icons .link-icon:is(:hover,:focus-visible){background:#eef0f3!important;color:#0642a1!important}
+html body #content .p-info-wrapper .link-icons .link-icon:is(:hover,:focus-visible){background:var(--oks-grey,#eef0f3)!important;color:#0642a1!important}
 html body #content .p-info-wrapper .link-icons .link-icon span{display:block!important;color:inherit!important;font:inherit!important}
 html body #content .p-info-wrapper .link-icons .link-icon::before{
   content:""!important;display:block!important;width:28px!important;height:28px!important;margin:0!important;font-family:inherit!important;font-size:0!important;
@@ -134,7 +134,7 @@ html body #colorbox :is(#watchdog-form,#formProductQuestion) button[type="submit
 .okla-share__title{margin:2px 6px 10px;font:800 16px/1.2 "Open Sans",Arial,sans-serif;color:#0b2540}
 .okla-share__list{display:flex;flex-direction:column;gap:2px}
 .okla-share__item{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;margin:0;padding:0 10px;box-sizing:border-box;border:0;border-radius:12px;background:transparent;color:#0b2540;font:600 14.5px/1.2 "Open Sans",Arial,sans-serif;text-align:left;text-decoration:none;cursor:pointer}
-.okla-share__item:hover,.okla-share__item:focus-visible{background:#eef0f3;color:#0642a1;text-decoration:none}
+.okla-share__item:hover,.okla-share__item:focus-visible{background:var(--oks-grey,#eef0f3);color:#0642a1;text-decoration:none}
 .okla-share__item svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .okla-share__item--copy.is-done{color:#1b7a3d}
 /* no glow around the checkbox after a click (keyboard focus keeps a thin outline) */

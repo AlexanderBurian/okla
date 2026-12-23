@@ -15,7 +15,7 @@
  function fmt(n){n=Math.round(n);return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' Kč'}
  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
- /* ---------- the offers (the Alza way: a ticked list under the product) ----------
+ /* ---------- the offers (the plain way: a ticked list under the product) ----------
     Each product gets up to two companions as rows with a tick box. Ticking adds the companion to the cart; it then shows
     ticked under its product (its own cart line is not shown again on PC) and unticking removes it. Which companion was
     added under which product is kept for the visit (sessionStorage). */
@@ -170,7 +170,7 @@
   bg.style.top=hb+'px';bg.style.height='520px';
   bg.style.backgroundImage='linear-gradient(180deg,#ffffff 0px,#ffffff 30px,#f3f9fe 110px,#e3f1fd 190px,#cfe7fb 280px,#c2e3fa 370px,#bbe0f9 460px,#bbe0f9 520px)';
  }
- /* the product lines the Alza way: the product's code under its name, the stock after the amount */
+ /* the product lines the plain way: the product's code under its name, the stock after the amount */
  function lines(){
   if(!PC.matches)return;
   [].forEach.call(document.querySelectorAll('#content .cart-table tr.removeable'),function(r){

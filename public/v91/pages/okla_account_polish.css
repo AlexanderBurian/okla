@@ -245,7 +245,7 @@ html.okla-acc-polished body .okla-acc-nav__link{
 }
 
 html.okla-acc-polished body .okla-acc-nav__link.is-active{
- background:#eef0f3!important;
+ background:var(--oks-grey,#eef0f3)!important;
  color:#0b2540!important;
  font-weight:750!important;
  box-shadow:none!important;
@@ -427,7 +427,7 @@ html body .okla-acc-confirm__btn{
  border:1px solid transparent;border-radius:8px;font:700 13.5px/1.25 "Open Sans",Arial,sans-serif;text-decoration:none;cursor:pointer;
 }
 html body .okla-acc-confirm__cancel{background:#fff;border-color:#cfd9e3;color:#193650}
-html body .okla-acc-confirm__cancel:hover{background:#eef0f3}
+html body .okla-acc-confirm__cancel:hover{background:var(--oks-grey,#eef0f3)}
 html body .okla-acc-confirm__logout{background:#d63b4a;border-color:#d63b4a;color:#fff}
 html body .okla-acc-confirm__logout:hover{background:#bd2f3e;border-color:#bd2f3e;color:#fff}
 

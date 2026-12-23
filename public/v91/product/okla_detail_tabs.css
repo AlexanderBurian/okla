@@ -61,8 +61,8 @@ html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .hidden-links
     border:0!important;letter-spacing:0!important;text-align:left!important;cursor:pointer!important;
     -webkit-tap-highlight-color:transparent;transition:background-color .15s ease!important;
   }
-  html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .okla-ptab-head:is(:hover,:focus){background:#eef0f3!important;box-shadow:none!important;outline:0!important}
-  html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .okla-ptab-head:active{background:#eef0f3!important}
+  html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .okla-ptab-head:is(:hover,:focus){background:var(--oks-grey,#eef0f3)!important;box-shadow:none!important;outline:0!important}
+  html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .okla-ptab-head:active{background:var(--oks-grey,#eef0f3)!important}
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .okla-ptab-title{flex:1 1 auto!important;min-width:0!important}
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .okla-ptab-chev{display:grid!important;place-items:center!important;}
   html body #content .okla-ptabs:not(#okla-pt-a#okla-pt-b#okla-pt-c) .okla-ptab-chev svg{fill:none!important;stroke:currentColor!important;stroke-linecap:round!important;stroke-linejoin:round!important}
@@ -168,7 +168,7 @@ html body #colorbox #ratingWrapper .rate-average-inner .star{display:block!impor
 html body #colorbox #ratingWrapper .rate-average-inner .star.star-on,html body #colorbox #ratingWrapper .rate-average-inner .star.star-half{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.6l2.9%205.9%206.5.95-4.7%204.6%201.1%206.5L12%2017.5l-5.8%203.05%201.1-6.5-4.7-4.6%206.5-.95z%22%20fill%3D%22%23ffd538%22%2F%3E%3C%2Fsvg%3E")!important}
 html body #colorbox #ratingWrapper .star::before,html body #colorbox #ratingWrapper .star::after{content:none!important;display:none!important}
 html body #colorbox #ratingWrapper .stars-label{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:4px!important;margin:6px 0 0!important;font:600 14px/1.4 "Open Sans",Arial,sans-serif!important;color:#56657a!important}
-html body #colorbox #ratingWrapper .votes{display:flex!important;flex-direction:column!important;gap:9px!important;margin:0!important;padding:16px 18px!important;border-radius:16px!important;background:#eef0f3!important;width:auto!important;float:none!important}
+html body #colorbox #ratingWrapper .votes{display:flex!important;flex-direction:column!important;gap:9px!important;margin:0!important;padding:16px 18px!important;border-radius:16px!important;background:var(--oks-grey,#eef0f3)!important;width:auto!important;float:none!important}
 html body #colorbox #ratingWrapper .rate-list{display:grid!important;grid-template-columns:34px 1fr!important;align-items:center!important;gap:10px!important;margin:0!important;padding:0!important}
 html body #colorbox #ratingWrapper .rate-star{display:flex!important;align-items:center!important;gap:5px!important;margin:0!important;width:auto!important}
 html body #colorbox #ratingWrapper .rate-value{font:700 14px/1 "Open Sans",Arial,sans-serif!important;color:#0b2540!important;min-width:9px!important}
@@ -181,7 +181,7 @@ html body #colorbox #ratingWrapper .rate-count.active{color:#0b2540!important}
 /* the bar is static, so the count is placed after the end of the whole track (.rate-block), not after the fill */
 
 /* ================= Written product reviews (Shoptet "Pokročilé hodnocení s diskusí") =================
-   Shoptet's own review list (#ratingsList .vote-wrap) in the Alza-like layout: avatar with initials, name and date,
+   Shoptet's own review list (#ratingsList .vote-wrap) in the retail-like layout: avatar with initials, name and date,
    gold stars, the review text; reviews separated by a thin line. okla_detail.js moves the list into the
    "Hodnocení" tab under the summary. */
 html body #content .votes-wrap{display:block!important;margin:22px 0 0!important;padding:0!important;border:0!important;background:none!important}
@@ -213,7 +213,7 @@ html body #content .votes-wrap .vote-content{white-space:normal!important;overfl
 /* the shop's answer under a review, when there is one */
 html body #content .votes-wrap .vote-wrap .vote-wrap,
 html body #content .votes-wrap .vote-reply,
-html body #content .votes-wrap .admin-response{margin:14px 0 0 56px!important;padding:14px 16px!important;border:0!important;border-radius:14px!important;background:#eef0f3!important}
+html body #content .votes-wrap .admin-response{margin:14px 0 0 56px!important;padding:14px 16px!important;border:0!important;border-radius:14px!important;background:var(--oks-grey,#eef0f3)!important}
 @media(max-width:767px){
   html body #content .votes-wrap .vote-wrap .vote-wrap,
   html body #content .votes-wrap .vote-reply,
@@ -301,7 +301,7 @@ html body #content .ok97-review-form #formRating .js-validator-msg{margin:6px 0 
   html body #content .ok97-review-form #formRating button[type="submit"]{width:100%!important;min-width:0!important}
 }
 
-/* ================= Alza-like reviews (okla_detail.js alzaReview + summary bars) ================= */
+/* ================= retail-like reviews (okla_detail.js layoutReview + summary bars) ================= */
 html body #content .ok97-review-bars .votes{width:auto!important;float:none!important}
 html body #content .ok97-review-bars .rate-list{gap:10px!important}
 html body #content .ok97-review-bars .rate-star{align-items:center!important;gap:4px!important;margin:0!important;width:auto!important}
@@ -335,7 +335,7 @@ html body #content .votes-wrap .ok97-vote-cons li::before{background:#d6243a url
 html body #content #description .basic-description,
 html body #content #description .okla-rich{overflow:visible!important}
 html body #content #description :is(.okla-feature-section,.okla-usecase-band--gray){
-  border-radius:0!important;box-shadow:0 0 0 100vmax #eef0f3!important;clip-path:inset(0 -100vmax)!important;
+  border-radius:0!important;box-shadow:0 0 0 100vmax var(--oks-grey,#eef0f3)!important;clip-path:inset(0 -100vmax)!important;
 }
 html body #content-wrapper:has(#description .okla-usecase-band--gray, #description .okla-feature-section){overflow:hidden!important}
 
@@ -372,7 +372,7 @@ html body #content#content .okla-ptabs:not(#opl-a#opl-b#opl-c#opl-d#opl-e#opl-f#
   html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) #tab-content{gap:8px!important}
   html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-head,
   html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-head:is(:hover,:focus,:active){
-    min-height:50px!important;padding:0 16px 0 18px!important;border-radius:10px!important;background:#eef0f3!important;color:#0b2540!important;
+    min-height:50px!important;padding:0 16px 0 18px!important;border-radius:10px!important;background:var(--oks-grey,#eef0f3)!important;color:#0b2540!important;
     -webkit-text-fill-color:#0b2540!important;font:600 16px/1.2 "Open Sans",Arial,sans-serif!important;box-shadow:none!important;outline:0!important}
   html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-head:focus-visible{outline:2px solid #0b2540!important;outline-offset:2px!important}
   html body #content .okla-ptabs:not(#opa-a#opa-b#opa-c#opa-d#opa-e#opa-f#opa-g#opa-h#opa-i#opa-j#opa-k#opa-l) .okla-ptab-chev,
@@ -382,7 +382,7 @@ html body #content#content .okla-ptabs:not(#opl-a#opl-b#opl-c#opl-d#opl-e#opl-f#
 }
 @media(max-width:767px){html body #content .okla-ptabs:not(#opb-a#opb-b#opb-c#opb-d#opb-e#opb-f#opb-g#opb-h#opb-i#opb-j#opb-k#opb-l) .okla-ptab-dup{display:none!important}}
 
-/* PC: the switch as underlined tabs (like Alza, in our colours) - a light grey line across the content, the tabs as plain
+/* PC: the switch as underlined tabs (like the reference, in our colours) - a light grey line across the content, the tabs as plain
    text on it, the open one in our blue with a blue bar under it; the bar slides to the clicked tab (the same spring) */
 
 /* PC: the switch as boxed tabs with a cap on top - the closed tabs light grey boxes with a thin border, the open one white

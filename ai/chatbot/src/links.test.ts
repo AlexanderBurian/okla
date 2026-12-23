@@ -43,7 +43,7 @@ describe("odkazy v odpovědi", () => {
   it("vymyšlený produkt nebo cizí web zůstane jen textem", () => {
     expect(resolveLinks("Máme [Projektor X-1000](#p99).", table)).toBe("Máme Projektor X-1000.");
     expect(resolveLinks("Viz [projektor](https://www.okla.cz/projektor-x1000/).", table)).toBe("Viz projektor.");
-    expect(resolveLinks("Viz [Alza](https://www.alza.cz/).", table)).toBe("Viz Alza.");
+    expect(resolveLinks("Viz [Example](https://www.example.com/).", table)).toBe("Viz Example.");
   });
   it("známé stránky, úvod a e-mail podpory nechá", () => {
     expect(resolveLinks("[Vrácení zboží](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/)", table)).toBe("[Vrácení zboží](https://www.okla.cz/vraceni-zbozi-a-odstoupeni/)");

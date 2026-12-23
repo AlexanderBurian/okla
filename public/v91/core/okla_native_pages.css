@@ -430,7 +430,7 @@ html body #filters .filter-section-boolean fieldset>div{
    no edge. The scrolled white-header states are left untouched. */
 @media(max-width:767px){
   html body:not(.type-index):not(.okla-v65-white-header):not(.okla-v66-show-header) #header #okla-v61-header{
-    background:linear-gradient(180deg,#e6ebf2 0%,#f3f9fe 60%,#f7f8fa 88%,#fff 100%)!important;
+    background:linear-gradient(180deg,#e6ebf2 0%,#f3f9fe 60%,var(--oks-foot,#f7f8fa) 88%,#fff 100%)!important;
   }
 }
 
@@ -622,7 +622,7 @@ html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__data{
   margin:0 0 24px!important;padding:0!important;border:0!important;background:transparent!important;
 }
 html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item{
-  display:block!important;margin:0!important;padding:18px 18px 16px!important;border:0!important;border-radius:16px!important;background:#eef0f3!important;
+  display:block!important;margin:0!important;padding:18px 18px 16px!important;border:0!important;border-radius:16px!important;background:var(--oks-grey,#eef0f3)!important;
 }
 html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__col1,
 html body #colorbox #cboxContent.cookiesDialog .cookiesSetting__item__col2{width:auto!important;float:none!important;margin:0!important;padding:0!important}

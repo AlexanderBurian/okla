@@ -29,7 +29,7 @@ html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#o
 @media(max-width:767px){html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){margin-top:12px!important;margin-bottom:22px!important}}
 
 /* the footer: on phones a very light grey ground; on PC the strip under its line (the copyright) very light grey */
-@media(max-width:991px){html body #footer :is(#okla-footer-shell,.footer-bottom,#okla-footer-content):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:#f7f8fa!important}}
+@media(max-width:991px){html body #footer :is(#okla-footer-shell,.footer-bottom,#okla-footer-content):not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){background:var(--oks-foot,#f7f8fa)!important}}
 
 /* (the newsletter field's own hover drew a 2 px border - now the same 1 px edge + 1 px inside as every field; the
    newsroom's borderless search fields get the 2 px inside) */
@@ -41,9 +41,9 @@ html body .okla-newsroom :is(input,select):is(:hover,:focus,:focus-visible):not(
    other (the boxes inside an island: no edge of their own, a light grey ground; fields in them white without an edge -
    their blue edge comes on hover and while typing) ===== */
 html body #content :is(.ok97-review-summary,.ok97-review-block,.ok97-review-empty):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important}
-html body #content .ok97-review-form:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#eef0f3!important}
-html body #content :is(.oka-c-form__inner,.oka-stat,.okla-rk__step,.okla-rk__consent,.okla-rk__actions):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#eef0f3!important}
-html body #content .ohb-checklist li:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:#eef0f3!important}
+html body #content .ok97-review-form:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:var(--oks-grey,#eef0f3)!important}
+html body #content :is(.oka-c-form__inner,.oka-stat,.okla-rk__step,.okla-rk__consent,.okla-rk__actions):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:var(--oks-grey,#eef0f3)!important}
+html body #content .ohb-checklist li:not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border:0!important;outline:0!important;box-shadow:none!important;background:var(--oks-grey,#eef0f3)!important}
 html body #content :is(.ok97-review-form,.oka-c-form__inner,.okla-rk__step,.okla-rk__consent) :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=hidden]):not([type=file]),textarea,select):not(#ofl-a#ofl-b#ofl-c#ofl-d#ofl-e#ofl-f#ofl-g#ofl-h#ofl-i#ofl-j#ofl-k#ofl-l#ofl-m#ofl-n){border-color:transparent!important;background:#fff!important}
 
 /* Okla's green (#2f800a, the shop owner's choice) for every green thing: stock, "added to cart", success marks */
@@ -81,7 +81,7 @@ html body #okla-cart-modal#okla-cart-modal .okla-cm__close:not(#ofh-a#ofh-b#ofh-
 /* every price in the same weight as on the product cards and the product page (--okla-price-bold): the cart's lines and
    add-ons, its summary and "K úhradě", the order steps' recap and total, the "Zboží přidáno do košíku" window, the
    free-delivery amount */
-html body :is(.okla-ci__price,.okla-alza-total__value,.okla-cart-summary__val,.okla-cart-summary__gross,.okla-cm__price-vat,.okla-fship__text strong,.okla-ci-acc__price,.cart-item-price,td.p-total .price-final,.order-summary-item.price :is(strong,.price,.price-final),.okla-cart-aside :is(.price,.price-final,strong.price),:is(.order-summary-item,.okla-step-nav,.price-wrapper,.next-step) :is(.price,.price span)):not(#ofp-a#ofp-b#ofp-c#ofp-d#ofp-e#ofp-f#ofp-g#ofp-h#ofp-i#ofp-j#ofp-k#ofp-l#ofp-m#ofp-n#ofp-o#ofp-p#ofp-q#ofp-r#ofp-s#ofp-t){font-weight:var(--okla-price-bold,800)!important}
+html body :is(.okla-ci__price,.okla-ref-total__value,.okla-cart-summary__val,.okla-cart-summary__gross,.okla-cm__price-vat,.okla-fship__text strong,.okla-ci-acc__price,.cart-item-price,td.p-total .price-final,.order-summary-item.price :is(strong,.price,.price-final),.okla-cart-aside :is(.price,.price-final,strong.price),:is(.order-summary-item,.okla-step-nav,.price-wrapper,.next-step) :is(.price,.price span)):not(#ofp-a#ofp-b#ofp-c#ofp-d#ofp-e#ofp-f#ofp-g#ofp-h#ofp-i#ofp-j#ofp-k#ofp-l#ofp-m#ofp-n#ofp-o#ofp-p#ofp-q#ofp-r#ofp-s#ofp-t){font-weight:var(--okla-price-bold,800)!important}
 
 /* the product's photos under the big one ("Více fotek produktu"): rounded light grey tiles side by side with the photo
    whole inside, a little room between them; the photo shown above gets a calm dark edge (no blue line over it) */

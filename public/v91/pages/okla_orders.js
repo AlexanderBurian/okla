@@ -241,7 +241,7 @@
  }
  function shippingInfo(doc){
   var price='',method='',pickup=[];
-  var pickupPattern=/z-?box|alza\s*box|parcel\s*(?:box|shop)|bal[ií]kovn|z[aá]silkovn|packeta|v[yý]dejn[ií]\s*(?:m[ií]sto|bod)|odb[eě]rn[ií]\s*m[ií]sto|pobo[cč]k|pickup\s*(?:point|place)|boxu\b/i;
+  var pickupPattern=/z-?box|parcel\s*(?:box|shop)|bal[ií]kovn|z[aá]silkovn|packeta|v[yý]dejn[ií]\s*(?:m[ií]sto|bod)|odb[eě]rn[ií]\s*m[ií]sto|pobo[cč]k|pickup\s*(?:point|place)|boxu\b/i;
   var shippingPattern=/\b(?:doprava|dopravn[eé]|po[sš]tovn[eé]|p[řr]eprava|shipping|delivery)\b/i;
   [].slice.call(doc.querySelectorAll('tr')).forEach(function(row){
    var cells=[].slice.call(row.querySelectorAll('th,td')).map(function(cell){return tclean(cell.textContent)}).filter(Boolean);

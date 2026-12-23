@@ -117,7 +117,7 @@
   var ship=txt(document.querySelector('.okla-co__form .okla-cart-summary__row--ship .okla-cart-summary__val'));
   /* the sums always add up: what the shop shows, else the rows' own totals added together */
   var goods=money(sum);
-  var tot=txt(document.querySelector('.okla-co__form .okla-alza-total__value'))||txt(document.querySelector('.okla-co__form .okla-cart-summary__gross'));
+  var tot=txt(document.querySelector('.okla-co__form .okla-ref-total__value'))||txt(document.querySelector('.okla-co__form .okla-cart-summary__gross'));
   if(!/\d/.test(tot))tot=money(sum+extra);
   if(!ship)ship='V dalším kroku';
   h+='<div class="okla-co__rows"><div class="okla-co__row"><span>Mezisoučet · '+count+' '+plural(count)+'</span><span>'+esc(goods)+'</span></div>'+
@@ -156,7 +156,7 @@
    var inner=f.querySelector('.cart-inner');
    if(!inner||!inner.querySelector('.cart-table tr.removeable'))return;
    /* a fresh cart block: the cart's own parts (free-delivery bar, "Pokračovat", sums) are put on it at once as well
-      (window.__oklaCartRefresh, okla_checkout_alza.js) - its watcher looks only inside #content, and the cart lives
+      (window.__oklaCartRefresh, okla_checkout_flow.js) - its watcher looks only inside #content, and the cart lives
       here, outside it, so on PC they came back 100-260 ms later, one by one, and the box jumped up and down */
    if(!inner.querySelector(':scope>.okla-cart-summary'))(window.__oklaCartRefresh||[]).forEach(function(fn){try{fn()}catch(e){}});
    if(!inner.querySelector('.okla-co__extras'))extras(xrowsIn(inner),inner);

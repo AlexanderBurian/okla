@@ -22,7 +22,7 @@ html.okla-m-stuck body #header #okla-v61-header{position:fixed!important;top:0!i
 html.okla-m-no-sticky body .okla-m-header-spacer{display:none!important;height:0!important}
 html.okla-m-no-sticky.okla-m-stuck body #header #okla-v61-header{position:relative!important;top:auto!important;left:auto!important;right:auto!important;z-index:auto!important;transform:none!important;box-shadow:none!important}
 
-/* ---------- Product page: flat white sheet like Alza, the header band is the only gradient ---------- */
+/* ---------- Product page: flat white sheet like the reference, the header band is the only gradient ---------- */
 html body.ok89-detail #content-wrapper{border-top:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
 html body.ok89-detail #content-wrapper::before{display:none!important;content:none!important}
 
@@ -53,7 +53,7 @@ html body .okla-m-buybar__icon{flex:0 0 20px!important;width:20px!important;heig
   html body .okla-m-lang-sheet.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .16s ease,transform .22s cubic-bezier(.22,1,.36,1),visibility 0s}
   html body .okla-m-lang-sheet__opt{display:flex;align-items:center;gap:12px;width:100%;margin:0;padding:11px 12px;border:0;border-radius:8px;background:none;color:#0b2540;font:500 15px/1.2 "Open Sans",Arial,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
   html body .okla-m-lang-sheet__opt svg,html body .okla-m-lang-sheet__opt img{width:22px;height:22px;border-radius:50%;flex:none}
-  html body .okla-m-lang-sheet__opt.is-current{color:var(--oks-blue,#0859d8);font-weight:700;background:#eef0f3}
+  html body .okla-m-lang-sheet__opt.is-current{color:var(--oks-blue,#0859d8);font-weight:700;background:var(--oks-grey,#eef0f3)}
 }
 @media(max-width:767px){
   /* the language sheet unrolls too (no fading) */
@@ -103,7 +103,7 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
   html body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{display:none!important}
   html.okla-m-stuck:not(.okla-m-no-sticky) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header > .okla-hsearch.okla-hsearch--float{display:block!important;}
   html.okla-m-stuck body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{transition:transform .66s cubic-bezier(.22,.8,.24,1),box-shadow .5s ease!important;will-change:transform}
-  /* like Alza: the whole unit (logo row and search) one plain white, with a soft shadow along its bottom edge */
+  /* like the reference: the whole unit (logo row and search) one plain white, with a soft shadow along its bottom edge */
   html.okla-m-stuck:not(.okla-m-hidden) body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{background:#fff!important;box-shadow:0 6px 12px -4px rgba(16,24,40,.18),0 1px 0 rgba(16,24,40,.06)!important}
   html.okla-m-stuck body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header::before,html.okla-m-stuck body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header::after{display:none!important}
   html.okla-m-stuck.okla-m-hidden body:not(#ohs1#ohs2#ohs3#ohs4#ohs5#ohs6#ohs7#ohs8#ohs9#ohs10#ohs11#ohs12) #header #okla-v61-header{transform:translate3d(0,-110%,0)!important;transition:transform .58s cubic-bezier(.45,.05,.25,1),box-shadow .35s ease!important;box-shadow:none!important}
@@ -126,24 +126,24 @@ html body #header #okla-v61-header:not(#oml1#oml2#oml3#oml4#oml5#oml6#oml7#oml8#
   html body .okla-m-sdrop__chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 4px}
   html body .okla-m-sdrop__chip{margin:0;padding:7px 12px;border:1px solid #e6ebf2;border-radius:8px;background:#fff;color:#0b2540;font:500 13px/1.2 "Open Sans",Arial,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
   html body .okla-m-sdrop__head{padding:12px 0 6px;color:#6b7280;font:700 12px/1.2 "Open Sans",Arial,sans-serif}
-  html body .okla-m-sdrop__item{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #eef0f3;color:#0b2540;text-decoration:none;-webkit-tap-highlight-color:transparent}
+  html body .okla-m-sdrop__item{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--oks-grey,#eef0f3);color:#0b2540;text-decoration:none;-webkit-tap-highlight-color:transparent}
   html body .okla-m-sdrop__item:last-of-type{border-bottom:0}
-  html body .okla-m-sdrop__thumb{flex:0 0 46px;width:46px;height:46px;padding:2px;border:1px solid #eef0f3;border-radius:8px;background:#fff;object-fit:contain;box-sizing:border-box}
+  html body .okla-m-sdrop__thumb{flex:0 0 46px;width:46px;height:46px;padding:2px;border:1px solid var(--oks-grey,#eef0f3);border-radius:8px;background:#fff;object-fit:contain;box-sizing:border-box}
   html body .okla-m-sdrop__body{display:flex;flex-direction:column;gap:3px;min-width:0;padding:0;margin:0}
   html body .okla-m-sdrop__name{display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#0b2540;font:600 14px/1.3 "Open Sans",Arial,sans-serif}
   html body .okla-m-sdrop__hot{display:inline-flex;align-self:flex-start;align-items:center;gap:5px;padding:2px 8px;border-radius:6px;background:#fdeaec;font:600 12px/1.4 "Open Sans",Arial,sans-serif;color:#e0112b}
   html body .okla-m-sdrop__hot::before{content:"";width:9px;height:11px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M4.6 0C5 2 7.8 3.4 8.6 6c.8 2.7-1.2 5-4.1 5S-.5 8.9.4 6.5c.3-.8.9-1.4 1.4-1.8-.1 1 .4 1.8 1.2 2 .1-2.4 1.1-3.6 1.6-6.7Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'%3E%3Cpath d='M4.6 0C5 2 7.8 3.4 8.6 6c.8 2.7-1.2 5-4.1 5S-.5 8.9.4 6.5c.3-.8.9-1.4 1.4-1.8-.1 1 .4 1.8 1.2 2 .1-2.4 1.1-3.6 1.6-6.7Z'/%3E%3C/svg%3E") center/contain no-repeat}
   html body .okla-m-sdrop__price{color:#e30613;font:800 14px/1.2 "Open Sans",Arial,sans-serif}
-  html body .okla-m-sdrop__all{display:flex;align-items:center;justify-content:center;height:44px;margin:10px 0 0;border-radius:10px;background:#eef0f3;color:var(--oks-blue,#0859d8);font:700 14px/1 "Open Sans",Arial,sans-serif;text-decoration:none}
+  html body .okla-m-sdrop__all{display:flex;align-items:center;justify-content:center;height:44px;margin:10px 0 0;border-radius:10px;background:var(--oks-grey,#eef0f3);color:var(--oks-blue,#0859d8);font:700 14px/1 "Open Sans",Arial,sans-serif;text-decoration:none}
   html.okla-m-sdrop-on okla-ai-chat,html.okla-m-sdrop-on body #okla-v61-bottom{visibility:hidden!important;pointer-events:none!important}
   html.okla-m-sdrop-on,html.okla-m-sdrop-on body{background:#fff!important}
   html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close{display:none;flex:none;align-items:center;justify-content:center;width:40px;height:40px;margin:-4px -6px 0 auto;padding:0;border:0;border-radius:50%;background:transparent;color:#0b2540;cursor:pointer;-webkit-tap-highlight-color:transparent}
   html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close svg{display:block;width:24px;height:24px}
-  html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close:active{background:#eef0f3}
+  html body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close:active{background:var(--oks-grey,#eef0f3)}
   html.okla-m-sdrop-on body #header #okla-v61-header .okm61-top > button.okla-m-sbar__close{display:inline-flex}
   html body > button.okla-m-sdrop__x{position:fixed;top:calc(4px + env(safe-area-inset-top,0px));right:10px;z-index:2147483001;display:none;align-items:center;justify-content:center;width:40px;height:40px;margin:0;padding:0;border:0;border-radius:50%;background:#fff;color:#0b2540;cursor:pointer;-webkit-tap-highlight-color:transparent}
   html body > button.okla-m-sdrop__x svg{display:block;width:24px;height:24px}
-  html body > button.okla-m-sdrop__x:active{background:#eef0f3}
+  html body > button.okla-m-sdrop__x:active{background:var(--oks-grey,#eef0f3)}
   html.okla-m-sdrop-on body > button.okla-m-sdrop__x{display:inline-flex}
   html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header .okm61-top > :is(.okla-m-lang,a.okla-m-login){display:none!important}
   html.okla-m-sdrop-on body:not(#ohd1#ohd2#ohd3#ohd4#ohd5#ohd6#ohd7#ohd8#ohd9#ohd10#ohd11#ohd12#ohd13#ohd14#ohd15#ohd16#ohd17#ohd18#ohd19#ohd20#ohd21#ohd22#ohd23#ohd24#ohd25#ohd26#ohd27#ohd28#ohd29#ohd30#ohd31#ohd32#ohd33#ohd34#ohd35#ohd36#ohd37#ohd38#ohd39#ohd40#ohd41#ohd42#ohd43#ohd44) #header #okla-v61-header{box-shadow:none!important;transform:none!important}

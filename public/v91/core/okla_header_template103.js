@@ -33,7 +33,7 @@
   var STYLE = {
     /* a light grey pill, a touch smaller than the icons' 40 px row: the solid person and one line ("Přihlásit se" / "Můj přehled"); no disc, no chevron */
     account: '<style>:host{display:block}' +
-      '.face{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px;box-sizing:border-box;border-radius:999px;background:var(--okla-account-bg,#eef0f3);color:#0b2540;white-space:nowrap;font-family:' + FONT + ';-webkit-font-smoothing:antialiased;transition:background-color .15s ease}' +
+      '.face{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 10px;box-sizing:border-box;border-radius:999px;background:var(--okla-account-bg,var(--oks-grey,#eef0f3));color:#0b2540;white-space:nowrap;font-family:' + FONT + ';-webkit-font-smoothing:antialiased;transition:background-color .15s ease}' +
       '.avatar{flex:none;display:block;width:19px;height:19px;color:var(--okla-ink,#0b2540);transition:color .15s ease}' +
       '.avatar svg{display:block;width:19px;height:19px}' +
       '.copy{display:block}' +

@@ -97,7 +97,7 @@
    if(btn.classList.contains('is-watch')){openWatch();return}
    if(!native.disabled)native.click();
   });
-  /* Alza's bar: the product page's own tabs on the left (Popis, Parametry, Hodnocení, ...), each opening its tab and
+  /* the reference bar: the product page's own tabs on the left (Popis, Parametry, Hodnocení, ...), each opening its tab and
      scrolling to it; the product, its price and the button on the right */
   var tabs=tabsNav();
   inner.append(tabs||el('span','okla-dbb__spacer'),pic,info,priceEl,btn);bar.appendChild(inner);document.body.appendChild(bar);

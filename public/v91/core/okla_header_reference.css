@@ -21,12 +21,12 @@
     position:relative!important;display:flex!important;
     gap:0!important;max-height:51px!important;padding:0 5px 0 0!important;
     border:1px solid var(--oks-line,#e6ebf2)!important;border-radius:8px!important;
-    background:#eef0f3!important;background-image:none!important;
+    background:var(--oks-grey,#eef0f3)!important;background-image:none!important;
     box-shadow:none!important;outline:none!important;
     overflow:visible!important;
   }
   html.okla-header-reference body #header .header-top>.search form.search-form fieldset:focus-within{
-    border-color:#a5b7cb!important;background:#eef0f3!important;
+    border-color:#a5b7cb!important;background:var(--oks-grey,#eef0f3)!important;
     box-shadow:0 0 0 2px rgba(99,136,195,.15)!important;
   }
   html.okla-header-reference body #header .header-top>.search form.search-form input.query-input{

@@ -48,7 +48,7 @@ html body.in-kosik .quantity-form input.amount{height:38px!important}
 html body.in-kosik .quantity-form .quantity>button{
   height:38px!important;background:#fff!important;transition:background-color .15s ease!important
 }
-html body.in-kosik .quantity-form .quantity>button:hover{background:#eef0f3!important}
+html body.in-kosik .quantity-form .quantity>button:hover{background:var(--oks-grey,#eef0f3)!important}
 html body.in-kosik .remove-item,
 html body.in-kosik .remove-item:hover,
 html body.in-kosik .remove-item:focus{background:transparent!important;border:0!important;box-shadow:none!important}
@@ -115,7 +115,7 @@ html body.ordering-process #content#content .okla-step-nav .next-step .btn:hover
 }
 
 /* -------------------------------------------------------------------------
-   Compact checkout chrome and an Alza-like recap.  These rules intentionally
+   Compact checkout chrome and a retail-like recap.  These rules intentionally
    live last: the old experimental checkout themes stay harmless underneath. */
 
 html body.ordering-process .cart-header{
@@ -160,13 +160,13 @@ html body.ordering-process .cart-header .step.completed::before{
 }
 
 /* Cart total: a real two-row recap immediately before the continue button. */
-html body.in-kosik .okla-alza-total{
+html body.in-kosik .okla-ref-total{
   grid-template-columns:auto auto!important;
   column-gap:22px!important;row-gap:4px!important;
   }
-html body.in-kosik .okla-alza-total__label{
+html body.in-kosik .okla-ref-total__label{
   grid-column:1!important;margin:0!important;text-align:right!important;line-height:1.2!important;}
-html body.in-kosik .okla-alza-total__value{
+html body.in-kosik .okla-ref-total__value{
   grid-column:2!important;text-align:right!important;}
 
 /* Delivery/payment recap: products first, then transport/payment and totals. */
@@ -225,7 +225,7 @@ html body.ordering-process:not(.in-kosik) .order-summary .price-primary{
   html body.ordering-process .cart-header .step:not(:last-child){padding-right:20px!important}
   html body.ordering-process .cart-header .step:not(:last-child)::after{width:15px!important;height:2px!important}
   html body.ordering-process .cart-header .step::before{width:28px!important;height:28px!important;font-size:12px!important}
-  html body.in-kosik .okla-alza-total{column-gap:12px!important;}
+  html body.in-kosik .okla-ref-total{column-gap:12px!important;}
 
 }
 
@@ -268,21 +268,21 @@ html body.ordering-process .cart-header .step.completed{
 }
 
 /* Cart: one full-width product list and one restrained bottom action bar. */
-html body.in-kosik.okla-alza-ready .cart-row>.col-md-8{
+html body.in-kosik.okla-ref-ready .cart-row>.col-md-8{
   flex:0 0 100%!important;width:100%!important;max-width:100%!important
 }
-html body.in-kosik.okla-alza-ready .cart-row>.col-md-4,
-html body.in-kosik.okla-alza-ready .summary-wrapper>.extras-wrapper{
+html body.in-kosik.okla-ref-ready .cart-row>.col-md-4,
+html body.in-kosik.okla-ref-ready .summary-wrapper>.extras-wrapper{
   display:none!important
 }
 html body.in-kosik .cart-content{padding:12px 24px 4px!important}
 html body.in-kosik table.cart-table tr.removeable>td{padding-top:14px!important;padding-bottom:14px!important}
-html body.in-kosik .okla-alza-total{
+html body.in-kosik .okla-ref-total{
   display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;
   gap:2px!important;margin-left:auto!important;padding:0 4px!important;white-space:nowrap!important
 }
-html body.in-kosik .okla-alza-total__label{font-size:12px!important;font-weight:400!important;color:#66758a!important}
-html body.in-kosik .okla-alza-total__value{
+html body.in-kosik .okla-ref-total__label{font-size:12px!important;font-weight:400!important;color:#66758a!important}
+html body.in-kosik .okla-ref-total__value{
   margin:0!important;font-size:22px!important;font-weight:700!important;line-height:1.1!important;color:var(--oks-blue,#0859d8)!important
 }
 html body.in-kosik #content#content .okla-step-nav{
@@ -311,7 +311,7 @@ html body.ordering-process:not(.in-kosik) .cart-row>.col-md-8{
 }
 html body.ordering-process:not(.in-kosik) .cart-row>.col-md-4{
   grid-column:2!important;grid-row:1!important;padding:24px 18px!important;
-  border-left:1px solid #e6ebf2!important;background:#eef0f3!important
+  border-left:1px solid #e6ebf2!important;background:var(--oks-grey,#eef0f3)!important
 }
 html body.ordering-process:not(.in-kosik) .order-summary .checkout-box{
   border:0!important;border-left:0!important;background:transparent!important;padding:0!important
@@ -369,7 +369,7 @@ html body.ordering-process #content#content .okla-step-nav .next-step .btn:is(.n
   }
   html body.in-kosik #content#content .okla-step-nav .next-step{
     grid-template-columns:auto minmax(0,1fr)!important;}
-  html body.in-kosik .okla-alza-total{grid-column:1/-1!important;grid-row:1!important;align-items:flex-end!important}
+  html body.in-kosik .okla-ref-total{grid-column:1/-1!important;grid-row:1!important;align-items:flex-end!important}
   html body.in-kosik #content#content .okla-step-nav .next-step .next-step-back{grid-column:1!important;grid-row:2!important}
   html body.in-kosik #content#content .okla-step-nav .next-step .next-step-forward{grid-column:2!important;grid-row:2!important}
   html body.ordering-process:not(.in-kosik) .cart-row{
@@ -384,7 +384,7 @@ html body.ordering-process #content#content .okla-step-nav .next-step .btn:is(.n
 }
 
 /* ===================================================================
-   FINAL LAYER (Alza cart + Datart steps). Overrides the layers above.
+   FINAL LAYER (the reference cart + Datart steps). Overrides the layers above.
    =================================================================== */
 
 /* --- Steps: Datart icons, no background, small, top left ------------- */
@@ -434,7 +434,7 @@ html body.ordering-process #content#content ol.cart-header>li.step:not(:last-chi
 }
 html body.ordering-process #content#content ol.cart-header>li.step.completed:not(:last-child)::after{background:var(--oks-blue,#0859d8)!important}
 
-/* --- Cart: Alza summary under the items ------------------------------- */
+/* --- Cart: the reference summary under the items ------------------------------- */
 html body.in-kosik #content#content .okla-cart-summary{
   display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:24px!important;
   margin:4px 24px 0!important;padding:22px 0 18px!important;border-top:1px solid #e6ebf2!important;
@@ -473,18 +473,18 @@ html body.in-kosik #content#content .cart-inner>.okla-step-nav{
   margin:0!important;padding:14px 24px!important;border-top:1px solid #e6ebf2!important;
 }
 html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck{box-shadow:0 -6px 18px rgba(11,37,64,.10)!important;border-top-color:var(--oks-line,#e6ebf2)!important}
-html body.in-kosik #content#content .cart-inner>.okla-step-nav .okla-alza-total{display:none!important}
-html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-alza-total{
+html body.in-kosik #content#content .cart-inner>.okla-step-nav .okla-ref-total{display:none!important}
+html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-ref-total{
   justify-items:end!important;row-gap:1px!important;margin:0 18px 0 auto!important;padding:0!important;
 }
-html body.in-kosik #content#content .okla-step-nav .okla-alza-total :is(.okla-alza-total__net-label,.okla-alza-total__net-value){display:none!important}
-html body.in-kosik #content#content .okla-step-nav .okla-alza-total__label{color:#46556a!important;font:400 13px/1.2 "Open Sans",Arial,sans-serif!important}
-html body.in-kosik #content#content .okla-step-nav .okla-alza-total__value{color:var(--oks-blue,#0859d8)!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;font:800 22px/1.1 "Open Sans",Arial,sans-serif!important}
+html body.in-kosik #content#content .okla-step-nav .okla-ref-total :is(.okla-ref-total__net-label,.okla-ref-total__net-value){display:none!important}
+html body.in-kosik #content#content .okla-step-nav .okla-ref-total__label{color:#46556a!important;font:400 13px/1.2 "Open Sans",Arial,sans-serif!important}
+html body.in-kosik #content#content .okla-step-nav .okla-ref-total__value{color:var(--oks-blue,#0859d8)!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;font:800 22px/1.1 "Open Sans",Arial,sans-serif!important}
 html body.in-kosik #content#content .okla-step-nav .next-step{display:flex!important;align-items:center!important;justify-content:space-between!important}
 html body.in-kosik #content#content .okla-step-nav .next-step .next-step-forward{margin-left:0!important}
 
-/* --- Steps 2/3: Alza recap column ------------------------------------ */
-html body.ordering-process:not(.in-kosik) #content#content .cart-row>.col-md-4{background:#eef0f3!important;border-left:1px solid #e6ebf2!important}
+/* --- Steps 2/3: the reference recap column ------------------------------------ */
+html body.ordering-process:not(.in-kosik) #content#content .cart-row>.col-md-4{background:var(--oks-grey,#eef0f3)!important;border-left:1px solid #e6ebf2!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .checkout-box,
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-inner{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-inner>h2{display:none!important}
@@ -525,7 +525,7 @@ html body.ordering-process:not(.in-kosik) #content#content .order-summary .order
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.price strong.price,
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-item.price strong.price span{color:var(--oks-blue,#0859d8)!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;font:800 20px/1.2 "Open Sans",Arial,sans-serif!important}
 
-/* --- Steps 1/2: option cards (Alza colours) --------------------------- */
+/* --- Steps 1/2: option cards (the reference colours) --------------------------- */
 html body.ordering-process:not(.in-kosik) #content#content .radio-wrapper:has(input:checked){background:#e6ebf2!important;border-color:#0961ed!important}
 html body.ordering-process:not(.in-kosik) #content#content .radio-wrapper::before{
   content:""!important;border-radius:4px!important;width:18px!important;height:18px!important;box-sizing:border-box!important;
@@ -541,9 +541,9 @@ html body.ordering-process:not(.in-kosik) #content#content .payment-shipping-pri
   html body.in-kosik #content#content .okla-cart-summary__totals{width:100%!important;grid-template-columns:1fr auto!important}
   html body.in-kosik #content#content .okla-cart-summary__row>span:first-child{text-align:left!important}
   html body.in-kosik #content#content .cart-inner>.okla-step-nav{padding:10px 16px!important}
-  html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-alza-total{margin-right:10px!important}
-  html body.in-kosik #content#content .okla-step-nav .okla-alza-total__label{font-size:11px!important}
-  html body.in-kosik #content#content .okla-step-nav .okla-alza-total__value{font-size:18px!important}
+  html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-ref-total{margin-right:10px!important}
+  html body.in-kosik #content#content .okla-step-nav .okla-ref-total__label{font-size:11px!important}
+  html body.in-kosik #content#content .okla-step-nav .okla-ref-total__value{font-size:18px!important}
   html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .next-step-back{display:none!important}
 }
 /* --- final layer fixes ---------------------------------------------------- */
@@ -595,7 +595,7 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
     display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:10px!important;grid-template-columns:none!important;
   }
   html body.in-kosik #content#content .cart-inner>.okla-step-nav .next-step .next-step-back{order:0!important;flex:0 0 auto!important;width:auto!important;padding:0 12px!important}
-  html body.in-kosik #content#content .cart-inner>.okla-step-nav .next-step .okla-alza-total{order:1!important;flex:0 0 auto!important}
+  html body.in-kosik #content#content .cart-inner>.okla-step-nav .next-step .okla-ref-total{order:1!important;flex:0 0 auto!important}
   html body.in-kosik #content#content .cart-inner>.okla-step-nav .next-step .next-step-forward{order:2!important;flex:1 1 0!important;min-width:0!important;width:auto!important;padding:0 32px 0 14px!important}
   html body.in-kosik #content#content .cart-inner>.okla-step-nav .next-step .next-step-forward::after{right:14px!important}
   /* same left and right inset for the steps and the items */
@@ -609,7 +609,7 @@ html body.ordering-process:not(.in-kosik) #content#content .shipping-billing-tab
   html body.in-kosik #content#content .cart-inner>.okla-step-nav:not(.is-stuck) .next-step .next-step-back{flex:1 1 100%!important}
 }
 
-/* ===== desktop: Alza bottom bar, recap flush right, clean blue cap ===== */
+/* ===== desktop: the reference bottom bar, recap flush right, clean blue cap ===== */
 @media(min-width:768px){
   /* one blue cap over the whole card (no second border under it, no notch at the corners); the same 6px var(--oks-soft-ink,#063f99)
      cap, as long as the card, as on every other page */
@@ -649,7 +649,7 @@ html body.ordering-process:not(.in-kosik) #content#content .order-summary .cart-
   content:attr(data-unit)!important;display:block!important;margin-top:3px!important;
   color:#7a8696!important;-webkit-text-fill-color:#7a8696!important;font:400 11px/1.3 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;
 }
-/* desktop: the card is only as tall as its content (few items = card ends under the buttons, like Alza) */
+/* desktop: the card is only as tall as its content (few items = card ends under the buttons, like the reference) */
 @media(min-width:768px){
   html body.ordering-process #content-wrapper#content-wrapper{min-height:0!important;height:auto!important;margin-bottom:40px!important}
   html body.ordering-process #content-wrapper#content-wrapper :is(.content-wrapper-in,#content,.content-inner,.cart-wrapper,.cart-inner){min-height:0!important}
@@ -681,11 +681,11 @@ html body.ordering-process #content#content ol.cart-header>li.step{gap:0!importa
 html body.in-kosik #content#content .cart-inner>.okla-step-nav,
 html body.in-kosik #content#content .cart-inner>.okla-step-nav .next-step{transition:none!important}
 html body.in-kosik #content#content .cart-inner>.okla-step-nav .next-step{min-height:48px!important}
-/* "Cena k úhradě s DPH" on its own line above the price, both right-aligned (Alza) */
-html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-alza-total{
+/* "Cena k úhradě s DPH" on its own line above the price, both right-aligned (the reference) */
+html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-ref-total{
   display:flex!important;flex-direction:column!important;align-items:flex-end!important;justify-content:center!important;gap:2px!important;grid-template-columns:none!important;
 }
-html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-alza-total :is(.okla-alza-total__label,.okla-alza-total__value){display:block!important;grid-column:auto!important;grid-row:auto!important;margin:0!important;text-align:right!important;white-space:nowrap!important}
+html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-ref-total :is(.okla-ref-total__label,.okla-ref-total__value){display:block!important;grid-column:auto!important;grid-row:auto!important;margin:0!important;text-align:right!important;white-space:nowrap!important}
 /* price per piece under the line total */
 html body.in-kosik #content#content table.cart-table td.p-total .price-final[data-unit]::after{
   content:attr(data-unit)!important;display:block!important;margin-top:3px!important;

@@ -1,6 +1,6 @@
 /* Okla cart - own layout (steps 1 "Košík" and 2 "Doprava a platba"; step 3 follows once it has been checked).
    Same look as before (colours, Open Sans, 8px corners, the green button, the step indicator on top) - only the
-   arrangement changes, away from the Alza pattern (items full width, a summary line under them, a button row at the
+   arrangement changes, away from the the reference pattern (items full width, a summary line under them, a button row at the
    bottom with "Zpět" left and "Pokračovat" right):
    - PC: left the steps and the items / the delivery and payment options; right ONE light panel with the summary and the
      button inside it - "Pokračovat" across the panel, "Zpět" as a quiet link under it.
@@ -15,7 +15,7 @@
     align-items:start!important;column-gap:0!important;row-gap:0!important;
     /* the card's inner padding: the right panel reaches its right edge */
     margin-right:-20px!important;
-    background:linear-gradient(to right,transparent calc(100% - 340px),#e6ebf2 calc(100% - 340px),#e6ebf2 calc(100% - 339px),#eef0f3 calc(100% - 339px))!important;
+    background:linear-gradient(to right,transparent calc(100% - 340px),#e6ebf2 calc(100% - 340px),#e6ebf2 calc(100% - 339px),var(--oks-grey,#eef0f3) calc(100% - 339px))!important;
   }
 
   /* --- step 1: items left, summary + buttons right --- */
@@ -45,7 +45,7 @@
     display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;
     grid-template-columns:none!important;margin:0!important;padding:0!important;
   }
-  html body:is(.in-kosik,.in-krok-1):not(#okc-a#okc-b) #content#content .okla-step-nav .okla-alza-total{display:none!important}
+  html body:is(.in-kosik,.in-krok-1):not(#okc-a#okc-b) #content#content .okla-step-nav .okla-ref-total{display:none!important}
   html body:is(.in-kosik,.in-krok-1):not(#okc-a#okc-b) #content#content .okla-step-nav .next-step .next-step-forward{
     order:-1!important;width:100%!important;min-width:0!important;margin:0!important;justify-content:center!important;
   }
@@ -82,7 +82,7 @@ html body.in-krok-1:not(#okc-a#okc-b) #content#content #checkoutSidebar #summary
 
 /* --- step 3 ("Dodací údaje"): the "Objednat" button is always at hand - while its place is below the screen it
    rides along at the bottom as a bar; scrolled down to its place it simply sits there (the cart's own behaviour).
-   .is-stuck (a shadow) is set by okla_checkout_alza.js. --- */
+   .is-stuck (a shadow) is set by okla_checkout_flow.js. --- */
 html body.in-krok-2 #content-wrapper#content-wrapper,
 html body.in-krok-2 #content-wrapper#content-wrapper .content-wrapper-in,
 html body.in-krok-2 #content#content,

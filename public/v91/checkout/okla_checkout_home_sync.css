@@ -3,7 +3,7 @@
    Shoptet forms, links, quantities and the checkout flow keep their native behaviour. */
 
 html body.ordering-process{
-  --okla-page:#eef0f3;
+  --okla-page:var(--oks-grey,#eef0f3);
   --okla-surface:#fff;
   --okla-line:#e6ebf2;
   --okla-ink:#081d3a;
@@ -122,7 +122,7 @@ html body.in-kosik #content#content .okla-cart-summary{
 html body.in-kosik #content#content .okla-cart-summary__row>span:first-child,
 html body.in-kosik #content#content .okla-cart-summary__toggle{color:var(--okla-muted)!important}
 html body.in-kosik #content#content .okla-cart-summary__gross,
-html body.in-kosik #content#content .okla-alza-total__value{
+html body.in-kosik #content#content .okla-ref-total__value{
   color:var(--okla-blue)!important;
   -webkit-text-fill-color:var(--okla-blue)!important;
 }

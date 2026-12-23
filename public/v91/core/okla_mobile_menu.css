@@ -32,7 +32,7 @@
 #okla-v61-drawer .okla-mm-list{flex-direction:column!important;padding:0 16px 8px!important;border:0!important}
 #okla-v61-drawer .okla-mm-list .okla-mm-row{padding:11px 15px!important;color:#111!important;
 }
-#okla-v61-drawer .okla-mm-list .okla-mm-row:active{background:#eef0f3!important}
+#okla-v61-drawer .okla-mm-list .okla-mm-row:active{background:var(--oks-grey,#eef0f3)!important}
 /* pictograms (okla_mobile_menu.js): one colour - navy line work on a 32px grid, solid dots */
 #okla-v61-drawer .okla-mm-icon svg{width:28px!important;height:28px!important;max-width:28px!important;max-height:28px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;overflow:visible!important}
 #okla-v61-drawer .okla-mm-svg .a{stroke:currentColor!important}

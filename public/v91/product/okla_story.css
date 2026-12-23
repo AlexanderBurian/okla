@@ -17,7 +17,7 @@
    Highlighted words: .os-grad (and its old variants) are plain Okla blue; no gradients.
    Panels that would only repeat other parts of the page (similar products, FAQ) are not part of it. */
 
-html body #content .os{--os-ink:#1d1d1f;--os-grey:#6e6e73;--os-card:#eef0f3;--os-r:28px;max-width:1180px!important;margin:0 auto!important;padding:8px 0 24px!important;color:var(--os-ink)!important;font-size:17px!important;line-height:1.6!important;text-align:left!important;-webkit-font-smoothing:antialiased}
+html body #content .os{--os-ink:#1d1d1f;--os-grey:#6e6e73;--os-card:var(--oks-grey,#eef0f3);--os-r:28px;max-width:1180px!important;margin:0 auto!important;padding:8px 0 24px!important;color:var(--os-ink)!important;font-size:17px!important;line-height:1.6!important;text-align:left!important;-webkit-font-smoothing:antialiased}
 html body #content .os :where(section){padding:0;border:0;background:none;box-shadow:none}
 html body #content .os h2,html body #content .os h3,html body #content .os h4{margin:0!important;padding:0!important;border:0!important;color:inherit!important;font-weight:700!important;letter-spacing:-.022em!important;background:none;text-align:inherit!important}
 html body #content .os p{color:inherit!important;font-size:inherit!important;line-height:inherit!important}

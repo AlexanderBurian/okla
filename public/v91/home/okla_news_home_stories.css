@@ -1,4 +1,4 @@
-/* Homepage magazine: Alza-like editorial rhythm — two lead stories followed by three smaller stories. */
+/* Homepage magazine: retail-like editorial rhythm — two lead stories followed by three smaller stories. */
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b){position:relative!important;margin:0!important;padding:24px 24px 28px!important}
 html body.type-index #content #okla-news-v55 .okn-head{padding:0!important}
 
@@ -28,7 +28,7 @@ html body.type-index #content #okla-news-v55 .okn-button:hover{background:var(--
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-card:nth-child(n){display:flex!important;grid-column:span 1!important}
 }
-/* Phones: Alza-style stacked stories - a full-width 2:1 picture, the title under it, nothing else; the button at the end. */
+/* Phones: retail-style stacked stories - a full-width 2:1 picture, the title under it, nothing else; the button at the end. */
 @media(max-width:680px){
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b){margin:12px 0 0!important}
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-head{display:block!important}
@@ -43,7 +43,7 @@ html body.type-index #content #okla-news-v55 .okn-button:hover{background:var(--
   html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-bottom{position:static!important;display:flex!important;justify-content:center!important;width:100%!important}
 }
 
-/* "Všechny novinky": a solid blue button with white text on every screen (Alza style), over the older outlined one. */
+/* "Všechny novinky": a solid blue button with white text on every screen (retail style), over the older outlined one. */
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button{box-sizing:border-box!important;display:inline-flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:max-content!important;min-width:184px!important;max-width:none!important;height:43px!important;min-height:43px!important;padding:0 20px!important;border:0!important;box-shadow:0 2px 5px rgba(0,65,125,.2)!important;font:700 14px/1 "Open Sans",Arial,sans-serif!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;text-decoration:none!important}
 html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button svg{stroke:#fff!important;color:#fff!important}
 @media(hover:hover){html body.type-index #content #okla-news-v55:not(#okn-a#okn-b) .okn-button:hover{border:0!important;background:var(--oks-blue,#0859d8)!important;color:#fff!important;text-decoration:none!important}}

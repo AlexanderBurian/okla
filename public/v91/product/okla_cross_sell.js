@@ -1,4 +1,4 @@
-/* Okla – "Doporučujeme přidat k nákupu": the companion products of the page's product (okla_addons.js) in Alza's
+/* Okla – "Doporučujeme přidat k nákupu": the companion products of the page's product (okla_addons.js) in the reference
    drop-down card, the same one the variants use (okla_dropdown.js). Picking a row adds the companion product to the
    cart, picking it again removes it - both through Shoptet's own cart actions; the card's line says what is added.
    Products are real items the shop sells. */
@@ -110,7 +110,7 @@
   var img=document.createElement('img');img.src=src;img.alt='';img.width=40;img.height=40;img.decoding='async';
   img.onerror=function(){w.style.visibility='hidden'};w.appendChild(img);return w;
  }
- /* Alza's drop-down card (okla_dropdown.js), the one the variants use: the card says what is added; opened, one row per
+ /* the reference drop-down card (okla_dropdown.js), the one the variants use: the card says what is added; opened, one row per
     companion - its picture, the name with what it adds to the price, its stock and a line about it, a tick box on the
     right. A click adds it to the cart (Shoptet's own cart action), another click takes it out again. */
  function headText(list,on){

@@ -14,7 +14,7 @@ html body.ordering-process:not(.in-kosik) .radio-wrapper input[type=radio]{posit
 html body.ordering-process:not(.in-kosik) .radio-wrapper::before{content:"";position:absolute;left:20px;width:24px;height:24px;border-radius:50%;border:2px solid #cdd2da;background:#fff;box-sizing:border-box}
 
 html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:checked)::before{background:var(--oks-blue-hover,#0751c6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.3 4.3L19 7.2' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat;border-color:var(--oks-blue-hover,#0751c6)}
-html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:disabled){background:#eef0f3!important;border-color:#e6ebf2!important;color:#6b7280}
+html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:disabled){background:var(--oks-grey,#eef0f3)!important;border-color:#e6ebf2!important;color:#6b7280}
 html body.ordering-process:not(.in-kosik) .radio-wrapper:has(input:disabled)::before{border-color:#cdd2da}
 html body.ordering-process:not(.in-kosik) .radio-wrapper .payment-shipping-price,html body.ordering-process:not(.in-kosik) .radio-wrapper .for-free,html body.ordering-process:not(.in-kosik) .radio-wrapper .price{margin-left:auto;font-weight:700;color:#0b2540;white-space:nowrap}
 
@@ -125,7 +125,7 @@ html body.ordering-process:not(.in-kosik) .co-payment-method .radio-wrapper .pay
 html body.ordering-process:not(.in-kosik) .co-payment-method .radio-wrapper .payment-shipping-price{margin-left:auto!important;white-space:nowrap!important}
 html body.in-kosik .cart-row>.col-md-4 .extras-wrapper>.extras-col{width:100%!important;min-width:0!important;display:flex!important;flex-direction:column!important}
 /* Cart: the remove button is a round target, and its cross is centred in it; the button sits further right. */
-html body.in-kosik tr.removeable .remove-item{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:32px!important;height:32px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#eef0f3!important;font-size:0!important}
+html body.in-kosik tr.removeable .remove-item{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;width:32px!important;height:32px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--oks-grey,#eef0f3)!important;font-size:0!important}
 html body.in-kosik tr.removeable .remove-item::after{content:none!important}
 html body.in-kosik tr.removeable .remove-item{opacity:1!important;visibility:visible!important}
 /* The long grey line under the header is removed on the cart and the checkout. */
@@ -156,14 +156,14 @@ html body.in-krok-2 #order-form input[type=checkbox]:checked+label::before{backg
 html body.in-krok-2 #order-form input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;width:18px!important;height:18px!important;margin:0 12px 0 0!important;border:1.5px solid #9aa6b5!important;border-radius:6px!important;background:#fff!important;flex:none!important;vertical-align:middle!important}
 html body.in-krok-2 #order-form input[type=checkbox]:checked{background:var(--oks-blue,#0859d8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px 14px no-repeat!important;border-color:var(--oks-blue,#0859d8)!important}
 html body.ordering-process .co-box label,html body.ordering-process .co-box .required-asterisk,html body.ordering-process .form-legend,html body.ordering-process .required-asterisk{color:#0b2540!important}
-/* Step buttons, as on Alza: one row under the whole page content; the way back is a white button at the bottom left,
+/* Step buttons, as on the reference: one row under the whole page content; the way back is a white button at the bottom left,
    the way on a green button at the bottom right, on the same line. */
 html body.ordering-process #content .okla-step-nav{clear:both;display:block;width:100%;margin:32px 0 8px;}
 html body.ordering-process #content .okla-step-nav .next-step{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:16px!important;width:100%!important;margin:0!important;padding:0!important;background:none!important;border:0!important}
 html body.ordering-process #content .okla-step-nav .next-step .btn{position:relative!important;display:inline-flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:12px!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;margin:0!important;padding:0 26px!important;font-family:"Open Sans",Arial,sans-serif!important;font-size:16px!important;font-weight:700!important;line-height:1.15!important;white-space:nowrap!important;text-decoration:none!important;box-sizing:border-box!important;transition:background-color .15s ease,border-color .15s ease}
 html body.ordering-process #content .okla-step-nav .next-step .btn::before,html body.ordering-process #content .okla-step-nav .next-step .btn::after{content:none!important;display:none!important}
 
-html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-back:hover{background:#eef0f3!important;border-color:#0b2540!important}
+html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-back:hover{background:var(--oks-grey,#eef0f3)!important;border-color:#0b2540!important}
 html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-forward,html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-finish{min-width:240px!important;}
 
 html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-back::before,html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-forward::after,html body.ordering-process #content .okla-step-nav .next-step .btn.next-step-finish::after{content:""!important;display:block!important;position:static!important;flex:none!important;width:8px!important;height:8px!important;margin:0!important;padding:0!important;background:none!important;border:solid currentColor!important;border-width:0 2px 2px 0!important;border-radius:0!important;opacity:1!important}

@@ -1,6 +1,6 @@
 /* Okla homepage picks (okla_home_banners.js): the top promo block in the Shoptet carousel slot.
-   PC (980 px and wider), as on Alza and all in view at once: the first banner is a wide tile (about 4.15:1) across the
-   content width, the others are equal tiles (1.55:1) in rows of three under it. Phones and tablets: every banner is a card in a row that follows the finger. As on Alza: one background for every tile, a big product photo on the right down to the bottom, a bold title, a yellow button. Turquoise to royal blue with fine particles (v91/img/promo/picks-art-*.svg, drawn by tools/home_picks_art.js) and a soft shadow only under the product. Sizes are in cqw (a share of the tile's own width), so the tile looks the same at any size. */
+   PC (980 px and wider), as on the reference and all in view at once: the first banner is a wide tile (about 4.15:1) across the
+   content width, the others are equal tiles (1.55:1) in rows of three under it. Phones and tablets: every banner is a card in a row that follows the finger. As on the reference: one background for every tile, a big product photo on the right down to the bottom, a bold title, a yellow button. Turquoise to royal blue with fine particles (v91/img/promo/picks-art-*.svg, drawn by tools/home_picks_art.js) and a soft shadow only under the product. Sizes are in cqw (a share of the tile's own width), so the tile looks the same at any size. */
 
 /* ---------- The slot: Shoptet's carousel boxes only wrap the block ---------- */
 html body.type-index #content#content .banners-row.okla-picks-row:not(#okhb-a#okhb-b),

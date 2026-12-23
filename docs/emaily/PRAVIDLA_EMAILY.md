@@ -90,7 +90,7 @@ Zakázáno:
 ## 5. Komponenty (každý e-mail jen z nich)
 
 1. **Preheader:** skrytý `div` s jednou větou, která se ukáže v náhledu schránky.
-2. **Hlavička (jako Alza):** vlevo nahoře logo okla.cz (116 × 49 px, odkaz na web), vpravo údaj
+2. **Hlavička (jednoduchá):** vlevo nahoře logo okla.cz (116 × 49 px, odkaz na web), vpravo údaj
    k e-mailu: „Objednávka: **X**“ a pod ním „ze dne …“ nebo „zásilka …“. E-maily bez objednávky mají
    vpravo odkaz „Zákaznická podpora“, e-maily pro obchod šedé „Oznámení pro obchod“. Pod hlavičkou
    linka `#dfe3e8`. Generátor ji doplní do každého e-mailu sám (třída `okla-hdr`). Logo obalu Shoptetu

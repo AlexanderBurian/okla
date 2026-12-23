@@ -16,7 +16,7 @@
 html body .okla-xsell-plus{display:inline-block!important;margin-left:8px!important;color:#111!important;-webkit-text-fill-color:#111!important;font:600 13px/1 "Open Sans",Arial,sans-serif!important;vertical-align:middle!important}
 
 /* The two drop-down cards of the product page - the variants (okla_variants.js) and "Doporučujeme přidat k nákupu" -
-   look alike: Alza's card of okla_dropdown.css with rounder corners and a tighter, firmer shadow. */
+   look alike: the reference card of okla_dropdown.css with rounder corners and a tighter, firmer shadow. */
 html body #content#content .p-info-wrapper :is(.okla-xsell,.okla-var) .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v){border-radius:14px!important;box-shadow:0 1px 4px rgba(0,0,0,.26),0 0 1px rgba(0,0,0,.24)!important}
 html body #content#content .p-info-wrapper :is(.okla-xsell,.okla-var) .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__head{border-radius:14px!important}
 html body #content#content .p-info-wrapper :is(.okla-xsell,.okla-var) .okla-dd:not(#oxs-a#oxs-b#oxs-c#oxs-d#oxs-e#oxs-f#oxs-g#oxs-h#oxs-i#oxs-j#oxs-k#oxs-l#oxs-m#oxs-n#oxs-o#oxs-p#oxs-q#oxs-r#oxs-s#oxs-t#oxs-u#oxs-v) .okla-dd__opt{border-radius:10px!important}

@@ -9,7 +9,7 @@ html body #content .okla-brand__kicker{display:block;font-size:14px;font-weight:
 html body #content .okla-brand__head h2{margin:0!important;padding:0!important;font-size:30px!important;line-height:1.15!important;font-weight:700!important;letter-spacing:-.015em!important;color:var(--ink)!important;text-align:left!important;border:0!important}
 html body #content .okla-brand__body{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:start;margin:0 0 38px}
 html body #content .okla-brand__text{margin:0!important;font-size:17px!important;line-height:1.65!important;color:#2c3845!important;max-width:760px}
-html body #content .okla-brand__facts{margin:0!important;padding:22px 24px!important;border-radius:16px;background:#eef0f3}
+html body #content .okla-brand__facts{margin:0!important;padding:22px 24px!important;border-radius:16px;background:var(--oks-grey,#eef0f3)}
 html body #content .okla-brand__facts>div{padding:11px 0;border-top:1px solid #e6ebf2}
 html body #content .okla-brand__facts>div:first-child{border-top:0;padding-top:0}
 html body #content .okla-brand__facts>div:last-child{padding-bottom:0}

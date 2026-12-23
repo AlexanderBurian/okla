@@ -1,7 +1,7 @@
 /* OKLA – shared pictograms: one image per meaning; the delivery vehicle is a generated transparent PNG.
    The unified set (v91/img/icons/okla-ikony, 2026-12-21) is ONE file per meaning, drawn as a mask in the text colour, so
    the size and the colour come from the place (CSS) and a meaning never gets a second drawing. Shared by the product's
-   benefits and review summary (okla_detail.js), its buy box (okla_detail_alza.js), the PC category column's helpful
+   benefits and review summary (okla_detail.js), its buy box (okla_detail_layout.js), the PC category column's helpful
    links (okla_cat_facets.js) and the phone menu (okla_mobile_menu.js); the contact page's quick links use the same
    files from okla_contact.css. The old names (truck, return, shield, mail) point at the same files.
    window.oklaPicto(name, className) -> '<span ...>' / '<svg ...>' or '' for an unknown name. */

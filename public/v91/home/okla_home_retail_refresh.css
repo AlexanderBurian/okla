@@ -4,7 +4,7 @@ html body.type-index #content .okla-hero__cta{box-shadow:none!important}
 
 @media(min-width:768px){
  html.okla-home-retail body.type-index #content-wrapper main#content,
- html.okla-home-retail body.type-index #content-wrapper main#content>.content-inner{background-color:#f7f8fa!important}
+ html.okla-home-retail body.type-index #content-wrapper main#content>.content-inner{background-color:var(--oks-foot,#f7f8fa)!important}
  html body.type-index #content .okla-hero__lead{max-width:430px!important}
  
  html body.type-index #content .okla-slider-shell .okla-slider-viewport{overflow:hidden!important}

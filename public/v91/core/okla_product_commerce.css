@@ -189,7 +189,7 @@ html body.ok89-detail .okla-dbb.okla-dbb .okla-dbb__btn:not(:disabled):is(:hover
 /* ===== Product previews (listing / carousel cards) - "Do košíku" =====
    PC: a white outlined button (light blue 1px edge), navy cart pictogram and bold navy label; on hover it fills with a
    grey-blue and the edge takes exactly the same colour, so the outline disappears into the fill.
-   Phones (Alza style): a full-width strip along the bottom edge of the card, divided from the card by a thin line,
+   Phones (retail style): a full-width strip along the bottom edge of the card, divided from the card by a thin line,
    green pictogram and green label, no fill.
    One fixed size in every state (rest, card hover, button hover, focus, press), so it never changes width.
    okla_cta_shape.js leaves these buttons to this CSS. */

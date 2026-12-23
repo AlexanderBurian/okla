@@ -1,4 +1,4 @@
-/* Okla – isolated, Alza-style auth pages. Injects a single centred Okla logo
+/* Okla – isolated, retail-style auth pages. Injects a single centred Okla logo
    above the sign-in / sign-up card (the shop chrome is hidden in CSS), and
    simplifies the registration form: force an end-customer sign-up and drop the
    wholesale/customer-type choice and the optional company-billing section. The

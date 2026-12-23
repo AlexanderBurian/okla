@@ -9,7 +9,7 @@
 
   /* the sliding box: its height follows the list (grid rows 0fr -> 1fr) */
   #okla-v61-drawer .okla-cd-sub{display:grid!important;grid-template-rows:0fr!important;transition:grid-template-rows .26s cubic-bezier(.22,1,.36,1)!important;background:#fff!important}
-  #okla-v61-drawer .okla-cd-sub.is-open{grid-template-rows:1fr!important;border-bottom:1px solid #eef0f3!important}
+  #okla-v61-drawer .okla-cd-sub.is-open{grid-template-rows:1fr!important;border-bottom:1px solid var(--oks-grey,#eef0f3)!important}
   #okla-v61-drawer .okla-cd-sub__in{min-height:0!important;overflow:hidden!important}
   #okla-v61-drawer .okla-cd-sub__list{padding:4px 0 8px!important}
   #okla-v61-drawer .okla-cd-sub .okm61-cat-row{min-height:52px!important;padding:8px 16px 8px 38px!important;gap:12px!important;border-bottom:0!important;background:transparent!important;font-size:15px!important;font-weight:500!important}

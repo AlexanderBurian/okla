@@ -47,7 +47,7 @@ html body #content .okla-clanek table.okla-clanek__specs th:not(#oca-a#oca-b){wi
 html body #content .okla-clanek table.okla-clanek__specs td:not(#oca-a#oca-b){color:#1d2733;font-weight:600}
 
 /* the short clips: the one grey surface of an article */
-html body #content .okla-clanek .okla-clanek__clip:not(#oca-a#oca-b){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin:0 0 16px;padding:24px;border-radius:16px;background:#eef0f3}
+html body #content .okla-clanek .okla-clanek__clip:not(#oca-a#oca-b){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin:0 0 16px;padding:24px;border-radius:16px;background:var(--oks-grey,#eef0f3)}
 html body #content .okla-clanek .okla-clanek__clip video:not(#oca-a#oca-b){display:block;width:100%;height:auto;border-radius:10px;background:#e6ebf2}
 html body #content .okla-clanek .okla-clanek__clip p:not(#oca-a#oca-b){margin:0 0 12px!important;font-size:16px!important;line-height:1.62!important}
 html body #content .okla-clanek .okla-clanek__clip p:last-child:not(#oca-a#oca-b){margin-bottom:0!important}

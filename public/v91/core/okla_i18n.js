@@ -298,7 +298,7 @@
  function legalNote(){
   var h=note&&document.querySelector('#content h1');if(!h)return;
   var p=document.createElement('p');p.className='okla-i18n-note';p.setAttribute('data-okla-i18n-skip','');p.setAttribute('role','note');p.textContent=note;
-  p.style.cssText='margin:12px 0 20px;padding:12px 16px;border-radius:10px;background:#eef0f3;color:#0b2540;font-size:15px;line-height:1.5';
+  p.style.cssText='margin:12px 0 20px;padding:12px 16px;border-radius:10px;background:var(--oks-grey,#eef0f3);color:#0b2540;font-size:15px;line-height:1.5';
   (h.closest('header')||h).insertAdjacentElement('afterend',p);
  }
  var queue=[],scheduled=false;

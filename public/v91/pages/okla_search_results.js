@@ -1,8 +1,7 @@
-/* Okla.cz (2026-12-13) - the search results page (/vyhledavani/): above the products, Shoptet lists the matching
-   categories, brands and articles as bare links. Here:
+/* Okla.cz (2026-12-13) - the search results page (/vyhledavani/): the products first; under them the matching
+   categories, brands and articles, which Shoptet lists above the products as bare links. Here:
    - categories and brands are one row of chips each (a brand with its logo, a category with a small grid mark);
-   - articles are the same small cards as the homepage's "Novinky" (picture, kicker, title, first sentences, date,
-     reading time), from Shoptet's own article list (window.oklaArticles, v91/core/okla_articles.js).
+   - articles are the one article card of the shop (picture and title), from Shoptet's own article list (window.oklaArticles, v91/core/okla_articles.js).
    The cards are drawn at once at their final size (title from the link, a grey picture box) and filled in when the
    article list is read, so nothing jumps. Shoptet's links stay the links. */
 (function(){
@@ -50,28 +49,27 @@
   var grid=document.createElement('div');grid.className='okla-sr-arts';
   [].forEach.call(ul.querySelectorAll('li > a'),function(a){
    var href=a.getAttribute('href'),title=a.textContent.trim();
+   /* a shop page (O nás, Stav objednávky) is not an article: a plain chip under the cards */
+   if(pathOf(href).indexOf('/nase-novinky/')!==0){a.classList.add('okla-sr-chip');return}
    var card=document.createElement('article');card.className='okla-sr-art';card.setAttribute('data-href',pathOf(href));
    card.innerHTML='<a class="okla-sr-art__pic" href="'+esc(href)+'" tabindex="-1" aria-hidden="true"><img alt="" decoding="async"></a>'+
-    '<div class="okla-sr-art__body"><p class="okla-sr-art__cat"></p><a class="okla-sr-art__title" href="'+esc(href)+'">'+esc(title)+'</a>'+
-    '<p class="okla-sr-art__desc"></p><div class="okla-sr-art__meta"><span class="okla-sr-art__date"></span><span class="okla-sr-art__read"></span></div></div>';
-   grid.appendChild(card);cards.push(card);
+    '<div class="okla-sr-art__body"><a class="okla-sr-art__title" href="'+esc(href)+'">'+esc(title)+'</a></div>';
+   grid.appendChild(card);cards.push(card);a.parentNode.remove();
   });
-  ul.parentNode.replaceChild(grid,ul);
+  if(cards.length)ul.parentNode.insertBefore(grid,ul);
+  if(ul.children.length)ul.classList.add('okla-sr-chips','okla-sr-chips--page');else ul.remove();
+  /* "Zobrazit vše (4)" only when there is more than what is shown */
+  var all=group.querySelector('.display-results-group'),n=all&&+(all.textContent.replace(/\D+/g,''));
+  if(all&&n&&n<=cards.length+(ul.isConnected?ul.children.length:0))all.remove();
  }
 
  function fill(list){
-  if(!list)return;var A=window.oklaArticles,by={};
+  if(!list)return;var by={};
   list.forEach(function(x){by[x.href]=x});
   cards.forEach(function(card){
    var x=by[card.getAttribute('data-href')];
-   /* a shop page (O nás) is not an article: it gets the About page's own workshop photo */
-   if(!x&&card.getAttribute('data-href')==='/o-nas/')x={img:base+'v91/img/about/okla-workshop.webp'};
    if(!x)return;
    var img=card.querySelector('img');if(x.img&&img.getAttribute('src')!==x.img){img.onload=function(){img.classList.add('is-in')};img.src=x.img}
-   card.querySelector('.okla-sr-art__cat').textContent=x.label||'';
-   card.querySelector('.okla-sr-art__desc').textContent=A&&A.shorten?A.shorten(x.desc,150):(x.desc||'');
-   card.querySelector('.okla-sr-art__date').textContent=x.date||'';
-   card.querySelector('.okla-sr-art__read').textContent=x.minutes?x.minutes+' min čtení':'';
    card.classList.add('is-filled');
   });
  }
@@ -79,6 +77,9 @@
  function run(){
   var pr=document.getElementById('products');if(pr&&!pr.classList.contains('products-page'))pr.classList.add('products-page');
   var c=document.getElementById('search-group-categories'),m=document.getElementById('search-group-manufacturers'),a=document.getElementById('search-group-articles');
+  /* the products come first (owner, 2026-12-23): categories, brands and articles follow them */
+  var found=document.getElementById('products-found'),groups=document.querySelector('#content .search-results-groups');
+  if(found&&groups&&found.querySelector('.product')&&(groups.compareDocumentPosition(found)&4))found.parentNode.appendChild(groups);
   if(c)chips(c,'cat');if(m)chips(m,'brand');if(a)articles(a);
   if(!cards.length)return;
   var A=window.oklaArticles;if(!A)return;

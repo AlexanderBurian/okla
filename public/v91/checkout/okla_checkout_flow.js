@@ -1,7 +1,7 @@
 (function(){
  'use strict';
- if(window.__oklaCheckoutAlza)return;
- window.__oklaCheckoutAlza=true;
+ if(window.__oklaCheckoutFlow)return;
+ window.__oklaCheckoutFlow=true;
 
  function removeDecorations(){
   document.querySelectorAll('.okla-parcel,.order-icon .okla-h-icon,#order-form h2 .okla-h-icon').forEach(function(node){node.remove()});
@@ -30,30 +30,30 @@
   var actions=document.querySelector('.okla-step-nav .next-step');
   var price=document.querySelector('.okla-goods-total-price');
   if(!actions||!price)return;
-  var holder=actions.querySelector('.okla-alza-total');
+  var holder=actions.querySelector('.okla-ref-total');
   if(!holder){
    holder=document.createElement('div');
-   holder.className='okla-alza-total';
+   holder.className='okla-ref-total';
    var grossLabel=document.createElement('span');
-   grossLabel.className='okla-alza-total__label';
+   grossLabel.className='okla-ref-total__label';
    grossLabel.textContent='Cena k úhradě';
    holder.appendChild(grossLabel);
    var value=document.createElement('strong');
-   value.className='okla-alza-total__value';
+   value.className='okla-ref-total__value';
    holder.appendChild(value);
    var forward=actions.querySelector('.next-step-forward,.next-step-finish');
    actions.insertBefore(holder,forward||null);
   }
-  var valueNode=holder.querySelector('.okla-alza-total__value');
+  var valueNode=holder.querySelector('.okla-ref-total__value');
   var nextValue=(price.textContent||'').replace(/\s+/g,' ').trim();
   if(valueNode&&valueNode.textContent!==nextValue)valueNode.textContent=nextValue;
-  document.body.classList.add('okla-alza-ready');
+  document.body.classList.add('okla-ref-ready');
  }
 
 
  function amountOf(text){var v=parseFloat(String(text||'').replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.'));return isFinite(v)?v:NaN}
 
- /* Cart (Alza): under the items, "Využít slevový / dárkový poukaz" on the left
+ /* Cart (the reference): under the items, "Využít slevový / dárkový poukaz" on the left
     (opens the existing coupon card) and the totals on the right; the button
     row below sticks to the bottom of the screen while the totals are out of
     view and then settles under them. */
@@ -121,7 +121,7 @@
   help:'<circle cx="12" cy="12" r="9"/><path d="M9.7 9.6a2.4 2.4 0 0 1 4.65.8c0 1.6-2.35 2.05-2.35 3.6"/><path class="d" d="M12 17.1v.01"/>'
  };
  function HELP_HTML(){
-  /* Alza style: the heading and a short line across the top; under them the ways to reach us on the left - an icon on a
+  /* retail style: the heading and a short line across the top; under them the ways to reach us on the left - an icon on a
      light blue disc, the name and one grey line - and the whole Okla manul standing in the bottom right corner */
   var row=function(href,icon,title,sub){return '<li><a class="okla-help__row" href="'+href+'"><span class="okla-help__ic">'+ico(icon)+'</span>'+
    '<span class="okla-help__txt"><strong>'+title+'</strong><small>'+sub+'</small></span></a></li>'};
@@ -222,14 +222,14 @@
    if(spans[0].textContent!==label)spans[0].textContent=label;
    if(spans[1].textContent!==value)spans[1].textContent=value;
   }
-  /* step 1 laid out like Alza: the list across the whole width, the summary under it - no right column (only steps 2 and 3 have one) */
+  /* step 1 laid out like the reference: the list across the whole width, the summary under it - no right column (only steps 2 and 3 have one) */
   return;
  }
  if(DESK.addEventListener)DESK.addEventListener('change',function(){run()});
 
- /* Steps 2 and 3 (Alza recap): "2x name" lines, and the total split into
+ /* Steps 2 and 3 (the reference recap): "2x name" lines, and the total split into
     one "K úhradě" total (no VAT wording anywhere on the site). */
- function polishRecapAlza(){
+ function polishRecapLook(){
   if(document.body.classList.contains('in-kosik'))return;
   document.querySelectorAll('.order-summary .cart-item').forEach(function(item){
    var name=item.querySelector('.cart-item-name'),amount=item.querySelector('.cart-item-amount');
@@ -237,7 +237,7 @@
    var q=parseFloat((amount.textContent||'').replace(',','.'));
    var qty=isFinite(q)?String(q):'1';
    if(name.getAttribute('data-qty')!==qty)name.setAttribute('data-qty',qty);
-   /* more than one piece: the price per piece under the line total (like Alza) */
+   /* more than one piece: the price per piece under the line total (like the reference) */
    var price=item.querySelector('.cart-item-price'),unit='';
    if(price&&q>1){
     var sum=amountOf(price.textContent);
@@ -319,7 +319,7 @@
   }
  }
  if(DESK.addEventListener)DESK.addEventListener('change',function(){placeCoupon();(window.__oklaCartRefresh||[]).forEach(function(f){try{f()}catch(e){}})});
- function run(){removeDecorations();simplifyCopy();syncCartTotal();buildCartSummary();buildCartAside();buildCartSummary();placeCoupon();stepIslands();cartUnitPrices();polishRecap();polishRecapAlza();stickyOrderBar();orderCard()}
+ function run(){removeDecorations();simplifyCopy();syncCartTotal();buildCartSummary();buildCartAside();buildCartSummary();placeCoupon();stepIslands();cartUnitPrices();polishRecap();polishRecapLook();stickyOrderBar();orderCard()}
  function schedule(){
   clearTimeout(redrawTimer);
   redrawTimer=setTimeout(run,260);

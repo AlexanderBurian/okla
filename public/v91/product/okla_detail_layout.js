@@ -1,10 +1,10 @@
-/* Okla product page, Alza-like order of the buying column (PC and phones), in Okla's own look:
+/* Okla product page, retail-like order of the buying column (PC and phones), in Okla's own look:
    brand link, title with a share button beside it, short description and "show full description",
    "Doporučujeme přidat k nákupu" box, one buying card (stock, price, price without VAT, amount, delivery and returns), then the cart button and the benefits. Only moves the existing native elements (the purchase form
    and its listeners stay the same) and adds two small pieces of text. */
 (function(){
  'use strict';
- if(window.__oklaDetailAlzaV1)return;window.__oklaDetailAlzaV1=true;
+ if(window.__oklaDetailLayoutV1)return;window.__oklaDetailLayoutV1=true;
  function q(s,r){return (r||document).querySelector(s)}
  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!=null)n.innerHTML=html;return n}
  /* delivery and return: the unified set (okla_picto.js), the same files as the benefits under the cart button */
@@ -19,19 +19,19 @@
      product, and the buying column is arranged all the same - it was skipped on phones, which kept the old look) */
   var h=q('.p-detail-inner-header',w)||q('.p-detail .p-detail-inner-header'),link=q('.ok86-description-link',w),avail=q('.availability-value',w),price=q('.p-final-price-wrapper',w),cart=q('.add-to-cart',w),xsell=q('.okla-xsell',w);
   if(!avail||!price||!cart)return false;
-  if(w.dataset.oklaAlza==='1')return true;
+  if(w.dataset.oklaRef==='1')return true;
   /* arranged at once (the stock panel never waits); the companion box, which may come later, is slotted above it */
-  w.dataset.oklaAlza='1';w.classList.add('okla-dalza');
+  w.dataset.oklaRef='1';w.classList.add('okla-dpage');
 
   /* share button beside the title (Shoptet's own share trigger) */
   var share=q('.link-icon.share',w);
-  if(share&&h&&!q('.okla-dalza__share',h)){
-   var b=el('button','okla-dalza__share',SHARE);b.type='button';b.setAttribute('aria-label','Sdílet');
-   b.addEventListener('click',function(e){e.preventDefault();share.click()});h.classList.add('okla-dalza__head');h.appendChild(b);
+  if(share&&h&&!q('.okla-dpage__share',h)){
+   var b=el('button','okla-dpage__share',SHARE);b.type='button';b.setAttribute('aria-label','Sdílet');
+   b.addEventListener('click',function(e){e.preventDefault();share.click()});h.classList.add('okla-dpage__head');h.appendChild(b);
   }
 
   var after=link||q('.p-short-description',w)||(h&&w.contains(h)?h:null);
-  if(!after){after=el('span','okla-dalza__anchor');w.insertBefore(after,w.firstChild)}
+  if(!after){after=el('span','okla-dpage__anchor');w.insertBefore(after,w.firstChild)}
   /* the buying card: one grey card with the stock (a dot in its colour), the price with the price without VAT under it and
      the amount field beside it, then the delivery and returns lines. Only the shop's own data: Shoptet's stock line,
      Shoptet's price (a former price only where Shoptet itself shows one), the price without VAT worked out from it at
@@ -90,7 +90,7 @@
 
 /* Okla product page - the shop's own variants (Shoptet's "Varianta" radio pictures, #simple-variants) right above the
    grey buying card, as bigger tiles in the cards' look: the variant's picture on the light grey tile, its name under it
-   ("Zelená" from "Barva: Zelená"), the heading the shared parameter ("Barva") - okla_detail_alza.css. Shoptet's own
+   ("Zelená" from "Barva: Zelená"), the heading the shared parameter ("Barva") - okla_detail_layout.css. Shoptet's own
    radios stay (moved, so its listeners and the price / picture change keep working). */
 (function(){
  'use strict';

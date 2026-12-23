@@ -1,6 +1,6 @@
 /* Okla product page, "Vyberte variantu": the versions of one product that the shop sells as separate products (a
    Flipper Zero and its editions, a board with and without an antenna, a meter with and without a probe) are linked
-   together. On each of their pages the buying column has Alza's drop-down card (okla_dropdown.js): the chosen variant's
+   together. On each of their pages the buying column has the reference drop-down card (okla_dropdown.js): the chosen variant's
    picture and name; opened, every variant with its price difference and stock, the page's own one marked; a click on
    another one opens its page. Only for products where a variant really is a
    variant: a group is written below by hand (product addresses), and a group shows only when at least two of its
@@ -100,9 +100,9 @@
  }
 
  var sec=null,chosen=null,dd=null,shown=[]; /* chosen: the set picked on this page (null = the product alone) */
- /* the difference to the page's own price, the way Alza writes it: "+ 300,-", "− 6 000,-", "+ 0,-" */
+ /* the difference to the page's own price, the way the reference writes it: "+ 300,-", "− 6 000,-", "+ 0,-" */
  function diff(d,sample){return (d<0?'− ':'+ ')+like(sample,Math.abs(d))}
- /* Alza's drop-down card (okla_dropdown.js): the picture of the chosen variant, "Varianta" and its name; opened, every
+ /* the reference drop-down card (okla_dropdown.js): the picture of the chosen variant, "Varianta" and its name; opened, every
     variant with its price difference and stock. Another product opens its page; the product alone and its sets are
     chosen right here. */
  function build(){
@@ -135,10 +135,10 @@
   sec=s;
   apply();
  }
- /* under the description, above "Doporučujeme přidat k nákupu" and the stock panel (okla_detail_alza.js keeps those two
+ /* under the description, above "Doporučujeme přidat k nákupu" and the stock panel (okla_detail_layout.js keeps those two
     together, so whichever comes first the picker stays above both) */
  function place(w,s){
-  var x=q('.okla-xsell',w),box=q('.okla-bbox',w)||q('.okla-dalza__stock',w),link=q('.ok86-description-link',w)||q('.p-short-description',w);
+  var x=q('.okla-xsell',w),box=q('.okla-bbox',w)||q('.okla-dpage__stock',w),link=q('.ok86-description-link',w)||q('.p-short-description',w);
   if(x)x.before(s);else if(box)box.before(s);else if(link)link.after(s);else w.appendChild(s);
  }
 
@@ -213,7 +213,7 @@
  (function wait(){
   var w=q('.p-detail .p-info-wrapper');
   /* once the buying column is arranged (or after ~6 s without it) and the catalogue is there */
-  if(w&&(w.dataset.oklaAlza==='1'||n>40)&&window.OKLA_V86_CATALOG){ready=true;build();if(held&&(sec||window.__oklaCatalogFresh))held();return}
+  if(w&&(w.dataset.oklaRef==='1'||n>40)&&window.OKLA_V86_CATALOG){ready=true;build();if(held&&(sec||window.__oklaCatalogFresh))held();return}
   if(++n<120)setTimeout(wait,150);else if(held)held();
  })();
  /* fresher prices and stock (or a variant just added to the shop) */

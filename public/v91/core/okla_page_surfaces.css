@@ -53,7 +53,7 @@
     body:is(.type-category, .type-search, .type-manufacturer-detail)
     aside.sidebar-left .sidebar-inner {
       background: #fff !important;
-      --oks-chip-bg: var(--ok-paper,#edf0f3);
+      --oks-chip-bg: var(--ok-paper,var(--oks-paper,#edf0f3));
       border: 0 !important;
       border-radius: var(--okla-r) !important;
       overflow: hidden !important;
@@ -105,7 +105,7 @@
     font-size:30px!important;line-height:1.2!important;color:#101722!important}
   #content .okla-subcats {display:flex!important;gap:8px!important;flex-wrap:wrap!important}
   #content .okla-subcats li {width:auto!important;padding:0!important}
-  #content .okla-subcats li a {background:var(--ok-paper,#edf0f3)!important;border:1px solid transparent!important;
+  #content .okla-subcats li a {background:var(--ok-paper,var(--oks-paper,#edf0f3))!important;border:1px solid transparent!important;
     border-radius:30px!important;min-height:38px!important;height:auto!important;padding:8px 16px!important;font-size:14px!important}
   #content .okla-subcats .image {display:none!important}
   #content #products.products-page .p {border:0!important;box-shadow:none!important;padding:0!important}
@@ -183,7 +183,7 @@
    --ok-muted:#58616d;
    --ok-line:#d8dde5;
    --ok-action:#004acb;
-   --ok-paper:#edf0f3;
+   --ok-paper:var(--oks-paper,#edf0f3);
    --ok-radius:8px;
    }
  #content :is(.okla-bh,.okla-bp-hero) {display:none!important}
@@ -339,7 +339,7 @@
   #content .p-detail .product-top.ok-has-information .p-detail-inner-header .p-code .p-code-label {display:inline!important}
   #content .product-top .p-detail-info .stars-wrapper {display:flex!important;align-items:center!important;gap:8px!important}
   /* Like Best Buy: the left island (gallery, name, "O produktu") ends with its own content; the buying items sit in their own
-     column (okla_detail_alza.js wraps them in .okla-buycol > .okla-buycard), which may run longer, down beside the product
+     column (okla_detail_layout.js wraps them in .okla-buycol > .okla-buycard), which may run longer, down beside the product
      sections; their right rail (the small sticky card) then starts under it (--okla-buy-over, set by the same script) */
   #content .p-detail-inner:has(> form .product-top.ok-has-information) {position:relative!important}
   #content .p-detail .product-top.ok86-grid.ok-has-information {
@@ -596,16 +596,16 @@
 @layer okla-page-surfaces {
  @media(min-width:992px) {
   /* white pages: checkout, category and brand pages as on Best Buy, and the 404 page (owner, 2026-12-21) */
-  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body.in-login),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))):not(.okla-co-on) body {background:#fff!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body.in-login),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body {background:var(--ok-paper)!important}
+  html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body.in-login),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-prodejni-sit,.in-nase-novinky,.in-reklamace,.type-post))):not(.okla-co-on) body {background:#fff!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body.in-login),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-prodejni-sit,.in-nase-novinky,.in-reklamace,.type-post))) body {background:var(--ok-paper)!important}
   /* one very long, soft fade (smoothstep, no edge anywhere) from the header's top pixel through the logo row and the
      menu row into the grey; it ends a few px above the first island. The header and the menu row have no white of
      their own, the fade draws it. */
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body #header::before {content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:calc(-1 * var(--okla-top-fade,28px))!important;height:auto!important;background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.995) 4.17%,rgba(255,255,255,0.98) 8.33%,rgba(255,255,255,0.957) 12.5%,rgba(255,255,255,0.926) 16.67%,rgba(255,255,255,0.888) 20.83%,rgba(255,255,255,0.844) 25%,rgba(255,255,255,0.794) 29.17%,rgba(255,255,255,0.741) 33.33%,rgba(255,255,255,0.684) 37.5%,rgba(255,255,255,0.624) 41.67%,rgba(255,255,255,0.562) 45.83%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0.438) 54.17%,rgba(255,255,255,0.376) 58.33%,rgba(255,255,255,0.316) 62.5%,rgba(255,255,255,0.259) 66.67%,rgba(255,255,255,0.206) 70.83%,rgba(255,255,255,0.156) 75%,rgba(255,255,255,0.112) 79.17%,rgba(255,255,255,0.074) 83.33%,rgba(255,255,255,0.043) 87.5%,rgba(255,255,255,0.02) 91.67%,rgba(255,255,255,0.005) 95.83%,rgba(255,255,255,0) 100%)!important;pointer-events:none!important;z-index:-1!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body #header {background:transparent!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-prodejni-sit,.in-nase-novinky,.in-reklamace,.type-post))) body #header::before {content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:calc(-1 * var(--okla-top-fade,28px))!important;height:auto!important;background:linear-gradient(180deg,rgba(255,255,255,1) 0%,rgba(255,255,255,0.995) 4.17%,rgba(255,255,255,0.98) 8.33%,rgba(255,255,255,0.957) 12.5%,rgba(255,255,255,0.926) 16.67%,rgba(255,255,255,0.888) 20.83%,rgba(255,255,255,0.844) 25%,rgba(255,255,255,0.794) 29.17%,rgba(255,255,255,0.741) 33.33%,rgba(255,255,255,0.684) 37.5%,rgba(255,255,255,0.624) 41.67%,rgba(255,255,255,0.562) 45.83%,rgba(255,255,255,0.5) 50%,rgba(255,255,255,0.438) 54.17%,rgba(255,255,255,0.376) 58.33%,rgba(255,255,255,0.316) 62.5%,rgba(255,255,255,0.259) 66.67%,rgba(255,255,255,0.206) 70.83%,rgba(255,255,255,0.156) 75%,rgba(255,255,255,0.112) 79.17%,rgba(255,255,255,0.074) 83.33%,rgba(255,255,255,0.043) 87.5%,rgba(255,255,255,0.02) 91.67%,rgba(255,255,255,0.005) 95.83%,rgba(255,255,255,0) 100%)!important;pointer-events:none!important;z-index:-1!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-prodejni-sit,.in-nase-novinky,.in-reklamace,.type-post))) body #header {background:transparent!important}
    /* menu open: the page is dimmed, so the header and the menu row are plain white again */
-  html.okcb-open:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body #header::before {background:#fff!important;bottom:0!important}
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) :is(body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:transparent!important;background-image:none!important}
+  html.okcb-open:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-prodejni-sit,.in-nase-novinky,.in-reklamace,.type-post))) body #header::before {background:#fff!important;bottom:0!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-prodejni-sit,.in-nase-novinky,.in-reklamace,.type-post))) :is(body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:transparent!important;background-image:none!important}
  }
  @media(max-width:991px) {
   html :is(body,body .overall-wrapper,body #content-wrapper,body #content-wrapper .content-wrapper-in,body #content-wrapper main#content) {background:#fff!important;background-image:none!important}
@@ -662,7 +662,7 @@
     margin:4px 0 0!important;font-size:13px!important;line-height:1.4!important;color:#5b6472!important;height:auto!important;max-height:none!important;
   }
   /* the islands sit a little lower, so the white under the header has room to melt into the grey */
-  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post))) body:not(.type-index) #content-wrapper.content-wrapper {margin-top:40px!important}
+  html:not(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik),:has(body.type-category),:has(body.type-manufacturer-detail),:has(body.in-404),:has(body:is(.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-prodejni-sit,.in-nase-novinky,.in-reklamace,.type-post))) body:not(.type-index) #content-wrapper.content-wrapper {margin-top:40px!important}
   /* other PC pages: the islands sit 40px under the menu, the fade ends 6px above them */
   body:not(.type-index) {--okla-top-fade:34px}
   body.type-index #content > .banners-row {border-radius:var(--okla-r) var(--okla-r) 0 0!important}
@@ -747,8 +747,8 @@
   .okla-brandban__card--stage {
     background:
       radial-gradient(ellipse 46% 16% at 70% 86%,rgba(20,28,40,.10) 0%,rgba(20,28,40,0) 70%),
-      radial-gradient(ellipse 60% 85% at 70% -8%,#ffffff 0%,#f7f8fa 42%,rgba(247,248,250,0) 72%),
-      linear-gradient(180deg,#eef0f3 0%,#e7eaee 64%,#dfe3e8 100%)!important;
+      radial-gradient(ellipse 60% 85% at 70% -8%,#ffffff 0%,var(--oks-foot,#f7f8fa) 42%,rgba(247,248,250,0) 72%),
+      linear-gradient(180deg,var(--oks-grey,#eef0f3) 0%,#e7eaee 64%,#dfe3e8 100%)!important;
     color:#0b1320!important;
   }
   .okla-brandban__copy {position:absolute!important;z-index:3!important;left:6.5%!important;top:50%!important;transform:translateY(-50%)!important;width:38%!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
@@ -803,13 +803,14 @@
 /* white pages (category, brand, 404, legal and shopping-info pages, articles) on PC: the footer has no island under it, so its content runs out to the header's edges */
 @layer okla-page-surfaces {
  @media(min-width:992px) {
-  html:has(body:is(.type-category,.type-manufacturer-detail,.in-404,.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-reklamace,.type-post)) body #okla-footer-content {padding-left:0!important;padding-right:0!important}
+  html:has(body:is(.type-category,.type-manufacturer-detail,.in-404,.in-doprava-a-platba,.in-obchodni-podminky,.in-podminky-ochrany-osobnich-udaju,.in-podminky-reklamnich-akci,.in-prohlaseni-o-pristupnosti,.in-reklamacni-rad,.in-vraceni-zbozi-a-odstoupeni,.in-jak-nakupovat,.in-prodejni-sit,.in-nase-novinky,.in-reklamace,.type-post)) body #okla-footer-content {padding-left:0!important;padding-right:0!important}
  }
 }
-/* every form field outside the checkout: the one 2 px outline, the one blue on focus, no resize grip; the quantity stepper keeps its own look */
+/* every form field outside the checkout: the one light 2 px outline with round corners (never the browser's dark box; a
+   field inside a box that is itself drawn, like the search on Objednávky, has none of its own), the one blue on focus, no resize grip; the quantity stepper keeps its own look */
 @layer okla-page-surfaces {
- html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])):not(.amount,[name=amount],.quantity *,.okla-qty *),textarea,select) {border-width:calc(2.05px / var(--okla-dz,1))!important;border-style:solid!important}
- html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],:not([type])):not(.amount,[name=amount],.quantity *,.okla-qty *),textarea,select):focus {border-color:#0859d8!important;box-shadow:none!important;outline:0!important}
+ html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer,.login-form):is(*,#okx#okx) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],[type=date],[type=url],[type=file],:not([type])):not(.amount,[name=amount],.quantity *,.okla-qty *,.okla-og__search *,.okla-fac-range__in),textarea,select) {border:calc(2.05px / var(--okla-dz,1)) solid #dfe3e8!important;border-radius:12px!important;box-shadow:none!important;outline:0!important}
+ html body:not(.ordering-process,.in-kosik) :is(#content,#colorbox,#footer,.login-form):is(*,#okx#okx) :is(input:is([type=text],[type=email],[type=tel],[type=password],[type=number],[type=search],[type=date],[type=url],[type=file],:not([type])):not(.amount,[name=amount],.quantity *,.okla-qty *,.okla-og__search *,.okla-fac-range__in),textarea,select):focus {border-color:#0859d8!important;box-shadow:none!important;outline:0!important}
  html body textarea {resize:none!important}
 }
 
@@ -865,5 +866,68 @@
 @layer okla-page-surfaces {
  @media(min-width:992px) {
   html body #content .manufacturerDetail:has(> h1):is(*,#okx) {padding-top:13px!important}
+ }
+}
+/* the phones' light greys (the same as in okla_tokens.css), here too because this file is in the head: no darker grey first */
+@media(max-width:767px) {:root{--oks-grey:#f7f8fa;--oks-paper:#f7f8fa;--oks-foot:#fbfbfb;--oks-tile:#f7f8fa;--oks-chip-hover:#f7f8fa}}
+
+/* one article card everywhere (homepage, magazine, under a category, search, O nás): the picture and the title, nothing
+   else - no label above the title, no date, no reading time, no arrow (owner, 2026-12-23) */
+@layer okla-page-surfaces {
+ #content#content :is(.okn-cat,.nr-card__category,.okla-sr-art__cat,.okla-catmore__label,.oa-news__cat,.okn-desc,.okn-meta,.nr-card__excerpt,.nr-card__meta,.oa-news__desc,.oa-news__meta) {display:none!important}
+ #content#content :is(.okn-image,.nr-card__media,.okla-sr-art__pic,.okla-catmore__pic,.oa-news__pic) {
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:2/1!important;margin:0!important;border-radius:16px!important;overflow:hidden!important;background:var(--oks-grey,#eef0f3)!important;
+ }
+ #content#content :is(.okn-body,.nr-card__body,.okla-sr-art__body,.okla-catmore__body,.oa-news__body) {display:block!important;margin:0!important;padding:12px 0 0!important}
+ #content#content :is(.okla-catmore__art,.okla-sr-art,.oa-news__card) {display:block!important;min-height:0!important;padding:0!important}
+ html body #content#content :is(.okn-title,.nr-card__title,.nr-card__title a,.okla-sr-art__title,.okla-catmore__name,.oa-news__title):is(*,#okx#okx) {
+  display:block!important;margin:0!important;padding:0!important;height:auto!important;max-height:none!important;overflow:visible!important;-webkit-line-clamp:none!important;
+  color:#111923!important;-webkit-text-fill-color:#111923!important;font-size:17px!important;font-weight:600!important;line-height:1.35!important;letter-spacing:0!important;text-align:left!important;text-decoration:none!important;
+ }
+ #content#content :is(.okn-title,.nr-card__title a,.okla-sr-art__title,.okla-catmore__name,.oa-news__title)::after {content:none!important;display:none!important}
+ #content#content :is(.nr-grid,.okla-sr-arts) {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 16px!important;margin:0!important;padding:0!important}
+ html body.in-nase-novinky #content#content :is(.okla-newsroom,.nr-hero,.nr-grid):is(*,#okx#okx) {padding-left:0!important;padding-right:0!important;margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
+ #content#content #okla-cat-more .okla-catmore__track {grid-auto-columns:calc((100% - 32px) / 3)!important;column-gap:16px!important}
+ @media(max-width:767px) {
+  #content#content :is(.okn-image,.nr-card__media,.okla-sr-art__pic,.okla-catmore__pic,.oa-news__pic) {aspect-ratio:16/9!important}
+  #content#content :is(.nr-grid,.okla-sr-arts) {grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+  #content#content #okla-cat-more .okla-catmore__track {grid-auto-columns:86%!important;column-gap:12px!important}
+ }
+}
+
+/* search results: products first, then the categories, brands and articles; and on a PC everything in a listing starts on
+   one vertical line - the title, the pills, the product pictures, the rows under them (owner, 2026-12-23) */
+@layer okla-page-surfaces {
+ body:is(.type-search,.in-vyhledavani) #content:has(#products-found .product) {display:flex!important;flex-direction:column!important}
+ body:is(.type-search,.in-vyhledavani) #content:has(#products-found .product) > * {min-width:0!important;width:100%!important}
+ body:is(.type-search,.in-vyhledavani) #content:has(#products-found .product) > .search-results-groups {order:5!important;margin-top:24px!important}
+ body:is(.type-search,.in-vyhledavani) #content .okla-sr-chips--page:not(:first-child) {margin-top:20px!important}
+ @media(min-width:992px) {
+  body:is(.type-search,.in-vyhledavani) #content #products.products-page {padding-inline:0!important}
+  body:is(.type-category,.type-manufacturer-detail):not(.type-search,.in-vyhledavani) #content #products.products-page {padding-inline:20px!important}
+  body:is(.type-search,.in-vyhledavani,.type-category,.type-manufacturer-detail) #content #products.products-page {margin-inline:0!important;column-gap:20px!important}
+  body:is(.type-search,.in-vyhledavani,.type-category,.type-manufacturer-detail) #content #products.products-page > .product {padding-inline:0!important}
+  html body:is(.type-category,.type-manufacturer-detail) #content#content .category-header:is(*,#okx) {padding-inline:20px!important;box-shadow:none!important;border:0!important}
+  body.type-category #content .okla-cat-pop {padding-inline:20px!important}
+  body.type-category #content .okla-cat-pop .okla-slider-heading {padding-inline:0!important}
+  body.type-category #content#content .okla-cat-pop .okla-slider-viewport {margin-inline:-7px!important;width:calc(100% + 14px)!important;max-width:none!important}
+ }
+ body.type-category #content .okla-cat-rec {margin-bottom:24px!important}
+}
+
+/* phones: the logo row is never cut off (owner, 2026-12-23).
+   - it lies above the page's content: okla_mobile_top_gap.js pulls the content up by the spare room in its top padding, and
+     the content's white background used to slide over the lower half of the logo and the flag;
+   - it starts under the phone's status bar / notch (viewport-fit=cover lets the page run under it). */
+@layer okla-page-surfaces {
+ @media(max-width:767px) {
+  html:not(.okla-m-stuck,.okla-m-sdrop-on) body #header #okla-v61-header {z-index:3!important}
+  html.okla-m-no-sticky:not(.okla-m-sdrop-on) body #header #okla-v61-header {z-index:3!important}
+  html body #header #okla-v61-header:is(*,#okx) {padding-top:env(safe-area-inset-top,0px)!important}
+  html body:is(.in-login,.in-registrace) .overall-wrapper:is(*,#okx) {padding-top:env(safe-area-inset-top,0px)!important}
+  /* the full-screen layers: Katalog and Menu, the picture viewer, "Zboží přidáno do košíku" */
+  html body #okla-v61-drawer .okm61-drawer-panel:is(*,#okx) {padding-top:env(safe-area-inset-top,0px)!important}
+  html body .okla-gal:is(*,#okx) {padding-top:env(safe-area-inset-top,0px)!important}
+  html body #okla-cart-modal .okla-cm__box:is(*,#okx) {padding-top:env(safe-area-inset-top,0px)!important;box-sizing:border-box!important}
  }
 }

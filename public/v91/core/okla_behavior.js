@@ -373,7 +373,7 @@ setTimeout(init,250);setTimeout(init,900);setTimeout(init,1700);
 })();
 
 /* === public/v91/behavior_v72.js / behavior only === */
-/* Okla V72 – incremental, mobile-only products and subtle Alza-like header gradient; all native cart handlers preserved. */
+/* Okla V72 – incremental, mobile-only products and subtle retail-like header gradient; all native cart handlers preserved. */
 (function(){'use strict';if(window.__oklaV72)return;window.__oklaV72=true;var m=window.matchMedia('(max-width:767px)');
 var NS='http://www.w3.org/2000/svg';
 function cartIcon(){var s=document.createElementNS(NS,'svg');s.classList.add('okv72-cart');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');['M3 4h2.5l2 11h10.2l2.2-7H6','M10 20h.01','M18 20h.01'].forEach(function(d){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);s.appendChild(p)});return s}

@@ -5,12 +5,12 @@
    not touched. */
 @media(min-width:992px){
   /* the grey page (no light blue, no fade) */
-  html:not(#okis-a),html body:not(#okis-a#okis-b){background:#eef0f3!important;background-image:none!important}
+  html:not(#okis-a),html body:not(#okis-a#okis-b){background:var(--oks-grey,#eef0f3)!important;background-image:none!important}
   /* the header row across the whole window */
   html body #header:not(#okis-a#okis-b){background:#fff!important;box-shadow:none!important}
   html body #header:not(#okis-a#okis-b)>.container.navigation-wrapper{background:transparent!important;box-shadow:none!important}
   /* on the white header the search field keeps its light grey */
-  html:not(.okla-desktop-sticky) body #header:not(#okis-a#okis-b) .header-top>.search :is(input.query-input,form.search-form,fieldset){background-color:#eef0f3!important}
+  html:not(.okla-desktop-sticky) body #header:not(#okis-a#okis-b) .header-top>.search :is(input.query-input,form.search-form,fieldset){background-color:var(--oks-grey,#eef0f3)!important}
   /* the breadcrumbs (home icon > category > product) on the grey page, between the category bar and the first island */
   html body .overall-wrapper>.container.breadcrumbs-wrapper:not(#okis-a#okis-b){display:block!important;width:1404px!important;max-width:1404px!important;background:transparent!important;box-shadow:none!important;margin:0 auto!important;border-radius:0!important;padding:18px 0 16px!important;box-sizing:border-box!important;min-height:0!important}
   /* the content: an island (rounded white card) on every page but the homepage; the gap above it is set in one place
@@ -113,13 +113,13 @@ html body .ohb-card:not(:hover):not(#okis-a#okis-b#okis-c){box-shadow:var(--oks-
 
 /* No VAT wording anywhere: the "without VAT" lines of the cart and recap stay hidden, and Shoptet's own
    ex-VAT price lines are hidden too. */
-html body :is(.okla-alza-total__net-label,.okla-alza-total__net-value,.okla-recap-net,.okla-cart-summary__row[hidden],.price-additional,.price-wrapper .price-additional):not(#okis-a#okis-b){display:none!important}
+html body :is(.okla-ref-total__net-label,.okla-ref-total__net-value,.okla-recap-net,.okla-cart-summary__row[hidden],.price-additional,.price-wrapper .price-additional):not(#okis-a#okis-b){display:none!important}
 
 /* The AI chat button stays out of the way while a dialog, panel or menu is open over the page. */
 html:is(.okla-cm-lock,.okla-m-lock,.okla-search-open,.okcb-open) body okla-ai-chat:not(#okai-a#okai-b),
 html body:is(.okla-acc-pop-open,.okla-v61-locked) okla-ai-chat:not(#okai-a#okai-b){display:none!important}
 
-/* Alza green (var(--oks-blue,#0859d8)) carries dark text: every green-filled cart action and its label / icon */
+/* the reference green (var(--oks-blue,#0859d8)) carries dark text: every green-filled cart action and its label / icon */
 html body :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn,.okla-m-buybar__btn,.okla-xsell__add:not(.okla-xsell__check),.p-info-wrapper .quantity :is(button.increase,button.decrease)):not(:disabled):not(#okg-a#okg-b#okg-c#okg-d#okg-e#okg-f#okg-g#okg-h#okg-i),
 html body :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn,.okla-m-buybar__btn,.okla-xsell__add:not(.okla-xsell__check),.p-info-wrapper .quantity :is(button.increase,button.decrease)):not(:disabled):not(#okg-a#okg-b#okg-c#okg-d#okg-e#okg-f#okg-g#okg-h#okg-i) *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn,.okla-m-buybar__btn,.okla-xsell__add:not(.okla-xsell__check)):not(:disabled):not(#okg-a#okg-b#okg-c#okg-d#okg-e#okg-f#okg-g#okg-h#okg-i) svg :is(path,circle){stroke:#fff!important}
@@ -175,7 +175,7 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
    peeks over the top of; the manul standing in the middle of the
    button's top edge, no texts */
 @media(max-width:767px){
-  html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){background:#eef0f3!important;background-image:none!important;padding:90px 16px 16px!important;overflow:visible!important;clip-path:none!important}
+  html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l){background:var(--oks-grey,#eef0f3)!important;background-image:none!important;padding:90px 16px 16px!important;overflow:visible!important;clip-path:none!important}
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l) .okla-warranty-content{display:none!important}
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l) .okla-warranty-inner{justify-content:center!important;align-items:center!important;gap:0!important}
   html body.type-index #content#content>#okla-warranty:not(#okis-a#okis-b#okis-c#okis-d#okis-e#okis-f#okis-g#okis-h#okis-i#okis-j#okis-k#okis-l) .okla-warranty-button{width:auto!important;min-width:210px!important;margin:0 auto!important}
@@ -190,6 +190,6 @@ html body .messages .msg:is(.msg-success,.msg-info):not(#okis-a#okis-b#okis-c){d
 /* Phone: the whole footer is almost white (not grey) - one even tone from the top of the footer to the bottom line */
 @media (max-width:767px){
 html body #footer:not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24),
-html body #footer :is(#okla-footer-shell,#okla-footer-content,#okla-footer-links,.footer-bottom,.container,.footer-rows,.custom-footer):not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24){background:#f7f8fa!important;background-color:#f7f8fa!important}
+html body #footer :is(#okla-footer-shell,#okla-footer-content,#okla-footer-links,.footer-bottom,.container,.footer-rows,.custom-footer):not(#okw1#okw2#okw3#okw4#okw5#okw6#okw7#okw8#okw9#okw10#okw11#okw12#okw13#okw14#okw15#okw16#okw17#okw18#okw19#okw20#okw21#okw22#okw23#okw24){background:var(--oks-foot,#f7f8fa)!important;background-color:var(--oks-foot,#f7f8fa)!important}
 }
 

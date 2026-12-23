@@ -6,11 +6,11 @@ html.okla-ord-ready body .okla-ord-native-hidden{display:none!important}
 html.okla-ord-ready body .okla-ord-cards{margin:8px 0 10px}
 
 html.okla-ord-ready body .okla-ord-card{
-  background:#eef0f3;border:0;border-radius:14px;overflow:hidden;margin:0 0 14px;
+  background:var(--oks-grey,#eef0f3);border:0;border-radius:14px;overflow:hidden;margin:0 0 14px;
   box-shadow:none;transition:none;
 }
-html.okla-ord-ready body .okla-ord-card:hover{background:#eef0f3;box-shadow:none}
-html.okla-ord-ready body .okla-ord-card.is-open{background:#eef0f3}
+html.okla-ord-ready body .okla-ord-card:hover{background:var(--oks-grey,#eef0f3);box-shadow:none}
+html.okla-ord-ready body .okla-ord-card.is-open{background:var(--oks-grey,#eef0f3)}
 
 /* ---- Clickable summary row ---- */
 html.okla-ord-ready body .okla-ord-head{
@@ -35,7 +35,7 @@ html.okla-ord-ready body .okla-ord-chev{width:18px;height:18px;fill:none;stroke:
 html.okla-ord-ready body .okla-ord-card.is-open .okla-ord-chev{transform:rotate(180deg)}
 
 /* ---- Opened body: sections split by light rules ---- */
-html.okla-ord-ready body .okla-ord-body{display:none;padding:0 20px 8px;background:#eef0f3;border-radius:0 0 14px 14px}
+html.okla-ord-ready body .okla-ord-body{display:none;padding:0 20px 8px;background:var(--oks-grey,#eef0f3);border-radius:0 0 14px 14px}
 html.okla-ord-ready body .okla-ord-card.is-open .okla-ord-body{display:block;animation:okla-ord-reveal .2s ease}
 @keyframes okla-ord-reveal{from{opacity:0}to{opacity:1}}
 html.okla-ord-ready body .okla-ord-sec{padding:16px 2px;border-top:1px solid #e6ebf2}
@@ -61,7 +61,7 @@ html.okla-ord-ready body .okla-ord-item{display:grid;grid-template-columns:68px 
 html.okla-ord-ready body .okla-ord-item+.okla-ord-item{border-top:1px solid #e6ebf2}
 html.okla-ord-ready body .okla-ord-item__thumb-link{display:block;width:68px;height:68px;border-radius:10px;text-decoration:none}
 html.okla-ord-ready body .okla-ord-thumb{display:block;flex:none;width:68px;height:68px;border:1px solid #e6ebf2;border-radius:10px;object-fit:contain;background:#fff;padding:4px}
-html.okla-ord-ready body .okla-ord-thumb--ph{background:#eef0f3;border-radius:8px}
+html.okla-ord-ready body .okla-ord-thumb--ph{background:var(--oks-grey,#eef0f3);border-radius:8px}
 html.okla-ord-ready body .okla-ord-item__info{display:flex;flex-direction:column;gap:5px;min-width:0}
 html.okla-ord-ready body .okla-ord-item__name{font:700 15px/1.32 "Open Sans",Arial,sans-serif;color:#0b2540;overflow:hidden;text-overflow:ellipsis}
 html.okla-ord-ready body a.okla-ord-item__name{text-decoration:none}
@@ -100,7 +100,7 @@ html.okla-ord-ready body .okla-ord-btn--track:hover{background:var(--oks-blue,#0
 html.okla-ord-ready body .okla-ord-btn--rk{background:#fff;border-color:#d63b4a;color:#bd2f3e!important}
 html.okla-ord-ready body .okla-ord-btn--rk:hover{background:#fdeaec;border-color:#bd2f3e;color:#a92532!important}
 html.okla-ord-ready body .okla-ord-btn--invoice{background:#fff;border-color:#cdd2da;color:#173a5b!important}
-html.okla-ord-ready body .okla-ord-btn--invoice:hover{background:#eef0f3;border-color:#aeb9c5;color:#00275a!important}
+html.okla-ord-ready body .okla-ord-btn--invoice:hover{background:var(--oks-grey,#eef0f3);border-color:#aeb9c5;color:#00275a!important}
 html.okla-ord-ready body .okla-ord-btn--invoice.is-disabled,
 html.okla-ord-ready body .okla-ord-btn--invoice:disabled{background:#e6ebf2;border-color:#e6ebf2;color:#929aa3!important;cursor:not-allowed;pointer-events:none;opacity:1}
 
@@ -134,7 +134,7 @@ html body .okla-ord-modal__btn{
   transition:background-color .15s ease,border-color .15s ease;
 }
 html body .okla-ord-modal__cancel{background:#fff;border-color:#d7deea;color:#0b2540}
-html body .okla-ord-modal__cancel:hover{background:#eef0f3}
+html body .okla-ord-modal__cancel:hover{background:var(--oks-grey,#eef0f3)}
 html body .okla-ord-modal__ok{background:#e0112b;border-color:#e0112b;color:#fff}
 html body .okla-ord-modal__ok:hover{background:#c20f26;border-color:#c20f26}
 

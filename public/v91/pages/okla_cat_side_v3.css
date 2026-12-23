@@ -49,7 +49,7 @@
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a{display:block!important;min-height:0!important;height:auto!important;margin:0!important;padding:7px 16px 7px 88px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:400 16px/1.35 'Open Sans',sans-serif!important;color:#2b3340!important;text-decoration:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::before,
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::after{content:none!important;display:none!important}
- html body .sidebar-left .box-categories #categories>.categories>ul>li.active>a{background:#eef0f3!important;color:#0859d8!important;font-weight:600!important}
+ html body .sidebar-left .box-categories #categories>.categories>ul>li.active>a{background:var(--oks-grey,#eef0f3)!important;color:#0859d8!important;font-weight:600!important}
  html body .sidebar-left .box-categories #categories .okla-side-sub__img{display:none!important}
 }
 }

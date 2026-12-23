@@ -8,7 +8,7 @@ html body #content a.p-thumbnail:not(#opp1#opp2#opp3#opp4#opp5#opp6#opp7#opp8#op
   width:100px!important;height:100px!important;max-width:none!important;max-height:none!important
 }
 html body #content #description :is(.okla-feature-section,.okla-usecase-band--gray):not(#opp1#opp2#opp3#opp4#opp5#opp6#opp7#opp8#opp9#opp10#opp11#opp12#opp13#opp14#opp15#opp16#opp17){
-  background:#eef0f3!important;background-image:none!important
+  background:var(--oks-grey,#eef0f3)!important;background-image:none!important
 }
 
 /* the breadcrumbs inside the product card (okla_detail.js moves them there) */

@@ -17,9 +17,11 @@
   sheet.textContent=css;
  }
  function editable(el){return !!(el&&el.matches&&el.matches('input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]),textarea,select,[contenteditable="true"]'))}
+ /* the page may run under the notch only on the phone layout, whose header keeps clear of it; a phone turned on its side
+    gets the wide layout and Safari itself keeps that one beside the notch */
  function viewportMeta(){
   var m=document.querySelector('meta[name="viewport"]');if(!m)return;
-  var c=m.getAttribute('content')||'';if(!/viewport-fit\s*=/.test(c))m.setAttribute('content',(c?c+', ':'')+'viewport-fit=cover');
+  var c=m.getAttribute('content')||'',on=matchMedia('(max-width:767px)').matches,n=c.replace(/,?\s*viewport-fit=cover/,'')+(on?', viewport-fit=cover':'');if(n!==c)m.setAttribute('content',n);
  }
  function measure(){
   raf=0;
@@ -39,7 +41,7 @@
  viewportMeta();
  (function first(){if(!window.__oklaRevealed&&document.documentElement.classList.contains('okla-curtain')){setTimeout(first,120);return}schedule()})();
  window.addEventListener('resize',schedule,{passive:true});
- window.addEventListener('orientationchange',function(){maxHeight=0;setTimeout(schedule,80)},{passive:true});
+ window.addEventListener('orientationchange',function(){maxHeight=0;setTimeout(viewportMeta,80);setTimeout(schedule,80)},{passive:true});
  document.addEventListener('focusin',function(){setTimeout(schedule,60)},true);
  document.addEventListener('focusout',function(){setTimeout(schedule,180)},true);
  document.addEventListener('visibilitychange',schedule,{passive:true});

@@ -1,8 +1,8 @@
-/* Okla homepage picks: the top promo block, laid out like Alza's tiles. Its content is Shoptet's own banners
+/* Okla homepage picks: the top promo block, laid out like the reference tiles. Its content is Shoptet's own banners
    (Vzhled a obsah > Bannery > Carousel): picture (the product photo, transparent background), alt, link, title,
    text and button text. The banner's text has one item per line: with two or more lines the first is the small label
    above the title and the others the description lines; a single line is the description.
-   PC (980 px and wider), as on Alza: the first banner is the big wide tile on top, the others are equal tiles in rows
+   PC (980 px and wider), as on the reference: the first banner is the big wide tile on top, the others are equal tiles in rows
    of three under it, all in view at once. Phones and tablets: every banner is one card in a row that follows the finger
    (scroll snapping, dots under it), without the page itself scrolling sideways.
    Styles: okla_home_banners.css. */

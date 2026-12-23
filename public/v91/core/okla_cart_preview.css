@@ -63,7 +63,7 @@
 /* the strip between the cart and the panel keeps the hover alive */
 #okla-cart-preview::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 #okla-cart-preview .okla-cp__list{flex:1 1 auto;min-height:0;max-height:min(380px,calc(100vh - 220px));padding:4px 18px;overflow-x:hidden;overflow-y:auto}
-#okla-cart-preview .okla-cp__item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eef0f3}
+#okla-cart-preview .okla-cp__item{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--oks-grey,#eef0f3)}
 #okla-cart-preview .okla-cp__item:last-child{border-bottom:0}
 #okla-cart-preview .okla-cp__thumb{display:block;width:44px;height:44px;object-fit:contain;background:#fff}
 #okla-cart-preview .okla-cp__name{display:block;color:var(--oks-blue,#0859d8);text-decoration:none;font:400 13px/1.35 "Open Sans",Arial,sans-serif;overflow-wrap:anywhere}

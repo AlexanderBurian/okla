@@ -1,6 +1,6 @@
 /* Okla V91 – "Stav objednávky" page. Structure + look only (data wired later).
    Same visual language as the empty cart: a navy heading and a clean white card,
-   with an order-summary box at the top and an Alza-style status timeline below.
+   with an order-summary box at the top and a retail-style status timeline below.
    Brand blue: var(--oks-blue,#0859d8). */
 
 html body .okla-order-status{
@@ -29,7 +29,7 @@ html body .okla-os-card{
 html body .okla-os-head{
   display:flex;align-items:center;justify-content:space-between;gap:18px 24px;flex-wrap:wrap;
   padding:16px 20px;
-  background:radial-gradient(ellipse at 10% 20%,#e6ebf2 0%,transparent 60%),#eef0f3;
+  background:radial-gradient(ellipse at 10% 20%,#e6ebf2 0%,transparent 60%),var(--oks-grey,#eef0f3);
   border:1px solid #e6ebf2;border-radius:12px;
   margin:0 0 28px;
 }
@@ -49,7 +49,7 @@ html body .okla-os-badge.is-delivered:before{background:#27a052}
 html body .okla-os-badge.is-cancelled{background:#fdeaec;color:#c0344a;border-color:#f5c6ce}
 html body .okla-os-badge.is-cancelled:before{background:#e0112b}
 
-/* ---- Timeline (Alza-style stepper) ---- */
+/* ---- Timeline (retail-style stepper) ---- */
 html body .okla-os-steps{
   list-style:none;margin:0;padding:6px 0 2px;
   display:flex;align-items:flex-start;
@@ -87,7 +87,7 @@ html body .okla-os-step.is-upcoming .okla-os-step__label{color:#8995a5;font-weig
 /* ---- Tracking row ---- */
 html body .okla-os-track{
   display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;
-  margin:26px 0 0;padding:20px 0 0;border-top:1px solid #eef0f3;
+  margin:26px 0 0;padding:20px 0 0;border-top:1px solid var(--oks-grey,#eef0f3);
 }
 html body .okla-os-track__btn{
   display:inline-flex;align-items:center;gap:10px;
@@ -179,7 +179,7 @@ html body .okla-os-lookup__icon svg{fill:none;stroke-linecap:round;stroke-linejo
    so drop the blue tile and the stroke we set for line icons. */
 html body .okla-os-lookup__icon{
   width:74px;height:74px;border-radius:18px;margin:0 0 20px;
-  background:#eef0f3;border:1px solid #e6ebf2;box-shadow:0 2px 8px rgba(6,29,58,.05);color:inherit;
+  background:var(--oks-grey,#eef0f3);border:1px solid #e6ebf2;box-shadow:0 2px 8px rgba(6,29,58,.05);color:inherit;
 }
 html body .okla-os-lookup__icon svg{width:46px;height:46px;stroke:none;stroke-width:0}
 
@@ -259,7 +259,7 @@ html.okla-os-login-combo body #content#content .content-inner h1{font-size:24px!
 @media(min-width:768px){
   html body .okla-order-status .okla-os-history-login{
     display:block!important;box-sizing:border-box;max-width:560px;margin:22px auto 0;
-    padding:22px 24px;border:1px solid #e6ebf2;border-radius:14px;background:#f7f8fa;text-align:center;
+    padding:22px 24px;border:1px solid #e6ebf2;border-radius:14px;background:var(--oks-foot,#f7f8fa);text-align:center;
   }
   html body .okla-order-status .okla-os-history-title{margin:0 0 7px;font:750 18px/1.3 "Open Sans",sans-serif;color:#00275a}
   html body .okla-order-status .okla-os-history-text{margin:0 0 16px;font:400 14px/1.55 "Open Sans",Arial,sans-serif;color:#56657a}
@@ -268,7 +268,7 @@ html.okla-os-login-combo body #content#content .content-inner h1{font-size:24px!
     border:1px solid var(--oks-blue,#0859d8);border-radius:10px;background:#fff;color:#1d54aa;text-decoration:none;
     font:700 14px/1.3 "Open Sans",Arial,sans-serif;
   }
-  html body .okla-order-status .okla-os-history-button:hover{background:#eef0f3}
+  html body .okla-order-status .okla-os-history-button:hover{background:var(--oks-grey,#eef0f3)}
 }
 
 /* /login/ is a pure sign-in page (registration + forgotten password links come
@@ -293,7 +293,7 @@ html:not(.okla-os-login-combo) body #content .okla-order-status:not(#_a#_b#_c#_d
 html:not(.okla-os-login-combo) body #content .okla-os-title:not(#_a#_b#_c#_d){font-size:30px!important;margin:0 0 24px!important}
 html:not(.okla-os-login-combo) body #content .okla-os-card:not(.okla-os-card--open):not(#_a#_b#_c#_d){border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
 
-html:not(.okla-os-login-combo) body #content .okla-os-head:not(#_a#_b#_c#_d){background:#eef0f3!important;border:0!important;padding:20px 24px!important;margin:0 0 36px!important}
+html:not(.okla-os-login-combo) body #content .okla-os-head:not(#_a#_b#_c#_d){background:var(--oks-grey,#eef0f3)!important;border:0!important;padding:20px 24px!important;margin:0 0 36px!important}
 html:not(.okla-os-login-combo) body #content .okla-os-head__label:not(#_a#_b#_c#_d){font-size:15px!important;color:#4d4d4d!important}
 html:not(.okla-os-login-combo) body #content .okla-os-head__num:not(#_a#_b#_c#_d){font-size:26px!important;color:#1d1d1f!important}
 html:not(.okla-os-login-combo) body #content .okla-os-head__date:not(#_a#_b#_c#_d){font-size:15px!important;color:#4d4d4d!important}
@@ -308,13 +308,13 @@ html:not(.okla-os-login-combo) body #content .okla-os-track__note:not(#_a#_b#_c#
 html:not(.okla-os-login-combo) body #content .okla-os-carrier:not(#_a#_b#_c#_d){display:block;height:26px!important;width:auto!important;max-width:150px}
 
 /* cancelled order: one line with the pictogram instead of a timeline */
-html:not(.okla-os-login-combo) body #content .okla-os-cancel:not(#_a#_b#_c#_d){display:flex;align-items:center;gap:18px;background:#eef0f3;border-radius:12px;padding:18px 22px}
+html:not(.okla-os-login-combo) body #content .okla-os-cancel:not(#_a#_b#_c#_d){display:flex;align-items:center;gap:18px;background:var(--oks-grey,#eef0f3);border-radius:12px;padding:18px 22px}
 html:not(.okla-os-login-combo) body #content .okla-os-cancel__text{display:flex;flex-direction:column;gap:4px}
 html:not(.okla-os-login-combo) body #content .okla-os-cancel__text strong{font-size:18px;color:#1d1d1f;font-weight:800}
 html:not(.okla-os-login-combo) body #content .okla-os-cancel__text span{font-size:15px;color:#4d4d4d;line-height:1.5}
 
 /* "Your earlier orders" box: grey area, no outline */
-html:not(.okla-os-login-combo) body #content .okla-order-status .okla-os-history-login:not(#_a#_b#_c#_d){border:0!important;background:#eef0f3!important;max-width:none!important;margin:36px 0 0!important;text-align:left!important}
+html:not(.okla-os-login-combo) body #content .okla-order-status .okla-os-history-login:not(#_a#_b#_c#_d){border:0!important;background:var(--oks-grey,#eef0f3)!important;max-width:none!important;margin:36px 0 0!important;text-align:left!important}
 
 @media(max-width:767px){
   html:not(.okla-os-login-combo) body #content .okla-order-status:not(#_a#_b#_c#_d){padding:4px 0 4px!important}
@@ -347,5 +347,5 @@ html:not(.okla-os-login-combo) body #content .okla-os-tl__line:not(#_a#_b#_c#_d)
 html:not(.okla-os-login-combo) body #content .okla-os-cancel .okla-os-tl__tile:not(#_a#_b#_c#_d){background:#c51718;border-color:#c51718;color:#fff;flex:none}
 /* "Přihlásit se a zobrazit objednávky": a plain white button on the grey box, no blue outline */
 html body #content .okla-order-status .okla-os-history-button:not(#_a#_b#_c#_d){border:0!important;box-shadow:none!important;outline:0;background:#fff!important;color:#0b2540!important}
-html body #content .okla-order-status .okla-os-history-button:not(#_a#_b#_c#_d):hover{background:#eef0f3!important}
+html body #content .okla-order-status .okla-os-history-button:not(#_a#_b#_c#_d):hover{background:var(--oks-grey,#eef0f3)!important}
 html body #content .okla-order-status .okla-os-history-button:not(#_a#_b#_c#_d):focus-visible{outline:2px solid var(--oks-blue,#0859d8);outline-offset:2px}

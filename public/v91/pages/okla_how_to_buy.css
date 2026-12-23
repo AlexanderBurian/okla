@@ -12,7 +12,7 @@ html:has(.okla-htb) body main#content > .content-inner{max-width:none!important;
 .okla-htb svg .f.a{fill:var(--oks-blue,#0859d8)}
 .ohb-sec{padding:56px 0}
 .ohb-sec--white{background:#fff}
-.ohb-sec--grey{background:#eef0f3}
+.ohb-sec--grey{background:var(--oks-grey,#eef0f3)}
 .okla-htb>.ohb-sec:last-child{border-radius:0 0 var(--okla-r,16px) var(--okla-r,16px)}
 .ohb-wrap{max-width:1276px;margin:0 auto;padding:0 32px}
 /* the page's own title (Shoptet's h1) heads the white intro */
@@ -28,7 +28,7 @@ html body main#content .pageArticleDetail:has(.okla-htb)>header h1::before,html 
 .ohb-hero{padding:0 0 44px}
 .ohb-lead{max-width:720px;font-size:17px!important}
 .ohb-facts{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
-.ohb-facts li{display:inline-flex;align-items:center;gap:9px;margin:0;padding:10px 16px;border-radius:999px;background:#eef0f3;font:700 14px/1.2 "Open Sans",Arial,sans-serif;color:#0b2540}
+.ohb-facts li{display:inline-flex;align-items:center;gap:9px;margin:0;padding:10px 16px;border-radius:999px;background:var(--oks-grey,#eef0f3);font:700 14px/1.2 "Open Sans",Arial,sans-serif;color:#0b2540}
 .ohb-facts li::before{content:none}
 .ohb-facts svg{width:22px;height:22px;color:#0b2540;stroke-width:2.6}
 /* steps */
@@ -58,7 +58,7 @@ html body main#content .pageArticleDetail:has(.okla-htb)>header h1::before,html 
 /* the whole card opens its link */
 .ohb-card .ohb-link::after{content:"";position:absolute;inset:0;border-radius:inherit}
 /* help */
-.ohb-help{display:flex;align-items:center;gap:22px;padding:28px 30px;border-radius:16px;background:#eef0f3}
+.ohb-help{display:flex;align-items:center;gap:22px;padding:28px 30px;border-radius:16px;background:var(--oks-grey,#eef0f3)}
 .ohb-help__ic{display:block;flex:0 0 40px;width:40px;height:40px;color:#0b2540}
 .ohb-help__ic svg{width:40px;height:40px;stroke-width:1.6}
 .ohb-help__text{flex:1 1 auto}

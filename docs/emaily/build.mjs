@@ -22,7 +22,7 @@ const C = {
   card: '#f5f5f7',                             // karta produktu a souhrn jako v mobilním košíku
   line: '#dfe3e8',                              // tenké dělicí linky; modrý rámeček se nepoužívá nikde
   dash: '#cfd4db',                              // přerušovaná linka jako v mobilním košíku (1px dashed): nad podpisem a v boxu platby
-  navy: '#00275a',                             // nadpisy sekcí a číslo objednávky v hlavičce (jako Alza)
+  navy: '#00275a',                             // nadpisy sekcí a číslo objednávky v hlavičce (jednoduchá)
 };
 const FT = "'Open Sans',Arial,Helvetica,sans-serif";
 const FH = "Roboto,'Open Sans',Arial,Helvetica,sans-serif";

@@ -1,6 +1,6 @@
 # OKLA V86 | kontrolní protokol 33 produktů
 
-Zdroj pravdy: `okla_shoptet_import_33_alza_seo.csv` (33 řádků, přesně 33 kódů),
+Zdroj pravdy: `okla_shoptet_import_33_seo.csv` (33 řádků, přesně 33 kódů),
 právní informace z `01_obchodni_podminky.txt`, `03_reklamacni_rad.txt`,
 `04_vraceni_zbozi.txt`, `05_doprava_a_platba.txt`. Produktové URL jsou
 ověřené ze skutečné Shoptet sitemapy `sitemaps/sitemap0.xml.gz`.

@@ -14,7 +14,7 @@
      navy on the left, the bright blue, a fresh teal in the far corner */
   --oks-grad:linear-gradient(131deg,#002568 0%,#0046be 60%,#0861d8 100%);
   --oks-grad-flat:#0046be;
-  /* text (as on Alza) */
+  /* text (as on the reference) */
   --oks-ink:#1d1d1f;
   --oks-ink-2:#6e6e6e;
   --oks-navy:#00275a;
@@ -40,10 +40,13 @@
   --oks-chip-on-hover:#e3edfc;
   --oks-chip-font:500 13.5px/1 "Open Sans",Arial,sans-serif;
 }
+/* the shop's light grey: --oks-grey (surfaces), --oks-paper (tiles, pills), --oks-foot (footer). On phones nearly white (owner, 2026-12-23);
+   a PC keeps the values written next to each variable where it is used */
+@media(max-width:767px){:root{--oks-grey:#f7f8fa;--oks-paper:#f7f8fa;--oks-foot:#fbfbfb;--oks-tile:#f7f8fa;--oks-chip-hover:#f7f8fa}}
 /* off the homepage the pills have no outline: white on the grey page, light grey inside a white island (the filter
    panel sets that itself) - white and grey only (owner, 2026-12-21); the homepage keeps its own pills */
 body:not(.type-index){--oks-chip-line:transparent;--oks-chip-bg:#fff}
 /* phones are white on every page, so there the pills are light grey */
-@media(max-width:991px){body:not(.type-index){--oks-chip-bg:var(--ok-paper,#edf0f3)}}
+@media(max-width:991px){body:not(.type-index){--oks-chip-bg:var(--ok-paper,var(--oks-paper,#edf0f3))}}
 /* the cart and the order steps keep the blues they have (owner, 2026-12-21: the checkout stays as it is) */
 html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)){--oks-blue:#0046be;--oks-blue-hover:#00358e;--oks-soft:#e5edfc}

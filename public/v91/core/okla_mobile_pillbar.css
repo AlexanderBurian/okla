@@ -9,7 +9,7 @@
   }
   /* ---- an item: a round button (48px) ---- */
   html.okla-tb-on body #okla-v61-bottom:not(#okpb-a#okpb-b#okpb-c#okpb-d) .okm61-bottom-action{z-index:auto!important;
-    flex:0 0 48px!important;max-height:none!important;padding:0!important;background:#eef0f3!important;
+    flex:0 0 48px!important;max-height:none!important;padding:0!important;background:var(--oks-grey,#eef0f3)!important;
     overflow:hidden!important;
   }
   html.okla-tb-on body #okla-v61-bottom:not(#okpb-a#okpb-b#okpb-c#okpb-d) .okm61-bottom-action svg{

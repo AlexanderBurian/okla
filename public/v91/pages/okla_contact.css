@@ -4,7 +4,7 @@
    shop's one FAQ look). Thin 1px borders, small radii, no shadows, no gradients, no hover effects.
    The content and the form are Shoptet's own (Stránky > Kontakt, with #FORM[code=contact]#); this only lays them out. */
 
-html body #content .oka-contact{--ink:#1d252c;--mut:#51606f;--line:#cdd2da;--band:#eef0f3;--blue:var(--oks-blue,#0859d8);display:block;max-width:none;margin:0;padding:58px 56px 60px;color:var(--ink);background:#fff;border-radius:var(--okla-r,16px);text-align:left}
+html body #content .oka-contact{--ink:#1d252c;--mut:#51606f;--line:#cdd2da;--band:var(--oks-grey,#eef0f3);--blue:var(--oks-blue,#0859d8);display:block;max-width:none;margin:0;padding:58px 56px 60px;color:var(--ink);background:#fff;border-radius:var(--okla-r,16px);text-align:left}
 html body #content .oka-contact *,html body #content .oka-contact *::before,html body #content .oka-contact *::after{box-sizing:border-box}
 html body #content .oka-contact :is(h1,h2,h3,p,label,figure,fieldset){margin:0;padding:0}
 html body #content .oka-contact a{color:var(--blue);text-decoration:none}
@@ -30,7 +30,7 @@ html body #content .oka-contact .oka-c-ask .oka-c-btn{width:100%}
 
 /* the quick links: a soft grey band exactly as wide as the white island (its margin cancels the island's padding),
    with even room above and below */
-html body #content .oka-contact .oka-c-band{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:56px -56px;padding:36px 56px 32px;background:#f7f8fa}
+html body #content .oka-contact .oka-c-band{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:56px -56px;padding:36px 56px 32px;background:var(--oks-foot,#f7f8fa)}
 html body #content .oka-contact .oka-c-quick{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--blue)!important;font-size:14px;font-weight:700;line-height:1.3;text-decoration:none!important}
 /* the pictogram: the unified set (v91/img/icons/okla-ikony, as okla_picto.js), one file per meaning, as a mask in dark
    grey. The drawings in the page's own content (Shoptet) stay hidden. */
@@ -121,13 +121,13 @@ html:has(.oka-contact) .breadcrumb{display:none!important}
 @media(max-width:991px){
  html:has(.oka-contact) body #header#header,
  html:has(.oka-contact) body #header#header #okla-v61-header#okla-v61-header{
-  background:#eef0f3!important;
-  background-color:#eef0f3!important;
+  background:var(--oks-grey,#eef0f3)!important;
+  background-color:var(--oks-grey,#eef0f3)!important;
   background-image:none!important;
  }
 }
 
 /* 2026-12-20 - the help links' band a stronger grey; the phone beside "S čím vám můžeme pomoci?" is the current one
    (the same picture as the footer's: the page's own text still points at an old copy of it) */
-html body #content .oka-contact .oka-c-band:not(#okc-z1#okc-z2){background:#eef0f3!important}
+html body #content .oka-contact .oka-c-band:not(#okc-z1#okc-z2){background:var(--oks-grey,#eef0f3)!important}
 html body #content .oka-contact .oka-c-photo img:not(#okc-z1#okc-z2){content:url("../img/footer/okla-phone.webp")}

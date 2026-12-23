@@ -1,6 +1,6 @@
 /* Okla – social sign-in row on the login page. Shoptet renders only the Seznam
    button; this lays Google, Facebook and Seznam out as one clean row of brand
-   buttons under a "Přihlásit přes" label (Alza-style), keeping the native form
+   buttons under a "Přihlásit přes" label (retail-style), keeping the native form
    and its POST/CSRF untouched. Each button is a real link to Shoptet's own
    /action/Social/login/?provider=… endpoint. */
 html body:is(.in-login,.in-registrace) .okla-login-social-wrap{margin:18px 0 2px!important}

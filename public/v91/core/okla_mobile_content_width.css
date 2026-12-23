@@ -66,7 +66,7 @@
 }
 @media(max-width:767px){
   /* product page: the share icon by the title is gone on phones (the "Sdílet" in the tools row does the same) */
-  html body #content .p-detail-inner-header .okla-dalza__share:not(#orf-a#orf-b#orf-c#orf-d#orf-e#orf-f#orf-g#orf-h#orf-i#orf-j#orf-k#orf-l){display:none!important}
+  html body #content .p-detail-inner-header .okla-dpage__share:not(#orf-a#orf-b#orf-c#orf-d#orf-e#orf-f#orf-g#orf-h#orf-i#orf-j#orf-k#orf-l){display:none!important}
 }
 @media(max-width:767px){
   /* the category circles and the deals row start on the 10 px line (they started at 14 px) */

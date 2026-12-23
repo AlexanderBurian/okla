@@ -86,7 +86,7 @@
  /* Right column under the buy row: the shop's four benefits. Their text and links are Shoptet's own "Konkurenční výhody"
     banners (Vzhled a obsah > Bannery > Konkurenční výhody, shown on Stránka produktu), which Shoptet prints under the
     product. Here they only move under the buy row as a two-column list with a solid pictogram in our blue
-    (okla_detail_alza.css); the banner's longer line stays as the link's tooltip. The pictogram follows the link's target. */
+    (okla_detail_layout.css); the banner's longer line stays as the link's tooltip. The pictogram follows the link's target. */
  var BENEFIT_ICON={'/reklamacni-rad/':'zaruka-stit','/doprava-a-platba/':'doprava-auto','/vraceni-zbozi-a-odstoupeni/':'vraceni-sipky','/kontakt/':'kontakt-obalka'};
  function buyBenefits(buy){if(q('.ok86-benefits',buy))return;
   var nat=q('.benefitBanner.position--benefitProduct');if(!nat)return;
@@ -161,7 +161,7 @@ function productActions(buy,micro){
    review.classList.add('active','in');
   }else review.classList.remove('active','in');
  }
- /* Alza-style tabs: retain native Shoptet tab links, markup and event handlers. */
+ /* retail-style tabs: retain native Shoptet tab links, markup and event handlers. */
  function formatTabs(){
   var tabs=q('ul.p-detail-tabs');
   if(!tabs||tabs.dataset.ok97Formatted==='1')return;
@@ -258,10 +258,10 @@ function productActions(buy,micro){
   if(head&&head.offsetParent){if(head.getAttribute('aria-expanded')!=='true')head.click();head.scrollIntoView({block:'start',behavior:'smooth'})}
   else if(tab){tab.click();(q('.shp-tabs-wrapper')||target).scrollIntoView({block:'start',behavior:'smooth'})}
  },true);
- /* one review in the Alza layout: date under the name, stars on their own row, and lines starting with + / −
+ /* one review in the the reference layout: date under the name, stars on their own row, and lines starting with + / −
     shown as green pros and red cons next to each other; the rest of the text stays a paragraph */
- function alzaReview(v){
-  if(v.dataset.oklaAlza)return;v.dataset.oklaAlza='1';
+ function layoutReview(v){
+  if(v.dataset.oklaRef)return;v.dataset.oklaRef='1';
   var sum=q('.vote-summary',v),time=q('.vote-time',v),stars=q('.vote-rating .stars',v),name=q('.vote-name',v);
   if(sum&&time&&name){var t=el('span','ok97-vote-date','Hodnoceno '+time.textContent.trim().replace(/\.(?=\d)/g,'. '));name.after(t)}
   if(stars){var row=el('div','ok97-vote-stars');row.append(stars);var hdr=q('.vote-header',v);if(hdr)hdr.after(row)}
@@ -326,7 +326,7 @@ function productActions(buy,micro){
   if(n)cnt.append(n===1?'Hodnotil ':n<5?'Hodnotili ':'Hodnotilo ',el('b',null,n+' '+(n===1?'zákazník':n<5?'zákazníci':'zákazníků')));
   else cnt.textContent='Produkt zatím nikdo nehodnotil';
   scoreBox.append(cnt);
-  /* Alza: the "Napsat recenzi" button sits under the average, in the same column */
+  /* the reference: the "Napsat recenzi" button sits under the average, in the same column */
   var action=el('div','ok97-review-action');
   var nativeReview=q('button.js-ratingDialogTrigger',data.wrap)||qa('a[href]',detail).find(a=>/napsat (recenzi|hodnocení)|přidat hodnocení/i.test(a.textContent||'')&&!a.getAttribute('href')?.startsWith('javascript:'));
   if(nativeReview){
@@ -356,7 +356,7 @@ function productActions(buy,micro){
    action.replaceChildren(el('span','ok97-review-thanks','Děkujeme, tento produkt jste už ohodnotili. Recenze se zobrazí po kontrole.'));
   }
   if(action.childNodes.length)scoreBox.append(action);
-  /* the per-score bars (Shoptet's #ratingWrapper .votes) between the average and the call to action, as on Alza */
+  /* the per-score bars (Shoptet's #ratingWrapper .votes) between the average and the call to action, as on the reference */
   var bars=q('#ratingTab .votes');
   if(bars&&data.count){
    qa('.rate-list',bars).forEach(function(r){var c=q('.rate-count',r);if(!c)return;var k=parseInt(c.textContent,10)||0;c.dataset.n=k;c.textContent=k+' ×';r.append(c)});
@@ -375,7 +375,7 @@ function productActions(buy,micro){
      (summary + list) is hidden so the product has a single "Hodnocení" */
   var nativeVotes=q('#ratingsList')||q('.votes-wrap',document)||q('.product-ratings',detail)||q('[data-testid="productRating"]',detail);
   var nativeTab=q('#ratingTab');
-  if(nativeVotes&&nativeVotes.querySelector('.vote-wrap')){nativeVotes.classList.add('ok97-native-reviews');section.append(nativeVotes);qa('.vote-wrap',nativeVotes).forEach(alzaReview)}
+  if(nativeVotes&&nativeVotes.querySelector('.vote-wrap')){nativeVotes.classList.add('ok97-native-reviews');section.append(nativeVotes);qa('.vote-wrap',nativeVotes).forEach(layoutReview)}
   else nativeVotes=null;
   if(data.count)reviewStats(summary,data,nativeVotes);
   if(nativeTab){nativeTab.classList.add('okla-ptab-hidden');var nl=q('ul.p-detail-tabs a[href$="#ratingTab"]');if(nl&&nl.closest('li'))nl.closest('li').classList.add('okla-ptab-hidden')}

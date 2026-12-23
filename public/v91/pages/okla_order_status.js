@@ -1,5 +1,5 @@
 /* Okla V91 – "Stav objednávky" page. Our card with an order-summary box on top
-   and an Alza-style status timeline below. Shown on /stav-objednavky/ (a CMS page
+   and a retail-style status timeline below. Shown on /stav-objednavky/ (a CMS page
    the shop creates) or into any [data-okla-order-status] element.
 
    REAL DATA, two sources (first that yields something wins):

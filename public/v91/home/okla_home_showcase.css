@@ -53,7 +53,7 @@ html body.type-index #content #okla-explore .okcc-item:not(#oks-a#oks-b#oks-c){
   color:#081d3a!important;text-decoration:none!important;text-align:center!important;-webkit-tap-highlight-color:transparent!important
 }
 html body.type-index #content #okla-explore .okcc-circle{
-  position:relative;display:grid;place-items:center;width:100%;max-width:116px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:#eef0f3
+  position:relative;display:grid;place-items:center;width:100%;max-width:116px;aspect-ratio:1;overflow:hidden;border-radius:50%;background:var(--oks-grey,#eef0f3)
 }
 /* the shop's photos have a white ground: multiplied, it disappears into the grey */
 html body.type-index #content #okla-explore .okcc-photo{display:block;width:74%;height:74%;object-fit:contain;mix-blend-mode:multiply;-webkit-user-drag:none}
@@ -186,7 +186,7 @@ html body.type-index #content #okla-trust .okt-item__text{display:block;color:#3
   html body.type-index #content #okla-trust .okt-title:not(#osm1#osm2#osm3#osm4#osm5#osm6){font-size:21px!important;text-align:center!important}
   html body.type-index #content #okla-trust .okt-list:not(#osm1#osm2#osm3#osm4#osm5#osm6){display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:1fr!important;gap:10px!important}
   html body.type-index #content #okla-trust .okt-item:not(#osm1#osm2#osm3#osm4#osm5#osm6){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
-    padding:16px 10px!important;border-radius:8px!important;background:#eef0f3!important;text-align:center!important}
+    padding:16px 10px!important;border-radius:8px!important;background:var(--oks-grey,#eef0f3)!important;text-align:center!important}
   html body.type-index #content #okla-trust .okt-item__title:not(#osm1#osm2#osm3#osm4#osm5#osm6){margin:0 0 4px!important;font-size:15px!important;line-height:1.25!important}
   html body.type-index #content #okla-trust .okt-item__text:not(#osm1#osm2#osm3#osm4#osm5#osm6){display:none!important}
   html body.type-index #content #okla-trust .okt-item__short:not(#osm1#osm2#osm3#osm4#osm5#osm6){display:block!important;color:#3f4b59;font:400 13px/1.35 "Open Sans",Arial,sans-serif}

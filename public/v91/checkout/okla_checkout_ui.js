@@ -322,7 +322,7 @@
   if(!col||col.children.length)return;
   col.appendChild(buildCoupon());
  }
- /* the coupon card itself: also used by the cart summary (okla_checkout_alza.js) when the page has no extras column */
+ /* the coupon card itself: also used by the cart summary (okla_checkout_flow.js) when the page has no extras column */
  function buildCoupon(){
   var card=el('div','okla-coupon');
   var title=el('p','okla-coupon__title');
@@ -408,7 +408,7 @@
   });
  }
 
- /* The step buttons sit in their own row under the whole page content, as on Alza: the way back at the bottom left,
+ /* The step buttons sit in their own row under the whole page content, as on the reference: the way back at the bottom left,
     the way on at the bottom right. A submit button outside its form keeps working through its form attribute. */
  function moveNextStep(){
   var next=Array.prototype.filter.call(document.querySelectorAll('.next-step'),function(n){return !n.closest('.okla-step-nav')})[0];
@@ -481,7 +481,7 @@
   hideHelpBox();
   hideEmptyShells();
   addQuantityButtons();
-  /* no walking parcel: the checkout skin (okla_checkout_alza.js) removes it on every step, so adding it only made it
+  /* no walking parcel: the checkout skin (okla_checkout_flow.js) removes it on every step, so adding it only made it
      flash, left window listeners behind and kept its animation running */
   addCoupon();
   placeExtras();
@@ -492,7 +492,7 @@
  }
 
  /* When a product is added or removed the summary and the bar change: they are followed here. Changes inside the cards are ignored, so nothing loops. */
- /* called at once (before the page is painted) when the shop puts in a new cart (okla_checkout_alza.js) */
+ /* called at once (before the page is painted) when the shop puts in a new cart (okla_checkout_flow.js) */
  (window.__oklaCartRefresh=window.__oklaCartRefresh||[]).push(refreshCart);
 
  function followCart(){
@@ -527,7 +527,7 @@
   hideEmptyShells();
   addPaymentIcons();
   addQuantityButtons();
-  /* no walking parcel: the checkout skin (okla_checkout_alza.js) removes it on every step, so adding it only made it
+  /* no walking parcel: the checkout skin (okla_checkout_flow.js) removes it on every step, so adding it only made it
      flash, left window listeners behind and kept its animation running */
   addCoupon();
   moveCartExtras();
