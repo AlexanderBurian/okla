@@ -112,28 +112,36 @@
 
 /* "Zobrazit detail objednávky" (/klient/moje-objednavka/) is a Shoptet widget in an open shadow root, out of reach
    of the page's stylesheets. The widget resets its adopted sheets when it mounts, so a <style> goes into the root
-   instead; :host in front of every rule outranks the widget's own sheet. It adds the sign-in card's outline,
-   padding, centred heading and the 52px blue button. Colours and radii come from custom properties in
+   instead; :host in front of every rule outranks the widget's own sheet. It drops the card (white page, the heading on
+   the left) and adds the 2px outline of the fields and the 52px blue button. Colours and radii come from custom properties in
    okla_account.css. */
 (function(){
  'use strict';
  if(!document.body||!/(^|\s)in-moje-objednavka(\s|$)/.test(document.body.className))return;
  var CSS=':host .reactWidget-orderWithdraw__wrapper{padding:32px 16px 56px}'+
-  ':host .layout__login{padding:36px 36px 32px;border:1px solid #e6ebf2;box-shadow:none}'+
-  ':host .layout__login h1{margin:0 0 12px;text-align:center;font-weight:700;line-height:1.2;color:#0b2540}'+
-  ':host .layout__login>p{margin:0 0 24px;text-align:center;font-size:15px;line-height:1.5;color:#6b7280}'+
+  ':host .layout__login{padding:0;border:0;box-shadow:none}'+
+  ':host .layout__login h1{margin:0 0 12px;text-align:left;font-weight:700;line-height:1.2;color:#0b2540}'+
+  ':host .layout__login>p{margin:0 0 24px;text-align:left;font-size:15px;line-height:1.5;color:#6b7280}'+
   ':host .form-label{font-size:12px;font-weight:700;color:#0b2540}'+
-  ':host .form-input{height:46px;font-size:15px;transition:border-color .15s ease,box-shadow .15s ease}'+
-  ':host .form-input:focus{border-color:#0859d8;box-shadow:inset 0 0 0 1px #0859d8}'+
+  ':host .form-input{height:46px;border-width:calc(2.05px / var(--okla-dz,1));font-size:15px;transition:border-color .15s ease,box-shadow .15s ease}'+
+  ':host .form-input:focus{border-color:#0859d8;box-shadow:none}'+
   ':host .form-description{font-size:12px;color:#6b7280}'+
   ':host .button__primary{height:52px;min-height:52px;border-radius:10px;font-weight:700;font-size:15px;box-shadow:none}'+
   ':host .button__primary:hover{background-color:#0859d8;border-color:#0859d8}'+
-  '@media(max-width:767px){:host .reactWidget-orderWithdraw__wrapper{padding:24px 16px 40px}:host .layout__login{padding:28px 31px 24px;border:0;border-radius:0}:host .layout__login h1{font-size:24px}}';
+  '@media(max-width:767px){:host .reactWidget-orderWithdraw__wrapper{padding:24px 16px 40px}:host .layout__login{padding:0}:host .layout__login h1{font-size:24px}}';
  var tries=0;
+ /* its Czech texts in the chosen language (okla_i18n.js cannot reach into the shadow root) */
+ function tr(n){
+  if(n.nodeType===3){var t=window.oklaLang.tr(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;return}
+  if(n.nodeType!==1&&n.nodeType!==11||/^(STYLE|SCRIPT)$/.test(n.tagName||''))return;
+  if(n.placeholder){var p=window.oklaLang.tr(n.placeholder);if(p!==n.placeholder)n.placeholder=p}
+  for(var c=n.firstChild;c;c=c.nextSibling)tr(c);
+ }
  function apply(){
   var host=document.getElementById('order-withdraw'),sr=host&&host.shadowRoot;
   if(!sr)return false;
   if(!sr.querySelector('style[data-okla]')){var st=document.createElement('style');st.setAttribute('data-okla','');st.textContent=CSS;sr.insertBefore(st,sr.firstChild)}
+  if(window.oklaLang&&window.oklaLang.current!=='cs')tr(sr);
   return true;
  }
  /* keeps checking for a while: the widget re-renders its root once its data arrives */
