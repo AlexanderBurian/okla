@@ -61,7 +61,9 @@
  function loginPage(){
   if(!/(^|\s)in-login(\s|$)/.test(document.body.className))return;
   var root=document.documentElement;
-  if(root.classList.contains('okla-os-login-combo'))return;
+  /* the order status page: the parcel lookup with this form under it (okla_order_status.js); told by the address, its
+     class may come only after this runs */
+  if(root.classList.contains('okla-os-login-combo')||/[?&]zobrazit=stav-objednavky/.test(location.search)||/^\/stav-objednavky(\/|$)/.test(location.pathname))return;
   var form=document.getElementById('formLogin'),main=document.querySelector('main#content');
   if(!form||!main)return;
   var li=document.querySelector('.okla-li');

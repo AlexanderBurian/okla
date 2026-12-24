@@ -2636,5 +2636,20 @@ window.OKLA_I18N_TEXTS={
 "Vaše hodnocení":"Evaluarea ta",
 "Číst dál ↗":"Citește mai mult ↗",
 "O produktu":"Despre produs",
-"recenze":"recenzii"
+"recenze":"recenzii",
+"Připraveno k vyzvednutí":"Gata de ridicare",
+"Podle Zásilkovny:":"Conform Packeta:",
+"K vyzvednutí do:":"De ridicat până la:",
+"Polohu zásilky se teď nepodařilo načíst, najdete ji pod tlačítkem Sledovat zásilku.":"Nu am putut încărca acum locația coletului. O găsești prin butonul de urmărire a coletului.",
+"Její aktuální stav uvidíte po přihlášení ke svému účtu.":"Vezi starea ei actuală după ce te conectezi la contul tău.",
+"Zjišťuji stav u Zásilkovny…":"Se verifică starea la Packeta…",
+"Stav se teď nepodařilo načíst. Podívejte se na něj přímo u dopravce.":"Nu am putut încărca starea acum. Verific-o direct la curier.",
+"Číslo zásilky má 10 číslic, najdete ho v e-mailu „Odeslaná zásilka“.":"Numărul coletului are 10 cifre. Îl găsești în e-mailul „Colet expediat”.",
+"Zásilku s tímto číslem jsme nenašli. Zkontrolujte číslo, nebo to zkuste později.":"Nu am găsit niciun colet cu acest număr. Verifică numărul sau încearcă mai târziu.",
+"např. Z 123 4567 890":"ex. Z 123 4567 890",
+"Zobrazit stav":"Vezi starea",
+"Ověřuji zásilku…":"Se verifică coletul…",
+"Příliš mnoho pokusů. Zkuste to prosím později.":"Prea multe încercări. Încearcă mai târziu.",
+"PSČ se teď nepodařilo ověřit. Zkuste to prosím za chvíli.":"Codul poștal nu a putut fi verificat acum. Încearcă din nou peste puțin timp.",
+"Zásilka":"Colet"
 };

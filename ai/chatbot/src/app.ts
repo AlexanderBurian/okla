@@ -321,12 +321,12 @@ app.get("/assets/okla-mobile-assistant-glyph-v1.png", async (_request, reply) =>
     if (!ORDER_ID.test(identifier) || !validZip(zip)) {
       return reply.code(400).send({ ok: false, error: "invalid_input" });
     }
-    if (!config.shoptetApiToken) return reply.send({ ok: false, configured: false });
+    if (!config.shoptetApiToken && !config.shoptetOrdersExportUrl) return reply.send({ ok: false, configured: false });
     const id = identifier.toUpperCase();
     let result: Awaited<ReturnType<typeof lookupOrder>> = { ok: false, configured: true };
     if (!lookupLocked(id) && lookupBudget.take()) {
       result = await lookupOrder({ identifier, zip }, config);
-      if (!result.ok) lookupFailed(id);
+      if (!result.ok && !result.unavailable) lookupFailed(id);
     }
     await padTo(startedAt, 900);
     return reply.send(result);

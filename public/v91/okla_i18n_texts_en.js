@@ -2636,5 +2636,20 @@ window.OKLA_I18N_TEXTS={
 "Vaše hodnocení":"Your rating",
 "Číst dál ↗":"Read more ↗",
 "O produktu":"About this product",
-"recenze":"reviews"
+"recenze":"reviews",
+"Připraveno k vyzvednutí":"Ready for pickup",
+"Podle Zásilkovny:":"According to Packeta:",
+"K vyzvednutí do:":"Pick up by:",
+"Polohu zásilky se teď nepodařilo načíst, najdete ji pod tlačítkem Sledovat zásilku.":"We could not load the parcel's location right now. Use the Track parcel button to see it.",
+"Její aktuální stav uvidíte po přihlášení ke svému účtu.":"Sign in to your account to see its current status.",
+"Zjišťuji stav u Zásilkovny…":"Checking the status with Packeta…",
+"Stav se teď nepodařilo načíst. Podívejte se na něj přímo u dopravce.":"We could not load the status right now. Please check it directly with the carrier.",
+"Číslo zásilky má 10 číslic, najdete ho v e-mailu „Odeslaná zásilka“.":"The parcel number has 10 digits. You will find it in the “Parcel sent” e-mail.",
+"Zásilku s tímto číslem jsme nenašli. Zkontrolujte číslo, nebo to zkuste později.":"We did not find a parcel with this number. Check the number or try again later.",
+"např. Z 123 4567 890":"e.g. Z 123 4567 890",
+"Zobrazit stav":"Show status",
+"Ověřuji zásilku…":"Verifying the parcel…",
+"Příliš mnoho pokusů. Zkuste to prosím později.":"Too many attempts. Please try again later.",
+"PSČ se teď nepodařilo ověřit. Zkuste to prosím za chvíli.":"The postcode could not be verified right now. Please try again in a moment.",
+"Zásilka":"Parcel"
 };

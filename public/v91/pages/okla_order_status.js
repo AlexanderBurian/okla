@@ -2,16 +2,13 @@
    and a retail-style status timeline below. Shown on /stav-objednavky/ (a CMS page
    the shop creates) or into any [data-okla-order-status] element.
 
-   REAL DATA, two sources (first that yields something wins):
-   1) URL query params — link to the page from the order confirmation e-mail or
-      the account with Shoptet variables, e.g.
-      /stav-objednavky/?code={订单号}&status={stav}&t={tracking_url}&date={datum}
-      Params: code|c|order, status|s, date|d, tracking|t (full URL or a bare
-      Zásilkovna number), carrier. This needs no backend and no login.
-   2) An order-detail page in the DOM (the account) — best-effort: the status is
-      read from known selectors or matched from the page text, the tracking link
-      is reused from Shoptet's own "Sledovat zásilku" link.
-   Status text is mapped to a step tolerantly (lower-cased, diacritics removed). */
+   Only what is known is shown (okla_parcel_status.js):
+   - ?t=<Zásilkovna number or its tracking address> (the lookup, the header's panel, the e-mail "Odeslaná zásilka"): the
+     parcel's state read from Zásilkovna at that moment. A number that is not one of our parcels says so.
+   - ?code=<order>&status=zruseno (the e-mail about a cancelled order): cancelled, which is final.
+   - ?code=<order> alone or with any other status (the other e-mails): the state may have changed since the e-mail, so a
+     signed-in customer goes to the orders and a guest to the lookup with the sign-in. A status in the address is never
+     shown as the state of an order. */
 (function(){
  'use strict';
  if(window.__oklaOrderStatusV1)return;
@@ -19,50 +16,6 @@
 
  var NS='http://www.w3.org/2000/svg';
 
- var CONFIG={
-  params:{code:['code','c','order'],status:['status','s'],date:['date','d'],tracking:['tracking','t'],carrier:['carrier']},
-  /* Public Zásilkovna tracking for a bare parcel number (used only when a full
-     tracking URL is not supplied). Change here if the format ever differs. */
-  packetaTrackBase:'https://tracking.packeta.com/cs/',
-  /* A full tracking URL from the ?t= param is only accepted when it points at a
-     known carrier — otherwise the "Sledovat zásilku" button would be an open
-     redirect (an okla.cz-looking page whose CTA sends the visitor anywhere).
-     Add carriers here if you start shipping with others. */
-  trackingHosts:['packeta.com','zasilkovna.cz','zasilkovna.sk','ppl.cz','dpd.cz','dpdgroup.com','dpd.de','ceskaposta.cz','cpost.cz','postaonline.cz','balikovna.cz','gls-group.com','gls-group.eu','geis.cz','geis-group.cz']
- };
-
- /* Turn the ?t= value into a safe tracking URL: a full URL is kept only if its
-    host is an allow-listed carrier; anything else is treated as a bare parcel
-    number and routed through the canonical carrier tracker. Off-site URLs are
-    dropped (the button then shows as disabled), never followed. */
- function safeTrackingUrl(raw){
-  raw=String(raw||'').trim();
-  if(!raw)return '';
-  if(/^https?:/i.test(raw)){
-   try{
-    var h=new URL(raw).hostname.toLowerCase().replace(/^www\./,'');
-    var ok=CONFIG.trackingHosts.some(function(d){return h===d||h.slice(-(d.length+1))==='.'+d;});
-    return ok?raw:'';
-   }catch(e){return '';}
-  }
-  return CONFIG.packetaTrackBase+encodeURIComponent(raw);
- }
-
- var ICONS={
-  received:['M9 4h6v3H9z','M7 6h10v14H7z','M9.4 13l1.9 1.9L15 11'],
-  processing:['M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z','M3.5 7.5 12 12l8.5-4.5','M12 12v9'],
-  shipped:['M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Z','M8.4 12.4l2 2 4.2-4.2'],
-  transit:['M3 6h11v9H3z','M14 9h3.2l2.8 3v3H14','M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z','M17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z'],
-  delivered:['M4 11 12 4l8 7','M6 10.5V19h12v-8.5','M9.5 15l1.6 1.6L15 13']
- };
-
- var STEPS=[
-  {label:'Objednáno',icon:'received',img:'objednano'},
-  {label:'Zpracování',icon:'processing',img:'zpracovani'},
-  {label:'Expedováno',icon:'shipped',img:'expedovano'},
-  {label:'V přepravě',icon:'transit',img:'v-preprave'},
-  {label:'Doručeno',icon:'delivered',img:'doruceno'}
- ];
  /* The way of an order exactly as in the header's "Stav objednávky" panel (okla_header_panels.js: "Jak to probíhá"):
     the same four steps, texts and solid pictograms, round tiles on one vertical line. */
  var F=function(d){return '<path fill-rule="evenodd" d="'+d+'"/>'};
@@ -94,84 +47,13 @@
   return im;
  }
 
- /* status phrase (normalized) -> step reached; first match wins */
- var STATUS_MAP=[
-  {m:['storno','zrus','zamit','vrac','odstoupen'],cancelled:true,label:'Zrušeno'},
-  {m:['dorucen','vyrizen','dokoncen','vyzvednut','predano zakaznik'],step:4},
-  {m:['v preprav','na ceste','ceste','dopravci','vydejn','prepravuje'],step:3},
-  {m:['expedov','odeslan','pripraveno k vyzvednuti','predano doprav'],step:2},
-  {m:['zpracov','potvrzen','prijata platba','platba prijata','balime','kompletuje'],step:1},
-  {m:['prijat','nova','ceka','zalozen','nezaplacen','vytvoren','objednan'],step:0}
- ];
-
- function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
-
- function param(names){
-  var u;try{u=new URLSearchParams(location.search)}catch(e){return ''}
-  for(var i=0;i<names.length;i++){var v=u.get(names[i]);if(v)return v.trim()}
-  return '';
- }
-
- function mapStatus(text){
-  var n=norm(text);
-  for(var i=0;i<STATUS_MAP.length;i++){
-   if(STATUS_MAP[i].m.some(function(x){return n.indexOf(x)!==-1}))return STATUS_MAP[i];
-  }
-  return null;
- }
-
- /* Best-effort read from a Shoptet order-detail page (the account). */
- function fromDom(){
-  var scope=document.querySelector('#content .content-inner')||document.querySelector('#content')||document.body;
-  if(!scope)return null;
-  var a=scope.querySelector('a[href*="zasilkovna"],a[href*="packeta"],a[href*="tracking"],a[href*="sledov"]');
-  var statusEl=scope.querySelector('.order-status,[class*="order-status"],.status-name,.order-state,[class*="orderStatus"]');
-  var statusText=statusEl?statusEl.textContent.trim():'';
-  if(!statusText){
-   var n=norm(scope.textContent||'');
-   for(var i=0;i<STATUS_MAP.length;i++){
-    if(STATUS_MAP[i].m.some(function(x){return n.indexOf(x)!==-1})){statusText=STATUS_MAP[i].label||'';break}
-   }
-  }
-  var numEl=scope.querySelector('[class*="order-number"],[class*="order-code"],[class*="orderNumber"]');
-  var number=numEl?(numEl.textContent.match(/\d{4,}/)||[''])[0]:'';
-  if(!a&&!statusText)return null;
-  return {number:number,statusLabel:statusText,trackingUrl:a?safeTrackingUrl(a.href):'',dateLabel:''};
- }
-
-
+ function param(name){try{return (new URLSearchParams(location.search).get(name)||'').trim()}catch(e){return ''}}
  function getOrder(){
-  var code=param(CONFIG.params.code),status=param(CONFIG.params.status),date=param(CONFIG.params.date),
-      tracking=param(CONFIG.params.tracking),carrier=param(CONFIG.params.carrier);
-  var base=null;
-  if(code||status||tracking){
-   base={number:code,statusLabel:status,dateLabel:date?('Vytvořeno '+date):'',trackingRaw:tracking,carrier:carrier};
-  }else{
-   base=fromDom();
-  }
-  /* No order in the URL and none on the page -> ask the visitor to look one up. */
-  if(!base)return {needsLookup:true};
-
-  var mapped=base.statusLabel?mapStatus(base.statusLabel):null;
-  var cancelled=mapped?!!mapped.cancelled:false;
-  var currentStep=mapped?(cancelled?-1:mapped.step):0;
-
-  var trackingUrl=base.trackingUrl||'';
-  if(!trackingUrl&&base.trackingRaw){
-   trackingUrl=safeTrackingUrl(base.trackingRaw);
-  }
-
-  return {
-   number:base.number||'—',
-   dateLabel:base.dateLabel||'',
-   /* A recognised status shows the canonical Czech label, so e-mail links may use
-      plain-ASCII status tokens (e.g. status=expedovano) and still read nicely. */
-   statusLabel:cancelled?'Zrušeno':(mapped?STEPS[mapped.step].label:(base.statusLabel||STEPS[0].label)),
-   currentStep:currentStep,
-   cancelled:cancelled,
-   trackingUrl:trackingUrl,
-   carrier:base.carrier||'Zásilkovna'
-  };
+  var code=param('code')||param('c')||param('order'),t=param('t')||param('tracking');
+  if(!/^[A-Za-z0-9-]{4,20}$/.test(code))code='';
+  if(t)return {code:code,parcel:t};
+  if(/^(zrus|storn)/i.test(param('status')||param('s')))return {code:code,cancelled:true,label:'Zrušeno'};
+  return {code:code,needsLookup:true};
  }
 
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
@@ -196,7 +78,9 @@
   section.appendChild(card);
  }
 
- function buildLookup(){
+ var BAD_NUMBER='Číslo zásilky má 10 číslic, najdete ho v e-mailu „Odeslaná zásilka“.',
+  NOT_FOUND='Zásilku s tímto číslem jsme nenašli. Zkontrolujte číslo, nebo to zkuste později.';
+ function buildLookup(code,value,message){
   var sec=el('section','okla-order-status');
   sec.appendChild(el('h1','okla-os-title','Stav objednávky'));
   var card=el('div','okla-os-card okla-os-card--open');
@@ -208,14 +92,19 @@
   /* the shop's own sentence (written in Shoptet, so its HTML is the shop's) */
   if(INFO&&INFO.intro){var intro=el('p','okla-os-lookup__intro');intro.innerHTML=INFO.intro;wrap.appendChild(intro)}
 
+  if(code){
+   var cl=el('p','okla-os-lookup__intro');cl.appendChild(el('span',null,'Objednávka'));cl.appendChild(document.createTextNode(' '));cl.appendChild(el('b',null,code));cl.appendChild(document.createTextNode('. '));
+   cl.appendChild(el('span',null,'Její aktuální stav uvidíte po přihlášení ke svému účtu.'));wrap.appendChild(cl);
+  }
+
   var form=el('form','okla-os-lookup__form');
   var f1=el('div','okla-os-field');
   f1.appendChild(el('label',null,'Číslo zásilky'));
-  var i1=el('input');i1.type='text';i1.name='num';i1.autocomplete='off';i1.placeholder='např. Z123 456 789';
+  var i1=el('input');i1.type='text';i1.name='num';i1.autocomplete='off';i1.placeholder='např. Z 123 4567 890';if(value)i1.value=value;
   f1.appendChild(i1);form.appendChild(f1);
   var f2=el('div','okla-os-field okla-os-field--psc');
   f2.appendChild(el('label',null,'PSČ'));
-  var i2=el('input');i2.type='text';i2.name='psc';i2.inputMode='numeric';i2.autocomplete='off';i2.placeholder='110 00';
+  var i2=el('input');i2.type='text';i2.name='psc';i2.inputMode='numeric';i2.autocomplete='postal-code';i2.placeholder='110 00';
   f2.appendChild(i2);form.appendChild(f2);
   var btn=el('button','okla-os-lookup__btn');btn.type='submit';
   var btnLabel=document.createTextNode('Zobrazit stav');
@@ -227,39 +116,16 @@
   wrap.appendChild(err);
 
   function setErr(msg){err.textContent=msg;wrap.classList.add('is-invalid')}
-  function clearErr(){wrap.classList.remove('is-invalid')}
-  function loading(on){btn.disabled=on;btnLabel.textContent=on?'Ověřuji…':'Zobrazit stav'}
-  function carrierFallback(num,psc){
-   location.href=location.pathname+'?t='+encodeURIComponent(num.replace(/\s+/g,''))+'&status=expedovano'+(psc?'&psc='+encodeURIComponent(psc):'');
-  }
-
+  if(message)setErr(message);
   form.addEventListener('submit',function(e){
    e.preventDefault();
    var num=(i1.value||'').trim();
-   var psc=(i2.value||'').trim().replace(/\s+/g,'');
    if(!num){setErr('Zadejte prosím číslo zásilky.');return}
-   clearErr();
-   var api=window.__oklaApiUrl;
-   /* Verified mode (order + ZIP against the Shoptet API) runs only when it is
-      switched on (window.__oklaOrderStatusVerify) and the backend is reachable.
-      Otherwise we go straight to carrier tracking by the parcel number — works
-      with no API and no backend. */
-   if(!window.__oklaOrderStatusVerify||!api){carrierFallback(num,psc);return}
-   if(!psc){setErr('Pro ověření zadejte i PSČ.');return}
-   loading(true);
-   fetch(api+'/api/order-status',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({identifier:num,zip:psc})})
-    .then(function(r){return r.json().catch(function(){return {}})})
-    .then(function(res){
-     loading(false);
-     if(res&&res.ok){
-      var node=build({number:res.number,dateLabel:res.dateLabel||'',statusLabel:res.statusLabel,currentStep:typeof res.step==='number'?res.step:0,cancelled:!!res.cancelled,trackingUrl:res.trackingUrl?safeTrackingUrl(res.trackingUrl):'',carrier:res.carrier||'Zásilkovna'});
-      if(sec.parentNode)sec.parentNode.replaceChild(node,sec);
-      return;
-     }
-     if(res&&res.configured===false){carrierFallback(num,psc);return}
-     setErr('Zásilku se nepodařilo ověřit. Zkontrolujte číslo zásilky a PSČ.');
-    })
-    .catch(function(){loading(false);carrierFallback(num,psc)});
+   if(!oklaParcel.number(num)){setErr(BAD_NUMBER);return}
+   if(!oklaParcel.zip(i2.value)){setErr('Pro ověření zadejte i PSČ.');return}
+   num=oklaParcel.number(num);
+   try{sessionStorage.setItem('okla-parcel-zip',JSON.stringify({n:num,zip:i2.value}))}catch(e){}
+   location.href='/stav-objednavky/?t='+num;
   });
 
   card.appendChild(wrap);
@@ -267,23 +133,33 @@
   return sec;
  }
 
+ /* order: {code, cancelled, label, step, time, until, url, note} */
  function build(order){
-  if(order.needsLookup)return buildLookup();
   var sec=el('section','okla-order-status');
   sec.appendChild(el('h1','okla-os-title','Stav objednávky'));
   var card=el('div','okla-os-card');
 
   var head=el('div','okla-os-head');
   var main=el('div','okla-os-head__main');
-  main.appendChild(el('span','okla-os-head__label','Objednávka'));
-  if(order.number&&order.number!=='—')main.appendChild(el('span','okla-os-head__num','#'+order.number));
-  if(order.dateLabel)main.appendChild(el('span','okla-os-head__date',order.dateLabel));
+  /* without the order's number the parcel's own */
+  var pn=!order.code&&order.url?order.url.replace(/^.*\//,'').replace(/^(\d{3})(\d{4})(\d{3})$/,'Z $1 $2 $3'):'';
+  main.appendChild(el('span','okla-os-head__label',pn?'Zásilka':'Objednávka'));
+  if(order.code||pn)main.appendChild(el('span','okla-os-head__num',pn||'#'+order.code));
+  function when(label,value){
+   if(!value)return;var d=el('span','okla-os-head__date');
+   d.appendChild(el('span',null,label));d.appendChild(document.createTextNode(' '));d.appendChild(el('span',null,value));main.appendChild(d);
+  }
+  when('Podle Zásilkovny:',oklaParcel.date(order.time));
+  when('K vyzvednutí do:',oklaParcel.date(order.until));
   head.appendChild(main);
-  var badge=el('span','okla-os-badge',order.statusLabel||'');
-  if(order.cancelled)badge.classList.add('is-cancelled');
-  else if(order.currentStep>=4)badge.classList.add('is-delivered');
-  head.appendChild(badge);
+  if(order.label){
+   var badge=el('span','okla-os-badge',order.label);
+   if(order.cancelled)badge.classList.add('is-cancelled');
+   else if(order.step===4)badge.classList.add('is-delivered');
+   head.appendChild(badge);
+  }
   card.appendChild(head);
+  if(order.note)card.appendChild(el('p','okla-os-lookup__intro',order.note));
 
   if(order.cancelled){
    /* a cancelled order has no timeline: one clear line instead of five greyed-out steps */
@@ -300,9 +176,10 @@
    return sec;
   }
 
+  /* without a step we can stand behind there is no timeline, only the words */
   var ol=el('ol','okla-os-tl');
-  var cur=TL_OF[Math.max(0,Math.min(4,order.currentStep|0))];
-  ((INFO&&INFO.steps)||[]).map(function(st,i){return [TL_ICONS[i]||'box',st[0],st[1]]}).forEach(function(st,i){
+  var cur=TL_OF[order.step];
+  (order.step==null?[]:(INFO&&INFO.steps)||[]).map(function(st,i){return [TL_ICONS[i]||'box',st[0],st[1]]}).forEach(function(st,i){
    var li=el('li','okla-os-tl__step '+(i<cur?'is-done':i===cur?'is-active':'is-upcoming'));
    if(i===cur)li.setAttribute('aria-current','step');
    li.appendChild(tlTile(st[0]));
@@ -312,20 +189,19 @@
    li.appendChild(tx);
    ol.appendChild(li);
   });
-  card.appendChild(ol);
+  if(ol.children.length)card.appendChild(ol);
 
   var track=el('div','okla-os-track');
   /* the button only when there is a parcel to follow (no greyed-out dead button) */
-  if(order.trackingUrl){
+  if(order.url){
    var btn=el('a','okla-os-track__btn');
-   btn.href=order.trackingUrl;btn.target='_blank';btn.rel='noopener';
+   btn.href=order.url;btn.target='_blank';btn.rel='noopener';
    btn.appendChild(document.createTextNode('Sledovat zásilku'));
    btn.appendChild(svg(['M5 12h14','M13 6l6 6-6 6']));
    track.appendChild(btn);
   }
   var note=el('span','okla-os-track__note');
-  note.appendChild(carrierMark(order.carrier));
-  if(!order.trackingUrl)note.appendChild(el('span',null,'Číslo zásilky zatím není k dispozici'));
+  note.appendChild(carrierMark('Zásilkovna'));
   track.appendChild(note);
   card.appendChild(track);
 
@@ -335,6 +211,25 @@
 
   appendHistoryLogin(sec);
   return sec;
+ }
+
+ /* The parcel's state read now; until it is here the page says that it is being read. From a lookup the post code is checked
+    first: a wrong one shows nothing. The order's number is shown only with a right post code or when the link has it. */
+ var ZIP_SAYS={mismatch:'Zásilku se nepodařilo ověřit. Zkontrolujte číslo zásilky a PSČ.',busy:'Příliš mnoho pokusů. Zkuste to prosím později.',error:'PSČ se teď nepodařilo ověřit. Zkuste to prosím za chvíli.'};
+ function buildParcel(order){
+  var n=oklaParcel.number(order.parcel);
+  if(!n)return buildLookup('',order.parcel.slice(0,24),BAD_NUMBER);
+  var zip=oklaParcel.takeZip(n),node=build({code:order.code,note:zip?'Ověřuji zásilku…':'Zjišťuji stav u Zásilkovny…',url:zip?'':oklaParcel.url(n)});
+  function show(next){if(node.parentNode)node.parentNode.replaceChild(next,node)}
+  oklaParcel.read(n).then(function(p){
+   if(p.state==='none')return show(buildLookup('',n,NOT_FOUND));
+   if(p.state!=='ok')return show(build({code:order.code,note:'Stav se teď nepodařilo načíst. Podívejte se na něj přímo u dopravce.',url:oklaParcel.url(n)}));
+   return (zip?oklaParcel.verify(p.order,zip):Promise.resolve('link')).then(function(v){
+    if(ZIP_SAYS[v])return show(buildLookup('',n,ZIP_SAYS[v]));
+    show(build({code:v==='ok'||order.code===p.order?p.order:'',label:p.label,step:p.step,time:p.time,until:p.until,url:oklaParcel.url(n)}));
+   });
+  });
+  return node;
  }
 
  /* The combined "Stav objednávky" page (served by /login/?zobrazit=stav-objednavky):
@@ -361,7 +256,7 @@
   if(!host)return false;
   /* Only the search card – the real Shoptet sign-in form stays as the page's own
      content directly beneath it. */
-  host.insertBefore(buildLookup(),inner||host.firstChild);
+  host.insertBefore(buildLookup(getOrder().code),inner||host.firstChild);
   document.documentElement.classList.add('okla-os-login-combo');
   demoteLoginHeading(inner);
   return true;
@@ -370,7 +265,7 @@
  function mount(){
   if(document.querySelector('.okla-order-status'))return true;
   var target=document.querySelector('[data-okla-order-status]');
-  if(target){target.appendChild(build(getOrder()));return true}
+  if(target){var o=getOrder();target.appendChild(o.parcel?buildParcel(o):o.cancelled?build(o):buildLookup(o.code));return true}
 
   var onPage=/^\/stav-objednavky(\/|$)/.test(location.pathname);
   if(onPage){
@@ -382,12 +277,12 @@
       served by /login/ (the only page with Shoptet's real sign-in form and
       its styles) and keeps the /stav-objednavky/ address. */
    if(order.needsLookup){
-    location.replace(isGuest()?'/login/?zobrazit=stav-objednavky':'/objednavky/');
+    location.replace(isGuest()?'/login/?zobrazit=stav-objednavky'+(order.code?'&code='+encodeURIComponent(order.code):''):'/klient/objednavky/');
     return true;
    }
    var host=document.querySelector('#content .content-inner')||document.querySelector('#content')||document.body;
    document.documentElement.classList.add('okla-os-takeover');
-   host.insertBefore(build(order),host.firstChild);
+   host.insertBefore(order.parcel?buildParcel(order):build(order),host.firstChild);
    document.title='Stav objednávky';
    return true;
   }

@@ -2636,5 +2636,20 @@ window.OKLA_I18N_TEXTS={
 "Vaše hodnocení":"Vaše hodnotenie",
 "Číst dál ↗":"Čítať ďalej ↗",
 "O produktu":"O produkte",
-"recenze":"recenzie"
+"recenze":"recenzie",
+"Připraveno k vyzvednutí":"Pripravené na vyzdvihnutie",
+"Podle Zásilkovny:":"Podľa Packety:",
+"K vyzvednutí do:":"Vyzdvihnite do:",
+"Polohu zásilky se teď nepodařilo načíst, najdete ji pod tlačítkem Sledovat zásilku.":"Polohu zásielky sa teraz nepodarilo načítať, nájdete ju pod tlačidlom na sledovanie zásielky.",
+"Její aktuální stav uvidíte po přihlášení ke svému účtu.":"Jej aktuálny stav uvidíte po prihlásení do svojho účtu.",
+"Zjišťuji stav u Zásilkovny…":"Zisťujem stav v Packete…",
+"Stav se teď nepodařilo načíst. Podívejte se na něj přímo u dopravce.":"Stav sa teraz nepodarilo načítať. Pozrite si ho priamo u dopravcu.",
+"Číslo zásilky má 10 číslic, najdete ho v e-mailu „Odeslaná zásilka“.":"Číslo zásielky má 10 číslic, nájdete ho v e-maile „Odoslaná zásielka“.",
+"Zásilku s tímto číslem jsme nenašli. Zkontrolujte číslo, nebo to zkuste později.":"Zásielku s týmto číslom sme nenašli. Skontrolujte číslo alebo to skúste neskôr.",
+"např. Z 123 4567 890":"napr. Z 123 4567 890",
+"Zobrazit stav":"Zobraziť stav",
+"Ověřuji zásilku…":"Overujem zásielku…",
+"Příliš mnoho pokusů. Zkuste to prosím později.":"Príliš veľa pokusov. Skúste to prosím neskôr.",
+"PSČ se teď nepodařilo ověřit. Zkuste to prosím za chvíli.":"PSČ sa teraz nepodarilo overiť. Skúste to prosím o chvíľu.",
+"Zásilka":"Zásielka"
 };

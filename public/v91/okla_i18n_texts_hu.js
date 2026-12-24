@@ -2636,5 +2636,20 @@ window.OKLA_I18N_TEXTS={
 "Vaše hodnocení":"Az Ön értékelése",
 "Číst dál ↗":"Tovább olvasom ↗",
 "O produktu":"A termékről",
-"recenze":"vélemény"
+"recenze":"vélemény",
+"Připraveno k vyzvednutí":"Átvehető",
+"Podle Zásilkovny:":"A Packeta szerint:",
+"K vyzvednutí do:":"Átvehető eddig:",
+"Polohu zásilky se teď nepodařilo načíst, najdete ji pod tlačítkem Sledovat zásilku.":"A csomag helyzetét most nem sikerült betölteni, a csomagkövetés gombbal nézheti meg.",
+"Její aktuální stav uvidíte po přihlášení ke svému účtu.":"Aktuális állapotát a fiókjába való bejelentkezés után láthatja.",
+"Zjišťuji stav u Zásilkovny…":"Állapot lekérdezése a Packetától…",
+"Stav se teď nepodařilo načíst. Podívejte se na něj přímo u dopravce.":"Az állapotot most nem sikerült betölteni. Nézze meg közvetlenül a szállítónál.",
+"Číslo zásilky má 10 číslic, najdete ho v e-mailu „Odeslaná zásilka“.":"A csomagszám 10 számjegyű, a „Csomag elküldve” e-mailben találja.",
+"Zásilku s tímto číslem jsme nenašli. Zkontrolujte číslo, nebo to zkuste později.":"Ezzel a számmal nem találtunk csomagot. Ellenőrizze a számot, vagy próbálja meg később.",
+"např. Z 123 4567 890":"pl. Z 123 4567 890",
+"Zobrazit stav":"Állapot megtekintése",
+"Ověřuji zásilku…":"Csomag ellenőrzése…",
+"Příliš mnoho pokusů. Zkuste to prosím později.":"Túl sok próbálkozás. Próbálja meg később.",
+"PSČ se teď nepodařilo ověřit. Zkuste to prosím za chvíli.":"Az irányítószámot most nem sikerült ellenőrizni. Próbálja meg kicsit később.",
+"Zásilka":"Csomag"
 };

@@ -424,9 +424,9 @@ var BUNDLES=[
  /* Pages of their own */
  ['08-newsroom','newsroom',['v91/core/okla_articles.js','newsroom/okla_newsroom.js']],
  ['09-article','article',['v91/pages/okla_article_body.css','v91/pages/okla_article_faq.js','v91/pages/okla_article_hero.js','v91/pages/okla_article_products.css','v91/pages/okla_article_products.js','v91/pages/okla_article_v2.css','v91/pages/okla_article_rows.js']],
- ['10-order-status','orderStatus',['v91/pages/okla_order_status.css','v91/pages/okla_order_status.js']],
+ ['10-order-status','orderStatus',['v91/pages/okla_order_status.css','v91/core/okla_parcel_status.js','v91/pages/okla_order_status.js']],
  ['11-complaint','complaint',['v91/pages/okla_reklamace.css','v91/pages/okla_reklamace.js']],
- ['12-orders','orders',['v91/pages/okla_orders.css','v91/pages/okla_orders.js']],
+ ['12-orders','orders',['v91/pages/okla_orders.css','v91/core/okla_parcel_status.js','v91/pages/okla_orders.js']],
  ['13-about','about',['v91/product/okla_story.css','v91/home/okla_home_brands.css','v91/pages/okla_about.css','v91/home/okla_home_brands.js','v91/core/okla_articles.js','v91/pages/okla_about.js']],
  ['14-how-to-buy','howToBuy',['v91/pages/okla_how_to_buy.css']],
  ['15-contact','contact',['v91/pages/okla_contact.css']],

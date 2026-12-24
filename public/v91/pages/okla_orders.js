@@ -15,18 +15,7 @@
  var INVOICE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M15 3v4h4M8 11h8M8 14h8M8 17h5"/></svg>';
  var IMAGE_CACHE={};
 
- var STEPS=['Objednáno','Zpracování','Expedováno','V přepravě','Doručeno'];
- var STATUS_MAP=[
-  {m:['storno','zrus','zamit','odstoupen','vraceno zbozi'],cancelled:true,label:'Zrušeno'},
-  /* "doruceno"/"dorucena" only – NOT "doruceni" (the delivery method). */
-  {m:['doruceno','dorucena','doruceny','vyrizeno','vyrizena','dokonceno','dokoncena','vyzvednuto'],step:4},
-  {m:['v preprav','na ceste','prepravuje','predano doprav'],step:3},
-  {m:['expedov','odeslan','pripraveno k vyzvednuti'],step:2},
-  {m:['zpracov','potvrzen','prijata platba','platba prijata','balime','kompletuje','vyrizuje'],step:1},
-  {m:['prijat','nova','ceka','zalozen','nezaplacen','vytvoren','objednan'],step:0}
- ];
  function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
- function mapStatus(text){var n=norm(text);for(var i=0;i<STATUS_MAP.length;i++){if(STATUS_MAP[i].m.some(function(x){return n.indexOf(x)!==-1}))return STATUS_MAP[i]}return null}
  function tclean(s){return String(s||'').replace(/\s+/g,' ').trim()}
  function el(t,c){var n=document.createElement(t);if(c)n.className=c;return n}
 
@@ -65,20 +54,17 @@
   var mr=(item.row.textContent||'').match(/\d{4,}/);
   return mr?mr[0]:'';
  }
- /* A cell is a real STATUS only if it maps and does NOT look like a delivery
-    method, carrier, payment or price/quantity (those share words with statuses,
-    e.g. "Doručení na adresu" vs the "Doručeno" status). */
- function isStatusText(t){
-  var n=norm(t);
-  if(/doruceni|zasilkovn|vydejn|baliko|dopravc|ceska posta|\bposta\b|ppl|dpd|gls|kuryr|osobni odber|platb|prevod|dobirk|hotove|kartou|adres|\bpsc\b|\bkc\b|czk|eur|\bks\b/.test(n))return false;
-  return !!mapStatus(t);
- }
+ /* the status exactly as Shoptet names it: the cell under the heading "Stav", else an element marked as a status */
  function rowStatus(row){
-  /* Prefer an explicit status element Shoptet marks as such. */
-  var ex=row.querySelector('[class*="status"],[class*="state"],[class*="stav"],[data-status]');
-  if(ex){var et=tclean(ex.textContent);if(et&&et.length<60&&mapStatus(et)&&isStatusText(et))return et}
-  var cells=row.querySelectorAll('td,th,span,div');
-  for(var i=0;i<cells.length;i++){var t=tclean(cells[i].textContent);if(t&&t.length<40&&isStatusText(t))return t}
+  var table=row.closest('table'),heads=table?[].slice.call(table.querySelectorAll('thead th,tr:first-child th')):[];
+  for(var i=0;i<heads.length;i++)if(/^stav( objednavky)?$/.test(norm(heads[i].textContent).trim())&&row.children[i]){
+   var t=tclean(row.children[i].textContent).replace(/^stav( objedn[aá]vky)?:?\s*/i,'');if(t&&t.length<60)return t;
+  }
+  var known=[].slice.call(row.querySelectorAll('[class*="status"],[class*="state"],[class*="stav"],[data-status],td,span')).map(function(n){return tclean(n.textContent)});
+  for(var k=0;k<known.length;k++){
+   if(!known[k]||known[k].length>40||/\d|z[aá]silkovn|dobírk|platb|kart/i.test(known[k]))continue;
+   var st=oklaParcel.order(known[k]);if(st&&(st.step!==null||st.cancelled||/^vyrizen/.test(norm(known[k]))))return known[k];
+  }
   return '';
  }
  function dateIn(text){
@@ -104,24 +90,33 @@
   return out;
  }
 
- /* Small, calm delivery-status stepper (one accent colour, the rest neutral). */
- function stepper(statusText){
-  var mapped=mapStatus(statusText);
-  var cancelled=mapped&&mapped.cancelled;
-  var cur=mapped?(cancelled?-1:mapped.step):-1;
+ /* Small, calm delivery-status stepper (one accent colour, the rest neutral). Without a step we can stand behind there is
+    only the status in words. */
+ function stepper(st){
   var box=el('div','okla-ord-status');
   box.appendChild(Object.assign(el('span','okla-ord-status__label'),{textContent:'Stav doručení'}));
-  if(cancelled){
+  if(st.cancelled){
    var b=el('span','okla-ord-status__cancel');b.textContent='Zrušeno';box.appendChild(b);return box;
   }
-  var ol=el('ol','okla-ord-steps');
-  STEPS.forEach(function(name,i){
-   var li=el('li','okla-ord-step'+(i<cur?' is-done':i===cur?' is-active':' is-upcoming'));
-   li.appendChild(el('span','okla-ord-step__dot'));
-   li.appendChild(Object.assign(el('span','okla-ord-step__t'),{textContent:name}));
-   ol.appendChild(li);
-  });
-  box.appendChild(ol);
+  if(st.step===null)box.appendChild(Object.assign(el('p','okla-ord-status__note'),{textContent:st.label}));
+  else{
+   var ol=el('ol','okla-ord-steps');
+   oklaParcel.steps.forEach(function(name,i){
+    var li=el('li','okla-ord-step'+(i<st.step?' is-done':i===st.step?' is-active':' is-upcoming'));
+    if(i===st.step)li.setAttribute('aria-current','step');
+    li.appendChild(el('span','okla-ord-step__dot'));
+    li.appendChild(Object.assign(el('span','okla-ord-step__t'),{textContent:name}));
+    ol.appendChild(li);
+   });
+   box.appendChild(ol);
+  }
+  function line(label,value){
+   if(!value)return;var p=el('p','okla-ord-status__note');
+   p.appendChild(Object.assign(el('span'),{textContent:label}));p.appendChild(document.createTextNode(' '));p.appendChild(Object.assign(el('span'),{textContent:value}));box.appendChild(p);
+  }
+  line('Podle Zásilkovny:',st.time&&oklaParcel.date(st.time));
+  line('K vyzvednutí do:',st.until&&oklaParcel.date(st.until));
+  if(st.unread)box.appendChild(Object.assign(el('p','okla-ord-status__note'),{textContent:'Polohu zásilky se teď nepodařilo načíst, najdete ji pod tlačítkem Sledovat zásilku.'}));
   return box;
  }
 
@@ -368,9 +363,11 @@
   });
   return ul;
  }
+ /* another carrier's tracking page (Zásilkovna is read by okla_parcel_status.js); a branch or a help page is not one */
  function trackingLink(doc){
-  var a=doc.querySelector('a[href*="zasilkovna"],a[href*="packeta"],a[href*="tracking"],a[href*="sledov"],a[href*="dpd"],a[href*="ppl"]');
-  return a?a.getAttribute('href'):'';
+  var links=[].slice.call(doc.querySelectorAll('a[href*="tracking"],a[href*="sledov"],a[href*="dpd"],a[href*="ppl"]'));
+  var a=links.find(function(x){return /^https:/i.test(x.href)&&x.host!==location.host&&/\d{8,}/.test(x.getAttribute('href'))});
+  return a?a.href:'';
  }
 
  function repairEmailVerification(root){
@@ -427,9 +424,8 @@
  }
 
  function buildCard(item){
-  var num=orderNumber(item), status=rowStatus(item.row),
+  var num=orderNumber(item), status=oklaParcel.order(rowStatus(item.row))||{step:null,label:'Objednávka',cancelled:false},
       date=dateIn(item.row.textContent), total=totalIn(item.row.textContent);
-  var mapped=mapStatus(status);
 
   var card=el('div','okla-ord-card');
   var head=el('div','okla-ord-head');
@@ -439,7 +435,7 @@
   var line=el('div','okla-ord-head__line'),main=el('div','okla-ord-head__main');
   /* the status is the card's title and the button that opens the detail (a click anywhere on the card does the same) */
   var title=el('button','okla-ord-head__status');title.type='button';title.setAttribute('aria-expanded','false');
-  title.textContent=(mapped&&mapped.cancelled)?'Zrušeno':(mapped?STEPS[mapped.step]:(tclean(status)||'Objednávka'));
+  title.textContent=status.label;
   main.appendChild(title);
   var meta=el('div','okla-ord-head__meta');
   [num,date,total].forEach(function(t){if(!t)return;if(meta.firstChild)meta.appendChild(document.createTextNode(' '));meta.appendChild(Object.assign(el('span'),{textContent:t}))});
@@ -479,7 +475,14 @@
     .then(function(r){if(!r.ok)throw 0;return r.text()})
     .then(function(html){
      var doc=new DOMParser().parseFromString(html,'text/html');
-     var items=parseItems(doc,item.href), track=trackingLink(doc), invoice=invoiceLink(doc,item.href,html), details=detailsGrid(doc), shipping=shippingSummary(doc);
+     var items=parseItems(doc,item.href), parcel=oklaParcel.find(doc,num), track=parcel?oklaParcel.url(parcel):trackingLink(doc), invoice=invoiceLink(doc,item.href,html), details=detailsGrid(doc), shipping=shippingSummary(doc);
+     if(parcel&&!status.cancelled)oklaParcel.read(parcel).then(function(p){
+      /* the carrier knows where the parcel is; the order's own name stays when it is another order's parcel */
+      if(p.state==='ok'&&(!p.order||p.order===num))status=p;
+      else if(p.state==='error')status={step:null,label:status.label,cancelled:false,unread:true};
+      else return;
+      title.textContent=status.label;secS.replaceChildren(stepper(status));
+     });
      return hydrateImages(items).then(function(items){return {items:items,track:track,invoice:invoice,details:details,shipping:shipping}});
     })
     .then(function(data){

@@ -34,6 +34,9 @@ export interface AppConfig {
   shopCrawlMinutes: number;
   shoptetApiBase: string;
   shoptetApiToken?: string;
+  /* the shop's permanent link to its own orders export (columns code, billZip, deliveryZip, optionally statusName): the
+     post code is checked against it when there is no API token. A secret: it lives only in the service's environment */
+  shoptetOrdersExportUrl?: string;
   /* how many proxies stand in front of the service; only their X-Forwarded-For entries are trusted, so a client
      cannot pick its own address for the rate limits. Measured on okla-chatpot.onrender.com (/health forwardedEntries):
      3 - Cloudflare and two of Render's own layers */
@@ -78,6 +81,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     shoptetFeedRefreshMinutes: integer(env.SHOPTET_FEED_REFRESH_MINUTES, 60, 5, 1440),
     shoptetApiBase: (env.SHOPTET_API_BASE || "https://api.myshoptet.com").replace(/\/$/, ""),
     shoptetApiToken: env.SHOPTET_API_TOKEN || undefined,
+    shoptetOrdersExportUrl: env.SHOPTET_ORDERS_EXPORT_URL || undefined,
     trustProxyHops: integer(env.TRUST_PROXY_HOPS, 3, 0, 6),
     llmRequestsPerMinute: integer(env.LLM_REQUESTS_PER_MINUTE, 60, 1, 2000),
     orderLookupsPerHour: integer(env.ORDER_LOOKUPS_PER_HOUR, 120, 1, 5000)

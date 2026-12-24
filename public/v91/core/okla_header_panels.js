@@ -19,35 +19,35 @@
  var T={
   cs:{close:'Zavřít',stay:'Pokračovat v nákupu',stayLink:'Nebo pokračovat v nákupu',
    orders:'Stav objednávky',ordersLead:'Zadejte číslo zásilky a PSČ z doručovací adresy. Číslo zásilky najdete v e-mailu „Odeslaná zásilka“.',
-   num:'Číslo zásilky',numPh:'např. Z123 456 789',psc:'PSČ',pscPh:'110 00',show:'Zobrazit stav',needNum:'Zadejte prosím číslo zásilky.',
+   num:'Číslo zásilky',numPh:'např. Z 123 4567 890',psc:'PSČ',pscPh:'110 00',show:'Zobrazit stav',needNum:'Zadejte prosím číslo zásilky.',needPsc:'Pro ověření zadejte i PSČ.',
    mine:'Moje objednávky',mineLead:'Všechny vaše objednávky na jednom místě.',signIn:'Máte u nás účet?',signInLead:'Po přihlášení uvidíte všechny své objednávky.',signInBtn:'Přihlásit se',
    more:'Potřebujete něco dalšího?',returns:'Vrácení zboží',complaint:'Reklamace',shipping:'Doprava a platba',contact:'Kontaktujte nás',
    support:'Podpora',supportTitle:'Napište nám',supportLead:'Poradíme s výběrem i s objednávkou. Odpovídáme v pracovní dny, obvykle do 24 hodin.',
    mail:'E-mail',copy:'Zkopírovat e-mail',copied:'Zkopírováno',form:'Kontaktní formulář',howto:'Jak nakupovat',help:'Další informace'},
   sk:{close:'Zavrieť',stay:'Pokračovať v nákupe',stayLink:'Alebo pokračovať v nákupe',
    orders:'Stav objednávky',ordersLead:'Zadajte číslo zásielky a PSČ z doručovacej adresy. Číslo zásielky nájdete v e-maile „Odoslaná zásielka“.',
-   num:'Číslo zásielky',numPh:'napr. Z123 456 789',psc:'PSČ',pscPh:'811 01',show:'Zobraziť stav',needNum:'Zadajte prosím číslo zásielky.',
+   num:'Číslo zásielky',numPh:'napr. Z 123 4567 890',psc:'PSČ',pscPh:'811 01',show:'Zobraziť stav',needNum:'Zadajte prosím číslo zásielky.',needPsc:'Na overenie zadajte aj PSČ.',
    mine:'Moje objednávky',mineLead:'Všetky vaše objednávky na jednom mieste.',signIn:'Máte u nás účet?',signInLead:'Po prihlásení uvidíte všetky svoje objednávky.',signInBtn:'Prihlásiť sa',
    more:'Potrebujete niečo ďalšie?',returns:'Vrátenie tovaru',complaint:'Reklamácia',shipping:'Doprava a platba',contact:'Kontaktujte nás',
    support:'Podpora',supportTitle:'Napíšte nám',supportLead:'Poradíme s výberom aj s objednávkou. Odpovedáme v pracovné dni, zvyčajne do 24 hodín.',
    mail:'E-mail',copy:'Skopírovať e-mail',copied:'Skopírované',form:'Kontaktný formulár',howto:'Ako nakupovať',help:'Ďalšie informácie'},
   en:{close:'Close',stay:'Continue shopping',stayLink:'Or continue shopping',
    orders:'Order status',ordersLead:'Enter the parcel number and the post code of the delivery address. You will find the parcel number in the “Parcel sent” e-mail.',
-   num:'Parcel number',numPh:'e.g. Z123 456 789',psc:'Post code',pscPh:'110 00',show:'Show status',needNum:'Please enter the parcel number.',
+   num:'Parcel number',numPh:'e.g. Z 123 4567 890',psc:'Post code',pscPh:'110 00',show:'Show status',needNum:'Please enter the parcel number.',needPsc:'To verify, also enter the post code.',
    mine:'My orders',mineLead:'All your orders in one place.',signIn:'Do you have an account?',signInLead:'Sign in to see all your orders.',signInBtn:'Sign in',
    more:'Need something else?',returns:'Returns',complaint:'Complaints',shipping:'Delivery and payment',contact:'Contact us',
    support:'Support',supportTitle:'Write to us',supportLead:'We help with choosing and with your order. We reply on working days, usually within 24 hours.',
    mail:'E-mail',copy:'Copy the e-mail address',copied:'Copied',form:'Contact form',howto:'How to buy',help:'More information'},
   hu:{close:'Bezárás',stay:'Vásárlás folytatása',stayLink:'Vagy folytassa a vásárlást',
    orders:'Rendelés állapota',ordersLead:'Adja meg a csomagszámot és a szállítási cím irányítószámát. A csomagszámot a „Csomag elküldve” e-mailben találja.',
-   num:'Csomagszám',numPh:'pl. Z123 456 789',psc:'Irányítószám',pscPh:'1011',show:'Állapot megtekintése',needNum:'Kérjük, adja meg a csomagszámot.',
+   num:'Csomagszám',numPh:'pl. Z 123 4567 890',psc:'Irányítószám',pscPh:'1011',show:'Állapot megtekintése',needNum:'Kérjük, adja meg a csomagszámot.',needPsc:'Az ellenőrzéshez adja meg az irányítószámot is.',
    mine:'Rendeléseim',mineLead:'Minden rendelése egy helyen.',signIn:'Van fiókja?',signInLead:'Bejelentkezés után láthatja az összes rendelését.',signInBtn:'Bejelentkezés',
    more:'Másra van szüksége?',returns:'Visszaküldés',complaint:'Reklamáció',shipping:'Szállítás és fizetés',contact:'Kapcsolat',
    support:'Ügyfélszolgálat',supportTitle:'Írjon nekünk',supportLead:'Segítünk a választásban és a rendelésben. Munkanapokon, általában 24 órán belül válaszolunk.',
    mail:'E-mail',copy:'E-mail-cím másolása',copied:'Másolva',form:'Kapcsolatfelvételi űrlap',howto:'Hogyan vásároljon',help:'További információ'},
   ro:{close:'Închide',stay:'Continuă cumpărăturile',stayLink:'Sau continuă cumpărăturile',
    orders:'Starea comenzii',ordersLead:'Introdu numărul coletului și codul poștal al adresei de livrare. Numărul coletului îl găsești în e-mailul „Colet expediat”.',
-   num:'Numărul coletului',numPh:'ex. Z123 456 789',psc:'Cod poștal',pscPh:'110 00',show:'Vezi starea',needNum:'Te rugăm să introduci numărul coletului.',
+   num:'Numărul coletului',numPh:'ex. Z 123 4567 890',psc:'Cod poștal',pscPh:'110 00',show:'Vezi starea',needNum:'Te rugăm să introduci numărul coletului.',needPsc:'Pentru verificare introdu și codul poștal.',
    mine:'Comenzile mele',mineLead:'Toate comenzile într-un singur loc.',signIn:'Ai cont?',signInLead:'După autentificare îți vezi toate comenzile.',signInBtn:'Autentificare',
    more:'Ai nevoie de altceva?',returns:'Returnarea produselor',complaint:'Reclamație',shipping:'Livrare și plată',contact:'Contact',
    support:'Asistență clienți',supportTitle:'Scrie-ne',supportLead:'Te ajutăm să alegi și îți răspundem despre comandă. Răspundem în zilele lucrătoare, de obicei în 24 de ore.',
@@ -276,9 +276,12 @@
    e.preventDefault();
    var num=(i1.value||'').trim().replace(/\s+/g,''),psc=(i2.value||'').trim().replace(/\s+/g,'');
    if(!num){err.textContent=w.needNum;err.hidden=false;i1.focus();return}
-   location.href='/stav-objednavky/?t='+encodeURIComponent(num)+'&status=expedovano'+(psc?'&psc='+encodeURIComponent(psc):'');
+   if(!/^\d{4,5}$/.test(psc)){err.textContent=w.needPsc;err.hidden=false;i2.focus();return}
+   /* checked by the status page (okla_order_status.js); the post code never goes into the address */
+   try{sessionStorage.setItem('okla-parcel-zip',JSON.stringify({n:num,zip:psc}))}catch(e){}
+   location.href='/stav-objednavky/?t='+encodeURIComponent(num);
   });
-  i1.addEventListener('input',function(){err.hidden=true});
+  [i1,i2].forEach(function(i){i.addEventListener('input',function(){err.hidden=true})});
   /* the way of an order: four rows like products */
   var how=section(null),ics=['orders','box','truck','home'];how.classList.add('okla-hp__sec--timeline');how.hidden=true;
   /* help: the shop's promises in the rows' lines */
