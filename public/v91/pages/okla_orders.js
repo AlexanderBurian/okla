@@ -1,9 +1,7 @@
-/* Okla V125 – customer "Moje objednávky" list. After sign-in Shoptet renders the
-   order history in #content. We rebuild it as one calm UI: each order is a single
-   grey card; clicking the card opens it in place, with sections (delivery status,
-   products, actions) split by light horizontal rules. Products carry tiny
-   thumbnails; the delivery status shows at once as a small stepper. A "Reklamovat"
-   shortcut pre-fills /reklamace/.
+/* Okla – customer "Moje objednávky" list. After sign-in Shoptet renders the order history in #content. Each order becomes
+   one white card: up to four product photos (+N on the last), the delivery status, the number, date and total, and
+   "Koupit znovu", which puts what is still sold back into the cart. A click on the card opens the detail in place
+   (delivery status, products, shipping, addresses, invoice, tracking, a complaint pre-filled for /reklamace/).
 
    Detection needs a strong signal (a detail link + an order-number token). If the
    theme does not match we leave the native page untouched rather than break it. */
@@ -12,7 +10,6 @@
  if(window.__oklaOrdersV1)return;
  window.__oklaOrdersV1=true;
 
- var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true" class="okla-ord-chev"><path d="M6 9l6 6 6-6"/></svg>';
  var ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
  var CLAIM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.2c0 4.5 3 8.1 7.5 9.8 4.5-1.7 7.5-5.3 7.5-9.8V6L12 3Z"/><path d="M12 8v5M12 16.5v.1"/></svg>';
  var INVOICE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Z"/><path d="M15 3v4h4M8 11h8M8 14h8M8 17h5"/></svg>';
@@ -316,7 +313,7 @@
   var image=doc.querySelector('.p-main-image img,.p-image img,[itemprop="image"],main img.product-image,.product-detail img');
   return imgSrc(image,base);
  }
- function hydrateImage(item){
+ function productImage(item){
   if(item.img||!item.href)return Promise.resolve(item);
   var href=absoluteUrl(item.href,location.href);
   if(!href)return Promise.resolve(item);
@@ -326,6 +323,26 @@
    var doc=new DOMParser().parseFromString(html,'text/html');
    item.img=bestImage(doc,href)||'';IMAGE_CACHE[href]=item.img;return item;
   }).catch(function(){IMAGE_CACHE[href]='';return item});
+ }
+ /* the shop's live catalogue by address (it is on every page already): the products' small photos and cart ids */
+ function samePath(u){try{return new URL(u,location.origin).pathname.replace(/\/+$/,'')}catch(e){return ''}}
+ var CATALOGUE=null;
+ function catalogue(){
+  if(CATALOGUE)return CATALOGUE;
+  var live=window.oklaLiveCatalog;
+  return CATALOGUE=Promise.resolve(live&&live.ready).catch(function(){}).then(function(){
+   var cat=window.OKLA_V86_CATALOG||{},by={};
+   Object.keys(cat).forEach(function(k){var p=cat[k];if(p&&p.url)by[samePath(p.url)]=p});
+   return by;
+  });
+ }
+ /* the photo from the catalogue; only a product the shop no longer lists is read from its own page */
+ function hydrateImage(item){
+  return catalogue().then(function(by){
+   var p=by[samePath(item.href)];
+   if(p&&p.image){item.img=tclean(p.image);return item}
+   return productImage(item);
+  });
  }
  function hydrateImages(items){
   var pending=items.filter(function(item){return !item.img&&item.href});
@@ -382,31 +399,53 @@
   },true);
  }
 
+ /* "Koupit znovu": the order's products the shop still sells (the live catalogue has their cart ids), added through the
+    shop's own cart action one after another, then the cart. Without any of them the button is not shown. */
+ function csrf(){var i=document.querySelector('input[name="__csrf__"]');return i&&i.value||(window.shoptet&&shoptet.csrf&&shoptet.csrf.token)||''}
+ function offerAgain(btn,items){
+  catalogue().then(function(by){
+   var buy=[];
+   items.forEach(function(it){
+    var p=it.href&&by[samePath(it.href)];if(!p||!p.live||!p.pid||!p.prc||p.available===false)return;
+    var n=String(it.meta||'').match(/(\d+)\s*(?:ks|pcs|db|buc)/i);buy.push({pid:p.pid,prc:p.prc,n:n?Math.max(1,+n[1]):1});
+   });
+   if(!buy.length)return;
+   btn.hidden=false;
+   btn.addEventListener('click',function(){
+    if(btn.disabled)return;btn.disabled=true;window.__oklaXsellAdding=true;
+    var ok=0;
+    buy.reduce(function(before,b){return before.then(function(){
+     var f=new URLSearchParams();f.set('productId',b.pid);f.set('priceId',b.prc);f.set('amount',String(b.n));f.set('language','cs');
+     var t=csrf();if(t)f.set('__csrf__',t);
+     return fetch('/action/Cart/addCartItem/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8','X-Requested-With':'XMLHttpRequest','Accept':'application/json'},body:f.toString(),credentials:'same-origin'}).then(function(r){return r.json()}).then(function(j){if(j&&j.code===200)ok++}).catch(function(){});
+    })},Promise.resolve()).then(function(){
+     window.__oklaXsellAdding=false;btn.disabled=false;
+     if(ok)location.href='/kosik/';else btn.textContent='Nepodařilo se přidat';
+    });
+   });
+  });
+ }
+
  function buildCard(item){
   var num=orderNumber(item), status=rowStatus(item.row),
       date=dateIn(item.row.textContent), total=totalIn(item.row.textContent);
-  var mapped=mapStatus(status), cur=mapped?(mapped.cancelled?-1:mapped.step):-1;
+  var mapped=mapStatus(status);
 
   var card=el('div','okla-ord-card');
   var head=el('div','okla-ord-head');
-  head.setAttribute('role','button');head.setAttribute('tabindex','0');head.setAttribute('aria-expanded','false');
-
-  var main=el('div','okla-ord-head__main');
-  main.appendChild(Object.assign(el('span','okla-ord-head__num'),{textContent:num?('#'+num):'Objednávka'}));
-  if(date)main.appendChild(Object.assign(el('span','okla-ord-head__date'),{textContent:date}));
-  head.appendChild(main);
-
-  var previews=el('div','okla-ord-head__thumbs');
-  previews.setAttribute('aria-label','Produkty v objednávce');
+  var previews=el('div','okla-ord-head__thumbs');previews.setAttribute('aria-hidden','true');
+  for(var ph=0;ph<4;ph++)previews.appendChild(el('span','okla-ord-head__thumb is-empty'));
   head.appendChild(previews);
-
-  var st=el('span','okla-ord-head__status'+(mapped&&mapped.cancelled?' is-cancelled':cur>=4?' is-delivered':''));
-  st.appendChild(el('span','okla-ord-head__dot'));
-  st.appendChild(Object.assign(el('span',null),{textContent:(mapped&&mapped.cancelled)?'Zrušeno':(mapped?STEPS[mapped.step]:(tclean(status)||'—'))}));
-  head.appendChild(st);
-
-  if(total)head.appendChild(Object.assign(el('span','okla-ord-head__total'),{textContent:total}));
-  var chev=el('span','okla-ord-head__chev');chev.innerHTML=CHEV;head.appendChild(chev);
+  var line=el('div','okla-ord-head__line'),main=el('div','okla-ord-head__main');
+  /* the status is the card's title and the button that opens the detail (a click anywhere on the card does the same) */
+  var title=el('button','okla-ord-head__status');title.type='button';title.setAttribute('aria-expanded','false');
+  title.textContent=(mapped&&mapped.cancelled)?'Zrušeno':(mapped?STEPS[mapped.step]:(tclean(status)||'Objednávka'));
+  main.appendChild(title);
+  var meta=el('div','okla-ord-head__meta');
+  [num,date,total].forEach(function(t){if(!t)return;if(meta.firstChild)meta.appendChild(document.createTextNode(' '));meta.appendChild(Object.assign(el('span'),{textContent:t}))});
+  main.appendChild(meta);line.appendChild(main);
+  var again=el('button','okla-ord-again');again.type='button';again.textContent='Koupit znovu';again.hidden=true;
+  line.appendChild(again);head.appendChild(line);
 
   var body=el('div','okla-ord-body');
   card.appendChild(head);card.appendChild(body);
@@ -414,9 +453,12 @@
   var loaded=false;
   function paintPreviews(items){
    previews.innerHTML='';
-   items.filter(function(it){return !!it.img}).slice(0,3).forEach(function(it){
-    var im=el('img','okla-ord-head__thumb');im.src=it.img;im.alt='';im.loading='eager';im.decoding='async';im.width=38;im.height=38;
-    im.onerror=function(){this.remove()};previews.appendChild(im);
+   var pics=items.filter(function(it){return !!it.img}),rest=items.length-4;
+   pics.slice(0,4).forEach(function(it,i){
+    var box=el('span','okla-ord-head__thumb'),im=el('img');im.src=it.img;im.alt='';im.decoding='async';
+    im.onerror=function(){this.remove()};box.appendChild(im);
+    if(i===3&&rest>0){box.classList.add('has-more');box.appendChild(Object.assign(el('b'),{textContent:'+'+(rest+1)}))}
+    previews.appendChild(box);
    });
    previews.hidden=!previews.children.length;
   }
@@ -443,7 +485,7 @@
     .then(function(data){
      var items=data.items,track=data.track;
      secI.innerHTML='';
-     paintPreviews(items);
+     paintPreviews(items);offerAgain(again,items);
      if(items.length)secI.appendChild(itemsList(items));
      else secI.innerHTML='<p class="okla-ord-note">Položky nelze zobrazit. <a href="'+item.href+'">Otevřít objednávku</a></p>';
      if(items.length){
@@ -462,16 +504,16 @@
      }
     })
     .catch(function(){
+     previews.hidden=true;
      secI.innerHTML='<p class="okla-ord-note">Detail se nepodařilo načíst. <a href="'+item.href+'">Otevřít objednávku</a></p>';
     });
   }
   function toggle(){
    var open=card.classList.toggle('is-open');
-   head.setAttribute('aria-expanded',open?'true':'false');
+   title.setAttribute('aria-expanded',open?'true':'false');
    if(open)fill();
   }
-  head.addEventListener('click',toggle);
-  head.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+  head.addEventListener('click',function(e){if(!e.target.closest('.okla-ord-again'))toggle()});
   /* Load product images before the card reaches the viewport. This keeps the
      collapsed row useful without fetching every historical order at once. */
   if('IntersectionObserver' in window){
