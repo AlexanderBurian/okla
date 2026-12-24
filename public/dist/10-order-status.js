@@ -323,18 +323,23 @@ try{/* Okla V91 – "Stav objednávky" page. Our card with an order-summary box 
  }
 
  /* The parcel's state read now; until it is here the page says that it is being read. From a lookup the post code is checked
-    first: a wrong one shows nothing. The order's number is shown only with a right post code or when the link has it. */
+    first: a wrong one shows nothing. The order's number is shown only with a right post code or when the link has it.
+    While the post code is not confirmed the parcel's number is not in the address, so a refreshed page asks again instead
+    of taking it for a link from an e-mail. */
+ function address(n){if(/^\/stav-objednavky(\/|$)/.test(location.pathname))try{history.replaceState(history.state,'','/stav-objednavky/'+(n?'?t='+n:''))}catch(e){}}
  var ZIP_SAYS={mismatch:'Zásilku se nepodařilo ověřit. Zkontrolujte číslo zásilky a PSČ.',busy:'Příliš mnoho pokusů. Zkuste to prosím později.',error:'PSČ se teď nepodařilo ověřit. Zkuste to prosím za chvíli.'};
  function buildParcel(order){
   var n=oklaParcel.number(order.parcel);
   if(!n)return buildLookup('',order.parcel.slice(0,24),BAD_NUMBER);
   var zip=oklaParcel.takeZip(n),node=build({code:order.code,note:zip?'Ověřuji zásilku…':'Zjišťuji stav u Zásilkovny…',url:zip?'':oklaParcel.url(n)});
   function show(next){if(node.parentNode)node.parentNode.replaceChild(next,node)}
+  if(zip)address('');
   oklaParcel.read(n).then(function(p){
    if(p.state==='none')return show(buildLookup('',n,NOT_FOUND));
    if(p.state!=='ok')return show(build({code:order.code,note:'Stav se teď nepodařilo načíst. Podívejte se na něj přímo u dopravce.',url:oklaParcel.url(n)}));
    return (zip?oklaParcel.verify(p.order,zip):Promise.resolve('link')).then(function(v){
     if(ZIP_SAYS[v])return show(buildLookup('',n,ZIP_SAYS[v]));
+    if(zip)address(n);
     show(build({code:v==='ok'||order.code===p.order?p.order:'',label:p.label,step:p.step,time:p.time,until:p.until,url:oklaParcel.url(n)}));
    });
   });
