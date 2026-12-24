@@ -1,4 +1,4 @@
-/* Okla – the signed-in account (okla_account_page.js): a light page with the logo and the customer's initial on top, two
+/* Okla – the signed-in account (okla_account_page.js): a grey page with the logo and the customer's initial on top, two
    words on the left, white cards with one thin line beside them (no shadows, as everywhere on the site), one line at the bottom. No shop header, menu, footer or
    chat, as in the cart. html.okla-ax is set only once the page is drawn.
    In the layer of the page surfaces (28-surfaces): an !important rule in a layer wins over the older files, so no weight
@@ -6,7 +6,9 @@
    Colours: docs/grafika-sjednoceni.md. */
 @layer okla-page-surfaces {
  /* ---- the page ---- */
- html.okla-ax.okla-acc.okla-acc-center body {background:#fbfbfb!important}
+ /* grey on phones too: the page surfaces paint these white there, in the same layer */
+ html.okla-ax,html.okla-ax body:not(#oax-a#oax-b#oax-c#oax-d#oax-e) {background:#eef0f3!important}
+ html.okla-ax body:not(#oax-a#oax-b#oax-c#oax-d#oax-e) :is(.overall-wrapper,#content-wrapper,.okla-ax-grid) {background:transparent!important}
  html.okla-ax body :is(#header,#footer,#okla-catbar,.top-navigation-bar,.breadcrumbs-wrapper,.breadcrumbs,.okla-side-art,#okla-page-fade,okla-ai-chat) {display:none!important}
  html.okla-ax body .okla-ax-grid > :is(aside,.sidebar) {display:none!important}
  html.okla-ax body .overall-wrapper {display:flex!important;flex-direction:column!important;min-height:calc(100vh / var(--okla-dz,1))!important;margin:0!important;padding:0!important;background:transparent!important}
@@ -32,7 +34,7 @@
 
  /* ---- Objednávky / Profil ---- */
  html.okla-ax body .okla-ax-nav {display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;grid-column:1!important;margin:0!important;padding:0!important}
- html.okla-ax body a.okla-ax-nav__link {display:block!important;padding:2px 0!important;color:#6b7280!important;font:600 20px/1.4 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
+ html.okla-ax body a.okla-ax-nav__link {display:block!important;padding:2px 0!important;color:#56657a!important;font:600 20px/1.4 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
  html.okla-ax body a.okla-ax-nav__link.is-active {color:#0b2540!important}
 
  /* ---- cards, headings, buttons ---- */

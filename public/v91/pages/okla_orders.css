@@ -130,6 +130,8 @@ html body .okla-ord-modal__cancel{background:#fff;border-color:#cdd2da;color:#0b
 html body .okla-ord-modal__cancel:hover{background:var(--oks-grey,#eef0f3)}
 html body .okla-ord-modal__ok{background:#e0112b;border-color:#e0112b;color:#fff}
 html body .okla-ord-modal__ok:hover{background:#c20f26;border-color:#c20f26}
+/* the button is a link: without this the site's link hover colour lands on the red */
+html body a.okla-ord-modal__ok:is(:link,:visited,:hover,:active,:focus){color:#fff!important}
 
 /* ---- Mobile: stack the summary, drop the footer ---- */
 @media(max-width:767px){
