@@ -12,10 +12,11 @@
  var CAT=!HOME&&/(^|\s)type-category(\s|$)/.test(document.body&&document.body.className||'');
  var ABOUT=!HOME&&!CAT&&/(^|\s)in-o-nas(\s|$)/.test(document.body&&document.body.className||'');
  if(!HOME&&!CAT&&!ABOUT)return;
+ /* [name, logo, link]: the link only where the brand's address in the shop differs from its name */
  var brands=[
   ['ANENG','aneng.svg'],['Benetech','benetech.png'],['Flipper Devices','flipper.svg'],
-  ['HABOTEST','habotest.svg'],['ELEGOO','elegoo.png'],['LILYGO','lilygo-wordmark.webp'],
-  ['M5Stack','m5stack.svg'],['TASI','tasi.png'],['WANBO','wanbo.png'],
+  ['HABOTEST','habotest.svg'],['ELEGOO','elegoo.png','/znacka/lafvin/'],['LILYGO','lilygo-wordmark.webp'],
+  ['M5Stack','m5stack.svg'],['TASI','tasi.png'],
   ['Waveshare','waveshare.png'],['WINTACT','wintact.jpg'],['YESIDO','yesido.png']
  ];
  var NS='http://www.w3.org/2000/svg';
