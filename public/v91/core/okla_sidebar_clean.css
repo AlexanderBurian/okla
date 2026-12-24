@@ -98,8 +98,9 @@
 }
 
 /* Shoptet has one native layout switch for both manufacturer listings and ordinary articles/pages. It must stay on so
-   brand pages get their real sidebar and filters; ordinary content pages keep their established full-width layout. */
-@media(min-width:992px){
+   brand pages get their real sidebar and filters; ordinary content pages keep their established full-width layout.
+   From 768px, not 992px: between the two the column came back without its styles. */
+@media(min-width:768px){
   html body:is(.type-page,.type-post,.type-posts-listing):not(.type-manufacturer-detail) #content-wrapper .content-wrapper-in:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){display:block!important}
   html body:is(.type-page,.type-post,.type-posts-listing):not(.type-manufacturer-detail) #content-wrapper aside.sidebar-left:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){display:none!important}
   html body:is(.type-page,.type-post,.type-posts-listing):not(.type-manufacturer-detail) #content-wrapper main#content:not(#osb-a#osb-b#osb-c#osb-d#osb-e#osb-f){float:none!important;width:100%!important;max-width:none!important}
