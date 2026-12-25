@@ -769,6 +769,13 @@
   .okla-brandban__card--photo .okla-brandban__kicker-hot {color:#8ec5ff!important}
   .okla-brandban__card--photo .okla-brandban__text {color:rgba(255,255,255,.9)!important}
   .okla-brandban__card--photo .okla-brandban__cta {border-color:#fff!important;color:#fff!important}
+  /* our own prepared photos need no fade over them; a bright one carries dark copy */
+  .okla-brandban__card--own::before {content:none!important}
+  .okla-brandban__card--light {background:#f7fafc!important;color:#0b1320!important}
+  .okla-brandban__card--light .okla-brandban__brand {color:#0b1320!important}
+  .okla-brandban__card--light .okla-brandban__kicker-hot {color:#0859d8!important}
+  .okla-brandban__card--light .okla-brandban__text {color:#1f2a37!important}
+  .okla-brandban__card--light .okla-brandban__cta {border-color:#0b1320!important;color:#0b1320!important}
   /* the white card */
   .okla-brandban__card--side {background:#fff!important;border:1px solid #e3e6ea!important;color:#1d1d1f!important;text-align:center!important}
   .okla-brandban__side-copy {position:relative!important;z-index:3!important;width:84%!important;margin:0 auto!important;padding-top:30px!important;display:flex!important;flex-direction:column!important;align-items:center!important}

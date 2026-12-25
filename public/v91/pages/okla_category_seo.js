@@ -43,10 +43,14 @@
   if(o.text)copy.append(el('p','okla-brandban__text',o.text));
   var cta=el('a','okla-brandban__cta',o.view||'Zobrazit produkt');cta.href=href;copy.append(cta);
   var fig=el('a','okla-brandban__stage');fig.href=href;fig.setAttribute('aria-label',ph?o.title:o.lead.name);
-  var im=el('img',ph?'okla-brandban__photo':'okla-brandban__img');
-  if(ph){stage.classList.add('okla-brandban__card--photo');im.src=ph+'?auto=format&fit=crop&w=900&h=560&q=80';im.srcset=ph+'?auto=format&fit=crop&w=900&h=560&q=80 900w,'+ph+'?auto=format&fit=crop&w=1400&h=870&q=80 1400w,'+ph+'?auto=format&fit=crop&w=1800&h=1120&q=78 1800w';im.sizes='(min-width:1200px) 720px,60vw';im.alt=''}
+  var im=el('img',ph?'okla-brandban__photo':'okla-brandban__img'),pic=im;
+  /* o.own: our own prepared photo (v91/img/catban), its subject right of the copy and the side under the copy plain
+     already; '-t' is the narrower tablet cut; o.light: a bright photo, so the copy on it is dark */
+  if(ph&&o.own){stage.classList.add('okla-brandban__card--photo','okla-brandban__card--own');if(o.light)stage.classList.add('okla-brandban__card--light');
+   pic=document.createElement('picture');var so=document.createElement('source');so.media='(max-width:1199px)';so.srcset=ph+'-t.jpg';pic.append(so,im);im.src=ph+'.jpg';im.alt=''}
+  else if(ph){stage.classList.add('okla-brandban__card--photo');im.src=ph+'?auto=format&fit=crop&w=900&h=560&q=80';im.srcset=ph+'?auto=format&fit=crop&w=900&h=560&q=80 900w,'+ph+'?auto=format&fit=crop&w=1400&h=870&q=80 1400w,'+ph+'?auto=format&fit=crop&w=1800&h=1120&q=78 1800w';im.sizes='(min-width:1200px) 720px,60vw';im.alt=''}
   else{im.src=o.lead.img;im.alt=o.lead.name}
-  im.decoding='async';im.loading='lazy';fig.append(im);
+  im.decoding='async';im.loading='lazy';fig.append(pic);
   stage.append(copy,fig);
   var side=el('article','okla-brandban__card okla-brandban__card--side'),sc=el('div','okla-brandban__side-copy');
   var by=el('p','okla-brandban__side-brand');by.append(document.createTextNode(o.title+' '),el('em','',o.em||'na Okle'));
@@ -72,7 +76,7 @@
  /* stock photos (Unsplash, free licence) that illustrate each category; they show no product we sell */
  var U='https://images.unsplash.com/';
  var PHOTO={
-  'flipper-zero':'photo-1550751827-4bd374c3f58b','merici-pristroje':'photo-1619345371662-fccc15cc4814','multimetry':'photo-1564942513760-da4dc8da3d47',
+  'multimetry':'photo-1564942513760-da4dc8da3d47',
   'dalkomery':'photo-1670511146782-8f52c5a7bd08','infracervene-teplomery':'photo-1765410847873-a9bee6e4ddbf','vlhkomery':'photo-1578653038026-f06c760f1833',
   'anemometry':'photo-1723899550888-f2be8e4ea094','tloustkomery':'photo-1564901523975-b18a3eb1d11f','kvalita-vody':'photo-1488642945284-f5b65425f15a',
   'mikroskopy':'photo-1572884267966-02340ebc90ac','endoskopy':'photo-1607472586893-edb57bdc0e39','endoskopy-s-displejem':'photo-1607472586893-edb57bdc0e39',
@@ -81,6 +85,9 @@
   'usb-adaptery':'photo-1619459072761-496c0812331b','termotiskarny':'photo-1781899710894-f9ecfea088f3','chytra-elektronika':'photo-1519558260268-cde7e03a0152',
   'chytre-bryle':'photo-1562330744-0e81c1e9dd88','autoelektronika':'photo-1562618817-253b06cf2b6e'
  };
+ /* prepared photos: the real Flipper Zero (Unsplash photo-1761497194591-9c8fb8a1fffb, its violet light taken out) and a
+    multimeter (Pexels 7639431), both under the sites' free licences */
+ var OWN={'flipper-zero':'hero-flipper','merici-pristroje':'hero-measure'};
  function lang(){var l=(document.documentElement.getAttribute('lang')||'cs').toLowerCase();try{var o=localStorage.getItem('okla-lang');if(o)l=o}catch(e){}return l.slice(0,2)}
  var base=location.pathname.replace(/strana-\d+\/?$/,'').replace(/:[^/]+\/$/,'/');
  var data=null,banner=null;
@@ -126,9 +133,9 @@
    });
    var box=nat.parentNode;box.removeChild(nat);if(!box.children.length&&!box.textContent.trim())box.parentNode.removeChild(box);
   }else if(price){text=S.line?S.line(price):'Již od '+price+'.'}
-  var slug=base.replace(/\/$/,'').split('/').pop(),ph=PHOTO[slug];
+  var slug=base.replace(/\/$/,'').split('/').pop(),own=OWN[slug],ph=own||PHOTO[slug];
   var sec=window.oklaTwoCardBanner({label:name,title:name,text:text,lead:data.picks[0],second:data.picks[1],buy:S.buy,from:S.from,em:S.em,
-   photo:ph?U+ph:'',href:base+'?order=bestseller',kicker:{hot:S.n(data.total),cool:''},view:ph?S.view:S.prod});
+   photo:own?(window.__oklaAssetBase||'')+'v91/img/catban/'+own:ph?U+ph:'',own:!!own,light:own==='hero-measure',href:base+'?order=bestseller',kicker:{hot:S.n(data.total),cool:''},view:ph?S.view:S.prod});
   sec.id='okla-catban';
   return sec;
  }
