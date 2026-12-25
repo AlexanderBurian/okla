@@ -58,7 +58,7 @@
 /* Tablets: keep native search actions and a compact account/cart set. */
 @media (min-width:768px) and (max-width:991px){
   html body #header .header-top{
-    display:grid!important;grid-template-columns:145px minmax(0,1fr) 136px!important;
+    display:grid!important;
     align-items:center!important;column-gap:12px!important;
     width:100%!important;min-width:0!important;height:auto!important;
     min-height:72px!important;margin:0!important;padding:10px 0!important;
@@ -68,9 +68,9 @@
   }
   html body #header .header-top>.search{grid-column:2!important;
   }
-  html body #header .header-top>.navigation-buttons.okla-header-ready{grid-column:3!important;align-items:center!important;
-    justify-content:flex-end!important;width:136px!important;max-width:136px!important;
-    height:50px!important;gap:2px!important;margin:0!important;padding:0!important;
+  html body #header .header-top>.navigation-buttons.okla-header-ready{grid-column:3!important;
+    justify-content:flex-end!important;width:136px!important;
+    height:50px!important;margin:0!important;padding:0!important;
   }
   html body #header .header-top>.navigation-buttons.okla-header-ready>.okla-header-orders{
     display:none!important;

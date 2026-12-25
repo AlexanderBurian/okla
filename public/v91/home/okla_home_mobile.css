@@ -29,6 +29,5 @@
   html body.type-index #content #okla-warranty :is(.okla-warranty-title,.okla-warranty-subtitle){display:block!important;width:max-content!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
 
   /* the banner */
-  html body.type-index #content .okla-hero:not(#ohm-a#ohm-b#ohm-c#ohm-d#ohm-e#ohm-f#ohm-g#ohm-h#ohm-i) .okla-hero__slide--storewide .okla-hero__text{padding-left:4%!important}
   html body.type-index #content#content .banners-row #carousel .okla-hero:not(#ohm-a#ohm-b#ohm-c#ohm-d#ohm-e#ohm-f#ohm-g#ohm-h#ohm-i) .okla-hero__slide--storewide img.okla-hero__gift{right:-6%!important}
 }

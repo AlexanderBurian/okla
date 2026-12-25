@@ -49,9 +49,6 @@ html.okla-dz-on.okla-ci-page #okla-pod-backdrop[data-okla-ci]{zoom:var(--okla-dz
   html body.in-kosik #content#content .okla-cart-aside .okla-help:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
   html body.in-kosik #content#content .okla-cart-summary .okla-cart-summary__title:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){margin:0 0 14px!important;font-size:18px!important;color:#0b2540!important}
 
-  /* the discount-code field always open, with no title over it (the free-delivery card follows under it) */
-  html body.in-kosik #content#content .okla-cart-aside__card--coupon .okla-cart-aside__title:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){display:none!important}
-
   /* ---------- the products ---------- */
   html body.in-kosik #content#content .cart-table:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){width:100%!important;table-layout:auto!important;margin:8px 0 0!important;border-collapse:collapse!important;background:transparent!important}
   html body.in-kosik #content#content .cart-table tr.removeable>td:not(#oci-a#oci-b#oci-c#oci-d#oci-e#oci-f#oci-g#oci-h#oci-i#oci-j#oci-k#oci-l){padding:20px 0!important;vertical-align:middle!important;border:0!important;border-bottom:1px solid var(--oks-grey,#eef0f3)!important;background:transparent!important}

@@ -38,20 +38,6 @@ html body #content .okla-clanek .okla-clanek__body li:not(#oca-a#oca-b){margin:0
 html body #content .okla-clanek .okla-clanek__photo:not(#oca-a#oca-b){margin:26px 0 30px!important;padding:0!important;background:none!important}
 html body #content .okla-clanek .okla-clanek__photo img:not(#oca-a#oca-b){display:block;width:auto;max-width:100%;height:auto;max-height:400px;margin:0 auto;object-fit:contain}
 
-/* parameters: plain rows with thin lines */
-html body #content .okla-clanek table.okla-clanek__specs:not(#oca-a#oca-b){width:100%;margin:10px 0 28px!important;border-collapse:collapse;border:0;background:none;font-size:15.5px;line-height:1.5}
-html body #content .okla-clanek table.okla-clanek__specs th:not(#oca-a#oca-b),
-html body #content .okla-clanek table.okla-clanek__specs td:not(#oca-a#oca-b){padding:11px 12px 11px 0!important;border:0!important;border-bottom:1px solid #e6ebf2!important;background:none!important;text-align:left;vertical-align:top}
-html body #content .okla-clanek table.okla-clanek__specs tr:first-child>*:not(#oca-a#oca-b){border-top:1px solid #e6ebf2!important}
-html body #content .okla-clanek table.okla-clanek__specs th:not(#oca-a#oca-b){width:40%;color:#5e6b7c;font-weight:400}
-html body #content .okla-clanek table.okla-clanek__specs td:not(#oca-a#oca-b){color:#1d2733;font-weight:600}
-
-/* the short clips: the one grey surface of an article */
-html body #content .okla-clanek .okla-clanek__clip:not(#oca-a#oca-b){display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;margin:0 0 16px;padding:24px;border-radius:16px;background:var(--oks-grey,#eef0f3)}
-html body #content .okla-clanek .okla-clanek__clip video:not(#oca-a#oca-b){display:block;width:100%;height:auto;border-radius:10px;background:#e6ebf2}
-html body #content .okla-clanek .okla-clanek__clip p:not(#oca-a#oca-b){margin:0 0 12px!important;font-size:16px!important;line-height:1.62!important}
-html body #content .okla-clanek .okla-clanek__clip p:last-child:not(#oca-a#oca-b){margin-bottom:0!important}
-
 /* "Časté dotazy": white rows, thin border, blue chevron on the left, the answer under the question */
 html body #content .okla-faq:not(#oca-a#oca-b):not(:has(.okla-faq__item)){display:flex;flex-direction:column;gap:10px;margin:4px 0 8px;padding:0}
 html body #content .okla-faq details:not(#oca-a#oca-b){margin:0!important;padding:0!important;border:1px solid #e5e5ea!important;border-radius:4px!important;background:#fff!important;box-shadow:none!important}
@@ -74,7 +60,6 @@ html body #content .okla-faq details>p:not(#oca-a#oca-b#oca-c#oca-d){margin:0!im
   html body #content .okla-clanek .okla-clanek__body h2:not(#oca-a#oca-b){margin-top:36px!important;font-size:22px!important}
   html body #content .okla-clanek .okla-clanek__body h3:not(#oca-a#oca-b){font-size:18px!important}
   html body #content .okla-clanek .okla-clanek__photo img:not(#oca-a#oca-b){max-height:300px}
-  html body #content .okla-clanek .okla-clanek__clip:not(#oca-a#oca-b){grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;border-radius:14px}
   html body #content .okla-faq summary:not(#oca-a#oca-b){min-height:48px;padding:12px 14px;font-size:15px}
   html body #content .okla-faq details>p:not(#oca-a#oca-b#oca-c#oca-d){padding:0 14px 14px 44px!important;font-size:15px!important}
 }

@@ -5,7 +5,6 @@ html body #header .header-top .navigation-buttons>.okla-exact-header>.okla-heade
 @media (min-width:992px){
   html.okla-header-template103 body #header .header-top{
     display:grid!important;
-    column-gap:clamp(10px,1.15vw,16px)!important;
     align-items:center!important;
     justify-items:stretch!important;
     min-height:80px!important;
@@ -16,7 +15,6 @@ html body #header .header-top .navigation-buttons>.okla-exact-header>.okla-heade
     grid-column:1!important;
     align-self:center!important;
     justify-self:start!important;
-    min-width:0!important;
     margin-top:0!important;
     margin-bottom:0!important;
     transform:none!important;
@@ -91,11 +89,8 @@ html body #header .header-top .navigation-buttons>.okla-exact-header>.okla-heade
   html.okla-header-template103 body #header#header .header-top .navigation-buttons>.okla-exact-header>:is(.okla-header-account,a.cart-count)[data-action-face]{
     all:unset!important;
     grid-row:1!important;grid-column:var(--action-col,1)!important;
-    position:relative!important;
-    align-items:center!important;
     align-self:center!important;
     justify-self:start!important;
-    height:44px!important;
     white-space:nowrap!important;
     font-size:0!important;
   }

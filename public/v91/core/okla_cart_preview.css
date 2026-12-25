@@ -38,16 +38,6 @@
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count>.cart-price{
     text-align:center!important;
   }
-  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count .okla-cart-symbol{
-    align-self:center!important;
-    min-height:32px!important;
-    margin:0!important;
-    padding:0!important;
-  }
-  /* A true quantity total, not a hard-coded basket number. */
-  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count>.okla-reference-cart-badge{
-    line-height:17px!important;
-  }
 }
 /* The hover cart (okla_cart_preview.js), PC only: a plain white panel with a soft shadow under the cart, square-ish
    corners and no pointer - the products (picture, blue name, amount, price) and the total. A click on the cart icon
@@ -101,9 +91,6 @@
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account{
   margin:0!important;
  }
- html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count .okla-cart-symbol{
-  min-width:28px!important;
- }
  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count .okla-cart-symbol svg{
   fill:#111111!important;
   stroke:none!important;
@@ -124,15 +111,7 @@
   grid-template-columns:minmax(130px,160px) minmax(230px,1fr) 350px!important;
   gap:12px!important;
  }
- html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account{
-  flex:0 0 141px!important;
-  width:141px!important;min-width:141px!important;max-width:141px!important;
- }
- html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count{
-  min-width:147px!important;
- }
 }
-
 
 /* Okla V99 — true aligned header controls + icon-overlapping cart badge. */
 @media (min-width:992px){
@@ -143,7 +122,6 @@
     gap:4px!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-locale{
-    order:0!important;
     flex:0 0 38px!important;
     width:38px!important;
     min-width:38px!important;
@@ -151,7 +129,6 @@
     margin:0 5px 0 auto!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account{
-    order:1!important;
     flex:0 0 auto!important;
     width:auto!important;
     min-width:145px!important;
@@ -160,18 +137,8 @@
     gap:7px!important;
     justify-content:center!important;
   }
-  html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count{
-    order:2!important;
-  }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count .okla-cart-symbol{
     display:inline-flex!important;
-    flex:0 0 28px!important;
-    width:28px!important;
-    height:30px!important;
-    align-items:center!important;
-    justify-content:center!important;
-    position:relative!important;
-    transform:translateY(-3px)!important;
     overflow:visible!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count .okla-cart-symbol svg{

@@ -68,9 +68,8 @@ html body.type-category .products.products-top{display:none!important}
    our navy so it matches the rest of the buttons. */
 html body.type-category a.unveil-button,
 html body.type-category .unveil-button.btn,
-html body.type-category .category-filter-trigger{
-  background:#0b2540!important;background-image:none!important;border:1px solid #0b2540!important;color:#fff!important;
-  border-radius:10px!important;font-weight:700!important;box-shadow:none!important;text-shadow:none!important;
+html body.type-category .category-filter-trigger{border:1px solid #0b2540!important;
+  border-radius:10px!important;text-shadow:none!important;
 }
 html body.type-category a.unveil-button:hover,
 html body.type-category .unveil-button.btn:hover{background:#053a8c!important;border-color:#053a8c!important;color:#fff!important}
@@ -421,17 +420,6 @@ html body #filters .filter-section-boolean fieldset>div{
     box-sizing:border-box!important;
   }
   html.okla-os-takeover body #content-wrapper main#content{padding-left:0!important;padding-right:0!important}
-}
-
-/* ---------- Header gradient on non-index phones ----------
-   The angled/radial header variants leave a visible diagonal seam where the fill
-   meets the white page on a plain text page. In the calm (top) state, force a
-   clean vertical fade that ends fully white, so it blends into the content with
-   no edge. The scrolled white-header states are left untouched. */
-@media(max-width:767px){
-  html body:not(.type-index):not(.okla-v65-white-header):not(.okla-v66-show-header) #header #okla-v61-header{
-    background:linear-gradient(180deg,#e6ebf2 0%,#f3f9fe 60%,var(--oks-foot,#f7f8fa) 88%,#fff 100%)!important;
-  }
 }
 
 /* ---------- Mobile page gradient: one fixed, non-tearing layer ----------

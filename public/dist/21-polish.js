@@ -17,7 +17,153 @@ try{(function(){"use strict";if(window.__oklaMobileMenuV1)return;window.__oklaMo
 }catch(e){setTimeout(function(){throw e})}
 try{(function(){"use strict";if(window.__oklaMobilePageTop)return;window.__oklaMobilePageTop=true;var a=window.matchMedia("(max-width:767px)");var t=null,l=-1,r=false;function d(){r=false;var e=document.querySelector("#content .p-detail .p-detail-inner-header");var n=document.querySelector("#content .p-detail .product-top");var o=n&&n.querySelector(":scope > .p-image-wrapper");if(!e||!n||!o)return;if(!t&&!e.classList.contains("okla-m-title-top"))t={parent:e.parentElement,next:e.nextElementSibling};if(a.matches){if(e.parentElement!==n||e.nextElementSibling!==o){n.insertBefore(e,o);e.classList.add("okla-m-title-top")}var c=document.querySelector(".breadcrumbs");if(c&&l!==innerWidth){var u=Math.round(c.getBoundingClientRect().left-n.getBoundingClientRect().left);e.style.setProperty("--okla-m-title-shift",Math.min(0,u)+"px");l=innerWidth}}else if(t&&e.classList.contains("okla-m-title-top")){t.parent.insertBefore(e,t.next&&t.next.parentElement===t.parent?t.next:t.parent.firstChild);e.classList.remove("okla-m-title-top");e.style.removeProperty("--okla-m-title-shift")}}function i(){if(!r){r=true;requestAnimationFrame(d)}}function s(){var e=document.body;if(!e||!e.classList.contains("type-detail"))return;d();window.addEventListener("load",i);window.addEventListener("resize",i);window.addEventListener("orientationchange",i);if(a.addEventListener)a.addEventListener("change",i)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",s,{once:true});else s()})();
 }catch(e){setTimeout(function(){throw e})}
-try{(function(){"use strict";if(window.__oklaMobileTabbarV1)return;window.__oklaMobileTabbarV1=true;var l=document.documentElement;function p(){var t=document.getElementById("okla-v61-bottom");if(!t)return false;if(!t.querySelector(".okla-tb-bg")){var r=document.createElement("span");r.className="okla-tb-bg";r.setAttribute("aria-hidden","true");r.appendChild(document.createElement("i"));t.insertBefore(r,t.firstChild)}var e=t.querySelector('.okm61-bottom-action[data-okm61-kind="cart"]');if(e){e.classList.add("okla-tb-cart");if(/^\/(kosik|objednavka)(\/|$)/.test(location.pathname)){e.classList.add("is-active");var o=e.querySelector("span");if(o)o.__oktc=1}}var a=t.querySelector('.okm61-bottom-action[data-okm61-kind="orders"]');if(a&&!a.classList.contains("is-active")&&(/^\/(stav-objednavky|objednavky)(\/|$)/.test(location.pathname)||/[?&]zobrazit=stav-objednavky(&|$)/.test(location.search))){a.classList.add("is-active");var n=a.querySelector("span");if(n){n.__oktc=1;n.style.setProperty("color","#0646ab","important")}}l.classList.add("okla-tb-on");return true}function y(){var t=document.createElement("img");t.className="okla-mm-logo";t.src=(typeof window.oklaShopLogoUrl==="function"?window.oklaShopLogoUrl():"https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla-logo-2026-upload.png");t.alt="Okla.cz";return t}document.addEventListener("click",function(t){var r=t.target&&t.target.closest&&t.target.closest("#okla-v61-bottom .okm61-bottom-action");if(!r)return;var e=r.getAttribute("data-okm61-kind");if(e!=="catalog"&&e!=="menu")return;var o=document.getElementById("okla-v61-drawer");if(!o)return;var a=document.getElementById("okla-v61-bottom");[].slice.call(a.querySelectorAll(".is-panel")).forEach(function(u){u.classList.remove("is-panel")});r.classList.add("is-panel");if(e==="catalog"){var n=o.querySelector(".okm61-drawer-head strong"),c=o.querySelector(".okm61-drawer-body");if(n){n.replaceChildren(y())}if(c&&!c.querySelector(".okla-tb-cats-title")){var i=document.createElement("h2");i.className="okla-tb-cats-title";i.textContent="Všechny kategorie";c.insertBefore(i,c.firstChild)}}});function h(){var t=document.getElementById("okla-v61-drawer");if(!t||t.__oklaTb)return;t.__oklaTb=true;new MutationObserver(function(){if(t.classList.contains("is-open"))return;var r=document.getElementById("okla-v61-bottom");if(r)[].slice.call(r.querySelectorAll(".is-panel")).forEach(function(e){e.classList.remove("is-panel")})}).observe(t,{attributes:true,attributeFilter:["class"]})}document.addEventListener("click",function(){setTimeout(h,0)},true);function g(){var t=document.getElementById("okla-v61-bottom"),r=t&&t.querySelector(".okla-tb-cart");if(!r)return false;var e=r.querySelector(".okla-tb-count");if(!e){e=document.createElement("b");e.className="okla-tb-count";e.setAttribute("aria-hidden","true");e.__oktc=1;r.appendChild(e)}function o(){var c=document.querySelector('#header a.cart-count [data-testid="headerCartCount"]')||document.querySelector("#header a.cart-count i");var i=parseInt((c&&c.textContent||"").replace(/\D+/g,""),10)||0;var u=i>99?"99+":String(i),k=i?"Košík, "+i+" ks":"Košík";if(e.textContent!==u)e.textContent=u;if(e.hidden!==!i)e.hidden=!i;if(r.getAttribute("aria-label")!==k)r.setAttribute("aria-label",k)}o();var a=document.getElementById("header"),n=false;if(a&&window.MutationObserver)new MutationObserver(function(){if(n)return;n=true;requestAnimationFrame(function(){n=false;o()})}).observe(a,{childList:true,subtree:true,characterData:true});return true}var s=null;function d(){return document.body&&(document.body.classList.contains("okla-v61-locked")||l.classList.contains("okla-m-lock")||l.classList.contains("okla-ai-open"))}function v(){var t=document.body;if(!t)return;if(d()&&s===null){s=window.scrollY||window.pageYOffset||0;t.style.setProperty("position","fixed","important");t.style.setProperty("top",-s+"px","important");t.style.setProperty("left","0","important");t.style.setProperty("right","0","important");t.style.setProperty("width","100%","important")}else if(!d()&&s!==null){var r=s;s=null;["position","top","left","right","width"].forEach(function(o){t.style.removeProperty(o)});var e=l.style.scrollBehavior;l.style.scrollBehavior="auto";window.scrollTo(0,r);l.style.scrollBehavior=e}}if(window.MutationObserver){new MutationObserver(v).observe(l,{attributes:true,attributeFilter:["class"]});var b=function(){if(document.body)new MutationObserver(v).observe(document.body,{attributes:true,attributeFilter:["class"]})};if(document.body)b();else document.addEventListener("DOMContentLoaded",b,{once:true})}var m=0;function w(t){var r=t.composedPath?t.composedPath():[];for(var e=0;e<r.length;e++){var o=r[e];if(!o||o.nodeType!==1)continue;if(o===document.body||o===l)break;var a=getComputedStyle(o).overflowY;if((a==="auto"||a==="scroll")&&o.scrollHeight>o.clientHeight+1)return o}return null}document.addEventListener("touchstart",function(t){if(t.touches.length===1)m=t.touches[0].clientY},{passive:true});document.addEventListener("touchmove",function(t){if(!d()||t.touches.length!==1||!t.cancelable)return;var r=t.touches[0].clientY,e=r-m,o=w(t);m=r;if(!e)return;if(!o||e>0&&o.scrollTop<=0||e<0&&o.scrollTop+o.clientHeight>=o.scrollHeight-1)t.preventDefault()},{passive:false});var E=0,f=false;(function t(){var r=p();if(r&&!f)f=g();if((!r||!f)&&++E<40)setTimeout(t,250)})()})();
+try{/* Okla – phones: the bottom bar with the raised cart, and the Katalog / Menu panels with a fixed top
+   (okla_mobile_tabbar.css). The bar and its panel (#okla-v61-drawer) are built by okla_behavior.js and the Menu content
+   by okla_mobile_menu.js; this adds the bar's notched background, marks the cart, puts the Okla logo into the top of the
+   Katalog panel (its title moves into the content, as in Menu) and marks the item whose panel is open. */
+(function(){
+ 'use strict';
+ if(window.__oklaMobileTabbarV1)return;window.__oklaMobileTabbarV1=true;
+ var root=document.documentElement;
+
+ function decorate(){
+  var bar=document.getElementById('okla-v61-bottom');
+  if(!bar)return false;
+  if(!bar.querySelector('.okla-tb-bg')){
+   var bg=document.createElement('span');bg.className='okla-tb-bg';bg.setAttribute('aria-hidden','true');
+   bg.appendChild(document.createElement('i'));
+   bar.insertBefore(bg,bar.firstChild);
+  }
+  var cart=bar.querySelector('.okm61-bottom-action[data-okm61-kind="cart"]');
+  if(cart){
+   cart.classList.add('okla-tb-cart');
+   if(/^\/(kosik|objednavka)(\/|$)/.test(location.pathname)){
+    cart.classList.add('is-active');
+    /* the label is left alone by the text-contrast pass; its blue comes from okla_mobile_bottombar.css (so it can turn plain while a panel is open) */
+    var lab=cart.querySelector('span');if(lab)lab.__oktc=1;
+   }
+  }
+  /* "Objednávky" is the current item on the order-status page (/stav-objednavky/, served by
+     /login/?zobrazit=stav-objednavky) and on the account's order list */
+  var orders=bar.querySelector('.okm61-bottom-action[data-okm61-kind="orders"]');
+  if(orders&&!orders.classList.contains('is-active')&&(/^\/(stav-objednavky|objednavky)(\/|$)/.test(location.pathname)||/[?&]zobrazit=stav-objednavky(&|$)/.test(location.search))){
+   orders.classList.add('is-active');
+   var ol=orders.querySelector('span');if(ol){ol.__oktc=1;ol.style.setProperty('color','#0646ab','important')}
+  }
+  root.classList.add('okla-tb-on');
+  return true;
+ }
+
+ function logo(){
+  var img=document.createElement('img');img.className='okla-mm-logo';
+  img.src=(typeof window.oklaShopLogoUrl==="function"?window.oklaShopLogoUrl():"https://cdn.myshoptet.com/usr/www.okla.cz/user/logos/okla-logo-2026-upload.png");img.alt='Okla.cz';
+  return img;
+ }
+
+ /* runs after okla_behavior.js has filled the panel (its handler is on the button itself) */
+ document.addEventListener('click',function(e){
+  var btn=e.target&&e.target.closest&&e.target.closest('#okla-v61-bottom .okm61-bottom-action');
+  if(!btn)return;
+  /* by the button's kind, not its label: the label is translated on the English, Slovak and Hungarian site */
+  var kind=btn.getAttribute('data-okm61-kind');
+  if(kind!=='catalog'&&kind!=='menu')return;
+  var overlay=document.getElementById('okla-v61-drawer');if(!overlay)return;
+  var bar=document.getElementById('okla-v61-bottom');
+  [].slice.call(bar.querySelectorAll('.is-panel')).forEach(function(b){b.classList.remove('is-panel')});
+  btn.classList.add('is-panel');
+  if(kind==='catalog'){
+   var head=overlay.querySelector('.okm61-drawer-head strong'),body=overlay.querySelector('.okm61-drawer-body');
+   if(head){head.replaceChildren(logo())}
+   if(body&&!body.querySelector('.okla-tb-cats-title')){
+    var t=document.createElement('h2');t.className='okla-tb-cats-title';t.textContent='Všechny kategorie';
+    body.insertBefore(t,body.firstChild);
+   }
+  }
+ });
+ /* the item loses its mark when the panel closes */
+ function watchPanel(){
+  var overlay=document.getElementById('okla-v61-drawer');
+  if(!overlay||overlay.__oklaTb)return;overlay.__oklaTb=true;
+  new MutationObserver(function(){
+   if(overlay.classList.contains('is-open'))return;
+   var bar=document.getElementById('okla-v61-bottom');
+   if(bar)[].slice.call(bar.querySelectorAll('.is-panel')).forEach(function(b){b.classList.remove('is-panel')});
+  }).observe(overlay,{attributes:true,attributeFilter:['class']});
+ }
+ document.addEventListener('click',function(){setTimeout(watchPanel,0)},true);
+
+ /* the number of items in the cart on the round cart button (the same number as the cart badge on PC); kept up to date
+    when Shoptet refreshes its header cart after "Do košíku" */
+ function cartCount(){
+  var bar=document.getElementById('okla-v61-bottom'),cart=bar&&bar.querySelector('.okla-tb-cart');
+  if(!cart)return false;
+  var badge=cart.querySelector('.okla-tb-count');
+  if(!badge){badge=document.createElement('b');badge.className='okla-tb-count';badge.setAttribute('aria-hidden','true');badge.__oktc=1;cart.appendChild(badge)}
+  function read(){
+   var i=document.querySelector('#header a.cart-count [data-testid="headerCartCount"]')||document.querySelector('#header a.cart-count i');
+   var n=parseInt(((i&&i.textContent)||'').replace(/\D+/g,''),10)||0;
+   /* only a real change is written (see okla_bb_nav.js updateBadge: the two counts kept rewriting each other) */
+   var t=n>99?'99+':String(n),lb=n?'Košík, '+n+' ks':'Košík';
+   if(badge.textContent!==t)badge.textContent=t;if(badge.hidden!==!n)badge.hidden=!n;
+   if(cart.getAttribute('aria-label')!==lb)cart.setAttribute('aria-label',lb);
+  }
+  read();
+  var head=document.getElementById('header'),queued=false;
+  if(head&&window.MutationObserver)new MutationObserver(function(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;read()})}).observe(head,{childList:true,subtree:true,characterData:true});
+  return true;
+ }
+
+ /* While the Katalog / Menu panel or the phone search is open, the page underneath is pinned where it is (iPhones
+    ignore overflow:hidden on the page and would scroll it, or bounce it into view); on closing it is put back exactly
+    where it was. The same while the AI chat is open full-screen on a phone (html.okla-ai-open, set by the widget). */
+ var pinnedY=null;
+ function pinned(){return document.body&&(document.body.classList.contains('okla-v61-locked')||root.classList.contains('okla-m-lock')||root.classList.contains('okla-ai-open'))}
+ function pinUpdate(){
+  var b=document.body;if(!b)return;
+  if(pinned()&&pinnedY===null){
+   pinnedY=window.scrollY||window.pageYOffset||0;
+   b.style.setProperty('position','fixed','important');b.style.setProperty('top',(-pinnedY)+'px','important');
+   b.style.setProperty('left','0','important');b.style.setProperty('right','0','important');b.style.setProperty('width','100%','important');
+  }else if(!pinned()&&pinnedY!==null){
+   var y=pinnedY;pinnedY=null;
+   ['position','top','left','right','width'].forEach(function(p){b.style.removeProperty(p)});
+   var se=root.style.scrollBehavior;root.style.scrollBehavior='auto';window.scrollTo(0,y);root.style.scrollBehavior=se;
+  }
+ }
+ if(window.MutationObserver){
+  new MutationObserver(pinUpdate).observe(root,{attributes:true,attributeFilter:['class']});
+  var watchBody=function(){if(document.body)new MutationObserver(pinUpdate).observe(document.body,{attributes:true,attributeFilter:['class']})};
+  if(document.body)watchBody();else document.addEventListener('DOMContentLoaded',watchBody,{once:true});
+ }
+ /* …and while it is pinned, a finger drag never moves the whole screen: iPhones rubber-band the entire page - the
+    panel's fixed top included - when a drag starts on something that cannot scroll (the panel's top, a short list)
+    or pushes a list past its end. Such drags are stopped; a list that can still scroll that way scrolls as usual.
+    (composedPath: the AI chat's lists are inside its shadow root.) */
+ var touchY=0;
+ function scrollerFor(e){
+  var path=e.composedPath?e.composedPath():[];
+  for(var i=0;i<path.length;i++){
+   var n=path[i];if(!n||n.nodeType!==1)continue;if(n===document.body||n===root)break;
+   var oy=getComputedStyle(n).overflowY;
+   if((oy==='auto'||oy==='scroll')&&n.scrollHeight>n.clientHeight+1)return n;
+  }
+  return null;
+ }
+ document.addEventListener('touchstart',function(e){if(e.touches.length===1)touchY=e.touches[0].clientY},{passive:true});
+ document.addEventListener('touchmove',function(e){
+  if(!pinned()||e.touches.length!==1||!e.cancelable)return;
+  var y=e.touches[0].clientY,dy=y-touchY,sc=scrollerFor(e);touchY=y;
+  if(!dy)return;
+  if(!sc||(dy>0&&sc.scrollTop<=0)||(dy<0&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-1))e.preventDefault();
+ },{passive:false});
+
+ var tries=0,countDone=false;
+ function start(){var a=decorate();if(a&&!countDone)countDone=cartCount();if((!a||!countDone)&&++tries<40)setTimeout(start,250)}
+ start();
+ /* a page opened wide (a phone held sideways) and turned upright later: the bar is only built then */
+ var phone=window.matchMedia('(max-width:767px)'),turned=function(){if(phone.matches){tries=0;start()}};
+ if(phone.addEventListener)phone.addEventListener('change',turned);else if(phone.addListener)phone.addListener(turned);
+})();
 }catch(e){setTimeout(function(){throw e})}
 try{(function(){"use strict";if(window.__oklaCatDrill)return;window.__oklaCatDrill=true;function o(t,e,a){var i=document.createElement(t);if(e)i.className=e;if(a!=null)i.textContent=a;return i}function v(t){try{return new URL(t,location.origin).pathname}catch(e){return String(t||"")}}var m='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">';function p(){var t=o("span","okm61-cat-row-chevron");t.innerHTML=m+'<path d="m9 6 6 6-6 6"/></svg>';return t}function g(t,e){var a=o("div","okla-cd-sub"),i=o("div","okla-cd-sub__in"),n=o("div","okla-cd-sub__list");var c=o("a","okm61-cat-row okla-cd__all");c.href=t;c.append(o("span","okm61-cat-row-label","Zobrazit vše"),p());n.appendChild(c);var r={};e.forEach(function(d){var l=o("a","okm61-cat-row okla-cd__row");l.href=d.href;var u=o("span","okm61-category-icon okla-cd__icon"),f=o("img");f.alt="";f.decoding="async";u.appendChild(f);r[d.href]=f;l.append(u,o("span","okm61-cat-row-label",d.label),p());n.appendChild(l)});i.appendChild(n);a.appendChild(i);var s=window.oklaSubcats;if(s&&s.images)s.images(t,e).then(function(d){Object.keys(r).forEach(function(l){var u=d&&d[l];if(u)r[l].src=u;else r[l].parentNode.classList.add("is-empty")})}).catch(function(){});return a}function k(t,e){var a=t.nextElementSibling;if(!a||!a.classList.contains("okla-cd-sub"))return;t.classList.toggle("is-expanded",e);t.setAttribute("aria-expanded",e?"true":"false");a.classList.toggle("is-open",e)}function b(t,e,a){var i=t.parentNode;var n=t.nextElementSibling;if(!n||!n.classList.contains("okla-cd-sub")){n=g(e,a);t.after(n);void n.offsetHeight}var c=!t.classList.contains("is-expanded");[].slice.call(i.querySelectorAll(":scope > .okm61-cat-row.is-expanded")).forEach(function(r){if(r!==t)k(r,false)});k(t,c);if(c)setTimeout(function(){var r=t.getBoundingClientRect(),s=t.closest(".okm61-drawer-body")||t.closest(".okm61-drawer-panel");if(s&&r.top<s.getBoundingClientRect().top+8)t.scrollIntoView({block:"start",behavior:"smooth"})},40)}document.addEventListener("click",function(t){if(t.button>0||t.ctrlKey||t.metaKey||t.shiftKey)return;var e=t.target.closest&&t.target.closest("#okla-v61-drawer:not(.okla-mm-open) .okm61-drawer-body>.okm61-drawer-list>.okm61-cat-row");if(!e)return;var a=window.oklaSubcats;if(!a||!a.list)return;var i=v(e.getAttribute("href")),n=a.list(i);if(!n||!n.length)return;t.preventDefault();t.stopPropagation();b(e,i,n)},true)})();
 }catch(e){setTimeout(function(){throw e})}

@@ -50,6 +50,9 @@
   if(t){t.classList.add('is-active');var l=t.querySelector('span');if(l)l.__oktc=1}
   return ok&&!!t;
  }
- var n=0;(function loop(){if(!run()&&++n<40)setTimeout(loop,150)})();
+ var n=0;function loop(){if(!run()&&++n<40)setTimeout(loop,150)}
+ loop();
+ function turned(){if(PHONE.matches){n=0;loop()}} /* turned upright after loading: the bar is built only then */
+ if(PHONE.addEventListener)PHONE.addEventListener('change',turned);else if(PHONE.addListener)PHONE.addListener(turned);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});
 })();

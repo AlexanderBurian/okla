@@ -25,7 +25,6 @@ html body :is(.products .product,.okla-cards>.product,.okla-slider-track>.produc
 
 /* the sorting pills over the product list: more room above and below them */
 html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){margin-bottom:28px!important}
-@media(min-width:768px){html body.type-category #content .category-content-wrapper:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){margin-top:44px!important}}
 @media(max-width:767px){html body.type-category #content .category-header:not(#oun-a#oun-b#oun-c#oun-d#oun-e#oun-f#oun-g#oun-h#oun-i#oun-j#oun-k#oun-l){margin-top:12px!important;margin-bottom:22px!important}}
 
 /* the footer: on phones a very light grey ground; on PC the strip under its line (the copyright) very light grey */

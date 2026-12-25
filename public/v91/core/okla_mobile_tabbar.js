@@ -139,5 +139,9 @@
  },{passive:false});
 
  var tries=0,countDone=false;
- (function start(){var a=decorate();if(a&&!countDone)countDone=cartCount();if((!a||!countDone)&&++tries<40)setTimeout(start,250)})();
+ function start(){var a=decorate();if(a&&!countDone)countDone=cartCount();if((!a||!countDone)&&++tries<40)setTimeout(start,250)}
+ start();
+ /* a page opened wide (a phone held sideways) and turned upright later: the bar is only built then */
+ var phone=window.matchMedia('(max-width:767px)'),turned=function(){if(phone.matches){tries=0;start()}};
+ if(phone.addEventListener)phone.addEventListener('change',turned);else if(phone.addListener)phone.addListener(turned);
 })();

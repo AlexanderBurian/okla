@@ -109,8 +109,7 @@ html.okla-header-reference body #header .header-top>.navigation-buttons>.okla-mo
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-locale>.okla-lang-flag,
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>.okla-header-locale>.okla-header-flagicon{
     width:28px!important;height:28px!important;display:block!important;
-    border:0!important;border-radius:50%!important;box-shadow:none!important;
-    flex:0 0 28px!important;
+    border:0!important;border-radius:50%!important;
   }
   html.okla-header-reference body #header .header-top .navigation-buttons>.okla-exact-header>a.cart-count{
     border:0!important;border-radius:0!important;
@@ -193,8 +192,6 @@ html.okla-header-reference body #header .header-top>.navigation-buttons>.okla-mo
     box-sizing:border-box!important;
   }
   html.okla-header-reference body #header .header-top > .site-name-wrapper {
-    width:100%!important;
-    max-width:190px!important;
     min-height:54px!important;
     display:flex!important;
     align-items:center!important;
@@ -209,12 +206,6 @@ html.okla-header-reference body #header .header-top>.navigation-buttons>.okla-mo
     padding:0!important;
   }
   html.okla-header-reference body #header .header-top > .site-name-wrapper img {
-    display:block!important;
-    height:auto!important;
-    width:auto!important;
-    max-width:100%!important;
-    max-height:54px!important;
-    object-fit:contain!important;
     margin:0!important;
   }
   /* Search consumes ALL remaining horizontal space between logo and controls. */

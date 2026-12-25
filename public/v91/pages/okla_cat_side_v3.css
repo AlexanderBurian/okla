@@ -1,11 +1,11 @@
-/* Okla – the category menu on the left (PC), kept plain: the main categories are full-width square rows with their photo,
+/* Okla – the category menu on the left (PC and tablets, from 768 px), kept plain: the main categories are full-width square rows with their photo,
    the open one only turns blue, and its subcategories are a simple indented text list (no pictures) whose current item
    sits on the shop's light grey with blue text. Colours are the shop's own (navy text, blue, #eef0f3 grey).
    It only restyles what okla_cat_photos / okla_side_menu already built.
    The rules sit in a cascade layer: an !important declaration in a layer beats every unlayered !important one, so the
    older sidebar rules (some with selectors of 100+ ids) need no counter-weight here. */
 @layer okla-side-v3{
-@media(min-width:992px){
+@media(min-width:768px){
  html body .sidebar-left .box-categories{padding:4px 0 10px!important;background:transparent!important}
 
  /* heading: plain words, no icon, no grey bar */
@@ -50,7 +50,13 @@
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::before,
  html body .sidebar-left .box-categories #categories>.categories>ul>li>a::after{content:none!important;display:none!important}
  html body .sidebar-left .box-categories #categories>.categories>ul>li.active>a{background:var(--oks-grey,#eef0f3)!important;color:#0859d8!important;font-weight:600!important}
- html body .sidebar-left .box-categories #categories .okla-side-sub__img{display:none!important}
+}
+/* tablets: no desktop scale there, so the same menu in the sizes PC shows on the screen, with room for the listing */
+@media(min-width:768px) and (max-width:991px){
+ html body .sidebar-left .box-categories{border-bottom:1px solid #dadada!important}
+ html body .sidebar-left .box-categories .pageElement__heading{padding:4px 0 6px!important;font-size:15px!important}
+ html body .sidebar-left .box-categories #categories>.categories>.topic>a{width:auto!important;padding:5px 0!important;font-size:15px!important}
+ html body .sidebar-left .box-categories #categories>.categories>ul>li>a{padding:6px 8px 6px 60px!important;font-size:14px!important}
 }
 }
 

@@ -208,16 +208,6 @@ html.okla-acc-polished body .okla-acc-nav__link:hover{
   outline:0!important;
   box-shadow:none!important;
 }
-html.okla-acc-polished body .okla-acc-nav__head,
-html.okla-acc-polished body .okla-acc-nav__head:is(:hover,:focus,:active){
-  border-radius:0!important;
-  background:transparent!important;
-  outline:0!important;
-  box-shadow:none!important;
-  filter:none!important;
-  cursor:default!important;
-  pointer-events:none!important;
-}
 html body .okla-acc-confirm__cancel:is(:hover,:active,:focus){
   border-color:#cfd9e3!important;
   background:#fff!important;
@@ -328,13 +318,8 @@ html body.type-index #content .homepage-group-title.okla-slider-heading .okla-se
     justify-self:start!important;
   }
   html.okla-header-template103:not(.okla-desktop-sticky) body #header#header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account:is(:hover,:focus,:active){
-    border-color:transparent!important;
-    background:transparent!important;
-    background-image:none!important;
     outline:0!important;
-    box-shadow:none!important;
     filter:none!important;
-    transform:none!important;
   }
   html.okla-header-reference:not(.okla-header-template103):not(.okla-desktop-sticky) body #header#header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account,
   html.okla-header-reference:not(.okla-header-template103):not(.okla-desktop-sticky) body #header#header .header-top .navigation-buttons>.okla-exact-header>.okla-header-account:is(:hover,:focus,:active){

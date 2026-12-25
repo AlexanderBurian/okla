@@ -334,10 +334,6 @@ html body #content .votes-wrap .ok97-vote-cons li::before{background:#d6243a url
    (#content-wrapper, overflow hidden) cuts it at its own edges. The description wrappers stop clipping for that. */
 html body #content #description .basic-description,
 html body #content #description .okla-rich{overflow:visible!important}
-html body #content #description :is(.okla-feature-section,.okla-usecase-band--gray){
-  border-radius:0!important;box-shadow:0 0 0 100vmax var(--oks-grey,#eef0f3)!important;clip-path:inset(0 -100vmax)!important;
-}
-html body #content-wrapper:has(#description .okla-usecase-band--gray, #description .okla-feature-section){overflow:hidden!important}
 
 /* ===== option A: a pill switch - a grey rounded track, the open section a white pill with blue text; no rounded
    folder tabs and no line under them (phones: the track across the whole width, three equal parts) ===== */
@@ -428,6 +424,8 @@ html body #content#content .okla-ptabs:not(#okt1#okt2#okt3#okt4#okt5#okt6#okt7#o
    The tabs above are for tablets only. On PC every section (popis, parametry, hodnocení, značka, časté dotazy) is its
    own white island with its name on top, in the left column, the width of the gallery island; the right column, under
    the buy box, holds a card with the product, its price and "Do košíku" that stays in view (okla_detail_tabs.js). */
+/* the PC-only button, left in the page when the window is narrowed or the tablet turned */
+@media(max-width:991px){html body #content .okla-sec-more{display:none!important}}
 html body #content .okla-prail{display:none}
 @media(min-width:992px){
 html body #content#content .okla-ptabs.okla-psecs:not(#ops1#ops2#ops3#ops4#ops5#ops6){display:block!important;margin:16px 0 0!important;padding:0!important;width:auto!important;background:transparent!important;border:0!important;box-shadow:none!important}

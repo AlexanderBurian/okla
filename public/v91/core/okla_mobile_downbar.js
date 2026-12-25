@@ -21,8 +21,13 @@
  function attach(){
   var bar=document.getElementById('okla-v61-bottom');if(!bar)return false;
   draw(bar);
+  if(bar.__oklaDownbar)return true;bar.__oklaDownbar=true;
   try{new MutationObserver(function(){draw(bar)}).observe(bar,{childList:true,subtree:true})}catch(e){}
   return true;
  }
- var n=0;(function tick(){if(attach())return;if(++n<40)setTimeout(tick,250)})();
+ var n=0;function tick(){if(attach())return;if(++n<40)setTimeout(tick,250)}
+ tick();
+ /* the bar is built only when a page opened wide is turned upright */
+ var phone=window.matchMedia('(max-width:767px)'),turned=function(){if(phone.matches){n=0;tick()}};
+ if(phone.addEventListener)phone.addEventListener('change',turned);else if(phone.addListener)phone.addListener(turned);
 })();

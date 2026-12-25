@@ -16,11 +16,6 @@ html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda
 
 /* the stock panel: a quiet grey panel - the stock in bold green, below it one line of two plain links */
 html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__stock{position:relative!important;display:block!important;}
-html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__link{display:inline-flex!important;align-items:center!important;gap:7px!important;color:var(--dz-navy)!important;font:400 13.5px/1.3 "Open Sans",Arial,sans-serif!important;text-decoration:none!important}
-html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__link+.okla-dpage__link{margin-left:14px!important;padding-left:14px!important;border-left:1px solid #cdd2da!important}
-html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__link span{text-decoration:underline!important;text-decoration-color:#9aa6b5!important;text-underline-offset:3px!important}
-html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__link:hover span{text-decoration-color:currentColor!important}
-html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__link :is(svg,.okla-picto){flex:0 0 17px!important;width:17px!important;height:17px!important;color:currentColor!important;overflow:visible!important}
 
 /* the buying row: one rounded stepper the height of the cart button - green ends that stay green in every state
    (only a shade darker on hover / press), a pale green middle with the amount in navy */
@@ -87,7 +82,6 @@ html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda
 html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .ok86-description-link a:not(#oxr-a#oxr-b#oxr-c#oxr-d#oxr-e#oxr-f#oxr-g#oxr-h):hover{color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important}
 /* the grey stock block: its lines centred, no pictograms (the user's wish: plain text in the middle) */
 html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__stock:not(#osc-a#osc-b#osc-c#osc-d#osc-e#osc-f#osc-g#osc-h#osc-i#osc-j){text-align:center!important}
-html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__stock:not(#osc-a#osc-b#osc-c#osc-d#osc-e#osc-f#osc-g#osc-h#osc-i#osc-j) .okla-dpage__link{gap:0!important}
 html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__stock:not(#osc-a#osc-b#osc-c#osc-d#osc-e#osc-f#osc-g#osc-h#osc-i#osc-j) :is(svg,.okla-picto){display:none!important}
 /* the stock block clean on white (no grey, no wash): white with a hairline frame, the same in every stock state */
 html body #content#content .p-info-wrapper.okla-dpage:not(#oda-a#oda-b#oda-c#oda-d#oda-e#oda-f#oda-g#oda-h#oda-i#oda-j) .okla-dpage__stock:not(#osc-a#osc-b#osc-c#osc-d#osc-e#osc-f#osc-g#osc-h#osc-i#osc-j){background:#fff!important;border:1px solid #e6ebf2!important;border-radius:8px!important;box-shadow:none!important}

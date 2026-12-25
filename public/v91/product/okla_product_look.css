@@ -47,11 +47,6 @@ html body.ok89-detail :is(#product-detail-form .add-to-cart-button,.p-info-wrapp
 html body.ok89-detail :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn,.okla-m-buybar__btn,.p-info-wrapper .quantity :is(button.increase,button.decrease)):not(:disabled):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20):is(:hover,:focus-visible,:active){background:var(--okla-attn-hover)!important;background-color:var(--okla-attn-hover)!important;border-color:var(--okla-attn-hover)!important}
 html body.ok89-detail :is(#product-detail-form .add-to-cart-button,.p-info-wrapper .add-to-cart-button,.okla-dbb__btn,.okla-m-buybar__btn):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){font-weight:700!important}
 
-/* ---------- the reference price boxes ---------- */
-html body.ok89-detail #content .okla-pb .p-final-price-wrapper:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){display:flex!important;flex-direction:column!important;align-items:center!important;gap:2px!important;margin:0!important;padding:6px 16px 8px!important;border-radius:0 0 4px 4px!important;text-align:center!important}
-html body.ok89-detail #content .okla-pb .p-final-price-wrapper :is(.price-final,.price-final-holder):not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20){font-size:28px!important;line-height:32px!important;font-weight:700!important;font-variation-settings:normal!important;white-space:nowrap!important}
-html body.ok89-detail #content .okla-pb .p-final-price-wrapper .price-measure:not(#oal1#oal2#oal3#oal4#oal5#oal6#oal7#oal8#oal9#oal10#oal11#oal12#oal13#oal14#oal15#oal16#oal17#oal18#oal19#oal20):empty{display:none!important}
-
 /* ---------- the desktop buy bar: tabs on the left, the product on the right (the reference) ---------- */
 @media(min-width:992px){
   html body .okla-dbb .okla-dbb__inner{gap:16px}

@@ -66,8 +66,6 @@
   /* the hero and the category circles: one island */
   html body.type-index #content#content>.banners-row:not(#okis-a#okis-b#okis-c#okis-d){border-radius:var(--okla-r,16px) var(--okla-r,16px) 0 0!important;padding-bottom:4px!important}
   html body.type-index #content#content>.banners-row+#okla-cat-circles:not(#okis-a#okis-b#okis-c#okis-d){border-top:0!important;border-radius:0 0 var(--okla-r,16px) var(--okla-r,16px)!important}
-  /* the side art's hand ends at the content's edge (no piece of it showing between the islands) */
-  html body .okla-side-art--left:not(#okis-a){overflow:hidden!important}
 
   /* sign-in and registration have no menu, only the logo just above the card (okla_auth_pages.css): no gap above the card */
   html:not(.okla-os-login-combo) body:is(.in-login,.in-registrace) #content-wrapper.content-wrapper:not(#okis-a#okis-b#okis-c){margin-top:0!important}

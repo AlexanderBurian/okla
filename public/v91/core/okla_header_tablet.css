@@ -5,7 +5,7 @@
    cart and the menu button; the menu opens Shoptet's own category list as a white panel under the button. */
 @media(min-width:768px) and (max-width:991px){
  html body #header#header .header-top{grid-template-columns:auto minmax(0,1fr) auto!important}
- html body #header#header .header-top .navigation-buttons{flex-wrap:nowrap!important;width:auto!important;align-items:center!important;gap:2px!important;margin-left:10px!important}
+ html body #header#header .header-top .navigation-buttons{flex-wrap:nowrap!important;width:max-content!important;max-width:none!important;align-items:center!important;gap:2px!important;margin-left:10px!important}
  html body #header#header .navigation-buttons .responsive-tools{position:static!important;display:flex!important;order:3!important;margin:0!important}
  html body #header#header .responsive-tools>a.toggle-window[data-target=search],
  html body #header#header .responsive-tools>a.toggle-window[data-target=login]{display:none!important}
@@ -14,6 +14,8 @@
  html body #header#header .navigation-buttons>a.cart-count::before{display:none!important}
  html body #header#header .navigation-buttons>a.cart-count .okla-cart-symbol{position:static!important;margin:0!important}
  html body #header#header .menu-helper{display:none!important}
+ /* the flag keeps the PC size, also after a wide window is narrowed or a tablet is turned */
+ html body #header#header#header .navigation-buttons .okla-header-locale>svg{flex:0 0 28px!important;width:28px!important;height:28px!important;min-width:28px!important;max-width:28px!important;min-height:28px!important;max-height:28px!important;margin:0!important}
  html body #header#header #formSearchForm button .okla-search-vector{display:none!important}
 
  /* the menu: Shoptet's category list as a panel under the menu button */

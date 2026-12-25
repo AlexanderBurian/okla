@@ -92,7 +92,6 @@ html body.ordering-process select{
 html body.ordering-process .order-icon .okla-h-icon{display:none!important}
 html body.ordering-process .order-icon{padding-left:0!important}
 
-
 /* A simple footer action row; global Okla blue remains the CTA colour. */
 html body.ordering-process #content#content .okla-step-nav{
   margin-top:24px!important;padding:20px 0!important;border-top:1px solid #e6ebf2!important
@@ -477,7 +476,6 @@ html body.in-kosik #content#content .cart-inner>.okla-step-nav .okla-ref-total{d
 html body.in-kosik #content#content .cart-inner>.okla-step-nav.is-stuck .okla-ref-total{
   justify-items:end!important;row-gap:1px!important;margin:0 18px 0 auto!important;padding:0!important;
 }
-html body.in-kosik #content#content .okla-step-nav .okla-ref-total :is(.okla-ref-total__net-label,.okla-ref-total__net-value){display:none!important}
 html body.in-kosik #content#content .okla-step-nav .okla-ref-total__label{color:#46556a!important;font:400 13px/1.2 "Open Sans",Arial,sans-serif!important}
 html body.in-kosik #content#content .okla-step-nav .okla-ref-total__value{color:var(--oks-blue,#0859d8)!important;-webkit-text-fill-color:var(--oks-blue,#0859d8)!important;font:800 22px/1.1 "Open Sans",Arial,sans-serif!important}
 html body.in-kosik #content#content .okla-step-nav .next-step{display:flex!important;align-items:center!important;justify-content:space-between!important}

@@ -49,41 +49,6 @@ html body .okla-os-badge.is-delivered:before{background:#27a052}
 html body .okla-os-badge.is-cancelled{background:#fdeaec;color:#c0344a;border-color:#f5c6ce}
 html body .okla-os-badge.is-cancelled:before{background:#e0112b}
 
-/* ---- Timeline (retail-style stepper) ---- */
-html body .okla-os-steps{
-  list-style:none;margin:0;padding:6px 0 2px;
-  display:flex;align-items:flex-start;
-}
-html body .okla-os-step{
-  position:relative;flex:1 1 0;min-width:0;
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
-  padding:0 6px;
-}
-/* connector line between dots */
-html body .okla-os-step:before{
-  content:"";position:absolute;top:21px;left:-50%;right:50%;height:3px;border-radius:4px;
-  background:#e6ebf2;z-index:0;
-}
-html body .okla-os-step:first-child:before{display:none}
-html body .okla-os-step.is-done:before,
-html body .okla-os-step.is-active:before{background:var(--oks-blue,#0859d8)}
-html body .okla-os-step__dot{
-  position:relative;z-index:1;
-  width:44px;height:44px;border-radius:50%;flex:none;
-  display:grid;place-items:center;
-  background:#fff;border:2px solid #e6ebf2;color:#9aa6b5;
-  transition:none;
-}
-html body .okla-os-step__dot svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-html body .okla-os-step.is-done .okla-os-step__dot{background:var(--oks-blue,#0859d8);border-color:var(--oks-blue,#0859d8);color:#fff}
-html body .okla-os-step.is-active .okla-os-step__dot{
-  border-color:var(--oks-blue,#0859d8);color:var(--oks-blue,#0859d8);
-  box-shadow:0 0 0 5px rgba(8,85,208,.16);
-}
-html body .okla-os-step__info{display:flex;flex-direction:column;align-items:center;gap:3px}
-html body .okla-os-step__label{font-size:13.5px;font-weight:700;color:#0b2540;line-height:1.25}
-html body .okla-os-step.is-upcoming .okla-os-step__label{color:#8995a5;font-weight:600}
-
 /* ---- Tracking row ---- */
 html body .okla-os-track{
   display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;
@@ -100,17 +65,7 @@ html body .okla-os-track__btn svg{width:18px;height:18px;fill:none;stroke:curren
 html body .okla-os-track__note{font-size:13px;color:#66758a}
 html body .okla-os-track__note b{color:#0b2540;font-weight:700}
 
-/* ---- Reklamace shortcut under the timeline ---- */
-html body .okla-os-rk{margin:16px 2px 0;text-align:center}
-html body .okla-os-rk__link{
-  display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--oks-blue,#0859d8);text-decoration:none;
-}
-html body .okla-os-rk__link:hover{text-decoration:underline}
-html body .okla-os-rk__link svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
 /* ---- Empty / help note ---- */
-
-
 
 /* ---- Mobile: vertical timeline ---- */
 @media(max-width:720px){
@@ -118,20 +73,6 @@ html body .okla-os-rk__link svg{width:15px;height:15px;fill:none;stroke:currentC
   html body .okla-os-card{padding:20px 18px}
   html body .okla-os-head{margin-bottom:22px;padding:14px 16px}
   html body .okla-os-head__num{font-size:18px}
-  html body .okla-os-steps{flex-direction:column;align-items:stretch;gap:0}
-  html body .okla-os-step{
-    flex-direction:row;align-items:flex-start;text-align:left;gap:14px;
-    padding:0 0 22px;
-  }
-  html body .okla-os-step:last-child{padding-bottom:0}
-  /* vertical connector */
-  html body .okla-os-step:before{
-    content:"";top:44px;bottom:-2px;left:21px;right:auto;width:3px;height:auto;
-  }
-  html body .okla-os-step:first-child:before{display:block}
-  html body .okla-os-step:last-child:before{display:none}
-  html body .okla-os-step__info{align-items:flex-start;padding-top:9px}
-  html body .okla-os-step__label{font-size:14px}
 }
 
 /* ---- Lookup form (enter parcel number + ZIP) ---- */
@@ -298,7 +239,6 @@ html:not(.okla-os-login-combo) body #content .okla-os-head__label:not(#_a#_b#_c#
 html:not(.okla-os-login-combo) body #content .okla-os-head__num:not(#_a#_b#_c#_d){font-size:26px!important;color:#1d1d1f!important}
 html:not(.okla-os-login-combo) body #content .okla-os-head__date:not(#_a#_b#_c#_d){font-size:15px!important;color:#4d4d4d!important}
 html:not(.okla-os-login-combo) body #content .okla-os-badge:not(#_a#_b#_c#_d){border:0!important;height:38px!important;padding:0 18px!important;font-size:15px!important;background:#fff!important}
-
 
 html:not(.okla-os-login-combo) body #content .okla-os-track:not(#_a#_b#_c#_d){border:0!important;margin:36px 0 0!important;padding:0!important;gap:14px 20px!important}
 html:not(.okla-os-login-combo) body #content .okla-os-track__btn:not(#_a#_b#_c#_d){height:52px!important;padding:0 26px!important;font-size:16px!important;border:0!important}

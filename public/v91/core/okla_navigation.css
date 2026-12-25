@@ -33,11 +33,6 @@ html body #header .header-top{margin-left:-20px!important;margin-right:-20px!imp
 }
 /* Left sidebar (categories, payments, top 10): shrunk 15% towards the left edge with zoom, so every size scales together and no line wraps differently. Desktop only. */
 
-/* Left sidebar categories: more vertical space per item (padding 8 px -> 12 px top and bottom, pitch +8 px). Desktop only. */
-@media(min-width:992px){
-html body #content-wrapper aside.sidebar.sidebar-left .topic>a{padding-top:12px!important;padding-bottom:12px!important}
-}
-
 /* Drobečková navigace: stejný vzhled na všech stránkách (jako na produktu): řádek 40 px, šedé odkazy 14 px. */
 html body .breadcrumbs,html body.ok89-detail .breadcrumbs{min-height:39px!important;padding:0!important;border-bottom:0!important}
 html body .breadcrumbs a,html body.ok89-detail .breadcrumbs a,html body .breadcrumbs [data-testid="breadcrumbsLastLevel"],html body .breadcrumbs [data-testid="breadcrumbsLastLevel"] [itemprop="name"]{color:#777777!important;font:400 14px/1.4 "Open Sans",Arial,sans-serif!important}

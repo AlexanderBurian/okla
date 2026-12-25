@@ -58,8 +58,8 @@
 }
 /* "Kategorie": the bar in our grey (it was navy), its text and list icon navy */
 @media(min-width:992px){
-  html body.type-category #content-wrapper aside.sidebar-left .sidebar-inner>.box.box-categories .pageElement__heading:not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n){border-bottom:1px solid var(--oks-line,#e6ebf2)!important;color:#262f38!important;-webkit-text-fill-color:#262f38!important;box-sizing:border-box!important}
-  html body.type-category #content-wrapper aside.sidebar-left .sidebar-inner>.box.box-categories .pageElement__heading:not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n) *{color:#262f38!important;-webkit-text-fill-color:#262f38!important}
+  html body.type-category #content-wrapper aside.sidebar-left .sidebar-inner>.box.box-categories .pageElement__heading:not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n){-webkit-text-fill-color:#262f38!important;box-sizing:border-box!important}
+  html body.type-category #content-wrapper aside.sidebar-left .sidebar-inner>.box.box-categories .pageElement__heading:not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n) *{-webkit-text-fill-color:#262f38!important}
   html body.type-category #content-wrapper aside.sidebar-left .sidebar-inner>.box.box-categories h3.pageElement__heading:not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n)::before{background-color:#262f38!important}
 }
 /* the categories list: the photos' own white backgrounds take the column's grey */
@@ -92,7 +92,6 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   #okla-facets input.okla-fac-range__in:focus-visible::-moz-range-thumb{outline:2px solid #0094e7;outline-offset:2px}
 }
 
-
 /* 2026-12-13 - the column's filters and help links redrawn in Okla's own look (the logo blue #0859d8, white cards on
    the grey column, squarer corners) instead of the light blue lists. Since 2026-12-21 (owner): no lines and no outlines -
    the column is a white island, the sections are parted by space only, quick tags and price fields are light grey. */
@@ -119,8 +118,7 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets form.okla-fac-price{gap:6px!important;margin:0 0 4px!important}
   html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets form.okla-fac-price input{height:36px!important;padding:0 10px!important;border:1px solid transparent!important;border-radius:6px!important;background:var(--oks-paper,#edf0f3)!important;color:#1d2733!important;-webkit-text-fill-color:#1d2733!important}
   html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets form.okla-fac-price input:focus{border-color:#0859d8!important;box-shadow:inset 0 0 0 1px #0859d8!important;background:#fff!important}
-  html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets button.okla-fac-price__go,html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets button.okla-fac-price__go:is(:hover,:active,:focus){height:36px!important;padding:0 12px!important;border:0!important;border-radius:6px!important;background:#0859d8!important;background-image:none!important;box-shadow:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font:700 13px/1 "Open Sans",Arial,sans-serif!important;filter:none!important}
-  html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets button.okla-fac-price__go:hover{background:#0751c6!important}
+  html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets button.okla-fac-price__go,html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets button.okla-fac-price__go:is(:hover,:active,:focus){box-shadow:none!important;font:700 13px/1 "Open Sans",Arial,sans-serif!important;filter:none!important}
   html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets .okla-fac-range{margin:4px 8px 14px!important}
   html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets .okla-fac-range__track{background:#e6ebf2!important}
   html body.type-category:not(#ocf1#ocf2#ocf3#ocf4#ocf5#ocf6#ocf7#ocf8#ocf9#ocf10#ocf11#ocf12#ocf13#ocf14#ocf15#ocf16#ocf17#ocf18#ocf19#ocf20#ocf21#ocf22#ocf23#ocf24#ocf25#ocf26#ocf27#ocf28#ocf29#ocf30) #content-wrapper aside.sidebar-left #okla-facets .okla-fac-range__fill{background:#0859d8!important}
@@ -179,21 +177,6 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
  }
 }
 
-/* 2026-12-20 - tablets (768-991 px), the left column's category list: the PC rules above start at 992 px, so here the
-   shop's own ones showed - most names 6 px in light blue, the chosen category on a blue-grey band with a blue stripe
-   on its left that ran past the column's edge. Now every name 14 px in the text colour; the chosen one (and a hovered
-   one) on a neutral grey, rounded, inside the column; no stripe. */
-@layer okla-cat-tablet{
- @media(min-width:768px) and (max-width:991px){
-  html body #content-wrapper aside.sidebar-left #categories .topic>a{display:flex!important;align-items:center!important;gap:12px!important;width:auto!important;margin:0!important;padding:6px 10px!important;border:0!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important;color:#1d2433!important;-webkit-text-fill-color:#1d2433!important;text-decoration:none!important}
-  html body #content-wrapper aside.sidebar-left #categories .topic>a::before,html body #content-wrapper aside.sidebar-left #categories .topic>a::after{content:none!important;display:none!important}
-  html body #content-wrapper aside.sidebar-left #categories .categories{margin-left:0!important;margin-right:0!important}
-  html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-label{flex:1 1 auto!important;min-width:0!important;color:#1d2433!important;-webkit-text-fill-color:#1d2433!important;font:400 14px/1.3 "Open Sans",Arial,sans-serif!important}
-  html body #content-wrapper aside.sidebar-left #categories .topic.active>a{background:var(--oks-grey,#eef0f3)!important;box-shadow:none!important}
-  html body #content-wrapper aside.sidebar-left #categories .topic.active>a .okla-cat-label{font-weight:600!important}
- }
-}
-
 /* 2026-12-20 - PC (992 px and up), the left column's category list: the pictures were 30 px (with the page's zoom
    barely 18 px on screen) - now 48 px (in the column's own layer, okla-side-v3, whose 30 px rules come first), each whole in its square, the rows a little taller to match */
 @layer okla-side-v3{
@@ -202,13 +185,5 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
   html body #content-wrapper aside.sidebar-left #categories .topic>a .okla-cat-photo-wrap{display:flex!important;align-items:center!important;justify-content:center!important;width:60px!important;height:60px!important;overflow:hidden!important}
   html body #content-wrapper aside.sidebar-left #categories .topic>a img.okla-cat-photo{width:100%!important;height:100%!important;max-width:60px!important;max-height:60px!important;object-fit:contain!important}
   html body #content-wrapper aside.sidebar-left #categories .topic>a{min-height:68px!important;gap:12px!important}
- }
-}
-
-/* 2026-12-20 - PC, the left column's subcategory rows (a category opened in it): the grey under a hovered row runs
-   the column's full width with square corners, not as a rounded patch */
-@layer okla-side-v3{
- @media(min-width:992px){
-  html body #content-wrapper aside.sidebar-left #categories ul.okla-side-subs>li>a.okla-side-sub{display:flex!important;width:auto!important;margin-left:0!important;margin-right:0!important;border-radius:0!important}
  }
 }
