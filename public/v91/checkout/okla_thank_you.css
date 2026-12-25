@@ -78,7 +78,7 @@ html.okla-ty-page body :is(#content,.okla-co) a.okla-ty__help svg.okla-ty__helpi
 /* PC: split like the order steps (okla_thank_you.js builds the .okla-co shell, its look is okla_checkout_split.css) -
    the thank-you column on the white left under the logo, on the left like the steps' form; delivery, payment and
    total are in the summary on the right, so the left does not repeat them */
-@media(min-width:992px){
+@media(min-width:768px){
   html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty:not(#okla-ty-a#okla-ty-b#okla-ty-c#okla-ty-d#okla-ty-e#okla-ty-f#okla-ty-g#okla-ty-h#okla-ty-i#okla-ty-j#okla-ty-k#okla-ty-l){align-items:flex-start;max-width:none;margin:0;padding:36px 0 0;text-align:left}
   html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty h1.okla-ty__title{font-size:24px!important;text-align:left!important}
   html.okla-ty-page.okla-co-on body :is(#content,.okla-co).okla-co--ty .okla-ty__lead{margin:0 0 8px!important}

@@ -158,13 +158,21 @@
    }
   });
   document.documentElement.classList.add('okla-ty-page');
-  if(PC&&PC.matches)split(sec,s,rows,{ship:ship,payName:payName,total:total});
+  /* the split page from 768 px; when the width crosses that (a phone turned round), the column goes there and back */
+  var home=document.createComment('okla-ty');sec.parentNode.insertBefore(home,sec);
+  var lay=function(){
+   var co=document.querySelector('.okla-co--ty'),wide=!!(PC&&PC.matches);
+   if(wide===!!co)return;
+   if(wide){split(sec,s,rows,{ship:ship,payName:payName,total:total});return}
+   home.parentNode.insertBefore(sec,home.nextSibling);co.remove();document.documentElement.classList.remove('okla-co-on');
+  };
+  lay();if(PC&&PC.addEventListener)PC.addEventListener('change',lay);
   if(pay)drawQr(sec.querySelector('.okla-ty__qr'));
   sec.addEventListener('click',copyClick);
  }
- /* PC: the page split like the order steps (the same .okla-co shell and look as okla_checkout_split.js / .css) - the
+ /* PC and tablets: the page split like the order steps (the same .okla-co shell and look as okla_checkout_split.js / .css) - the
     white left half holds the logo and the thank-you column, the grey right half the ordered products and the totals */
- var PC=window.matchMedia?window.matchMedia('(min-width:992px)'):null;
+ var PC=window.matchMedia?window.matchMedia('(min-width:768px)'):null;
  function itemsFromTables(){
   var out=[];
   [].forEach.call(document.querySelectorAll('#content table'),function(t){

@@ -2,11 +2,30 @@
    own, laid out like a classic one-page checkout: the white left half holds the Okla.cz logo, the step trail, the shop's
    own form (moved here whole, so every radio, the pickup-point widget and the validation work as before) and the shop's
    own "Pokračovat" / "Objednat" button; the grey right half is a summary built from the shop's recapitulation (and
-   rebuilt whenever the shop updates it). Nothing is submitted or changed by this script. Phones keep their layout. */
+   rebuilt whenever the shop updates it). Nothing is submitted or changed by this script. Phones keep their layout.
+   Tablets get the PC layout too (from 768 px), so turning one round changes nothing. Between a phone's width and a
+   tablet's (a phone turned round, a window made narrower) everything moved is put back where it was and the other
+   layout is built from it, without a reload - what the customer has typed or chosen stays (2026-12-25). */
 (function(){
  'use strict';
  if(window.__oklaCoSplit)return;window.__oklaCoSplit=true;
- var PC=window.matchMedia?window.matchMedia('(min-width:992px)'):null;
+ var PC=window.matchMedia?window.matchMedia('(min-width:768px)'):null;
+ /* everything a layout does to the shop's page, so it can be taken back (undoAll) */
+ var undo=[];
+ function put(node,parent,ref){
+  var mark=document.createComment('okla-co');node.parentNode.insertBefore(mark,node);parent.insertBefore(node,ref||null);
+  undo.push(function(){
+   /* the shop may have swapped its cart block for a fresh one meanwhile */
+   var n=node.id==='cart-wrapper'?(document.getElementById('cart-wrapper')||node):node;
+   if(mark.parentNode)mark.parentNode.replaceChild(n,mark);
+  });
+ }
+ function add(node,parent,ref){parent.insertBefore(node,ref||null);undo.push(function(){node.remove()})}
+ function cls(el,c){if(el.classList.contains(c))return;el.classList.add(c);undo.push(function(){el.classList.remove(c)})}
+ function text(el,t){var was=el.textContent;el.textContent=t;undo.push(function(){el.textContent=was})}
+ function styled(el){var was=el.getAttribute('style');undo.push(function(){if(was===null)el.removeAttribute('style');else el.setAttribute('style',was)});return el}
+ function watch(fn,node,opts){var o=new MutationObserver(fn);o.observe(node,opts);undo.push(function(){o.disconnect()})}
+ function undoAll(){while(undo.length){try{undo.pop()()}catch(e){}}}
  function txt(e){return e?(e.textContent||'').replace(/\s+/g,' ').trim():''}
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function plural(n){return n===1?'položka':(n>=2&&n<=4?'položky':'položek')}
@@ -92,9 +111,17 @@
   box.__have=have;box.classList.remove('is-busy');
   [].forEach.call(box.querySelectorAll('.okla-co__extra'),function(l){var on=!!have[l.getAttribute('data-sku')];l.classList.toggle('is-on',on);l.querySelector('input').checked=on});
  }
+ /* PC lists the products on the right only (their number is changed in the cart panel, which opens from 992 px); a tablet
+    has no such panel, so there the cart's own table stays on the left with its − + and ✕, and the right keeps the sums */
+ var WIDE=window.matchMedia?window.matchMedia('(min-width:992px)'):null;
+ function cartTable(tb){
+  if(!WIDE||WIDE.matches){if(tb.style.getPropertyValue('display')!=='none')tb.style.setProperty('display','none','important')}
+  else if(tb.style.getPropertyValue('display'))tb.style.removeProperty('display');
+ }
+ if(WIDE&&WIDE.addEventListener)WIDE.addEventListener('change',function(){[].forEach.call(document.querySelectorAll('.okla-co--cart .cart-table'),cartTable)});
  function cartSummary(side){
-  /* the products are listed on the right only: the cart's own table stays (its buttons are pressed from the right), unseen */
-  [].forEach.call(document.querySelectorAll('.okla-co__form .cart-table'),function(t){t.style.setProperty('display','none','important')});
+  /* PC: the products are listed on the right only, the cart's own table stays (its buttons are pressed from the right), unseen */
+  [].forEach.call(document.querySelectorAll('.okla-co__form .cart-table'),cartTable);
   var all=[].slice.call(document.querySelectorAll('.okla-co__form .cart-table tr.removeable')),count=0,sum=0,extra=0;
   var isX=function(tr){return !!EXTRAS_BY_SKU[tr.getAttribute('data-micro-sku')]};
   var rows=all.filter(function(tr){return !isX(tr)}),xrows=all.filter(isX);
@@ -142,17 +169,21 @@
    '<div class="okla-co__form"></div>'+
    '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a><span class="okla-co__company">IČO 23695340 · DIČ CZ23695340</span></div>'+
    '</div></div><aside class="okla-co__side" aria-label="Souhrn objednávky"></aside>';
-  co.querySelector('.okla-co__form').appendChild(wrap);
-  b.insertBefore(co,b.firstChild);
-  document.documentElement.classList.add('okla-co-on');
+  undo.push(function(){
+   [].forEach.call(document.querySelectorAll('#cart-wrapper .cart-table'),function(tb){tb.style.removeProperty('display')});
+  });
+  add(co,b,b.firstChild);
+  put(wrap,co.querySelector('.okla-co__form'));
+  cls(document.documentElement,'okla-co-on');
   var side=co.querySelector('.okla-co__side'),t;
   /* at once, before the browser paints: after every change the shop draws its cart block anew - without the extras
      box and with its own table showing; done 60 ms later (redo), the box vanished for a moment, the table flashed and
      everything under the box jumped */
   var now=function(){
+   if(!co.isConnected)return;
    var w=document.getElementById('cart-wrapper'),f=co.querySelector('.okla-co__form');
    if(w&&!f.contains(w))f.appendChild(w);
-   [].forEach.call(f.querySelectorAll('.cart-table'),function(tb){if(tb.style.getPropertyValue('display')!=='none')tb.style.setProperty('display','none','important')});
+   [].forEach.call(f.querySelectorAll('.cart-table'),cartTable);
    var inner=f.querySelector('.cart-inner');
    if(!inner||!inner.querySelector('.cart-table tr.removeable'))return;
    /* a fresh cart block: the cart's own parts (free-delivery bar, "Pokračovat", sums) are put on it at once as well
@@ -163,6 +194,7 @@
    else{var sum=inner.querySelector('.okla-cart-summary'),bx=inner.querySelector('.okla-co__extras');if(sum&&sum.parentNode&&sum.nextSibling!==bx)sum.parentNode.insertBefore(bx,sum.nextSibling)}
   };
   var redo=function(){clearTimeout(t);t=setTimeout(function(){
+   if(!co.isConnected)return;
    /* the shop may swap its cart block for a fresh one: keep it on the left */
    var w=document.getElementById('cart-wrapper'),f=co.querySelector('.okla-co__form');
    if(w&&!f.contains(w))f.appendChild(w);
@@ -171,8 +203,8 @@
    cartSummary(side)},60)};
   cartSummary(side);
   if(window.MutationObserver){
-   new MutationObserver(function(m){for(var i=0;i<m.length;i++){if(!side.contains(m[i].target)){now();redo();return}}}).observe(co,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value']});
-   new MutationObserver(function(){var w=document.getElementById('cart-wrapper');if(w&&!co.contains(w)){now();redo()}}).observe(document.body,{childList:true,subtree:true});
+   watch(function(m){for(var i=0;i<m.length;i++){if(!side.contains(m[i].target)){now();redo();return}}},co,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['value']});
+   watch(function(){var w=document.getElementById('cart-wrapper');if(w&&!co.contains(w)){now();redo()}},document.body,{childList:true,subtree:true});
   }
   return true;
  }
@@ -186,28 +218,28 @@
   var box=f.querySelector('fieldset.co-contact-information');
   var g=function(id){var i=f.querySelector('#'+id);return i&&i.closest('.form-group')};
   if(box){
-   var h=box.querySelector('h2');if(h)h.textContent='Kontakt';
+   var h=box.querySelector('h2');if(h)text(h,'Kontakt');
    var acc=box.querySelector('.login-button');
-   if(h&&acc){var hd=document.createElement('div');hd.className='okla-k2-head';h.parentNode.insertBefore(hd,h);hd.appendChild(h);
+   if(h&&acc){var hd=document.createElement('div');hd.className='okla-k2-head';add(hd,h.parentNode,h);put(h,hd);
     var a=document.createElement('a');a.className='okla-k2-login';a.href=acc.getAttribute('href');a.rel='nofollow';a.textContent='Přihlásit se';hd.appendChild(a);
-    var grp=acc.closest('.form-group');if(grp)grp.classList.add('okla-k2-hide')}
+    var grp=acc.closest('.form-group');if(grp)cls(grp,'okla-k2-hide')}
    var em=g('email'),ph=f.querySelector('#phone')&&f.querySelector('#phone').closest('.form-group'),nm=g('billFullName');
-   if(nm&&em)nm.parentNode.insertBefore(em,nm);
-   if(nm&&ph)nm.parentNode.insertBefore(ph,nm);
-   if(nm){var t=document.createElement('h2');t.className='okla-k2-sub';t.textContent='Fakturační údaje';t.style.setProperty('padding','22px 0 12px','important');nm.parentNode.insertBefore(t,nm)}
+   if(nm&&em)put(em,nm.parentNode,nm);
+   if(nm&&ph)put(ph,nm.parentNode,nm);
+   if(nm){var t=document.createElement('h2');t.className='okla-k2-sub';t.textContent='Fakturační údaje';t.style.setProperty('padding','22px 0 12px','important');add(t,nm.parentNode,nm)}
   }
-  var bfs=f.querySelector('.co-billing-address>fieldset');if(bfs)bfs.style.setProperty('margin-top','-10px','important');
+  var bfs=f.querySelector('.co-billing-address>fieldset');if(bfs)styled(bfs).style.setProperty('margin-top','-10px','important');
   var zip=g('billZip'),city=g('billCity');
-  if(zip&&city){city.parentNode.insertBefore(zip,city);zip.classList.add('okla-k2-half');city.classList.add('okla-k2-half')}
-  [].forEach.call(f.querySelectorAll('fieldset h2'),function(x){if(/Fakturační adresa/.test(x.textContent))x.classList.add('okla-k2-hide')});
+  if(zip&&city){put(zip,city.parentNode,city);cls(zip,'okla-k2-half');cls(city,'okla-k2-half')}
+  [].forEach.call(f.querySelectorAll('fieldset h2'),function(x){if(/Fakturační adresa/.test(x.textContent))cls(x,'okla-k2-hide')});
   /* the order button over the full width, the way back under it */
   var act=co.querySelector('.okla-co__actions'),ob=co.querySelector('#submit-order');
   if(act){act.style.setProperty('flex-direction','column','important');act.style.setProperty('align-items','stretch','important')}
-  if(ob){ob.style.setProperty('flex-direction','row','important');ob.style.setProperty('gap','6px','important');ob.style.setProperty('padding','0 20px','important');ob.style.setProperty('width','100%','important');ob.style.setProperty('order','-1','important');ob.style.setProperty('height','54px','important');ob.style.setProperty('white-space','nowrap','important');
-   [].forEach.call(ob.querySelectorAll('*'),function(c){c.style.setProperty('display',c.tagName==='BR'?'none':'inline','important');c.style.setProperty('font-size','16px','important');c.style.setProperty('line-height','1','important');c.style.setProperty('margin','0','important');c.style.setProperty('padding','0','important');c.style.setProperty('position','static','important');c.style.setProperty('vertical-align','baseline','important');c.style.setProperty('transform','none','important')});ob.style.setProperty('align-items','center','important')}
+  if(ob){styled(ob);ob.style.setProperty('flex-direction','row','important');ob.style.setProperty('gap','6px','important');ob.style.setProperty('padding','0 20px','important');ob.style.setProperty('width','100%','important');ob.style.setProperty('order','-1','important');ob.style.setProperty('height','54px','important');ob.style.setProperty('white-space','nowrap','important');
+   [].forEach.call(ob.querySelectorAll('*'),function(c){styled(c);c.style.setProperty('display',c.tagName==='BR'?'none':'inline','important');c.style.setProperty('font-size','16px','important');c.style.setProperty('line-height','1','important');c.style.setProperty('margin','0','important');c.style.setProperty('padding','0','important');c.style.setProperty('position','static','important');c.style.setProperty('vertical-align','baseline','important');c.style.setProperty('transform','none','important')});ob.style.setProperty('align-items','center','important')}
  }
 
- /* phones and tablets (2026-12-13): the same calm look as on PC, in one column. The cart offers the same extras under
+ /* phones (2026-12-13): the same calm look as on PC, in one column. The cart offers the same extras under
     its summary (their own rows in the cart table are not shown: they are ticked in the box instead); steps 1 and 2 get
     the PC summary (products with their counts, subtotal, delivery, payment, total) above the buttons. */
  /* the phone cart's sums: "Zboží" counts the products only; each extra is its own line under it (the sum to pay stays
@@ -228,7 +260,7 @@
  function phone(b){
   var step=/(^|\s)in-krok-2(\s|$)/.test(b.className)?2:(/(^|\s)in-krok-1(\s|$)/.test(b.className)?1:(/(^|\s)in-kosik(\s|$)/.test(b.className)?3:0));
   if(!step)return true;
-  document.documentElement.classList.add('okla-com-on');
+  cls(document.documentElement,'okla-com-on');
   if(step===3){
    var wrap=document.getElementById('cart-wrapper');if(!wrap)return false;
    var t,run=function(){var inner=document.querySelector('#cart-wrapper .cart-inner');if(!inner||!inner.querySelector('.cart-table tr.removeable'))return;
@@ -237,16 +269,17 @@
    run();
    /* the shop's fresh cart block has no extras box: put it (and the extras' sum rows) back at once, before the browser
       paints - 60 ms later the page had already lost the box's height, jumped to the top and the box's rows jumped too */
-   if(window.MutationObserver)new MutationObserver(function(m){for(var i=0;i<m.length;i++){var x=m[i].target;if(!(x.closest&&x.closest('.okla-co__extras'))){var inner=document.querySelector('#cart-wrapper .cart-inner');clearTimeout(t);if(inner&&!inner.querySelector('.okla-co__extras'))run();else t=setTimeout(run,60);return}}}).observe(document.getElementById('content')||b,{childList:true,subtree:true});
+   if(window.MutationObserver)watch(function(m){for(var i=0;i<m.length;i++){var x=m[i].target;if(!(x.closest&&x.closest('.okla-co__extras'))){var inner=document.querySelector('#cart-wrapper .cart-inner');clearTimeout(t);if(inner&&!inner.querySelector('.okla-co__extras'))run();else t=setTimeout(run,60);return}}},document.getElementById('content')||b,{childList:true,subtree:true});
+   undo.push(function(){clearTimeout(t);[].forEach.call(document.querySelectorAll('.okla-com-xrow'),function(e){e.remove()})});
    return true;
   }
   var box=document.getElementById('summary-box');if(!box)return false;
   if(document.querySelector('.okla-com__side'))return true;
   var side=document.createElement('aside');side.className='okla-co__side okla-com__side';side.setAttribute('aria-label','Souhrn objednávky');
   var nav=document.querySelector('#content .okla-step-nav'),host=document.getElementById('checkoutSidebar');
-  if(host&&host.parentNode)host.parentNode.insertBefore(side,host.nextSibling);else if(nav&&nav.parentNode)nav.parentNode.insertBefore(side,nav);else return false;
+  if(host&&host.parentNode)add(side,host.parentNode,host.nextSibling);else if(nav&&nav.parentNode)add(side,nav.parentNode,nav);else return false;
   summary(side);
-  if(window.MutationObserver){var t2;new MutationObserver(function(){clearTimeout(t2);t2=setTimeout(function(){summary(side)},30)}).observe(box,{childList:true,subtree:true,characterData:true})}
+  if(window.MutationObserver){var t2;watch(function(){clearTimeout(t2);t2=setTimeout(function(){summary(side)},30)},box,{childList:true,subtree:true,characterData:true})}
   return true;
  }
  function build(){
@@ -269,18 +302,27 @@
    (step===2?'<p class="okla-co__terms">Odesláním objednávky souhlasíte s <a href="/obchodni-podminky/" target="_blank" rel="noopener">obchodními podmínkami</a> a <a href="/podminky-ochrany-osobnich-udaju/" target="_blank" rel="noopener">zásadami ochrany osobních údajů</a>.</p>':'')+
    '<div class="okla-co__legal"><a href="/obchodni-podminky/">Obchodní podmínky</a><a href="/podminky-ochrany-osobnich-udaju/">Ochrana osobních údajů</a><span class="okla-co__company">IČO 23695340 · DIČ CZ23695340</span></div>'+
    '</div></div><aside class="okla-co__side" aria-label="Souhrn objednávky"></aside>';
+  add(co,b,b.firstChild);
   var place=co.querySelector('.okla-co__form');
   /* the shop's messages (e.g. "Vyberte výdejní místo") come along, above the form */
-  [].forEach.call(document.querySelectorAll('#content .messages, #content .msg'),function(m){place.appendChild(m)});
-  place.appendChild(form);
-  if(btn)co.querySelector('.okla-co__actions').appendChild(btn);
+  [].forEach.call(document.querySelectorAll('#content .messages, #content .msg'),function(m){put(m,place)});
+  put(form,place);
+  if(btn)put(btn,co.querySelector('.okla-co__actions'));
   if(step===2)k2(co);
-  b.insertBefore(co,b.firstChild);
-  document.documentElement.classList.add('okla-co-on');
+  cls(document.documentElement,'okla-co-on');
   var side=co.querySelector('.okla-co__side');summary(side);
   var box=document.getElementById('summary-box');
-  if(box&&window.MutationObserver){var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){summary(side)},30)}).observe(box,{childList:true,subtree:true,characterData:true})}
+  if(box&&window.MutationObserver){var t;watch(function(){clearTimeout(t);t=setTimeout(function(){summary(side)},30)},box,{childList:true,subtree:true,characterData:true})}
   return true;
  }
+ /* across 768 px: back to the shop's own page, then the other layout; the field being filled in keeps the cursor */
+ function rebuild(){
+  var a=document.activeElement;
+  undoAll();
+  if(/(^|\s)in-kosik(\s|$)/.test(document.body.className))(window.__oklaCartRefresh||[]).forEach(function(fn){try{fn()}catch(e){}});
+  build();
+  if(a&&a!==document.body&&a.isConnected&&a!==document.activeElement){try{a.focus({preventScroll:true})}catch(e){}}
+ }
  if(!build())document.addEventListener('DOMContentLoaded',build);
+ if(PC&&PC.addEventListener)PC.addEventListener('change',rebuild);
 })();
