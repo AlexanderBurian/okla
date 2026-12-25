@@ -5,12 +5,16 @@
    from the category's own cheapest and dearest product). At the end of the column a few links that help with a
    purchase, as on the big shops. The shop's own filter box and "Top 10 produktů" are not shown (okla_cat_facets.css).
    Phones have no left column. */
-(function(){
+(function facets(){
  'use strict';
- if(window.__oklaCatFacets)return;window.__oklaCatFacets=true;
+ if(window.__oklaCatFacets)return;
  var b=document.body;
  if(!b||!/(^|\s)type-category(\s|$)/.test(b.className))return;
- if(!window.matchMedia||!matchMedia('(min-width:992px)').matches)return; /* phones: no left column */
+ if(!window.matchMedia)return;
+ var mq=matchMedia('(min-width:992px)');
+ /* narrower: the shop's own filter box is used; the panel is built when the tablet is turned to the PC width */
+ if(!mq.matches){if(mq.addEventListener)mq.addEventListener('change',facets,{once:true});return}
+ window.__oklaCatFacets=true;
 
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
  function num(t){var m=String(t||'').replace(/\s+/g,'').match(/\d+/);return m?+m[0]:0}

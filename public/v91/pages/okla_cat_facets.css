@@ -73,6 +73,8 @@ html body.type-category #content #products:not(#ofl-a#ofl-b#ofl-c){transition:op
 /* PC: the shop's own filter box never shows in the listing either (the shop may move it there after a page put in place
    without a load; this panel is built from it) */
 @media (min-width:992px){html body.type-category #content #filters-wrapper:not(#ofl-a#ofl-b#ofl-c){display:none!important}}
+/* turned to a tablet's width after loading: the shop's own filter box shows there, so the PC panel does not */
+@media(max-width:991px){html body.type-category aside.sidebar-left :is(#okla-facets,#okla-side-links){display:none!important}}
 /* no hover effects in the panel: the shop-wide button hover (a grey background, a darker fill) does not reach it */
 @media(min-width:992px){
   html body #okla-facets button:is(.okla-fac__head,.okla-fac__more):not(#ofa-a#ofa-b#ofa-c#ofa-d#ofa-e#ofa-f#ofa-g#ofa-h#ofa-i#ofa-j#ofa-k#ofa-l#ofa-m#ofa-n):is(:hover,:active){background:none!important;filter:none!important}
