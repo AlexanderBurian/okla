@@ -55,7 +55,7 @@
   if(/\d/.test(dtext))row(picto('doprava-auto'),'Můžeme doručit do <strong>'+esc(dtext)+'</strong>','/doprava-a-platba/','Možnosti doručení');
   function shopRows(){
    var usual=S?S.fact('Doručení'):'',back=S?S.fact('Vrácení'):'';
-   if(!/\d/.test(dtext)&&usual)row(picto('doprava-auto'),'Doručení <strong>'+esc(usual)+'</strong>','/doprava-a-platba/','Možnosti doručení');
+   if(!/\d/.test(dtext)&&usual&&!q('.okla-soon-btn'))row( /* no delivery promise where the product is not sold yet */picto('doprava-auto'),'Doručení <strong>'+esc(usual)+'</strong>','/doprava-a-platba/','Možnosti doručení');
    if(back)row(picto('vraceni-sipky'),'Vrácení '+esc(back)+' bez udání důvodu','/vraceni-zbozi-a-odstoupeni/','Jak vrátit zboží');
    return !!(usual||back);
   }

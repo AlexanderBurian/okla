@@ -7,7 +7,7 @@
 @layer okla-page-surfaces {
  /* ---- the page ---- */
  /* grey on phones too: the page surfaces paint these white there, in the same layer */
- html.okla-ax,html.okla-ax body:not(#oax-a#oax-b#oax-c#oax-d#oax-e) {background:#eef0f3!important}
+ html.okla-ax,html.okla-ax body:not(#oax-a#oax-b#oax-c#oax-d#oax-e) {background:#e6eaef!important}
  html.okla-ax body:not(#oax-a#oax-b#oax-c#oax-d#oax-e) :is(.overall-wrapper,#content-wrapper,.okla-ax-grid) {background:transparent!important}
  html.okla-ax body :is(#header,#footer,#okla-catbar,.top-navigation-bar,.breadcrumbs-wrapper,.breadcrumbs,.okla-side-art,#okla-page-fade,okla-ai-chat) {display:none!important}
  html.okla-ax body .okla-ax-grid > :is(aside,.sidebar) {display:none!important}
@@ -62,11 +62,11 @@
  html.okla-ax body #content .okla-ax-row {display:flex!important;align-items:center!important;gap:16px!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:14px 20px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;color:#1d1d1f!important;font:400 15px/1.45 "Open Sans",Arial,sans-serif!important;text-align:left!important;text-decoration:none!important;text-transform:none!important;white-space:normal!important;cursor:pointer!important}
  html.okla-ax body #content .okla-ax-row + .okla-ax-row {border-top:1px solid #e6ebf2!important}
  html.okla-ax body #content .okla-ax-row--top {padding:20px!important}
- html.okla-ax body .okla-ax-tile {display:grid!important;place-items:center!important;flex:none!important;width:44px!important;height:44px!important;border-radius:10px!important;background:#eef0f3!important;color:#0b2540!important}
+ html.okla-ax body .okla-ax-tile {display:grid!important;place-items:center!important;flex:none!important;width:44px!important;height:44px!important;border-radius:10px!important;background:#e6eaef!important;color:#0b2540!important}
  html.okla-ax body .okla-ax-row__text {display:block!important;flex:1 1 auto!important;min-width:0!important}
  html.okla-ax body .okla-ax-row__name {flex:1 1 auto!important;min-width:0!important;font-weight:600!important}
  html.okla-ax body .okla-ax-row__text .okla-ax-row__name {display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:2px 8px!important}
- html.okla-ax body .okla-ax-chip {padding:1px 8px!important;border-radius:6px!important;background:#eef0f3!important;font:600 13px/1.5 "Open Sans",Arial,sans-serif!important}
+ html.okla-ax body .okla-ax-chip {padding:1px 8px!important;border-radius:6px!important;background:#e6eaef!important;font:600 13px/1.5 "Open Sans",Arial,sans-serif!important}
  html.okla-ax body .okla-ax-chev {flex:none!important;color:#6b7280!important}
  html.okla-ax body .okla-ax-switch {position:relative!important;flex:none!important;box-sizing:border-box!important;width:44px!important;min-width:0!important;height:26px!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid #cdd2da!important;border-radius:999px!important;box-shadow:none!important;background:#fff!important;cursor:pointer!important}
  html.okla-ax body .okla-ax-switch::before {content:""!important;position:absolute!important;left:4px!important;top:4px!important;width:16px!important;height:16px!important;border-radius:50%!important;background:#6b7280!important;transition:transform .15s ease!important}
@@ -152,5 +152,5 @@ html body .okla-acc-confirm__actions{display:flex;gap:10px}
 html body .okla-acc-confirm__btn{display:inline-flex;align-items:center;justify-content:center;flex:1 1 0;box-sizing:border-box;min-height:46px;padding:10px 14px;border:1px solid transparent;border-radius:12px;font:600 15px/1.25 "Open Sans",Arial,sans-serif;text-decoration:none;cursor:pointer}
 html body .okla-acc-confirm__cancel{border-color:#cdd2da;background:#fff;color:#0b2540}
 html body .okla-acc-confirm__logout{background:#0859d8;color:#fff}
-@media(hover:hover){html body .okla-acc-confirm__cancel:hover{background:#eef0f3}html body .okla-acc-confirm__logout:hover{background:#0751c6;color:#fff}}
+@media(hover:hover){html body .okla-acc-confirm__cancel:hover{background:#e6eaef}html body .okla-acc-confirm__logout:hover{background:#0751c6;color:#fff}}
 @media(max-width:767px){html body .okla-acc-confirm__actions{flex-direction:column-reverse}html body .okla-acc-confirm__btn{flex:none;width:100%}}

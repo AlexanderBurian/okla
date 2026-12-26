@@ -53,7 +53,7 @@
     body:is(.type-category, .type-search, .type-manufacturer-detail)
     aside.sidebar-left .sidebar-inner {
       background: #fff !important;
-      --oks-chip-bg: var(--ok-paper,var(--oks-paper,#edf0f3));
+      --oks-chip-bg: var(--ok-paper,var(--oks-paper,#e6eaef));
       border: 0 !important;
       border-radius: var(--okla-r) !important;
       overflow: hidden !important;
@@ -105,7 +105,7 @@
     font-size:30px!important;line-height:1.2!important;color:#101722!important}
   #content .okla-subcats {display:flex!important;gap:8px!important;flex-wrap:wrap!important}
   #content .okla-subcats li {width:auto!important;padding:0!important}
-  #content .okla-subcats li a {background:var(--ok-paper,var(--oks-paper,#edf0f3))!important;border:1px solid transparent!important;
+  #content .okla-subcats li a {background:var(--ok-paper,var(--oks-paper,#e6eaef))!important;border:1px solid transparent!important;
     border-radius:30px!important;min-height:38px!important;height:auto!important;padding:8px 16px!important;font-size:14px!important}
   #content .okla-subcats .image {display:none!important}
   #content #products.products-page .p {border:0!important;box-shadow:none!important;padding:0!important}
@@ -183,7 +183,7 @@
    --ok-muted:#58616d;
    --ok-line:#d8dde5;
    --ok-action:#004acb;
-   --ok-paper:var(--oks-paper,#edf0f3);
+   --ok-paper:var(--oks-paper,#e6eaef);
    --ok-radius:8px;
    }
  #content :is(.okla-bh,.okla-bp-hero) {display:none!important}
@@ -386,30 +386,24 @@
  #content .okla-bp__fill,#content .manufacturerDetail [data-okla-native="brand-hero"] {display:none!important}
  /* phones: the circle row (subcategories, a brand's products) */
  @media(max-width:767px) {
-  #content .ok-product-circles {
-    display:flex!important;flex-wrap:wrap!important;overflow:visible!important;align-items:flex-start!important;
-    justify-content:flex-start!important;gap:14px!important;margin:8px 0 16px!important;padding:0!important;
-  }
   /* four circles a row, as many rows as needed (no sideways scrolling) */
   #content :is(.category-top,.okla-brand-subs) .okla-subcats {
     display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 8px!important;
-    overflow:visible!important;margin:8px 0 16px!important;padding:0!important;
+    align-items:start!important;overflow:visible!important;margin:8px 0 16px!important;padding:0!important;
   }
-  #content .ok-product-circles a {width:124px!important;flex:0 0 124px!important;margin:0!important}
   #content :is(.category-top,.okla-brand-subs) .okla-subcats li {width:auto!important;flex:none!important;min-width:0!important;margin:0!important}
   #content :is(.category-top,.okla-brand-subs) .okla-subcats li.divider {display:none!important}
-  #content .ok-product-circles a,#content :is(.category-top,.okla-brand-subs) .okla-subcats li a {
+  #content :is(.category-top,.okla-brand-subs) .okla-subcats li a {
     display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;
     gap:10px!important;border:none!important;background:transparent!important;
     height:auto!important;min-height:0!important;color:var(--ok-ink)!important;
     font-weight:600!important;font-size:14px!important;line-height:1.28!important;padding:0!important;
   }
-  #content .ok-product-circles a img,#content :is(.category-top,.okla-brand-subs) .okla-subcats li a .image {
+  #content :is(.category-top,.okla-brand-subs) .okla-subcats li a .image {
     display:grid!important;place-items:center!important;background:var(--ok-paper)!important;
     border-radius:50%!important;padding:13px!important;width:106px!important;height:106px!important;
     flex:none!important;margin:0!important;object-fit:contain!important;box-sizing:border-box!important;
   }
-  #content .ok-product-circles a img {background-color:#f5f6f7!important;mix-blend-mode:multiply}
   #content :is(.category-top,.okla-brand-subs) .okla-subcats li a .image img {width:80px!important;height:80px!important;object-fit:contain!important;mix-blend-mode:multiply}
   #content :is(.category-top,.okla-brand-subs) .okla-subcats li a .text {font-size:14px!important;text-align:center!important;padding:0!important}
  }
@@ -444,8 +438,6 @@
   #content :is(.ok-product-circles,.okla-subcats) a:is(:hover,:focus-visible) {color:#1d1d1f!important;text-decoration:none!important;outline:0!important}
  }
  @media(max-width:767px) {
-  #content .ok-product-circles a {width:96px!important;flex-basis:96px!important}
-  #content .ok-product-circles a img {width:82px!important;height:82px!important}
   /* phones: the whole name under each circle */
   #content :is(.category-top,.okla-brand-subs) .okla-subcats li a {gap:8px!important;width:100%!important}
   #content :is(.category-top,.okla-brand-subs) .okla-subcats li a .image {width:100%!important;max-width:84px!important;height:auto!important;aspect-ratio:1!important;padding:12px!important}
@@ -459,25 +451,37 @@
 
 @layer okla-page-surfaces {
  body #content .okc-quality-ribbon {display:none!important}
+ /* phones: the products of a brand (and of a category without subcategories) in the same circles as the subcategories:
+    four a row, the picture in a light grey circle, the short name under it (okla_brand_page.js) */
  @media(max-width:767px) {
+  #content .ok-product-circles {
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px 8px!important;
+    margin:12px 0 16px!important;padding:0!important;overflow:visible!important;
+  }
   #content .ok-product-circles a {
-    background:var(--ok-paper)!important;aspect-ratio:1;border-radius:50%!important;
-    overflow:hidden!important;justify-content:center!important;flex-basis:112px!important;width:112px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;
+    width:100%!important;min-width:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;
+    text-align:center!important;text-decoration:none!important;
   }
-  #content .ok-product-circles a img {
-    background:transparent!important;width:100%!important;height:100%!important;mix-blend-mode:multiply;
+  #content .ok-product-circles .ok-pc-pic {
+    display:block!important;width:100%!important;max-width:84px!important;aspect-ratio:1!important;box-sizing:border-box!important;
+    padding:12px!important;background:var(--ok-paper)!important;border-radius:50%!important;
   }
-  #content .ok-product-circles a:is(:hover,:focus-visible) {outline:2px solid var(--ok-action)!important;outline-offset:-2px}
-  #content .ok-product-circles a span {display:none!important}
-  #content .ok-product-circles {justify-content:safe center!important;gap:18px!important}
+  #content .ok-product-circles .ok-pc-pic img {display:block!important;width:100%!important;height:100%!important;margin:0!important;object-fit:contain!important;mix-blend-mode:multiply}
+  #content .ok-product-circles .ok-pc-short {
+    display:-webkit-box!important;-webkit-line-clamp:3!important;-webkit-box-orient:vertical!important;overflow:hidden!important;
+    width:100%!important;color:#1d1d1f!important;-webkit-text-fill-color:#1d1d1f!important;font:600 12.5px/1.28 "Open Sans",Arial,sans-serif!important;overflow-wrap:anywhere!important;
+  }
+  #content .ok-product-circles a:focus-visible {outline:2px solid var(--ok-action)!important;outline-offset:2px}
+  #content .ok-product-circles .ok-pc-full {display:none!important}
+ }
+ @media(min-width:768px) {
+  #content .ok-product-circles--cat,#content .ok-product-circles .ok-pc-short {display:none!important}
+  #content .ok-product-circles .ok-pc-pic {display:contents!important}
  }
  @media(max-width:767px) {
   #content :is(.category-top,.okla-brand-subs) .okla-subcats li a .text {line-height:1.28!important;max-height:none!important;height:auto!important;display:block!important;white-space:normal!important}
   #content :is(.category-top,.okla-brand-subs) .okla-subcats li a {max-height:none!important;overflow:visible!important}
- }
- @media(max-width:767px) {
-  #content .ok-product-circles a {width:78px!important;flex-basis:78px!important}
-  #content .ok-product-circles {gap:10px!important}
  }
  @media(min-width:992px) {
   /* the related slider is the homepage's slider (owner, 2026-12-21): one white island with the heading and chips on top
@@ -533,9 +537,6 @@
  #content .ok-summary dl>div:nth-child(even) {background:var(--ok-paper)!important}
  #content .ok-summary :is(dt,dd) {margin:0!important;font-size:14px!important;line-height:1.4!important;overflow-wrap:anywhere!important}
  #content .category-top .category-perex {display:block!important;margin:0 0 16px!important;font-size:15px!important}
- #content .ok-category-info {border:0;border-radius:10px;background:var(--ok-paper);margin:10px 0}
- #content .ok-category-info summary {padding:14px 16px;cursor:pointer;font-size:15px;font-weight:600;color:var(--ok-action)}
- #content .ok-category-info .category__secondDescription {margin:0!important;padding:0 16px 16px!important;max-width:100%!important;width:auto!important}
  @media(max-width:991px) {
   html body,html body .overall-wrapper,html body #content-wrapper,html body #content-wrapper .content-wrapper-in,html body #content-wrapper main#content {
     box-shadow:none!important;border:none!important;
@@ -547,7 +548,7 @@
     background:#fff!important;border-radius:var(--okla-r)!important;box-shadow:none!important;border:0!important;
     padding:14px!important;margin:12px 0!important;width:100%!important;box-sizing:border-box!important;
   }
-  body #content #products.products-page {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0!important;width:100%!important;margin:0!important;background:transparent!important;border-radius:0!important}
+  body #content #products.products-page {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:30px 8px!important;padding:0!important;width:100%!important;margin:0!important;background:transparent!important;border-radius:0!important}
   body #content #products.products-page::before,body #content #products.products-page::after {display:none!important}
   body #content #products.products-page>.product {
     background:white!important;border-radius:10px!important;min-width:0!important;width:100%!important;
@@ -556,7 +557,6 @@
   body #content #products.products-page>.product .p {background:transparent!important;border:none!important}
   #content .p-detail-inner > .ok-product-information {padding:0!important;margin:12px 0!important}
   #content .ok-product-information .okla-ptab-head {border-radius:8px!important;background:var(--ok-paper)!important;color:var(--ok-ink)!important}
-  #content .okla-cat-faq .okla-catfaq__item {background:var(--ok-paper)!important}
  }
 }
 
@@ -573,7 +573,6 @@
     background:white!important;border:0!important;border-radius:var(--okla-r)!important;overflow:hidden!important;
   }
   body #content #products.products-page > .product .image {border-radius:8px!important}
-  body #content .ok-category-info {margin-bottom:0!important}
  }
 }
 
@@ -722,23 +721,18 @@
  }
 }
 
-/* The category and brand banner (okla_category_seo.js, window.oklaTwoCardBanner), PC and tablets: the homepage promo's composition and finish - a large stage with
+/* The category and brand banner (okla_category_seo.js, window.oklaTwoCardBanner): the homepage promo's composition and finish - a large stage with
    the lead product under a soft top light, its copy on the left (brand, two-tone kicker, one sentence, outlined button),
    and a white card with the second product centred under its copy. The products' own photos are on white, so the stage is
-   a light studio (the photo blends into it), not a dark one. Phones: none (as the category banner). */
+   a light studio (the photo blends into it), not a dark one. Phones (owner, 2026-12-26): the same two cards, low, one under the other, below the circles. */
 @layer okla-page-surfaces {
- @media(max-width:767px) {.okla-brandban {display:none!important}}
- @media(min-width:768px) {
   body.type-category #content .okla-brandban {display:block!important;margin:6px 0 22px!important;font-family:"Open Sans",Arial,sans-serif!important}
   .okla-brandban * {box-sizing:border-box}
   .okla-brandban__grid {display:grid!important;grid-template-columns:minmax(0,1.48fr) minmax(300px,1fr)!important;gap:16px!important}
   .okla-brandban__card {position:relative!important;isolation:isolate!important;min-width:0!important;height:440px!important;overflow:hidden!important;border-radius:16px!important;margin:0!important}
   /* the stage: light falling from the top right onto a pale floor */
   .okla-brandban__card--stage {
-    background:
-      radial-gradient(ellipse 46% 16% at 70% 86%,rgba(20,28,40,.10) 0%,rgba(20,28,40,0) 70%),
-      radial-gradient(ellipse 60% 85% at 70% -8%,#ffffff 0%,var(--oks-foot,#f7f8fa) 42%,rgba(247,248,250,0) 72%),
-      linear-gradient(180deg,var(--oks-grey,#eef0f3) 0%,#e7eaee 64%,#dfe3e8 100%)!important;
+    background:radial-gradient(90% 85% at 72% 42%,#e3e7ec 0%,#d5dae1 52%,#c5ccd5 100%)!important;
     color:#0b1320!important;
   }
   .okla-brandban__copy {position:absolute!important;z-index:3!important;left:6.5%!important;top:50%!important;transform:translateY(-50%)!important;width:38%!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important}
@@ -786,7 +780,35 @@
   .okla-brandban__side-text {margin:9px 0 14px!important;font:400 14px/1.35 "Open Sans",Arial,sans-serif!important;color:#3f4b59!important}
   .okla-brandban__side-stage {position:absolute!important;left:12%!important;right:12%!important;bottom:4%!important;height:52%!important;display:flex!important;align-items:flex-end!important;justify-content:center!important}
   .okla-brandban__side-img {display:block!important;max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;object-fit:contain!important;mix-blend-mode:multiply!important;margin:0!important}
+ /* phones: the stage 200px high with its copy on the left, the second product as a row (picture, then its copy). The
+    sentence is already under the page's title */
+ @media(max-width:767px) {
+  html body #content .okla-brandban {display:block!important;margin:4px 0 20px!important}
+  .okla-brandban__grid {grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  .okla-brandban__card {height:200px!important;border-radius:12px!important}
+  .okla-brandban__copy {left:16px!important;width:47%!important}
+  .okla-brandban__brand {margin:0 0 6px!important;font-size:21px!important;line-height:1.1!important;letter-spacing:-.02em!important}
+  .okla-brandban__kicker {margin:0 0 14px!important;font-size:12.5px!important;display:-webkit-box!important;-webkit-line-clamp:4!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+  .okla-brandban__text {display:none!important}
+  .okla-brandban__cta {height:36px!important;padding:0 16px!important}
+  .okla-brandban__card--stage:not(.okla-brandban__card--photo) .okla-brandban__stage {right:3%!important;width:46%!important}
+  .okla-brandban__photo {object-position:72% 50%!important}
+  .okla-brandban__card--side {height:auto!important;min-height:132px!important;display:flex!important;flex-direction:row-reverse!important;align-items:center!important;gap:14px!important;padding:12px 14px!important;text-align:left!important}
+  .okla-brandban__side-copy {flex:1 1 auto!important;min-width:0!important;width:auto!important;margin:0!important;padding:0!important;align-items:flex-start!important}
+  .okla-brandban__side-brand {margin:0 0 3px!important;font-size:12.5px!important}
+  .okla-brandban__side-title {font-size:16px!important;line-height:1.25!important;letter-spacing:-.01em!important}
+  .okla-brandban__side-text {margin:4px 0 10px!important}
+  .okla-brandban__side-stage {position:static!important;flex:0 0 104px!important;width:104px!important;height:104px!important;align-items:center!important}
  }
+ /* the page's order on phones: title, short text, circles, banner, then the longer text */
+ @media(max-width:767px) {
+  body.type-category #content .category-top {display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  body.type-category #content .category-top > .category-perex {margin-bottom:0!important}
+  body.type-category #content .category-top > .okla-brandban {order:1!important}
+  body.type-category #content .category-top > .products-top-wrapper {order:2!important}
+  #content .ok-brand-lead {margin:0 0 4px!important;font:400 16px/1.45 "Open Sans",Arial,sans-serif!important;color:#1d1d1f!important}
+ }
+ @media(min-width:768px) {#content .ok-brand-lead {display:none!important}}
  @media(min-width:768px) and (max-width:1199px) {
   .okla-brandban__card {height:400px!important}
   .okla-brandban__copy {width:42%!important}
@@ -859,21 +881,15 @@
   html body #content > h1.sr-only:is(*,#okx) {position:absolute!important;margin:0!important}
  }
 }
-/* PC: a brand page's title stands on one line with the sidebar's "Kategorie" (owner, 2026-12-22) */
-@layer okla-page-surfaces {
- @media(min-width:992px) {
-  html body #content .manufacturerDetail:has(> h1):is(*,#okx) {padding-top:13px!important}
- }
-}
 /* the phones' light greys (the same as in okla_tokens.css), here too because this file is in the head: no darker grey first */
-@media(max-width:767px) {:root{--oks-grey:#f7f8fa;--oks-paper:#f7f8fa;--oks-foot:#fbfbfb;--oks-tile:#f7f8fa;--oks-chip-hover:#f7f8fa}}
+@media(max-width:767px) {:root{--oks-grey:#eff2f6;--oks-paper:#eff2f6;--oks-foot:#f5f7f9;--oks-tile:#eff2f6;--oks-chip-hover:#eff2f6}}
 
 /* one article card everywhere (homepage, magazine, under a category, search, O nás): the picture and the title, nothing
    else - no label above the title, no date, no reading time, no arrow (owner, 2026-12-23) */
 @layer okla-page-surfaces {
  #content#content :is(.okn-cat,.nr-card__category,.okla-sr-art__cat,.okla-catmore__label,.oa-news__cat,.okn-desc,.okn-meta,.nr-card__excerpt,.nr-card__meta,.oa-news__desc,.oa-news__meta) {display:none!important}
  #content#content :is(.okn-image,.nr-card__media,.okla-sr-art__pic,.okla-catmore__pic,.oa-news__pic) {
-  display:block!important;width:100%!important;height:auto!important;aspect-ratio:2/1!important;margin:0!important;border-radius:16px!important;overflow:hidden!important;background:var(--oks-grey,#eef0f3)!important;
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:2/1!important;margin:0!important;border-radius:16px!important;overflow:hidden!important;background:var(--oks-grey,#e6eaef)!important;
  }
  #content#content :is(.okn-body,.nr-card__body,.okla-sr-art__body,.okla-catmore__body,.oa-news__body) {display:block!important;margin:0!important;padding:12px 0 0!important}
  #content#content :is(.okla-catmore__art,.okla-sr-art,.oa-news__card) {display:block!important;min-height:0!important;padding:0!important}
@@ -979,5 +995,104 @@
  }
  @media(max-width:767px){
   html body.in-registrace #content .content-inner {padding-left:16px!important;padding-right:16px!important}
+ }
+}
+/* phones: the top bar 46px and the bottom bar 47px high, lower than before (owner, 2026-12-26) */
+@media(max-width:767px) {:root{--okla-mobile-bar-height:calc(47px + max(0px, env(safe-area-inset-bottom,0px) - 12px))!important}}
+@layer okla-page-surfaces {
+ @media(max-width:767px) {
+  html body #header #okla-v61-header .okm61-top {height:42px!important;min-height:42px!important}
+  html body #header #okla-v61-header:not(:has(> .okla-hsearch)) {padding-bottom:4px!important}
+  html.okla-tb-on body #okla-v61-bottom {height:var(--okla-mobile-bar-height)!important}
+  html.okla-tb-on body #okla-v61-bottom > .okm61-bottom-action {height:47px!important;gap:2px!important;padding-top:4px!important}
+ }
+}
+/* the lead product's stage is a clear mid grey, clearly darker than the page (owner, 2026-12-26), so its small text is darker;
+   the words and the photo have each their own part of the card and do not meet */
+@layer okla-page-surfaces {
+ .okla-brandban__card--stage:not(.okla-brandban__card--photo) .okla-brandban__copy {left:5.5%!important;width:39%!important}
+ .okla-brandban__card--stage:not(.okla-brandban__card--photo) .okla-brandban__stage {right:3.5%!important;width:49%!important}
+ .okla-brandban__kicker-cool {white-space:nowrap!important}
+ @media(max-width:991px) {
+  .okla-brandban__card--stage:not(.okla-brandban__card--photo) .okla-brandban__copy {left:5%!important;width:43%!important}
+  .okla-brandban__card--stage:not(.okla-brandban__card--photo) .okla-brandban__stage {right:3%!important;width:46%!important}
+ }
+ @media(max-width:767px) {
+  .okla-brandban__grid {gap:20px!important}
+ }
+ .okla-brandban__card--stage:not(.okla-brandban__card--photo) .okla-brandban__kicker-hot {color:#063a8f!important}
+ .okla-brandban__card--stage:not(.okla-brandban__card--photo) :is(.okla-brandban__kicker-cool,.okla-brandban__text) {color:#111923!important}
+}
+/* listings (category, brand, search): the heading starts level with the top edge of the left panel (owner, 2026-12-26);
+   on PC the breadcrumbs are one line above both. The shifts take off the empty space above the capital letters. */
+@layer okla-page-surfaces {
+ body:is(.type-category,.type-search,.type-manufacturer-detail) #content-wrapper aside.sidebar-left .sidebar-inner:not(#okx) {border-color:#d5dae1!important}
+ @media(min-width:992px) {
+  body:is(.type-category,.type-search,.type-manufacturer-detail) #content-wrapper aside.sidebar-left .sidebar-inner:not(#okx) {border-width:2px!important;border-style:solid!important}
+  body.type-category .content-wrapper-in:has(> aside.sidebar-left):has(.okla-cat-crumbs) {position:relative!important;padding-top:34px!important}
+  body.type-category .content-wrapper-in:has(> aside.sidebar-left) #content .okla-cat-crumbs {position:absolute!important;left:0!important;top:-15px!important;margin:0!important}
+  body.type-category .content-wrapper-in:has(> aside.sidebar-left) #content .category-top {margin-top:-9px!important}
+  body.type-manufacturer-detail .content-wrapper-in:has(> aside.sidebar-left) #content h1.category-title {margin-top:-28px!important}
+  body.type-search .content-wrapper-in:has(> aside.sidebar-left) #content {padding-top:0!important}
+  body.type-search .content-wrapper-in:has(> aside.sidebar-left) #content > :is(h1,h2):first-of-type {margin-top:-9px!important}
+ }
+ @media(min-width:768px) and (max-width:991px) {
+  body:is(.type-category,.type-search,.type-manufacturer-detail) #content-wrapper aside.sidebar-left:not(#okx) {border-right:2px solid #d5dae1!important}
+  body:is(.type-category,.type-search,.type-manufacturer-detail) #content-wrapper aside.sidebar-left .sidebar-inner:not(#okx) {padding-top:0!important}
+  body.type-category #content .category-top {margin-top:0!important;padding-top:7px!important}
+  body.type-manufacturer-detail #content h1.category-title {margin-top:6px!important}
+  body.type-search #content {padding-top:1px!important}
+ }
+}
+/* the outlines of the cards and outlined buttons are 2px everywhere (owner, 2026-12-26), the same as the chips and variants */
+@layer okla-page-surfaces {
+ #content .okla-prail__stock.is-soon {color:#6e6e73!important}
+ .okla-brandban__card--side,
+ body #content :is(.sidebar-inner,.okla-bbox__buy>.quantity,.os-steps,.okla-brand__card,.okla-brand__logo,.ok97-review-stat,.vote-wrap,.okla-faq__item):not(#okx),
+ body .sidebar .sidebar-inner:not(#okx) {border-width:2px!important;border-color:#d5dae1!important}
+ .okla-brandban__cta,
+ body #content :is(.okla-sec-more,.okla-prail__top,.okla-brand__all,.oks-btn,.okn-button,.loadMore__button,.okla-campaign__cta):not(#okx) {border-width:2px!important}
+ body #content .product .btn-cart:not(#okx) {border-width:2px!important;border-color:#c3d4f5!important}
+ body #content :is(.okla-slider-prev,.okla-slider-next,.olg-arrow,.oke-arrow,.okn-arrow,.okla-pnav):not(#okx) {border-width:2px!important;border-color:#d5dae1!important}
+}
+/* phones: the top of the product page in the order of Best Buy (owner, 2026-12-26): one-line breadcrumbs, brand, name and
+   rating close together, the pictures, a large price with the stock under it, variants, the cart button, delivery and
+   returns in a bordered card, and only then the recommended companions. The info column and the buying card dissolve
+   into the product's flex column, so the shop's own elements only change their order (nothing is moved in the page). */
+@layer okla-page-surfaces {
+ @media(max-width:767px) {
+  body.type-product #content .p-detail > .breadcrumbs-wrapper {margin:0!important}
+  body.type-product #content .breadcrumbs {display:flex!important;flex-wrap:nowrap!important;overflow:hidden!important;white-space:nowrap!important;font-size:13px!important}
+  body.type-product #content .breadcrumbs > span {flex:0 0 auto!important}
+  body.type-product #content .breadcrumbs > span:last-child,
+  body.type-product #content .breadcrumbs > span:nth-last-child(2) .navigation-bullet {display:none!important}
+  body.type-product #content .breadcrumbs > span:nth-last-child(2) {flex:0 1 auto!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+
+  body.type-product #content .p-detail .product-top {gap:0!important;margin-top:0!important;padding-top:8px!important}
+  body.type-product #content .product-top > .p-info-wrapper,
+  body.type-product #content .p-info-wrapper > .okla-bbox {display:contents!important}
+
+  body.type-product #content .p-info-wrapper > .ok86-brand {order:1!important;width:auto!important;align-self:flex-start!important;margin:0 0 4px!important;font-size:14px!important;line-height:1.4!important}
+  body.type-product #content .product-top > .p-detail-inner-header.okla-m-title-top {order:2!important;margin-top:0!important;margin-bottom:0!important}
+  body.type-product #content .product-top > .p-detail-inner-header.okla-m-title-top h1 {font-size:20px!important;line-height:1.3!important;font-weight:600!important}
+  body.type-product #content .p-info-wrapper > .p-detail-info:has(> .stars-wrapper .star-on) {display:block!important;order:3!important;margin:6px 0 0!important}
+  body.type-product #content .p-info-wrapper > .p-detail-info > :not(.stars-wrapper),
+  body.type-product #content .p-info-wrapper > .p-detail-info .stars-link {display:none!important}
+
+  body.type-product #content .product-top > .p-image-wrapper {order:4!important;margin:12px 0 0!important}
+  body.type-product #content .p-thumbnails-wrapper .p-thumbnails {margin:8px 0 0!important}
+
+  body.type-product #content .p-info-wrapper .okla-bbox__buy {order:5!important;margin:20px 0 0!important}
+  body.type-product #content .p-info-wrapper .okla-bbox__price :is(.price-final,.price-final-holder) {font-size:32px!important;line-height:1.1!important}
+  body.type-product #content .p-info-wrapper .okla-bbox__stock {order:6!important;margin:10px 0 0!important}
+  body.type-product #content .p-info-wrapper > .okla-vpick,
+  body.type-product #content .p-info-wrapper > .okla-var {order:7!important;margin:20px 0 0!important}
+  body.type-product #content .p-info-wrapper > .okla-var > .okla-dd {margin-bottom:0!important}
+  body.type-product #content .p-info-wrapper > .add-to-cart {order:8!important;margin:18px 0 0!important}
+  body.type-product #content .p-info-wrapper .okla-bbox__rows {order:9!important;margin:16px 0 0!important;padding:14px!important;border:2px solid #d5dae1!important;border-radius:12px!important;box-sizing:border-box!important}
+  body.type-product #content .p-info-wrapper > .okla-xsell {order:10!important;margin:24px 0 0!important}
+  body.type-product #content .p-info-wrapper > .ok86-benefits {order:11!important;margin-top:22px!important}
+  body.type-product #content .p-info-wrapper > :is(.detail-parameters,.ok86-micro) {order:12!important}
+  body.type-product #content .p-info-wrapper > .okla-product-compact-actions {order:13!important;margin-top:18px!important}
  }
 }

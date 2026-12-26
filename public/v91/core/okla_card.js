@@ -133,15 +133,18 @@
      (the search) still carries Shoptet's cart form */
   var av=p.querySelector('.availability'),soon=!!(av&&/^\s*Připravujeme\s*$/i.test(av.textContent));
   if(soon||(offerEl&&/OutOfStock|Discontinued|SoldOut/i.test(offerEl.getAttribute('data-micro-availability')||'')&&tl&&/^\s*Detail\s*$/i.test(tl.textContent)&&!p.querySelector('.p-tools button'))){
-   /* in place of the cart button: the same button, greyed out and not pressable, saying "Připravujeme" */
+   /* in place of the cart button: the same button, greyed out and not pressable, saying "Připravujeme" - or "Objednáno"
+      where the short description says the goods are on their way ("Objednáno, ..."): Shoptet's listing leaves the
+      availability of such a product out */
+   var ds=p.querySelector('.p-desc'),lbl=ds&&/^\s*Objednáno(?![a-zá-ž])/i.test(ds.textContent)?'Objednáno':'Připravujeme';
    prod.classList.add('okc-nobuy');var tools=p.querySelector('.p-tools');
    if(!tools){tools=el('div','p-tools okc-tools');var bt=p.querySelector('.p-bottom')||p;(bt.querySelector(':scope>[data-micro="offer"]')||bt).appendChild(tools)}
    /* the availability line says "Připravujeme" (where "Skladem" stands on other cards) */
    var avl=p.querySelector('.availability');
    if(!avl){avl=el('div','availability');tools.parentNode.insertBefore(avl,tools)}
-   avl.removeAttribute('aria-hidden');avl.classList.remove('okv74-hide-unavailable');avl.classList.add('okc-soon-av');avl.textContent='';var avs=el('span','','Připravujeme');avs.style.setProperty('color','#6e6e73','important');avs.style.setProperty('-webkit-text-fill-color','#6e6e73','important');avl.appendChild(avs);
+   avl.removeAttribute('aria-hidden');avl.classList.remove('okv74-hide-unavailable');avl.classList.add('okc-soon-av');avl.textContent='';var avs=el('span','',lbl);avs.style.setProperty('color','#6e6e73','important');avs.style.setProperty('-webkit-text-fill-color','#6e6e73','important');avl.appendChild(avs);
    tools.removeAttribute('aria-hidden');tools.textContent='';
-   var sb=el('button','btn btn-cart okc-add okc-soon-btn');sb.type='button';sb.disabled=true;sb.setAttribute('aria-disabled','true');sb.appendChild(el('span','','Připravujeme'));tools.appendChild(sb);
+   var sb=el('button','btn btn-cart okc-add okc-soon-btn');sb.type='button';sb.disabled=true;sb.setAttribute('aria-disabled','true');sb.appendChild(el('span','',lbl));tools.appendChild(sb);
    prod.setAttribute('data-okc','1');return;
   }
   /* a "Do košíku" button where the listing has none */

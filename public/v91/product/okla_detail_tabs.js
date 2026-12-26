@@ -219,9 +219,9 @@
   function sync(){
    price.textContent=txt(q('#product-detail-form .p-final-price-wrapper .price-final')||q('.p-info-wrapper .price-final'));
    var av=q('#product-detail-form .availability-value')||q('.p-info-wrapper .availability-value');
-   var label=txt(av&&(q('.availability-label',av)||av));
+   var label=txt(q('.okla-soon-btn>span:last-child')||av&&(q('.availability-label',av)||av)); /* not sold yet: "Připravujeme" / "Objednáno", as on its button */
    var out=!native||native.disabled||/nedostupn|vyprodán|není skladem/i.test(label);
-   stock.textContent=label;stock.classList.toggle('is-out',out);
+   stock.textContent=label;stock.classList.toggle('is-out',out);stock.classList.toggle('is-soon',!!q('.okla-soon-btn'));
    btn.replaceChildren();btn.classList.toggle('is-watch',out);
    btn.append(el('span',null,out?'Hlídat dostupnost':'Do košíku'));
   }

@@ -105,7 +105,7 @@ html body.ok89-detail #content .ok97-review-action>strong{margin:0 0 6px!importa
 html body.ok89-detail #content .ok97-write-review{border-radius:8px!important}
 html body.ok89-detail #content .ok97-write-review:hover{border-color:var(--oks-blue-hover,#0751c6)!important;background:var(--oks-blue-hover,#0751c6)!important;color:#fff!important}
 html body.ok89-detail #content .ok97-write-review svg{display:block!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-html body.ok89-detail #content .ok97-review-empty{margin:24px 0 0!important;padding:24px!important;border:1px solid #e6ebf2!important;border-radius:8px!important;background:var(--oks-foot,#f7f8fa)!important;color:#56657a!important;font:500 15px/1.5 var(--okd-font)!important;text-align:center!important}
+html body.ok89-detail #content .ok97-review-empty{margin:24px 0 0!important;padding:24px!important;border:1px solid #e6ebf2!important;border-radius:8px!important;background:var(--oks-foot,#eff2f6)!important;color:#56657a!important;font:500 15px/1.5 var(--okd-font)!important;text-align:center!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-wrap,.vote-item,.vote){box-sizing:border-box!important;border:0!important}
 html body.ok89-detail #content .ok97-native-reviews :is(.vote-header,.vote-summary){color:#00275a!important}
 @media(max-width:767px){
@@ -136,7 +136,7 @@ html body.ok89-detail #content .p-detail-tabs-wrapper,html body.ok89-detail #con
 /* 8d. One separator between the rating block and the carousel: the review block no longer draws its own bottom line (the carousel draws its top line). */
 html body.ok89-detail #content .ok97-review-block{border-bottom:0!important}
 /* 8e. Tabs as on the reference: unselected tabs sit on a light grey box, the selected one stays white with the blue top bar. */
-html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:var(--oks-grey,#eef0f3)!important;border-color:var(--oks-line,#e6ebf2)!important}
+html body.ok89-detail #content ul.p-detail-tabs>li:not(.active){background:var(--oks-grey,#e6eaef)!important;border-color:var(--oks-line,#e6ebf2)!important}
 /* 8h. Tabs: the blue bar is an inset shadow, not a border, so its ends are square (no mitred corners); unselected tabs have no top line. */
 html body.ok89-detail #content ul.p-detail-tabs>li.active{border-top:0!important;}
 /* 8m. Original breadcrumb arrows (1 px diagonal pseudo-lines on each link) are hidden on product pages; the single › separator stays. */
@@ -266,7 +266,7 @@ html body.type-product #content .p-detail .availability-value{
 /* Parametry tab: product data as a striped two-column table, label grey on the left, value dark on the right. */
 #ok86-parameters .ok86-params-title{font-size:28px;font-weight:500;line-height:1.25;color:#1d1d1f;margin:0 0 20px}
 #ok86-parameters table.detail-parameters{width:100%;border-collapse:collapse;margin:0}
-#ok86-parameters table.detail-parameters tr:nth-child(odd){background:var(--oks-grey,#eef0f3)}
+#ok86-parameters table.detail-parameters tr:nth-child(odd){background:var(--oks-grey,#e6eaef)}
 #ok86-parameters table.detail-parameters th,#ok86-parameters table.detail-parameters td{padding:14px 16px;text-align:left;vertical-align:top;border:0;font-size:15px;line-height:1.4}
 #ok86-parameters table.detail-parameters th{width:32%;color:#6e6e6e;font-weight:400}
 #ok86-parameters table.detail-parameters td{color:#1d1d1f;font-weight:400}

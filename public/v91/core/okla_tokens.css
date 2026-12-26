@@ -24,7 +24,7 @@
   /* surfaces */
   --oks-line:#e6ebf2;            /* the 1 px frame of the white islands */
   --oks-island-edge:0 0 8px rgba(9,39,69,.14); /* the white islands' edge: a soft shadow on all four sides (the top too), the hero's colour */
-  --oks-tile:#eaedf1;            /* a grey tile (the menu's subcategories and products) */
+  --oks-tile:#e3e7ed;            /* a grey tile (the menu's subcategories and products) */
   --oks-tile-hover:#e6ebf2;
   --oks-radius:8px;
   --oks-radius-tile:10px;
@@ -33,7 +33,7 @@
      one fills it pale blue */
   --oks-chip-h:34px;
   --oks-chip-line:#cdd2da;
-  --oks-chip-hover:#eaedf1;
+  --oks-chip-hover:#e3e7ed;
   --oks-chip-on-bg:#fff;
   --oks-chip-on-line:var(--oks-blue,#0859d8);
   --oks-chip-on-ink:#0642a1;
@@ -42,11 +42,11 @@
 }
 /* the shop's light grey: --oks-grey (surfaces), --oks-paper (tiles, pills), --oks-foot (footer). On phones nearly white (owner, 2026-12-23);
    a PC keeps the values written next to each variable where it is used */
-@media(max-width:767px){:root{--oks-grey:#f7f8fa;--oks-paper:#f7f8fa;--oks-foot:#fbfbfb;--oks-tile:#f7f8fa;--oks-chip-hover:#f7f8fa}}
+@media(max-width:767px){:root{--oks-grey:#eff2f6;--oks-paper:#eff2f6;--oks-foot:#f5f7f9;--oks-tile:#eff2f6;--oks-chip-hover:#eff2f6}}
 /* off the homepage the pills have no outline: white on the grey page, light grey inside a white island (the filter
    panel sets that itself) - white and grey only (owner, 2026-12-21); the homepage keeps its own pills */
 body:not(.type-index){--oks-chip-line:transparent;--oks-chip-bg:#fff}
 /* phones are white on every page, so there the pills are light grey */
-@media(max-width:991px){body:not(.type-index){--oks-chip-bg:var(--ok-paper,var(--oks-paper,#edf0f3))}}
+@media(max-width:991px){body:not(.type-index){--oks-chip-bg:var(--ok-paper,var(--oks-paper,#e6eaef))}}
 /* the cart and the order steps keep the blues they have (owner, 2026-12-21: the checkout stays as it is) */
 html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)){--oks-blue:#0046be;--oks-blue-hover:#00358e;--oks-soft:#e5edfc}

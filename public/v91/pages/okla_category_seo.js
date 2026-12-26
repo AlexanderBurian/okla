@@ -21,7 +21,7 @@
    kicker, a few words, an outlined button), and a white card with the second product centred under its copy and a
    blue "Kup teď". Everything in it is the shop's own: names, texts, big photos, prices and links.
    window.oklaTwoCardBanner(o) builds one (okla_brand_page.js uses it for the brands); styles: okla_page_surfaces.css.
-   A category's banner: its two best sellers (the category sorted by "Nejprodávanější"); the Czech texts are the
+   A category's banner: its main products (in stock first, the dearer first); the Czech texts are the
    category's own (a hidden section in its second description in Shoptet, data-okla-native="catban", the starting price
    put into its price line), the other languages get the category's name and the starting price. A category without
    products gets no banner. */
@@ -29,6 +29,11 @@
  'use strict';
  if(window.__oklaCatBannerV2)return;window.__oklaCatBannerV2=true;
  function el(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+ /* how strongly a product card stands for its category or brand: in stock before the rest, then by price */
+ window.oklaCardRank=function(c){
+  var p=c.querySelector('[data-micro-price]'),n=p?parseFloat(p.getAttribute('data-micro-price'))||0:0,a=c.querySelector('.availability');
+  return n+(/skladem/i.test(a?a.textContent:'')&&!/není skladem/i.test(a.textContent)?1e7:0);
+ };
  window.oklaTwoCardBanner=function(o){
   var sec=el('section','okla-brandban');sec.setAttribute('aria-label',o.label||o.title||'');
   var stage=el('article','okla-brandban__card okla-brandban__card--stage'),copy=el('div','okla-brandban__copy');
@@ -50,7 +55,7 @@
    pic=document.createElement('picture');var so=document.createElement('source');so.media='(max-width:1199px)';so.srcset=ph+'-t.jpg';pic.append(so,im);im.src=ph+'.jpg';im.alt=''}
   else if(ph){stage.classList.add('okla-brandban__card--photo');im.src=ph+'?auto=format&fit=crop&w=900&h=560&q=80';im.srcset=ph+'?auto=format&fit=crop&w=900&h=560&q=80 900w,'+ph+'?auto=format&fit=crop&w=1400&h=870&q=80 1400w,'+ph+'?auto=format&fit=crop&w=1800&h=1120&q=78 1800w';im.sizes='(min-width:1200px) 720px,60vw';im.alt=''}
   else{im.src=o.lead.img;im.alt=o.lead.name}
-  im.decoding='async';im.loading='lazy';fig.append(pic);
+  im.decoding='async';fig.append(pic); /* not lazy: the banner stands at the top of the page */
   stage.append(copy,fig);
   var side=el('article','okla-brandban__card okla-brandban__card--side'),sc=el('div','okla-brandban__side-copy');
   var by=el('p','okla-brandban__side-brand');by.append(document.createTextNode(o.title+' '),el('em','',o.em||'na Okle'));
@@ -58,7 +63,7 @@
   if(o.second.price)sc.append(el('p','okla-brandban__side-text',(o.from||'již za')+' '+o.second.price));
   var buy=el('a','okla-brandban__cta okla-brandban__cta--blue',o.buy||'Kup teď');buy.href=o.second.href;sc.append(buy);
   var sfig=el('a','okla-brandban__side-stage');sfig.href=o.second.href;sfig.setAttribute('aria-label',o.second.name);
-  var sim=el('img','okla-brandban__side-img');sim.src=o.second.img;sim.alt=o.second.name;sim.decoding='async';sim.loading='lazy';sfig.append(sim);
+  var sim=el('img','okla-brandban__side-img');sim.src=o.second.img;sim.alt=o.second.name;sim.decoding='async';sfig.append(sim);
   side.append(sc,sfig);
   var grid=el('div','okla-brandban__grid');grid.append(stage,side);sec.append(grid);
   return sec;
@@ -73,14 +78,14 @@
   hu:{view:'Legnépszerűbbek',prod:'Megnézem',buy:'Vásárolj most',from:'',em:'az Oklán',line:function(p){return 'Már '+p+'-tól.'},n:function(n){return n+' termék az Oklán'}},
   ro:{view:'Cele mai vândute',prod:'Vezi produsul',buy:'Cumpără acum',from:'de la',em:'pe Okla',line:function(p){return 'De la '+p+'.'},n:function(n){return n===1?'1 produs pe Okla':n+(n%100>=1&&n%100<=19?' produse pe Okla':' de produse pe Okla')}}
  };
- /* stock photos (Unsplash, free licence) that illustrate each category; they show no product we sell */
+ /* stock photos (Unsplash, free licence) that illustrate each category; they show no product we sell. A category without
+    one (the endoscopes) has its lead product on the light stage */
  var U='https://images.unsplash.com/';
  var PHOTO={
   'multimetry':'photo-1564942513760-da4dc8da3d47',
   'dalkomery':'photo-1670511146782-8f52c5a7bd08','infracervene-teplomery':'photo-1765410847873-a9bee6e4ddbf','vlhkomery':'photo-1578653038026-f06c760f1833',
   'anemometry':'photo-1723899550888-f2be8e4ea094','tloustkomery':'photo-1564901523975-b18a3eb1d11f','kvalita-vody':'photo-1488642945284-f5b65425f15a',
-  'mikroskopy':'photo-1572884267966-02340ebc90ac','endoskopy':'photo-1607472586893-edb57bdc0e39','endoskopy-s-displejem':'photo-1607472586893-edb57bdc0e39',
-  'wifi-endoskopy':'photo-1607472586893-edb57bdc0e39','vyvojove-desky':'photo-1592659762303-90081d34b277','esp32':'photo-1592659762303-90081d34b277',
+  'mikroskopy':'photo-1572884267966-02340ebc90ac','vyvojove-desky':'photo-1592659762303-90081d34b277','esp32':'photo-1592659762303-90081d34b277',
   'multitooly':'photo-1581090466619-e945d2e2980e','lora-moduly':'photo-1610457642191-05328cdf34ff','pocitacove-prislusenstvi':'photo-1603481588273-2f908a9a7a1b',
   'usb-adaptery':'photo-1619459072761-496c0812331b','termotiskarny':'photo-1781899710894-f9ecfea088f3','chytra-elektronika':'photo-1519558260268-cde7e03a0152',
   'chytre-bryle':'photo-1562330744-0e81c1e9dd88','autoelektronika':'photo-1562618817-253b06cf2b6e'
@@ -103,13 +108,15 @@
    if(!cards.length)return null;
    var seen={},picks=[];
    cards.forEach(function(c){
-    if(picks.length>=2)return;
     var a=c.querySelector('a.image'),im=a&&a.querySelector('img'),nm=c.querySelector('a.name'),pr=c.querySelector('.price-final strong')||c.querySelector('.price-final');
     if(!a||!im)return;
     var src=im.getAttribute('data-micro-image')||im.getAttribute('data-src')||im.getAttribute('data-lazy-src')||im.getAttribute('src')||'';
     if(!src||/^data:/.test(src)||seen[src])return;seen[src]=1;
-    picks.push({href:a.getAttribute('href'),img:/\/big\//.test(src)?src.trim():big(src.trim()),name:(nm?nm.textContent:im.getAttribute('alt')||'').replace(/\s+/g,' ').trim(),price:pr?pr.textContent.replace(/\s+/g,' ').trim():''});
+    picks.push({href:a.getAttribute('href'),img:/\/big\//.test(src)?src.trim():big(src.trim()),name:(nm?nm.textContent:im.getAttribute('alt')||'').replace(/\s+/g,' ').trim(),price:pr?pr.textContent.replace(/\s+/g,' ').trim():'',
+     rank:window.oklaCardRank(c)});
    });
+   /* the flagships lead: what is in stock first, then the dearer one (owner, 2026-12-26) */
+   picks.sort(function(a,b){return b.rank-a.rank});
    var priceTxt=(cards[0].querySelector('.price-final')||{}).textContent||'';
    var cur=(priceTxt.replace(/\s+/g,' ').trim().match(/[^\d\s.,]+$/)||['Kč'])[0];
    var min=Number(((doc.getElementById('categoryMinValue')||{}).textContent||'').replace(/\D+/g,''));
@@ -134,7 +141,7 @@
    var box=nat.parentNode;box.removeChild(nat);if(!box.children.length&&!box.textContent.trim())box.parentNode.removeChild(box);
   }else if(price){text=S.line?S.line(price):'Již od '+price+'.'}
   var slug=base.replace(/\/$/,'').split('/').pop(),own=OWN[slug],ph=own||PHOTO[slug];
-  var sec=window.oklaTwoCardBanner({label:name,title:name,text:text,lead:data.picks[0],second:data.picks[1],buy:S.buy,from:S.from,em:S.em,
+  var sec=window.oklaTwoCardBanner({label:name,title:name,text:text,lead:data.picks[0],second:data.picks[ph?0:1],buy:S.buy,from:S.from,em:S.em,
    photo:own?(window.__oklaAssetBase||'')+'v91/img/catban/'+own:ph?U+ph:'',own:!!own,light:own==='hero-measure',href:base+'?order=bestseller',kicker:{hot:S.n(data.total),cool:''},view:ph?S.view:S.prod});
   sec.id='okla-catban';
   return sec;
@@ -145,7 +152,7 @@
   if(!data)return;
   var content=document.getElementById('content'),top=content&&content.querySelector('.category-top');
   if(!top)return;
-  var before=top.querySelector(':scope>ul.subcategories')||top.querySelector(':scope>.products-top-wrapper')||top.querySelector(':scope>.ok-category-info');
+  var before=top.querySelector(':scope>ul.subcategories')||top.querySelector(':scope>.products-top-wrapper');
   if(banner&&banner.isConnected&&banner.parentNode===top&&banner.nextElementSibling===before)return;
   if(!banner)banner=build();
   top.insertBefore(banner,before||null);
@@ -203,7 +210,7 @@
   if(!top||!filters)return;
   circDone=true;
   var ul=top.querySelector(':scope>ul.subcategories');
-  if(!ul){ul=el('ul','subcategories with-image okla-subcats');var bn=top.querySelector(':scope>#okla-catban');top.insertBefore(ul,bn?bn.nextSibling:top.querySelector(':scope>.ok-category-info'))}
+  if(!ul){ul=el('ul','subcategories with-image okla-subcats');var bn=top.querySelector(':scope>#okla-catban');top.insertBefore(ul,bn?bn.nextSibling:null)}
   var have={};[].forEach.call(ul.querySelectorAll('li .text'),function(t){have[t.textContent.trim().toLowerCase()]=1});
   var first=ul.querySelector('li'),liCls=first?first.className:'col-xs-6 col-sm-6 col-lg-3 col-xl-3';
   function group(sel){return [].slice.call(filters.querySelectorAll(sel))}

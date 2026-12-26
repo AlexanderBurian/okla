@@ -3,7 +3,7 @@
    Shoptet forms, links, quantities and the checkout flow keep their native behaviour. */
 
 html body.ordering-process{
-  --okla-page:var(--oks-grey,#eef0f3);
+  --okla-page:var(--oks-grey,#e6eaef);
   --okla-surface:#fff;
   --okla-line:#e6ebf2;
   --okla-ink:#081d3a;

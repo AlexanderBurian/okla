@@ -48,7 +48,7 @@ html body.in-kosik .quantity-form input.amount{height:38px!important}
 html body.in-kosik .quantity-form .quantity>button{
   height:38px!important;background:#fff!important;transition:background-color .15s ease!important
 }
-html body.in-kosik .quantity-form .quantity>button:hover{background:var(--oks-grey,#eef0f3)!important}
+html body.in-kosik .quantity-form .quantity>button:hover{background:var(--oks-grey,#e6eaef)!important}
 html body.in-kosik .remove-item,
 html body.in-kosik .remove-item:hover,
 html body.in-kosik .remove-item:focus{background:transparent!important;border:0!important;box-shadow:none!important}
@@ -310,7 +310,7 @@ html body.ordering-process:not(.in-kosik) .cart-row>.col-md-8{
 }
 html body.ordering-process:not(.in-kosik) .cart-row>.col-md-4{
   grid-column:2!important;grid-row:1!important;padding:24px 18px!important;
-  border-left:1px solid #e6ebf2!important;background:var(--oks-grey,#eef0f3)!important
+  border-left:1px solid #e6ebf2!important;background:var(--oks-grey,#e6eaef)!important
 }
 html body.ordering-process:not(.in-kosik) .order-summary .checkout-box{
   border:0!important;border-left:0!important;background:transparent!important;padding:0!important
@@ -482,7 +482,7 @@ html body.in-kosik #content#content .okla-step-nav .next-step{display:flex!impor
 html body.in-kosik #content#content .okla-step-nav .next-step .next-step-forward{margin-left:0!important}
 
 /* --- Steps 2/3: the reference recap column ------------------------------------ */
-html body.ordering-process:not(.in-kosik) #content#content .cart-row>.col-md-4{background:var(--oks-grey,#eef0f3)!important;border-left:1px solid #e6ebf2!important}
+html body.ordering-process:not(.in-kosik) #content#content .cart-row>.col-md-4{background:var(--oks-grey,#e6eaef)!important;border-left:1px solid #e6ebf2!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .checkout-box,
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-inner{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
 html body.ordering-process:not(.in-kosik) #content#content .order-summary .order-summary-inner>h2{display:none!important}
