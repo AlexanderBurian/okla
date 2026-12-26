@@ -21,7 +21,10 @@
     '/nase-novinky/wifi/': 'Endoskopy',
     '/nase-novinky/usb-c/': 'Testery',
     '/nase-novinky/nfc/': 'NFC',
-    '/nase-novinky/meridlo/': 'Měřicí přístroje'
+    '/nase-novinky/meridlo/': 'Měřicí přístroje',
+    '/nase-novinky/jak-merit-multimetrem/': 'Multimetry',
+    '/nase-novinky/vlhkost-dreva-na-topeni/': 'Vlhkoměry',
+    '/nase-novinky/obd2-diagnostika/': 'Autoelektronika'
   };
 
   var list = null, readAt = 0;

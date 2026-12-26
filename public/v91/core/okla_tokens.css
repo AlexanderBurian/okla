@@ -48,5 +48,5 @@
 body:not(.type-index){--oks-chip-line:transparent;--oks-chip-bg:#fff}
 /* phones are white on every page, so there the pills are light grey */
 @media(max-width:991px){body:not(.type-index){--oks-chip-bg:var(--ok-paper,var(--oks-paper,#e6eaef))}}
-/* the cart and the order steps keep the blues they have (owner, 2026-12-21: the checkout stays as it is) */
-html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)){--oks-blue:#0046be;--oks-blue-hover:#00358e;--oks-soft:#e5edfc}
+/* the cart and the order steps: buttons and links in the shop's lighter second blue, the one of the buy buttons (owner, 2026-12-26) */
+html:is(.okla-ci-page,.okla-softblue-checkout,:has(body.ordering-process),:has(body.in-kosik)){--oks-blue:#0571de;--oks-blue-hover:#0462c4;--oks-soft:#e5edfc}

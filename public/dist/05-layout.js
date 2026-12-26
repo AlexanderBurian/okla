@@ -3,7 +3,473 @@ try{(function(){"use strict";if(window.__oklaBreadcrumbV91)return;window.__oklaB
 }catch(e){setTimeout(function(){throw e})}
 try{(function(){"use strict";if(window.__oklaHomeSearchV1)return;window.__oklaHomeSearchV1=true;function b(){return!!(document.body&&document.body.classList.contains("type-index"))}function v(){var e=document.querySelector('input[name="language"]');return e&&e.value||document.documentElement.lang||"cs"}function h(e){return(e||"").toString().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")}function d(e){return"/vyhledavani/?string="+encodeURIComponent((e||"").trim())}function p(e){e=(e||"").trim();if(!e)return;location.href=d(e)}function y(){try{var e=window.OKLA_V86_CATALOG;if(!e)return null;var r=Array.isArray(e)?e:e.products||e.items||Object.values(e);return r&&r.length?r:null}catch(a){return null}}function w(e){try{return location.origin+new URL(e,location.origin).pathname}catch(r){return e}}function S(e){if(e==null||e==="")return"";var r=typeof e==="number"?e:parseFloat(String(e).replace(/[^\d.,]/g,"").replace(",","."));if(!isFinite(r))return String(e);try{return r.toLocaleString("cs-CZ")+" Kč"}catch(a){return r+" Kč"}}function L(e){var r=y();if(!r)return null;var a=h(e);if(!a)return[];var o=[];r.forEach(function(t){var l=h(t.name),n=h(t.brand);if((l+" "+n).indexOf(a)<0)return;var i=4;if(l.indexOf(a)===0)i=0;else if((" "+l).indexOf(" "+a)>=0)i=1;else if(l.indexOf(a)>=0)i=2;else if(n.indexOf(a)===0)i=3;o.push({p:t,s:i})});o.sort(function(t,l){return t.s-l.s});return o.slice(0,7).map(function(t){return{name:t.p.name,url:w(t.p.url),image:t.p.image,price:S(t.p.price)}})}var A='.okla-hsearch{position:relative;width:100%;margin:0 0 16px;font-family:"Open Sans",Arial,sans-serif}@media(min-width:768px){.okla-hsearch{display:none!important}}.okla-hsearch__form{display:flex;align-items:center;gap:10px;width:100%;max-width:680px;margin:0 auto;box-sizing:border-box;height:52px;padding:0 8px 0 16px;background:#fff;border:1px solid #e6ebf2;border-radius:12px;box-shadow:0 4px 16px rgba(18,41,68,.08)}.okla-hsearch__form:focus-within{border-color:#0859d8;box-shadow:0 4px 18px rgba(8,89,216,.16)}html body .okla-hsearch .okla-hsearch__form,html body .okla-hsearch .okla-hsearch__in,html body .okla-hsearch .okla-hsearch__btn{outline:none!important}html body .okla-hsearch .okla-hsearch__in:is(:focus,:focus-visible,:active){outline:none!important;box-shadow:none!important;border:0!important}.okla-hsearch__ic{flex:0 0 22px;width:22px;height:22px;color:#66758a}.okla-hsearch__ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}.okla-hsearch__in{flex:1 1 auto;min-width:0;height:100%;border:0!important;outline:none!important;box-shadow:none!important;background:transparent;color:#1a1a1a;font:400 16px/1.2 "Open Sans",Arial,sans-serif}.okla-hsearch__in::placeholder{color:#8995a5}.okla-hsearch__btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;border:0;border-radius:9px;background:#0859d8;color:#fff;font:600 14px/1 "Open Sans",Arial,sans-serif;cursor:pointer}.okla-hsearch__btn:hover{background:#0859d8}.okla-hsearch__res{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;box-sizing:border-box;width:100%;max-width:680px;margin:0 auto;background:#fff;border:1px solid #e6ebf2;border-radius:12px;box-shadow:0 14px 34px rgba(18,41,68,.16);overflow:hidden;max-height:70vh;overflow-y:auto;-webkit-overflow-scrolling:touch;display:none}.okla-hsearch__res.is-open{display:block}.okla-hsearch__item{display:flex;align-items:center;gap:12px;padding:10px 14px;text-decoration:none;border-top:1px solid var(--oks-grey,#e6eaef)}.okla-hsearch__item:first-child{border-top:0}.okla-hsearch__item:active{background:#f3f9fe}.okla-hsearch__thumb{flex:0 0 46px;width:46px;height:46px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid var(--oks-grey,#e6eaef)}.okla-hsearch__meta{flex:1 1 auto;min-width:0}.okla-hsearch__name{display:block;color:#1a1a1a;font:600 14px/1.3 "Open Sans",Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.okla-hsearch__price{flex:0 0 auto;color:#d92b20;font:600 14px/1 "Open Sans",Arial,sans-serif;white-space:nowrap}.okla-hsearch__all{display:block;padding:13px 14px;text-align:center;text-decoration:none;color:#0859d8;background:#fff;border-top:1px solid var(--oks-grey,#e6eaef);font:600 13px/1 "Open Sans",Arial,sans-serif;cursor:pointer}.okla-hsearch__all:active{background:#edf0f4}.okla-hsearch__empty{padding:16px 14px;text-align:center;color:#555;font:500 13px/1.4 "Open Sans",Arial,sans-serif}@media(max-width:767px){.okla-hsearch{margin:2px 0 14px}.okla-hsearch__form{height:48px;padding:0 6px 0 14px}.okla-hsearch__btn{height:38px;padding:0 14px;font-size:13px}}';var q='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>';function s(e){return(e||"").toString().replace(/[&<>"]/g,function(r){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[r]})}function f(e,r,a){if(!r||!r.length){e.innerHTML='<div class="okla-hsearch__empty">Nic jsme nenašli. Zkuste jiný výraz.</div>';e.classList.add("is-open");return}var o="";r.forEach(function(t){o+='<a class="okla-hsearch__item" href="'+s(t.url)+'">'+(t.image?'<img class="okla-hsearch__thumb" src="'+s(t.image)+'" alt="" loading="lazy">':'<span class="okla-hsearch__thumb"></span>')+'<span class="okla-hsearch__meta"><span class="okla-hsearch__name">'+s(t.name)+"</span></span>"+(t.price?'<span class="okla-hsearch__price">'+s(t.price)+"</span>":"")+"</a>"});o+='<a class="okla-hsearch__all" data-okla-all="1" href="'+s(d(a))+'">Zobrazit všechny výsledky</a>';e.innerHTML=o;e.classList.add("is-open")}var c=null;function C(e,r){if(c){try{c.abort()}catch(o){}}c="AbortController"in window?new AbortController:null;var a="/action/ProductSearch/ajaxSearch/?language="+encodeURIComponent(v())+"&string="+encodeURIComponent(r);fetch(a,{headers:{"X-Requested-With":"XMLHttpRequest"},signal:c?c.signal:void 0}).then(function(o){return o.json()}).then(function(o){if(typeof o!=="string")o=String(o||"");var t=new DOMParser().parseFromString(o,"text/html");var l=[].slice.call(t.querySelectorAll('.search-whisperer-products li, li[data-testid="productItem"]')).slice(0,7).map(function(n){var i=n.querySelector("a");var u=n.querySelector("img");var k=n.querySelector(".price-final,.price");return{name:((n.querySelector(".p-name")||{}).textContent||(i?i.textContent:"")).trim(),url:i?i.getAttribute("href"):"#",image:u?u.getAttribute("data-src")||u.getAttribute("src")||"":"",price:k?k.textContent.replace(/\s+/g," ").trim():""}});f(e,l,r)}).catch(function(){})}function O(e,r,a,o){e.addEventListener("submit",function(n){n.preventDefault();p(r.value)});var t=null;function l(){var n=r.value.trim();if(!n){a.classList.remove("is-open");a.innerHTML="";return}var i=L(n);if(i!==null){f(a,i,n);return}if(n.length>=3)C(a,n);else{a.classList.remove("is-open");a.innerHTML=""}}r.setAttribute("autocomplete","off");r.setAttribute("enterkeyhint","search");r.addEventListener("input",function(){if(t)clearTimeout(t);t=setTimeout(l,110)});r.addEventListener("focus",function(){if(r.value.trim())l()});a.addEventListener("click",function(n){var i=n.target.closest("[data-okla-all]");if(i){n.preventDefault();p(r.value)}});document.addEventListener("click",function(n){if(!o.contains(n.target))a.classList.remove("is-open")});r.addEventListener("keydown",function(n){if(n.key==="Escape")a.classList.remove("is-open")})}function m(){var e=document.createElement("section");e.className="okla-hsearch";e.setAttribute("aria-label","Vyhledávání");e.innerHTML='<form class="okla-hsearch__form" role="search"><span class="okla-hsearch__ic" aria-hidden="true">'+q+'</span><input class="okla-hsearch__in" type="search" enterkeyhint="search" autocomplete="off" aria-label="Co hledáte?" placeholder="Co hledáte?"><button class="okla-hsearch__btn" type="submit">Hledat</button></form><div class="okla-hsearch__res" role="listbox" aria-label="Našeptávač"></div>';O(e.querySelector("form"),e.querySelector("input"),e.querySelector(".okla-hsearch__res"),e);return e}function g(){if(!document.getElementById("okla-hsearch-style")){var e=document.createElement("style");e.id="okla-hsearch-style";e.textContent=A;document.head.appendChild(e)}}window.oklaHomeSearchBuild=function(){g();return m()};function _(){if(!b())return true;if(document.querySelector(".okla-hsearch"))return true;var e=document.querySelector("#content .content-inner")||document.querySelector("main#content")||document.querySelector("#content");if(!e)return false;var r=e.querySelector(".banners-row");var a=m();if(r&&r.parentNode)r.parentNode.insertBefore(a,r);else e.insertBefore(a,e.firstChild);g();return true}if(!_()){var E=0;var x=new MutationObserver(function(){if(_()||++E>40)x.disconnect()});x.observe(document.documentElement,{childList:true,subtree:true})}})();
 }catch(e){setTimeout(function(){throw e})}
-try{(function(){"use strict";if(window.__oklaMobileShell)return;window.__oklaMobileShell=true;var C=window.matchMedia("(max-width:767px)");var pe=!!(document.body&&document.body.classList.contains("ok89-detail")||document.querySelector("#content .p-detail"));var R="http://www.w3.org/2000/svg";var ne=["M12 3v12","M7.5 7.5 12 3l4.5 4.5","M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"];function r(e,t,n){var o=document.createElement(e);if(t)o.className=t;if(n!==void 0)o.textContent=n;return o}function oe(e,t){var n=document.createElementNS(R,"svg");n.setAttribute("viewBox","0 0 24 24");n.setAttribute("aria-hidden","true");if(t)n.setAttribute("class",t);e.forEach(function(o){var i=document.createElementNS(R,"path");i.setAttribute("d",o);n.appendChild(i)});return n}var f=null;function q(e){if(!f)return;f.classList.toggle("is-open",e);var t=document.querySelector("#okla-v61-header .okla-m-lang");if(t)t.setAttribute("aria-expanded",e?"true":"false")}function ae(e){var t=e.querySelector(".okla-m-lang");if(t)t.remove();var n=!/logout|odhlas/i.test([].map.call(document.querySelectorAll("a[href]"),function(h){return h.getAttribute("href")}).join(" "));var o=n?"/login/?backTo=%2F":"/klient/",i=n?"Přihlásit se":"Můj účet";var a=e.querySelector(".okla-m-login");if(!a){a=r("a","okla-m-login");a.rel="nofollow";var l=document.createElementNS("http://www.w3.org/2000/svg","svg");l.setAttribute("viewBox","0 0 24 24");l.setAttribute("aria-hidden","true");["M12 11.4a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z","M5 20v-.7a7 7 0 0 1 14 0v.7H5Z"].forEach(function(h){var s=document.createElementNS("http://www.w3.org/2000/svg","path");s.setAttribute("d",h);l.appendChild(s)});a.appendChild(l);a.appendChild(r("span","okla-m-login__t",i));e.appendChild(a)}a.href=o;a.querySelector(".okla-m-login__t").textContent=i}function j(){var e=document.querySelector("#okla-v61-header .okm61-top"),t=window.oklaLang;if(e&&location.pathname==="/"){ae(e);return}if(!e||!t)return;var n=e.querySelector(".okla-m-lang");if(!n){n=r("button","okla-m-search-open okla-m-lang");n.type="button";n.setAttribute("aria-haspopup","true");n.setAttribute("aria-expanded","false");n.setAttribute("data-okla-i18n-skip","");n.addEventListener("click",function(o){o.stopPropagation();if(!f){f=r("div","okla-m-lang-sheet");f.setAttribute("role","menu");f.setAttribute("data-okla-i18n-skip","");t.langs.forEach(function(a){var l=r("button","okla-m-lang-sheet__opt"+(a===t.current?" is-current":""));l.type="button";l.setAttribute("role","menuitemradio");l.setAttribute("aria-checked",a===t.current?"true":"false");l.appendChild(t.flag(a));l.appendChild(r("span","",t.label[a]));l.addEventListener("click",function(){q(false);if(a!==t.current)t.choose(a)});f.appendChild(l)});document.body.appendChild(f);document.addEventListener("click",function(a){if(f.classList.contains("is-open")&&!f.contains(a.target))q(false)});window.addEventListener("scroll",function(){if(f.classList.contains("is-open"))q(false)},{passive:true})}var i=document.getElementById("okla-v61-header");if(i)f.style.top=Math.max(0,Math.round(i.querySelector(".okm61-top").getBoundingClientRect().bottom)+6)+"px";q(!f.classList.contains("is-open"))});e.appendChild(n)}if(n.getAttribute("data-lang")!==t.current){n.setAttribute("data-lang",t.current);n.setAttribute("aria-label","Jazyk / Language: "+t.label[t.current]);n.replaceChildren(t.flag(t.current))}}var P=0,b=0,k=0,g=0,O=0,I=60;function M(){var e=document.getElementById("okla-v61-header");if(!e||!C.matches||N())return;var t=e.querySelector(".okm61-top");if(!t)return;var n=e.querySelector(":scope > .okla-hsearch");if(n){T(n.querySelector("input"));return}var o=document.querySelector(".okla-hsearch");if(!o){if(document.body&&document.body.classList.contains("type-index"))return;if(typeof window.oklaHomeSearchBuild!=="function")return;o=window.oklaHomeSearchBuild();o.classList.add("okla-hsearch--float")}if(p)E(false,false);e.appendChild(o);T(o.querySelector("input"))}var m=null,B=null,u=null;function z(e){return(e||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim()}function re(){var e=window.OKLA_V86_CATALOG;return e?Object.keys(e).sort().map(function(t){return e[t]}):[]}function ie(e){return Number(e.price).toLocaleString("cs-CZ")+",-"}function F(e){m.textContent="";var t=z(e),n=re().filter(function(d){return d&&d.url&&d.name});var o=["OKL-001","OKL-030","OKL-006","OKL-020","OKL-004","OKL-032"],i=3;function a(d){var c=o.indexOf(d.code);return c!==-1&&c<i}var l;if(t)l=n.filter(function(d){return z(d.name+" "+(d.brand||"")+" "+d.code).indexOf(t)!==-1}).slice(0,8);else{var h=window.OKLA_V86_CATALOG||{};l=[];o.forEach(function(d){var c=h[d];if(c&&c.url&&c.name)l.push(c)});n.forEach(function(d){if(l.length<6&&l.indexOf(d)===-1&&d.available!==false)l.push(d)})}if(!t){var s=r("div","okla-m-sdrop__chips");["Flipper Zero","ESP32","Chytré brýle","Endoskop","Multimetr"].forEach(function(d){var c=r("button","okla-m-sdrop__chip",d);c.type="button";c.addEventListener("mousedown",function(S){S.preventDefault()});c.addEventListener("click",function(){u.value=d;F(d)});s.appendChild(c)});m.appendChild(s)}m.appendChild(r("div","okla-m-sdrop__head",!t?"Doporučujeme":l.length?"Produkty":"Nic jsme nenašli"));l.forEach(function(d,c){var S=r("a","okla-m-sdrop__item");S.href=d.url;var A=r("img","okla-m-sdrop__thumb");A.src=d.image||"";A.alt="";A.loading="lazy";A.decoding="async";var D=r("span","okla-m-sdrop__body");D.appendChild(r("span","okla-m-sdrop__name",d.name));if(t?a(d):c<i)D.appendChild(r("span","okla-m-sdrop__hot","Často hledané"));D.appendChild(r("span","okla-m-sdrop__price",ie(d)));S.append(A,D);m.appendChild(S)});if(t){var x=r("a","okla-m-sdrop__all","Zobrazit všechny výsledky");x.href="/vyhledavani/?string="+encodeURIComponent(e.trim());m.appendChild(x)}}function y(e){var t=document.documentElement;if(!m||e===t.classList.contains("okla-m-sdrop-on"))return;if(e){var n=document.getElementById("okla-v61-header"),o;if(n&&n.contains(u)){if(!p&&n.getBoundingClientRect().top<0)window.scrollTo(0,0);o=Math.round(n.getBoundingClientRect().bottom)}else{var i=u.closest("form")||u,a=i.getBoundingClientRect();if(!u.closest("#okla-v61-drawer")&&!(n&&n.getBoundingClientRect().height))le();if(a.top<0){window.scrollBy(0,a.top-12);a=i.getBoundingClientRect()}o=Math.round(a.bottom+8)}m.style.top=o+"px";B.style.top=o+"px";F(u.value)}t.classList.toggle("okla-m-sdrop-on",e)}function T(e){if(!e||e.__oklaDrop)return;e.__oklaDrop=true;u=u||e;var t=document.getElementById("okla-v61-header"),n=t&&t.querySelector(".okm61-top");if(n&&!n.querySelector(".okla-m-sbar__close")){var o=r("button","okla-m-sbar__close");o.type="button";o.setAttribute("aria-label","Zavřít hledání");o.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';o.addEventListener("mousedown",function(i){i.preventDefault()});o.addEventListener("click",function(){u.value="";u.blur();y(false)});n.appendChild(o)}if(!m){m=r("div","okla-m-sdrop");m.setAttribute("role","listbox");B=r("div","okla-m-sdim");B.addEventListener("click",function(){u.blur();y(false)});document.body.append(B,m)}e.addEventListener("focus",function(){if(!C.matches)return;u=e;P=Date.now();y(true)});e.addEventListener("input",function(){if(document.documentElement.classList.contains("okla-m-sdrop-on"))F(e.value)});e.addEventListener("keydown",function(i){if(i.key==="Escape"){e.blur();y(false)}})}function le(){if(document.querySelector("body > .okla-m-sdrop__x"))return;var e=r("button","okla-m-sdrop__x");e.type="button";e.setAttribute("aria-label","Zavřít hledání");e.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';e.addEventListener("mousedown",function(t){t.preventDefault()});e.addEventListener("click",function(){u.value="";u.blur();y(false)});document.body.appendChild(e)}window.oklaSearchDrop=function(e){T(e&&e.querySelector("input"))};document.addEventListener("click",function(e){if(!document.documentElement.classList.contains("okla-m-sdrop-on")||!u||!u.closest("#okla-v61-drawer"))return;if(!(e.target.closest&&e.target.closest("#okla-v61-drawer .okm61-drawer-close")))return;e.preventDefault();e.stopPropagation();u.value="";u.blur();y(false)},true);function de(){var e=document.activeElement,t=document.getElementById("okla-v61-header");return!!(e&&t&&t.contains(e)&&e.tagName==="INPUT")}function K(e){var t=document.documentElement;if(e===!t.classList.contains("okla-m-hidden"))return;t.classList.toggle("okla-m-hidden",!e)}var _=null,p=false,Z=0,H=false,W=0;function E(e,t){var n=document.getElementById("okla-v61-header");if(!n)return;if(!_){_=r("div","okla-m-header-spacer");n.parentNode.insertBefore(_,n.nextSibling)}var o=document.documentElement,i=e!==p;if(i){o.style.overflowAnchor="none";requestAnimationFrame(function(){requestAnimationFrame(function(){o.style.overflowAnchor=""})})}if(e&&!p)_.style.height=n.offsetHeight+"px";if(!e&&p)_.style.height="0px";p=e;if(i)n.classList.add("okla-m-instant");o.classList.toggle("okla-m-stuck",e);o.classList.toggle("okla-m-hidden",e&&t);if(i){void n.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){n.classList.remove("okla-m-instant")})})}}function ue(){return!!(document.body&&document.body.classList.contains("ordering-process"))}function se(){var e=document.body;var t=!!(e&&e.classList.contains("type-product"))||!!document.querySelector("#content .p-detail");return t}function N(){var e=document.body,t=location.pathname;var n=ue()||se()||!!(e&&e.classList.contains("type-category"))||/^\/(?:stav-objednavky|klient\/objednavky|objednavka\/dekujeme)(?:\/|$)/.test(t)||!!(e&&/(^|\s)in-dekujeme(\s|$)/.test(e.className));document.documentElement.classList.toggle("okla-m-no-sticky",n);return n}var V=0,$=false;function G(){var e=document.documentElement,t=document.body;return!!(t&&t.classList.contains("okla-v61-locked")||e.classList.contains("okla-cpn-lock")||e.classList.contains("okla-ai-open"))}function U(){var e=G();if(e===$)return;$=e;document.documentElement.classList.toggle("okla-m-popup",e);if(!e&&u&&u.closest("#okla-v61-drawer")){u.blur();y(false)}V=Date.now()+700}if(window.MutationObserver){new MutationObserver(U).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});var Y=function(){if(document.body)new MutationObserver(U).observe(document.body,{attributes:true,attributeFilter:["class"]})};if(document.body)Y();else document.addEventListener("DOMContentLoaded",Y,{once:true})}function ce(){H=false;var e=window.pageYOffset||document.documentElement.scrollTop||0;var t=e-Z;Z=e;if(!C.matches||document.documentElement.classList.contains("okla-m-lock")||document.documentElement.classList.contains("okla-m-sdrop-on"))return;if(G()||Date.now()<V){b=0;k=g=0;return}if(N()){if(p)E(false,false);return}var n=document.documentElement,o=document.getElementById("okla-v61-header");if(!o)return;n.classList.toggle("okla-m-attop",e<=2);if(!p){var i=Math.round(e+o.getBoundingClientRect().bottom);if(e>i){E(true,true);W=i;b=0;k=g=0}return}if(e<=0){E(false,false);return}var a=n.classList.contains("okla-m-hidden");if(a&&e<=W){E(false,false);b=0;k=g=0;return}if(t<0){if(b!==-1)k=0;b=-1;k+=-t;g=0;O=0;if(a&&k>=I)K(true)}else if(t>0){if(b!==1){g=0;O=0}b=1;g+=t;k=0;O++;if(!a&&g>=I&&O>=2&&!de()&&Date.now()-P>600)K(false)}}var v=null,w=null;function J(){if(v)return;w=document.querySelector(".p-detail .add-to-cart button.add-to-cart-button");if(!w)return;var e=document.querySelector("#product-detail-form .p-final-price-wrapper .price-final")||document.querySelector(".p-info-wrapper .price-final");v=r("div","okla-m-buybar");v.setAttribute("aria-label","Rychlý nákup");var t=r("span","okla-m-buybar__price",e?e.textContent.trim():"");if(e)new MutationObserver(function(){t.textContent=e.textContent.trim()}).observe(e,{childList:true,characterData:true,subtree:true});var n=r("button","okla-m-buybar__btn");n.type="button";var o=null;function i(){var s=document.querySelector("#product-detail-form .availability-value")||document.querySelector(".p-info-wrapper .availability-value");var x=s?((s.querySelector(".availability-label")||s).textContent||"").replace(/\s+/g," "):"";return/nedostupn|vyprodán|není skladem/i.test(x)}function a(){var s=i();if(s!==o){o=s;n.replaceChildren();n.classList.toggle("is-watch",s);n.appendChild(r("span",null,s?"Hlídat dostupnost":"Přidat do košíku"))}n.disabled=!s&&w.disabled}a();n.addEventListener("click",function(){if(o){if(typeof window.oklaOpenWatch==="function")window.oklaOpenWatch();else location.href=location.pathname.replace(/\/?$/,"")+":hlidat-cenu/";return}if(!w.disabled)w.click()});v.appendChild(t);v.appendChild(n);document.body.appendChild(v);X();new MutationObserver(a).observe(w,{attributes:true,attributeFilter:["disabled"]});var l=false;function h(){l=false;var s=w.getBoundingClientRect();v.classList.toggle("is-visible",C.matches&&s.width>0&&s.bottom<0)}window.addEventListener("scroll",function(){if(!l){l=true;requestAnimationFrame(h)}},{passive:true});window.addEventListener("resize",h);requestAnimationFrame(h)}function X(){if(v)v.style.removeProperty("bottom")}var L=null,Q=null;function fe(e){if(!L){L=r("div","okla-m-toast");L.setAttribute("role","status");document.body.appendChild(L)}L.textContent=e;L.classList.add("is-visible");clearTimeout(Q);Q=setTimeout(function(){L.classList.remove("is-visible")},1600)}function me(){if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){});return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(function(){fe("Odkaz je zkopírovaný")},function(){})}}function ee(){var e=document.querySelector(".p-detail-inner-header h1");if(!e||e.parentNode.querySelector(".okla-m-share"))return;var t=r("button","okla-m-share");t.type="button";t.setAttribute("aria-label","Sdílet produkt");t.appendChild(oe(ne,"okla-m-share__icon"));t.addEventListener("click",me);e.insertAdjacentElement("afterend",t)}function te(){N();j();M();J();ee();window.addEventListener("resize",function(){X()});C.addEventListener("change",function(n){if(n.matches){M();return}if(p)E(false,false)});window.addEventListener("scroll",function(){if(!H){H=true;requestAnimationFrame(ce)}},{passive:true});if(window.MutationObserver&&!document.querySelector("#okla-v61-header > .okla-hsearch")){var e=0,t=new MutationObserver(function(){M();if(document.querySelector("#okla-v61-header > .okla-hsearch")||++e>200)t.disconnect()});t.observe(document.documentElement,{childList:true,subtree:true});setTimeout(function(){t.disconnect()},15e3)}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",te);else te();window.addEventListener("load",function(){j();M();J();ee()})})();
+try{(function () {
+'use strict';
+if (window.__oklaMobileShell) return;
+window.__oklaMobileShell = true;
+var narrow = window.matchMedia('(max-width:767px)');
+var isDetail = !!((document.body && document.body.classList.contains('ok89-detail')) || document.querySelector('#content .p-detail'));
+var NS = 'http://www.w3.org/2000/svg';
+var SHARE_PATHS = ['M12 3v12', 'M7.5 7.5 12 3l4.5 4.5', 'M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7'];
+function el(tag, cls, text) {
+var n = document.createElement(tag);
+if (cls) n.className = cls;
+if (text !== undefined) n.textContent = text;
+return n;
+}
+function icon(paths, cls) {
+var s = document.createElementNS(NS, 'svg');
+s.setAttribute('viewBox', '0 0 24 24');
+s.setAttribute('aria-hidden', 'true');
+if (cls) s.setAttribute('class', cls);
+paths.forEach(function (d) {
+var p = document.createElementNS(NS, 'path');
+p.setAttribute('d', d);
+s.appendChild(p);
+});
+return s;
+}
+var langSheet = null;
+function langOpen(on) {
+if (!langSheet) return;
+langSheet.classList.toggle('is-open', on);
+var b = document.querySelector('#okla-v61-header .okla-m-lang');
+if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+}
+function addLoginButton(top) {
+var old = top.querySelector('.okla-m-lang'); if (old) old.remove();
+var guest = !(/logout|odhlas/i.test([].map.call(document.querySelectorAll('a[href]'), function (x) { return x.getAttribute('href'); }).join(' ')));
+var href = guest ? '/login/?backTo=%2F' : '/klient/', text = guest ? 'Přihlásit se' : 'Můj účet';
+var a = top.querySelector('.okla-m-login');
+if (!a) {
+a = el('a', 'okla-m-login'); a.rel = 'nofollow';
+var ic = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); ic.setAttribute('viewBox', '0 0 24 24'); ic.setAttribute('aria-hidden', 'true');
+['M12 11.4a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z', 'M5 20v-.7a7 7 0 0 1 14 0v.7H5Z'].forEach(function (d) { var pth = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pth.setAttribute('d', d); ic.appendChild(pth); });
+a.appendChild(ic); a.appendChild(el('span', 'okla-m-login__t', text));
+top.appendChild(a);
+}
+a.href = href; a.querySelector('.okla-m-login__t').textContent = text;
+}
+function addTopIcons(top) {
+if (top.querySelector('.okla-m-find')) return;
+var find = el('button', 'okla-m-ico okla-m-find'), user = el('a', 'okla-m-ico okla-m-user');
+find.type = 'button';
+find.setAttribute('aria-label', 'Hledat');
+find.appendChild(icon(['M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6Z', 'm15.8 15.8 4.7 4.7']));
+find.addEventListener('click', function () {
+placeSearch(true);
+var inp = document.querySelector('#okla-v61-header > .okla-hsearch input');
+if (!inp) { location.href = '/vyhledavani/'; return; }
+document.documentElement.classList.add('okla-m-find-on');
+inp.focus();
+});
+user.href = '/klient/'; user.rel = 'nofollow';
+user.setAttribute('aria-label', 'Můj účet');
+user.appendChild(icon(['M12 11.6a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Z', 'M4.6 20.4a7.4 7.4 0 0 1 14.8 0']));
+top.append(find, user);
+}
+function addHeaderButton() {
+var top = document.querySelector('#okla-v61-header .okm61-top'), api = window.oklaLang;
+if (top && location.pathname === '/') { addLoginButton(top); return; }
+if (top) addTopIcons(top);
+if (!top || !api) return;
+var b = top.querySelector('.okla-m-lang');
+if (!b) {
+b = el('button', 'okla-m-search-open okla-m-lang');
+b.type = 'button';
+b.setAttribute('aria-haspopup', 'true');
+b.setAttribute('aria-expanded', 'false');
+b.setAttribute('data-okla-i18n-skip', '');
+b.addEventListener('click', function (e) {
+e.stopPropagation();
+if (!langSheet) {
+langSheet = el('div', 'okla-m-lang-sheet');
+langSheet.setAttribute('role', 'menu');
+langSheet.setAttribute('data-okla-i18n-skip', '');
+api.langs.forEach(function (code) {
+var o = el('button', 'okla-m-lang-sheet__opt' + (code === api.current ? ' is-current' : ''));
+o.type = 'button';
+o.setAttribute('role', 'menuitemradio');
+o.setAttribute('aria-checked', code === api.current ? 'true' : 'false');
+o.appendChild(api.flag(code));
+o.appendChild(el('span', '', api.label[code]));
+o.addEventListener('click', function () { langOpen(false); if (code !== api.current) api.choose(code); });
+langSheet.appendChild(o);
+});
+document.body.appendChild(langSheet);
+document.addEventListener('click', function (ev) { if (langSheet.classList.contains('is-open') && !langSheet.contains(ev.target)) langOpen(false); });
+window.addEventListener('scroll', function () { if (langSheet.classList.contains('is-open')) langOpen(false); }, { passive: true });
+}
+var h = document.getElementById('okla-v61-header');
+if (h) langSheet.style.top = Math.max(0, Math.round(h.querySelector('.okm61-top').getBoundingClientRect().bottom) + 6) + 'px';
+langOpen(!langSheet.classList.contains('is-open'));
+});
+top.appendChild(b);
+}
+if (b.getAttribute('data-lang') !== api.current) {
+b.setAttribute('data-lang', api.current);
+b.setAttribute('aria-label', 'Jazyk / Language: ' + api.label[api.current]);
+b.replaceChildren(api.flag(api.current));
+}
+}
+var holdHeader = 0, dir = 0, upAcc = 0, downAcc = 0, downTicks = 0, MOVE = 60;
+function placeSearch(asked) {
+var h = document.getElementById('okla-v61-header');
+if (!h || !narrow.matches || (noFloatingHeader() && asked !== true)) return;
+var top = h.querySelector('.okm61-top');
+if (!top) return;
+var here = h.querySelector(':scope > .okla-hsearch');
+if (here) { bindDrop(here.querySelector('input')); return; }
+var sec = document.querySelector('.okla-hsearch');
+if (!sec) {
+if (document.body && document.body.classList.contains('type-index')) return; /* the homepage builds its own */
+if (typeof window.oklaHomeSearchBuild !== 'function') return;
+sec = window.oklaHomeSearchBuild();
+sec.classList.add('okla-hsearch--float');
+}
+if (stuck) setSticky(false, false);
+h.appendChild(sec);
+bindDrop(sec.querySelector('input'));
+}
+var drop = null, dim = null, sInput = null;
+function norm(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim(); }
+function products() {
+var c = window.OKLA_V86_CATALOG;
+return c ? Object.keys(c).sort().map(function (k) { return c[k]; }) : [];
+}
+function price(p) { return Number(p.price).toLocaleString('cs-CZ') + ',-'; }
+function dropRender(q) {
+drop.textContent = '';
+var nq = norm(q), list = products().filter(function (p) { return p && p.url && p.name; });
+var POP = ['OKL-001', 'OKL-030', 'OKL-006', 'OKL-020', 'OKL-004', 'OKL-032'], HOT = 3;
+function hot(p) { var i = POP.indexOf(p.code); return i !== -1 && i < HOT; }
+var items;
+if (nq) items = list.filter(function (p) { return norm(p.name + ' ' + (p.brand || '') + ' ' + p.code).indexOf(nq) !== -1; }).slice(0, 8);
+else {
+var cat = window.OKLA_V86_CATALOG || {};
+items = [];
+POP.forEach(function (c) { var p = cat[c]; if (p && p.url && p.name) items.push(p); });
+list.forEach(function (p) { if (items.length < 6 && items.indexOf(p) === -1 && p.available !== false) items.push(p); });
+}
+if (!nq) {
+var chips = el('div', 'okla-m-sdrop__chips');
+['Flipper Zero', 'ESP32', 'Chytré brýle', 'Endoskop', 'Multimetr'].forEach(function (t) {
+var c = el('button', 'okla-m-sdrop__chip', t);
+c.type = 'button';
+c.addEventListener('mousedown', function (e) { e.preventDefault(); });
+c.addEventListener('click', function () { sInput.value = t; dropRender(t); });
+chips.appendChild(c);
+});
+drop.appendChild(chips);
+}
+drop.appendChild(el('div', 'okla-m-sdrop__head', !nq ? 'Doporučujeme' : (items.length ? 'Produkty' : 'Nic jsme nenašli')));
+items.forEach(function (p, i) {
+var a = el('a', 'okla-m-sdrop__item');
+a.href = p.url;
+var img = el('img', 'okla-m-sdrop__thumb');
+img.src = p.image || ''; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+var body = el('span', 'okla-m-sdrop__body');
+body.appendChild(el('span', 'okla-m-sdrop__name', p.name));
+if (nq ? hot(p) : i < HOT) body.appendChild(el('span', 'okla-m-sdrop__hot', 'Často hledané'));
+body.appendChild(el('span', 'okla-m-sdrop__price', price(p)));
+a.append(img, body);
+drop.appendChild(a);
+});
+if (nq) {
+var all = el('a', 'okla-m-sdrop__all', 'Zobrazit všechny výsledky');
+all.href = '/vyhledavani/?string=' + encodeURIComponent(q.trim());
+drop.appendChild(all);
+}
+}
+function dropOpen(on) {
+var root = document.documentElement;
+if (!drop || on === root.classList.contains('okla-m-sdrop-on')) return;
+if (on) {
+var h = document.getElementById('okla-v61-header'), top;
+if (h && h.contains(sInput)) {
+if (!stuck && h.getBoundingClientRect().top < 0) window.scrollTo(0, 0);
+top = Math.round(h.getBoundingClientRect().bottom);
+} else {
+var f = sInput.closest('form') || sInput, r = f.getBoundingClientRect();
+if (!sInput.closest('#okla-v61-drawer') && !(h && h.getBoundingClientRect().height)) ownX();
+if (r.top < 0) { window.scrollBy(0, r.top - 12); r = f.getBoundingClientRect(); }
+top = Math.round(r.bottom + 8);
+}
+drop.style.top = top + 'px';
+dim.style.top = top + 'px';
+dropRender(sInput.value);
+}
+root.classList.toggle('okla-m-sdrop-on', on);
+if (!on) root.classList.remove('okla-m-find-on');
+}
+function bindDrop(inp) {
+if (!inp || inp.__oklaDrop) return;
+inp.__oklaDrop = true;
+sInput = sInput || inp;
+var h = document.getElementById('okla-v61-header'), topRow = h && h.querySelector('.okm61-top');
+if (topRow && !topRow.querySelector('.okla-m-sbar__close')) {
+var x = el('button', 'okla-m-sbar__close');
+x.type = 'button';
+x.setAttribute('aria-label', 'Zavřít hledání');
+x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+x.addEventListener('mousedown', function (e) { e.preventDefault(); });
+x.addEventListener('click', function () { sInput.value = ''; sInput.blur(); dropOpen(false); });
+topRow.appendChild(x);
+}
+if (!drop) {
+drop = el('div', 'okla-m-sdrop');
+drop.setAttribute('role', 'listbox');
+dim = el('div', 'okla-m-sdim');
+dim.addEventListener('click', function () { sInput.blur(); dropOpen(false); });
+document.body.append(dim, drop);
+}
+inp.addEventListener('focus', function () { if (!narrow.matches) return; sInput = inp; holdHeader = Date.now(); dropOpen(true); });
+inp.addEventListener('input', function () { if (document.documentElement.classList.contains('okla-m-sdrop-on')) dropRender(inp.value); });
+inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.blur(); dropOpen(false); } });
+}
+function ownX() {
+if (document.querySelector('body > .okla-m-sdrop__x')) return;
+var x = el('button', 'okla-m-sdrop__x');
+x.type = 'button';
+x.setAttribute('aria-label', 'Zavřít hledání');
+x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+x.addEventListener('mousedown', function (e) { e.preventDefault(); });
+x.addEventListener('click', function () { sInput.value = ''; sInput.blur(); dropOpen(false); });
+document.body.appendChild(x);
+}
+window.oklaSearchDrop = function (form) { bindDrop(form && form.querySelector('input')); };
+document.addEventListener('click', function (e) {
+if (!document.documentElement.classList.contains('okla-m-sdrop-on') || !sInput || !sInput.closest('#okla-v61-drawer')) return;
+if (!(e.target.closest && e.target.closest('#okla-v61-drawer .okm61-drawer-close'))) return;
+e.preventDefault(); e.stopPropagation();
+sInput.value = ''; sInput.blur(); dropOpen(false);
+}, true);
+function headerFocused() {
+var a = document.activeElement, h = document.getElementById('okla-v61-header');
+return !!(a && h && h.contains(a) && a.tagName === 'INPUT');
+}
+function showFloating(on) {
+var root = document.documentElement;
+if (on === !root.classList.contains('okla-m-hidden')) return;
+root.classList.toggle('okla-m-hidden', !on);
+}
+var spacer = null, stuck = false, lastY = 0, ticking = false, hiddenFrom = 0;
+function setSticky(on, hidden) {
+var h = document.getElementById('okla-v61-header');
+if (!h) return;
+if (!spacer) {
+spacer = el('div', 'okla-m-header-spacer');
+h.parentNode.insertBefore(spacer, h.nextSibling);
+}
+var root = document.documentElement, changed = on !== stuck;
+if (changed) {
+root.style.overflowAnchor = 'none';
+requestAnimationFrame(function () { requestAnimationFrame(function () { root.style.overflowAnchor = ''; }); });
+}
+if (on && !stuck) spacer.style.height = h.offsetHeight + 'px';
+if (!on && stuck) spacer.style.height = '0px';
+stuck = on;
+if (changed) h.classList.add('okla-m-instant');
+root.classList.toggle('okla-m-stuck', on);
+root.classList.toggle('okla-m-hidden', on && hidden);
+if (changed) {
+void h.offsetWidth;
+requestAnimationFrame(function () { requestAnimationFrame(function () { h.classList.remove('okla-m-instant'); }); });
+}
+}
+function inCheckout() { return !!(document.body && document.body.classList.contains('ordering-process')); }
+function onProduct() {
+var b = document.body;
+var yes = !!(b && b.classList.contains('type-product')) || !!document.querySelector('#content .p-detail');
+return yes;
+}
+function noFloatingHeader() {
+var b = document.body, path = location.pathname;
+var no = inCheckout() || onProduct() || !!(b && b.classList.contains('type-category')) ||
+/^\/(?:stav-objednavky|klient\/objednavky|objednavka\/dekujeme)(?:\/|$)/.test(path) ||
+!!(b && /(^|\s)in-dekujeme(\s|$)/.test(b.className));
+document.documentElement.classList.toggle('okla-m-no-sticky', no);
+return no;
+}
+var popupHold = 0, popupWas = false;
+function popupOpen() {
+var r = document.documentElement, b = document.body;
+return !!((b && b.classList.contains('okla-v61-locked')) || r.classList.contains('okla-cpn-lock') || r.classList.contains('okla-ai-open'));
+}
+function popupWatch() {
+var on = popupOpen();
+if (on === popupWas) return;
+popupWas = on;
+document.documentElement.classList.toggle('okla-m-popup', on);
+if (!on && sInput && sInput.closest('#okla-v61-drawer')) { sInput.blur(); dropOpen(false); }
+popupHold = Date.now() + 700;
+}
+if (window.MutationObserver) {
+new MutationObserver(popupWatch).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+var popupBody = function () { if (document.body) new MutationObserver(popupWatch).observe(document.body, { attributes: true, attributeFilter: ['class'] }); };
+if (document.body) popupBody(); else document.addEventListener('DOMContentLoaded', popupBody, { once: true });
+}
+function onScroll() {
+ticking = false;
+var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+var dy = y - lastY;
+lastY = y;
+if (!narrow.matches || document.documentElement.classList.contains('okla-m-lock') || document.documentElement.classList.contains('okla-m-sdrop-on')) return;
+if (popupOpen() || Date.now() < popupHold) {
+dir = 0; upAcc = downAcc = 0;
+return;
+}
+if (noFloatingHeader()) {
+if (stuck) setSticky(false, false);
+return;
+}
+var root = document.documentElement, h = document.getElementById('okla-v61-header');
+if (!h) return;
+root.classList.toggle('okla-m-attop', y <= 2);
+if (!stuck) {
+var away = Math.round(y + h.getBoundingClientRect().bottom);
+if (y > away) { setSticky(true, true); hiddenFrom = away; dir = 0; upAcc = downAcc = 0; }
+return;
+}
+if (y <= 0) { setSticky(false, false); return; }
+var hidden = root.classList.contains('okla-m-hidden');
+if (hidden && y <= hiddenFrom) { setSticky(false, false); dir = 0; upAcc = downAcc = 0; return; }
+if (dy < 0) {
+if (dir !== -1) upAcc = 0;
+dir = -1; upAcc += -dy; downAcc = 0; downTicks = 0;
+if (hidden && upAcc >= MOVE) showFloating(true);
+} else if (dy > 0) {
+if (dir !== 1) { downAcc = 0; downTicks = 0; }
+dir = 1; downAcc += dy; upAcc = 0; downTicks++;
+if (!hidden && downAcc >= MOVE && downTicks >= 2 && !headerFocused() && Date.now() - holdHeader > 600) showFloating(false);
+}
+}
+var bar = null, nativeBtn = null;
+function buildBuyBar() {
+if (bar) return;
+nativeBtn = document.querySelector('.p-detail .add-to-cart button.add-to-cart-button');
+if (!nativeBtn) return;
+// The product's own price sits in the buy box; .p-detail also holds related products' prices, which come first in the DOM.
+var priceEl = document.querySelector('#product-detail-form .p-final-price-wrapper .price-final') || document.querySelector('.p-info-wrapper .price-final');
+bar = el('div', 'okla-m-buybar');
+bar.setAttribute('aria-label', 'Rychlý nákup');
+var price = el('span', 'okla-m-buybar__price', priceEl ? priceEl.textContent.trim() : '');
+if (priceEl) new MutationObserver(function () { price.textContent = priceEl.textContent.trim(); })
+.observe(priceEl, { childList: true, characterData: true, subtree: true });
+var go = el('button', 'okla-m-buybar__btn');
+go.type = 'button';
+var watching = null;
+function soldOut() {
+var av = document.querySelector('#product-detail-form .availability-value') || document.querySelector('.p-info-wrapper .availability-value');
+var label = av ? ((av.querySelector('.availability-label') || av).textContent || '').replace(/\s+/g, ' ') : '';
+return /nedostupn|vyprodán|není skladem/i.test(label);
+}
+function fill() {
+var out = soldOut();
+if (out !== watching) {
+watching = out;
+go.replaceChildren();
+go.classList.toggle('is-watch', out);
+go.appendChild(el('span', null, out ? 'Hlídat dostupnost' : 'Přidat do košíku'));
+}
+go.disabled = !out && nativeBtn.disabled;
+}
+fill();
+go.addEventListener('click', function () {
+if (watching) {
+if (typeof window.oklaOpenWatch === 'function') window.oklaOpenWatch();
+else location.href = location.pathname.replace(/\/?$/, '') + ':hlidat-cenu/';
+return;
+}
+if (!nativeBtn.disabled) nativeBtn.click();
+});
+bar.appendChild(price);
+bar.appendChild(go);
+document.body.appendChild(bar);
+placeBar();
+new MutationObserver(fill)
+.observe(nativeBtn, { attributes: true, attributeFilter: ['disabled'] });
+// The bar slides down from the top once the page's own buy button has scrolled up out of view, and goes again
+// when the button comes back.
+var ticking = false;
+function syncBar() {
+ticking = false;
+var r = nativeBtn.getBoundingClientRect();
+bar.classList.toggle('is-visible', narrow.matches && r.width > 0 && r.bottom < 0);
+}
+window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(syncBar); } }, { passive: true });
+window.addEventListener('resize', syncBar);
+requestAnimationFrame(syncBar); /* read with the next frame's layout, not forcing one of its own */
+}
+function placeBar() {
+if (bar) bar.style.removeProperty('bottom');
+}
+var toastEl = null, toastTimer = null;
+function toast(text) {
+if (!toastEl) {
+toastEl = el('div', 'okla-m-toast');
+toastEl.setAttribute('role', 'status');
+document.body.appendChild(toastEl);
+}
+toastEl.textContent = text;
+toastEl.classList.add('is-visible');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 1600);
+}
+function share() {
+if (navigator.share) {
+navigator.share({ title: document.title, url: location.href }).catch(function () {});
+return;
+}
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(location.href).then(function () { toast('Odkaz je zkopírovaný'); }, function () {});
+}
+}
+function addShare() {
+var title = document.querySelector('.p-detail-inner-header h1');
+if (!title || title.parentNode.querySelector('.okla-m-share')) return;
+var b = el('button', 'okla-m-share');
+b.type = 'button';
+b.setAttribute('aria-label', 'Sdílet produkt');
+b.appendChild(icon(SHARE_PATHS, 'okla-m-share__icon'));
+b.addEventListener('click', share);
+title.insertAdjacentElement('afterend', b);
+}
+function init() {
+noFloatingHeader();
+addHeaderButton();
+placeSearch();
+buildBuyBar();
+addShare();
+window.addEventListener('resize', function () { placeBar(); });
+narrow.addEventListener('change', function (e) {
+if (e.matches) { placeSearch(); return; }
+if (stuck) setSticky(false, false);
+});
+window.addEventListener('scroll', function () {
+if (!ticking) {
+ticking = true;
+requestAnimationFrame(onScroll);
+}
+}, { passive: true });
+if (window.MutationObserver && !document.querySelector('#okla-v61-header > .okla-hsearch')) {
+var tries = 0, mo = new MutationObserver(function () {
+placeSearch();
+if (document.querySelector('#okla-v61-header > .okla-hsearch') || ++tries > 200) mo.disconnect();
+});
+mo.observe(document.documentElement, { childList: true, subtree: true });
+setTimeout(function () { mo.disconnect(); }, 15000);
+}
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+window.addEventListener('load', function () {
+addHeaderButton();
+placeSearch();
+buildBuyBar();
+addShare();
+});
+})();
 }catch(e){setTimeout(function(){throw e})}
 try{(function(){"use strict";if(window.__oklaListCardsV2)return;window.__oklaListCardsV2=true;var i="http://www.w3.org/2000/svg";function S(){var e=document.createElementNS(i,"svg");e.classList.add("ok89-cart");e.setAttribute("viewBox","0 0 24 24");e.setAttribute("aria-hidden","true");e.setAttribute("data-okla-nogrid","");[["path",{d:"M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z"}],["circle",{cx:"9.1",cy:"20.2",r:"1.75"}],["circle",{cx:"17.4",cy:"20.2",r:"1.75"}]].forEach(function(t){var r=document.createElementNS(i,t[0]);for(var a in t[1])r.setAttribute(a,t[1][a]);r.style.setProperty("fill","currentColor","important");r.style.setProperty("stroke","none","important");e.appendChild(r)});return e}function E(){var e=document.createElement("span");e.className="ok89-decor-stars";e.setAttribute("aria-hidden","true");e.title="Dekorativní hvězdy, nejde o zákaznické hodnocení";for(var t=0;t<5;t++){var r=document.createElementNS(i,"svg");r.setAttribute("viewBox","0 0 24 24");var a=document.createElementNS(i,"path");a.setAttribute("d","M12 2l3.09 6.26L22 9.27l-5 4.88 1.18 6.9L12 17.8l-6.18 3.25L7 14.15 2 9.27l6.91-1.01L12 2z");r.appendChild(a);e.appendChild(r)}return e}function p(){var e=document.body;return!!e&&e.classList.contains("type-index")}function g(){var e=[];document.querySelectorAll("#content .products,#content #products,#content .products-block").forEach(function(t){if(e.indexOf(t)!==-1)return;if(/(^|\s)homepage-products-\d/.test(t.className))return;if(t.classList.contains("products-inline")||t.id==="productsTop")return;if(!t.querySelector(":scope > .product"))return;e.push(t)});return e}function k(e){var t=e.querySelector(".p-bottom"),r=t&&t.querySelector(".prices");if(t&&r){var a=r.parentElement;if(a===t){a=document.createElement("div");t.insertBefore(a,r);a.appendChild(r)}[].slice.call(t.children).forEach(function(d){if(d!==a&&(d.classList.contains("p-tools")||d.classList.contains("p-desc")))a.appendChild(d)})}var o=e.querySelector(".p-in-in"),n=e.querySelector(".ratings-wrapper");if(o&&!n){n=document.createElement("div");n.className="ratings-wrapper";o.insertBefore(n,o.firstChild)}var c=o&&o.querySelector("a.name");if(n){n.classList.add("okla-ratings");var l=n.querySelector(".availability");if(o&&c){if(n.nextElementSibling!==c)o.insertBefore(n,c);if(l)c.after(l)}}var u=e.querySelector(".p-tools button.btn-cart,.p-tools .btn-cart");var b=e.querySelector("[data-micro-availability]");if(u&&b&&/OutOfStock|SoldOut|Discontinued/i.test(b.getAttribute("data-micro-availability")||"")){if(!u.disabled)u.disabled=true;u.setAttribute("aria-disabled","true")}v(e);e.dataset.oklaCardsDone="1"}var s=matchMedia("(max-width:767px)"),f=matchMedia("(min-width:992px)");function L(){var e=document.createElementNS(i,"svg");e.classList.add("okv74-cart");e.setAttribute("viewBox","0 0 24 24");e.setAttribute("aria-hidden","true");e.setAttribute("data-okla-nogrid","");[["path",{d:"M1.75 3.6c0-.55.45-1 1-1h1.9c.78 0 1.45.54 1.62 1.3l.28 1.3h14.08c.98 0 1.7.93 1.45 1.88l-1.66 6.35a2.3 2.3 0 0 1-2.22 1.72H8.38l.27 1.25h9.6a1 1 0 1 1 0 2H7.85c-.47 0-.88-.33-.98-.79L4.4 4.6H2.75c-.55 0-1-.45-1-1Z"}],["circle",{cx:"9.1",cy:"20.2",r:"1.75"}],["circle",{cx:"17.4",cy:"20.2",r:"1.75"}]].forEach(function(t){var r=document.createElementNS(i,t[0]);for(var a in t[1])r.setAttribute(a,t[1][a]);r.style.setProperty("fill","currentColor","important");r.style.setProperty("stroke","none","important");e.appendChild(r)});return e}function v(e){var t=e.querySelector(".ratings-wrapper");if(t&&!s.matches){t.querySelectorAll(".okv80-stars,.okv73-rating-stars,.ok88-decor-stars,.okla-empty-stars").forEach(function(c){c.remove()});if(!t.querySelector(".ok89-decor-stars"))t.prepend(E());if(!t.querySelector(".stars-wrapper")&&!t.querySelector(".stars-placeholder")){var r=document.createElement("div");r.className="stars-placeholder";t.appendChild(r)}var a=t.querySelector(".stars-placeholder");if(a&&(!a.textContent||/Bez hodnocení|Neohodnoceno/i.test(a.textContent)))a.textContent="Bez hodnocení"}var o=e.querySelector(".p-tools button.btn-cart,.p-tools .btn-cart");if(o){var n=s.matches?"okv74-cart":f.matches?"ok89-cart":"";o.querySelectorAll("svg").forEach(function(c){if(!n||!c.classList.contains(n))c.remove()});if(n&&!o.querySelector("svg."+n))o.prepend(n==="ok89-cart"?S():L())}e.querySelectorAll(".availability").forEach(function(c){var l=s.matches&&/momentálně\s+nedostupn|momentálně\s+není\s+skladem/i.test((c.textContent||"").replace(/\s+/g," "));c.classList.toggle("okv74-hide-unavailable",l);if(l)c.setAttribute("aria-hidden","true");else c.removeAttribute("aria-hidden")})}function m(){document.querySelectorAll("#content .okla-cards > .product").forEach(v)}[s,f].forEach(function(e){if(e.addEventListener)e.addEventListener("change",m);else if(e.addListener)e.addListener(m)});function q(){if(!document.body||!document.body.classList.contains("type-category")||!s.matches)return;var e=document.querySelector("#filters-wrapper");var t=document.querySelector(".filters-unveil-button-wrapper");if(e&&t&&t.parentElement!==e)e.appendChild(t)}function h(){if(p())return;q();g().forEach(function(e){e.classList.add("okla-cards");e.querySelectorAll(":scope > .product").forEach(function(t){if(t.dataset.oklaCardsDone!=="1")k(t)})})}function w(e){return e.nodeType===1&&(e.matches&&(e.matches(".product")||e.matches(".products"))||e.querySelector&&e.querySelector(".product"))}function y(){h();if(p()||!window.MutationObserver||!document.body)return;new MutationObserver(function(e){for(var t=0;t<e.length;t++){var r=e[t].addedNodes;for(var a=0;a<r.length;a++){var o=r[a];if(w(o)||o.nodeType===1&&(o.matches&&o.matches(".filters-unveil-button-wrapper,#filters-wrapper")||o.querySelector&&o.querySelector(".filters-unveil-button-wrapper,#filters-wrapper"))){h();return}}}}).observe(document.body,{childList:true,subtree:true})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",y,{once:true});else y()})();
 }catch(e){setTimeout(function(){throw e})}

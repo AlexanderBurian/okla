@@ -54,9 +54,29 @@
   }
   a.href = href; a.querySelector('.okla-m-login__t').textContent = text;
  }
+ /* the other pages' logo row: a magnifier (opens the header's own search field) and the customer account, before the flag */
+ function addTopIcons(top) {
+  if (top.querySelector('.okla-m-find')) return;
+  var find = el('button', 'okla-m-ico okla-m-find'), user = el('a', 'okla-m-ico okla-m-user');
+  find.type = 'button';
+  find.setAttribute('aria-label', 'Hledat');
+  find.appendChild(icon(['M10.8 17.6a6.8 6.8 0 1 0 0-13.6 6.8 6.8 0 0 0 0 13.6Z', 'm15.8 15.8 4.7 4.7']));
+  find.addEventListener('click', function () {
+   placeSearch(true);
+   var inp = document.querySelector('#okla-v61-header > .okla-hsearch input');
+   if (!inp) { location.href = '/vyhledavani/'; return; }
+   document.documentElement.classList.add('okla-m-find-on');
+   inp.focus();
+  });
+  user.href = '/klient/'; user.rel = 'nofollow';
+  user.setAttribute('aria-label', 'Můj účet');
+  user.appendChild(icon(['M12 11.6a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Z', 'M4.6 20.4a7.4 7.4 0 0 1 14.8 0']));
+  top.append(find, user);
+ }
  function addHeaderButton() {
   var top = document.querySelector('#okla-v61-header .okm61-top'), api = window.oklaLang;
   if (top && location.pathname === '/') { addLoginButton(top); return; }
+  if (top) addTopIcons(top);
   if (!top || !api) return;
   var b = top.querySelector('.okla-m-lang');
   if (!b) {
@@ -105,9 +125,9 @@
     takes the whole unit away. Other pages with the floating header get the same field in the unit while it floats
     (at their top only the logo row shows, as before). */
  var holdHeader = 0, dir = 0, upAcc = 0, downAcc = 0, downTicks = 0, MOVE = 60;
- function placeSearch() {
+ function placeSearch(asked) {
   var h = document.getElementById('okla-v61-header');
-  if (!h || !narrow.matches || noFloatingHeader()) return;
+  if (!h || !narrow.matches || (noFloatingHeader() && asked !== true)) return;
   var top = h.querySelector('.okm61-top');
   if (!top) return;
   var here = h.querySelector(':scope > .okla-hsearch');
@@ -205,6 +225,7 @@
    dropRender(sInput.value);
   }
   root.classList.toggle('okla-m-sdrop-on', on);
+  if (!on) root.classList.remove('okla-m-find-on');
  }
  function bindDrop(inp) {
   if (!inp || inp.__oklaDrop) return;
