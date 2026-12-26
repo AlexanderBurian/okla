@@ -1157,3 +1157,14 @@
   html body:not(.type-product) .breadcrumbs-wrapper > .breadcrumbs > span:last-child > span {display:inline!important}
  }
 }
+
+/* Shoptet's own pop-ups are never shown (owner, 2026-12-26): the black help bubble of "?" at delivery and payment, of the
+   quantity buttons and of the prices; the "?" goes with it, it would do nothing. The success messages are hidden in
+   okla_islands.css. Only an error stays (a customer has to learn why nothing was added), as our small white card */
+@layer okla-page-surfaces {
+  html body .tooltip:is(.fade,.in,[role="tooltip"]) {display:none!important}
+  html body .question-tooltip {display:none!important}
+  html body > .messages:has(.msg-error),html body .messages:has(> .msg-error) {background:none!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+  html body .messages > .msg.msg-error {box-sizing:border-box!important;width:max-content!important;max-width:min(420px,calc(100vw - 20px))!important;margin:10px auto 0!important;padding:12px 16px!important;border:2px solid #d5dae1!important;border-radius:12px!important;background:#fff!important;color:#1d1d1f!important;box-shadow:0 8px 24px -12px rgba(11,37,64,.35)!important;pointer-events:auto!important}
+  html body .messages > .msg.msg-error :is(.container,span,a) {width:auto!important;max-width:none!important;margin:0!important;padding:0!important;color:#1d1d1f!important;font:600 14px/1.4 "Open Sans",Arial,sans-serif!important;text-align:center!important}
+}
