@@ -12,7 +12,8 @@
     [/^osciloskop$|sirka pasma|bandwidth/, "wave", 100],
     [/rozsah mereni|merici rozsah|mereny rozsah|^rozsah$|^mereni$|^zvetseni|opticke zvetseni|maximalni dosah/, "gauge", 99],
     [/^procesor|^cpu|mikrokontroler|^cipset|^soc|^cip$|^mcu/, "chip", 96],
-    [/^rozliseni|^rozliseni snimace|citlivost snimace|^kamera|^senzor|^snimac/, "camera", 95],
+    [/^rozliseni/, "pixels", 95],
+    [/citlivost snimace|^kamera|^senzor|^snimac/, "camera", 95],
     [/^presnost|^odchylka|^tolerance/, "target", 92],
     [/^generátor|^generator|generator signalu/, "signal", 91],
     [/^pamet|^flash|^ram|^uloziste|^kapacita pameti/, "memory", 89],
@@ -36,17 +37,18 @@
   ];
   // Original simple outline pictograms, consistently sized on a 24 px grid.
   const art = {
-    radio:'<path d="M12 12v9M8.5 21h7M8 16a5.7 5.7 0 0 1 0-8m8 0a5.7 5.7 0 0 1 0 8M4.6 18.5a9.5 9.5 0 0 1 0-13m14.8 0a9.5 9.5 0 0 1 0 13"/><circle cx="12" cy="12" r="1.7"/>',
-    wave:'<rect x="2.5" y="4" width="19" height="15" rx="2.5"/><path d="M5 12h3l2-4 3.5 8 2-4H19M8 22h8"/>',
-    gauge:'<path d="M4.2 19a10 10 0 1 1 15.6 0zM12 13l4-5M6 13h1m5-7v1m6 6h-1"/><circle cx="12" cy="13" r="1.5"/>',
-    chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx=".7"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+    radio:'<path d="M12 12.5V22m-4.5 0h9M8.2 15.1a5.4 5.4 0 0 1 0-7.7m7.6 0a5.4 5.4 0 0 1 0 7.7M4.6 18.3a10 10 0 0 1 0-14.2m14.8 0a10 10 0 0 1 0 14.2"/><circle cx="12" cy="11.3" r="1.7" fill="currentColor" stroke="none"/>',
+    wave:'<rect x="2.5" y="3.5" width="19" height="15" rx="2"/><path d="M5 11h3l2.2-4 3.2 8 2-4H19M8.5 22h7M12 18.5V22"/>',
+    gauge:'<path d="M4.1 19.8a10 10 0 1 1 15.8 0H4.1ZM12 12.6l4.4-4.3M5.5 13h1.8M12 5.8v1.8m4.7 5.4h1.8"/><circle cx="12" cy="12.6" r="1.65" fill="currentColor" stroke="none"/>',
+    chip:'<rect x="4.8" y="4.8" width="14.4" height="14.4" rx="1.7"/><rect x="8.6" y="8.6" width="6.8" height="6.8" rx=".7"/><path d="M8 1.5v3.3m4-3.3v3.3m4-3.3v3.3M8 19.2v3.3m4-3.3v3.3m4-3.3v3.3M1.5 8h3.3M1.5 12h3.3m-3.3 4h3.3M19.2 8h3.3m-3.3 4h3.3m-3.3 4h3.3"/>',
+    pixels:'<g fill="currentColor" stroke="none"><circle cx="4.5" cy="4.5" r="1.45"/><circle cx="9.5" cy="4.5" r="1.45"/><circle cx="14.5" cy="4.5" r="1.45"/><circle cx="19.5" cy="4.5" r="1.45"/><circle cx="4.5" cy="9.5" r="1.45"/><circle cx="9.5" cy="9.5" r="1.45"/><circle cx="14.5" cy="9.5" r="1.45"/><circle cx="19.5" cy="9.5" r="1.45"/><circle cx="4.5" cy="14.5" r="1.45"/><circle cx="9.5" cy="14.5" r="1.45"/><circle cx="14.5" cy="14.5" r="1.45"/><circle cx="19.5" cy="14.5" r="1.45"/><circle cx="4.5" cy="19.5" r="1.45"/><circle cx="9.5" cy="19.5" r="1.45"/><circle cx="14.5" cy="19.5" r="1.45"/><circle cx="19.5" cy="19.5" r="1.45"/></g>',
     camera:'<rect x="3" y="5.5" width="18" height="14" rx="2"/><path d="M7.5 5.5 9 3h6l1.5 2.5"/><circle cx="12" cy="12.5" r="4"/><path d="M18 8.5h.1"/>',
     target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="1"/>',
     signal:'<path d="M3 19V5m0 14h18M6 13h3V7h5v9h5v-6h2"/>',
-    memory:'<rect x="3" y="6" width="18" height="12" rx="2"/><rect x="6" y="9" width="4" height="5" rx=".4"/><rect x="14" y="9" width="4" height="5" rx=".4"/><path d="M7 18v3m3-3v3m4-3v3m3-3v3"/>',
-    wifi:'<path d="M2.5 8.3a15 15 0 0 1 19 0M5.7 12a10 10 0 0 1 12.6 0m-9.2 3.6a5 5 0 0 1 5.8 0"/><circle cx="12" cy="19" r="1.1"/>',
-    nfc:'<rect x="3" y="5" width="12" height="15" rx="2"/><path d="m6.7 15 4.5-5v5M17 8q5 4 0 8m2.8-11q7 7 0 14"/>',
-    screen:'<rect x="2.8" y="4" width="18.4" height="13" rx="2"/><path d="M12 17v4m-5 0h10M6.5 13.5h3"/>',
+    memory:'<path d="M2 6h20v11H2zM5 17v3m3-3v3m3-3v3m3-3v3m3-3v3m3-3v3"/><rect x="4.8" y="9" width="4" height="5" rx=".5"/><rect x="10" y="9" width="4" height="5" rx=".5"/><rect x="15.2" y="9" width="4" height="5" rx=".5"/>',
+    wifi:'<path d="M2 8.3a15.4 15.4 0 0 1 20 0M5.7 12.2a10.1 10.1 0 0 1 12.6 0m-9.4 3.9a5 5 0 0 1 6.2 0"/><circle cx="12" cy="20" r="1.35" fill="currentColor" stroke="none"/>',
+    nfc:'<rect x="2.8" y="4.5" width="12" height="15" rx="1.8"/><path d="M6.5 15V9.2l4.7 5.8V9.2M16.5 8.5a5 5 0 0 1 0 7m3-10a9 9 0 0 1 0 13"/>',
+    screen:'<rect x="2" y="3.7" width="20" height="14.5" rx="2.1"/><path d="M8.5 21h7M12 18.2V21M5.2 7.5h2.5"/><circle cx="12" cy="15.9" r=".65" fill="currentColor" stroke="none"/>',
     layers:'<path d="m12 3 10 5.2-10 5.3L2 8.2 12 3Zm-9 10 9 4.8 9-4.8M3 17.5l9 4.5 9-4.5"/>',
     lens:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5"/><path d="m12 2.5 1.8 4.9m7.2.9-5.3 1.8m2 8.7-5-3.5m-8.2 2.6 2.1-5.4M4 5.6l5.2 2.6"/>',
     bolt:'<path d="m13.5 2-9 12h6.2L9.6 22l10-12h-6.2L13.5 2Z"/>',
@@ -58,7 +60,7 @@
     ruler:'<path d="m3 16 13-13 5 5L8 21zM8 11l2 2m1-5 2 2m1-5 2 2m-11 7 2 2"/>',
     weight:'<path d="M6 8h12l3 13H3L6 8Z"/><circle cx="12" cy="5.5" r="2.5"/>',
     shield:'<path d="m12 2 8 3.5v6.2c0 4.4-3.2 7.7-8 10.3-4.8-2.6-8-5.9-8-10.3V5.5zM8.5 12l2.5 2.5 4.5-5"/>',
-    sliders:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2.5" fill="white"/><circle cx="15" cy="12" r="2.5" fill="white"/><circle cx="8" cy="18" r="2.5" fill="white"/>',
+    sliders:'<path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h2m5 0h11"/><circle cx="8.5" cy="6" r="2.5"/><circle cx="15.5" cy="12" r="2.5"/><circle cx="7.5" cy="18" r="2.5"/>',
     tag:'<path d="M3 4h8.5L21 13.5 13.5 21 3 10.5Z"/><circle cx="7.5" cy="8" r="1.5"/>',
     detail:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h8M8 17h5"/>'
   };
@@ -66,7 +68,7 @@
     const span = document.createElement("span");
     span.className = "okla-key-icon";
     span.setAttribute("aria-hidden","true");
-    span.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + (art[kind] || art.detail) + '</svg>';
+    span.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">' + (art[kind] || art.detail) + '</svg>';
     return span;
   };
   const add = (tag, cls, value) => {
