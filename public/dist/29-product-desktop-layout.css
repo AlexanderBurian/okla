@@ -259,3 +259,6 @@
     }
   }
 }
+
+/* Preserve existing breadcrumb scrolling on all viewport sizes. */
+@layer okla-page-surfaces{body .breadcrumbs:not(#_#_#_#_#_#_#_#_){overflow-x:auto!important;overflow-y:hidden!important;flex-wrap:nowrap!important;white-space:nowrap!important;scrollbar-width:thin!important;overscroll-behavior-x:contain;>span{flex:0 0 auto!important;max-width:none!important;overflow:visible!important;text-overflow:clip!important}>span:last-child{display:flex!important}>span:nth-last-child(2) .navigation-bullet{display:inline-flex!important}}}
