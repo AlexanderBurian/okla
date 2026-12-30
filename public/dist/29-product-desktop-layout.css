@@ -96,6 +96,19 @@
         width: 112px !important;
         border-radius: 10px !important;
         height: 50px !important;
+        padding: 0 4px !important;
+        gap: 0 !important;
+        justify-content: center !important;
+      }
+      .okla-bbox__buy .quantity :is(.increase,.decrease) {
+        width: 33px !important;
+        flex: 0 0 33px !important;
+        min-width: 0 !important;
+      }
+      .okla-bbox__buy .quantity .amount {
+        width: 33px !important;
+        flex: 0 0 33px !important;
+        min-width: 0 !important;
       }
       .okla-bbox__stock {
         order: 1 !important;
