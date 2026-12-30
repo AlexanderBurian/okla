@@ -459,3 +459,22 @@
     body.type-product #content .okla-key-card{transition:none!important}
   }
 }
+
+/* The preceding summary uses a two-column grid for text + specs.
+   Highlights need the complete card width, not one half-column. */
+@layer okla-page-surfaces {
+  @media (min-width: 992px) {
+    body.type-product #content #description .ok-summary > .okla-key-specs:not(#_#_#_#_#_#_#_#_#_#_#_#_) {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding-bottom: 16px !important;
+    }
+    body.type-product #content #description .ok-summary:has(> .okla-key-specs) > .os-specs:last-child:nth-child(2):not(#_#_#_#_#_#_#_#_#_#_#_#_) {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      min-width: 0 !important;
+    }
+  }
+}
