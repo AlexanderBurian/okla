@@ -478,3 +478,108 @@
     }
   }
 }
+
+/* Flat highlight cards and standalone, transparent technical pictograms. */
+@layer okla-page-surfaces {
+  @media(min-width: 992px) {
+    body.type-product #content #description .okla-key-specs:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_) {
+      border: 0 !important;
+      padding-bottom: 4px !important;
+      .okla-key-grid {
+        gap: 10px !important;
+        grid-auto-rows: minmax(78px, auto) !important;
+      }
+      &[data-count="5"] .okla-key-grid {
+        grid-template-rows: repeat(2, minmax(78px, 1fr)) !important;
+      }
+      .okla-key-card {
+        grid-template-columns: 39px minmax(0,1fr) 9px !important;
+        gap: 11px !important;
+        padding: 14px 14px !important;
+        border: 0 !important;
+        outline: none !important;
+        box-shadow: none !important;
+        border-radius: 9px !important;
+        background: #f3f5f7 !important;
+        text-decoration: none !important;
+        transition: background-color .15s ease !important;
+      }
+      .okla-key-card:hover {
+        background: #e9eef4 !important;
+      }
+      .okla-key-card:focus-visible {
+        background: #e9eef4 !important;
+        outline: 2px solid #0859d8 !important;
+        outline-offset: 2px !important;
+      }
+      .okla-key-icon {
+        width: 39px !important;
+        height: 39px !important;
+        color: #172436 !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .okla-key-icon svg {
+        height: 34px !important;
+        width: 34px !important;
+        stroke-width: 1.65 !important;
+        overflow: visible !important;
+      }
+      .okla-key-copy { gap: 3px !important; }
+      .okla-key-label { font-size: 14px !important; color: #616d7a !important; }
+      .okla-key-value { font-size: 15.5px !important; font-weight: 700 !important; }
+      .okla-key-arrow {
+        border-top-width: 1.5px !important;
+        border-right-width: 1.5px !important;
+        border-color: #3e4b59 !important;
+        height: 7px !important;
+        width: 7px !important;
+      }
+      .okla-key-feature {
+        grid-template-columns: 42px minmax(0,1fr) 9px !important;
+        grid-template-rows: auto !important;
+        align-content: center !important;
+        gap: 12px !important;
+        padding: 18px !important;
+        background: #eef2f6 !important;
+      }
+      .okla-key-feature .okla-key-icon {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        align-self: center !important;
+        height: 42px !important;
+        width: 42px !important;
+        color: #172436 !important;
+        margin: 0 !important;
+      }
+      .okla-key-feature .okla-key-icon svg { height: 39px !important; width: 39px !important; }
+      .okla-key-feature .okla-key-copy {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        align-self: center !important;
+        gap: 5px !important;
+      }
+      .okla-key-feature .okla-key-value { font-size: 18px !important; line-height: 1.35 !important; }
+      .okla-key-feature .okla-key-arrow {
+        grid-column: 3 !important;
+        grid-row: 1 !important;
+      }
+    }
+  }
+  @media(min-width: 992px) and (max-width: 1199px) {
+    body.type-product #content #description .okla-key-specs:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_) {
+      .okla-key-card { grid-template-columns: 31px minmax(0,1fr) 7px !important; gap: 8px !important; padding: 12px 10px !important; }
+      .okla-key-feature { grid-template-columns: 35px minmax(0,1fr) 7px !important; padding: 14px 12px !important; }
+      .okla-key-icon { width: 31px !important; height: 31px !important; }
+      .okla-key-icon svg { width: 29px !important; height: 29px !important; }
+      .okla-key-feature .okla-key-icon { width: 35px !important; height: 35px !important; }
+      .okla-key-feature .okla-key-icon svg { width: 33px !important; height: 33px !important; }
+      .okla-key-label { font-size: 13px !important; }
+      .okla-key-value { font-size: 14px !important; }
+      .okla-key-feature .okla-key-value { font-size: 16px !important; }
+    }
+  }
+}
