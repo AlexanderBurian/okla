@@ -143,10 +143,16 @@
     source.before(section);
     return true;
   }
-  if (!render()) {
-    // Descriptions can be initialized late; disconnect promptly once present.
-    const obs = new MutationObserver(() => { if (render()) obs.disconnect(); });
-    obs.observe(root,{childList:true,subtree:true});
-    setTimeout(() => obs.disconnect(),10000);
+  // The storefront's asynchronous description module moves the specs to
+  // its summary. Follow that real section, without reordering other content.
+  function sync() {
+    const source = root.querySelector(".ok-summary .os-specs, .os-specs");
+    const section = root.querySelector(".okla-key-specs");
+    if (!section) { render(); return; }
+    if (source && source.previousElementSibling !== section) source.before(section);
   }
+  sync();
+  const obs = new MutationObserver(sync);
+  obs.observe(root,{childList:true,subtree:true});
+  setTimeout(() => { sync(); obs.disconnect(); },12000);
 })();
